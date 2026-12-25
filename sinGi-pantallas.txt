@@ -1,0 +1,794 @@
+[sinGi/pestaña 0] GRAPPLING
+[sinGi/pestaña 0] Día #, Mes # / #
+[sinGi/pestaña 0] $#
+[sinGi/pestaña 0] JUAN PRUEBA
+[sinGi/pestaña 0] Grappling  ·  # kg
+[sinGi/pestaña 0] #-#
+[sinGi/pestaña 0] FATIGA
+[sinGi/pestaña 0] #%
+[sinGi/pestaña 0] MORAL
+[sinGi/pestaña 0] CLASIFICATORIO NACIONAL ADKC
+[sinGi/pestaña 0] PREPELEA
+[sinGi/pestaña 0] JUAN
+[sinGi/pestaña 0] PRUEBA
+[sinGi/pestaña 0] ESP  #-#-#
+[sinGi/pestaña 0] SORTEO
+[sinGi/pestaña 0] Sin rival aún
+[sinGi/pestaña 0] Faltan # días  ·  Día #, Mes # / #
+[sinGi/pestaña 0] Grappling, # kg
+[sinGi/pestaña 0] El último oro, Edu Cano.
+[sinGi/pestaña 0] CAMPAMENTO PARA LA PELEA
+[sinGi/pestaña 0] Control Suelo + Estrangulaciones
+[sinGi/pestaña 0] El torneo
+[sinGi/pestaña 0] llegarías cargado (#%)
+[sinGi/pestaña 0] AVANZAR # DÍAS
+[sinGi/pestaña 0] JUGAR LA SESIÓN
+[sinGi/pestaña 0] SALTAR AL DÍA
+[sinGi/pestaña 0] DESCANSAR
+[sinGi/pestaña 0] Objetivos de # · #/#
+[sinGi/pestaña 0] Compite un escalón más arriba
+[sinGi/pestaña 0] pendiente
+[sinGi/pestaña 0] INICIO
+[sinGi/pestaña 0] PELEADOR
+[sinGi/pestaña 0] GIMNASIO
+[sinGi/pestaña 0] RANKING
+[sinGi/pestaña 1] Grappling
+[sinGi/pestaña 1] # kg
+[sinGi/pestaña 1] España
+[sinGi/pestaña 1] # años
+[sinGi/pestaña 1] # cm
+[sinGi/pestaña 1] Alcance # cm
+[sinGi/pestaña 1] Diestro
+[sinGi/pestaña 1] # de diciembre
+[sinGi/pestaña 1] CONTROL SUELO
+[sinGi/pestaña 1] ESTRANGULACIONES
+[sinGi/pestaña 1] LLAVES
+[sinGi/pestaña 1] JUEGO DE GUARDIA
+[sinGi/pestaña 1] DEF. SUMISION
+[sinGi/pestaña 1] DERRIBOS
+[sinGi/pestaña 1] Cabeza: Tranquilo
+[sinGi/pestaña 1] Sin nada en la cabeza que le frene.
+[sinGi/pestaña 1] Te conocen los tuyos
+[sinGi/pestaña 1] Hay cosas que no se enseñan. Tú ya las traías.
+[sinGi/pestaña 1] VICTORIAS
+[sinGi/pestaña 1] DERROTAS
+[sinGi/pestaña 1] EMPATES
+[sinGi/pestaña 1] SUMISIÓN
+[sinGi/pestaña 1] TÍTULOS
+[sinGi/pestaña 1] LA VITRINA
+[sinGi/pestaña 1] TU HISTORIA
+[sinGi/pestaña 1] # momentos
+[sinGi/pestaña 1] Conoces a tu hermano Felipe
+[sinGi/pestaña 1] #/#
+[sinGi/pestaña 1] TU VIDA
+[sinGi/pestaña 1] Conociéndoos con Claudia
+[sinGi/pestaña 1] Tensión en casa
+[sinGi/pestaña 1] Confianza
+[sinGi/pestaña 1] La tensión sube con los campamentos y el cansancio; baja con los meses tranquilos. Con la casa en calma, la moral se sostiene sola.
+[sinGi/pestaña 1] La confianza se gana despacio y se pierde de golpe.
+[sinGi/pestaña 1] HISTORIAL
+[sinGi/pestaña 1] Todavía no has competido.
+¡JAULA! [sinGi/pestaña 1] CAMBIAR DE DEPORTE O IR A LA JAULA
+[sinGi/pestaña 1] Grappling #-#
+[sinGi/pestaña 1] MEDIA
+[sinGi/pestaña 1] CENTRO DE DESARROLLO
+[sinGi/pestaña 1] Atributos, evolución y potencial
+[sinGi/pestaña 1] +# este mes
+[sinGi/pestaña 2] Quedan # días para el torneo
+[sinGi/pestaña 2] CAMPAMENTO
+[sinGi/pestaña 2] Entrenar
+[sinGi/pestaña 2] Sparring
+[sinGi/pestaña 2] Descansar
+[sinGi/pestaña 2] Uno más
+[sinGi/pestaña 2] Lo que más cuenta aquí: control suelo, estrangulaciones, llaves. Va marcado abajo.
+[sinGi/pestaña 2] QUIÉN TE ENSEÑA
+[sinGi/pestaña 2] Con lo que hay en tu gimnasio
+[sinGi/pestaña 2] Gratis
+[sinGi/pestaña 2] QUÉ ENTRENAR
+[sinGi/pestaña 2] SUMISIONES — BJJ
+[sinGi/pestaña 2] Estrangulaciones
+[sinGi/pestaña 2] NACIONAL
+[sinGi/pestaña 2] Llaves
+[sinGi/pestaña 2] REGIONAL
+[sinGi/pestaña 2] Def. Sumision
+[sinGi/pestaña 2] GRAPPLING — LUCHA
+[sinGi/pestaña 2] Derribos
+[sinGi/pestaña 2] Control Suelo
+[sinGi/pestaña 2] Juego de Guardia
+[sinGi/pestaña 2] DEFENSA — DERRIBO
+[sinGi/pestaña 2] Sprawl
+[sinGi/pestaña 2] NOVATO
+[sinGi/pestaña 2] EQUIPO
+[sinGi/pestaña 2] Gimnasio Local (Tu Barrio)
+[sinGi/pestaña 2] Lo básico para empezar. Sacos viejos, hierros oxidados y muchas ganas.
+[sinGi/pestaña 2] $#/mes
+[sinGi/pestaña 2] LOS GIMNASIOS DEL MUNDO
+[sinGi/pestaña 2] El tuyo: estable
+[sinGi/pestaña 2] Tus compañeros
+[sinGi/pestaña 2] Enos Ono
+[sinGi/pestaña 2] Le cuesta pedir perdón · Quiere pelear fuera
+[sinGi/pestaña 2] #-#-#  ·  AFL
+[sinGi/pestaña 2] Alexandre Williams Souto
+[sinGi/pestaña 2] El dinero le da igual · Quiere un cinturón
+[sinGi/pestaña 2] Jean Pierre Ramon
+[sinGi/pestaña 2] No falla nunca · Quiere callar a alguien
+[sinGi/pestaña 2] Son tus sparrings gratis en el campamento. Si te ofrecen pelear con uno, puedes decir que no sin castigo.
+[sinGi/pestaña 2] STAFF
+[sinGi/pestaña 2] Sin Staff Adicional
+[sinGi/pestaña 2] Entrenas solo con el gimnasio afiliado.
+[sinGi/pestaña 2] TU GENTE
+[sinGi/pestaña 2] Ramón Cabezas
+[sinGi/pestaña 2] Entrenador principal
+[sinGi/pestaña 2] Lo paga su gimnasio
+[sinGi/pestaña 2] PESO Y CATEGORÍA
+[sinGi/pestaña 2] #,# KG
+[sinGi/pestaña 2] GRASA
+[sinGi/pestaña 2] #,# kg
+[sinGi/pestaña 2] MÚSCULO
+[sinGi/pestaña 2] LÍMITE
+[sinGi/pestaña 2] Tu peso, los últimos # días.
+[sinGi/pestaña 2] Dieta del campamento
+[sinGi/pestaña 2] Suave
+[sinGi/pestaña 2] Normal
+[sinGi/pestaña 2] Duro
+[sinGi/pestaña 2] Hasta un #% a la semana: lo que planifica cualquier nutricionista.
+[sinGi/pestaña 2] Llegarás a la semana de pelea con #,# kg, lo planeado: #,#% de agua que sacar, corte normal.
+[sinGi/pestaña 2] En peso ligero
+[sinGi/pestaña 2] El día de competir subirías con unos #,# kg; los de esta categoría suben con # a # kg.
+[sinGi/pestaña 2] BAJAR
+[sinGi/pestaña 2] SUBIR
+[sinGi/pestaña 2] PLAN DE DIETA
+[sinGi/pestaña 2] En el campamento manda la dieta del corte; esta vuelve al acabar la pelea.
+[sinGi/pestaña 2] Comes bien y sin pasarte: fuera del campamento te quedas en un #% de grasa. Entrenando ganas algo de músculo.
+[sinGi/pestaña 2] Volumen
+[sinGi/pestaña 2] Comes de más: con pesas ganas músculo (unos #,# kg al mes si eres joven), y también grasa, hasta un #%. Para subir de categoría.
+[sinGi/pestaña 2] Definición
+[sinGi/pestaña 2] Déficit fuera del campamento: bajas al #% de grasa y llegas al campamento con menos que quitar. No ganas músculo.
+[sinGi/pestaña 2] Keto
+[sinGi/pestaña 2] Sin hidratos: bajas al #% de grasa. Ganas menos músculo que con la normal.
+[sinGi/pestaña 2] ESTILO DE VIDA
+[sinGi/pestaña 2] Equilibrado
+[sinGi/pestaña 2] Vida normal. Sin efectos especiales.
+[sinGi/pestaña 2] Recuperación Activa
+[sinGi/pestaña 2] Prioridad a descanso: yoga, saunas, crioterapia. Recuperación de fatiga +#% más rápida. Riesgo de lesión -#%.
+[sinGi/pestaña 2] Vida Social
+[sinGi/pestaña 2] Sales, conoces gente, medios. +Carisma/mes, +Seguidores. Moral alta pero fatiga acumula más rápido.
+[sinGi/pestaña 2] Modo Monje
+[sinGi/pestaña 2] Sin distracciones. Solo gym y cama. Disciplina +, Crecimiento de stats +#%. Moral baja lentamente.
+[sinGi/pestaña 2] DÓNDE VIVES
+[sinGi/pestaña 2] Madrid  ·  España
+[sinGi/pestaña 2] Buenos gimnasios y la familia cerca; Hacienda, también.
+[sinGi/pestaña 2] Impuestos de casa  ·  Vivir: $#/mes
+[sinGi/pestaña 2] MUDARSE
+[sinGi/pestaña 2] Con una pelea firmada no es momento de mudarse.
+[sinGi/pestaña 2] EJECUTAR DÍA DE CAMP
+[sinGi/pestaña 3] Mundial ADKC
+¡Kimono! [sinGi/pestaña 3] Mundial IBJJK sin Kimono
+[sinGi/pestaña 3] MUNDIAL ADKC
+[sinGi/pestaña 3] Grappling  ·  # kg  ·  Mundial
+[sinGi/pestaña 3] Último oro
+[sinGi/pestaña 3] MATEUSZ SZCZECININI
+[sinGi/pestaña 3] Desde #/#
+[sinGi/pestaña 3] Micael Galvan
+[sinGi/pestaña 3] Brasil  ·  # años
+[sinGi/pestaña 3] Magomed Dzharimov
+[sinGi/pestaña 3] Rusia  ·  # años
+[sinGi/pestaña 3] PJ Barco
+[sinGi/pestaña 3] EE.UU.  ·  # años
+[sinGi/pestaña 3] Ethan Crelinson
+[sinGi/pestaña 3] Canadá  ·  # años
+[sinGi/pestaña 3] Oliver Tazay
+[sinGi/pestaña 3] JT Torrent
+[sinGi/pestaña 3] Jacob Borneman
+[sinGi/pestaña 3] TÍTULOS Y MEDALLAS
+[sinGi/pestaña 3] # KG
+[sinGi/pestaña 3] Mundial
+[sinGi/pestaña 3] Mateusz Szczecinini
+[sinGi/pestaña 3] Renato Canora
+[sinGi/pestaña 3] Mundial UWV de Grappling
+[sinGi/pestaña 3] Invitacional del Millón
+[sinGi/pestaña 3] UFA BJJ
+[sinGi/pestaña 3] Andrew Tackent
+[sinGi/pestaña 3] ONI Grappling
+[sinGi/pestaña 3] Dante Leoni
+[sinGi/pestaña 3] Internacional
+[sinGi/pestaña 3] Who Is First
+[sinGi/pestaña 3] Nikolay Vetrila
+[sinGi/pestaña 3] BJJ Starz
+[sinGi/pestaña 3] Reece Mitchell
+[sinGi/pestaña 3] Continental
+[sinGi/pestaña 3] Clasificatorio Continental ADKC
+[sinGi/pestaña 3] Nacional
+[sinGi/pestaña 3] Clasificatorio Nacional ADKC
+[sinGi/pestaña 3] Edu Cano
+[sinGi/pestaña 3] Nacional de Grappling
+[sinGi/pestaña 3] Gonzalo Nieto
+[sinGi/pestaña 3] Local
+[sinGi/pestaña 3] Grappling Factories
+[sinGi/pestaña 3] Marcos González
+[sinGi/pestaña 3] Open Comarcal de Grappling
+[sinGi/pestaña 3] Fer Bermúdez
+¡Kimono! [sinGi/pestaña 3] Superpeleas sin Kimono
+[sinGi/pestaña 3] Rafa López
+[sinGi/pestaña 3] LOS DE ANTES Y LO QUE HA PASADO
+[sinGi/móvil] Juan Prueba  ·  # seguidores
+[sinGi/móvil] SEGUIDORES
+[sinGi/móvil] #
+[sinGi/móvil] Prensa #/#
+[sinGi/móvil] MARCAS
+[sinGi/móvil] # de # contratos
+[sinGi/móvil] PRÓXIMO TORNEO
+[sinGi/móvil] Día #, Mes # / #  ·  en # días
+[sinGi/móvil] MMARC
+[sinGi/móvil] Por qué la pelea de Ilia Topurava importa más de lo que parece
+[sinGi/móvil] # abr #
+[sinGi/móvil] Cada día
+[sinGi/móvil] Mensajes
+[sinGi/móvil] Buzón
+[sinGi/móvil] Agenda
+[sinGi/móvil] Mi vida
+[sinGi/móvil] Agente
+[sinGi/móvil] Esquina
+[sinGi/móvil] Clínica
+[sinGi/móvil] # abr
+[sinGi/móvil] NOTIFICACIONES
+[sinGi/móvil] Sin notificaciones.
+[sinGi/app-mensajes] Buscar
+[sinGi/app-mensajes] Todos
+[sinGi/app-mensajes] Sin leer
+[sinGi/app-mensajes] Grupos
+[sinGi/app-mensajes] Primo Luis
+[sinGi/app-mensajes] ayer
+[sinGi/app-mensajes] Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos?
+[sinGi/app-mensajes] Sara
+[sinGi/app-mensajes] Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato.
+[sinGi/app-mensajes] Papá
+[sinGi/app-mensajes] Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas.
+[sinGi/app-mensajes] Edu
+[sinGi/app-mensajes] ¿Quedamos mañana? Hace mil que no te veo la cara.
+[sinGi/app-mensajes] Mamá
+[sinGi/app-mensajes] ¿Has comido?
+[sinGi/app-mensajes] El vestuario
+[sinGi/app-mensajes] Toni: Cena de equipo el viernes. Sin excusas, que luego nadie viene.
+[sinGi/app-mensajes] Claudia
+[sinGi/app-mensajes] Estoy viendo la serie sin ti. Lo siento, no he podido aguantar.
+[sinGi/app-mensajes] Dani el Toro
+[sinGi/app-mensajes] Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes?
+[sinGi/app-mensajes] Familia
+[sinGi/app-mensajes] Papá: Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades.
+[sinGi/app-mensajes] +# # # #
+[sinGi/app-mensajes] Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo.
+[sinGi/app-mensajes] MENSAJES
+[sinGi/app-buzon] # sin leer
+[sinGi/app-buzon] LEER TODO
+[sinGi/app-buzon] TU MAESTRO
+[sinGi/app-buzon] Se te nota lo que has trabajado: Llaves +#.
+[sinGi/app-buzon] # nov #
+[sinGi/app-buzon] Se te nota lo que has trabajado: Control Suelo +#.
+[sinGi/app-buzon] BUZÓN
+[sinGi/app-agenda] Abril #
+[sinGi/app-agenda] Día # abr
+[sinGi/app-agenda] Nada este día.
+[sinGi/app-agenda] Lo que viene
+[sinGi/app-agenda] ABR
+[sinGi/app-agenda] Torneo: Clasificatorio Nacional ADKC
+[sinGi/app-agenda] DIC
+[sinGi/app-agenda] Cierre de la temporada
+[sinGi/app-agenda] Se cuentan los objetivos
+[sinGi/app-agenda] OBJETIVOS
+[sinGi/app-agenda] Temporada #: # de # cumplidos
+[sinGi/app-agenda] Premio: $# y reputación
+[sinGi/app-agenda] Gana # combates
+[sinGi/app-agenda] Llega a #.# seguidores
+[sinGi/app-agenda] Los que quedan sin cumplir al cerrar el año pesan en la moral.
+[sinGi/app-agenda] AGENDA
+[sinGi/app-mi-vida] Tu gente
+[sinGi/app-mi-vida] Tu tiempo
+[sinGi/app-mi-vida] Tu imagen
+[sinGi/app-mi-vida] Te quedan # tardes sueltas este mes. Una visita se lleva #.
+[sinGi/app-mi-vida] Tu pareja
+[sinGi/app-mi-vida] # años · Lleva una tienda pequeña
+[sinGi/app-mi-vida] Estáis bien
+[sinGi/app-mi-vida] Es de no rendirse
+[sinGi/app-mi-vida] El dinero le da igual
+[sinGi/app-mi-vida] Remedios
+[sinGi/app-mi-vida] Tu madre
+[sinGi/app-mi-vida] # años · Busca trabajo
+[sinGi/app-mi-vida] Os veis menos de lo que deberíais
+[sinGi/app-mi-vida] Te dejó de lado · #
+[sinGi/app-mi-vida] PASAR UNA TARDE
+[sinGi/app-mi-vida] Emilio
+[sinGi/app-mi-vida] Tu padre
+[sinGi/app-mi-vida] # años · Trabaja en la obra
+[sinGi/app-mi-vida] No olvida una
+[sinGi/app-mi-vida] Te echó una mano · #
+[sinGi/app-mi-vida] MI VIDA
+[sinGi/app-agente] REPRESENTANTE
+[sinGi/app-agente] Sin representante: llevas tu carrera tú solo. Los agentes llaman cuando tu nombre tira: ganando y con público.
+[sinGi/app-agente] AGENTE
+[sinGi/app-esquina] EQUIPO DE ESQUINA
+[sinGi/app-esquina] Tu Hermano (Amateur)
+[sinGi/app-esquina] Grita mucho, ayuda poco. Gratis.
+[sinGi/app-esquina] Cutman Local
+[sinGi/app-esquina] Sabe cerrar cortes y poner hielo.
+[sinGi/app-esquina] $#/pelea
+[sinGi/app-esquina] Coach de Élite
+[sinGi/app-esquina] Lectura táctica perfecta y masajes recuperadores.
+[sinGi/app-esquina] Esquina Legendaria
+[sinGi/app-esquina] El mejor equipo del mundo. Te curan como por arte de magia.
+[sinGi/app-esquina] $#K/pelea
+[sinGi/app-esquina] Tu esquina curará vida y estamina entre rounds durante la pelea.
+[sinGi/app-esquina] ESQUINA
+[sinGi/app-clinica] LA CABEZA
+[sinGi/app-clinica] Tranquilo. Sin nada en la cabeza que le frene.
+[sinGi/app-clinica] SESIÓN CON EL PSICÓLOGO ($#)
+[sinGi/app-clinica] LA COMISIÓN
+[sinGi/app-clinica] Sin suspensiones: puedes pelear.
+[sinGi/app-clinica] TU SERVICIO MÉDICO
+[sinGi/app-clinica] Sin servicio médico: la edad y los golpes hacen su trabajo enteros.
+[sinGi/app-clinica] Necesita # meses contigo para rendir entero. Cambiar de servicio pierde la mitad de lo hecho.
+[sinGi/app-clinica] Fisio de confianza
+[sinGi/app-clinica] Un fisioterapeuta que te conoce: descargas después de cada sesión y revisiones.
+[sinGi/app-clinica] $#/MES
+[sinGi/app-clinica] Equipo médico propio
+[sinGi/app-clinica] Médico deportivo, fisio y preparador de prevención: cuello, articulaciones y pruebas cada mes.
+[sinGi/app-clinica] Centro de alto rendimiento
+[sinGi/app-clinica] Lo de las estrellas: tu propio centro, con médicos, fisios, nutrición y seguimiento diario.
+[sinGi/app-clinica] $#.#K/MES
+[sinGi/app-clinica] CLÍNICA
+[sinGi/app-prensa] Portada
+[sinGi/app-prensa] Tu carrera
+[sinGi/app-prensa] El mundo
+[sinGi/app-prensa] A fondo
+[sinGi/app-prensa] Tu reputación en prensa
+[sinGi/app-prensa] Desconocido: los medios no te han descubierto aún.
+[sinGi/app-prensa] OPINIÓN
+[sinGi/app-prensa] Lo dije en el canal y lo repito aquí: lo de Ilia Topurava hay que verlo con calma.
+[sinGi/app-prensa] ·  Hoy
+[sinGi/app-prensa] Lo último
+[sinGi/app-prensa] FUERA DE FOCO
+[sinGi/app-prensa] Los jueces podrán puntuar desde casa por videollamada a partir del mes que viene. (Feliz # de abril)
+[sinGi/app-prensa] Las felicitaciones llevan horas llegando.
+[sinGi/app-prensa] Cesar Alonso Fight
+[sinGi/app-prensa] PRENSA
+[sinGi/app-redes] seguidores
+[sinGi/app-redes] Juan Prueba
+[sinGi/app-redes] @juanprueba
+[sinGi/app-redes] LA AFICIÓN
+[sinGi/app-redes] Quién te sigue, las peñas y lo que se dice
+[sinGi/app-redes] vs Edu Cano
+[sinGi/app-redes] TRASH TALK
+[sinGi/app-redes] RESPETAR
+[sinGi/app-redes] HABLAN DE TI
+[sinGi/app-redes] El_doberdan
+[sinGi/app-redes] @eldoberdanMMA
+[sinGi/app-redes] · ahora
+[sinGi/app-redes] La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+¡MMA! [sinGi/app-redes] Gonzalo Campos MMA
+[sinGi/app-redes] @campos_gon
+[sinGi/app-redes] Mañana publico la entrevista con Juan Prueba. Habla de Clasificatorio Nacional ADKC y no se deja nada dentro.
+[sinGi/app-redes] #.#K
+[sinGi/app-redes] REDES
+[sinGi/app-marcas] PATROCINADORES
+[sinGi/app-marcas] Tu valor para las marcas
+[sinGi/app-marcas] tirón
+[sinGi/app-marcas] prensa
+[sinGi/app-marcas] Hueco #
+[sinGi/app-marcas] Las marcas llegan con victorias, seguidores y tirón.
+[sinGi/app-banco] Cuenta Pro
+[sinGi/app-banco] Saldo disponible
+[sinGi/app-banco] •••• #
+[sinGi/app-banco] Entra
+[sinGi/app-banco] Sale
+[sinGi/app-banco] -$#
+[sinGi/app-banco] Balance
+[sinGi/app-banco] TU BOLSILLO
+[sinGi/app-banco] Cómo vives, lo que debes y en qué estás metido
+[sinGi/app-banco] Cada mes
+[sinGi/app-banco] Patrocinios
+[sinGi/app-banco] +$#
+[sinGi/app-banco] Gimnasio
+[sinGi/app-banco] Coste de vida
+[sinGi/app-banco] Balance mensual
+[sinGi/app-banco] Movimientos de #
+[sinGi/app-banco] Entra $#
+[sinGi/app-banco] Sale $#
+[sinGi/app-banco] Eventos
+[sinGi/app-banco] Clases en el gimnasio
+[sinGi/app-banco] BANCO
+[sinGi/app-imagen] TU CANCIÓN DE ENTRADA
+[sinGi/app-imagen] ÉPICA
+[sinGi/app-imagen] Banda sonora de película: el público se viene arriba.
+[sinGi/app-imagen] RAP
+[sinGi/app-imagen] Con carisma, conecta con la gente joven.
+[sinGi/app-imagen] FLAMENCO
+[sinGi/app-imagen] En casa (España), el pabellón se cae.
+[sinGi/app-imagen] ROCK · AHORA
+[sinGi/app-imagen] Clásica: suma algo, siempre.
+[sinGi/app-imagen] SIN MÚSICA
+[sinGi/app-imagen] Sale concentrado, sin teatro: menos nervios, menos tirón.
+[sinGi/app-imagen] FUERA DEL GIMNASIO
+[sinGi/app-imagen] Encuentro con aficionados
+[sinGi/app-imagen] Una tarde de fotos y firmas: seguidores y tirón. Cansa un poco.
+[sinGi/app-imagen] HACERLO
+[sinGi/app-imagen] Aparición pagada
+[sinGi/app-imagen] Una firma o un evento de marca: $#.
+[sinGi/app-imagen] En las dos últimas semanas antes de una pelea, el campamento es sagrado.
+[sinGi/app-imagen] IMAGEN
+[sinGi/app-negocios] ACADEMIA
+[sinGi/app-negocios] Sin academia. Abre una y cobra cada mes dando clases.
+[sinGi/app-negocios] Nivel #
+[sinGi/app-negocios] al mes
+[sinGi/app-negocios] $#.#K
+[sinGi/app-negocios] Cuesta $#.#K
+[sinGi/app-negocios] Te faltan $#.#K
+[sinGi/app-negocios] ABRIR ACADEMIA
+[sinGi/app-negocios] MARCA PERSONAL
+[sinGi/app-negocios] Registra tu marca personal. Aumenta carisma y atrae mejores patrocinadores.
+[sinGi/app-negocios] REGISTRAR MARCA
+[sinGi/app-negocios] NEGOCIOS
+[sinGi/app-patrimonio] LO QUE VALES
+[sinGi/app-patrimonio] Dinero, tu casa a precio de venta y lo invertido.
+[sinGi/app-patrimonio] TU CASA
+[sinGi/app-patrimonio] Piso de alquiler
+[sinGi/app-patrimonio] Pagas alquiler: el coste de vida, entero.
+[sinGi/app-patrimonio] Piso en propiedad
+[sinGi/app-patrimonio] Sin alquiler: el coste de vida baja un #%. Descansas algo mejor. $# al mes.
+[sinGi/app-patrimonio] Casa con jardín
+[sinGi/app-patrimonio] Descansas mejor y en casa se respira: la carrera pesa menos. $# al mes.
+[sinGi/app-patrimonio] Casa con gimnasio
+[sinGi/app-patrimonio] Recuperas mucho mejor y tu familia te tiene más cerca. $# al mes.
+[sinGi/app-patrimonio] Mansión
+[sinGi/app-patrimonio] La mejor recuperación, y la casa que sale en las revistas: seguidores cada mes. $# al mes.
+[sinGi/app-patrimonio] $#.#M
+[sinGi/app-patrimonio] PATRIMONIO
+¡jaula! [sinGi/app-deportes] Fuera de la jaula también se pelea
+[sinGi/app-deportes] OTROS DEPORTES
+[sinGi/app-deportes] Lo tuyo
+[sinGi/app-deportes] Dónde competir
+[sinGi/app-deportes] LO PRÓXIMO
+[sinGi/app-deportes] Faltan # días.
+[sinGi/app-deportes] VIVES DE ESTO
+[sinGi/app-deportes] Clases en el gimnasio: $# al mes.
+[sinGi/app-deportes] El siguiente paso
+[sinGi/app-deportes] Un podio en los dos últimos años: Nacional de Grappling
+[sinGi/app-deportes] EN TU MISMA ACADEMIA
+[sinGi/app-deportes] Se entrena con la misma gente y a la misma hora. Puedes competir en todas a la vez.
+¡kimono! [sinGi/app-deportes] Con kimono
+[sinGi/app-deportes] El de siempre. Agarres en la tela, puntos y sumisiones.
+[sinGi/app-deportes] COMPETIR
+[sinGi/app-deportes] QUE SEA LO TUYO
+[sinGi/app-deportes] Primero, lo que tienes firmado.
+[sinGi/app-deportes] Solo sumisión
+[sinGi/app-deportes] Sin puntos: o rindes al otro, o no has ganado.
+[sinGi/app-deportes] Combat jiu-jitsu
+[sinGi/app-deportes] En el suelo se pega con la mano abierta.
+[sinGi/app-deportes] DEPORTES
+[sinGi/app-tubo] Tubo
+[sinGi/app-tubo] Todo
+[sinGi/app-tubo] Sobre ti
+[sinGi/app-tubo] Tendencias
+[sinGi/app-tubo] EXPLICADO
+[sinGi/app-tubo] #:#
+[sinGi/app-tubo] PREVIA Ramazan Sultanbetov vs Shamil Gasanbek ONI en español - ANÁLISIS y CLAVES
+¡MMA! [sinGi/app-tubo] Gonzalo Campos MMA · # visualizaciones · hace un momento
+[sinGi/app-tubo] DORMIR
+[sinGi/app-tubo] Park Si-woods no se levantó: Alfie Davison es una bestia
+¡MMA! [sinGi/app-tubo] MMA con Diego Ortiz · # visualizaciones · hace # día
+[sinGi/app-tubo] HABLEMOS
+[sinGi/app-tubo] CLARO
+[sinGi/app-tubo] Alexander Shablin: así se construye un campeón
+[sinGi/app-tubo] eldoberdanMMA · #,# K visualizaciones · hace # días
+[sinGi/app-cartas] Mis cartas
+[sinGi/app-cartas] Directo
+[sinGi/app-cartas] Completar
+[sinGi/app-cartas] Todas
+[sinGi/app-cartas] Tuyas
+[sinGi/app-cartas] Rivales
+[sinGi/app-cartas] Series
+[sinGi/app-cartas] Aún no hay ninguna. Se ganan peleando: el debut, el primer nocaut, los rivales grandes.
+[sinGi/app-cartas] CARTAS
+[sinGi/app-guia] Has leído # de # capítulos
+[sinGi/app-guia] LA GUÍA
+¡reja! [sinGi/app-guia] Buscar: ippon, permiso, reja
+[sinGi/app-guia] Capítulos
+[sinGi/app-guia] Deportes
+[sinGi/app-guia] Manual
+[sinGi/app-guia] NUEVO PARA TI
+¡kimono! [sinGi/app-guia] Sin kimono y sin golpes. La primera mitad no hay puntos: solo vale rendir al otro. Después puntúan el control y la espalda.
+[sinGi/app-guia] EL DEBUT PROFESIONAL
+[sinGi/app-guia] La primera pelea en la que se cobra y que se queda para siempre en tu récord.
+[sinGi/app-guia] HACER DOS COSAS A LA VEZ
+[sinGi/app-guia] Vivir de un deporte y dedicarle horas a otro.
+[sinGi/app-guia] MODALIDADES DEL MISMO DEPORTE
+¡kimono! [sinGi/app-guia] Hay deportes que son varios: jiu-jitsu con kimono o sin él, lucha libre o grecorromana, boxeo profesional o amateur.
+[sinGi/app-logros] TUS LOGROS
+[sinGi/app-logros] # / # desbloqueados
+[sinGi/app-logros] # / # secretos
+[sinGi/app-logros] El estreno
+[sinGi/app-logros] Tu primera victoria en este deporte.
+[sinGi/app-logros] La palmada
+[sinGi/app-logros] Gana rindiendo al rival.
+[sinGi/app-logros] En racha
+[sinGi/app-logros] # victorias seguidas en este deporte.
+[sinGi/app-logros] Imparable
+[sinGi/app-logros] Al podio
+[sinGi/app-logros] Tu primera medalla o título.
+[sinGi/app-logros] El primer oro
+[sinGi/app-logros] Queda campeón por primera vez.
+[sinGi/app-logros] Veterano
+[sinGi/app-logros] # combates en este deporte.
+[sinGi/app-logros] Rematador
+[sinGi/app-logros] # victorias antes del final.
+[sinGi/app-logros] LOGROS
+[sinGi/app-vitrina] Lo que ya no te quita nadie
+[sinGi/app-vitrina] La pared
+[sinGi/app-vitrina] Honores
+[sinGi/app-vitrina] Lo que eres
+[sinGi/app-vitrina] La pared está vacía. El primer clavo se pone solo, el día que toque.
+[sinGi/app-vitrina] VITRINA
+[sinGi/app-archivo] PALMARÉS
+[sinGi/app-archivo] Los premios de la gala de fin de año aparecerán aquí.
+[sinGi/app-archivo] CARA A CARA
+[sinGi/app-archivo] Aquí estarán los nombres con los que tienes historia.
+[sinGi/app-archivo] RETIRADOS
+[sinGi/app-archivo] Vener Galilov
+[sinGi/app-archivo] Absolute Championship League  ·  # años  ·  #
+[sinGi/app-archivo] #-#-#
+[sinGi/app-archivo] Paulo Ricardo Rodriguez
+[sinGi/app-archivo] Shoto Brasil  ·  # años  ·  #
+[sinGi/app-archivo] Anthony Birchan
+[sinGi/app-archivo] Combate Continental  ·  # años  ·  #
+[sinGi/app-archivo] Dan Hooke
+[sinGi/app-archivo] Ultimate Fighting Association  ·  # años  ·  #
+[sinGi/app-archivo] Shinya Aokira
+[sinGi/app-archivo] Rizen FF  ·  # años  ·  #
+[sinGi/app-archivo] Satoru Kitaoki
+[sinGi/app-archivo] DEPTH FC  ·  # años  ·  #
+[sinGi/app-archivo] Shinichi Tairov
+[sinGi/app-archivo] Pankration Pro  ·  # años  ·  #
+[sinGi/app-archivo] ARCHIVO
+ APPS sinGi: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}
+[sinGi/retirada] Ver y consultar
+[sinGi/retirada] Cartas
+[sinGi/retirada] Guía
+[sinGi/retirada] Logros
+[sinGi/retirada] Vitrina
+[sinGi/retirada] Archivo
+[libre/pestaña 0] LUCHA LIBRE
+[libre/pestaña 0] Lucha libre olímpica  ·  # kg
+[libre/pestaña 0] NACIONAL DE LUCHA LIBRE
+[libre/pestaña 0] Faltan # meses y # días  ·  Día #, Mes # / #
+[libre/pestaña 0] Lucha libre olímpica, # kg
+[libre/pestaña 0] El último oro, Alberto Gallego.
+[libre/pestaña 0] Derribos + Sprawl
+[libre/pestaña 0] llegarías a punto (#%)
+[libre/pestaña 0] Métete entre los # primeros de tu categoría
+[libre/pestaña 0] sin clasificar
+[libre/pestaña 1] Lucha libre olímpica
+[libre/pestaña 1] SPRAWL
+[libre/pestaña 1] CARDIO
+[libre/pestaña 1] POTENCIA
+[libre/pestaña 1] Aprendes a buen ritmo.
+[libre/pestaña 1] TÉCNICA
+[libre/pestaña 1] Bronce  ·  Nacional de Lucha Libre  ·  mar #
+[libre/pestaña 1] Sin pareja. Toda tu vida es competir.
+[libre/pestaña 1] Alberto Gallego
+[libre/pestaña 1] Nacional de Lucha Libre  ·  #/#
+[libre/pestaña 1] Semifinal
+[libre/pestaña 1] Borja González
+[libre/pestaña 1] Cuartos
+[libre/pestaña 1] Lucha libre olímpica #-#
+[libre/pestaña 2] LUCHA LIBRE OLÍMPICA
+[libre/pestaña 2] Lo que más cuenta aquí: derribos, sprawl, control suelo. Va marcado abajo.
+¡Clinch! [libre/pestaña 2] Clinch
+¡Clinch! [libre/pestaña 2] Def. Clinch
+[libre/pestaña 2] Javier Mendez
+[libre/pestaña 2] El dinero le tira
+[libre/pestaña 2] Gia Podoshvili
+[libre/pestaña 2] Deja las cosas a medias · Quiere abrir su propio gimnasio
+[libre/pestaña 2] Adrian Prisceahu
+[libre/pestaña 2] Se piensa mucho las cosas · Quiere un sueldo todos los meses
+[libre/pestaña 2] #-#-#  ·  AFL  ·  ##
+[libre/pestaña 3] Mundial UWV de Lucha Libre
+[libre/pestaña 3] MUNDIAL UWV DE LUCHA LIBRE
+[libre/pestaña 3] Lucha libre olímpica  ·  # kg  ·  Mundial
+[libre/pestaña 3] ERNAZAR AKMATALAEV
+[libre/pestaña 3] Yoshinosuke Aoyani
+[libre/pestaña 3] Japón  ·  # años
+[libre/pestaña 3] Nurkozha Kaipatov
+[libre/pestaña 3] Kazajistán  ·  # años
+[libre/pestaña 3] Zain Rethernard
+[libre/pestaña 3] PJ Dukuev
+[libre/pestaña 3] Sina Khaliev
+[libre/pestaña 3] Irán  ·  # años
+[libre/pestaña 3] Alec Pantoja
+[libre/pestaña 3] Arman Andreasan
+[libre/pestaña 3] Armenia  ·  # años
+[libre/pestaña 3] España  ·  # años
+[libre/pestaña 3] Ernazar Akmatalaev
+[libre/pestaña 3] Copa del Mundo UWV de Lucha Libre
+[libre/pestaña 3] Continental UWV de Lucha Libre
+[libre/pestaña 3] Yusuf Şahin
+[libre/pestaña 3] Real Freestyle League
+[libre/pestaña 3] Siavash Moradi
+[libre/pestaña 3] UWV Ranking Series
+[libre/pestaña 3] Bilal Al-Dosari
+[libre/pestaña 3] Memorial Yarigan
+[libre/pestaña 3] Nacional de Lucha Libre
+[libre/pestaña 3] Torneo de las Comarcas
+[libre/pestaña 3] Cristian Otero
+[libre/pestaña 3] Open Comarcal de Lucha Libre
+[libre/móvil] Por qué la pelea de Benoit Saint Ourens importa más de lo que parece
+[libre/app-mensajes] Chema
+[libre/app-mensajes] Barbacoa el domingo en el campo. Tú pones el hielo y nada más.
+[libre/app-mensajes] Tu entrenador
+[libre/app-mensajes] Repasamos el plan una vez más el jueves y ya no se toca.
+[libre/app-mensajes] Kike: Última semana. Ya está todo hecho. A disfrutar.
+[libre/app-mensajes] Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras.
+[libre/app-mensajes] He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta?
+[libre/app-mensajes] Papá: Felicidades, crack. Los bollos, el lunes.
+[libre/app-mensajes] Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar.
+[libre/app-mensajes] Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío.
+[libre/app-buzon] TU ENTRENADOR
+[libre/app-buzon] # mar #
+[libre/app-buzon] Deberes hechos (lo que falló): la lección se queda. Sprawl y Derribos +#.
+[libre/app-buzon] # ago #
+[libre/app-buzon] ADRIAN PRISCEAHU
+[libre/app-buzon] # jun #
+[libre/app-buzon] He cogido un turno en un almacén. Medio año sin aparecer por allí, hasta que pague lo que debo.
+[libre/app-agenda] NOV
+[libre/app-agenda] Último pago
+[libre/app-agenda] Un sueldo para tus padres
+[libre/app-agenda] Torneo: Nacional de Lucha Libre
+[libre/app-agenda] JUN
+[libre/app-agenda] Acaba el contrato con Combat Energy
+[libre/app-mi-vida] # años · Trabaja en una oficina
+[libre/app-mi-vida] Domingo
+[libre/app-mi-vida] Tu hermano
+[libre/app-mi-vida] # años · Conduce un taxi
+[libre/app-mi-vida] Habla antes de pensar
+[libre/app-mi-vida] Da lo que no tiene
+[libre/app-mi-vida] Te mostró respeto · #
+[libre/app-prensa] Lo dije en el canal y lo repito aquí: lo de Benoit Saint Ourens hay que verlo con calma.
+[libre/app-prensa] El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Feliz # de abril)
+[libre/app-prensa] Un buen día también es noticia.
+¡MMA! [libre/app-prensa] Doberdan MMA
+[libre/app-redes] vs Alberto Gallego
+[libre/app-redes] Alexandre Zurawski
+[libre/app-redes] @eldiammante
+[libre/app-redes] Juan Prueba en Nacional de Lucha Libre. Lo tengo apuntado en la nevera.
+[libre/app-marcas] INGRESOS AL MES
+[libre/app-marcas] HUECOS
+[libre/app-marcas] Combat Energy
+[libre/app-marcas] Quedan # mes(es)  ·  # año(s)
+[libre/app-marcas] AL MES
+[libre/app-marcas] # publicaciones al mes en tus redes
+[libre/app-marcas] RESCINDIR
+[libre/app-banco] Bolsas
+[libre/app-banco] Otros deportes
+[libre/app-banco] Médico
+[libre/app-deportes] Puedes apuntarte ya.
+[libre/app-deportes] Grecorromana
+[libre/app-deportes] Solo de cintura para arriba. También va a Los Juegos.
+[libre/app-tubo] LAS CLAVES
+[libre/app-tubo] Claves de la pelea de Arman Tsaturyan VS Ilia Topurava | PREVIA en español
+[libre/app-tubo] TOP
+[libre/app-tubo] # Veces que el Trash Talk Salió MAL
+[libre/app-tubo] MMARC · # K visualizaciones · hace # días
+[libre/app-tubo] VIO
+[libre/app-tubo] ANÁLISIS Mauricio Rufino Vs Manuel Torreblanca
+¡MMA! [libre/app-tubo] MMA con Diego Ortiz · #,# K visualizaciones · hace # días
+[libre/app-guia] Gana quien pone la espalda del otro en el tapiz. Si no, a los puntos: con diez de ventaja se acaba. Las piernas valen.
+[libre/app-logros] Espalda en el tapiz
+[libre/app-logros] Gana por tocado.
+[libre/app-vitrina] Una pieza en la pared.
+[libre/app-archivo] Jung Han-woods
+[libre/app-archivo] Blackout Combat  ·  # años  ·  #
+[libre/app-archivo] Adriano Martinelli
+[libre/app-archivo] AMK Fight Nights  ·  # años  ·  #
+[libre/app-archivo] Koshi Matsuto
+[libre/app-archivo] Yusuke Yachida
+[libre/app-archivo] Victor Martines
+[libre/app-archivo] M-# Global  ·  # años  ·  #
+ APPS libre: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}
+[greco/pestaña 0] GRECO
+[greco/pestaña 0] Lucha grecorromana  ·  # kg
+[greco/pestaña 0] NACIONAL DE GRECORROMANA
+[greco/pestaña 0] Lucha grecorromana, # kg
+[greco/pestaña 0] El último oro, Sandro Aguilar.
+¡Clinch! [greco/pestaña 0] Clinch + Def. Clinch
+¡Clinch! [greco/pestaña 0] Deberes: Clinch o Control Suelo (#/#)
+[greco/pestaña 1] Lucha grecorromana
+¡CLINCH! [greco/pestaña 1] CLINCH
+¡CLINCH! [greco/pestaña 1] DEF. CLINCH
+[greco/pestaña 1] No es lo tuyo. Se puede llegar igual, pero más tarde.
+[greco/pestaña 1] Conoces a tu hermano Quique
+[greco/pestaña 1] Isi Diez
+[greco/pestaña 1] Nacional de Grecorromana  ·  #/#
+[greco/pestaña 1] Sandro Aguilar
+[greco/pestaña 1] Sito Soto
+[greco/pestaña 1] Torneo de los Clubes  ·  #/#
+[greco/pestaña 1] Lucha grecorromana #-#
+[greco/pestaña 2] LUCHA GRECORROMANA
+¡clinch! [greco/pestaña 2] Lo que más cuenta aquí: clinch, def. clinch, control suelo. Va marcado abajo.
+[greco/pestaña 2] MÁX
+[greco/pestaña 2] Michel Martos
+[greco/pestaña 2] No olvida una · Quiere abrir su propio gimnasio
+[greco/pestaña 2] #-#-#  ·  WOW
+[greco/pestaña 3] Mundial UWV de Grecorromana
+[greco/pestaña 3] MUNDIAL UWV DE GRECORROMANA
+[greco/pestaña 3] Lucha grecorromana  ·  # kg  ·  Mundial
+[greco/pestaña 3] Entre todos los de tu categoría, el #.
+[greco/pestaña 3] ULVU GANIEV
+[greco/pestaña 3] Iurii Loman
+[greco/pestaña 3] Georgia  ·  # años
+[greco/pestaña 3] Danial Sohrami
+[greco/pestaña 3] Ibrahim Ghanemer
+[greco/pestaña 3] Francia  ·  # años
+[greco/pestaña 3] Ali Arsallen
+[greco/pestaña 3] Serbia  ·  # años
+[greco/pestaña 3] Robert Fritschi
+[greco/pestaña 3] Hungría  ·  # años
+[greco/pestaña 3] Krisztian Vancora
+[greco/pestaña 3] Abdullo Aliyev
+[greco/pestaña 3] Uzbekistán  ·  # años
+[greco/pestaña 3] Ulvu Ganiev
+[greco/pestaña 3] Copa del Mundo UWV de Grecorromana
+[greco/pestaña 3] Continental UWV de Grecorromana
+[greco/pestaña 3] Kristupas Sleira
+[greco/pestaña 3] UWV Greco Series
+[greco/pestaña 3] Benjamin Pease
+[greco/pestaña 3] Memorial Polyan
+[greco/pestaña 3] Nacional de Grecorromana
+[greco/pestaña 3] Torneo de los Clubes
+[greco/pestaña 3] Moi Cano
+[greco/pestaña 3] Open Comarcal de Grecorromana
+[greco/móvil] Juan Prueba  ·  #,#K seguidores
+[greco/móvil] #,#K
+[greco/app-mensajes] Nada de leer lo que dicen en las redes esta semana. Nada.
+[greco/app-mensajes] Iván: Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí.
+[greco/app-mensajes] Te he dejado un táper de lentejas en la nevera. No digas que no.
+[greco/app-mensajes] Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión.
+[greco/app-mensajes] Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso.
+[greco/app-mensajes] Han sacado tu foto en el periódico del pueblo. La he comprado tres veces.
+[greco/app-mensajes] Papá: ¡Felicidades, máquina!
+[greco/app-mensajes] Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro.
+[greco/app-buzon] JEAN PIERRE RAMON
+¡Clinch! [greco/app-buzon] Se te nota lo que has trabajado: Def. Clinch +#.
+[greco/app-buzon] # dic #
+¡Clinch! [greco/app-buzon] Deberes hechos (lo que falló): la lección se queda. Derribos y Clinch +#.
+[greco/app-buzon] # oct #
+[greco/app-buzon] Deberes hechos (lo que falló): la lección se queda. Derribos y Control Suelo +#.
+¡Clinch! [greco/app-buzon] Se te nota lo que has trabajado: Clinch +#.
+[greco/app-agenda] Torneo: Nacional de Grecorromana
+[greco/app-agenda] SEP
+[greco/app-agenda] Acaba el contrato con Gafas Deportivas Kobra
+[greco/app-mi-vida] # años · Lleva un gimnasio de barrio
+[greco/app-mi-vida] Os habéis distanciado
+[greco/app-mi-vida] Le cuesta pedir perdón
+[greco/app-prensa] Hay peleas que se olvidan al día siguiente y peleas que te obligan a escribir. La de Ilia Topurava es de las segundas.
+[greco/app-prensa] ·  # mar #
+¡MMA! [greco/app-prensa] MMA con Diego Ortiz
+[greco/app-redes] vs Sandro Aguilar
+[greco/app-redes] Este año voy a ver a Juan Prueba en Nacional de Grecorromana. Ya tengo el billete.
+[greco/app-redes] Juan Prueba en Nacional de Grecorromana. Lo tengo apuntado en la nevera.
+[greco/app-marcas] Gafas Deportivas Kobra
+[greco/app-marcas] Prima de $# por cada victoria
+[greco/app-deportes] Libre olímpica
+[greco/app-deportes] Se cogen las piernas. La de Los Juegos.
+[greco/app-tubo] NUESTRA OPINIÓN
+[greco/app-tubo] EN DIRECTO
+[greco/app-tubo] EVENTAZO EN DIRECTO ✅ #ACL Sidney Outland VS Pavel Gordenev
+[greco/app-tubo] UFACombis · EN DIRECTO · hace un momento
+[greco/app-tubo] NADIE
+[greco/app-tubo] PUEDE
+[greco/app-tubo] Lo que Sidney Outland dijo después de ganar a Pavel Gordenev
+[greco/app-tubo] Plátano · # visualizaciones · hace un momento
+[greco/app-tubo] Las # Mejores Trilogías en la Historia de la UFA
+[greco/app-tubo] MMARC · # K visualizaciones · hace # día
+[greco/app-guia] Lucha de cintura para arriba: las piernas no se tocan. Con ocho de ventaja se acaba. Quien no ataca, al suelo.
+[greco/app-archivo] Isao Kobata
+[greco/app-archivo] Roberto Satoshi de Sousa
+[greco/app-archivo] Bruno Cannetali
+ APPS greco: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}

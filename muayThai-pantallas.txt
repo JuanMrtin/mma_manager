@@ -1,0 +1,818 @@
+[muayThai/pestaña 0] MUAY THAI
+[muayThai/pestaña 0] Día #, Mes # / #
+[muayThai/pestaña 0] $#
+[muayThai/pestaña 0] JUAN PRUEBA
+[muayThai/pestaña 0] Muay thai  ·  #,# kg
+[muayThai/pestaña 0] #-#-#
+[muayThai/pestaña 0] FATIGA
+[muayThai/pestaña 0] #%
+[muayThai/pestaña 0] MORAL
+[muayThai/pestaña 0] #
+[muayThai/pestaña 0] COPA DEL TEMPLO  ·  MUAY THAI, A # ASALTOS
+[muayThai/pestaña 0] PREPELEA
+[muayThai/pestaña 0] JUAN
+[muayThai/pestaña 0] PRUEBA
+[muayThai/pestaña 0] ESP  #-#-#
+[muayThai/pestaña 0] FRAN
+[muayThai/pestaña 0] DIEZ
+[muayThai/pestaña 0] Faltan # días  ·  Día #, Mes # / #
+[muayThai/pestaña 0] CAMPAMENTO PARA LA PELEA
+[muayThai/pestaña 0] Patadas + Clinch
+[muayThai/pestaña 0] Pesas #,# kg. Llegarás a la semana de pelea con #,# kg: #,#% de agua que sacar.
+[muayThai/pestaña 0] Centro de prepelea
+[muayThai/pestaña 0] llegarías a punto (#%)
+[muayThai/pestaña 0] AVANZAR # DÍAS
+[muayThai/pestaña 0] JUGAR LA SESIÓN
+[muayThai/pestaña 0] SALTAR AL DÍA
+[muayThai/pestaña 0] DESCANSAR
+[muayThai/pestaña 0] Objetivos de # · #/#
+[muayThai/pestaña 0] Métete entre los # primeros de tu categoría
+[muayThai/pestaña 0] sin clasificar
+[muayThai/pestaña 0] INICIO
+[muayThai/pestaña 0] PELEADOR
+[muayThai/pestaña 0] GIMNASIO
+[muayThai/pestaña 0] RANKING
+[muayThai/pestaña 1] Muay thai
+[muayThai/pestaña 1] #,# kg
+[muayThai/pestaña 1] España
+[muayThai/pestaña 1] # años
+[muayThai/pestaña 1] # cm
+[muayThai/pestaña 1] Alcance # cm
+[muayThai/pestaña 1] Diestro
+[muayThai/pestaña 1] # de diciembre
+[muayThai/pestaña 1] PATADAS
+[muayThai/pestaña 1] CLINCH
+[muayThai/pestaña 1] DEF. CLINCH
+[muayThai/pestaña 1] GANCHOS
+[muayThai/pestaña 1] CRUZADO
+[muayThai/pestaña 1] CARDIO
+[muayThai/pestaña 1] Cabeza: Tranquilo
+[muayThai/pestaña 1] Sin nada en la cabeza que le frene.
+[muayThai/pestaña 1] Te conocen los tuyos
+[muayThai/pestaña 1] No es lo tuyo. Se puede llegar igual, pero más tarde.
+[muayThai/pestaña 1] VICTORIAS
+[muayThai/pestaña 1] DERROTAS
+[muayThai/pestaña 1] EMPATES
+[muayThai/pestaña 1] TÍTULOS
+[muayThai/pestaña 1] LA VITRINA
+[muayThai/pestaña 1] TU VIDA
+[muayThai/pestaña 1] Conociéndoos con Laura
+[muayThai/pestaña 1] Tensión en casa
+[muayThai/pestaña 1] Confianza
+[muayThai/pestaña 1] La tensión sube con los campamentos y el cansancio; baja con los meses tranquilos. Con la casa en calma, la moral se sostiene sola.
+[muayThai/pestaña 1] La confianza se gana despacio y se pierde de golpe.
+[muayThai/pestaña 1] HISTORIAL
+[muayThai/pestaña 1] Fran Diez
+[muayThai/pestaña 1] Copa del Templo  ·  #/#
+[muayThai/pestaña 1] Empate
+[muayThai/pestaña 1] Asalto #
+[muayThai/pestaña 1] Decisión unánime
+[muayThai/pestaña 1] Quique Soto
+[muayThai/pestaña 1] Marcos Pascual
+¡JAULA! [muayThai/pestaña 1] CAMBIAR DE DEPORTE O IR A LA JAULA
+[muayThai/pestaña 1] Muay thai #-#-#
+[muayThai/pestaña 1] MEDIA
+[muayThai/pestaña 1] CENTRO DE DESARROLLO
+[muayThai/pestaña 1] Atributos, evolución y potencial
+[muayThai/pestaña 2] Quedan # días para la pelea
+[muayThai/pestaña 2] CAMPAMENTO
+[muayThai/pestaña 2] Entrenar
+[muayThai/pestaña 2] Sparring
+[muayThai/pestaña 2] Descansar
+[muayThai/pestaña 2] Pareces de aquí de toda la vida
+[muayThai/pestaña 2] Lo que más cuenta aquí: patadas, clinch, def. clinch. Va marcado abajo.
+[muayThai/pestaña 2] QUIÉN TE ENSEÑA
+[muayThai/pestaña 2] Con lo que hay en tu gimnasio
+[muayThai/pestaña 2] Gratis
+[muayThai/pestaña 2] QUÉ ENTRENAR
+[muayThai/pestaña 2] #/#
+[muayThai/pestaña 2] STRIKING — GOLPEO
+[muayThai/pestaña 2] Jab
+[muayThai/pestaña 2] AMATEUR
+[muayThai/pestaña 2] Cruzado
+[muayThai/pestaña 2] REGIONAL
+[muayThai/pestaña 2] Ganchos
+[muayThai/pestaña 2] Patadas
+[muayThai/pestaña 2] NACIONAL
+[muayThai/pestaña 2] Movimiento
+[muayThai/pestaña 2] NOVATO
+[muayThai/pestaña 2] GRAPPLING — LUCHA
+[muayThai/pestaña 2] Clinch
+¡DERRIBO! [muayThai/pestaña 2] DEFENSA — DERRIBO
+[muayThai/pestaña 2] Def. Clinch
+[muayThai/pestaña 2] EQUIPO
+[muayThai/pestaña 2] Gimnasio Local (Tu Barrio)
+[muayThai/pestaña 2] Lo básico para empezar. Sacos viejos, hierros oxidados y muchas ganas.
+[muayThai/pestaña 2] $#/mes
+[muayThai/pestaña 2] LOS GIMNASIOS DEL MUNDO
+[muayThai/pestaña 2] El tuyo: estable
+[muayThai/pestaña 2] Tus compañeros
+[muayThai/pestaña 2] Gia Podoshvili
+[muayThai/pestaña 2] Deja las cosas a medias · Quiere pelear fuera
+[muayThai/pestaña 2] #-#-#  ·  AFL  ·  ##
+[muayThai/pestaña 2] Son tus sparrings gratis en el campamento. Si te ofrecen pelear con uno, puedes decir que no sin castigo.
+[muayThai/pestaña 2] STAFF
+[muayThai/pestaña 2] Sin Staff Adicional
+[muayThai/pestaña 2] Entrenas solo con el gimnasio afiliado.
+[muayThai/pestaña 2] TU GENTE
+[muayThai/pestaña 2] Ramón Cabezas
+[muayThai/pestaña 2] Entrenador principal
+[muayThai/pestaña 2] Lo paga su gimnasio
+[muayThai/pestaña 2] PESO Y CATEGORÍA
+[muayThai/pestaña 2] #,# KG
+[muayThai/pestaña 2] GRASA
+[muayThai/pestaña 2] MÚSCULO
+[muayThai/pestaña 2] LÍMITE
+[muayThai/pestaña 2] Tu peso, los últimos # días.
+[muayThai/pestaña 2] Dieta del campamento
+[muayThai/pestaña 2] Suave
+[muayThai/pestaña 2] Normal
+[muayThai/pestaña 2] Duro
+[muayThai/pestaña 2] Hasta un #% a la semana: lo que planifica cualquier nutricionista.
+[muayThai/pestaña 2] Llegarás a la semana de pelea con #,# kg, lo planeado: #,#% de agua que sacar, corte normal.
+[muayThai/pestaña 2] En peso ligero
+[muayThai/pestaña 2] El día de competir subirías con unos #,# kg; los de esta categoría suben con # a # kg.
+[muayThai/pestaña 2] BAJAR
+[muayThai/pestaña 2] SUBIR
+[muayThai/pestaña 2] PLAN DE DIETA
+[muayThai/pestaña 2] En el campamento manda la dieta del corte; esta vuelve al acabar la pelea.
+[muayThai/pestaña 2] Comes bien y sin pasarte: fuera del campamento te quedas en un #% de grasa. Entrenando ganas algo de músculo.
+[muayThai/pestaña 2] Volumen
+[muayThai/pestaña 2] Comes de más: con pesas ganas músculo (unos #,# kg al mes si eres joven), y también grasa, hasta un #%. Para subir de categoría.
+[muayThai/pestaña 2] Definición
+[muayThai/pestaña 2] Déficit fuera del campamento: bajas al #% de grasa y llegas al campamento con menos que quitar. No ganas músculo.
+[muayThai/pestaña 2] Keto
+[muayThai/pestaña 2] Sin hidratos: bajas al #% de grasa. Ganas menos músculo que con la normal.
+[muayThai/pestaña 2] ESTILO DE VIDA
+[muayThai/pestaña 2] Equilibrado
+[muayThai/pestaña 2] Vida normal. Sin efectos especiales.
+[muayThai/pestaña 2] Recuperación Activa
+[muayThai/pestaña 2] Prioridad a descanso: yoga, saunas, crioterapia. Recuperación de fatiga +#% más rápida. Riesgo de lesión -#%.
+[muayThai/pestaña 2] Vida Social
+[muayThai/pestaña 2] Sales, conoces gente, medios. +Carisma/mes, +Seguidores. Moral alta pero fatiga acumula más rápido.
+[muayThai/pestaña 2] Modo Monje
+[muayThai/pestaña 2] Sin distracciones. Solo gym y cama. Disciplina +, Crecimiento de stats +#%. Moral baja lentamente.
+[muayThai/pestaña 2] DÓNDE VIVES
+[muayThai/pestaña 2] Madrid  ·  España
+[muayThai/pestaña 2] Buenos gimnasios y la familia cerca; Hacienda, también.
+[muayThai/pestaña 2] Impuestos de casa  ·  Vivir: $#/mes
+[muayThai/pestaña 2] MUDARSE
+[muayThai/pestaña 2] Con una pelea firmada no es momento de mudarse.
+[muayThai/pestaña 2] EJECUTAR DÍA DE CAMP
+[muayThai/pestaña 3] ONI Muay Thai
+[muayThai/pestaña 3] Consejo Mundial WMK
+[muayThai/pestaña 3] COPA DEL TEMPLO
+[muayThai/pestaña 3] Muay thai  ·  #,# kg  ·  Nacional
+[muayThai/pestaña 3] Entre todos los de tu categoría, el #.
+[muayThai/pestaña 3] Campeón
+[muayThai/pestaña 3] GERARD SOTO
+[muayThai/pestaña 3] # defensas  ·  Desde #/#
+[muayThai/pestaña 3] España  ·  # años
+[muayThai/pestaña 3] #-#
+[muayThai/pestaña 3] Julen Lara
+[muayThai/pestaña 3] Juan Prueba
+[muayThai/pestaña 3] LOS CINTURONES
+[muayThai/pestaña 3] Mundial
+[muayThai/pestaña 3] Tawanchai Saenchaikel
+[muayThai/pestaña 3] Luke Lessa
+[muayThai/pestaña 3] Mundial WBK de Muay Thai
+[muayThai/pestaña 3] Internacional
+[muayThai/pestaña 3] Estadio Rajadamnok
+[muayThai/pestaña 3] Phayak Jantawong
+[muayThai/pestaña 3] Estadio Lumpinok
+[muayThai/pestaña 3] Sultan Al-Otaibi
+[muayThai/pestaña 3] Thai Fury
+[muayThai/pestaña 3] Chanajon PK Saenchini
+[muayThai/pestaña 3] Estadio Canal #
+[muayThai/pestaña 3] Continental
+[muayThai/pestaña 3] Título Continental WMK
+[muayThai/pestaña 3] Kirill Khomidov
+[muayThai/pestaña 3] Nacional
+[muayThai/pestaña 3] Copa del Templo
+[muayThai/pestaña 3] Gerard Soto
+[muayThai/pestaña 3] Título Nacional de Muay Thai
+[muayThai/pestaña 3] Eloy Campos
+[muayThai/pestaña 3] Local
+[muayThai/pestaña 3] Ocho Armas
+[muayThai/pestaña 3] Fernando Montero
+[muayThai/pestaña 3] LOS DE ANTES Y LO QUE HA PASADO
+[muayThai/móvil] Juan Prueba  ·  #,#K seguidores
+[muayThai/móvil] SEGUIDORES
+[muayThai/móvil] #,#K
+[muayThai/móvil] Prensa #/#
+[muayThai/móvil] MARCAS
+[muayThai/móvil] # de # contratos
+[muayThai/móvil] PRÓXIMA PELEA
+[muayThai/móvil] vs Fran Diez
+[muayThai/móvil] Día #, Mes # / #  ·  en # días
+[muayThai/móvil] MMARC
+[muayThai/móvil] La lección de Alexander Shablin que la PFC no debería olvidar
+[muayThai/móvil] # abr #
+[muayThai/móvil] Cada día
+[muayThai/móvil] Mensajes
+[muayThai/móvil] Buzón
+[muayThai/móvil] Agenda
+[muayThai/móvil] Mi vida
+[muayThai/móvil] Agente
+[muayThai/móvil] Esquina
+[muayThai/móvil] Clínica
+[muayThai/móvil] # abr
+[muayThai/móvil] NOTIFICACIONES
+[muayThai/móvil] Sin notificaciones.
+[muayThai/app-mensajes] Buscar
+[muayThai/app-mensajes] Todos
+[muayThai/app-mensajes] Sin leer
+[muayThai/app-mensajes] Grupos
+[muayThai/app-mensajes] Laura
+[muayThai/app-mensajes] ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí.
+[muayThai/app-mensajes] +# # # #
+[muayThai/app-mensajes] Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta?
+[muayThai/app-mensajes] Tu entrenador
+[muayThai/app-mensajes] Repasamos el plan una vez más el jueves y ya no se toca.
+[muayThai/app-mensajes] El vestuario
+[muayThai/app-mensajes] Gia: Vamos todos a verte. Ya tenemos las entradas.
+[muayThai/app-mensajes] Primo Luis
+[muayThai/app-mensajes] Primo, ¿me puedes conseguir dos entradas para tu próxima pelea? Te las pago, eh.
+[muayThai/app-mensajes] Papá
+[muayThai/app-mensajes] Han sacado tu foto en el periódico del pueblo. La he comprado tres veces.
+[muayThai/app-mensajes] Iván
+[muayThai/app-mensajes] Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento.
+[muayThai/app-mensajes] Mamá
+[muayThai/app-mensajes] He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta?
+[muayThai/app-mensajes] Familia
+[muayThai/app-mensajes] Papá: Un año más viejo y todavía pegas como un crío. Felicidades.
+[muayThai/app-mensajes] Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio?
+[muayThai/app-mensajes] MENSAJES
+[muayThai/app-buzon] # sin leer
+[muayThai/app-buzon] LEER TODO
+[muayThai/app-buzon] # mar #
+[muayThai/app-buzon] Tenemos algo para ti. Lo tienes en Inicio.
+[muayThai/app-buzon] TU MAESTRO
+[muayThai/app-buzon] Se te nota lo que has trabajado: Clinch +#.
+[muayThai/app-buzon] # ene #
+[muayThai/app-buzon] TU ENTRENADOR
+[muayThai/app-buzon] Deberes hechos (lo que falló): la lección se queda. Def. Clinch y Ganchos +#.
+[muayThai/app-buzon] # dic #
+[muayThai/app-buzon] BUZÓN
+[muayThai/app-agenda] Abril #
+[muayThai/app-agenda] Día # abr
+[muayThai/app-agenda] Nada este día.
+[muayThai/app-agenda] Lo que viene
+[muayThai/app-agenda] ABR
+[muayThai/app-agenda] Pesaje
+[muayThai/app-agenda] Pelea vs Fran Diez
+[muayThai/app-agenda] DIC
+[muayThai/app-agenda] Cierre de la temporada
+[muayThai/app-agenda] Se cuentan los objetivos
+[muayThai/app-agenda] FEB
+[muayThai/app-agenda] Acaba el contrato con Snacks ProteinBite
+[muayThai/app-agenda] Último pago
+[muayThai/app-agenda] Un sueldo para tus padres
+[muayThai/app-agenda] AGENDA
+[muayThai/app-mi-vida] Tu gente
+[muayThai/app-mi-vida] Tu tiempo
+[muayThai/app-mi-vida] Tu imagen
+[muayThai/app-mi-vida] Te quedan # tardes sueltas este mes. Una visita se lleva #.
+[muayThai/app-mi-vida] Tu pareja
+[muayThai/app-mi-vida] # años · Trabaja en una cocina
+[muayThai/app-mi-vida] Uña y carne
+[muayThai/app-mi-vida] Habla antes de pensar
+[muayThai/app-mi-vida] Es de no rendirse
+[muayThai/app-mi-vida] Te mostró respeto · #
+[muayThai/app-mi-vida] Remedios
+[muayThai/app-mi-vida] Tu madre
+[muayThai/app-mi-vida] # años · Tiene las manos de un taller
+[muayThai/app-mi-vida] Os veis menos de lo que deberíais
+[muayThai/app-mi-vida] El dinero le da igual
+[muayThai/app-mi-vida] Te dejó de lado · #
+[muayThai/app-mi-vida] PASAR UNA TARDE
+[muayThai/app-mi-vida] Emilio
+[muayThai/app-mi-vida] Tu padre
+[muayThai/app-mi-vida] # años · Lleva un gimnasio de barrio
+[muayThai/app-mi-vida] Estáis bien
+[muayThai/app-mi-vida] No olvida una
+[muayThai/app-mi-vida] Te echó una mano · #
+[muayThai/app-mi-vida] MI VIDA
+[muayThai/app-agente] REPRESENTANTE
+[muayThai/app-agente] Sin representante: llevas tu carrera tú solo. Los agentes llaman cuando tu nombre tira: ganando y con público.
+[muayThai/app-agente] AGENTE
+[muayThai/app-esquina] EQUIPO DE ESQUINA
+[muayThai/app-esquina] Tu Hermano (Amateur)
+[muayThai/app-esquina] Grita mucho, ayuda poco. Gratis.
+[muayThai/app-esquina] Cutman Local
+[muayThai/app-esquina] Sabe cerrar cortes y poner hielo.
+[muayThai/app-esquina] $#/pelea
+[muayThai/app-esquina] Coach de Élite
+[muayThai/app-esquina] Lectura táctica perfecta y masajes recuperadores.
+[muayThai/app-esquina] Esquina Legendaria
+[muayThai/app-esquina] El mejor equipo del mundo. Te curan como por arte de magia.
+[muayThai/app-esquina] $#K/pelea
+[muayThai/app-esquina] Tu esquina curará vida y estamina entre rounds durante la pelea.
+[muayThai/app-esquina] ESQUINA
+[muayThai/app-clinica] LA CABEZA
+[muayThai/app-clinica] Tranquilo. Sin nada en la cabeza que le frene.
+[muayThai/app-clinica] SESIÓN CON EL PSICÓLOGO ($#)
+[muayThai/app-clinica] LA COMISIÓN
+[muayThai/app-clinica] Sin suspensiones: puedes pelear.
+[muayThai/app-clinica] TU SERVICIO MÉDICO
+[muayThai/app-clinica] Sin servicio médico: la edad y los golpes hacen su trabajo enteros.
+[muayThai/app-clinica] Necesita # meses contigo para rendir entero. Cambiar de servicio pierde la mitad de lo hecho.
+[muayThai/app-clinica] Fisio de confianza
+[muayThai/app-clinica] Un fisioterapeuta que te conoce: descargas después de cada sesión y revisiones.
+[muayThai/app-clinica] $#/MES
+[muayThai/app-clinica] Equipo médico propio
+[muayThai/app-clinica] Médico deportivo, fisio y preparador de prevención: cuello, articulaciones y pruebas cada mes.
+[muayThai/app-clinica] Centro de alto rendimiento
+[muayThai/app-clinica] Lo de las estrellas: tu propio centro, con médicos, fisios, nutrición y seguimiento diario.
+[muayThai/app-clinica] $#.#K/MES
+[muayThai/app-clinica] CLÍNICA
+[muayThai/app-prensa] Portada
+[muayThai/app-prensa] Tu carrera
+[muayThai/app-prensa] El mundo
+[muayThai/app-prensa] A fondo
+[muayThai/app-prensa] Tu reputación en prensa
+[muayThai/app-prensa] Desconocido: los medios no te han descubierto aún.
+[muayThai/app-prensa] OPINIÓN
+[muayThai/app-prensa] Por qué la pelea de Ilia Topurava importa más de lo que parece
+[muayThai/app-prensa] Lo dije en el canal y lo repito aquí: lo de Ilia Topurava hay que verlo con calma.
+[muayThai/app-prensa] ·  # mar #
+[muayThai/app-prensa] Lo último
+[muayThai/app-prensa] EN CASA
+[muayThai/app-prensa] La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Feliz # de abril)
+[muayThai/app-prensa] Un buen día también es noticia.
+[muayThai/app-prensa] Cesar Alonso Fight
+[muayThai/app-prensa] ·  Hoy
+[muayThai/app-prensa] PRENSA
+[muayThai/app-redes] seguidores
+[muayThai/app-redes] @juanprueba
+[muayThai/app-redes] LA AFICIÓN
+[muayThai/app-redes] Quién te sigue, las peñas y lo que se dice
+[muayThai/app-redes] TRASH TALK
+[muayThai/app-redes] RESPETAR
+[muayThai/app-redes] HABLAN DE TI
+[muayThai/app-redes] Alexandre Zurawski
+[muayThai/app-redes] @eldiammante
+[muayThai/app-redes] · ahora
+[muayThai/app-redes] Ya tengo la entrada para ver a Juan Prueba contra Fran Diez. Que nadie me diga que no va a ser una guerra.
+[muayThai/app-redes] El_doberdan
+[muayThai/app-redes] @eldoberdanMMA
+[muayThai/app-redes] Pregunta de un oyente: ¿cuánto entrena Juan Prueba al día? Se lo preguntamos. Se rio.
+[muayThai/app-redes] REDES
+[muayThai/app-marcas] PATROCINADORES
+[muayThai/app-marcas] Tu valor para las marcas
+[muayThai/app-marcas] tirón
+[muayThai/app-marcas] prensa
+[muayThai/app-marcas] INGRESOS AL MES
+[muayThai/app-marcas] HUECOS
+[muayThai/app-marcas] Snacks ProteinBite
+[muayThai/app-marcas] Quedan # mes(es)  ·  # año(s)
+[muayThai/app-marcas] AL MES
+[muayThai/app-marcas] Prima de $# por cada victoria
+[muayThai/app-marcas] # publicaciones al mes en tus redes
+[muayThai/app-marcas] RESCINDIR
+[muayThai/app-marcas] Hueco #
+[muayThai/app-marcas] Las marcas llegan con victorias, seguidores y tirón.
+[muayThai/app-banco] Cuenta Pro
+[muayThai/app-banco] Saldo disponible
+[muayThai/app-banco] •••• #
+[muayThai/app-banco] Entra
+[muayThai/app-banco] +$#
+[muayThai/app-banco] Sale
+[muayThai/app-banco] -$#
+[muayThai/app-banco] Balance
+[muayThai/app-banco] TU BOLSILLO
+[muayThai/app-banco] Cómo vives, lo que debes y en qué estás metido
+[muayThai/app-banco] Cada mes
+[muayThai/app-banco] Patrocinios
+[muayThai/app-banco] Gimnasio
+[muayThai/app-banco] Coste de vida
+[muayThai/app-banco] Balance mensual
+[muayThai/app-banco] Movimientos de #
+[muayThai/app-banco] Entra $#
+[muayThai/app-banco] Sale $#
+[muayThai/app-banco] Bolsas
+[muayThai/app-banco] Clases en el gimnasio
+[muayThai/app-banco] Eventos
+[muayThai/app-banco] BANCO
+[muayThai/app-imagen] TU CANCIÓN DE ENTRADA
+[muayThai/app-imagen] ÉPICA
+[muayThai/app-imagen] Banda sonora de película: el público se viene arriba.
+[muayThai/app-imagen] RAP
+[muayThai/app-imagen] Con carisma, conecta con la gente joven.
+[muayThai/app-imagen] FLAMENCO
+[muayThai/app-imagen] En casa (España), el pabellón se cae.
+[muayThai/app-imagen] ROCK · AHORA
+[muayThai/app-imagen] Clásica: suma algo, siempre.
+[muayThai/app-imagen] SIN MÚSICA
+[muayThai/app-imagen] Sale concentrado, sin teatro: menos nervios, menos tirón.
+[muayThai/app-imagen] FUERA DEL GIMNASIO
+[muayThai/app-imagen] Encuentro con aficionados
+[muayThai/app-imagen] Una tarde de fotos y firmas: seguidores y tirón. Cansa un poco.
+[muayThai/app-imagen] HACERLO
+[muayThai/app-imagen] Aparición pagada
+[muayThai/app-imagen] Una firma o un evento de marca: $#.
+[muayThai/app-imagen] En las dos últimas semanas antes de una pelea, el campamento es sagrado.
+[muayThai/app-imagen] IMAGEN
+[muayThai/app-negocios] ACADEMIA
+[muayThai/app-negocios] Sin academia. Abre una y cobra cada mes dando clases.
+[muayThai/app-negocios] Nivel #
+[muayThai/app-negocios] al mes
+[muayThai/app-negocios] $#.#K
+[muayThai/app-negocios] Cuesta $#.#K
+[muayThai/app-negocios] Te faltan $#.#K
+[muayThai/app-negocios] ABRIR ACADEMIA
+[muayThai/app-negocios] MARCA PERSONAL
+[muayThai/app-negocios] Registra tu marca personal. Aumenta carisma y atrae mejores patrocinadores.
+[muayThai/app-negocios] REGISTRAR MARCA
+[muayThai/app-negocios] NEGOCIOS
+[muayThai/app-patrimonio] LO QUE VALES
+[muayThai/app-patrimonio] Dinero, tu casa a precio de venta y lo invertido.
+[muayThai/app-patrimonio] TU CASA
+[muayThai/app-patrimonio] Piso de alquiler
+[muayThai/app-patrimonio] Pagas alquiler: el coste de vida, entero.
+[muayThai/app-patrimonio] Piso en propiedad
+[muayThai/app-patrimonio] Sin alquiler: el coste de vida baja un #%. Descansas algo mejor. $# al mes.
+[muayThai/app-patrimonio] Casa con jardín
+[muayThai/app-patrimonio] Descansas mejor y en casa se respira: la carrera pesa menos. $# al mes.
+[muayThai/app-patrimonio] Casa con gimnasio
+[muayThai/app-patrimonio] Recuperas mucho mejor y tu familia te tiene más cerca. $# al mes.
+[muayThai/app-patrimonio] Mansión
+[muayThai/app-patrimonio] La mejor recuperación, y la casa que sale en las revistas: seguidores cada mes. $# al mes.
+[muayThai/app-patrimonio] $#.#M
+[muayThai/app-patrimonio] PATRIMONIO
+¡jaula! [muayThai/app-deportes] Fuera de la jaula también se pelea
+[muayThai/app-deportes] OTROS DEPORTES
+[muayThai/app-deportes] Lo tuyo
+[muayThai/app-deportes] Dónde competir
+[muayThai/app-deportes] LO PRÓXIMO
+[muayThai/app-deportes] Muay thai, a # asaltos / Contra Fran Diez
+[muayThai/app-deportes] Faltan # días.
+[muayThai/app-deportes] VIVES DE ESTO
+[muayThai/app-deportes] Vives de lo que cobras por combate.
+[muayThai/app-deportes] El siguiente paso
+[muayThai/app-deportes] Ya puedes hablar con ellos.
+[muayThai/app-deportes] EN TU MISMA ACADEMIA
+[muayThai/app-deportes] Se entrena con la misma gente y a la misma hora. Puedes competir en todas a la vez.
+[muayThai/app-deportes] Amateur
+[muayThai/app-deportes] Torneos con protecciones y con la bandera de tu país.
+[muayThai/app-deportes] COMPETIR
+[muayThai/app-deportes] QUE SEA LO TUYO
+[muayThai/app-deportes] Primero, lo que tienes firmado.
+[muayThai/app-deportes] Lethwei
+[muayThai/app-deportes] La versión birmana: sin guantes, y la cabeza también pega.
+[muayThai/app-deportes] DEPORTES
+[muayThai/app-tubo] Tubo
+[muayThai/app-tubo] Todo
+[muayThai/app-tubo] Sobre ti
+[muayThai/app-tubo] Tendencias
+[muayThai/app-tubo] APRENDE
+[muayThai/app-tubo] #:#
+[muayThai/app-tubo] La habilidad gana a la condición física: Agy Sardarin y Ali Abdoullov, analizados
+¡MMA! [muayThai/app-tubo] Gonzalo Campos MMA · # visualizaciones · hace un momento
+[muayThai/app-tubo] IMPOSIBLE
+[muayThai/app-tubo] Agy Sardarin subestimó a Filip Pejak y lo pagó
+¡MMA! [muayThai/app-tubo] MMA SIN LÍMITES · # visualizaciones · hace # día
+[muayThai/app-tubo] ¿QUÉ
+[muayThai/app-tubo] ESTABA
+[muayThai/app-tubo] PENSANDO?
+[muayThai/app-tubo] Las # Rivalidades Más Calientes de la UFA
+[muayThai/app-tubo] MMARC · # K visualizaciones · hace # días
+[muayThai/app-cartas] Mis cartas
+[muayThai/app-cartas] Directo
+[muayThai/app-cartas] Completar
+[muayThai/app-cartas] Todas
+[muayThai/app-cartas] Tuyas
+[muayThai/app-cartas] Rivales
+[muayThai/app-cartas] Series
+[muayThai/app-cartas] Aún no hay ninguna. Se ganan peleando: el debut, el primer nocaut, los rivales grandes.
+[muayThai/app-cartas] CARTAS
+[muayThai/app-guia] Has leído # de # capítulos
+[muayThai/app-guia] LA GUÍA
+¡reja! [muayThai/app-guia] Buscar: ippon, permiso, reja
+[muayThai/app-guia] Capítulos
+[muayThai/app-guia] Deportes
+[muayThai/app-guia] Manual
+[muayThai/app-guia] NUEVO PARA TI
+[muayThai/app-guia] Puños, codos, rodillas y patadas, y el agarre vale. Puntúa más lo que desequilibra. El tercer asalto y el cuarto pesan más que los demás.
+[muayThai/app-guia] EL DEBUT PROFESIONAL
+[muayThai/app-guia] La primera pelea en la que se cobra y que se queda para siempre en tu récord.
+[muayThai/app-guia] CONTRATOS
+[muayThai/app-guia] Cuántas peleas debes, lo que cobras por cada una y lo que no puedes hacer mientras tanto.
+[muayThai/app-guia] NEGOCIAR
+[muayThai/app-guia] La mesa donde se decide todo lo anterior.
+[muayThai/app-logros] TUS LOGROS
+[muayThai/app-logros] # / # desbloqueados
+[muayThai/app-logros] # / # secretos
+[muayThai/app-logros] El estreno
+[muayThai/app-logros] Tu primera victoria en este deporte.
+[muayThai/app-logros] Sin jueces
+[muayThai/app-logros] Gana un combate antes del último gong.
+[muayThai/app-logros] En racha
+[muayThai/app-logros] # victorias seguidas en este deporte.
+[muayThai/app-logros] Imparable
+[muayThai/app-logros] El primer cinturón
+[muayThai/app-logros] Queda campeón por primera vez.
+[muayThai/app-logros] Veterano
+[muayThai/app-logros] # combates en este deporte.
+[muayThai/app-logros] Rematador
+[muayThai/app-logros] # victorias antes del final.
+[muayThai/app-logros] Campeón nacional
+[muayThai/app-logros] Gana un título nacional.
+[muayThai/app-logros] LOGROS
+[muayThai/app-vitrina] Lo que ya no te quita nadie
+[muayThai/app-vitrina] La pared
+[muayThai/app-vitrina] Honores
+[muayThai/app-vitrina] Lo que eres
+[muayThai/app-vitrina] La pared está vacía. El primer clavo se pone solo, el día que toque.
+[muayThai/app-vitrina] VITRINA
+[muayThai/app-archivo] PALMARÉS
+[muayThai/app-archivo] Los premios de la gala de fin de año aparecerán aquí.
+[muayThai/app-archivo] CARA A CARA
+[muayThai/app-archivo] Aquí estarán los nombres con los que tienes historia.
+[muayThai/app-archivo] RETIRADOS
+[muayThai/app-archivo] Elias Alves da Silvas
+[muayThai/app-archivo] Furia Fighting Championship  ·  # años  ·  #
+[muayThai/app-archivo] Anthony Birchan
+[muayThai/app-archivo] Combate Continental  ·  # años  ·  #
+[muayThai/app-archivo] Koshi Matsuto
+[muayThai/app-archivo] Pankration Pro  ·  # años  ·  #
+[muayThai/app-archivo] Shinichi Tairov
+[muayThai/app-archivo] Bruno Cannetali
+[muayThai/app-archivo] Avliyohon Hamiane
+[muayThai/app-archivo] Mangol Pro League  ·  # años  ·  #
+[muayThai/app-archivo] ARCHIVO
+ APPS muayThai: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}
+[muayThai/retirada] Ver y consultar
+[muayThai/retirada] Cartas
+[muayThai/retirada] Guía
+[muayThai/retirada] Logros
+[muayThai/retirada] Vitrina
+[muayThai/retirada] Archivo
+[sanda/pestaña 0] SANDA
+[sanda/pestaña 0] Sanda  ·  # kg
+[sanda/pestaña 0] OPEN COMARCAL DE SANDA
+[sanda/pestaña 0] SORTEO
+[sanda/pestaña 0] Sin rival aún
+[sanda/pestaña 0] Sanda, # kg
+[sanda/pestaña 0] El último oro, Marcos Ortega.
+¡Derribos! [sanda/pestaña 0] Patadas + Derribos
+[sanda/pestaña 0] El torneo
+[sanda/pestaña 1] Sanda
+[sanda/pestaña 1] # kg
+¡DERRIBOS! [sanda/pestaña 1] DERRIBOS
+[sanda/pestaña 1] SPRAWL
+[sanda/pestaña 1] Aprendes a buen ritmo.
+[sanda/pestaña 1] TÉCNICA
+[sanda/pestaña 1] Bronce  ·  Copa de la Plataforma  ·  sep #
+[sanda/pestaña 1] Sin pareja. Toda tu vida es competir.
+[sanda/pestaña 1] Jaime Iglesias
+[sanda/pestaña 1] Copa de la Plataforma  ·  #/#
+[sanda/pestaña 1] #-#, #-#
+[sanda/pestaña 1] Semifinal
+[sanda/pestaña 1] Adrian Prisceahu
+[sanda/pestaña 1] Cuartos
+[sanda/pestaña 1] Sanda #-#
+[sanda/pestaña 2] Quedan # días para el torneo
+[sanda/pestaña 2] Uno más
+¡derribos! [sanda/pestaña 2] Lo que más cuenta aquí: patadas, derribos, sprawl. Va marcado abajo.
+¡Derribos! [sanda/pestaña 2] Derribos
+[sanda/pestaña 2] Sprawl
+[sanda/pestaña 2] Alexandre Williams Souto
+[sanda/pestaña 2] El dinero le da igual · Quiere un cinturón
+[sanda/pestaña 2] #-#-#  ·  AFL
+[sanda/pestaña 2] Jesus Ela Mba
+[sanda/pestaña 2] Da lo que no tiene · Quiere un cinturón
+[sanda/pestaña 3] Mundial IWUK de Sanda
+[sanda/pestaña 3] Copa del Mundo de Sanda
+[sanda/pestaña 3] MUNDIAL IWUK DE SANDA
+[sanda/pestaña 3] Sanda  ·  # kg  ·  Mundial
+[sanda/pestaña 3] Último oro
+[sanda/pestaña 3] ERFAN MOHARRAKI
+[sanda/pestaña 3] Desde #/#
+[sanda/pestaña 3] Can Özkan
+[sanda/pestaña 3] Turquía  ·  # años
+[sanda/pestaña 3] Lei Han
+[sanda/pestaña 3] China  ·  # años
+[sanda/pestaña 3] Ma Shuaev
+[sanda/pestaña 3] Khalid Hotbek
+[sanda/pestaña 3] Afganistán  ·  # años
+[sanda/pestaña 3] Alhasan Albagatuly
+[sanda/pestaña 3] Irak  ·  # años
+[sanda/pestaña 3] Eziz Muhammadi
+[sanda/pestaña 3] Turkmenistán  ·  # años
+[sanda/pestaña 3] Truong Van Chung
+[sanda/pestaña 3] Vietnam  ·  # años
+[sanda/pestaña 3] TÍTULOS Y MEDALLAS
+[sanda/pestaña 3] # KG
+[sanda/pestaña 3] Erfan Moharraki
+[sanda/pestaña 3] Wu Lan Feng
+[sanda/pestaña 3] Yu Liang
+[sanda/pestaña 3] Continental IWUK de Sanda
+[sanda/pestaña 3] Copa de la Plataforma
+[sanda/pestaña 3] Marcos Ortega
+[sanda/pestaña 3] Trofeo del Dragón
+[sanda/pestaña 3] Open Comarcal de Sanda
+[sanda/pestaña 3] Veladas de Clubes de Sanda
+[sanda/móvil] PRÓXIMO TORNEO
+[sanda/móvil] Por qué la pelea de Akbar Abdullov importa más de lo que parece
+[sanda/app-mensajes] Rafa
+[sanda/app-mensajes] Partido del Madrid el sábado en mi casa. Hay sitio en el sofá.
+[sanda/app-mensajes] Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío.
+[sanda/app-mensajes] Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo.
+[sanda/app-mensajes] El domingo es el santo de la abuela. Que no se te olvide llamarla.
+[sanda/app-mensajes] Jesus: Felicidades, crack. Los bollos, el lunes.
+[sanda/app-mensajes] Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras.
+[sanda/app-mensajes] Lucas (sparring)
+[sanda/app-mensajes] El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves?
+[sanda/app-mensajes] Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro.
+[sanda/app-buzon] Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+[sanda/app-buzon] ADRIAN PRISCEAHU
+[sanda/app-buzon] He cogido un turno en un almacén. Medio año sin aparecer por allí, hasta que pague lo que debo.
+[sanda/app-buzon] # feb #
+[sanda/app-buzon] Se te nota lo que has trabajado: Sprawl +#.
+¡Derribos! [sanda/app-buzon] Se te nota lo que has trabajado: Derribos +#.
+[sanda/app-buzon] # sep #
+[sanda/app-buzon] Deberes hechos (lo que falló): la lección se queda. Sprawl y Cruzado +#.
+[sanda/app-agenda] Torneo: Open Comarcal de Sanda
+[sanda/app-agenda] ENE
+[sanda/app-agenda] Acaba el contrato con KnockOut España
+[sanda/app-agenda] OCT
+[sanda/app-agenda] El perro
+[sanda/app-agenda] OBJETIVOS
+[sanda/app-agenda] Temporada #: # de # cumplidos
+[sanda/app-agenda] Premio: $# y reputación
+[sanda/app-agenda] Gana # combates
+[sanda/app-agenda] Llega a #.# seguidores
+[sanda/app-agenda] Cumplido
+[sanda/app-agenda] #.#
+[sanda/app-agenda] Los que quedan sin cumplir al cerrar el año pesan en la moral.
+[sanda/app-mi-vida] Lleva la cuenta de todo
+[sanda/app-mi-vida] # años · Busca trabajo
+[sanda/app-mi-vida] Domingo
+[sanda/app-mi-vida] Tu hermano
+[sanda/app-mi-vida] # años · Conduce un taxi
+[sanda/app-prensa] Lo dije en el canal y lo repito aquí: lo de Akbar Abdullov hay que verlo con calma.
+[sanda/app-prensa] FUERA DE FOCO
+[sanda/app-prensa] Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz # de abril)
+[sanda/app-prensa] Las felicitaciones llevan horas llegando.
+¡MMA! [sanda/app-prensa] SPANISH MMA
+[sanda/app-redes] vs Fidel Santana
+[sanda/app-redes] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz # de abril)
+[sanda/app-redes] Juan Prueba en Open Comarcal de Sanda. Lo tengo apuntado en la nevera.
+[sanda/app-redes] #.#K
+[sanda/app-marcas] KnockOut España
+[sanda/app-banco] Objetivos
+[sanda/app-banco] Médico
+[sanda/app-banco] Otros deportes
+[sanda/app-deportes] Clases en el gimnasio: $# al mes.
+[sanda/app-deportes] Puedes apuntarte ya.
+[sanda/app-deportes] Profesional
+[sanda/app-deportes] Con bolsa y cinturones. Vale la patada a la pierna y la rodilla.
+[sanda/app-deportes] Full contact
+[sanda/app-deportes] Solo por encima de la cintura, y en torneos.
+[sanda/app-tubo] CAMPEÓN
+[sanda/app-tubo] 😱 TERRIBLE!! Sidney Outland Vs Bibert Tumanbek
+¡MMA! [sanda/app-tubo] MMA con Diego Ortiz · # visualizaciones · hace un momento
+[sanda/app-tubo] LOCURA
+[sanda/app-tubo] Clasificando las # Peleas de abril en la UFA
+[sanda/app-tubo] LUKA MILIDRAGOVAC
+[sanda/app-tubo] BRUTAL
+[sanda/app-tubo] La actuación de Luka Milidragovac ante Robin Moosmason, comentada carta a carta
+[sanda/app-tubo] A Sobre Limpio · # visualizaciones · hace # días
+[sanda/app-guia] Puños, patadas y proyecciones. En el suelo no se pelea. Sacar al otro de la plataforma vale dos. Al mejor de tres asaltos; con doce de ventaja en uno se acaba.
+[sanda/app-guia] HACER DOS COSAS A LA VEZ
+[sanda/app-guia] Vivir de un deporte y dedicarle horas a otro.
+[sanda/app-guia] MODALIDADES DEL MISMO DEPORTE
+¡kimono! [sanda/app-guia] Hay deportes que son varios: jiu-jitsu con kimono o sin él, lucha libre o grecorromana, boxeo profesional o amateur.
+[sanda/app-logros] Al podio
+[sanda/app-logros] Tu primera medalla o título.
+[sanda/app-logros] Victoria total
+[sanda/app-logros] Gana un combate antes de que acabe el tiempo.
+[sanda/app-logros] El primer oro
+[sanda/app-vitrina] Una pieza en la pared.
+[sanda/app-archivo] Johnny Casey
+[sanda/app-archivo] Rizen FF  ·  # años  ·  #
+[sanda/app-archivo] Pawel Politena
+[sanda/app-archivo] Fight Nations Tour  ·  # años  ·  #
+[sanda/app-archivo] Shinya Aokira
+[sanda/app-archivo] Adriano Martinelli
+[sanda/app-archivo] AMK Fight Nights  ·  # años  ·  #
+[sanda/app-archivo] Justin Van Heerdon
+[sanda/app-archivo] Jue Sheng Kings  ·  # años  ·  #
+ APPS sanda: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}
+[jiujitsu/pestaña 0] JIU-JITSU
+[jiujitsu/pestaña 0] Jiu-jitsu con kimono  ·  # kg
+[jiujitsu/pestaña 0] NACIONAL DE JIU-JITSU
+[jiujitsu/pestaña 0] Faltan # meses y # días  ·  Día #, Mes # / #
+[jiujitsu/pestaña 0] Jiu-jitsu con kimono, # kg
+[jiujitsu/pestaña 0] El último oro, Carlos Sosa.
+[jiujitsu/pestaña 0] Juego de Guardia + Control Suelo
+[jiujitsu/pestaña 0] Deberes: Def. Sumision o Control Suelo (#/#)
+[jiujitsu/pestaña 0] llegarías cargado (#%)
+[jiujitsu/pestaña 1] Jiu-jitsu con kimono
+[jiujitsu/pestaña 1] JUEGO DE GUARDIA
+[jiujitsu/pestaña 1] CONTROL SUELO
+[jiujitsu/pestaña 1] ESTRANGULACIONES
+[jiujitsu/pestaña 1] LLAVES
+[jiujitsu/pestaña 1] DEF. SUMISION
+[jiujitsu/pestaña 1] SUMISIÓN
+[jiujitsu/pestaña 1] Plata  ·  Nacional de Jiu-Jitsu  ·  mar #
+[jiujitsu/pestaña 1] Conociéndoos con Cristina
+[jiujitsu/pestaña 1] Carlos Sosa
+[jiujitsu/pestaña 1] Nacional de Jiu-Jitsu  ·  #/#
+[jiujitsu/pestaña 1] una llave de brazo
+[jiujitsu/pestaña 1] Final
+[jiujitsu/pestaña 1] Aleix Aguilar
+[jiujitsu/pestaña 1] Ander Cortés
+[jiujitsu/pestaña 1] Jiu-jitsu con kimono #-#
+[jiujitsu/pestaña 2] JIU-JITSU CON KIMONO
+[jiujitsu/pestaña 2] Lo que más cuenta aquí: juego de guardia, control suelo, estrangulaciones. Va marcado abajo.
+[jiujitsu/pestaña 2] Control Suelo
+[jiujitsu/pestaña 2] Juego de Guardia
+[jiujitsu/pestaña 2] SUMISIONES — BJJ
+[jiujitsu/pestaña 2] Estrangulaciones
+[jiujitsu/pestaña 2] MÁX
+[jiujitsu/pestaña 2] Llaves
+[jiujitsu/pestaña 2] Def. Sumision
+[jiujitsu/pestaña 2] Enos Ono
+[jiujitsu/pestaña 2] Le cuesta pedir perdón · Quiere pelear fuera
+[jiujitsu/pestaña 3] Mundial IBJJK
+[jiujitsu/pestaña 3] Mundial Profesional AJK
+[jiujitsu/pestaña 3] MUNDIAL IBJJK
+[jiujitsu/pestaña 3] Jiu-jitsu con kimono  ·  # kg  ·  Mundial
+[jiujitsu/pestaña 3] VINÍCIUS AZEVEDO
+[jiujitsu/pestaña 3] Salem Mansour
+[jiujitsu/pestaña 3] Emiratos  ·  # años
+[jiujitsu/pestaña 3] Isaac Doederlean
+[jiujitsu/pestaña 3] EE.UU.  ·  # años
+[jiujitsu/pestaña 3] Meyram Alvear
+[jiujitsu/pestaña 3] Brasil  ·  # años
+[jiujitsu/pestaña 3] Osvaldo Moizindo
+[jiujitsu/pestaña 3] Joao Mendez
+[jiujitsu/pestaña 3] Yuta Shimoda
+[jiujitsu/pestaña 3] Japón  ·  # años
+[jiujitsu/pestaña 3] Mohamed Alsuwaili
+[jiujitsu/pestaña 3] Vinícius Azevedo
+[jiujitsu/pestaña 3] Europeo IBJJK
+[jiujitsu/pestaña 3] Casper Olsson
+[jiujitsu/pestaña 3] Abu Dabi AJK Pro
+[jiujitsu/pestaña 3] Khalid Al-Zahrani
+[jiujitsu/pestaña 3] Panamericano IBJJK
+[jiujitsu/pestaña 3] Brasileño CBJK
+[jiujitsu/pestaña 3] Grand Slam AJK
+[jiujitsu/pestaña 3] Nacional de Jiu-Jitsu
+[jiujitsu/pestaña 3] Open de Jiu-Jitsu
+[jiujitsu/pestaña 3] Nando Delgado
+[jiujitsu/pestaña 3] Open Comarcal de Jiu-jitsu
+[jiujitsu/pestaña 3] Óscar Esteban
+[jiujitsu/pestaña 3] Superpeleas de Academias
+[jiujitsu/móvil] Arman Tsaturyan contra Justin Gaetzen: lo que de verdad nos dejó la pelea
+[jiujitsu/app-mensajes] Dani el Toro: Última semana. Ya está todo hecho. A disfrutar.
+[jiujitsu/app-mensajes] Pesaje en unos días. Controla la báscula y no hagas tonterías.
+[jiujitsu/app-mensajes] Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más?
+[jiujitsu/app-mensajes] Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo.
+[jiujitsu/app-mensajes] ¿Has comido?
+[jiujitsu/app-mensajes] Cristina
+[jiujitsu/app-mensajes] He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea?
+[jiujitsu/app-mensajes] Papá: Felicidades, crack. Los bollos, el lunes.
+[jiujitsu/app-mensajes] Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes?
+[jiujitsu/app-buzon] Se te nota lo que has trabajado: Estrangulaciones +#.
+[jiujitsu/app-buzon] Se te nota lo que has trabajado: Def. Sumision +#.
+[jiujitsu/app-agenda] Torneo: Nacional de Jiu-Jitsu
+[jiujitsu/app-agenda] MAR
+[jiujitsu/app-agenda] Acaba el contrato con IronBody Nutrition
+[jiujitsu/app-mi-vida] # años · Da clases en un colegio
+[jiujitsu/app-mi-vida] A veces va a lo suyo
+[jiujitsu/app-mi-vida] Le cuesta pedir perdón
+[jiujitsu/app-prensa] Lo dije en el canal y lo repito aquí: lo de Arman Tsaturyan hay que verlo con calma.
+[jiujitsu/app-prensa] Un estudio concluye que quien come turrón fuera de temporada rinde un #% más. (Feliz # de abril)
+[jiujitsu/app-redes] vs Carlos Sosa
+[jiujitsu/app-marcas] IronBody Nutrition
+[jiujitsu/app-marcas] Prima de $# si acabas antes del límite
+[jiujitsu/app-deportes] Sin kimono
+¡jaula! [jiujitsu/app-deportes] Más rápido y más piernas. Es el que más sirve en la jaula.
+[jiujitsu/app-deportes] Solo sumisión
+[jiujitsu/app-deportes] Sin puntos: o rindes al otro, o no has ganado.
+[jiujitsu/app-deportes] Combat jiu-jitsu
+[jiujitsu/app-deportes] En el suelo se pega con la mano abierta.
+[jiujitsu/app-tubo] EVENTAZO
+[jiujitsu/app-tubo] Alexander Shablin VS Gadzhi Rabadan: ¿LA MEJOR PELEA DEL AÑO EN LA PFC?
+[jiujitsu/app-tubo] UFACombis · # visualizaciones · hace un momento
+[jiujitsu/app-tubo] TOP
+[jiujitsu/app-tubo] Los # Momentos Más Locos de Gadzhi Rabadan
+[jiujitsu/app-tubo] VELADA
+[jiujitsu/app-tubo] EN DIRECTO
+[jiujitsu/app-tubo] Reacción EN DIRECTO: noche de la RIZ
+¡MMA! [jiujitsu/app-tubo] MMA con Diego Ortiz · EN DIRECTO · hace # días
+[jiujitsu/app-guia] Sin golpes. Pasar la guardia vale tres; la montada y la espalda, cuatro. Una sumisión lo acaba todo.
+[jiujitsu/app-logros] La palmada
+[jiujitsu/app-logros] Gana rindiendo al rival.
+[jiujitsu/app-archivo] Vener Galilov
+[jiujitsu/app-archivo] Absolute Championship League  ·  # años  ·  #
+[jiujitsu/app-archivo] Miguel Martinez
+[jiujitsu/app-archivo] Rus Cage Championship  ·  # años  ·  #
+[jiujitsu/app-archivo] Eduardo de Souza Silvano
+[jiujitsu/app-archivo] Opus Fight Club  ·  # años  ·  #
+[jiujitsu/app-archivo] Jameson Oliveiros
+[jiujitsu/app-archivo] Shoto Brasil  ·  # años  ·  #
+ APPS jiujitsu: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}

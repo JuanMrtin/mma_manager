@@ -1,0 +1,1094 @@
+BUZON x1 [boxeoAmateur] Copa World Boxeo: Queremos verte antes de hablar de nada. Un día, a puerta cerrada.
+BUZON x1 [boxeoAmateur] Jerome de la Crute: He cogido un turno en un almacén. Medio año sin aparecer por allí, hasta que pague lo que debo.
+BUZON x1 [boxeoAmateur] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Cruzado y Ganchos +1.
+BUZON x1 [boxeoAmateur] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Jab y Ganchos +1.
+BUZON x1 [boxeoAmateur] Tu gimnasio: David Suarez Gonzales ha dejado los asaltos duros. Dice que quiere seguir viniendo a los cuarenta, y ya se le nota mejor.
+BUZON x1 [karate] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Movimiento y Cruzado +1.
+BUZON x1 [karate] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Patadas y Cruzado +1.
+BUZON x1 [karate] Tu gimnasio: Dylan Hantea se queda por las tardes con Kemen Arakistin. No cobra nada, y se nota en los dos.
+BUZON x1 [taekwondo] La prensa deportiva: Te han dado un premio: Mejor historia de superación. Más de un año sin competir, y volver.
+BUZON x1 [taekwondo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Movimiento y Patadas +1.
+BUZON x1 ¡Jab! [karate] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Jab y Patadas +1.
+BUZON x2 [boxeoAmateur] Final de la Copa World Boxeo: Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+BUZON x2 [boxeoAmateur] Tu maestro: Se te nota lo que has trabajado: Jab +1.
+BUZON x2 [karate] Karate Uno Premier: No han contestado.
+BUZON x2 [karate] Redes: No te ibas a ninguna parte. Los que te creyeron no se ríen.
+BUZON x2 [taekwondo] Francesco Morita: ¿Te acuerdas de Francesco Morita? / Vende material deportivo en su ciudad.
+BUZON x2 [taekwondo] Tu maestro: Se te nota lo que has trabajado: Movimiento +1.
+BUZON x21 [karate] Continental EKV de Karate: Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+BUZON x3 [boxeoAmateur] Final de la Copa World Boxeo: No han contestado.
+BUZON x3 [boxeoAmateur] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Movimiento y Ganchos +1.
+BUZON x3 [boxeoAmateur] Tu maestro: Se te nota lo que has trabajado: Cruzado +1.
+BUZON x3 [karate] Tu maestro: Este mes no le has podido pagar. Vuelves a entrenar con lo que hay.
+BUZON x3 ¡Jab! [karate] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Cruzado y Jab +1.
+BUZON x4 [boxeoAmateur] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Ganchos y Cruzado +1.
+BUZON x4 [karate] Tu maestro: Se te nota lo que has trabajado: Patadas +1.
+BUZON x4 [taekwondo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Patadas y Movimiento +1.
+BUZON x43 [karate] A Sobre Limpio: Esta semana hay directo de cartas. Tienes un sobre guardado.
+BUZON x6 [karate] Adrian Prisceahu: He cogido un turno en un almacén. Medio año sin aparecer por allí, hasta que pague lo que debo.
+HITO x1 [boxeoAmateur] Conoces a tu hermano Santiago: 
+HITO x1 [boxeoAmateur] Lo dejas con Paula: 
+HITO x1 [karate] Bronce: Continental EKV de Karate: Karate
+HITO x1 [taekwondo] Lo dejas con Carla: 
+HITO x1 [taekwondo] Mejor historia de superación: La prensa deportiva
+HITO x1 [taekwondo] Oro: Nacional de Taekwondo: Taekwondo
+HITO x2 [boxeoAmateur] Oro: Nacional de Boxeo: Boxeo amateur
+HITO x3 [karate] Oro: Continental EKV de Karate: Karate
+HITO x3 [karate] Os vais a vivir juntos: Con Sara.
+HITO x5 [karate] Temporada redonda: Los 3 objetivos de 2027, cumplidos.
+LOGRO x1 [boxeoAmateur] dep.boxeoAmateur.nacional
+LOGRO x1 [boxeoAmateur] dep.boxeoAmateur.oro
+LOGRO x1 [boxeoAmateur] dep.boxeoAmateur.podio
+LOGRO x1 [boxeoAmateur] dep.boxeoAmateur.primera
+LOGRO x1 [boxeoAmateur] dep.boxeoAmateur.veinte
+LOGRO x1 [karate] dep.karate.continental
+LOGRO x1 [karate] dep.karate.oro
+LOGRO x1 [karate] dep.karate.podio
+LOGRO x1 [karate] dep.karate.primera
+LOGRO x1 [karate] dep.karate.veinte
+LOGRO x1 [taekwondo] dep.taekwondo.nacional
+LOGRO x1 [taekwondo] dep.taekwondo.oro
+LOGRO x1 [taekwondo] dep.taekwondo.podio
+LOGRO x1 [taekwondo] dep.taekwondo.primera
+LOGRO x2 [karate] dep.karate.racha5
+LOGRO x3 [karate] homework
+LOGRO x3 [karate] season_perfect
+MENSAJE x1 [boxeoAmateur] +34 615 825 418 (+34 615 825 418): Te han regalado todas las peleas. Todo el mundo lo sabe. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x1 [boxeoAmateur] +34 617 711 988 (+34 617 711 988): Eres un paquete. El próximo te duerme. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x1 [boxeoAmateur] +34 619 181 880 (+34 619 181 880): Eres un paquete. El próximo te duerme. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x1 [boxeoAmateur] +34 636 872 664 (+34 636 872 664): Cuánto postureo y qué poca pelea. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x1 [boxeoAmateur] +34 688 868 116 (+34 688 868 116): Te han regalado todas las peleas. Todo el mundo lo sabe. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x1 [boxeoAmateur] Bernardo (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [boxeoAmateur] Dani el Toro (Dani el Toro): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [boxeoAmateur] Dani el Toro (Dani el Toro): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [boxeoAmateur] Dani el Toro (Dani el Toro): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [boxeoAmateur] Dani el Toro (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Dani el Toro (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [boxeoAmateur] Dani el Toro (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] David (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] El Chino (El Chino): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [boxeoAmateur] El Chino (El Chino): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [boxeoAmateur] El Chino (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] El Chino (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Iván (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. <¡Gracias a todos!>
+MENSAJE x1 [boxeoAmateur] Iván (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. <¡Gracias a todos!>
+MENSAJE x1 [boxeoAmateur] Iván (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [boxeoAmateur] Iván (El vestuario): ¡Felicidades, máquina! <¡Gracias a todos!>
+MENSAJE x1 [boxeoAmateur] Iván (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Iván (Iván): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [boxeoAmateur] Iván (Iván): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [boxeoAmateur] Iván (Iván): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [boxeoAmateur] Jerome (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Jesus (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Joan (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [boxeoAmateur] Kike (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [boxeoAmateur] Kike (Kike): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [boxeoAmateur] Kike (Kike): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [boxeoAmateur] Kike (Kike): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [boxeoAmateur] Lucas (sparring) (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [boxeoAmateur] Lucas (sparring) (El vestuario): Felicidades, crack. Los bollos, el lunes. <¡Gracias a todos!>
+MENSAJE x1 [boxeoAmateur] Lucas (sparring) (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Lucas (sparring) (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [boxeoAmateur] Lucas (sparring) (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [boxeoAmateur] Lucas (sparring) (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Lucas (sparring) (Lucas (sparring)): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [boxeoAmateur] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [boxeoAmateur] Maksymilian (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. 
+MENSAJE x1 [boxeoAmateur] Maksymilian (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Marcos (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Marcos (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [boxeoAmateur] Marcos (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Marcos (Marcos): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [boxeoAmateur] Marcos (Marcos): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [boxeoAmateur] Marcos (Marcos): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [boxeoAmateur] Marcus (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [boxeoAmateur] Nico (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Nico (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [boxeoAmateur] Nico (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [boxeoAmateur] Papá (Familia): Hoy no hay sparring para el cumpleañero. Mañana, doble. 
+MENSAJE x1 [boxeoAmateur] Papá (Familia): Un año más viejo y todavía pegas como un crío. Felicidades. 
+MENSAJE x1 [boxeoAmateur] Paula (Paula): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [boxeoAmateur] Paula (Paula): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [boxeoAmateur] Paula (Paula): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [boxeoAmateur] Paula (Paula): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [boxeoAmateur] Paula (Paula): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [boxeoAmateur] Paula (Paula): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [boxeoAmateur] Paula (Paula): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [boxeoAmateur] Paula (Paula): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [boxeoAmateur] Paula (Paula): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [boxeoAmateur] Paula (Paula): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [boxeoAmateur] Paula (Paula): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [boxeoAmateur] Sara (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Sara (El vestuario): Felicidades, crack. Los bollos, el lunes. <¡Gracias a todos!>
+MENSAJE x1 [boxeoAmateur] Sara (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [boxeoAmateur] Sara (Sara): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [boxeoAmateur] Sara (Sara): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [boxeoAmateur] Toni (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Toni (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Toni (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Toni (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeoAmateur] Toni (Toni): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [boxeoAmateur] Toni (Toni): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [boxeoAmateur] Toni (Toni): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [boxeoAmateur] Willmar (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [boxeoAmateur] Willmar (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [karate] Adrian (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [karate] Adrian (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [karate] Alexandre (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [karate] Alexandre (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [karate] Antonio (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [karate] Antonio (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [karate] Dani el Toro (Dani el Toro): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [karate] Dani el Toro (Dani el Toro): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [karate] Dani el Toro (Dani el Toro): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [karate] Dani el Toro (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [karate] Dani el Toro (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x1 [karate] Dylan (El vestuario): Felicidades, crack. Los bollos, el lunes. <¡Gracias a todos!>
+MENSAJE x1 [karate] Dylan (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [karate] Dylan (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [karate] El Chino (El Chino): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [karate] El Chino (El Chino): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [karate] El Chino (El Chino): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [karate] El Chino (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [karate] El Chino (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [karate] El Chino (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x1 [karate] El Chino (El vestuario): ¡Felicidades, máquina! <¡Gracias a todos!>
+MENSAJE x1 [karate] El Chino (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [karate] El Chino (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [karate] Iván (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [karate] Iván (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [karate] Iván (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [karate] Iván (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. <¡Gracias a todos!>
+MENSAJE x1 [karate] Kemen (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [karate] Kemen (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [karate] Kike (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [karate] Kike (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [karate] Kike (Kike): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [karate] Kike (Kike): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [karate] Kike (Kike): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [karate] Lucas (sparring) (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [karate] Lucas (sparring) (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [karate] Marcos (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [karate] Marcos (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [karate] Marcos (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. <¡Gracias a todos!>
+MENSAJE x1 [karate] Marcos (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [karate] Nahuel (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [karate] Sara (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [karate] Sara (Sara): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [karate] Sara (Sara): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [karate] Sara (Sara): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [karate] Sara (Sara): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [karate] Sara (Sara): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [karate] Toni (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [karate] Toni (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [karate] Toni (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [karate] Toni (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [karate] Toni (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. <¡Gracias a todos!>
+MENSAJE x1 [karate] Toni (Toni): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [karate] Toni (Toni): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [karate] Toni (Toni): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [taekwondo] +34 617 417 403 (+34 617 417 403): Cuánto postureo y qué poco competir. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x1 [taekwondo] Carla (Carla): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [taekwondo] Carla (Carla): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [taekwondo] Carla (Carla): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [taekwondo] Carla (Carla): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [taekwondo] Carla (Carla): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [taekwondo] Carla (Carla): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [taekwondo] Carla (Carla): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [taekwondo] Carla (Carla): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [taekwondo] Carla (Carla): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [taekwondo] Carla (Carla): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [taekwondo] Carla (Carla): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [taekwondo] Carla (Carla): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [taekwondo] Carla (Carla): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [taekwondo] Dani el Toro (Dani el Toro): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [taekwondo] Dani el Toro (Dani el Toro): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [taekwondo] Dani el Toro (Dani el Toro): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [taekwondo] Dani el Toro (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [taekwondo] Dani el Toro (El vestuario): Felicidades, crack. Los bollos, el lunes. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [taekwondo] Dani el Toro (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Dani el Toro (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Dani el Toro (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x1 [taekwondo] David (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [taekwondo] Edu (Edu): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Voy, pero un rato.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x1 [taekwondo] Edu (Edu): Nos vamos de casa rural el finde. Dime que esta vez sí. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x1 [taekwondo] El Chino (El Chino): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [taekwondo] El Chino (El Chino): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [taekwondo] El Chino (El Chino): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [taekwondo] El Chino (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [taekwondo] El Chino (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [taekwondo] El Chino (El vestuario): ¡Felicidades, máquina! <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [taekwondo] Francesco (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Hatim (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Iván (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [taekwondo] Iván (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Iván (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Iván (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [taekwondo] Iván (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Iván (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [taekwondo] Jesus (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [taekwondo] Kike (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Kike (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Kike (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [taekwondo] Kike (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [taekwondo] Kike (Kike): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [taekwondo] Kike (Kike): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [taekwondo] Kike (Kike): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [taekwondo] Lucas (sparring) (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [taekwondo] Lucas (sparring) (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Lucas (sparring) (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Lucas (sparring) (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [taekwondo] Mamá (Mamá): 23 ya. Parece que fue ayer cuando te apuntaste al gimnasio del barrio. Felicidades. <¡Gracias a todos!>
+MENSAJE x1 [taekwondo] Mamá (Mamá): Hace 22 años que me cambiaste la vida. Felicidades, mi niño. <¡Gracias a todos!>
+MENSAJE x1 [taekwondo] Mamá (Mamá): ¡Felicidades, hijo! 21 años. Cuídate mucho, que te conozco. <¡Gracias a todos!>
+MENSAJE x1 [taekwondo] Marcos (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [taekwondo] Marcos (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [taekwondo] Marcos (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Marcos (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Marcos (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Sara (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [taekwondo] Sara (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x1 [taekwondo] Sara (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [taekwondo] Sara (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Sara (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Toni (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [taekwondo] Toni (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Toni (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [taekwondo] Toni (Toni): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [taekwondo] Toni (Toni): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [taekwondo] Toni (Toni): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [taekwondo] Warlen (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x2 [boxeoAmateur] Marcos (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. 
+MENSAJE x2 [boxeoAmateur] Toni (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x2 [boxeoAmateur] Álvaro (Álvaro): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [boxeoAmateur] Álvaro (Álvaro): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [boxeoAmateur] Álvaro (Álvaro): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [boxeoAmateur] Álvaro (Álvaro): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [boxeoAmateur] Álvaro (Álvaro): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [boxeoAmateur] Álvaro (Álvaro): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [boxeoAmateur] Álvaro (Álvaro): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [boxeoAmateur] Álvaro (Álvaro): ¿Quedamos mañana? Hace mil que no te veo la cara. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [karate] +34 650 218 773 (+34 650 218 773): Eres un paquete. El próximo te pasa por encima. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x2 [karate] Andrés Calvo (Andrés Calvo): Ganaste tú. El año que viene te la quito. 
+MENSAJE x2 [karate] El Chino (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. 
+MENSAJE x2 [karate] Iván (Iván): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x2 [karate] Iván (Iván): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x2 [karate] Iván (Iván): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x2 [karate] Lucas (sparring) (Lucas (sparring)): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [karate] Lucas (sparring) (Lucas (sparring)): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [karate] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [karate] Mamá (Mamá): 23 ya. Parece que fue ayer cuando te apuntaste al gimnasio del barrio. Felicidades. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x2 [karate] Mamá (Mamá): ¡21! Esta noche, tarta. Aunque estés a dieta. Un trozo pequeño. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x2 [karate] Marcos (Marcos): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x2 [karate] Marcos (Marcos): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x2 [karate] Papá (Familia): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x2 [karate] Papá (Familia): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. 
+MENSAJE x2 [karate] Papá (Familia): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x2 [karate] Sara (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x2 [karate] Sara (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x2 [karate] Sara (Sara): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [karate] Sara (Sara): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [karate] Sara (Sara): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [karate] Toni (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x2 [karate] Álvaro (Álvaro): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [karate] Álvaro (Álvaro): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [karate] Álvaro (Álvaro): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [karate] Álvaro (Álvaro): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [karate] Álvaro (Álvaro): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [taekwondo] +34 600 293 311 (+34 600 293 311): Eres un paquete. El próximo te pasa por encima. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x2 [taekwondo] +34 655 049 599 (+34 655 049 599): Los árbitros te lo han regalado todo. Todo el mundo lo sabe. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x2 [taekwondo] +34 693 845 358 (+34 693 845 358): Siempre digo que vas a perder. Algún día acierto. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x2 [taekwondo] Edu (Edu): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Voy, pero un rato.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [taekwondo] Edu (Edu): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [taekwondo] Edu (Edu): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Voy, pero un rato.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [taekwondo] Edu (Edu): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Voy, pero un rato.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [taekwondo] Edu (Edu): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Voy, pero un rato.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [taekwondo] Edu (Edu): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [taekwondo] Edu (Edu): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [taekwondo] Edu (Edu): ¿Quedamos mañana? Hace mil que no te veo la cara. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [taekwondo] El Chino (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x2 [taekwondo] El Chino (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x2 [taekwondo] Iván (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x2 [taekwondo] Kike (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x2 [taekwondo] Mamá (Mamá): ¡20! Esta noche, tarta. Aunque estés a dieta. Un trozo pequeño. <¡Gracias a todos!>
+MENSAJE x2 [taekwondo] Sara (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x2 [taekwondo] Toni (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x2 [taekwondo] Tu entrenador (Tu entrenador): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x3 [boxeoAmateur] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x3 [boxeoAmateur] Álvaro (Álvaro): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [boxeoAmateur] Álvaro (Álvaro): Nos vamos de casa rural el finde. Dime que esta vez sí. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x3 [karate] +34 607 535 143 (+34 607 535 143): Cuánto postureo y qué poco competir. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x3 [karate] +34 609 589 506 (+34 609 589 506): Retírate ya, que da pena verte. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x3 [karate] +34 667 754 348 (+34 667 754 348): Los árbitros te lo han regalado todo. Todo el mundo lo sabe. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x3 [karate] Dani el Toro (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x3 [karate] El Chino (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x3 [karate] Mamá (Mamá): Hace 20 años que me cambiaste la vida. Felicidades, mi niño. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x3 [karate] Mamá (Mamá): ¡Felicidades, hijo! 22 años. Cuídate mucho, que te conozco. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x3 [karate] Marcos (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x3 [karate] Marcos (Marcos): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x3 [karate] Papá (Familia): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x3 [karate] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x3 [karate] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x3 [karate] Tu entrenador (Tu entrenador): Duerme. Es lo que más te va a ayudar ahora mismo. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x3 [karate] Tu entrenador (Tu entrenador): Esta semana, poco y bueno. Lo difícil ya está hecho. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x3 [karate] Tu entrenador (Tu entrenador): Nada de leer lo que dicen en las redes esta semana. Nada. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [karate] Tu entrenador (Tu entrenador): Nada de leer lo que dicen en las redes esta semana. Nada. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x3 [karate] Tu entrenador (Tu entrenador): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [karate] Tu entrenador (Tu entrenador): Repasamos el plan una vez más el jueves y ya no se toca. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [karate] Álvaro (Álvaro): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x3 [karate] Álvaro (Álvaro): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [karate] Álvaro (Álvaro): Nos vamos de casa rural el finde. Dime que esta vez sí. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [karate] Álvaro (Álvaro): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x3 [karate] Álvaro (Álvaro): ¿Quedamos mañana? Hace mil que no te veo la cara. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x3 [taekwondo] +34 646 246 989 (+34 646 246 989): Retírate ya, que da pena verte. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x3 [taekwondo] Kike (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x3 [taekwondo] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x3 [taekwondo] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x3 [taekwondo] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x3 [taekwondo] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x3 [taekwondo] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x3 [taekwondo] Tu entrenador (Tu entrenador): Esta semana, poco y bueno. Lo difícil ya está hecho. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x4 [boxeoAmateur] +34 602 708 258 (+34 602 708 258): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [boxeoAmateur] +34 619 956 884 (+34 619 956 884): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [boxeoAmateur] +34 623 150 752 (+34 623 150 752): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [boxeoAmateur] +34 664 132 344 (+34 664 132 344): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [boxeoAmateur] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x4 [boxeoAmateur] Mamá (Mamá): ¿Has comido? <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x4 [boxeoAmateur] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x4 [boxeoAmateur] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos? <Os pago yo el viaje y la comida.><Hay que estar allí a las ocho. Tú verás.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x4 [karate] +34 619 096 352 (+34 619 096 352): Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo. <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [karate] +34 619 927 341 (+34 619 927 341): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [karate] +34 655 627 122 (+34 655 627 122): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [karate] +34 669 397 186 (+34 669 397 186): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [karate] +34 670 286 734 (+34 670 286 734): Siempre digo que vas a perder. Algún día acierto. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x4 [karate] +34 686 384 230 (+34 686 384 230): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [karate] Dani el Toro (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x4 [karate] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x4 [karate] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x4 [karate] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x4 [karate] Mamá (Mamá): ¿Has comido? <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x4 [karate] Papá (Familia): ¡Felicidades, máquina! 
+MENSAJE x4 [karate] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos? <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x4 [karate] Tu entrenador (Tu entrenador): Duerme. Es lo que más te va a ayudar ahora mismo. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x4 [karate] Tu entrenador (Tu entrenador): Repasamos el plan una vez más el jueves y ya no se toca. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x4 [taekwondo] +34 607 084 044 (+34 607 084 044): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [taekwondo] +34 630 636 113 (+34 630 636 113): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [taekwondo] +34 638 362 246 (+34 638 362 246): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [taekwondo] +34 696 239 394 (+34 696 239 394): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [taekwondo] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x4 [taekwondo] Mamá (Mamá): ¿Has comido? <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x4 [taekwondo] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x5 [boxeoAmateur] Primo Luis (Primo Luis): Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío. <Venid. Invito yo, no te preocupes.><Venid pronto y coged sitio.><Es muy lejos, no os compensa.>
+MENSAJE x5 [boxeoAmateur] Primo Luis (Primo Luis): Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión. <Venid. Invito yo, no te preocupes.><Venid pronto y coged sitio.><Es muy lejos, no os compensa.>
+MENSAJE x5 [boxeoAmateur] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más? <Os pago yo el viaje y la comida.><Hay que estar allí a las ocho. Tú verás.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x5 [karate] +34 617 963 955 (+34 617 963 955): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x5 [karate] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x5 [karate] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x5 [karate] Primo Luis (Primo Luis): Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío. <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x5 [karate] Primo Luis (Primo Luis): Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión. <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x5 [karate] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más? <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x6 [taekwondo] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos? <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x6 [taekwondo] Primo Luis (Primo Luis): Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío. <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x6 [taekwondo] Primo Luis (Primo Luis): Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión. <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x6 [taekwondo] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más? <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x7 [karate] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x7 [karate] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x7 [karate] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x7 [taekwondo] +34 659 184 701 (+34 659 184 701): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x7 [taekwondo] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x8 [karate] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x8 [taekwondo] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x8 [taekwondo] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x9 [taekwondo] +34 652 227 552 (+34 652 227 552): Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x9 [taekwondo] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Que sí, que estoy bien.><Te llamo esta noche.>
+MOMENTO x1 [boxeoAmateur] +1 Cruzado · +5 fatiga · Doce asaltos de manoplas con tu entrenador contando en voz baja.
+MOMENTO x1 [boxeoAmateur] +1 Ganchos · +5 fatiga · Doce asaltos de manoplas con tu entrenador contando en voz baja.
+MOMENTO x1 [boxeoAmateur] +1 Movimiento · +3 fatiga · Toda la tarde trabajando solo la izquierda. La derecha, atada al cinturón.
+MOMENTO x1 [boxeoAmateur] +3 fatiga · Toda la tarde trabajando solo la izquierda. La derecha, atada al cinturón.
+MOMENTO x1 [boxeoAmateur] +4 fatiga · +2 moral · Comba hasta que el suelo suena solo.
+MOMENTO x1 [boxeoAmateur] +4 fatiga · Comba hasta que el suelo suena solo.
+MOMENTO x1 [boxeoAmateur] +5 fatiga · Doce asaltos de manoplas con tu entrenador contando en voz baja.
+MOMENTO x1 [boxeoAmateur] -3 moral · +1 disciplina · Ves tu último combate sin sonido. Tres veces.
+MOMENTO x1 [boxeoAmateur] Bernardo Passal se va de Gimnasio Local (Tu Barrio) y llega Jerome de la Crute a entrenar contigo.
+MOMENTO x1 [boxeoAmateur] Jerome de la Crute se va de Gimnasio Local (Tu Barrio) y llega Willmar Quiroga a entrenar contigo.
+MOMENTO x1 [boxeoAmateur] Maksymilian Siewrukov, tu compañero de gimnasio, cuelga los guantes. El vestuario le despide.
+MOMENTO x1 [karate] Dylan Hantea, tu compañero de gimnasio, lo deja. El vestuario le despide.
+MOMENTO x1 [taekwondo] Jesus Ela Mba se va de Gimnasio Local (Tu Barrio).
+MOMENTO x1 [taekwondo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Kickboxer de Montreal, Nak muay de Bangkok.
+MOMENTO x1 [taekwondo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Muay thai de Curitiba, Kickboxer de Denver.
+MOMENTO x10 [karate] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Kickboxer de Denver.
+MOMENTO x2 [boxeoAmateur] +2 moral · +3 fatiga · Toda la tarde trabajando solo la izquierda. La derecha, atada al cinturón.
+MOMENTO x2 [boxeoAmateur] +2 moral · +5 fatiga · Doce asaltos de manoplas con tu entrenador contando en voz baja.
+MOMENTO x2 [karate] +1 Movimiento · Hora y media de distancias. Ni un golpe, y sales roto.
+MOMENTO x2 [karate] +1 Patadas · +5 fatiga · Doscientas patadas por lado. El saco se mueve; tú también.
+MOMENTO x2 [karate] +1 moral · En el vestuario han colgado una foto tuya. Está torcida.
+MOMENTO x2 [karate] +3 fatiga · -1 disciplina · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x2 [karate] +4 fatiga · La espinilla ya no duele al dar. Duele al dormir.
+MOMENTO x2 [karate] +5 fatiga · Doscientas patadas por lado. El saco se mueve; tú también.
+MOMENTO x2 [karate] -3 moral · Ves tu último combate sin sonido. Tres veces.
+MOMENTO x2 [karate] En el vestuario han colgado una foto tuya. Está torcida.
+MOMENTO x2 [karate] Hora y media de distancias. Ni un golpe, y sales roto.
+MOMENTO x2 [taekwondo] +6 fatiga · Series en la pista hasta que se va la luz.
+MOMENTO x2 [taekwondo] Los deberes del último combate (lo que falló) se quedan sin hacer.
+MOMENTO x2 [taekwondo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Nak muay de Bangkok, Kickboxer de Montreal.
+MOMENTO x3 [karate] +$120 · Das una clase a una empresa. Vienen con zapatillas de correr.
+MOMENTO x3 [karate] +1 cardio · +6 fatiga · Series en la pista hasta que se va la luz.
+MOMENTO x3 [karate] +1 disciplina · Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [karate] +3 fatiga · +1 disciplina · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x3 [karate] +3 fatiga · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x3 [karate] +4 fatiga · Ayudas con los pequeños. Uno te gana y lo celebra en serio.
+MOMENTO x3 [karate] +5 fatiga · Doble sesión. Cenas de pie, mirando la nevera.
+MOMENTO x3 [karate] +6 fatiga · -2 moral · Cuatro horas de furgoneta para entrenar una.
+MOMENTO x3 [karate] -$70 · Licencia federativa y seguro. Todos los años sube un poco.
+MOMENTO x3 [karate] -1 disciplina · Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [karate] -3 fatiga · Cena del equipo. Nadie habla de pesos en toda la noche.
+MOMENTO x3 [karate] -3 moral · -1 disciplina · Ves tu último combate sin sonido. Tres veces.
+MOMENTO x3 [karate] -3 moral · Uno que empezó después que tú te gana en el entrenamiento.
+MOMENTO x3 [karate] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Muay thai de Curitiba.
+MOMENTO x3 [karate] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Nak muay de Bangkok.
+MOMENTO x3 [karate] Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [karate] Tu maestro te pone de ejemplo. Te arde la cara.
+MOMENTO x4 [karate] +1 moral · +5 fatiga · Doscientas patadas por lado. El saco se mueve; tú también.
+MOMENTO x4 [karate] -5 fatiga · El fisio del club te hace un hueco y no te cobra.
+MOMENTO x4 [karate] -7 fatiga · Hoy solo estirar y a casa. El cuerpo lo agradece.
+MOMENTO x47 [karate] Antonio Josep Marti Segarba se va de Gimnasio Local (Tu Barrio) y llega Dylan Hantea a entrenar contigo.
+MOMENTO x5 [karate] +3 moral · Hora y media de distancias. Ni un golpe, y sales roto.
+MOMENTO x51 [karate] +42 seguidores · Un vídeo tuyo de once segundos le gusta a gente que no conoces.
+MOMENTO x6 [karate] -5 fatiga · +3 moral · El fisio del club te hace un hueco y no te cobra.
+MOMENTO x7 [karate] +1 moral · -3 fatiga · Cena del equipo. Nadie habla de pesos en toda la noche.
+MOMENTO x9 [karate] +4 moral · Tu maestro te pone de ejemplo. Te arde la cara.
+NOTICIA x1 [boxeoAmateur] Alasha Pride ficha a Willmar Quiroga.
+NOTICIA x1 [boxeoAmateur] Cage Warlords asalta a Fight Nations Tour: se lleva a Lom-Ali Eskirov, Mateusz Dudek, Dino Suljkancic y 2 más.
+NOTICIA x1 [boxeoAmateur] El contrato de Juan Prueba con ProGuard Equipment ha expirado.
+NOTICIA x1 [boxeoAmateur] Gabriel Souto deja APEX FIGHT LAB (Las Vegas): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x1 [boxeoAmateur] Gadzhi Rabadan deja Atlantic Elite Team (Florida): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x1 [boxeoAmateur] Jonathan Haggerly, campeón en ONI Kickboxing (kickboxing).
+NOTICIA x1 [boxeoAmateur] Juan Prueba arrastra molestias: le ha vuelto a dar la espalda. 4 días de parón.
+NOTICIA x1 [boxeoAmateur] Juan Prueba cierra acuerdo con ProGuard Equipment.
+NOTICIA x1 [boxeoAmateur] Juan Prueba competirá en Final de la Copa World Boxeo: boxeo amateur.
+NOTICIA x1 [boxeoAmateur] Juan Prueba competirá en Torneo de los Balcanes: boxeo amateur.
+NOTICIA x1 [boxeoAmateur] Justin Gaetzen deja AKC (American Kombat Center): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x1 [boxeoAmateur] Kenji Arata deja los banquillos a los 62 años. Se va de Arata Dojo.
+NOTICIA x1 [boxeoAmateur] Luuk van Nieuwameronen, campeón en ONI Grappling (grappling).
+NOTICIA x1 [boxeoAmateur] MarQuel Mendes prueba en boxeo: debuta con Riyad Fight Season.
+NOTICIA x1 [boxeoAmateur] Natan Schultz cuelga los guantes y abre su gimnasio en Pekín: Gimnasio Schultz.
+NOTICIA x1 [boxeoAmateur] ONI Championship cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x1 [boxeoAmateur] ONI Championship se lanza a Tailandia: hará eventos allí los dos próximos años.
+NOTICIA x1 [boxeoAmateur] Parker Keckeison, campeón en Campeonato NCAV (lucha universitaria).
+NOTICIA x1 [boxeoAmateur] Pro Fighters Championship recorta gastos: se quedó sin tele.
+NOTICIA x1 [boxeoAmateur] Pro Fighters Championship vuelve a la televisión.
+NOTICIA x1 [boxeoAmateur] Pro Fighters Championship y ONI Championship se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [boxeoAmateur] Ultimate Fighting Association se lanza a Colombia: hará eventos allí los dos próximos años.
+NOTICIA x1 [boxeoAmateur] Valeriu Mircescu cuelga los guantes y abre su gimnasio en Málaga: Gimnasio Mircescu.
+NOTICIA x1 [karate] Absolute Championship League se lanza a Kazajistán: hará eventos allí los dos próximos años.
+NOTICIA x1 [karate] Blake Smithe cuelga los guantes y abre su gimnasio en Vancouver: Gimnasio Smithe.
+NOTICIA x1 [karate] El cinturón de Gulf Warriors queda vacante. Alex da Silva Coelhos es el nuevo campeón.
+NOTICIA x1 [karate] Ilkhom Nozimek deja Escuela Vorontsov y se va a Aliev Wrestling.
+NOTICIA x1 [karate] Juan Prueba no va a Continental EKV de Karate. La rodilla no le deja competir.
+NOTICIA x1 [karate] Juan Prueba no va a Nacional de Karate. No se presenta.
+NOTICIA x1 [karate] Juan Prueba, bronce en Continental EKV de Karate (karate).
+NOTICIA x1 [karate] KSV Fight Night cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x1 [karate] KSV Fight Night recorta gastos: tuvo que devolver las entradas de una noche grande.
+NOTICIA x1 [karate] La agencia Amir "Golden Boy" Hassan contacta a Juan Prueba.
+NOTICIA x1 [karate] Martun Mezhlumyants cuelga los guantes y abre su gimnasio en Boston: Gimnasio Mezhlumyants.
+NOTICIA x1 [karate] Nandin-Erdene Mungunbat cuelga los guantes a los 40 años con un récord de 21-13. Se acaba una era en la división.
+NOTICIA x1 [karate] ONI Championship se lanza a Indonesia: hará eventos allí los dos próximos años.
+NOTICIA x1 [karate] ONI Championship y KSV Fight Night se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [karate] Tofiq Musaliev prueba en kickboxing: debuta con Título Continental ISKB.
+NOTICIA x1 [karate] Vinicius Sacchelli Cencini cuelga los guantes y abre su gimnasio en Atlanta: Gimnasio Cencini.
+NOTICIA x1 [karate] Yod-IQ Or Pimolski, campeón en Mundial WBK de Muay Thai (muay thai).
+NOTICIA x1 [karate] 🃏 El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Inocente, inocente)
+NOTICIA x1 [karate] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril)
+NOTICIA x1 [taekwondo] AJ Ferraz, campeón en Campeonato NCAV (lucha universitaria).
+NOTICIA x1 [taekwondo] Aibek Oralbaye, campeón en Mundial World Boxeo (boxeo amateur).
+NOTICIA x1 [taekwondo] Cage Warlords y AMK Fight Nights se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [taekwondo] Chris Padrón cambia de representante: deja Apex Fight Group por Amir "Golden Boy" Hassan.
+NOTICIA x1 [taekwondo] Curtis Hollister deja los banquillos a los 66 años. Se va de AKC (American Kombat Center).
+NOTICIA x1 [taekwondo] Edmundo Lizárraga deja los banquillos a los 64 años. Se va de Nova Guardia (Brasil).
+NOTICIA x1 [taekwondo] El cinturón de Cage Warlords queda vacante. MarQuel Mendes es el nuevo campeón.
+NOTICIA x1 [taekwondo] El contrato de Juan Prueba con BossGear International ha expirado.
+NOTICIA x1 [taekwondo] Graeme Rochon deja los banquillos a los 64 años. Se va de Northstar Gym (Montreal).
+NOTICIA x1 [taekwondo] Juan Prueba arrastra molestias: le ha vuelto a dar la cabeza. 4 días de parón.
+NOTICIA x1 [taekwondo] Juan Prueba cierra acuerdo con BossGear International.
+NOTICIA x1 [taekwondo] Juan Prueba recibe un reconocimiento: Mejor historia de superación. Más de un año sin competir, y volver.
+NOTICIA x1 [taekwondo] Justin Gaetzen vuelve a pelear a los 40 años y firma con PFC. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [taekwondo] KSV Fight Night se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x1 [taekwondo] Kamil Magomaliev vuelve a pelear a los 35 años y firma con RFC. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [taekwondo] Lucas Corbella vuelve a pelear a los 40 años y firma con BKC. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [taekwondo] Mateusz Rebicki vuelve a pelear a los 38 años y firma con ACL. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [taekwondo] ONI Championship recorta gastos: le faltan nombres arriba.
+NOTICIA x1 [taekwondo] Raymond Pryce deja los banquillos a los 66 años. Se va de Atlantic Elite Team (Florida).
+NOTICIA x1 [taekwondo] Sidney Outland cuelga los guantes y abre su gimnasio en Seúl: Gimnasio Outland.
+NOTICIA x1 [taekwondo] Ultimate Fighting Association se lanza a México: hará eventos allí los dos próximos años.
+NOTICIA x1 [taekwondo] Vladimir Kanunnikhin cuelga los guantes y abre su gimnasio en Alicante: Gimnasio Kanunnikhin.
+NOTICIA x1 ¡JAULA! [boxeoAmateur] Baiel Talavera uulu (10-2) se gana la UFA en la Contender: gana a Fidel González por DEC en el 3.
+NOTICIA x1 ¡JAULA! [boxeoAmateur] Eo Jin Parker (14-3-1) se gana la UFA en la Contender: gana a Ilia Fomochev por KO en el 2.
+NOTICIA x1 ¡JAULA! [karate] Eo Jin Parker (15-2-1) se gana la UFA en la Contender: gana a Adam Livington por SUB en el 2.
+NOTICIA x1 ¡JAULA! [taekwondo] Hyun-woo No (6-0) se gana la UFA en la Contender: gana a Jérémy Fournier por SUB en el 2.
+NOTICIA x1 ¡JAULA! [taekwondo] Satoshi Inoue (6-2) se gana la UFA en la Contender: gana a Sung-min Ha por DEC en el 3.
+NOTICIA x1 ¡MMA! ¡JAULA! [boxeoAmateur] Justin Gaetzen deja Desert Mind MMA (Albuquerque): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x1 ¡MMA! ¡JAULA! [karate] El cinturón de Oktagen MMA queda vacante. Said-Khusein Akhyadayev es el nuevo campeón.
+NOTICIA x1 ¡MMA! ¡JAULA! [karate] Tang Kaifeng deja Lemaire Boxe & MMA: dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x1 ¡jaula! ¡JAULA! [karate] Gaëtan André deja muay thai y debuta en la jaula: OPF.
+NOTICIA x1 ¡jaula! ¡JAULA! [karate] Ricardo Brady deja muay thai y debuta en la jaula: SHB.
+NOTICIA x1 ¡jaula! ¡JAULA! [karate] Saleh Essam deja combat sambo y debuta en la jaula: FUR.
+NOTICIA x1 ¡jaula! ¡JAULA! [taekwondo] Kanan Heybataev deja lucha libre olímpica y debuta en la jaula: ALP.
+NOTICIA x10 [karate] Inal Tasket, campeón en Mundial IJK de Judo (judo).
+NOTICIA x10 [karate] Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos.
+NOTICIA x10 [karate] Milan Bramante hará desde ahora los combates de Cage Warlords.
+NOTICIA x10 [karate] Owen Jong, campeón en Mundial sin Puntos (solo sumisión).
+NOTICIA x10 [karate] Yuri Simons, campeón en Invitacional del Millón (grappling).
+NOTICIA x11 [karate] Michael Boapeahan, campeón en Mundial WKM (kickboxing).
+NOTICIA x11 ¡JAULA! [karate] Jalen Fonacer, campeón en UFA BJJ (grappling).
+NOTICIA x12 [karate] Zhen Cai, campeón en Copa del Mundo de Sanda (sanda).
+NOTICIA x12 ¡JAULA! [karate] Ilia Fomochev (9-0) se gana la UFA en la Contender: gana a Abe Alsaadi por DEC en el 3.
+NOTICIA x13 [karate] Majed Al-Zahrani, campeón en Copa del Mundo FIAZ de Combat Sambo (combat sambo).
+NOTICIA x14 [karate] Todos hablan de Itsuki Aoki: 23 años, 0-0 y un techo que asusta. Apunta el nombre.
+NOTICIA x19 [karate] La agencia Sandra Vidal Management contacta a Juan Prueba.
+NOTICIA x2 [boxeoAmateur] Ilia Topurava prueba en boxeo sin guantes: debuta con Bare Knuckle Fight Kings.
+NOTICIA x2 [boxeoAmateur] Juan Prueba competirá en Copa World Boxeo: boxeo amateur.
+NOTICIA x2 [boxeoAmateur] Oleksandr Khyzhniuk, campeón en Final de la Copa World Boxeo (boxeo amateur).
+NOTICIA x2 [boxeoAmateur] Pro Fighters Championship se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x2 [karate] Cage Warlords y Gulf Warriors se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x2 [karate] Dedrek Sanderson cuelga los guantes y abre su gimnasio en Dallas: Gimnasio Sanderson.
+NOTICIA x2 [karate] El cinturón de KSV Fight Night queda vacante. Mauricio Rufino es el nuevo campeón.
+NOTICIA x2 [karate] El cinturón de Way of Warlords FC queda vacante. Nick Fiorello es el nuevo campeón.
+NOTICIA x2 [karate] Juan Prueba cierra acuerdo con Kraken Energy (regional).
+NOTICIA x2 [karate] Juan Prueba competirá en Continental EKV de Karate: karate.
+NOTICIA x2 [karate] Juan Prueba, oro en Continental EKV de Karate (karate).
+NOTICIA x2 [karate] Kyle Neilson vuelve a pelear a los 39 años y firma con KSV. Le preguntan por qué y se encoge de hombros.
+NOTICIA x2 [karate] La agencia EuroFight Agency contacta a Juan Prueba.
+NOTICIA x2 [karate] Malee Fujimori hará desde ahora los combates de ONI Championship.
+NOTICIA x2 [karate] Shunta Nomurano deja Mendes Jiu-Jitsu: dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x2 [karate] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente)
+NOTICIA x2 [karate] 🃏 Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más. (Feliz 1 de abril)
+NOTICIA x2 [taekwondo] Andrew Rogers, campeón en Mundial WBKB sin Guantes (boxeo sin guantes).
+NOTICIA x2 [taekwondo] Henrique Marquez, campeón en Mundial WTK de Taekwondo (taekwondo).
+NOTICIA x2 [taekwondo] KSV Fight Night recorta gastos: le faltan nombres arriba.
+NOTICIA x2 [taekwondo] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril)
+NOTICIA x2 ¡jaula! ¡JAULA! [karate] Lucas Brannian pelea en la jaula de ONI y ahora también en ONI Kickboxing.
+NOTICIA x2 ¡jaula! ¡JAULA! [karate] Ruslan Bolkvadie pelea en la jaula de ONI y ahora también en ONI Grappling.
+NOTICIA x3 [karate] Anton Konovalev, campeón en Copa del Mundo FIAZ de Sambo (sambo).
+NOTICIA x3 [karate] El cinturón de DEPTH FC queda vacante. Juri Oharada es el nuevo campeón.
+NOTICIA x3 [karate] La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+NOTICIA x3 [karate] Lom-Ali Eskirov cuelga los guantes a los 38 años con un récord de 32-9. Se acaba una era en la división.
+NOTICIA x3 [karate] Michael Mitchell, campeón en EBJ Invitational (solo sumisión).
+NOTICIA x3 [karate] Sam Jackson, campeón en Mundial CJK (combat jiu-jitsu).
+NOTICIA x3 [karate] 🃏 El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Feliz 1 de abril)
+NOTICIA x3 [karate] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente)
+NOTICIA x3 [karate] 🃏 La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Feliz 1 de abril)
+NOTICIA x3 [karate] 🃏 La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Inocente, inocente)
+NOTICIA x3 [karate] 🃏 Los jueces podrán puntuar desde casa por videollamada a partir del mes que viene. (Feliz 1 de abril)
+NOTICIA x3 [karate] 🃏 Los jueces podrán puntuar desde casa por videollamada a partir del mes que viene. (Inocente, inocente)
+NOTICIA x3 [karate] 🃏 Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más. (Inocente, inocente)
+NOTICIA x3 [karate] 🎂 Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz.
+NOTICIA x3 [karate] 🏅 LOGRO: 🎯 Temporada Redonda — Cumple los tres objetivos de un año.
+NOTICIA x3 [karate] 🏅 LOGRO: 📓 Buen Alumno — Haz los deberes de cinco peleas.
+NOTICIA x3 [taekwondo] Juan Prueba no va a Nacional de Taekwondo. Una lesión entrenando.
+NOTICIA x3 ¡Lona! [karate] Junto Nakamura, campeón en Cinturón de la Lona (boxeo).
+NOTICIA x3 ¡kimono! [karate] Joao Mendez, campeón en Mundial IBJJK (jiu-jitsu con kimono).
+NOTICIA x4 [karate] Cage Warlords recorta gastos: tuvo que devolver las entradas de una noche grande.
+NOTICIA x4 [karate] El cinturón de AMK Fight Nights queda vacante. Akhmed Alilov es el nuevo campeón.
+NOTICIA x4 [karate] El contrato de Juan Prueba con Videojuegos RetroBox ha expirado.
+NOTICIA x4 [taekwondo] Juan Prueba competirá en Grand Prix WTK: taekwondo.
+NOTICIA x4 [taekwondo] Ultimate Fighting Association recorta gastos: no llena.
+NOTICIA x4 [taekwondo] Wilson Varelo no se va del todo: abre Varelo Partners y ya busca a quién representar.
+NOTICIA x41 [karate] Alejandro Florez cuelga los guantes a los 36 años con un récord de 26-5. Se acaba una era en la división.
+NOTICIA x5 [karate] Artem Suslenov, campeón en Riyad Fight Season (boxeo).
+NOTICIA x5 [karate] Juan Prueba cierra 2027 con todos sus objetivos cumplidos.
+NOTICIA x5 ¡jaula! ¡JAULA! [karate] Max Holliway pelea en la jaula de UFA y ahora también en Zufa Boxing.
+NOTICIA x6 [karate] Akzhol Makhmutov, campeón en Copa del Mundo UWV de Grecorromana (lucha grecorromana).
+NOTICIA x6 [karate] Cage Warlords cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x6 ¡JAULA! [karate] Rian Costello (7-2) se gana la UFA en la Contender: gana a Marcelo Augusta por KO en el 2.
+NOTICIA x69 ¡MMA! ¡JAULA! [karate] El cinturón de Oktagen MMA queda vacante. Marc Diakité es el nuevo campeón.
+NOTICIA x7 [karate] Abdalla Abdellaoui, campeón en Copa del Mundo WKV (karate).
+NOTICIA x7 [karate] Anueng Khatthamaraki, campeón en Copa del Mundo IFMO (muay thai amateur).
+NOTICIA x7 [karate] Jalin Turnley prueba en boxeo: debuta con Riyad Fight Season.
+NOTICIA x7 [karate] Juan Prueba cierra acuerdo con Videojuegos RetroBox.
+NOTICIA x7 [karate] Nay Oo, campeón en World Lethwei Kings (lethwei).
+NOTICIA x7 [karate] Rambolek Chor Ajalabban, campeón en Mundial WBK de Muay Thai (muay thai).
+NOTICIA x7 ¡JAULA! [karate] Miguel Navarros (8-0) se gana la UFA en la Contender: gana a Silvestre Sanches por SUB en el 2.
+NOTICIA x7 ¡jaula! ¡JAULA! [karate] Usman Nurmalov pelea en la jaula de UFA y ahora también en UFA BJJ.
+NOTICIA x8 [karate] Belal Etiabali, campeón en ONI Grappling (grappling).
+NOTICIA x8 [karate] Cage Warlords recorta gastos: le faltan nombres arriba.
+NOTICIA x9 [karate] Oleksandr Ksenzover, campeón en Copa del Mundo WAKU (full contact).
+OBJETIVO x1 [taekwondo] finalizaciones
+OBJETIVO x11 [karate] seguidores
+OBJETIVO x15 [karate] victorias
+OBJETIVO x2 [karate] invicto
+OBJETIVO x3 [karate] defensas
+OBJETIVO x7 [karate] ascenso
+OBJETIVO x7 [karate] peleas
+OBJETIVO x8 [karate] top
+PRENSA x1 [boxeoAmateur] ACTUALIDAD · Juan Prueba cierra 2026 con todos sus objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [boxeoAmateur] AL MINUTO · Juan Prueba cierra 2027 con 1 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [boxeoAmateur] AL MINUTO · Juan Prueba cierra 2028 con 1 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [boxeoAmateur] CAMPEONATO · Juan Prueba competirá en Torneo de los Balcanes: boxeo amateur. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x1 [boxeoAmateur] EN BREVE · Juan Prueba arrastra molestias: le ha vuelto a dar la espalda. 4 días de parón. ·  · Seguiremos informando. · []
+PRENSA x1 [boxeoAmateur] INSCRITOS · Juan Prueba competirá en Torneo de los Balcanes: boxeo amateur. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x1 [boxeoAmateur] MERCADO · El contrato de Juan Prueba con ProGuard Equipment ha expirado. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [boxeoAmateur] NEGOCIOS · Juan Prueba cierra acuerdo con ProGuard Equipment. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [boxeoAmateur] ÚLTIMA HORA · Juan Prueba arrastra molestias: le ha vuelto a dar la espalda. 4 días de parón. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [boxeoAmateur] ÚLTIMA HORA · Juan Prueba cierra 2030 con 1 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [boxeoAmateur] ÚLTIMA HORA · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [karate] ACTUALIDAD · Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [karate] ACTUALIDAD · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [karate] AL MINUTO · Juan Prueba cierra 2027 con todos sus objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [karate] AL MINUTO · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [karate] CAMPEONATO · Juan Prueba, oro en Continental EKV de Karate (karate). ·  · En su categoría ya saben a quién hay que ganar. · []
+PRENSA x1 [karate] EMPRESA · Juan Prueba cierra acuerdo con Videojuegos RetroBox. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [karate] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x1 [karate] EN CASA · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente) ·  · Un buen día también es noticia. · []
+PRENSA x1 [karate] INSCRITOS · Juan Prueba no va a Continental EKV de Karate. La rodilla no le deja competir. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x1 [karate] INSCRITOS · Juan Prueba no va a Nacional de Karate. No se presenta. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x1 [karate] NEGOCIOS · Juan Prueba cierra acuerdo con Clinica Capilar Renova. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [karate] OFICIAL · El contrato de Juan Prueba con Videojuegos RetroBox ha expirado. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [karate] PATROCINIOS · Juan Prueba cierra acuerdo con Omega Sports Lab. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [karate] PODIO · Juan Prueba, bronce en Continental EKV de Karate (karate). ·  · Las medallas marcan las carreras, y esta se va a recordar. · []
+PRENSA x1 [karate] ÚLTIMA HORA · La agencia Amir "Golden Boy" Hassan contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [taekwondo] AL MINUTO · Juan Prueba arrastra molestias: le ha vuelto a dar la cabeza. 4 días de parón. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [taekwondo] AL MINUTO · Juan Prueba arrastra molestias: le ha vuelto a dar la cabeza. 4 días de parón. ·  · Seguiremos informando. · []
+PRENSA x1 [taekwondo] AL MINUTO · Juan Prueba cierra 2026 con todos sus objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [taekwondo] AL MINUTO · Juan Prueba recibe un reconocimiento: Mejor historia de superación. Más de un año sin competir, y volver. ·  · Seguiremos informando. · []
+PRENSA x1 [taekwondo] CAMPEONATO · Juan Prueba no va a Nacional de Taekwondo. Una lesión entrenando. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x1 [taekwondo] EN BREVE · Juan Prueba cierra 2029 con 1 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [taekwondo] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [taekwondo] FICHAJE · El contrato de Juan Prueba con Banco Digital Neo ha expirado. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [taekwondo] OFICIAL · El contrato de Juan Prueba con BossGear International ha expirado. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [taekwondo] PATROCINIOS · Juan Prueba cierra acuerdo con BossGear International. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [taekwondo] ÚLTIMA HORA · Juan Prueba arrastra molestias: le ha vuelto a dar la cabeza. 4 días de parón. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x17 [karate] AL MINUTO · La agencia Mánager Regional López contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [boxeoAmateur] CAMPEONATO · Juan Prueba competirá en Final de la Copa World Boxeo: boxeo amateur. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x2 [boxeoAmateur] EN CASA · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x2 [karate] EMPRESA · Juan Prueba cierra acuerdo con Clinica RendimientoMax. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x2 [karate] EN BREVE · Juan Prueba cierra 2030 con todos sus objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [karate] FICHAJE · El contrato de Juan Prueba con Omega Sports Lab ha expirado. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x2 [karate] NEGOCIOS · Juan Prueba cierra acuerdo con Lince Apparel. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x2 [karate] PATROCINIOS · Juan Prueba cierra acuerdo con Kraken Energy (regional). ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x2 [karate] PODIO · Juan Prueba, oro en Karate Uno Premier (karate). ·  · Las medallas marcan las carreras, y esta se va a recordar. · []
+PRENSA x2 [taekwondo] ACTUALIDAD · Juan Prueba cierra 2030 con 0 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [taekwondo] ACTUALIDAD · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x2 [taekwondo] EN CASA · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x2 [taekwondo] EN CASA · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x2 [taekwondo] INSCRITOS · Juan Prueba no va a Open Internacional WTK. Una lesión entrenando. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x2 [taekwondo] ÚLTIMA HORA · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x25 [karate] ACTUALIDAD · La agencia Norte Fight Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x25 [karate] EN BREVE · La agencia Norte Fight Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x26 [karate] ACTUALIDAD · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x27 [karate] ÚLTIMA HORA · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x28 [karate] EN BREVE · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [boxeoAmateur] CAMPEONATO · Juan Prueba competirá en Copa World Boxeo: boxeo amateur. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x3 [karate] EN BREVE · Juan Prueba cierra 2028 con 2 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x3 [karate] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Un buen día también es noticia. · []
+PRENSA x3 [karate] FUERA DE FOCO · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x3 [karate] FUERA DE FOCO · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x3 [karate] INSCRITOS · Juan Prueba competirá en Karate Uno Premier: karate. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x3 [taekwondo] AL MINUTO · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [taekwondo] FUERA DE FOCO · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Un buen día también es noticia. · []
+PRENSA x3 [taekwondo] INSCRITOS · Juan Prueba competirá en Grand Prix WTK: taekwondo. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x31 [karate] AL MINUTO · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x33 [karate] ÚLTIMA HORA · La agencia Norte Fight Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x4 [boxeoAmateur] INSCRITOS · Juan Prueba competirá en Copa World Boxeo: boxeo amateur. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x4 [karate] CAMPEONATO · Juan Prueba competirá en Continental EKV de Karate: karate. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x4 [karate] EN BREVE · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x5 [karate] EN CASA · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Un buen día también es noticia. · []
+PRENSA x5 [karate] FUERA DE FOCO · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x5 [karate] ÚLTIMA HORA · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x5 [taekwondo] CAMPEONATO · Juan Prueba competirá en Grand Prix WTK: taekwondo. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x6 [karate] ACTUALIDAD · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x6 [karate] AL MINUTO · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+RED x1 [boxeoAmateur] Alexandre Zurawski: Juan Prueba en Final de la Copa World Boxeo. Lo tengo apuntado en la nevera.
+RED x1 ¡MMA! ¡JAULA! [boxeoAmateur] Doberdan MMA: El contrato de Juan Prueba con ProGuard Equipment ha expirado.
+RED x1 ¡MMA! ¡JAULA! [boxeoAmateur] Doberdan MMA: Juan Prueba cierra acuerdo con ProGuard Equipment.
+RED x1 ¡MMA! ¡JAULA! [karate] Doberdan MMA: Juan Prueba no va a Continental EKV de Karate. La rodilla no le deja competir.
+RED x1 ¡MMA! ¡JAULA! [karate] Doberdan MMA: Juan Prueba no va a Nacional de Karate. No se presenta.
+RED x1 ¡MMA! ¡JAULA! [karate] Doberdan MMA: Juan Prueba, bronce en Continental EKV de Karate (karate).
+RED x1 ¡MMA! ¡JAULA! [karate] Doberdan MMA: La agencia Amir "Golden Boy" Hassan contacta a Juan Prueba.
+RED x1 ¡MMA! ¡JAULA! [karate] Doberdan MMA: 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril)
+RED x1 ¡MMA! ¡JAULA! [taekwondo] Doberdan MMA: El contrato de Juan Prueba con BossGear International ha expirado.
+RED x1 ¡MMA! ¡JAULA! [taekwondo] Doberdan MMA: Juan Prueba cierra acuerdo con BossGear International.
+RED x1 ¡MMA! ¡JAULA! [taekwondo] Doberdan MMA: Juan Prueba recibe un reconocimiento: Mejor historia de superación. Más de un año sin competir, y volver.
+RED x10 ¡MMA! ¡JAULA! [karate] Doberdan MMA: Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos.
+RED x15 ¡MMA! ¡JAULA! [karate] Doberdan MMA: 🎂 Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz.
+RED x16 ¡MMA! ¡JAULA! [karate] MMA Sin Límites: Juan Prueba: 2-1 en karate.
+RED x2 [boxeoAmateur] Alexandre Zurawski: Este año voy a ver a Juan Prueba en Final de la Copa World Boxeo. Ya tengo el billete.
+RED x2 [boxeoAmateur] Alexandre Zurawski: Juan Prueba en Torneo de los Balcanes. Lo tengo apuntado en la nevera.
+RED x2 [boxeoAmateur] Cristian: ¿Hasta dónde llega Juan Prueba en Torneo de los Balcanes? Depende del cuadro, y el cuadro no lo elige nadie.
+RED x2 [boxeoAmateur] El_doberdan: Repasamos Final de la Copa World Boxeo peso por peso. De Juan Prueba hablamos veinte minutos. Nos pasamos quince.
+RED x2 [boxeoAmateur] El_doberdan: Repasamos Torneo de los Balcanes peso por peso. De Juan Prueba hablamos veinte minutos. Nos pasamos quince.
+RED x2 ¡MMA! ¡JAULA! [boxeoAmateur] Doberdan MMA: Juan Prueba arrastra molestias: le ha vuelto a dar la espalda. 4 días de parón.
+RED x2 ¡MMA! ¡JAULA! [boxeoAmateur] Doberdan MMA: Juan Prueba competirá en Final de la Copa World Boxeo: boxeo amateur.
+RED x2 ¡MMA! ¡JAULA! [boxeoAmateur] Doberdan MMA: Juan Prueba competirá en Torneo de los Balcanes: boxeo amateur.
+RED x2 ¡MMA! ¡JAULA! [karate] Doberdan MMA: Juan Prueba cierra acuerdo con Kraken Energy (regional).
+RED x2 ¡MMA! ¡JAULA! [karate] Doberdan MMA: La agencia EuroFight Agency contacta a Juan Prueba.
+RED x20 [karate] Alexandre Zurawski: Mi hija se ha apuntado a karate por Juan Prueba. Yo solo pago la cuota.
+RED x20 ¡MMA! ¡JAULA! [taekwondo] MMA Sin Límites: Juan Prueba: 4-3 en taekwondo.
+RED x203 ¡MMA! ¡JAULA! [karate] Doberdan MMA: La agencia Sandra Vidal Management contacta a Juan Prueba.
+RED x22 [taekwondo] Alexandre Zurawski: Mi hija se ha apuntado a taekwondo por Juan Prueba. Yo solo pago la cuota.
+RED x23 [boxeoAmateur] Alexandre Zurawski: Mi hija se ha apuntado a boxeo amateur por Juan Prueba. Yo solo pago la cuota.
+RED x23 ¡MMA! ¡JAULA! [boxeoAmateur] MMA Sin Límites: Juan Prueba: 3-0 en boxeo amateur.
+RED x27 ¡MMA! ¡JAULA! [karate] Doberdan MMA: La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+RED x3 ¡MMA! ¡JAULA! [boxeoAmateur] Gonzalo Campos MMA: Mañana publico la entrevista con Juan Prueba. Habla de Final de la Copa World Boxeo y no se deja nada dentro.
+RED x3 ¡MMA! ¡JAULA! [karate] Doberdan MMA: Juan Prueba, oro en Continental EKV de Karate (karate).
+RED x3 ¡MMA! ¡JAULA! [taekwondo] Doberdan MMA: Juan Prueba arrastra molestias: le ha vuelto a dar la cabeza. 4 días de parón.
+RED x3 ¡MMA! ¡JAULA! [taekwondo] Doberdan MMA: Juan Prueba no va a Nacional de Taekwondo. Una lesión entrenando.
+RED x35 ¡MMA! ¡JAULA! [karate] Gonzalo Campos MMA: Mañana publico la entrevista con Juan Prueba. Habla de Nacional de Karate y no se deja nada dentro.
+RED x38 [karate] Alexandre Zurawski: Juan Prueba en Nacional de Karate. Lo tengo apuntado en la nevera.
+RED x4 ¡MMA! ¡JAULA! [karate] Doberdan MMA: El contrato de Juan Prueba con Videojuegos RetroBox ha expirado.
+RED x4 ¡MMA! ¡JAULA! [karate] Doberdan MMA: 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente)
+RED x4 ¡MMA! ¡JAULA! [taekwondo] Doberdan MMA: 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril)
+RED x40 [karate] El_doberdan: Repasamos Nacional de Karate peso por peso. De Juan Prueba hablamos veinte minutos. Nos pasamos quince.
+RED x42 [karate] Alexandre Zurawski: Este año voy a ver a Juan Prueba en Nacional de Karate. Ya tengo el billete.
+RED x44 [karate] Cristian: ¿Hasta dónde llega Juan Prueba en Nacional de Karate? Depende del cuadro, y el cuadro no lo elige nadie.
+RED x46 [karate] Alexandre Zurawski: Llevo tiempo siguiendo a Juan Prueba y cada vez está mejor. Acordaos de este nombre.
+RED x5 ¡MMA! ¡JAULA! [karate] Doberdan MMA: Juan Prueba cierra 2027 con todos sus objetivos cumplidos.
+RED x53 [karate] El_doberdan: Pregunta de un oyente: ¿cuánto entrena Juan Prueba al día? Se lo preguntamos. Se rio.
+RED x68 [karate] Alexandre Zurawski: Me he cruzado con Juan Prueba en el súper. Llevaba tres kilos de pollo y nada más.
+RED x7 [taekwondo] Alexandre Zurawski: ¿Alguien sabe cuándo vuelve a competir Juan Prueba? Se le echa de menos.
+RED x7 ¡MMA! ¡JAULA! [boxeoAmateur] Doberdan MMA: Juan Prueba competirá en Copa World Boxeo: boxeo amateur.
+RED x7 ¡MMA! ¡JAULA! [karate] Doberdan MMA: Juan Prueba cierra acuerdo con Videojuegos RetroBox.
+RED x7 ¡MMA! ¡JAULA! [karate] Doberdan MMA: Juan Prueba competirá en Continental EKV de Karate: karate.
+RED x7 ¡MMA! ¡JAULA! [karate] Doberdan MMA: 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente)
+RED x8 ¡MMA! ¡JAULA! [karate] MMA Sin Límites: 4 victorias seguidas para Juan Prueba. Pocos llevan una racha así ahora mismo en su peso.
+RED x8 ¡MMA! ¡JAULA! [taekwondo] Doberdan MMA: Juan Prueba competirá en Grand Prix WTK: taekwondo.
+RED x9 ¡MMA! ¡JAULA! [karate] Gonzalo Campos MMA: Le he preguntado a Juan Prueba qué se hace después de ganarlo todo. Me ha dicho a qué hora entrena mañana.
+RESULTADO x1 [boxeoAmateur] A las seis, en la puerta → Es el único que nunca te pregunta cómo vas. / +4 fatiga · +1 cardio
+RESULTADO x1 [boxeoAmateur] Alguien grabó tu coche → Un bombero lo comparte: «Hizo justo lo que hay que hacer». / +236 seguidores
+RESULTADO x1 [boxeoAmateur] Alguien tenía una foto → Tres minutos de vídeo, sin guion. Pagas el coche y das la cara. / Toni también tiene que darla. / -$900 · -3 moral
+RESULTADO x1 [boxeoAmateur] Cuatro noches en el sofá → «Era tan fácil como eso», dice Paula. / +5 moral · +4 fatiga
+RESULTADO x1 [boxeoAmateur] El pez se queda → Deja el pez de garantía. / +3 moral
+RESULTADO x1 [boxeoAmateur] El segundo de la lista → Firmas un papel de media página. Ya no puedes ir: tendrás que volver a ganártela. / Samuel Torres compite con tu dorsal. Le queda grande.
+RESULTADO x1 [boxeoAmateur] El teléfono boca abajo → Tienes razón. Y esa noche no te sirve de nada tenerla. / -6 moral
+RESULTADO x1 [boxeoAmateur] El último tren → Ese fin de semana duermes hasta tarde. / El lunes salen los nombres. Los lees dos veces, por si acaso.
+RESULTADO x1 [boxeoAmateur] Era él → No llama. Tenías razón, y no sirve de nada. / +$600 · -4 moral
+RESULTADO x1 [boxeoAmateur] Gotea en mitad de la sala → Ocho horas de pie enseñando lo mismo a doscientas personas. Llega para media obra. / El torneo se hace en la mitad que no gotea.
+RESULTADO x1 [boxeoAmateur] Ha salido adelante sin ti → Abre la puerta y no dice nada. Pone otro plato en la mesa. / +6 fatiga
+RESULTADO x1 [boxeoAmateur] Habitación 214 → «Un poco. Luego pica», le dices. Le enseñas la ceja. / Se pasa la tarde buscando una cicatriz mejor que la tuya.
+RESULTADO x1 [boxeoAmateur] Iros a vivir juntos → Paula lo entiende, pero no le hace gracia.
+RESULTADO x1 [boxeoAmateur] La dirección de la empresa → «Contaba las cajas de verdad.» Te devuelve hasta el último sobre. / -8 moral
+RESULTADO x1 [boxeoAmateur] La foto, en portada → Vive a cuarenta minutos de ti. Santiago abre la puerta y no se sorprende. / +111 seguidores
+RESULTADO x1 [boxeoAmateur] La lista del seleccionador → Cuatro trenes de madrugada. Los domingos por la noche no te acuerdas de en qué ciudad has dormido. / Aprendes algo. Y llegas al lunes reventado.
+RESULTADO x1 [boxeoAmateur] La matrícula → Una asignatura detrás de otra, de noche. Vas a tardar el doble. / Mejoras más despacio durante 58 meses. / +5 fatiga
+RESULTADO x1 [boxeoAmateur] Llega tarde tres días → Asiente. Al día siguiente llega una hora antes, y no te saluda.
+RESULTADO x1 [boxeoAmateur] Lo has leído tú también → Grabas once segundos en el coche. «No es verdad». / Ahora más vale que no lo sea.
+RESULTADO x1 [boxeoAmateur] Lo que sí puedes hacer → Llevas a alguien al colegio. Aprendes a hacer un arroz. Nadie te pregunta por el peso. / +8 moral · -20 fatiga · -2 cardio
+RESULTADO x1 [boxeoAmateur] No quiere que entrenes hoy → Duermes once horas. Tenía razón.
+RESULTADO x1 [boxeoAmateur] Novecientos kilómetros → Van sus padres. En el coche de vuelta nadie pone la radio. / -2 moral
+RESULTADO x1 [boxeoAmateur] Otro escudo en el pecho → Tu maestro se entera por otro. No lo menciona, pero ese mes no te cobra las clases sueltas. / +3 moral
+RESULTADO x1 [boxeoAmateur] Paula casi no te ve → Una semana sin gimnasio. Descansas, y en casa respiran.
+RESULTADO x1 [boxeoAmateur] Plazas para deportistas → Subes la cuerda más rápido que nadie y te dan el casco. Durante tres años cobras $1300 al mes. / Mejoras más despacio durante 14 meses.
+RESULTADO x1 [boxeoAmateur] Preguntan por ti → Cuelga sin despedirse. Le ha encantado.
+RESULTADO x1 [boxeoAmateur] Quien durmió en tu cama → Contesta al minuto: «El colchón es malísimo».
+RESULTADO x1 [boxeoAmateur] Te llaman del hospital → Dice que está bien, que no te preocupes. Al colgar, no te lo crees. / -4 moral · +1 disciplina
+RESULTADO x1 [boxeoAmateur] Te lo cuenta su madre → Dos folios. Contesta a los tres meses, con una palabra: «Vale».
+RESULTADO x1 [boxeoAmateur] Tiene tu nariz → Guarda la foto con cuidado. «Tranquilo. Solo quería verte de cerca.» / -5 moral
+RESULTADO x1 [boxeoAmateur] Toni tiene una idea → Brindáis con zumo en un local vacío. / -$4000
+RESULTADO x1 [boxeoAmateur] Treinta años y una caja → Le llega una carta de una empresa que te has inventado. Trabajará desde casa, contando cajas. Son $600 al mes. / +2 moral
+RESULTADO x1 [boxeoAmateur] Turista → Te abre él. Te deja sin aire tres veces y después pone agua a hervir. / «Mañana, a la misma hora». Sales sabiendo bastante más.
+RESULTADO x1 [boxeoAmateur] Un Día con la Cámara → -1 disciplina · Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x1 [boxeoAmateur] Un cajón lleno de cartas → Año y medio pagando $300 al mes. Lola no levanta la vista del suelo.
+RESULTADO x1 [boxeoAmateur] Un coche en la cuneta → Los bomberos tardan once minutos. Los cuentas todos. / -4 moral
+RESULTADO x1 [boxeoAmateur] Un tejado con goteras → Toni se levanta sin terminar de comer. «Media casa es mía.» / -3 moral
+RESULTADO x1 [boxeoAmateur] Una cama libre → Tu maestro no dice nada. Al día siguiente ha cambiado las bombillas fundidas de la sala.
+RESULTADO x1 [boxeoAmateur] Una carta de su abogado → La casa es tuya. El primer invierno se cae medio tejado. / -$6000
+RESULTADO x1 [boxeoAmateur] Una foto de su portal → Trescientas respuestas en una noche. La gente aplaude. Los otros, también. / -5 moral · +7 fatiga · +546 seguidores
+RESULTADO x1 [boxeoAmateur] Una litera en el salón → Trae un pez y una lista de cosas que no come. / Mejoras más despacio durante 12 meses.
+RESULTADO x1 [boxeoAmateur] Una silla libre → El primer día te corrige los pies durante dos horas. No sabías que tenías tan mal los pies. / Al otro se lo cuentas por mensaje. Contesta con un pulgar.
+RESULTADO x1 [boxeoAmateur] Uno ha llamado al timbre → Abre su madre. Te grabó un vecino, y lo que se ve es a un luchador en la puerta de una señora. / -7 moral
+RESULTADO x1 [boxeoAmateur] Ya no pregunta a qué hora vuelves → Las tardes son vuestras. En el gimnasio preguntan por ti. / -8 fatiga / Mejoras más despacio durante 4 meses.
+RESULTADO x1 [karate] A las seis, en la puerta → Es el único que nunca te pregunta cómo vas. / +4 fatiga · +1 cardio · -1 disciplina
+RESULTADO x1 [karate] Chema se ha quedado sin trabajo → Hiciste lo correcto. No sienta como dicen. / -2 moral
+RESULTADO x1 [karate] Dylan Hantea te pide dinero → Dice que lo entiende. La conversación se acaba pronto.
+RESULTADO x1 [karate] El escudo viejo → «Llevas las manos bajas», dice. Es lo único que dice. Tenía razón. / +1 moral
+RESULTADO x1 [karate] El mismo lado del cuadro → Dices que tienes la espalda mal. Nadie se lo cree y nadie lo dice. / Pierdes el torneo y la inscripción. Dylan Hantea te deja un café en la taquilla, sin nota.
+RESULTADO x1 [karate] El último recibo → La pones junto a los trofeos. Es el que más costó. / +3 moral
+RESULTADO x1 [karate] Eso solo lo sabía una persona → Bloqueas su número. En el gimnasio pegas más fuerte de la cuenta. / -6 moral · +3 moral · -2 disciplina / Mejoras más despacio durante 3 meses.
+RESULTADO x1 [karate] Habitación 214 → Le haces firmar un recibo en una servilleta. / Te lo devuelve su padre a las tres semanas, con el recibo. El crío quería venir, pero tenía partido.
+RESULTADO x1 [karate] La dirección de la empresa → Asiente. Desde ese día firma las hojas con otro nombre, por si te das cuenta. / -5 moral
+RESULTADO x1 [karate] La mujer del coche → Dice que sí por educación. Se ve en el vídeo. / +888 seguidores
+RESULTADO x1 [karate] La música → A la tercera canción te descubres moviendo los pies.
+RESULTADO x1 [karate] La pregunta de la cena → Se ríen. Tú también, un segundo más tarde que ellos.
+RESULTADO x1 [karate] La puerta abierta → A los tres días hay una bolsa de deporte en el felpudo. Nadie llama al timbre. / Está todo menos el orgullo. Pagas y no preguntas.
+RESULTADO x1 [karate] La rodilla, a dos semanas → Tachan tu nombre y sube el primer reserva. Viste la final en el hotel, con hielo. / 8 días de baja. La rodilla se cura entera.
+RESULTADO x1 [karate] Les han encontrado → Pagan, y uno deja la carrera. / +$8800 · -2 moral
+RESULTADO x1 [karate] Línea 14, asiento de atrás → Al día siguiente, la mitad del autobús te guarda el asiento. / La otra mitad te despierta en tu parada.
+RESULTADO x1 [karate] Once cartas sin abrir → Amparo te da las gracias. Es lo peor que podía decirte. / -5 moral
+RESULTADO x1 [karate] Plazas para deportistas → Te dan $700 al mes durante catorce meses, y una hoja con los puestos que tienes que hacer. / La pegas en la nevera y ya no la despegas.
+RESULTADO x1 [karate] Solo es una firma → Tu nombre va debajo del suyo, en letra más pequeña. / El director te pide un autógrafo aparte.
+RESULTADO x1 [karate] Treinta años y una caja → Le llega una carta de una empresa que te has inventado. Trabajará desde casa, contando cajas. Son $600 al mes.
+RESULTADO x1 [karate] Tres horas de vídeo → En la última, para la imagen y no dice nada. Tú lo ves también.
+RESULTADO x1 [karate] Turista → Letra grande, en negro. La lees cada vez que te atas las zapatillas.
+RESULTADO x1 [karate] Un cajón lleno de cartas → Año y medio pagando $300 al mes. Emilio no levanta la vista del suelo.
+RESULTADO x1 [karate] Un papel doblado en cuatro → En recepción le dicen que ha habido un error a su favor. / Pelea. Todo el gimnasio sabe quién fue el error.
+RESULTADO x1 [karate] Un tejado con goteras → Antonia se levanta sin terminar de comer. «Media casa es mía.» / -3 moral
+RESULTADO x1 [karate] Una carta de Chema → Habláis cuarenta minutos. Los diez primeros, de nada.
+RESULTADO x1 [karate] Una carta de su abogado → La compra alguien que no ha estado nunca en el pueblo. Os llega la mitad a cada uno, con prisa y mal pagada. / +$3500 · -7 moral
+RESULTADO x1 [karate] Una foto de su portal → Se muda en una semana, con la mitad de sus cosas. / -$2650 · -2 moral
+RESULTADO x1 [karate] Una libreta con tu nombre → No sabe quién eres, pero te sube la guardia con dos dedos.
+RESULTADO x1 [karate] Veinte segundos → Dos minutos, sin gritar, con las orejas rotas en primer plano. Los tuyos lo comparten todos. En la tele no lo ponen. / +4,4K seguidores
+RESULTADO x1 [karate] Visita al Hospital → +4 moral · +833 seguidores · +2 fatiga
+RESULTADO x1 [karate] «Contesta tú» → Dos líneas. Sara te corrige una falta de ortografía.
+RESULTADO x1 [karate] «Di que estaba contigo» → «Tú también has necesitado que alguien callara», dice Chema. Y no le falta razón.
+RESULTADO x1 [karate] «¿Y tú quién eras?» → Una mujer paciente, tres tardes por semana. Te manda notas de voz. / Cuesta $300 al mes. / -2 moral
+RESULTADO x1 [taekwondo] A las seis, en la puerta → Es el único que nunca te pregunta cómo vas. / +4 fatiga · +1 cardio · +2 disciplina
+RESULTADO x1 [taekwondo] Alguien tenía una foto → No se lo cree nadie. A partir de hoy, cada cosa que digas la mirarán dos veces. / -251 seguidores
+RESULTADO x1 [taekwondo] Carla casi no te ve → Una semana sin gimnasio. Descansas, y en casa respiran.
+RESULTADO x1 [taekwondo] Cinco meses de «unos días» → Lo entiende. Deja las sábanas dobladas y una nota que no lees hasta la noche. / -2 moral · -10 fatiga
+RESULTADO x1 [taekwondo] El escudo viejo → «Llevas las manos bajas», dice. Es lo único que dice. Tenía razón.
+RESULTADO x1 [taekwondo] El ojo morado → «Ya lo sé. Repítelo, pero en el saco.»
+RESULTADO x1 [taekwondo] El último recibo → La pones junto a los trofeos. Es el que más costó.
+RESULTADO x1 [taekwondo] Era él → «Tenías razón, y ojalá no.» / +$1100 · +4 moral
+RESULTADO x1 [taekwondo] Eso solo lo sabía una persona → Le escribes: «Tenemos que vernos». Contesta con un «vale» y nada más. / -4 moral
+RESULTADO x1 [taekwondo] Habitación 214 → No dice nada. Lo aprieta hasta que se le marca en la mano. / No lo cuentas en ningún sitio.
+RESULTADO x1 [taekwondo] Iros a vivir juntos → Carla lo entiende, pero no le hace gracia.
+RESULTADO x1 [taekwondo] La cama de al lado → En el autobús os sentáis juntos. Tu cama de siempre se te ha quedado corta. / Lo que aprendías de más allí, se acabó. / -10 fatiga
+RESULTADO x1 [taekwondo] La habitación del fondo → Un cuarto con ventana. Le pagas $350 al mes hasta que pueda él.
+RESULTADO x1 [taekwondo] La lista del seleccionador → Va otro. En la foto oficial hay un hueco entre dos que nadie explica. / Tú, ese día, haces lo tuyo en tu gimnasio.
+RESULTADO x1 [taekwondo] La mujer del coche → El bizcocho está seco. Os lo coméis entero.
+RESULTADO x1 [taekwondo] La pregunta de la cena → Los jueves, de siete a nueve. Es de contabilidad y te gusta más de lo que vas a reconocer. / Mejoras más despacio durante 9 meses.
+RESULTADO x1 [taekwondo] Llega antes que tú → Una de cada diez veces tiene razón. Esa vez la repite todo el mes. / Mejoras más deprisa durante 8 meses.
+RESULTADO x1 [taekwondo] Lo que sí puedes hacer → Te quitas la venda tú, en el baño. Vuelves 36 días antes de lo que te dijeron. / Durante 9 meses llegarás algo peor a las peleas. / -3 resistencia a lesiones · +5 moral
+RESULTADO x1 [taekwondo] Línea 14, asiento de atrás → Llega con un lazo y tres cámaras: +890 seguidores. Es tuyo; el seguro, también. / En la línea 14 han pegado la foto detrás del conductor.
+RESULTADO x1 [taekwondo] No fue Vicente → «Me ha dolido», dice Vicente. «Pero has venido a preguntarlo.»
+RESULTADO x1 [taekwondo] Novecientos kilómetros → Amanece por el camino. Está sentado en un bordillo, con una mochila de niño. / +14 fatiga
+RESULTADO x1 [taekwondo] OFERTA DE PATROCINIO → Rechazas a ProGuard Equipment. Volverán a llamar otras marcas.
+RESULTADO x1 [taekwondo] Once cartas sin abrir → Manuel te da las gracias. Es lo peor que podía decirte. / -5 moral
+RESULTADO x1 [taekwondo] Plazas para deportistas → El viernes estás entrenando. A las dos y un minuto miras el reloj.
+RESULTADO x1 [taekwondo] Treinta años y una caja → «No quiero limosna.» Al día siguiente está allí a las siete, con la fiambrera. Cobra $500 al mes.
+RESULTADO x1 [taekwondo] Tres asaltos y sin ganador → Los dos os dais flojo y os abrazáis mucho. Cobras $13.3K. / En el vestuario de al lado, uno que pelea en serio se venda las manos y no te mira.
+RESULTADO x1 [taekwondo] Un cajón lleno de cartas → Año y medio pagando $300 al mes. Pilar no levanta la vista del suelo. / +2 moral
+RESULTADO x1 [taekwondo] Un cartel de pisos → Das un rodeo de media hora. Lo darás siempre. / -5 moral
+RESULTADO x1 [taekwondo] Un jueves bueno → Cuarenta y dos minutos. No los borrarás nunca. / +3 moral
+RESULTADO x1 [taekwondo] Un tejado con goteras → Firmáis en diez minutos. Cuatro generaciones en diez minutos. / +$7200 · -5 moral
+RESULTADO x1 [taekwondo] Una cama libre → En la habitación hay dos literas y un armario para cuatro. El primer día te ganan todos. / Mejoras más deprisa durante 18 meses.
+RESULTADO x1 [taekwondo] Una foto de su portal → Trescientas respuestas en una noche. La gente aplaude. Los otros, también. / -5 moral · +7 fatiga · +1,3K seguidores
+RESULTADO x1 [taekwondo] Una silla libre → Grabas tus asaltos y los ves a cámara lenta. No le debes nada a nadie. / Tardarás más. Y habrá fallos que no vas a ver.
+RESULTADO x1 [taekwondo] Ya no pregunta a qué hora vuelves → «Siempre es después de la próxima.» Se va a dormir y deja la luz encendida. / -4 moral / Mejoras más deprisa durante 3 meses.
+RESULTADO x1 [taekwondo] «Contesta tú» → Dos líneas. Carla te corrige una falta de ortografía.
+RESULTADO x1 [taekwondo] «¿Y tú quién eras?» → Los jueves son suyos. Unos te reconoce; otros te enseña desde el principio. / -4 moral / Mejoras más despacio durante 8 meses.
+RESULTADO x11 [karate] Charla en un Colegio → +1 reputación · +1 carisma · +2 fatiga
+RESULTADO x11 [karate] OFERTA DE PATROCINIO → Contrato firmado: +$50/mes durante 18 meses
+RESULTADO x12 [karate] Sesión de Fotos → Buscarán a otro.
+RESULTADO x13 [karate] Sesión de Fotos → +$200 · +3 fatiga
+RESULTADO x14 [karate] Una Nutricionista Nueva → Te quedas con el dinero.
+RESULTADO x2 [karate] Clase para los Chavales → +3 moral · +1 reputación · +3 fatiga · Veinte chavales imitándote a la vez. Sales con la moral por las nubes.
+RESULTADO x2 [karate] El segundo de la lista → La has ganado compitiendo y nadie dice lo contrario. / Por la noche te escribe el chaval. Va a entrenar más que nunca.
+RESULTADO x2 [karate] El teléfono boca abajo → Se lo das desbloqueado. Tarda veinte minutos en devolvértelo. / -3 moral
+RESULTADO x2 [karate] Eres tú, y no eres tú → Tu abogado pregunta cómo se demuestra que uno no ha dicho algo. / -$3300
+RESULTADO x2 [karate] Gotea en mitad de la sala → Pones $9000. El torneo se hace. / En la pared, junto al extintor, alguien ha escrito tu nombre a rotulador. Con una falta.
+RESULTADO x2 [karate] La matrícula → La carta acaba en un cajón. En casa dicen que te apoyan, mirando la tele. / Mejoras más deprisa durante 14 meses.
+RESULTADO x2 [karate] Lo has leído tú también → Una maleta, un guiño y nada más. +725 seguidores antes de comer. / En el vestuario, tu taquilla tiene un cartel: «Se alquila».
+RESULTADO x2 [karate] Otro escudo en el pecho → Desde hoy te entrena el suyo y cobras $500 al mes durante dos años. / El escudo viejo no lo tiras. Tampoco sabes dónde ponerlo.
+RESULTADO x2 [karate] Tiene tu nariz → Tarda mucho en contestar. «Pensé que no lo sabrías nunca.» / -4 moral
+RESULTADO x2 [karate] Un Día con la Cámara → +752 seguidores · +1 carisma · +3 fatiga
+RESULTADO x2 [karate] Un coche en la cuneta → Rompes la luna con el codo. Es una mujer mayor, y pregunta por su perro.
+RESULTADO x2 [karate] Visita al Hospital → +150 seguidores · +2 fatiga
+RESULTADO x2 [taekwondo] Alguien llama a las dos de la mañana → «Solo unos días», dice. Lo dice cada semana. / +6 fatiga
+RESULTADO x2 [taekwondo] Boda de un Amigo → +3 moral · +4 fatiga · +0,6 kg (pesas 76,6 kg)
+RESULTADO x2 [taekwondo] Carta de Hacienda → -$30 · Ganas el recurso: solo pagas al gestor.
+RESULTADO x2 [taekwondo] Dos maletas en la entrada → El ascensor tarda mucho. Ninguno dice nada. / -18 moral / Mejoras más despacio durante 5 meses.
+RESULTADO x2 [taekwondo] El mismo lado del cuadro → Esa semana entrenáis en horarios distintos. / Será tu primer combate del día. Pase lo que pase, el lunes os veis en el vestuario.
+RESULTADO x2 [taekwondo] La mitad de una casa → Es lo justo. Lo dice el notario, lo dice la ley, y no lo dice nadie más. / +$8000 · -4 moral
+RESULTADO x2 [taekwondo] La puerta abierta → Te dan una copia de la denuncia. Eso es todo lo que te dan. / En la ficha pondrá siempre lo que ganaste. En la pared, nada.
+RESULTADO x2 [taekwondo] La puerta no estaba forzada → Se lo llevan delante de su madre. / -$1500 · -4 moral
+RESULTADO x2 [taekwondo] La rodilla, a dos semanas → Te la vendas cada mañana antes de que entre nadie. / Vas a llegar por debajo de lo tuyo, y un mal giro puede acabar en meses de baja.
+RESULTADO x2 [taekwondo] Tu Familia Viene a Verte → +6 moral · -5 fatiga
+RESULTADO x2 [taekwondo] Un papel doblado en cuatro → Tarda en cogerlo. «Te lo devuelvo.» / No se le va a olvidar.
+RESULTADO x2 [taekwondo] Una furgoneta y dos viajes → Lo sigue siendo. Este año no hay cena en familia. / -7 moral
+RESULTADO x2 [taekwondo] Visita al Hospital → +6 moral · +1,5K seguidores · +2 fatiga
+RESULTADO x2 [taekwondo] «Di que estaba contigo» → Lo dices sin pestañear. Te sorprende lo fácil que es. / -2 moral · -2 disciplina
+RESULTADO x3 [karate] Conoces a alguien → Empezáis a veros. Te ríes más que antes.
+RESULTADO x3 [karate] Iros a vivir juntos → Nueva casa. Por fin un sitio donde descansar de verdad.
+RESULTADO x3 [karate] Un Día con la Cámara → Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x3 [karate] Un perro en el felpudo → Se come una zapatilla la primera noche. La izquierda. / -$300
+RESULTADO x3 [karate] Una Nutricionista Nueva → -$500 · -0,8 kg (pesas 74,5 kg) · Un mes comiendo al gramo. La báscula lo nota.
+RESULTADO x3 [karate] Una Nutricionista Nueva → -$700 · -0,8 kg (pesas 74,5 kg) · +1 disciplina · Un mes comiendo al gramo. La báscula lo nota.
+RESULTADO x3 [karate] Visita al Hospital → +2 moral · Te mandan una foto suya con la camiseta puesta. Le llega a las rodillas.
+RESULTADO x3 [karate] Visita al Hospital → Te mandan una foto suya con la camiseta puesta. Le llega a las rodillas.
+RESULTADO x4 [karate] Clases Particulares → -6 fatiga · Las tardes libres te sientan bien.
+RESULTADO x4 [karate] Tu Familia Viene a Verte → +1 disciplina · Te ven entrenar desde la grada y se van.
+RESULTADO x4 [karate] Visita al Hospital → +1,3K seguidores · +2 fatiga
+RESULTADO x5 [karate] Semana de Fisio → -$700 · -20 fatiga
+RESULTADO x5 [karate] Tu Familia Viene a Verte → Te ven entrenar desde la grada y se van.
+RESULTADO x6 [karate] Boda de un Amigo → +4 fatiga · +0,6 kg (pesas 75,8 kg)
+RESULTADO x6 [karate] Carta de Hacienda → -$300
+RESULTADO x6 [karate] Charla en un Colegio → Lo entienden.
+RESULTADO x6 [karate] Coche Averiado → -$250 · Te lo devuelven en dos días.
+RESULTADO x6 [karate] OFERTA DE PATROCINIO → Rechazas a Banco Digital Neo. Volverán a llamar otras marcas.
+RESULTADO x6 [karate] Un Día con la Cámara → +1 disciplina · Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x6 [karate] Un Día con la Cámara → +1,9K seguidores · +1 carisma · +3 fatiga
+RESULTADO x6 [taekwondo] Clase para los Chavales → +1 reputación · +3 fatiga · Veinte chavales imitándote a la vez. Sales con la moral por las nubes.
+RESULTADO x7 [karate] Coche Averiado → +8 fatiga · -3 moral · Una hora más de viaje cada día.
+RESULTADO x7 [karate] TURRÓN EN LA MESA → Feliz Navidad · +8 moral · +0,3 kg en la báscula
+RESULTADO x8 [karate] Boda de un Amigo → -5 moral · No se lo toma bien.
+RESULTADO x8 [karate] Conoces a alguien → Le dices que ahora no es el momento. Todo para la carrera.
+RESULTADO x8 [karate] TURRÓN EN LA MESA → Agua con gas y mirada al frente · -3 moral · +1 disciplina
+RESULTADO x8 [karate] Tu Familia Viene a Verte → -5 fatiga
+RESULTADO x9 [karate] Clase para los Chavales → -5 fatiga · Fin de semana de sofá. El club lo entiende.
+SUCESO x1 [boxeoAmateur] A las seis, en la puerta · El perro no perdona un día. Ni la lluvia ni los domingos. / Lola se tapa la cabeza con la almohada. · [Salir a correr con él] [Hacer turnos] []
+SUCESO x1 [boxeoAmateur] Alguien grabó tu coche · Se te ve de pie en el arcén, con el teléfono en la oreja. / La mujer se salvó. Eso casi nadie lo cuenta. · [Explicar lo que hiciste y por qué] [Esperar a que pase] []
+SUCESO x1 [boxeoAmateur] Conoces a alguien · Se llama Paula. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [boxeoAmateur] Cuatro noches en el sofá · Te duele la espalda y algo más. / Paula pasa por el salón sin encender la luz. · [Contarlo todo desde el principio] [Esperar a que se le pase] []
+SUCESO x1 [boxeoAmateur] Dos maletas en la entrada · Paula no grita. Eso es lo que da miedo. / «Llevo un año viviendo a solas contigo.» · [Pedir otra oportunidad] [Dejar que se vaya] []
+SUCESO x1 [boxeoAmateur] El pez se queda · Santiago ha vuelto a por él. El crío ha crecido cuatro dedos y ya no pide permiso para abrir la nevera. / No quiere soltar la litera. · [Que venga los veranos] [Despedirte en el portal] []
+SUCESO x1 [boxeoAmateur] El teléfono boca abajo · Paula ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [boxeoAmateur] El último tren · Queda el preolímpico. Ciento veinte personas de cuarenta países y las plazas que han sobrado. / Tres combates en un día. Con dos no basta. · [Ir a por la plaza] [Quedarse] []
+SUCESO x1 [boxeoAmateur] Era él · Encuentran tus cosas en su garaje. Quique no ha vuelto a llamar. / Había dado la cara por su primo. · [Ir a buscarle] [Esperar a que llame él] []
+SUCESO x1 [boxeoAmateur] Ha salido adelante sin ti · Manuel ya está en casa. / Cuando llamas, se pone otra persona. Dice que está descansando. · [Presentarte con la maleta] [Mandar dinero] []
+SUCESO x1 [boxeoAmateur] La dirección de la empresa · Lola ha ido a dar las gracias en persona. En esa dirección hay una peluquería. / Te espera en tu portal con la carta en la mano. · [Reconocerlo] [Jurar que será un error] []
+SUCESO x1 [boxeoAmateur] La foto, en portada · Alguien ha publicado la foto vieja al lado de una tuya. La nariz es la misma. / Él no ha dicho una palabra. A Manuel le tiemblan las manos. · [Ir a buscarle] [Decir que es un montaje] []
+SUCESO x1 [boxeoAmateur] La lista del seleccionador · Tu nombre sale en la lista de la selección de boxeo amateur. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. · [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+SUCESO x1 [boxeoAmateur] La mitad de una casa · La familia quiere dejar la casa repartida, para no discutir luego. / Santiago vive en ella y no tiene otra. Tu mitad son $8000. · [Renunciar a tu mitad] [Pedir lo que te toca] []
+SUCESO x1 [boxeoAmateur] La puerta no estaba forzada · Te han vaciado la casa. Faltan $800, y quien entró sabía dónde estaba la llave. / Quique tiene un primo que debe dinero. · [Denunciar al primo] [Hablarlo antes con Quique] [Cambiar la cerradura y callarte]
+SUCESO x1 [boxeoAmateur] La rodilla, a dos semanas · Un mal apoyo en el calentamiento. No está rota, pero no dobla del todo. / Quedan 16 días para Torneo de los Balcanes. · [Competir igual] [Retirarte del cuadro] [Ir, y parar si duele]
+SUCESO x1 [boxeoAmateur] Llega tarde tres días · Leandro Pedraza nunca llega tarde. Hoy ha sido el tercer día. · [Preguntarle si está bien] [Decirle que no puede ser] []
+SUCESO x1 [boxeoAmateur] No quiere que entrenes hoy · Leandro Pedraza te ve la cara y te manda a casa. Tú te encuentras bien. · [Hacerle caso] [Entrenar igual] []
+SUCESO x1 [boxeoAmateur] Novecientos kilómetros · Las tres de la mañana. Quique llama desde una gasolinera, a novecientos kilómetros. Llevaba dos meses sin contestar a nadie. / «Ven a por mí.» / Copa World Boxeo: faltan 12 días. · [Coger las llaves] [Mandarle un billete] [Avisar a su familia]
+SUCESO x1 [boxeoAmateur] OFERTA DE PATROCINIO · Clinica RendimientoMax /  / Mensaje directo: 'Clinica RendimientoMax te ha enviado una propuesta de patrocinio. +$250/mes.' /  / Centro de medicina deportiva. Te cubren revisiones + imagen de marca. /  / Letra pequeña: / 2 publicaciones al mes en tus redes. · [FIRMAR (+$250/mes)] [DECLINAR] []
+SUCESO x1 [boxeoAmateur] OFERTA DE PATROCINIO · Kraken Energy (regional) /  / Mensaje directo: 'Kraken Energy (regional) te ha enviado una propuesta de patrocinio. +$240/mes.' /  / Acuerdo regional. Tu cara en las latas locales. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$240/mes)] [DECLINAR] []
+SUCESO x1 [boxeoAmateur] OFERTA DE PATROCINIO · Omega Sports Lab /  / Mensaje directo: 'Omega Sports Lab te ha enviado una propuesta de patrocinio. +$230/mes.' /  / Laboratorio de nutrición de alto nivel. Contrato de embajador científico. · [FIRMAR (+$230/mes)] [DECLINAR] []
+SUCESO x1 [boxeoAmateur] OFERTA DE PATROCINIO · ProGuard Equipment /  / Tu mánager te avisa: 'ProGuard Equipment ha hecho una oferta formal. +$200/mes.' /  / Fabricante de equipos de protección. Contrato de 2 años. /  / Letra pequeña: / Prima de $150 por cada victoria. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [boxeoAmateur] OFERTA DE PATROCINIO · Restaurante Brasa Negra /  / 'Restaurante Brasa Negra te ha seguido durante tus últimos combates. Queremos hablar. +$50/mes.' /  / Asador que te alimenta y te paga. Buen trato. /  / Letra pequeña: / Prima de $50 por cada victoria. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [boxeoAmateur] OFERTA DE PATROCINIO · Rhino Sports /  / Un representante de Rhino Sports te espera en el hotel del evento. +$300/mes. /  / Equipamiento de combate con presencia mundial. /  / Letra pequeña: / Prima de $200 por cada victoria. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$300/mes)] [DECLINAR] []
+SUCESO x1 [boxeoAmateur] Paula casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Paula te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x1 [boxeoAmateur] Plazas para deportistas · Han salido plazas en el cuerpo de bomberos, con cupo para deportistas. Sueldo todos los meses y turnos de noche el primer año. / Lola ha imprimido las bases y las ha subrayado. · [Presentarte] [Dejar pasar el plazo] [Pedir una beca a cambio de resultados]
+SUCESO x1 [boxeoAmateur] Preguntan por ti · Un periodista le pregunta a Leandro Pedraza por tu punto débil. Te lo cuenta al momento. · [Decirle que se invente algo] [Decirle que no conteste] []
+SUCESO x1 [boxeoAmateur] Quien durmió en tu cama · El que se quedó con tu cama en el centro acaba de ganar el nacional júnior. En la entrevista da las gracias «al que dijo que no». / Lo ves en el bar del club, con tu maestro al lado. · [Pedirle a tu maestro el doble de horas] [Mandarle la enhorabuena] []
+SUCESO x1 [boxeoAmateur] Te llaman del hospital · Manuel, tu padre, lleva desde anoche en el hospital. / Los médicos no prometen nada. · [Dejarlo todo e ir] [Llamar cada noche] []
+SUCESO x1 [boxeoAmateur] Te lo cuenta su madre · Está mejor. Come, duerme y trabaja por las mañanas. / No quiere hablar contigo. «Te llamó a ti», dice su madre. · [Ir a verle igual] [Escribirle] []
+SUCESO x1 [boxeoAmateur] Toni tiene una idea · Toni, tu hermano, quiere abrir un taller de motos y te pide $4000. / Es la tercera idea en dos años. Las otras no pasaron de la servilleta. · [Poner el dinero] [Decir que no] []
+SUCESO x1 [boxeoAmateur] Treinta años y una caja · Han cerrado donde trabajaba Lola, tu madre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [boxeoAmateur] Turista · Callum Makita lleva toda la vida en boxeo amateur. Le preguntan por ti y dice una palabra: «Turista». / Te lo mandan catorce personas. · [Presentarte en su gimnasio] [Contestarle en público] [Imprimirlo y pegarlo en tu taquilla]
+SUCESO x1 [boxeoAmateur] Un cajón lleno de cartas · Buscas un bolígrafo en casa de Lola y encuentras un año de cartas del banco. / Debe $5400. No se lo ha dicho a nadie. · [Hacerte cargo de la deuda] [Decirle que venda la casa] []
+SUCESO x1 [boxeoAmateur] Un coche en la cuneta · Vas con Rosa y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [boxeoAmateur] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Lola ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [boxeoAmateur] Un tejado con goteras · Vuestro abuelo os ha dejado la casa del pueblo, a medias. / Toni quiere venderla ya. Tú aprendiste a andar en ese corral. · [Venderla] [Decir que no se vende] []
+SUCESO x1 [boxeoAmateur] Una carta de su abogado · Toni no ha llamado. Ha llamado su abogado: o pagas su mitad o la vende un juez. · [Pagarle lo que pide] [Que la venda el juez] []
+SUCESO x1 [boxeoAmateur] Una foto de su portal · Rosa ha recibido doscientos mensajes por algo que dijiste tú. Tres llevan una foto de su portal. / Te lo enseña sin decir nada. · [Cerrar tus cuentas] [Contestar uno por uno] [Denunciar y buscarle otra casa]
+SUCESO x1 [boxeoAmateur] Una furgoneta y dos viajes · Santiago se ha mudado a un piso más pequeño. No te ha avisado. / Te enteras por una vecina. · [Devolverle el dinero] [Era lo justo] []
+SUCESO x1 [boxeoAmateur] Una litera en el salón · Santiago se va un año a trabajar fuera. Tiene un hijo de nueve años y nadie con quien dejarlo. / «Solo me fío de ti.» · [Que se venga contigo] [Decirle que no puedes] [Pagarle un internado]
+SUCESO x1 [boxeoAmateur] Una silla libre · Uno que fue alguien en boxeo amateur abre hueco para un alumno. Cobra $1100 por cada tarde a la semana, todos los meses. / El de siempre te está esperando para cerrar, con la fregona en la mano. · [Irte con el que estuvo arriba] [Quedarte con el de siempre] [Aprender por tu cuenta]
+SUCESO x1 [boxeoAmateur] Uno ha llamado al timbre · Un chico de veinte años, con gorra. Rosa no abrió. Él se quedó una hora. / Sabes dónde vive. · [Ir tú] [Ir a la policía] []
+SUCESO x1 [boxeoAmateur] Ya no pregunta a qué hora vuelves · Paula ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [boxeoAmateur] «Di que estaba contigo» · Toni, tu hermano, dio un golpe a un coche aparcado y se fue sin dejar una nota. / El dueño tiene un testigo. Toni se juega el trabajo y te pide que digas que esa noche estabais juntos. · [Decir que estabais juntos] [No mentir por nadie] []
+SUCESO x1 [karate] A las seis, en la puerta · El perro no perdona un día. Ni la lluvia ni los domingos. / Amparo se tapa la cabeza con la almohada. · [Salir a correr con él] [Hacer turnos] []
+SUCESO x1 [karate] Chema se ha quedado sin trabajo · Era lo que temía. No te llama para contártelo. / Te enteras por la familia de otro. · [Buscarle algo] [Respetar su silencio] []
+SUCESO x1 [karate] Conoces a alguien · Se llama Irene. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [karate] Conoces a alguien · Se llama Raquel. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [karate] Dylan Hantea te pide dinero · Dylan Hantea pasa por un mal momento y le cuesta decírtelo. / Necesita $2000 y promete devolvértelos en unos meses. · [Dejárselo] [Decirle que no] []
+SUCESO x1 [karate] El teléfono boca abajo · Sara ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [karate] El último recibo · Emilio ha guardado todos los recibos en una caja de galletas. / El de hoy es el último. · [Quemarlos en el patio] [Guardar la caja] []
+SUCESO x1 [karate] Eres tú, y no eres tú · Un anuncio usa tu cara y tu voz para vender un curso que no existe. / Emilio lo ha comprado. «Es que lo decías tan convencido…» · [Llevarles a juicio] [Reírte de ello en las redes] [Devolver el dinero a los que picaron]
+SUCESO x1 [karate] Eso solo lo sabía una persona · Un programa cuenta algo tuyo con pelos y señales: las noches sin dormir, el miedo antes de salir. / Solo se lo habías contado a Chema, tu amigo de siempre. / Sabes que anda sin trabajo. · [Preguntárselo a la cara] [Dejar de hablarle] []
+SUCESO x1 [karate] Gotea en mitad de la sala · Trofeo de los Dojos: ahí te colgaste tu primera medalla. Ahora entra agua por el techo y este año no hay torneo. / El conserje, que sigue siendo el mismo, te ha buscado el teléfono. · [Pagar el arreglo ($9000)] [Dar un seminario para recaudar] [Decirle que ahora no puedes]
+SUCESO x1 [karate] Iros a vivir juntos · Sara te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [karate] La dirección de la empresa · Emilio ha ido a dar las gracias en persona. En esa dirección hay una peluquería. / Te espera en tu portal con la carta en la mano. · [Reconocerlo] [Jurar que será un error] []
+SUCESO x1 [karate] La mujer del coche · Te espera a la salida con un bizcocho y el perro. / Chema quiere grabarlo. Ella no. · [Guardar el teléfono] [Pedirle permiso para contarlo] []
+SUCESO x1 [karate] La música · Ramón Robledo ha cambiado la lista del gimnasio. Suena algo de hace cuarenta años. · [Dejarla] [Quitarla] []
+SUCESO x1 [karate] Les han encontrado · Dos hermanos, en un piso de estudiantes. Uno llevaba tu camiseta. / El juez te pregunta qué quieres pedir. · [Todo lo que marque la ley] [Que devuelvan lo que quitaron] []
+SUCESO x1 [karate] OFERTA DE PATROCINIO · Banco Digital Neo /  / Tu mánager te avisa: 'Banco Digital Neo ha hecho una oferta formal. +$260/mes.' /  / Banco online que quiere imagen joven y agresiva. · [FIRMAR (+$260/mes)] [DECLINAR] []
+SUCESO x1 [karate] OFERTA DE PATROCINIO · Clinica Capilar Renova /  / Su agente de marketing te llama directamente. 'Clinica Capilar Renova quiere tu cara en su campaña. +$200/mes.' /  / Injerto capilar gratis incluido en el contrato. Sin comentarios. /  / Letra pequeña: / Prima de $200 si acabas antes del límite. / 2 publicaciones al mes en tus redes. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [karate] OFERTA DE PATROCINIO · Clinica RendimientoMax /  / 'Clinica RendimientoMax te ha seguido durante tus últimos combates. Queremos hablar. +$400/mes.' /  / Centro de medicina deportiva. Te cubren revisiones + imagen de marca. /  / Letra pequeña: / Prima de $350 si acabas antes del límite. · [FIRMAR (+$400/mes)] [DECLINAR] []
+SUCESO x1 [karate] OFERTA DE PATROCINIO · Kraken Energy (regional) /  / 'Kraken Energy (regional) te ha seguido durante tus últimos combates. Queremos hablar. +$350/mes.' /  / Acuerdo regional. Tu cara en las latas locales. /  / Letra pequeña: / Prima de $350 si acabas antes del límite. · [FIRMAR (+$350/mes)] [DECLINAR] []
+SUCESO x1 [karate] OFERTA DE PATROCINIO · Lince Apparel /  / Un representante de Lince Apparel te espera en el hotel del evento. +$350/mes. /  / Ropa técnica de alta visibilidad. Te hacen el kit completo. /  / Letra pequeña: / Prima de $350 si acabas antes del límite. / 3 publicaciones al mes en tus redes. /  / No te quedan huecos: firmar rescinde tu contrato con Clinica Capilar Renova ($200/mes). · [FIRMAR (+$350/mes)] [DECLINAR] []
+SUCESO x1 [karate] OFERTA DE PATROCINIO · Omega Sports Lab /  / Un representante de Omega Sports Lab te espera en el hotel del evento. +$200/mes. /  / Laboratorio de nutrición de alto nivel. Contrato de embajador científico. /  / Letra pequeña: / Prima de $200 si acabas antes del límite. / 4 publicaciones al mes en tus redes. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [karate] OFERTA DE PATROCINIO · Videojuegos RetroBox /  / Mensaje directo: 'Videojuegos RetroBox te ha enviado una propuesta de patrocinio. +$50/mes.' /  / Tienda de videojuegos con comunidad enorme en directo. /  / Letra pequeña: / Prima de $50 por cada victoria. / 2 publicaciones al mes en tus redes. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [karate] Once cartas sin abrir · Amparo saca una caja de zapatos de encima del armario. Hay once cartas, una por cumpleaños. / No abrió ninguna. · [Llevárselas a él] [Dejar la caja donde estaba] []
+SUCESO x1 [karate] Plazas para deportistas · Han salido plazas en el cuerpo de bomberos, con cupo para deportistas. Sueldo todos los meses y turnos de noche el primer año. / Amparo ha imprimido las bases y las ha subrayado. · [Presentarte] [Dejar pasar el plazo] [Pedir una beca a cambio de resultados]
+SUCESO x1 [karate] Solo es una firma · Chema necesita $23.2K y el banco le ha pedido un nombre que valga algo. / Es la tercera idea este año. Las otras dos también eran la buena. / «No tienes que poner nada. Solo firmar.» · [Firmar] [No firmar] [Prestárselo tú]
+SUCESO x1 [karate] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Amparo, tu madre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Amparo] [Decirle que se equivoca]
+SUCESO x1 [karate] Treinta años y una caja · Han cerrado donde trabajaba Emilio, tu padre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [karate] Tres horas de vídeo · Ramón Robledo quiere que veas todas tus derrotas seguidas. Todas. · [Verlas a su lado] [Decirle que otro día] []
+SUCESO x1 [karate] Turista · Hasan Arslanov lleva toda la vida en karate. Le preguntan por ti y dice una palabra: «Turista». / Te lo mandan catorce personas. · [Presentarte en su gimnasio] [Contestarle en público] [Imprimirlo y pegarlo en tu taquilla]
+SUCESO x1 [karate] Un cajón lleno de cartas · Buscas un bolígrafo en casa de Emilio y encuentras un año de cartas del banco. / Debe $5400. No se lo ha dicho a nadie. · [Hacerte cargo de la deuda] [Decirle que venda la casa] []
+SUCESO x1 [karate] Un coche en la cuneta · Vas con Chema y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [karate] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Amparo ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [karate] Un tejado con goteras · Vuestro abuelo os ha dejado la casa del pueblo, a medias. / Antonia quiere venderla ya. Tú aprendiste a andar en ese corral. · [Venderla] [Decir que no se vende] []
+SUCESO x1 [karate] Una carta de Chema · Escrita a mano. Reconoce lo que hizo y dice lo que le pagaron. / El dinero va dentro del sobre. · [Llamarle] [Devolver el sobre sin abrir la boca] []
+SUCESO x1 [karate] Una carta de su abogado · Antonia no ha llamado. Ha llamado su abogado: o pagas su mitad o la vende un juez. · [Pagarle lo que pide] [Que la venda el juez] []
+SUCESO x1 [karate] Una foto de su portal · Amparo ha recibido doscientos mensajes por algo que dijiste tú. Tres llevan una foto de su portal. / Te lo enseña sin decir nada. · [Cerrar tus cuentas] [Contestar uno por uno] [Denunciar y buscarle otra casa]
+SUCESO x1 [karate] Una libreta con tu nombre · Quien cuida a Ángel te da una libreta. / En cada hoja, tu nombre y algo que hacías mal de joven. · [Leerla entera] [Ir a verle hoy mismo] []
+SUCESO x1 [karate] Veinte segundos · Tu final sale en la tele. Veinte segundos, entre el tiempo y un anuncio de colchones. / «Campeón de… de karate», dice el presentador, y mira a su compañera. · [Invitarle a una clase] [Contestarle en un vídeo] [Apagar la tele]
+SUCESO x1 [karate] «Contesta tú» · Sara lo ha leído todo y te cree. / Pero quiere ver qué le dices a esa persona. · [Escribirle que no vuelva a hacerlo] [Bloquearla sin contestar] []
+SUCESO x1 [karate] «Di que estaba contigo» · Chema, tu amigo de siempre, dio un golpe a un coche aparcado y se fue sin dejar una nota. / El dueño tiene un testigo. Chema se juega el trabajo y te pide que digas que esa noche estabais juntos. · [Decir que estabais juntos] [No mentir por nadie] []
+SUCESO x1 [karate] «¿Y tú quién eras?» · Ángel te ha explicado lo mismo tres veces en diez minutos. / A la cuarta te ha preguntado tu nombre. · [Ir a verle todas las semanas] [Pagar a alguien que le cuide] []
+SUCESO x1 [taekwondo] A las seis, en la puerta · El perro no perdona un día. Ni la lluvia ni los domingos. / Pilar se tapa la cabeza con la almohada. · [Salir a correr con él] [Hacer turnos] []
+SUCESO x1 [taekwondo] Carla casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Carla te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x1 [taekwondo] Cinco meses de «unos días» · Emilio ronca, canta y se acaba el café. / Has dormido mal toda la semana. · [Decirle que ya es hora] [Un mes más] []
+SUCESO x1 [taekwondo] Conoces a alguien · Se llama Nerea. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [taekwondo] Dos maletas en la entrada · Carla no grita. Eso es lo que da miedo. / «Llevo un año viviendo a solas contigo.» · [Pedir otra oportunidad] [Dejar que se vaya] []
+SUCESO x1 [taekwondo] El ojo morado · Se te escapa un codo y le das a Blas Escudero en la cara. Se sienta en el suelo. · [Ir a por hielo] [Decir que fue sin querer] []
+SUCESO x1 [taekwondo] El teléfono boca abajo · Carla ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [taekwondo] El último recibo · Pilar ha guardado todos los recibos en una caja de galletas. / El de hoy es el último. · [Quemarlos en el patio] [Guardar la caja] []
+SUCESO x1 [taekwondo] Era él · Encuentran tus cosas en su garaje. Emilio no ha vuelto a llamar. / Había dado la cara por su primo. · [Ir a buscarle] [Esperar a que llame él] []
+SUCESO x1 [taekwondo] Eres tú, y no eres tú · Un anuncio usa tu cara y tu voz para vender un curso que no existe. / Manuel lo ha comprado. «Es que lo decías tan convencido…» · [Llevarles a juicio] [Reírte de ello en las redes] [Devolver el dinero a los que picaron]
+SUCESO x1 [taekwondo] Eso solo lo sabía una persona · Un programa cuenta algo tuyo con pelos y señales: las noches sin dormir, el miedo antes de salir. / Solo se lo habías contado a Vicente, tu hermano. / Sabes que anda sin trabajo. · [Preguntárselo a la cara] [Dejar de hablarle] []
+SUCESO x1 [taekwondo] La cama de al lado · Tu compañero de habitación ha hecho la maleta esta mañana. Lo deja. Ha doblado el chándal y lo ha puesto encima de tu cama, por si te vale. / Ese chico era mejor que tú. · [Quedarte otro año] [Volver a casa] []
+SUCESO x1 [taekwondo] La habitación del fondo · Emilio lleva un mes en tu casa. Hoy se ha afeitado y ha hecho la cena. / Pregunta si puede quedarse hasta el verano. · [Hasta el verano] [Buscarle un piso] []
+SUCESO x1 [taekwondo] La lista del seleccionador · Tu nombre sale en la lista de la selección de taekwondo. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. · [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+SUCESO x1 [taekwondo] La mitad de una casa · La familia quiere dejar la casa repartida, para no discutir luego. / Aurora vive en ella y no tiene otra. Tu mitad son $8000. · [Renunciar a tu mitad] [Pedir lo que te toca] []
+SUCESO x1 [taekwondo] La mujer del coche · Te espera a la salida con un bizcocho y el perro. / Vicente quiere grabarlo. Ella no. · [Guardar el teléfono] [Pedirle permiso para contarlo] []
+SUCESO x1 [taekwondo] La puerta no estaba forzada · Te han vaciado la casa. Faltan $1500, y quien entró sabía dónde estaba la llave. / Emilio tiene un primo que debe dinero. · [Denunciar al primo] [Hablarlo antes con Emilio] [Cambiar la cerradura y callarte]
+SUCESO x1 [taekwondo] Llega antes que tú · Manuel abre, barre y discute el precio de las toallas. Ha ahorrado más de lo que cobra. / Ahora también opina de cómo trabajas. · [Dejarle opinar] [Pedirle que se quede en la oficina] []
+SUCESO x1 [taekwondo] Lo has leído tú también · «Juan Prueba entrena a escondidas en Atlantic Elite Team.» / Un foro. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 [taekwondo] No fue Vicente · Vicente te mira como si no te conociera. «¿De verdad has pensado que fui yo?» / Luego te enseña un mensaje: quien preguntaba por ti en ese programa era Aurora. · [Pedir perdón por dudar] [Ir a buscar a Aurora] []
+SUCESO x1 [taekwondo] Novecientos kilómetros · Las tres de la mañana. Emilio llama desde una gasolinera, a novecientos kilómetros. Llevaba dos meses sin contestar a nadie. / «Ven a por mí.» · [Coger las llaves] [Mandarle un billete] [Avisar a su familia]
+SUCESO x1 [taekwondo] OFERTA DE PATROCINIO · Banco Digital Neo /  / Un representante de Banco Digital Neo te espera en el hotel del evento. +$400/mes. /  / Banco online que quiere imagen joven y agresiva. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. · [FIRMAR (+$400/mes)] [DECLINAR] []
+SUCESO x1 [taekwondo] OFERTA DE PATROCINIO · Boom Energy Athletes /  / 'Boom Energy Athletes te ha seguido durante tus últimos combates. Queremos hablar. +$350/mes.' /  / Bebida energetica con marketing brutal en redes. /  / Letra pequeña: / Prima de $300 si acabas antes del límite. · [FIRMAR (+$350/mes)] [DECLINAR] []
+SUCESO x1 [taekwondo] OFERTA DE PATROCINIO · BossGear International /  / Su agente de marketing te llama directamente. 'BossGear International quiere tu cara en su campaña. +$350/mes.' /  / Equipación de combate de nivel medio-alto. Buena presencia en redes. /  / Letra pequeña: / Prima de $200 por cada victoria. / 4 publicaciones al mes en tus redes. · [FIRMAR (+$350/mes)] [DECLINAR] []
+SUCESO x1 [taekwondo] OFERTA DE PATROCINIO · Padel Indoor Center /  / Su agente de marketing te llama directamente. 'Padel Indoor Center quiere tu cara en su campaña. +$50/mes.' /  / Club deportivo que quiere asociarse a un deporte mas duro. /  / Letra pequeña: / Prima de $50 por cada victoria. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [taekwondo] OFERTA DE PATROCINIO · ProGuard Equipment /  / Su agente de marketing te llama directamente. 'ProGuard Equipment quiere tu cara en su campaña. +$200/mes.' /  / Fabricante de equipos de protección. Contrato de 2 años. /  / Letra pequeña: / Prima de $200 si acabas antes del límite. / 2 publicaciones al mes en tus redes. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [taekwondo] Once cartas sin abrir · Manuel saca una caja de zapatos de encima del armario. Hay once cartas, una por cumpleaños. / No abrió ninguna. · [Llevárselas a él] [Dejar la caja donde estaba] []
+SUCESO x1 [taekwondo] Plazas para deportistas · Han salido plazas en el cuerpo de bomberos, con cupo para deportistas. Sueldo todos los meses y turnos de noche el primer año. / Pilar ha imprimido las bases y las ha subrayado. · [Presentarte] [Dejar pasar el plazo] [Pedir una beca a cambio de resultados]
+SUCESO x1 [taekwondo] Treinta años y una caja · Han cerrado donde trabajaba Manuel, tu padre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [taekwondo] Tres asaltos y sin ganador · Zufa Boxing te ofrece $13.3K por una exhibición: sin jueces, sin récord y con un rapero cantando en medio. / «O peleas de verdad, por lo que diga el público». · [Hacer la exhibición] [Pelear de verdad] [Ni una cosa ni la otra]
+SUCESO x1 [taekwondo] Un cajón lleno de cartas · Buscas un bolígrafo en casa de Pilar y encuentras un año de cartas del banco. / Debe $5400. No se lo ha dicho a nadie. · [Hacerte cargo de la deuda] [Decirle que venda la casa] []
+SUCESO x1 [taekwondo] Un cartel de pisos · Pasas por el pueblo. Donde estaba la casa hay una valla y un cartel con piscina. / El limonero sigue en pie, por poco. · [Llevarte el limonero] [No volver a pasar por allí] []
+SUCESO x1 [taekwondo] Un coche en la cuneta · Vas con Vicente y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [taekwondo] Un jueves bueno · Hoy Antonio se acuerda de todo. / Te corrige el pie de atrás, como hace quince años. Y tiene razón. · [Trabajarlo hasta que salga] [Grabarle mientras habla] []
+SUCESO x1 [taekwondo] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Pilar ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [taekwondo] Un tejado con goteras · Vuestro abuelo os ha dejado la casa del pueblo, a medias. / Aurora quiere venderla ya. Tú aprendiste a andar en ese corral. · [Venderla] [Decir que no se vende] []
+SUCESO x1 [taekwondo] Una foto de su portal · Pilar ha recibido doscientos mensajes por algo que dijiste tú. Tres llevan una foto de su portal. / Te lo enseña sin decir nada. · [Cerrar tus cuentas] [Contestar uno por uno] [Denunciar y buscarle otra casa]
+SUCESO x1 [taekwondo] Una furgoneta y dos viajes · Aurora se ha mudado a un piso más pequeño. No te ha avisado. / Te enteras por una vecina. · [Devolverle el dinero] [Era lo justo] []
+SUCESO x1 [taekwondo] Una silla libre · Uno que fue alguien en taekwondo abre hueco para un alumno. Cobra $1100 por cada tarde a la semana, todos los meses. / El de siempre te está esperando para cerrar, con la fregona en la mano. · [Irte con el que estuvo arriba] [Quedarte con el de siempre] [Aprender por tu cuenta]
+SUCESO x1 [taekwondo] Ya no pregunta a qué hora vuelves · Carla ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [taekwondo] «Contesta tú» · Carla lo ha leído todo y te cree. / Pero quiere ver qué le dices a esa persona. · [Escribirle que no vuelva a hacerlo] [Bloquearla sin contestar] []
+SUCESO x1 [taekwondo] «Di que estaba contigo» · Aurora, tu hermana, dio un golpe a un coche aparcado y se fue sin dejar una nota. / El dueño tiene un testigo. Aurora se juega el trabajo y te pide que digas que esa noche estabais juntos. · [Decir que estabais juntos] [No mentir por nadie] []
+SUCESO x1 [taekwondo] «¿Y tú quién eras?» · Antonio te ha explicado lo mismo tres veces en diez minutos. / A la cuarta te ha preguntado tu nombre. · [Ir a verle todas las semanas] [Pagar a alguien que le cuide] []
+SUCESO x11 [karate] Semana de Fisio · Vas cargado. El fisio del gimnasio te ofrece una semana de masajes y recuperación por $700. · [Pagarla ($700)] [Aguantar] []
+SUCESO x11 [karate] TURRÓN EN LA MESA · Nochebuena en casa. Hay turrón duro, blando y del de chocolate con arroz inflado, y toda la familia mirando a ver qué haces. Tú estás a dieta. · [Un trocito, que es Navidad] [Ni lo pruebo] []
+SUCESO x13 [karate] Coche Averiado · El coche se para camino del gimnasio. El taller pide $250. · [Arreglarlo ($250)] [Ir en autobús un tiempo] []
+SUCESO x14 [karate] Una Nutricionista Nueva · Una nutricionista que trabaja con peleadores te ofrece un plan de un mes: comidas pesadas, sin azúcar y a horas fijas. $700. · [Contratar el plan] [Sigo como voy] []
+SUCESO x15 [karate] Visita al Hospital · Un niño ingresado en el hospital de tu ciudad es fan tuyo, y su familia pregunta si podrías ir a verle. · [Ir a verle] [Mandarle una camiseta firmada] []
+SUCESO x16 [karate] Boda de un Amigo · Se casa uno de tus mejores amigos. Banquete, barra libre y hasta las tantas. · [Ir a la boda] [Excusarte] []
+SUCESO x17 [karate] Charla en un Colegio · El colegio de tu barrio te pide una charla sobre deporte y disciplina. · [Dar la charla] [No tengo tiempo] []
+SUCESO x17 [karate] Clase para los Chavales · El club del barrio te pide que des una clase a los niños el sábado. Ni un euro, pero media escuela te tiene de fondo de pantalla. · [Dar la clase] [Necesito descansar] []
+SUCESO x18 [karate] Un Día con la Cámara · La televisión local quiere seguirte un día entero para un reportaje: entrenamiento, comida y casa. Da visibilidad, pero es un día perdido para el gimnasio. · [Que graben] [Prefiero entrenar] []
+SUCESO x19 [karate] Tu Familia Viene a Verte · Tu familia se planta en el gimnasio para verte entrenar y llevarte a comer. · [Pasar el día con ellos] [Entrenar igual] []
+SUCESO x2 [boxeoAmateur] Iros a vivir juntos · Paula te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x2 [karate] Conoces a alguien · Se llama Claudia. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x2 [karate] El escudo viejo · Tu antiguo maestro está en la grada, en la esquina contraria. Ha venido con el que te toca en la primera ronda del próximo torneo. / Lleva la misma chaqueta que el día en que te cosió el escudo. · [Ir a saludarle] [No mirar a esa esquina] [Descoserte el nuevo]
+SUCESO x2 [karate] La pregunta de la cena · Alguien lo pregunta con la boca llena, sin mala intención: «¿Y cuando esto se acabe, qué?» / Todo el mundo mira su plato. · [Decir que no se va a acabar] [Apuntarte a un curso] []
+SUCESO x2 [karate] La rodilla, a dos semanas · Un mal apoyo en el calentamiento. No está rota, pero no dobla del todo. / Quedan 14 días para Continental EKV de Karate. · [Competir igual] [Retirarte del cuadro] [Ir, y parar si duele]
+SUCESO x2 [karate] Lo has leído tú también · «Juan Prueba entrena a escondidas en Dojo Zen.» / Un vídeo que ya no está. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x2 [karate] Línea 14, asiento de atrás · Alguien te ha hecho una foto dormido en el autobús, con la bolsa entre las piernas y un ojo morado. / La ha visto medio país. Una marca de coches pregunta si te apetece dejar de ir en autobús. · [Que manden el coche] [Decir que vas bien así] []
+SUCESO x2 [taekwondo] Alguien llama a las dos de la mañana · Es Emilio, con una maleta y los ojos hinchados. / Le han dejado. No tiene adónde ir. · [Preparar el sofá] [Pagarle un hotel] []
+SUCESO x2 [taekwondo] Alguien tenía una foto · Un aficionado se hizo una foto contigo esa misma noche, en otro barrio. / La publica sin mala intención. El dueño del coche la ve. · [Reconocerlo en público] [Decir que te equivocaste de día] []
+SUCESO x2 [taekwondo] Conoces a alguien · Se llama Carla. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x2 [taekwondo] Gotea en mitad de la sala · Trofeo de Primavera: ahí te colgaste tu primera medalla. Ahora entra agua por el techo y este año no hay torneo. / El conserje, que sigue siendo el mismo, te ha buscado el teléfono. · [Pagar el arreglo ($9000)] [Dar un seminario para recaudar] [Decirle que ahora no puedes]
+SUCESO x2 [taekwondo] Iros a vivir juntos · Carla te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x2 [taekwondo] Lo que sí puedes hacer · Te quedan 84 días sin que te dejen tocar a nadie. El gimnasio sigue sonando igual sin ti. / Hay una silla junto a la pared. Alguien le ha puesto un cojín. · [Sentarte en la silla] [Volver antes de tiempo] [Desaparecer con los tuyos]
+SUCESO x2 [taekwondo] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Manuel, tu padre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Manuel] [Decirle que se equivoca]
+SUCESO x2 [taekwondo] Una cama libre · El centro de alto rendimiento tiene una cama libre. Mañana y tarde con los mejores de tu país; a casa, un fin de semana de cada tres. / La carta la han abierto en casa. La han vuelto a cerrar. · [Hacer la maleta] [Seguir en tu club] [Ir solo los veranos]
+SUCESO x21 [karate] Sesión de Fotos · Una tienda de deportes de tu ciudad quiere fotos tuyas para su escaparate y sus redes. Paga $200 por una mañana. · [Hacer las fotos (+$200)] [No me interesa] []
+SUCESO x3 [karate] Conoces a alguien · Se llama Sara. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x3 [karate] El mismo lado del cuadro · Dylan Hantea entrena contigo cada mañana y también se ha apuntado a Nacional de Karate. El sorteo os pone juntos en la primera ronda. / Él necesita la plaza más que tú, y lo sabéis los dos. · [Ir a ganarle] [No presentarte y que pase] []
+SUCESO x3 [karate] El segundo de la lista · Solo hay una plaza para Continental EKV de Karate y es tuya. El siguiente es Andrés Calvo, 22 años, que no ha hecho otra cosa en su vida. / Su madre te espera a la salida. No pide nada. Solo quería verte. · [La plaza es tuya: vas tú] [Renunciar y que vaya él] []
+SUCESO x3 [karate] Habitación 214 · Vas a firmar unas fotos y un crío te pregunta si duele que te cosan. A él le cosen mañana. / Llevas en la bolsa la medalla que venías de recoger de una exposición. · [Dejarlo en la mesilla] [Contarle la verdad: sí, duele] [Dejárselo hasta que salga]
+SUCESO x3 [karate] La matrícula · La carta de la universidad lleva tres días en la mesa de la cocina. Las prácticas caen a la misma hora que el entrenamiento. / Nadie saca el tema. Todos la miran al pasar. · [Matricularte] [Solo competir] [Hacerlo a distancia]
+SUCESO x3 [karate] La puerta abierta · Vuelves de entrenar y la luz del pasillo está encendida. / Han ido a por la vitrina. Falta una pieza: Continental EKV de Karate. · [Ofrecer $800 por ella] [Denunciarlo y esperar] [Contarlo en redes]
+SUCESO x3 [karate] Otro escudo en el pecho · Una academia grande te paga $500 al mes si compites con su escudo. El que llevas te lo cosió tu maestro a mano, el primer año. / Se ve desde aquí que está torcido. · [Coserte el nuevo] [Seguir con el torcido] [Llevar los dos]
+SUCESO x3 [karate] Un papel doblado en cuatro · Adrian Prisceahu pelea en tres semanas y no va a poder: le faltan $1400 para las pruebas médicas. / No te lo ha pedido. Lo has visto contando billetes en el banco del vestuario. · [Pagárselas sin que se entere] [Pagárselas en persona] [No decir que lo has visto]
+SUCESO x4 [karate] TURRÓN EN LA MESA · Nochebuena en casa. Hay turrón duro, blando y del de chocolate con arroz inflado, y toda la familia mirando a ver qué haces. · [Una tableta, que es Navidad] [Ni lo pruebo] []
+SUCESO x8 [karate] Carta de Hacienda · Hacienda revisa tu declaración del año pasado y te reclama $300. Tu gestor cree que un recurso tiene opciones. · [Pagar ($300)] [Recurrir] []
+SUCESO x8 [karate] Clases Particulares · Un empresario quiere clases de defensa personal dos tardes por semana este mes. Paga $900. · [Dar las clases (+$900)] [Descansar esas tardes] []

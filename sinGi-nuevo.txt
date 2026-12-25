@@ -1,0 +1,1082 @@
+BUZON x1 [greco] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Derribos y Control Suelo +1.
+BUZON x1 [greco] Tu gimnasio: Antonio Josep Marti Segarba ha dejado los asaltos duros. Dice que quiere seguir viniendo a los cuarenta, y ya se le nota mejor.
+BUZON x1 [libre] Copa del Mundo UWV de Lucha Libre: Queremos verte antes de hablar de nada. Un día, a puerta cerrada.
+BUZON x1 [libre] La prensa deportiva: Finalista: Deportista del año para la prensa. Se lo ha llevado otro.
+BUZON x1 [libre] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Control Suelo y Sprawl +1.
+BUZON x1 [libre] UWV Ranking Series: Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+BUZON x1 [sinGi] Guía: Capítulo nuevo: Solo sumisión.
+BUZON x1 [sinGi] La prensa deportiva: Finalista: Premio a la deportividad. Se lo ha llevado otro.
+BUZON x1 [sinGi] Submission Undertown: Tenemos algo para ti. Está en la app Deportes.
+BUZON x1 [sinGi] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Def. Sumision y Juego de Guardia +1.
+BUZON x1 [sinGi] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Juego de Guardia y Def. Sumision +1.
+BUZON x1 ¡Kimono! [sinGi] Mundial IBJJK sin Kimono: Queremos verte antes de hablar de nada. Un día, a puerta cerrada.
+BUZON x1 ¡Kimono! [sinGi] Mundial IBJJK sin Kimono: Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+BUZON x15 [sinGi] Clasificatorio Continental ADKC: Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+BUZON x2 [libre] Gia Podoshvili: He cogido un turno en un almacén. Medio año sin aparecer por allí, hasta que pague lo que debo.
+BUZON x2 [libre] Torneo de las Comarcas: Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+BUZON x2 [libre] Tu maestro: Se te nota lo que has trabajado: Sprawl +1.
+BUZON x2 [sinGi] Clasificatorio Continental ADKC: No han contestado.
+BUZON x2 [sinGi] Redes: No te ibas a ninguna parte. Los que te creyeron no se ríen.
+BUZON x2 ¡Clinch! [greco] Tu maestro: Se te nota lo que has trabajado: Def. Clinch +1.
+BUZON x3 [greco] Gia Podoshvili: ¿Te acuerdas de Gia Podoshvili? / Conduce un camión. Dice que le gusta el silencio.
+BUZON x3 [libre] Tu maestro: Se te nota lo que has trabajado: Derribos +1.
+BUZON x3 [sinGi] Tu maestro: Se te nota lo que has trabajado: Llaves +1.
+BUZON x3 ¡Clinch! [greco] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Control Suelo y Def. Clinch +1.
+BUZON x3 ¡Clinch! [greco] Tu maestro: Se te nota lo que has trabajado: Clinch +1.
+BUZON x37 [sinGi] A Sobre Limpio: Esta semana hay directo de cartas. Tienes un sobre guardado.
+BUZON x4 [sinGi] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Control Suelo y Juego de Guardia +1.
+BUZON x4 [sinGi] Tu maestro: Se te nota lo que has trabajado: Estrangulaciones +1.
+BUZON x6 [sinGi] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Control Suelo y Derribos +1.
+BUZON x6 [sinGi] Tu maestro: Se te nota lo que has trabajado: Control Suelo +1.
+HITO x1 [greco] Conoces a tu hermano Felipe: 
+HITO x1 [greco] Lo dejas con Andrea: 
+HITO x1 [greco] Oro: Nacional de Grecorromana: Lucha grecorromana
+HITO x1 [libre] Oro: UWV Ranking Series: Lucha libre olímpica
+HITO x1 [libre] Plata: Mundial UWV de Lucha Libre: Lucha libre olímpica
+HITO x1 [sinGi] Os vais a vivir juntos: Con Paula.
+HITO x1 [sinGi] Te casas con Paula: 
+HITO x2 [greco] Bronce: Copa del Mundo UWV de Grecorromana: Lucha grecorromana
+HITO x2 [sinGi] Oro: Clasificatorio Nacional ADKC: Grappling
+HITO x4 [sinGi] Temporada redonda: Los 3 objetivos de 2027, cumplidos.
+LOGRO x1 [greco] dep.greco.nacional
+LOGRO x1 [greco] dep.greco.oro
+LOGRO x1 [greco] dep.greco.podio
+LOGRO x1 [greco] dep.greco.primera
+LOGRO x1 [libre] dep.libre.fin
+LOGRO x1 [libre] dep.libre.oro
+LOGRO x1 [libre] dep.libre.podio
+LOGRO x1 [libre] dep.libre.primera
+LOGRO x1 [libre] dep.libre.racha5
+LOGRO x1 [libre] dep.libre.veinte
+LOGRO x1 [sinGi] dep.sinGi.fin
+LOGRO x1 [sinGi] dep.sinGi.nacional
+LOGRO x1 [sinGi] dep.sinGi.oro
+LOGRO x1 [sinGi] dep.sinGi.podio
+LOGRO x1 [sinGi] dep.sinGi.primera
+LOGRO x1 [sinGi] dep.sinGi.racha5
+LOGRO x1 [sinGi] dep.sinGi.veinte
+LOGRO x2 [sinGi] homework
+LOGRO x3 [sinGi] season_perfect
+MENSAJE x1 [greco] Alexandre (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [greco] Alexandre (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [greco] Andrea (Andrea): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [greco] Andrea (Andrea): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [greco] Andrea (Andrea): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [greco] Andrea (Andrea): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [greco] Andrea (Andrea): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [greco] Andrea (Andrea): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [greco] Andrea (Andrea): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [greco] Andrea (Andrea): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [greco] Andrea (Andrea): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [greco] Andrea (Andrea): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [greco] Andrea (Andrea): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [greco] Andrea (Andrea): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [greco] Andrea (Andrea): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [greco] Andrea (Andrea): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [greco] Antonio (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [greco] Antonio (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [greco] Antonio (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [greco] Dani el Toro (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [greco] Dani el Toro (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [greco] El Chino (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [greco] El Chino (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [greco] Iván (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. <¡Gracias a todos!>
+MENSAJE x1 [greco] Iván (El vestuario): ¡Felicidades, máquina! <¡Gracias a todos!>
+MENSAJE x1 [greco] Iván (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [greco] Iván (Iván): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [greco] Iván (Iván): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [greco] Iván (Iván): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [greco] Kike (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [greco] Kike (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. <¡Gracias a todos!>
+MENSAJE x1 [greco] Kike (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [greco] Kike (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. 
+MENSAJE x1 [greco] Kike (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [greco] Lucas (sparring) (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. <¡Gracias a todos!>
+MENSAJE x1 [greco] Lucas (sparring) (Lucas (sparring)): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [greco] Lucas (sparring) (Lucas (sparring)): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [greco] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [greco] Marcos (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [greco] Marcos (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x1 [greco] Marcos (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [greco] Marcos (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [greco] Marcos (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [greco] Marcos (Marcos): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [greco] Nacho (Nacho): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x1 [greco] Nacho (Nacho): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x1 [greco] Nacho (Nacho): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x1 [greco] Nacho (Nacho): ¿Quedamos mañana? Hace mil que no te veo la cara. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x1 [greco] Pau (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [greco] Pau (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [greco] Pau (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [greco] Sara (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [greco] Sara (Sara): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [greco] Sara (Sara): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [greco] Sara (Sara): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [greco] Toni (El vestuario): Felicidades, crack. Los bollos, el lunes. <¡Gracias a todos!>
+MENSAJE x1 [greco] Toni (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [greco] Toni (Toni): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [greco] Toni (Toni): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [greco] Toni (Toni): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [libre] Alejandro (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [libre] Alejandro (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [libre] Alexandre (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [libre] Carla (Carla): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [libre] Carla (Carla): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [libre] Carla (Carla): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [libre] Carla (Carla): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [libre] Carla (Carla): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [libre] Carla (Carla): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [libre] Carla (Carla): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [libre] Carla (Carla): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [libre] Carla (Carla): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [libre] Dani el Toro (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [libre] Dara (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [libre] Dylan (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [libre] El Chino (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [libre] El Chino (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [libre] El Chino (El vestuario): ¡Felicidades, máquina! <¡Gracias a todos!>
+MENSAJE x1 [libre] Iván (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [libre] Iván (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [libre] Iván (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [libre] Iván (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [libre] Iván (Iván): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [libre] Iván (Iván): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [libre] Iván (Iván): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [libre] Kike (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [libre] Kike (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [libre] Kike (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x1 [libre] Kike (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. <¡Gracias a todos!>
+MENSAJE x1 [libre] Kike (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [libre] Lucas (sparring) (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [libre] Lucas (sparring) (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [libre] Lucas (sparring) (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [libre] Lucas (sparring) (Lucas (sparring)): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [libre] Lucas (sparring) (Lucas (sparring)): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [libre] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [libre] Marcos (El vestuario): Felicidades, crack. Los bollos, el lunes. <¡Gracias a todos!>
+MENSAJE x1 [libre] Marcos (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [libre] Marcos (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [libre] Marcos (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. <¡Gracias a todos!>
+MENSAJE x1 [libre] Marcos (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [libre] Marouan (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [libre] Nahuel (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [libre] Nahuel (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [libre] Sara (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [libre] Sara (Sara): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [libre] Sara (Sara): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [libre] Sara (Sara): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [libre] Toni (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x1 [libre] Toni (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. <¡Gracias a todos!>
+MENSAJE x1 [libre] Toni (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [libre] Toni (Toni): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [libre] Toni (Toni): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [libre] Toni (Toni): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGi] Alberto (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x1 [sinGi] Alexandre (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [sinGi] Alexandre (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGi] Bruno (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGi] Dani el Toro (Dani el Toro): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGi] Dani el Toro (Dani el Toro): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGi] Dani el Toro (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGi] Dani el Toro (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGi] Dani el Toro (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [sinGi] El Chino (El Chino): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGi] El Chino (El Chino): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGi] El Chino (El Chino): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGi] El Chino (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [sinGi] El Chino (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [sinGi] El Chino (El vestuario): Felicidades, crack. Los bollos, el lunes. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [sinGi] El Chino (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [sinGi] El Chino (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGi] El Chino (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGi] Guillermo (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [sinGi] Guillermo (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGi] Iván (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGi] Iván (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGi] Iván (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [sinGi] Iván (Iván): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGi] Iván (Iván): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGi] Iván (Iván): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGi] Kike (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGi] Kike (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGi] Kike (Kike): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sinGi] Kike (Kike): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sinGi] Kike (Kike): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sinGi] Luan (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [sinGi] Lucas (sparring) (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGi] Lucas (sparring) (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [sinGi] Lucas (sparring) (Lucas (sparring)): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGi] Lucas (sparring) (Lucas (sparring)): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGi] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGi] Mamá (Mamá): 21 ya. Parece que fue ayer cuando te apuntaste al gimnasio del barrio. Felicidades. <¡Gracias a todos!>
+MENSAJE x1 [sinGi] Mamá (Mamá): Hace 22 años que me cambiaste la vida. Felicidades, mi niño. <¡Gracias a todos!>
+MENSAJE x1 [sinGi] Mamá (Mamá): ¡Felicidades, hijo! 23 años. Cuídate mucho, que te conozco. <¡Gracias a todos!>
+MENSAJE x1 [sinGi] Marcos (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGi] Marcos (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGi] Marcos (Marcos): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sinGi] Marcos (Marcos): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sinGi] Michel (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [sinGi] Nahuel (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [sinGi] Nahuel (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [sinGi] Nahuel (El vestuario): ¡Felicidades, máquina! <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [sinGi] Nahuel (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGi] Paula (Paula): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [sinGi] Paula (Paula): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [sinGi] Paula (Paula): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [sinGi] Paula (Paula): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [sinGi] Paula (Paula): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [sinGi] Sara (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGi] Sara (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGi] Sara (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [sinGi] Sara (Sara): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sinGi] Sara (Sara): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sinGi] Sara (Sara): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sinGi] Sergio (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGi] Sergio (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [sinGi] Toni (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGi] Toni (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [sinGi] Toni (Toni): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sinGi] Toni (Toni): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sinGi] Toni (Toni): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x10 [sinGi] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos? <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x11 [sinGi] Primo Luis (Primo Luis): Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío. <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x11 [sinGi] Primo Luis (Primo Luis): Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión. <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x11 [sinGi] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más? <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x2 [greco] Nacho (Nacho): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [greco] Nacho (Nacho): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [greco] Nacho (Nacho): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [greco] Nacho (Nacho): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [greco] Nacho (Nacho): Nos vamos de casa rural el finde. Dime que esta vez sí. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [greco] Nacho (Nacho): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [libre] Dani el Toro (Dani el Toro): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x2 [libre] Dani el Toro (Dani el Toro): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x2 [libre] Dani el Toro (Dani el Toro): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x2 [libre] Dani el Toro (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x2 [libre] Dani el Toro (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x2 [libre] Dani el Toro (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x2 [libre] Dani el Toro (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x2 [libre] El Chino (El Chino): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [libre] El Chino (El Chino): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [libre] El Chino (El Chino): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [libre] El Chino (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x2 [libre] Iván (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x2 [libre] Kike (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x2 [libre] Kike (Kike): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x2 [libre] Kike (Kike): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x2 [libre] Kike (Kike): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x2 [libre] Lucas (sparring) (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x2 [libre] Mamá (Mamá): 21 ya. Parece que fue ayer cuando te apuntaste al gimnasio del barrio. Felicidades. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x2 [libre] Mamá (Mamá): ¡Felicidades, hijo! 22 años. Cuídate mucho, que te conozco. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x2 [libre] Marcos (Marcos): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [libre] Marcos (Marcos): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [libre] Pablo (Pablo): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [libre] Pablo (Pablo): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [libre] Pablo (Pablo): Nos vamos de casa rural el finde. Dime que esta vez sí. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [libre] Pablo (Pablo): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [sinGi] +34 686 805 357 (+34 686 805 357): Retírate ya, que da pena verte. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x2 [sinGi] +34 691 161 479 (+34 691 161 479): Los árbitros te lo han regalado todo. Todo el mundo lo sabe. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x2 [sinGi] Chema (Chema): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sinGi] Chema (Chema): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [sinGi] Chema (Chema): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sinGi] Chema (Chema): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [sinGi] Chema (Chema): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sinGi] Chema (Chema): Nos vamos de casa rural el finde. Dime que esta vez sí. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [sinGi] Chema (Chema): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [sinGi] Chema (Chema): ¿Quedamos mañana? Hace mil que no te veo la cara. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sinGi] Dani el Toro (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x2 [sinGi] El Chino (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x2 [sinGi] El Chino (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x2 [sinGi] Iván (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x2 [sinGi] Kike (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x2 [sinGi] Lucas (sparring) (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x2 [sinGi] Mamá (Mamá): ¡20! Esta noche, tarta. Aunque estés a dieta. Un trozo pequeño. <¡Gracias a todos!>
+MENSAJE x2 [sinGi] Marcos (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x2 [sinGi] Marcos (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. 
+MENSAJE x2 [sinGi] Paula (Paula): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [sinGi] Paula (Paula): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [sinGi] Paula (Paula): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [sinGi] Paula (Paula): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [sinGi] Paula (Paula): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [sinGi] Paula (Paula): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [sinGi] Paula (Paula): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [sinGi] Paula (Paula): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [sinGi] Paula (Paula): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [sinGi] Paula (Paula): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [sinGi] Sara (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x2 [sinGi] Toni (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x2 [sinGi] Toni (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x2 [sinGi] Toni (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x2 [sinGi] Toni (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x2 [sinGi] Toni (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x2 [sinGi] Tu entrenador (Tu entrenador): Duerme. Es lo que más te va a ayudar ahora mismo. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x2 [sinGi] Tu entrenador (Tu entrenador): Duerme. Es lo que más te va a ayudar ahora mismo. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x2 [sinGi] Tu entrenador (Tu entrenador): Esta semana, poco y bueno. Lo difícil ya está hecho. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x2 [sinGi] Tu entrenador (Tu entrenador): Nada de leer lo que dicen en las redes esta semana. Nada. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x2 [sinGi] Tu entrenador (Tu entrenador): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x2 [sinGi] Tu entrenador (Tu entrenador): Repasamos el plan una vez más el jueves y ya no se toca. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [greco] +34 622 561 754 (+34 622 561 754): Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo. <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [greco] +34 668 480 702 (+34 668 480 702): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x3 [greco] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x3 [greco] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x3 [greco] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x3 [greco] Mamá (Mamá): ¿Has comido? <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x3 [greco] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x3 [libre] +34 619 872 377 (+34 619 872 377): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [libre] +34 663 111 879 (+34 663 111 879): Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x3 [libre] +34 687 147 165 (+34 687 147 165): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [libre] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x3 [libre] Mamá (Mamá): Hace 20 años que me cambiaste la vida. Felicidades, mi niño. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x3 [libre] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x3 [libre] Mamá (Mamá): ¡23! Esta noche, tarta. Aunque estés a dieta. Un trozo pequeño. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x3 [libre] Pablo (Pablo): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [libre] Pablo (Pablo): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x3 [libre] Pablo (Pablo): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [libre] Pablo (Pablo): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [libre] Pablo (Pablo): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x3 [libre] Pablo (Pablo): ¿Quedamos mañana? Hace mil que no te veo la cara. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x3 [sinGi] +34 600 300 670 (+34 600 300 670): Cuánto postureo y qué poco competir. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x3 [sinGi] +34 603 885 618 (+34 603 885 618): Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [sinGi] +34 650 332 957 (+34 650 332 957): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [sinGi] +34 666 292 834 (+34 666 292 834): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x3 [sinGi] +34 667 607 175 (+34 667 607 175): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [sinGi] +34 668 325 683 (+34 668 325 683): Los árbitros te lo han regalado todo. Todo el mundo lo sabe. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x3 [sinGi] +34 674 419 006 (+34 674 419 006): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x3 [sinGi] +34 677 029 646 (+34 677 029 646): Retírate ya, que da pena verte. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x3 [sinGi] +34 686 503 217 (+34 686 503 217): Eres un paquete. El próximo te pasa por encima. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x3 [sinGi] +34 688 586 706 (+34 688 586 706): Siempre digo que vas a perder. Algún día acierto. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x3 [sinGi] Chema (Chema): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [sinGi] Chema (Chema): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x3 [sinGi] Papá (Familia): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x3 [sinGi] Papá (Familia): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x3 [sinGi] Papá (Familia): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. 
+MENSAJE x3 [sinGi] Papá (Familia): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x3 [sinGi] Papá (Familia): ¡Felicidades, máquina! 
+MENSAJE x3 [sinGi] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x3 [sinGi] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x3 [sinGi] Tu entrenador (Tu entrenador): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [sinGi] Tu entrenador (Tu entrenador): Repasamos el plan una vez más el jueves y ya no se toca. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x4 [greco] +34 622 242 339 (+34 622 242 339): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [greco] +34 649 893 052 (+34 649 893 052): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [greco] +34 654 681 529 (+34 654 681 529): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [greco] +34 699 967 283 (+34 699 967 283): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [greco] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x4 [greco] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x4 [greco] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x4 [greco] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x4 [greco] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x4 [libre] +34 646 988 703 (+34 646 988 703): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [libre] +34 674 945 537 (+34 674 945 537): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [libre] +34 697 223 294 (+34 697 223 294): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [libre] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x4 [libre] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x4 [libre] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x4 [libre] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x4 [sinGi] +34 609 228 658 (+34 609 228 658): Eres un paquete. El próximo te pasa por encima. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x4 [sinGi] +34 632 549 318 (+34 632 549 318): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [sinGi] +34 655 036 453 (+34 655 036 453): Siempre digo que vas a perder. Algún día acierto. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x4 [sinGi] +34 669 855 949 (+34 669 855 949): Cuánto postureo y qué poco competir. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x4 [sinGi] Iván (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x4 [sinGi] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x4 [sinGi] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x4 [sinGi] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x4 [sinGi] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x4 [sinGi] Toni (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x4 [sinGi] Tu entrenador (Tu entrenador): Esta semana, poco y bueno. Lo difícil ya está hecho. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x4 [sinGi] Tu entrenador (Tu entrenador): Nada de leer lo que dicen en las redes esta semana. Nada. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x5 [libre] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x5 [libre] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x5 [libre] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos? <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x5 [libre] Primo Luis (Primo Luis): Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío. <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Es muy lejos, no os compensa.>
+MENSAJE x5 [libre] Primo Luis (Primo Luis): Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión. <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Es muy lejos, no os compensa.>
+MENSAJE x5 [libre] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más? <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x7 [sinGi] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x8 [sinGi] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x8 [sinGi] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x8 [sinGi] Mamá (Mamá): ¿Has comido? <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x8 [sinGi] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x9 [sinGi] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Que sí, que estoy bien.><Te llamo esta noche.>
+MOMENTO x1 [greco] Gia Podoshvili, tu compañero de gimnasio, lo deja. El vestuario le despide.
+MOMENTO x1 [greco] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Nak muay de Bangkok.
+MOMENTO x1 [greco] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador de Ontario, Nak muay de Bangkok.
+MOMENTO x1 [greco] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador universitario de Iowa, Nak muay de Bangkok.
+MOMENTO x1 [greco] Sparrings nuevos en Gimnasio Local (Tu Barrio): Nak muay de Bangkok, Judoka de Tokio.
+MOMENTO x1 [greco] Sparrings nuevos en Gimnasio Local (Tu Barrio): Nak muay de Bangkok, Luchador mongol.
+MOMENTO x1 [greco] Sparrings nuevos en Gimnasio Local (Tu Barrio): Nak muay de Bangkok, Luchador universitario de Iowa.
+MOMENTO x1 [libre] +1 Sprawl · +4 fatiga · Cien defensas de derribo. La última sale igual que la primera.
+MOMENTO x1 [libre] Dara O'Sullavan se va de Gimnasio Local (Tu Barrio) y llega Gia Podoshvili a entrenar contigo.
+MOMENTO x1 [libre] Sparrings nuevos en Gimnasio Local (Tu Barrio): Judoka de Tokio, Luchador universitario de Iowa.
+MOMENTO x1 [libre] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador mongol, Sambista kazajo.
+MOMENTO x1 [sinGi] +1 Def. Sumision · +4 fatiga · Seis rondas en el suelo sin levantarte. Ves el techo más que tu casa.
+MOMENTO x1 [sinGi] +1 Estrangulaciones · +4 fatiga · Seis rondas en el suelo sin levantarte. Ves el techo más que tu casa.
+MOMENTO x1 [sinGi] +1 Llaves · +4 fatiga · Seis rondas en el suelo sin levantarte. Ves el techo más que tu casa.
+MOMENTO x1 [sinGi] +3 moral · +4 fatiga · Seis rondas en el suelo sin levantarte. Ves el techo más que tu casa.
+MOMENTO x1 [sinGi] +4 fatiga · Seis rondas en el suelo sin levantarte. Ves el techo más que tu casa.
+MOMENTO x1 [sinGi] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Cinturón negro de BJJ de Río.
+MOMENTO x1 [sinGi] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Cinturón negro de BJJ de Toronto.
+MOMENTO x1 [sinGi] Por fin te sale la llave que llevabas meses buscando. Y con el que nunca se deja.
+MOMENTO x1 ¡Clinch! [greco] +1 Clinch · +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x1 ¡Clinch! [greco] +1 Def. Clinch · +4 fatiga · Cien defensas de derribo. La última sale igual que la primera.
+MOMENTO x2 [greco] +3 moral · +4 fatiga · Cien defensas de derribo. La última sale igual que la primera.
+MOMENTO x2 [libre] +1 Control Suelo · +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x2 [libre] +1 Derribos · +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x2 [libre] +1 cardio · +7 fatiga · Veinte minutos de tapiz con la sudadera puesta.
+MOMENTO x2 [libre] +4 fatiga · Cien defensas de derribo. La última sale igual que la primera.
+MOMENTO x2 [libre] +5 fatiga · Te sangra la oreja y nadie para. Es un martes.
+MOMENTO x2 [libre] +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x2 [libre] +6 fatiga · Series en la pista hasta que se va la luz.
+MOMENTO x2 [libre] +7 fatiga · Veinte minutos de tapiz con la sudadera puesta.
+MOMENTO x2 [libre] Marouan Knizia se va de Gimnasio Local (Tu Barrio) y llega Dara O'Sullavan a entrenar contigo.
+MOMENTO x2 [libre] Sparrings nuevos en Gimnasio Local (Tu Barrio): Judoka de Tokio, Luchador mongol.
+MOMENTO x2 [libre] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador cubano, Luchador mongol.
+MOMENTO x2 [libre] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador de Ontario, Judoka de Tokio.
+MOMENTO x2 [libre] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador de Ontario, Sambista kazajo.
+MOMENTO x2 [sinGi] +1 moral · En el vestuario han colgado una foto tuya. Está torcida.
+MOMENTO x2 [sinGi] +2 moral · Por fin te sale la llave que llevabas meses buscando. Y con el que nunca se deja.
+MOMENTO x2 [sinGi] -3 moral · Ves tu último combate sin sonido. Tres veces.
+MOMENTO x2 [sinGi] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Sambista kazajo.
+MOMENTO x3 [libre] +3 moral · +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x3 [libre] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador universitario de Iowa, Judoka de Tokio.
+MOMENTO x3 [sinGi] +$120 · Das una clase a una empresa. Vienen con zapatillas de correr.
+MOMENTO x3 [sinGi] +1 cardio · +6 fatiga · Series en la pista hasta que se va la luz.
+MOMENTO x3 [sinGi] +1 disciplina · Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [sinGi] +3 fatiga · +1 disciplina · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x3 [sinGi] +3 fatiga · -1 disciplina · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x3 [sinGi] +3 fatiga · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x3 [sinGi] +4 fatiga · Ayudas con los pequeños. Uno te gana y lo celebra en serio.
+MOMENTO x3 [sinGi] +5 fatiga · Doble sesión. Cenas de pie, mirando la nevera.
+MOMENTO x3 [sinGi] +6 fatiga · -2 moral · Cuatro horas de furgoneta para entrenar una.
+MOMENTO x3 [sinGi] -$70 · Licencia federativa y seguro. Todos los años sube un poco.
+MOMENTO x3 [sinGi] -1 disciplina · Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [sinGi] -3 fatiga · Cena del equipo. Nadie habla de pesos en toda la noche.
+MOMENTO x3 [sinGi] -3 moral · Uno que empezó después que tú te gana en el entrenamiento.
+MOMENTO x3 [sinGi] -5 fatiga · El fisio del club te hace un hueco y no te cobra.
+MOMENTO x3 [sinGi] -7 fatiga · Hoy solo estirar y a casa. El cuerpo lo agradece.
+MOMENTO x3 [sinGi] En el vestuario han colgado una foto tuya. Está torcida.
+MOMENTO x3 [sinGi] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Luchador cubano.
+MOMENTO x3 [sinGi] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Luchador mongol.
+MOMENTO x3 [sinGi] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Luchador universitario de Iowa.
+MOMENTO x3 [sinGi] Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [sinGi] Tu maestro te pone de ejemplo. Te arde la cara.
+MOMENTO x32 [sinGi] Alexandre Williams Souto se va de Gimnasio Local (Tu Barrio) y llega Michel Martos a entrenar contigo.
+MOMENTO x5 [sinGi] -5 fatiga · +2 moral · El fisio del club te hace un hueco y no te cobra.
+MOMENTO x5 [sinGi] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Judoka de Tokio.
+MOMENTO x54 [sinGi] +53 seguidores · Un vídeo tuyo de once segundos le gusta a gente que no conoces.
+MOMENTO x6 [sinGi] +3 moral · -3 fatiga · Cena del equipo. Nadie habla de pesos en toda la noche.
+MOMENTO x6 [sinGi] +4 moral · Tu maestro te pone de ejemplo. Te arde la cara.
+NOTICIA x1 [greco] Abdisalam Kubanychbekov vuelve a pelear a los 36 años y firma con LGA. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [greco] Akbar Abdullov prueba en kickboxing: debuta con Título Continental ISKB.
+NOTICIA x1 [greco] Bahram Rajabzadah, campeón en GLORYA Kickboxing (kickboxing).
+NOTICIA x1 [greco] Daud Shaikhov cuelga los guantes y abre su gimnasio en Bakú: Gimnasio Shaikhov.
+NOTICIA x1 [greco] El cinturón de Furia Fighting Championship queda vacante. A.J. Cunninghem es el nuevo campeón.
+NOTICIA x1 [greco] El cinturón de Road Fight Club queda vacante. Hyun-woo Jeon es el nuevo campeón.
+NOTICIA x1 [greco] Juan Prueba, bronce en Copa del Mundo UWV de Grecorromana (lucha grecorromana).
+NOTICIA x1 [greco] KSV Fight Night recorta gastos: se quedó sin tele.
+NOTICIA x1 [greco] KSV Fight Night se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x1 [greco] KSV Fight Night vuelve a la televisión.
+NOTICIA x1 [greco] Kaynan Kruschebay vuelve a pelear a los 37 años y firma con SLV. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [greco] Kim Kyung-pyon vuelve a pelear a los 36 años y firma con RIZ. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [greco] MarQuel Mendes prueba en boxeo sin guantes: debuta con Bare Knuckle Fight Kings.
+NOTICIA x1 [greco] Nico Echeverrye vuelve a pelear a los 38 años y firma con JSK. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [greco] ONI Championship recorta gastos: se quedó sin tele.
+NOTICIA x1 [greco] Pankration Pro abre la cartera: ficha a Ray Cooperson III, Magomed-Emin Dadagov, Artur Arutyunian y 3 más.
+NOTICIA x1 [greco] Pro Fighters Championship se lanza a Canadá: hará eventos allí los dos próximos años.
+NOTICIA x1 [greco] Rizen FF se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x1 [greco] Takashi Matsumoto vuelve a pelear a los 37 años y firma con PNK. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [greco] Thananchai Sitsongpeenonger, campeón en ONI Muay Thai (muay thai).
+NOTICIA x1 [greco] Un fondo de inversión compra Pankration Pro: bolsas dobles y fichajes de nombre.
+NOTICIA x1 [libre] Absolute Championship League asalta a AMK Fight Nights: se lleva a Nazarbek Alimzhanuly, Gian Maurentes, Muslim Nurmagometov y 2 más.
+NOTICIA x1 [libre] Alexander Matmurov vuelve a pelear a los 39 años y firma con CWL. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [libre] Chuka Willison cuelga los guantes y abre su gimnasio en Atlanta: Gimnasio Willison.
+NOTICIA x1 [libre] El cinturón de Blackout Combat queda vacante. Ji-hoon Kang es el nuevo campeón.
+NOTICIA x1 [libre] El cinturón de KSV Fight Night queda vacante. Esteban Ribolzi es el nuevo campeón.
+NOTICIA x1 [libre] Juan Prueba arrastra molestias: le ha vuelto a dar la espalda. 4 días de parón.
+NOTICIA x1 [libre] Juan Prueba competirá en UWV Ranking Series: lucha libre olímpica.
+NOTICIA x1 [libre] Juan Prueba no va a Copa del Mundo UWV de Lucha Libre. La rodilla no le deja competir.
+NOTICIA x1 [libre] Juan Prueba no va a Nacional de Lucha Libre. Una lesión entrenando.
+NOTICIA x1 [libre] Juan Prueba, oro en UWV Ranking Series (lucha libre olímpica).
+NOTICIA x1 [libre] Juan Prueba, plata en Mundial UWV de Lucha Libre (lucha libre olímpica).
+NOTICIA x1 [libre] KSV Fight Night y AMK Fight Nights se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [libre] Kamil Magomaliev vuelve a pelear a los 37 años y firma con RFC. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [libre] Marc Diakité vuelve a pelear a los 37 años y firma con OKT. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [libre] Mikuru Asakawa cambia de representante: deja Apex Fight Group por Amir "Golden Boy" Hassan.
+NOTICIA x1 [libre] ONI Championship recorta gastos: no llena.
+NOTICIA x1 [libre] Rizen FF se lanza a Australia: hará eventos allí los dos próximos años.
+NOTICIA x1 [libre] Takashi Matsumoto cuelga los guantes y abre su gimnasio en Santiago: Gimnasio Matsumoto.
+NOTICIA x1 [libre] Valeriu Mircescu vuelve a pelear a los 36 años y firma con KSV. Solo ha dado un nombre: Hugo Deuxel.
+NOTICIA x1 [libre] Yoshinori Horiuchi cuelga los guantes y abre su gimnasio en Almaty: Gimnasio Horiuchi.
+NOTICIA x1 [sinGi] Abolfazl Zanski, campeón en Grand Slam WTK (taekwondo).
+NOTICIA x1 [sinGi] Alfie Davison vuelve a pelear a los 36 años y firma con PFC. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [sinGi] Aziz Khaydarev cuelga los guantes y abre su gimnasio en Toronto: Gimnasio Khaydarev.
+NOTICIA x1 [sinGi] Brett Pastran vuelve a pelear a los 35 años y firma con FUR. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [sinGi] El cinturón de Fight Nations Tour queda vacante. Lom-Ali Eskiyev es el nuevo campeón.
+NOTICIA x1 [sinGi] El cinturón de M-2 Global queda vacante. Vyacheslav Samuel es el nuevo campeón.
+NOTICIA x1 [sinGi] Endy Semeler, campeón en ONI Kickboxing (kickboxing).
+NOTICIA x1 [sinGi] Felipe Douglara vuelve a pelear a los 35 años y firma con GWR. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [sinGi] Hiroshi Minamoto hará desde ahora los combates de ONI Championship.
+NOTICIA x1 [sinGi] Ilia Topurava deja APEX FIGHT LAB (Las Vegas): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x1 [sinGi] Juan Prueba arrastra molestias: le ha vuelto a dar la hombro. 4 días de parón.
+NOTICIA x1 [sinGi] Juan Prueba cae ante Danny Ross en Submission Undertown (solo sumisión).
+NOTICIA x1 [sinGi] Juan Prueba competirá en Clasificatorio Continental ADKC: grappling.
+NOTICIA x1 [sinGi] Juan Prueba firma en Submission Undertown: solo sumisión contra Danny Ross.
+NOTICIA x1 [sinGi] Juan Prueba se casa con Paula. Fiesta grande en el gimnasio.
+NOTICIA x1 [sinGi] KSV Fight Night cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x1 [sinGi] KSV Fight Night recorta gastos: tuvo que devolver las entradas de una noche grande.
+NOTICIA x1 [sinGi] Kimihiro Ende cuelga los guantes y abre su gimnasio en Manila: Gimnasio Ende.
+NOTICIA x1 [sinGi] Legado Fight Alliance asalta a Shoto Brasil: se lleva a Marcelo Augusta, Mateus Fideles, Wellington Praia y 2 más.
+NOTICIA x1 [sinGi] Mauricio Rufino prueba en boxeo sin guantes: debuta con Bare Knuckle Fight Kings.
+NOTICIA x1 [sinGi] Niko Samsonidze cuelga los guantes y abre su gimnasio en Detroit: Gimnasio Samsonidze.
+NOTICIA x1 [sinGi] ONI Championship recorta gastos: creció más de la cuenta.
+NOTICIA x1 [sinGi] ONI Championship se lanza a Indonesia: hará eventos allí los dos próximos años.
+NOTICIA x1 [sinGi] Rizen FF se lanza a Filipinas: hará eventos allí los dos próximos años.
+NOTICIA x1 [sinGi] Shamil Gasanbek deja Ortega Team y se va a Brazilian Masters (Río).
+NOTICIA x1 [sinGi] Todos hablan de Dong-hyun Yu: 23 años, 0-0 y un techo que asusta. Apunta el nombre.
+NOTICIA x1 [sinGi] Todos hablan de Joon-ho Yu: 22 años, 0-0 y un techo que asusta. Apunta el nombre.
+NOTICIA x1 [sinGi] Ultimate Fighting Association se lanza a México: hará eventos allí los dos próximos años.
+NOTICIA x1 [sinGi] Valery Gritsutinov deja AKC (American Kombat Center): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x1 [sinGi] Vernon Kessler deja los banquillos a los 64 años. Se va de Atlantic Elite Team (Florida).
+NOTICIA x1 [sinGi] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril)
+NOTICIA x1 ¡JAULA! [greco] Kenta Ikeda (6-3) se gana la UFA en la Contender: gana a Dong-hyun No por KO en el 1.
+NOTICIA x1 ¡JAULA! [greco] Samir Nasser (7-0) se gana la UFA en la Contender: gana a Hyun-woo Jeon por DEC en el 3.
+NOTICIA x1 ¡JAULA! [sinGi] Deivid Santaner (9-1) se gana la UFA en la Contender: gana a In-beom No por DEC en el 3.
+NOTICIA x1 ¡JAULA! [sinGi] Max Holliway vuelve a pelear a los 37 años y firma con UFA. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 ¡Kimono! [sinGi] Juan Prueba competirá en Mundial IBJJK sin Kimono: grappling.
+NOTICIA x1 ¡MMA! ¡JAULA! [greco] Dom Mar Fang cambia de representante: deja Global MMA Partners por Apex Fight Group.
+NOTICIA x1 ¡MMA! ¡JAULA! [libre] Roberto Satoshi Souzano deja Brenner Performance y se va a Desert Mind MMA (Albuquerque).
+NOTICIA x1 ¡jaula! ¡JAULA! [greco] İsmail Şen deja lucha libre olímpica y debuta en la jaula: BKC.
+NOTICIA x1 ¡jaula! ¡JAULA! [libre] Loïc Bonnet deja combat sambo y debuta en la jaula: FUR.
+NOTICIA x1 ¡jaula! ¡JAULA! [libre] MarQuel Mendes pelea en la jaula de UFA y ahora también en UFA BJJ.
+NOTICIA x1 ¡jaula! ¡JAULA! [sinGi] Koya Saika deja kickboxing y debuta en la jaula: MPL.
+NOTICIA x10 [sinGi] Yasmani Acosawa, campeón en Copa del Mundo UWV de Grecorromana (lucha grecorromana).
+NOTICIA x11 [libre] Kaynan Duarne, campeón en Invitacional del Millón (grappling).
+NOTICIA x11 [sinGi] Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos.
+NOTICIA x11 [sinGi] Sanshiro Murat, campeón en Masters IJK (judo).
+NOTICIA x12 [sinGi] Todos hablan de Genki Goto: 21 años, 0-0 y un techo que asusta. Apunta el nombre.
+NOTICIA x13 [sinGi] Arman Avaneson, campeón en Copa del Mundo FIAZ de Combat Sambo (combat sambo).
+NOTICIA x15 ¡JAULA! [sinGi] Elder Crute, campeón en UFA BJJ (grappling).
+NOTICIA x15 ¡JAULA! [sinGi] Robert Varricchenko (13-2) se gana la UFA en la Contender: gana a Jarrod St. Jeanne por DEC en el 3.
+NOTICIA x2 [greco] Juan Prueba competirá en Continental UWV de Grecorromana: lucha grecorromana.
+NOTICIA x2 [libre] Aibek Oralbaye, campeón en Final de la Copa World Boxeo (boxeo amateur).
+NOTICIA x2 [libre] Aibek Oralbaye, campeón en Mundial World Boxeo (boxeo amateur).
+NOTICIA x2 [libre] El cinturón de ONI Championship queda vacante. Ramazan Sultanbetov es el nuevo campeón.
+NOTICIA x2 [libre] Juan Prueba competirá en Copa del Mundo UWV de Lucha Libre: lucha libre olímpica.
+NOTICIA x2 [libre] ONI Championship se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x2 [libre] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril)
+NOTICIA x2 [libre] 🃏 La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Feliz 1 de abril)
+NOTICIA x2 [libre] 🃏 Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más. (Inocente, inocente)
+NOTICIA x2 [sinGi] El cinturón de Way of Warlords FC queda vacante. Ethan Burmington es el nuevo campeón.
+NOTICIA x2 [sinGi] Juan Prueba no va a Clasificatorio Nacional ADKC. No se presenta.
+NOTICIA x2 [sinGi] Justin Gaetzen deja Atlantic Elite Team (Florida): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x2 [sinGi] KSV Fight Night recorta gastos: le faltan nombres arriba.
+NOTICIA x2 [sinGi] KSV Fight Night y Absolute Championship League se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x2 [sinGi] La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+NOTICIA x2 [sinGi] Lom-Ali Eskirov cuelga los guantes a los 38 años con un récord de 30-9. Se acaba una era en la división.
+NOTICIA x2 [sinGi] Mateusz Gamrat cuelga los guantes y abre su gimnasio en Boston: Gimnasio Gamrat.
+NOTICIA x2 [sinGi] ONI Championship recorta gastos: le faltan nombres arriba.
+NOTICIA x2 [sinGi] Rafael Fizikov prueba en boxeo: debuta con Riyad Fight Season.
+NOTICIA x2 [sinGi] Rizen FF cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x2 [sinGi] Ultimate Fighting Association recorta gastos: creció más de la cuenta.
+NOTICIA x2 [sinGi] 🃏 El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Feliz 1 de abril)
+NOTICIA x2 [sinGi] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente)
+NOTICIA x2 [sinGi] 🏅 LOGRO: 📓 Buen Alumno — Haz los deberes de cinco peleas.
+NOTICIA x2 ¡JAULA! [libre] Gadzhimurad Magomedayev (10-3-1) se gana la UFA en la Contender: gana a Igor Wlodarczak por DEC en el 3.
+NOTICIA x2 ¡MMA! ¡JAULA! [libre] Paul Hughson deja Desert Mind MMA (Albuquerque): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x2 ¡MMA! ¡JAULA! [sinGi] Baltasar Quintanar deja los banquillos a los 62 años. Se va de Desert Mind MMA (Albuquerque).
+NOTICIA x22 [sinGi] La agencia Sandra Vidal Management contacta a Juan Prueba.
+NOTICIA x3 [libre] Ricardo Calvo, campeón en Mundial WBKB sin Guantes (boxeo sin guantes).
+NOTICIA x3 [libre] Stuart Cook, campeón en Mundial CJK (combat jiu-jitsu).
+NOTICIA x3 [sinGi] El cinturón de AMK Fight Nights queda vacante. James Pleasit es el nuevo campeón.
+NOTICIA x3 [sinGi] La agencia EuroFight Agency contacta a Juan Prueba.
+NOTICIA x3 [sinGi] 🃏 El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Inocente, inocente)
+NOTICIA x3 [sinGi] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente)
+NOTICIA x3 [sinGi] 🃏 La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Inocente, inocente)
+NOTICIA x3 [sinGi] 🃏 Los jueces podrán puntuar desde casa por videollamada a partir del mes que viene. (Feliz 1 de abril)
+NOTICIA x3 [sinGi] 🃏 Los jueces podrán puntuar desde casa por videollamada a partir del mes que viene. (Inocente, inocente)
+NOTICIA x3 [sinGi] 🃏 Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más. (Feliz 1 de abril)
+NOTICIA x3 [sinGi] 🎂 Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz.
+NOTICIA x3 [sinGi] 🏅 LOGRO: 🎯 Temporada Redonda — Cumple los tres objetivos de un año.
+NOTICIA x3 ¡MMA! ¡JAULA! [libre] Duke Morrow deja los banquillos a los 65 años. Se va de Morrow MMA.
+NOTICIA x3 ¡jaula! ¡JAULA! [sinGi] Zhu Rongfei pelea en la jaula de UFA y ahora también en UFA BJJ.
+NOTICIA x4 [sinGi] Andrei Lindqvist hará desde ahora los combates de KSV Fight Night.
+NOTICIA x4 [sinGi] El cinturón de DEPTH FC queda vacante. Riku Fujimura es el nuevo campeón.
+NOTICIA x4 [sinGi] Fahad Mahmoud, campeón en Copa del Mundo FIAZ de Sambo (sambo).
+NOTICIA x4 [sinGi] Fedor Djukic deja Escuela Vorontsov: dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x4 [sinGi] Juan Prueba cierra 2027 con todos sus objetivos cumplidos.
+NOTICIA x4 [sinGi] Ultimate Fighting Association recorta gastos: no llena.
+NOTICIA x4 ¡JAULA! [sinGi] Miguel Navarros (9-1) se gana la UFA en la Contender: gana a Canon Swansen por SUB en el 1.
+NOTICIA x4 ¡jaula! ¡JAULA! [sinGi] Gheorghe Balaure pelea en la jaula de ONI y ahora también en ONI Kickboxing.
+NOTICIA x4 ¡jaula! ¡JAULA! [sinGi] Josiah Harwell pelea en la jaula de ONI y ahora también en ONI Grappling.
+NOTICIA x43 [sinGi] Ivan Buchingar cuelga los guantes a los 41 años con un récord de 46-11. Se acaba una era en la división.
+NOTICIA x5 [sinGi] Luke Lilledall, campeón en Campeonato NCAV (lucha universitaria).
+NOTICIA x5 [sinGi] Mark Chojnachi no se va del todo: abre Chojnachi Management y ya busca a quién representar.
+NOTICIA x5 [sinGi] Samuel Brooks, campeón en ONI Grappling (grappling).
+NOTICIA x5 [sinGi] Steven Dacoska, campeón en Copa del Mundo WKV (karate).
+NOTICIA x5 [sinGi] Tawanchai Saenchaikel, campeón en Mundial WBK de Muay Thai (muay thai).
+NOTICIA x5 ¡Lona! [sinGi] Gilberto Ramires, campeón en Cinturón de la Lona (boxeo).
+NOTICIA x6 [sinGi] El contrato de Juan Prueba con Rebel Combat ha expirado.
+NOTICIA x6 [sinGi] Pro Fighters Championship recorta gastos: le faltan nombres arriba.
+NOTICIA x6 [sinGi] Regian Eersela, campeón en Mundial WKM (kickboxing).
+NOTICIA x6 ¡JAULA! [sinGi] Mor Dieng (8-0) se gana la UFA en la Contender: gana a Tyler Ybarna por KO en el 3.
+NOTICIA x61 [sinGi] El cinturón de Road Fight Club queda vacante. Si Won Parkin es el nuevo campeón.
+NOTICIA x7 [sinGi] Almaz Sarsembetov, campeón en Copa del Mundo IFMO (muay thai amateur).
+NOTICIA x7 [sinGi] Cameron Scott, campeón en Mundial sin Puntos (solo sumisión).
+NOTICIA x7 [sinGi] Keyshawn David, campeón en Organización Internacional IBQ (boxeo).
+NOTICIA x7 ¡jaula! ¡JAULA! [sinGi] Akbar Abdullov pelea en la jaula de UFA y ahora también en Zufa Boxing.
+NOTICIA x8 [sinGi] Sergio Bermúdez, campeón en Copa del Mundo WAKU (full contact).
+NOTICIA x9 [sinGi] Billy White, campeón en World Lethwei Kings (lethwei).
+NOTICIA x9 [sinGi] Douglas Halloran hará desde ahora los combates de Ultimate Fighting Association.
+NOTICIA x9 [sinGi] Juan Prueba cierra acuerdo con Rebel Combat.
+NOTICIA x9 [sinGi] Oleg Novak, campeón en Copa del Mundo de Sanda (sanda).
+OBJETIVO x1 [greco] invicto
+OBJETIVO x10 [sinGi] top
+OBJETIVO x11 [sinGi] seguidores
+OBJETIVO x15 [sinGi] victorias
+OBJETIVO x3 [sinGi] defensas
+OBJETIVO x4 [sinGi] finalizaciones
+OBJETIVO x5 [sinGi] ascenso
+OBJETIVO x5 [sinGi] peleas
+PRENSA x1 [greco] ACTUALIDAD · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [greco] AL MINUTO · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [greco] EMPRESA · Juan Prueba cierra acuerdo con Restaurante Brasa Negra. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [greco] EN BREVE · Juan Prueba cierra 2029 con 1 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [greco] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [greco] EN CASA · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [greco] FUERA DE FOCO · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x1 [greco] MERCADO · El contrato de Juan Prueba con Boom Energy Athletes ha expirado. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [libre] ACTUALIDAD · Juan Prueba cierra 2029 con 2 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [libre] ACTUALIDAD · Juan Prueba cierra 2030 con todos sus objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [libre] AL MINUTO · Juan Prueba cierra 2028 con 1 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [libre] CAMPEONATO · Juan Prueba, oro en UWV Ranking Series (lucha libre olímpica). ·  · En su categoría ya saben a quién hay que ganar. · []
+PRENSA x1 [libre] CAMPEONATO · Juan Prueba, plata en Mundial UWV de Lucha Libre (lucha libre olímpica). ·  · En su categoría ya saben a quién hay que ganar. · []
+PRENSA x1 [libre] EN BREVE · Juan Prueba arrastra molestias: le ha vuelto a dar la espalda. 4 días de parón. ·  · Seguiremos informando. · []
+PRENSA x1 [libre] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x1 [libre] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Un buen día también es noticia. · []
+PRENSA x1 [libre] INSCRITOS · Juan Prueba competirá en Mundial UWV de Lucha Libre: lucha libre olímpica. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x1 [libre] INSCRITOS · Juan Prueba competirá en UWV Ranking Series: lucha libre olímpica. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x1 [libre] INSCRITOS · Juan Prueba no va a Copa del Mundo UWV de Lucha Libre. La rodilla no le deja competir. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x1 [libre] INSCRITOS · Juan Prueba no va a Nacional de Lucha Libre. Una lesión entrenando. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x1 [libre] ÚLTIMA HORA · Juan Prueba arrastra molestias: le ha vuelto a dar la espalda. 4 días de parón. ·  · Seguiremos informando. · []
+PRENSA x1 [libre] ÚLTIMA HORA · Juan Prueba cierra 2027 con 2 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [sinGi] AL MINUTO · Juan Prueba arrastra molestias: le ha vuelto a dar la hombro. 4 días de parón. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [sinGi] AL MINUTO · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [sinGi] EN BREVE · Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [sinGi] EN CASA · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [sinGi] FUERA DE FOCO · Juan Prueba se casa con Paula. Fiesta grande en el gimnasio. ·  · Un buen día también es noticia. · []
+PRENSA x1 [sinGi] MERCADO · El contrato de Juan Prueba con Rebel Combat ha expirado. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [sinGi] OFICIAL · Juan Prueba firma en Submission Undertown: solo sumisión contra Danny Ross. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [sinGi] RESULTADOS · Juan Prueba cae ante Danny Ross en Submission Undertown (solo sumisión). ·  · Un resultado que mueve el ranking de la categoría. · []
+PRENSA x1 [sinGi] ÚLTIMA HORA · Juan Prueba arrastra molestias: le ha vuelto a dar la hombro. 4 días de parón. ·  · Seguiremos informando. · []
+PRENSA x1 [sinGi] ÚLTIMA HORA · Juan Prueba cierra 2030 con todos sus objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [sinGi] ÚLTIMA HORA · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 ¡Kimono! [sinGi] CAMPEONATO · Juan Prueba competirá en Mundial IBJJK sin Kimono: grappling. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x2 [greco] AL MINUTO · Juan Prueba cierra 2028 con 1 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x2 [greco] CAMPEONATO · Juan Prueba, bronce en Copa del Mundo UWV de Grecorromana (lucha grecorromana). ·  · Las medallas marcan las carreras, y esta se va a recordar. · []
+PRENSA x2 [greco] INSCRITOS · Juan Prueba competirá en Copa del Mundo UWV de Grecorromana: lucha grecorromana. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x2 [libre] ACTUALIDAD · Juan Prueba arrastra molestias: le ha vuelto a dar la espalda. 4 días de parón. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [libre] EN BREVE · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x2 [libre] FICHAJE · El contrato de Juan Prueba con Cadena Hotelera Nordic ha expirado. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x2 [libre] FUERA DE FOCO · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x2 [libre] FUERA DE FOCO · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x2 [libre] ÚLTIMA HORA · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [sinGi] ACTUALIDAD · Juan Prueba cierra 2029 con 0 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x2 [sinGi] ACTUALIDAD · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x2 [sinGi] AL MINUTO · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [sinGi] CAMPEONATO · Juan Prueba competirá en Clasificatorio Continental ADKC: grappling. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x2 [sinGi] EMPRESA · Juan Prueba cierra acuerdo con Hinchas Fight Merch. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x2 [sinGi] EN BREVE · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [sinGi] FICHAJE · El contrato de Juan Prueba con Banco Digital Neo ha expirado. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x2 [sinGi] FUERA DE FOCO · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x2 [sinGi] INSCRITOS · Juan Prueba no va a Clasificatorio Nacional ADKC. No se presenta. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x2 [sinGi] ÚLTIMA HORA · Juan Prueba cierra 2027 con todos sus objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [sinGi] ÚLTIMA HORA · Juan Prueba cierra 2028 con 2 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [sinGi] ÚLTIMA HORA · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x20 [sinGi] ACTUALIDAD · La agencia Iron Mind Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x20 [sinGi] EN BREVE · La agencia Iron Mind Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x20 [sinGi] ÚLTIMA HORA · La agencia Iron Mind Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x22 [sinGi] AL MINUTO · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x23 [sinGi] ACTUALIDAD · La agencia Norte Fight Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x29 [sinGi] AL MINUTO · La agencia Norte Fight Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x3 [greco] AL MINUTO · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [greco] CAMPEONATO · Juan Prueba competirá en Continental UWV de Grecorromana: lucha grecorromana. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x3 [libre] CAMPEONATO · Juan Prueba competirá en Copa del Mundo UWV de Lucha Libre: lucha libre olímpica. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x3 [libre] EN CASA · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Un buen día también es noticia. · []
+PRENSA x3 [sinGi] ACTUALIDAD · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [sinGi] EN BREVE · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [sinGi] EN BREVE · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x3 [sinGi] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x3 [sinGi] FUERA DE FOCO · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente) ·  · Un buen día también es noticia. · []
+PRENSA x3 [sinGi] INSCRITOS · Juan Prueba competirá en Clasificatorio Continental ADKC: grappling. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x3 [sinGi] NEGOCIOS · Juan Prueba cierra acuerdo con Banco Digital Neo. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x3 [sinGi] PATROCINIOS · Juan Prueba cierra acuerdo con Rebel Combat. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x3 [sinGi] ÚLTIMA HORA · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x30 [sinGi] ÚLTIMA HORA · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x32 [sinGi] EN BREVE · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x4 [sinGi] FUERA DE FOCO · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Un buen día también es noticia. · []
+PRENSA x6 [sinGi] EN CASA · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Las felicitaciones llevan horas llegando. · []
+RED x1 [libre] Alexandre Zurawski: Este año voy a ver a Juan Prueba en UWV Ranking Series. Ya tengo el billete.
+RED x1 [libre] Alexandre Zurawski: Juan Prueba en Torneo de las Comarcas. Lo tengo apuntado en la nevera.
+RED x1 [libre] Cristian: ¿Hasta dónde llega Juan Prueba en Torneo de las Comarcas? Depende del cuadro, y el cuadro no lo elige nadie.
+RED x1 ¡Kimono! [sinGi] Alexandre Zurawski: Este año voy a ver a Juan Prueba en Mundial IBJJK sin Kimono. Ya tengo el billete.
+RED x1 ¡Kimono! [sinGi] Alexandre Zurawski: Juan Prueba en Mundial IBJJK sin Kimono. Lo tengo apuntado en la nevera.
+RED x1 ¡Kimono! [sinGi] El_doberdan: Repasamos Mundial IBJJK sin Kimono peso por peso. De Juan Prueba hablamos veinte minutos. Nos pasamos quince.
+RED x1 ¡MMA! ¡JAULA! [libre] Doberdan MMA: Juan Prueba competirá en UWV Ranking Series: lucha libre olímpica.
+RED x1 ¡MMA! ¡JAULA! [libre] Doberdan MMA: Juan Prueba no va a Copa del Mundo UWV de Lucha Libre. La rodilla no le deja competir.
+RED x1 ¡MMA! ¡JAULA! [libre] Doberdan MMA: Juan Prueba no va a Nacional de Lucha Libre. Una lesión entrenando.
+RED x1 ¡MMA! ¡JAULA! [libre] Doberdan MMA: Juan Prueba, oro en UWV Ranking Series (lucha libre olímpica).
+RED x1 ¡MMA! ¡JAULA! [libre] Doberdan MMA: Juan Prueba, plata en Mundial UWV de Lucha Libre (lucha libre olímpica).
+RED x1 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: Juan Prueba cae ante Danny Ross en Submission Undertown (solo sumisión).
+RED x1 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: Juan Prueba competirá en Mundial IBJJK sin Kimono: grappling.
+RED x1 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: Juan Prueba firma en Submission Undertown: solo sumisión contra Danny Ross.
+RED x1 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: Juan Prueba se casa con Paula. Fiesta grande en el gimnasio.
+RED x10 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: La agencia EuroFight Agency contacta a Juan Prueba.
+RED x11 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos.
+RED x12 ¡MMA! ¡JAULA! [sinGi] MMA Sin Límites: Juan Prueba: 1-1 en grappling.
+RED x13 ¡MMA! ¡JAULA! [greco] MMA Sin Límites: Juan Prueba: 0-1 en lucha grecorromana.
+RED x15 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: 🎂 Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz.
+RED x15 ¡MMA! ¡JAULA! [sinGi] MMA Sin Límites: 3 victorias seguidas para Juan Prueba. Pocos llevan una racha así ahora mismo en su peso.
+RED x16 [greco] Alexandre Zurawski: Mi hija se ha apuntado a lucha grecorromana por Juan Prueba. Yo solo pago la cuota.
+RED x18 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+RED x187 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: La agencia Sandra Vidal Management contacta a Juan Prueba.
+RED x19 ¡MMA! ¡JAULA! [libre] MMA Sin Límites: Juan Prueba: 1-1 en lucha libre olímpica.
+RED x2 [libre] Alexandre Zurawski: Este año voy a ver a Juan Prueba en Torneo de las Comarcas. Ya tengo el billete.
+RED x2 ¡MMA! ¡JAULA! [greco] Doberdan MMA: Juan Prueba, bronce en Copa del Mundo UWV de Grecorromana (lucha grecorromana).
+RED x2 ¡MMA! ¡JAULA! [greco] MMA Sin Límites: Juan Prueba es ahora mismo el número 15 de su peso en lucha grecorromana.
+RED x2 ¡MMA! ¡JAULA! [libre] MMA Sin Límites: Juan Prueba es ahora mismo el número 15 de su peso en lucha libre olímpica.
+RED x2 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: Juan Prueba arrastra molestias: le ha vuelto a dar la hombro. 4 días de parón.
+RED x2 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: Juan Prueba no va a Clasificatorio Nacional ADKC. No se presenta.
+RED x20 [libre] Alexandre Zurawski: Mi hija se ha apuntado a lucha libre olímpica por Juan Prueba. Yo solo pago la cuota.
+RED x20 [sinGi] Alexandre Zurawski: Mi hija se ha apuntado a grappling por Juan Prueba. Yo solo pago la cuota.
+RED x3 ¡MMA! ¡JAULA! [libre] Doberdan MMA: 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril)
+RED x3 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril)
+RED x3 ¡MMA! ¡JAULA! [sinGi] Gonzalo Campos MMA: Le he preguntado a Juan Prueba qué se hace después de ganarlo todo. Me ha dicho a qué hora entrena mañana.
+RED x38 [sinGi] Alexandre Zurawski: Me he cruzado con Juan Prueba en el súper. Llevaba tres kilos de pollo y nada más.
+RED x4 [libre] Alexandre Zurawski: Número 15 y subiendo. Yo a Juan Prueba ya lo seguía antes.
+RED x4 [libre] El_doberdan: Repasamos Torneo de las Comarcas peso por peso. De Juan Prueba hablamos veinte minutos. Nos pasamos quince.
+RED x4 ¡MMA! ¡JAULA! [libre] Doberdan MMA: Juan Prueba arrastra molestias: le ha vuelto a dar la espalda. 4 días de parón.
+RED x4 ¡MMA! ¡JAULA! [libre] Doberdan MMA: Juan Prueba competirá en Copa del Mundo UWV de Lucha Libre: lucha libre olímpica.
+RED x4 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: Juan Prueba cierra 2027 con todos sus objetivos cumplidos.
+RED x4 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente)
+RED x42 [sinGi] Alexandre Zurawski: Llevo tiempo siguiendo a Juan Prueba y cada vez está mejor. Acordaos de este nombre.
+RED x44 [sinGi] Cristian: ¿Hasta dónde llega Juan Prueba en Clasificatorio Nacional ADKC? Depende del cuadro, y el cuadro no lo elige nadie.
+RED x45 [sinGi] Alexandre Zurawski: Este año voy a ver a Juan Prueba en Clasificatorio Nacional ADKC. Ya tengo el billete.
+RED x5 ¡MMA! ¡JAULA! [greco] Doberdan MMA: Juan Prueba competirá en Continental UWV de Grecorromana: lucha grecorromana.
+RED x5 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: Juan Prueba competirá en Clasificatorio Continental ADKC: grappling.
+RED x53 [sinGi] El_doberdan: Repasamos Clasificatorio Nacional ADKC peso por peso. De Juan Prueba hablamos veinte minutos. Nos pasamos quince.
+RED x55 [sinGi] Alexandre Zurawski: Juan Prueba en Clasificatorio Nacional ADKC. Lo tengo apuntado en la nevera.
+RED x6 [sinGi] Alexandre Zurawski: ¿Alguien sabe cuándo vuelve a competir Juan Prueba? Se le echa de menos.
+RED x6 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: El contrato de Juan Prueba con Rebel Combat ha expirado.
+RED x6 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente)
+RED x60 ¡MMA! ¡JAULA! [sinGi] Gonzalo Campos MMA: Mañana publico la entrevista con Juan Prueba. Habla de Clasificatorio Nacional ADKC y no se deja nada dentro.
+RED x61 [sinGi] El_doberdan: Pregunta de un oyente: ¿cuánto entrena Juan Prueba al día? Se lo preguntamos. Se rio.
+RED x9 ¡MMA! ¡JAULA! [sinGi] Doberdan MMA: Juan Prueba cierra acuerdo con Rebel Combat.
+RESULTADO x1 [greco] Andrea casi no te ve → Una semana sin gimnasio. Descansas, y en casa respiran.
+RESULTADO x1 [greco] Dos maletas en la entrada → Se lo piensa. Te coge la mano. Y se va igual. / -18 moral / Mejoras más despacio durante 5 meses.
+RESULTADO x1 [greco] El capítulo cuatro → Número uno en ventas la primera semana. / +$9000 · -2 moral · +2,8K seguidores
+RESULTADO x1 [greco] El cumpleaños de Hilario Cabezas → «¿Cómo lo sabes?» Y no dice nada más en todo el día.
+RESULTADO x1 [greco] El domingo pide algo → Dice que lo entiende. El domingo siguiente llama para avisar de que no viene. / -5 moral
+RESULTADO x1 [greco] El negocio de Mercedes funciona → Recuperas lo que pusiste y ni un céntimo más. Mercedes tarda en poder hablar. / +$4000 · +1 moral
+RESULTADO x1 [greco] Emilio se ha quedado sin trabajo → Llamas a tres personas. La tercera necesita a alguien el lunes.
+RESULTADO x1 [greco] Gia Podoshvili te pide dinero → Dice que lo entiende. La conversación se acaba pronto.
+RESULTADO x1 [greco] Habitación 214 → Le haces firmar un recibo en una servilleta. / Te lo devuelve su padre a las tres semanas, con el recibo. El crío quería venir, pero tenía partido.
+RESULTADO x1 [greco] Iros a vivir juntos → Andrea lo entiende, pero no le hace gracia.
+RESULTADO x1 [greco] La hoja del primer día → La cuelga al lado de la puerta, para quien llegue nuevo.
+RESULTADO x1 [greco] La lista del seleccionador → Cuatro trenes de madrugada. Los domingos por la noche no te acuerdas de en qué ciudad has dormido. / Aprendes algo. Y llegas al lunes reventado.
+RESULTADO x1 [greco] La matrícula → Una asignatura detrás de otra, de noche. Vas a tardar el doble. / Mejoras más despacio durante 58 meses. / +5 fatiga
+RESULTADO x1 [greco] La mitad de una casa → Es lo justo. Lo dice el notario, lo dice la ley, y no lo dice nadie más. / +$8000 · -4 moral
+RESULTADO x1 [greco] La mujer del coche → Dice que sí por educación. Se ve en el vídeo. / +1,4K seguidores
+RESULTADO x1 [greco] La puerta no estaba forzada → Le miras las manos cada vez que viene. Él se da cuenta. / -$1250 · -6 moral
+RESULTADO x1 [greco] La rodilla, a dos semanas → Se lo prometes al fisio. Él apunta algo y no te lo enseña. / Vas con el freno puesto: es más fácil caer pronto, y más difícil romperte.
+RESULTADO x1 [greco] Llega antes que tú → Una de cada diez veces tiene razón. Esa vez la repite todo el mes. / +2 moral / Mejoras más deprisa durante 8 meses.
+RESULTADO x1 [greco] Mercedes tiene una idea → Brindáis con zumo en un local vacío. / -$4000
+RESULTADO x1 [greco] No fue Emilio → «Me ha dolido», dice Emilio. «Pero has venido a preguntarlo.»
+RESULTADO x1 [greco] Se vende la casa donde creciste → Lo sierras tú. Quique sujeta la linterna.
+RESULTADO x1 [greco] Solo es una firma → La mitad, de tu cuenta a la suya: $6000. / Dice que empieza a devolvértelo el mes que viene.
+RESULTADO x1 [greco] Tiene tu nariz → Felipe se sienta en el borde del sofá, como quien no quiere arrugarlo. Remedios no sale de la cocina. / +3 moral
+RESULTADO x1 [greco] Treinta años y una caja → «No quiero limosna.» Al día siguiente está allí a las siete, con la fiambrera. Cobra $500 al mes.
+RESULTADO x1 [greco] Tres meses de silencio → Vuelven casi todos. Los de antes, también. / -4 moral · +1,9K seguidores
+RESULTADO x1 [greco] Un cajón lleno de cartas → «Tienes razón», dice. Es la frase más triste que le has oído. / -5 moral
+RESULTADO x1 [greco] Un coche en la cuneta → Rompes la luna con el codo. Es una mujer mayor, y pregunta por su perro.
+RESULTADO x1 [greco] Un papel doblado en cuatro → Guarda los billetes al verte entrar. / Esa noche se cae una pelea del cartel.
+RESULTADO x1 [greco] Un tejado con goteras → Mercedes se levanta sin terminar de comer. «Media casa es mía.» / -3 moral
+RESULTADO x1 [greco] Una carta de su abogado → La casa es tuya. El primer invierno se cae medio tejado. / -$1560 · +2 moral
+RESULTADO x1 [greco] Una foto de su portal → Silencio. El teléfono deja de vibrar encima de la mesa. / -3,2K seguidores
+RESULTADO x1 [greco] Una furgoneta y dos viajes → Lo coge. No por el dinero: porque has ido hasta allí. / -$8000
+RESULTADO x1 [greco] Una libreta con tu nombre → No sabe quién eres, pero te sube la guardia con dos dedos.
+RESULTADO x1 [greco] Una silla libre → El primer día te corrige los pies durante dos horas. No sabías que tenías tan mal los pies. / Al otro se lo cuentas por mensaje. Contesta con un pulgar.
+RESULTADO x1 [greco] Visita al Hospital → +2 moral · Te mandan una foto suya con la camiseta puesta. Le llega a las rodillas.
+RESULTADO x1 [greco] «Di que estaba contigo» → «Tú también has necesitado que alguien callara», dice Emilio. Y no le falta razón.
+RESULTADO x1 [greco] «¿Y tú quién eras?» → Una mujer paciente, tres tardes por semana. Te manda notas de voz. / Cuesta $300 al mes. / -2 moral
+RESULTADO x1 [libre] Alguien grabó tu coche → Un bombero lo comparte: «Hizo justo lo que hay que hacer». / +3 moral · +208 seguidores
+RESULTADO x1 [libre] Carla casi no te ve → Lo deja estar, por ahora. La tensión sigue ahí.
+RESULTADO x1 [libre] Carta de Hacienda → -$85 · Ganas el recurso: solo pagas al gestor.
+RESULTADO x1 [libre] El brazo del otro → Hay que pagar $400 para que miren el vídeo. Rellenas tres hojas. / «Contestaremos en el plazo previsto.» No pone cuál es el plazo.
+RESULTADO x1 [libre] El capítulo cuatro → Del tres se pasa al cinco. Los lectores preguntan. / +$3000 · +849 seguidores
+RESULTADO x1 [libre] El cumpleaños de Shamil Kurbanaliev → No sabe dónde meterse. Se queda hasta el final, recogiendo sillas.
+RESULTADO x1 [libre] El mismo lado del cuadro → Esa semana entrenáis en horarios distintos. / Será tu primer combate del día. Pase lo que pase, el lunes os veis en el vestuario.
+RESULTADO x1 [libre] El plazo previsto → La cuelgas al lado de la plata. El que viene a casa lee primero la carta.
+RESULTADO x1 [libre] El último recibo → La pones junto a los trofeos. Es el que más costó.
+RESULTADO x1 [libre] Eres tú, y no eres tú → Son más de los que creías. Te escriben todos. / -$5000
+RESULTADO x1 [libre] Habitación 214 → No dice nada. Lo aprieta hasta que se le marca en la mano. / No lo cuentas en ningún sitio.
+RESULTADO x1 [libre] Iros a vivir juntos → Carla lo entiende, pero no le hace gracia.
+RESULTADO x1 [libre] La foto → La lleva de fondo de pantalla. Lo descubres meses después.
+RESULTADO x1 [libre] La lista del seleccionador → Va otro. En la foto oficial hay un hueco entre dos que nadie explica. / Tú, ese día, haces lo tuyo en tu gimnasio.
+RESULTADO x1 [libre] La pregunta de la cena → Los jueves, de siete a nueve. Es de contabilidad y te gusta más de lo que vas a reconocer. / Mejoras más despacio durante 9 meses.
+RESULTADO x1 [libre] La puerta abierta → Tu gente la encuentra antes que nadie: alguien reconoce la foto en un anuncio. / Te la traen cuatro desconocidos con la camiseta puesta.
+RESULTADO x1 [libre] La rodilla, a dos semanas → Tachan tu nombre y sube el primer reserva. Viste la final en el hotel, con hielo. / 8 días de baja. La rodilla se cura entera.
+RESULTADO x1 [libre] No fue Quique → Meses de papeles para una disculpa por correo. / +$800
+RESULTADO x1 [libre] OFERTA DE PATROCINIO → Rechazas a RumbleGear España. Volverán a llamar otras marcas.
+RESULTADO x1 [libre] Once cartas sin abrir → Domingo te da las gracias. Es lo peor que podía decirte. / -5 moral
+RESULTADO x1 [libre] Quien durmió en tu cama → Contesta al minuto: «El colchón es malísimo».
+RESULTADO x1 [libre] Te lo cuenta su madre → Se ve luz por debajo de la puerta. No abre. / -7 moral
+RESULTADO x1 [libre] Treinta años y una caja → «Qué bien, vacaciones.» Los dos miráis la taza. / -5 moral
+RESULTADO x1 [libre] Turista → Subes una foto con chanclas y una maleta. Se comparte muchísimo. / En los gimnasios de lucha libre olímpica no hace la misma gracia.
+RESULTADO x1 [libre] Un banco del parque → Compartís la fiambrera. En abril encuentra algo: repartir. Conoce todas las calles.
+RESULTADO x1 [libre] Un cajón lleno de cartas → Año y medio pagando $300 al mes. Domingo no levanta la vista del suelo.
+RESULTADO x1 [libre] Un local en la esquina → Una firma, un apretón de manos y $30.0K menos. / Desde hoy también es cosa tuya.
+RESULTADO x1 [libre] Un papel doblado en cuatro → Tarda en cogerlo. «Te lo devuelvo.» / No se le va a olvidar.
+RESULTADO x1 [libre] Una cama libre → Tu maestro no dice nada. Al día siguiente ha cambiado las bombillas fundidas de la sala.
+RESULTADO x1 [libre] Una silla libre → Le coges la fregona y acabas tú el pasillo. / Irás más despacio. Aquí nadie te va a cobrar las horas de más.
+RESULTADO x1 [libre] Veinte segundos → Viene, y se pone el equipo del revés. Dura cuarenta segundos y lo cuenta en antena una semana entera. / +7,1K seguidores · +3 fatiga
+RESULTADO x1 [libre] «Contesta tú» → Dos líneas. Carla te corrige una falta de ortografía. / +3 moral
+RESULTADO x1 [libre] «¿Y tú quién eras?» → Los jueves son suyos. Unos te reconoce; otros te enseña desde el principio. / -4 moral / Mejoras más despacio durante 8 meses.
+RESULTADO x1 [sinGi] A las seis, en la puerta → Es el único que nunca te pregunta cómo vas. / +4 fatiga · +1 cardio · +2 disciplina
+RESULTADO x1 [sinGi] Alguien grabó tu coche → Un bombero lo comparte: «Hizo justo lo que hay que hacer». / +1,2K seguidores
+RESULTADO x1 [sinGi] Aquí no llama nadie → Te manda una foto cada día. En todas hay alguien mojado.
+RESULTADO x1 [sinGi] Eres tú, y no eres tú → Cuatro millones de reproducciones. Remedios no se ríe. / +2K seguidores
+RESULTADO x1 [sinGi] Eso solo lo sabía una persona → Bloqueas su número. En el gimnasio pegas más fuerte de la cuenta. / -6 moral · +1 Estrangulaciones · -2 disciplina / Mejoras más despacio durante 3 meses.
+RESULTADO x1 [sinGi] Habitación 214 → «Un poco. Luego pica», le dices. Le enseñas la ceja. / Se pasa la tarde buscando una cicatriz mejor que la tuya.
+RESULTADO x1 [sinGi] Iros a vivir juntos → Nueva casa. Por fin un sitio donde descansar de verdad.
+RESULTADO x1 [sinGi] La boda → Una boda que nadie olvidará. Ni la cuenta del banco.
+RESULTADO x1 [sinGi] La dirección de la empresa → «Contaba las cajas de verdad.» Te devuelve hasta el último sobre. / -8 moral
+RESULTADO x1 [sinGi] La lista del seleccionador → Te dan un chándal dos tallas grande con el escudo cosido. / Veinte días durmiendo en litera. Vuelves sabiendo cosas que en tu gimnasio nadie te había contado.
+RESULTADO x1 [sinGi] La pregunta de la cena → Se ríen. Tú también, un segundo más tarde que ellos. / -1 disciplina
+RESULTADO x1 [sinGi] La puerta abierta → Te dan una copia de la denuncia. Eso es todo lo que te dan. / En la ficha pondrá siempre lo que ganaste. En la pared, nada.
+RESULTADO x1 [sinGi] La rodilla, a dos semanas → Te la vendas cada mañana antes de que entre nadie. / Vas a llegar por debajo de lo tuyo, y un mal giro puede acabar en meses de baja.
+RESULTADO x1 [sinGi] La verdad, tarde → Te deja un rato largo en el portal. Luego baja con dos sillas.
+RESULTADO x1 [sinGi] Las cinco de la mañana → Oyes arrancar el coche. Se ha llevado los dos cafés.
+RESULTADO x1 [sinGi] Los papeles del divorcio → Un mes entero sin gimnasio y sin pelea. Es lo único que te pide. / Mejoras más despacio durante 3 meses.
+RESULTADO x1 [sinGi] OFERTA DE PATROCINIO → Rechazas a BossGear International. Volverán a llamar otras marcas.
+RESULTADO x1 [sinGi] OFERTA DE PATROCINIO → Rechazas a ProGuard Equipment. Volverán a llamar otras marcas.
+RESULTADO x1 [sinGi] Once cartas sin abrir → Manuel te da las gracias. Es lo peor que podía decirte. / -5 moral
+RESULTADO x1 [sinGi] Paula casi no te ve → Una semana sin gimnasio. Descansas, y en casa respiran.
+RESULTADO x1 [sinGi] Solo es una firma → Tu nombre va debajo del suyo, en letra más pequeña. / El director te pide un autógrafo aparte.
+RESULTADO x1 [sinGi] Te lo cuenta su madre → Te deja en la puerta diez minutos. Luego abre.
+RESULTADO x1 [sinGi] Treinta años y una caja → Le llega una carta de una empresa que te has inventado. Trabajará desde casa, contando cajas. Son $600 al mes.
+RESULTADO x1 [sinGi] Tres asaltos y sin ganador → Tuercen el gesto y sacan otra carpeta. Dentro hay un nombre: Danny Ross. / La propuesta está en la app Deportes. Todavía no has firmado nada.
+RESULTADO x1 [sinGi] Un cajón lleno de cartas → Año y medio pagando $300 al mes. Manuel no levanta la vista del suelo.
+RESULTADO x1 [sinGi] Un perro en el felpudo → Se come una zapatilla la primera noche. La izquierda. / -$300
+RESULTADO x1 [sinGi] Un tejado con goteras → Te quedas la llave. Pesa más de lo que recordabas. / -$5000
+RESULTADO x1 [sinGi] Una litera en el salón → No se va. Pierde el trabajo y no te lo dice hasta mucho después. / -6 moral
+RESULTADO x1 [sinGi] Vicente se ha quedado sin trabajo → Hiciste lo correcto. No sienta como dicen. / -2 moral
+RESULTADO x1 [sinGi] Visita al Hospital → +6 moral · +119 seguidores · +2 fatiga
+RESULTADO x1 [sinGi] «Contesta tú» → Dos líneas. Paula te corrige una falta de ortografía.
+RESULTADO x1 [sinGi] «Di que estaba contigo» → «Tú también has necesitado que alguien callara», dice Vicente. Y no le falta razón.
+RESULTADO x1 ¡Clinch! [libre] Un jueves bueno → Cuarenta y dos minutos. No los borrarás nunca. / +1 Def. Clinch
+RESULTADO x1 ¡cuerda! [greco] Plazas para deportistas → Subes la cuerda más rápido que nadie y te dan el casco. Durante tres años cobras $1300 al mes. / Mejoras más despacio durante 14 meses.
+RESULTADO x10 [sinGi] Boda de un Amigo → -5 moral · No se lo toma bien.
+RESULTADO x10 [sinGi] Coche Averiado → -$250 · Te lo devuelven en dos días.
+RESULTADO x10 [sinGi] Sesión de Fotos → +$4050 · +3 fatiga
+RESULTADO x12 [sinGi] Charla en un Colegio → +1 reputación · +1 carisma · +2 fatiga
+RESULTADO x13 [sinGi] Sesión de Fotos → Buscarán a otro.
+RESULTADO x17 [sinGi] Una Nutricionista Nueva → Te quedas con el dinero.
+RESULTADO x2 [libre] Duerme en un sofá → Llega siempre el día uno. Alguna vez, con gorro.
+RESULTADO x2 [libre] El último tren → Ganas uno y caes en el segundo, ante Rhys Brown. / El autobús del aeropuerto es el mismo que a la ida. Nadie se sienta en los mismos sitios.
+RESULTADO x2 [libre] Eso solo lo sabía una persona → Le escribes: «Tenemos que vernos». Contesta con un «vale» y nada más. / -4 moral
+RESULTADO x2 [libre] Gotea en mitad de la sala → Pones $9000. El torneo se hace. / En la pared, junto al extintor, alguien ha escrito tu nombre a rotulador. Con una falta.
+RESULTADO x2 [libre] Un perro en el felpudo → Tres días de carteles. El felpudo se queda muy grande. / -3 moral
+RESULTADO x2 [libre] Visita al Hospital → +1 moral · +2K seguidores · +2 fatiga
+RESULTADO x2 [sinGi] Carta de Hacienda → -$360 · Pierdes el recurso y pagas con recargo.
+RESULTADO x2 [sinGi] Clase para los Chavales → +6 moral · +1 reputación · +3 fatiga · Veinte chavales imitándote a la vez. Sales con la moral por las nubes.
+RESULTADO x2 [sinGi] Clases Particulares → -6 fatiga · Las tardes libres te sientan bien.
+RESULTADO x2 [sinGi] El mismo lado del cuadro → Dices que tienes la espalda mal. Nadie se lo cree y nadie lo dice. / Pierdes el torneo y la inscripción. Marouan Knizia te deja un café en la taquilla, sin nota.
+RESULTADO x2 [sinGi] El teléfono boca abajo → Se lo das desbloqueado. Tarda veinte minutos en devolvértelo. / -3 moral
+RESULTADO x2 [sinGi] Eloy Castillo cumple su palabra → Os dais la mano. Las cuentas, claras. / +$1500
+RESULTADO x2 [sinGi] Eloy Castillo te pide dinero → Se lo mandas esa misma tarde. No hacéis papeles. / -$1500
+RESULTADO x2 [sinGi] La matrícula → La carta acaba en un cajón. En casa dicen que te apoyan, mirando la tele. / Mejoras más deprisa durante 14 meses.
+RESULTADO x2 [sinGi] Lo has leído tú también → Una maleta, un guiño y nada más. +175 seguidores antes de comer. / En el vestuario, tu taquilla tiene un cartel: «Se alquila».
+RESULTADO x2 [sinGi] Novecientos kilómetros → Van sus padres. En el coche de vuelta nadie pone la radio. / -2 moral
+RESULTADO x2 [sinGi] Tiene tu nariz → Tarda mucho en contestar. «Pensé que no lo sabrías nunca.» / -4 moral
+RESULTADO x2 [sinGi] Turista → Te abre él. Te deja sin aire tres veces y después pone agua a hervir. / «Mañana, a la misma hora». Sales sabiendo bastante más.
+RESULTADO x2 [sinGi] Un coche en la cuneta → Los bomberos tardan once minutos. Los cuentas todos. / -4 moral
+RESULTADO x2 [sinGi] Una Nutricionista Nueva → -$1100 · -0,8 kg (pesas 74,9 kg) · -1 disciplina · Un mes comiendo al gramo. La báscula lo nota.
+RESULTADO x2 [sinGi] Ya no pregunta a qué hora vuelves → «Siempre es después de la próxima.» Se va a dormir y deja la luz encendida. / -4 moral / Mejoras más deprisa durante 3 meses.
+RESULTADO x3 [libre] Boda de un Amigo → +4 moral · +4 fatiga · +0,6 kg (pesas 75,8 kg)
+RESULTADO x3 [libre] Tu Familia Viene a Verte → +6 moral · -5 fatiga
+RESULTADO x3 [sinGi] Conoces a alguien → Empezáis a veros. Te ríes más que antes.
+RESULTADO x3 [sinGi] Duerme en el coche → Te dice que no hacía falta. Se le quiebra un poco la voz.
+RESULTADO x3 [sinGi] El segundo de la lista → Firmas un papel de media página. Ya no puedes ir: tendrás que volver a ganártela. / Eloy Castillo compite con tu dorsal. Le queda grande.
+RESULTADO x3 [sinGi] Otro escudo en el pecho → La mitad del dinero y la mitad del pecho: $250 al mes durante año y medio. / En la foto del club te ponen en una esquina.
+RESULTADO x3 [sinGi] Tu Familia Viene a Verte → +1 disciplina · Te ven entrenar desde la grada y se van.
+RESULTADO x3 [sinGi] Un Día con la Cámara → +1 disciplina · Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x3 [sinGi] Visita al Hospital → +1,8K seguidores · +2 fatiga
+RESULTADO x3 [sinGi] Visita al Hospital → +321 seguidores · +2 fatiga
+RESULTADO x4 [libre] Conoces a alguien → Le dices que ahora no es el momento. Todo para la carrera.
+RESULTADO x4 [sinGi] OFERTA DE PATROCINIO → Rechazas a Proteinex Labs. Volverán a llamar otras marcas.
+RESULTADO x4 [sinGi] Un Día con la Cámara → Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x5 [sinGi] Boda de un Amigo → +4 fatiga · +0,6 kg (pesas 75,9 kg)
+RESULTADO x5 [sinGi] Charla en un Colegio → Lo entienden.
+RESULTADO x5 [sinGi] Una Nutricionista Nueva → -$1100 · -0,8 kg (pesas 74,7 kg) · Un mes comiendo al gramo. La báscula lo nota.
+RESULTADO x6 [libre] TURRÓN EN LA MESA → Feliz Navidad · +8 moral · +0,3 kg en la báscula
+RESULTADO x6 [sinGi] Carta de Hacienda → -$300
+RESULTADO x6 [sinGi] Semana de Fisio → -$300 · -20 fatiga
+RESULTADO x6 [sinGi] Tu Familia Viene a Verte → -5 fatiga
+RESULTADO x6 [sinGi] Tu Familia Viene a Verte → Te ven entrenar desde la grada y se van.
+RESULTADO x6 [sinGi] Un Día con la Cámara → +1,6K seguidores · +1 carisma · +3 fatiga
+RESULTADO x7 [sinGi] Coche Averiado → +8 fatiga · -3 moral · Una hora más de viaje cada día.
+RESULTADO x7 [sinGi] Un Día con la Cámara → +180 seguidores · +1 carisma · +3 fatiga
+RESULTADO x7 [sinGi] Visita al Hospital → Te mandan una foto suya con la camiseta puesta. Le llega a las rodillas.
+RESULTADO x8 [sinGi] Clase para los Chavales → -5 fatiga · Fin de semana de sofá. El club lo entiende.
+RESULTADO x9 [sinGi] Clase para los Chavales → +1 reputación · +3 fatiga · Veinte chavales imitándote a la vez. Sales con la moral por las nubes.
+RESULTADO x9 [sinGi] OFERTA DE PATROCINIO → Contrato firmado: +$200/mes durante 18 meses
+RESULTADO x9 [sinGi] TURRÓN EN LA MESA → Agua con gas y mirada al frente · -3 moral · +1 disciplina
+SUCESO x1 [greco] Andrea casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Andrea te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x1 [greco] Conoces a alguien · Se llama Andrea. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [greco] Conoces a alguien · Se llama Nerea. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [greco] Dos maletas en la entrada · Andrea no grita. Eso es lo que da miedo. / «Llevo un año viviendo a solas contigo.» · [Pedir otra oportunidad] [Dejar que se vaya] []
+SUCESO x1 [greco] Duerme en un sofá · Os mandan una foto. Le han puesto un jersey. / Andrea la amplía para ver si está contento. · [Ir a verle] [Pedir una foto al mes] []
+SUCESO x1 [greco] El capítulo cuatro · Una editorial quiere tu vida entera. Por el capítulo cuatro pagan el triple. / Felipe sale en él, y no sale bien. · [Contarlo todo] [Quitar ese capítulo] [Enseñárselo antes]
+SUCESO x1 [greco] El domingo pide algo · Felipe lleva meses viniendo los domingos. Hoy no ha tocado el plato. / «Necesito trabajo. De lo que sea.» · [Que lleve tus cosas] [No mezclar las cosas] [Presentarle a alguien que contrata]
+SUCESO x1 [greco] El negocio de Mercedes funciona · Hay cola los sábados. / Mercedes te enseña las cuentas y te ofrece devolvértelo todo, con tu parte. · [Cobrar y cerrar el trato] [Dejarle tu parte] []
+SUCESO x1 [greco] Emilio se ha quedado sin trabajo · Era lo que temía. No te llama para contártelo. / Te enteras por la familia de otro. · [Buscarle algo] [Respetar su silencio] []
+SUCESO x1 [greco] Eso solo lo sabía una persona · Un programa cuenta algo tuyo con pelos y señales: las noches sin dormir, el miedo antes de salir. / Solo se lo habías contado a Emilio, tu amigo de siempre. · [Preguntárselo a la cara] [Dejar de hablarle] []
+SUCESO x1 [greco] Gotea en mitad de la sala · Nacional de Grecorromana: ahí te colgaste tu primera medalla. Ahora entra agua por el techo y este año no hay torneo. / El conserje, que sigue siendo el mismo, te ha buscado el teléfono. · [Pagar el arreglo ($9000)] [Dar un seminario para recaudar] [Decirle que ahora no puedes]
+SUCESO x1 [greco] Iros a vivir juntos · Andrea te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [greco] La hoja del primer día · Hilario Cabezas ha encontrado lo que apuntó de ti el primer día: «No aguanta dos minutos.» · [Enmarcarla] [Romperla] []
+SUCESO x1 [greco] La lista del seleccionador · Tu nombre sale en la lista de la selección de lucha grecorromana. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. · [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+SUCESO x1 [greco] La mitad de una casa · La familia quiere dejar la casa repartida, para no discutir luego. / Felipe vive en ella y no tiene otra. Tu mitad son $8000. · [Renunciar a tu mitad] [Pedir lo que te toca] []
+SUCESO x1 [greco] La mujer del coche · Te espera a la salida con un bizcocho y el perro. / Felipe quiere grabarlo. Ella no. · [Guardar el teléfono] [Pedirle permiso para contarlo] []
+SUCESO x1 [greco] La puerta no estaba forzada · Te han vaciado la casa. Faltan $1250, y quien entró sabía dónde estaba la llave. / Emilio tiene un primo que debe dinero. · [Denunciar al primo] [Hablarlo antes con Emilio] [Cambiar la cerradura y callarte]
+SUCESO x1 [greco] Llega antes que tú · Quique abre, barre y discute el precio de las toallas. Ha ahorrado más de lo que cobra. / Ahora también opina de cómo trabajas. · [Dejarle opinar] [Pedirle que se quede en la oficina] []
+SUCESO x1 [greco] Mercedes tiene una idea · Mercedes, tu hermana, quiere abrir una cafetería y te pide $4000. / Se le ilumina la cara al contarlo. De los números habláis poco. · [Poner el dinero] [Decir que no] []
+SUCESO x1 [greco] No fue Emilio · Emilio te mira como si no te conociera. «¿De verdad has pensado que fui yo?» / Luego te enseña un mensaje: quien preguntaba por ti en ese programa era Felipe. · [Pedir perdón por dudar] [Ir a buscar a Felipe] []
+SUCESO x1 [greco] OFERTA DE PATROCINIO · Boom Energy Athletes /  / 'Boom Energy Athletes te ha seguido durante tus últimos combates. Queremos hablar. +$350/mes.' /  / Bebida energetica con marketing brutal en redes. /  / Letra pequeña: / Prima de $200 por cada victoria. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$350/mes)] [DECLINAR] []
+SUCESO x1 [greco] OFERTA DE PATROCINIO · Motos ScooterOne /  / Mensaje directo: 'Motos ScooterOne te ha enviado una propuesta de patrocinio. +$160/mes.' /  / Marca de motos electricas urbanas. Te dan una y la publicitas. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. · [FIRMAR (+$160/mes)] [DECLINAR] []
+SUCESO x1 [greco] OFERTA DE PATROCINIO · Rebel Combat /  / Tu mánager te avisa: 'Rebel Combat ha hecho una oferta formal. +$250/mes.' /  / División de combate de Rebel. Imagen de marca internacional. /  / Letra pequeña: / Prima de $150 por cada victoria. / 4 publicaciones al mes en tus redes. · [FIRMAR (+$250/mes)] [DECLINAR] []
+SUCESO x1 [greco] OFERTA DE PATROCINIO · Restaurante Brasa Negra /  / Su agente de marketing te llama directamente. 'Restaurante Brasa Negra quiere tu cara en su campaña. +$60/mes.' /  / Asador que te alimenta y te paga. Buen trato. /  / Letra pequeña: / 2 publicaciones al mes en tus redes. · [FIRMAR (+$60/mes)] [DECLINAR] []
+SUCESO x1 [greco] OFERTA DE PATROCINIO · Titan Fight Wear /  / Mensaje directo: 'Titan Fight Wear te ha enviado una propuesta de patrocinio. +$410/mes.' /  / Ropa de competicion de alto rendimiento. Kit completo a medida. · [FIRMAR (+$410/mes)] [DECLINAR] []
+SUCESO x1 [greco] Plazas para deportistas · Han salido plazas en el cuerpo de bomberos, con cupo para deportistas. Sueldo todos los meses y turnos de noche el primer año. / Remedios ha imprimido las bases y las ha subrayado. · [Presentarte] [Dejar pasar el plazo] [Pedir una beca a cambio de resultados]
+SUCESO x1 [greco] Se vende la casa donde creciste · En la cocina siguen las marcas de lo que medías cada año. / Pide $8100 una familia con dos niños. · [Llevarte el marco de la puerta] [Ayudar con la mudanza] []
+SUCESO x1 [greco] Solo es una firma · Felipe necesita $12.0K y el banco le ha pedido un nombre que valga algo. / Nunca ha llevado nada. Tampoco ha roto nada. / «No tienes que poner nada. Solo firmar.» · [Firmar] [No firmar] [Prestárselo tú]
+SUCESO x1 [greco] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Remedios, tu madre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Remedios] [Decirle que se equivoca]
+SUCESO x1 [greco] Treinta años y una caja · Han cerrado donde trabajaba Quique, tu padre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [greco] Tres meses de silencio · Duermes mejor. Tu representante, no: dos marcas han preguntado si sigues vivo. / Remedios dice que hagas lo que quieras. · [Volver a abrirlas] [Dejarlas cerradas] []
+SUCESO x1 [greco] Turista · Ahmet Yilmaza lleva toda la vida en lucha grecorromana. Le preguntan por ti y dice una palabra: «Turista». / Te lo mandan catorce personas. · [Presentarte en su gimnasio] [Contestarle en público] [Imprimirlo y pegarlo en tu taquilla]
+SUCESO x1 [greco] Un cajón lleno de cartas · Buscas un bolígrafo en casa de Quique y encuentras un año de cartas del banco. / Debe $5400. No se lo ha dicho a nadie. · [Hacerte cargo de la deuda] [Decirle que venda la casa] []
+SUCESO x1 [greco] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Andrea ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [greco] Un tejado con goteras · Vuestro abuelo os ha dejado la casa del pueblo, a medias. / Mercedes quiere venderla ya. Tú aprendiste a andar en ese corral. · [Venderla] [Decir que no se vende] []
+SUCESO x1 [greco] Una carta de su abogado · Mercedes no ha llamado. Ha llamado su abogado: o pagas su mitad o la vende un juez. · [Pagarle lo que pide] [Que la venda el juez] []
+SUCESO x1 [greco] Una foto de su portal · Remedios ha recibido doscientos mensajes por algo que dijiste tú. Tres llevan una foto de su portal. / Te lo enseña sin decir nada. · [Cerrar tus cuentas] [Contestar uno por uno] [Denunciar y buscarle otra casa]
+SUCESO x1 [greco] Una furgoneta y dos viajes · Felipe se ha mudado a un piso más pequeño. No te ha avisado. / Te enteras por una vecina. · [Devolverle el dinero] [Era lo justo] []
+SUCESO x1 [greco] Una libreta con tu nombre · Quien cuida a Domingo te da una libreta. / En cada hoja, tu nombre y algo que hacías mal de joven. · [Leerla entera] [Ir a verle hoy mismo] []
+SUCESO x1 [greco] Una silla libre · Uno que fue alguien en lucha grecorromana abre hueco para un alumno. Cobra $1100 por cada tarde a la semana, todos los meses. / El de siempre te está esperando para cerrar, con la fregona en la mano. · [Irte con el que estuvo arriba] [Quedarte con el de siempre] [Aprender por tu cuenta]
+SUCESO x1 [greco] Ya no pregunta a qué hora vuelves · Andrea ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». / Copa del Mundo UWV de Grecorromana: faltan 32 días. · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [greco] «Di que estaba contigo» · Emilio, tu amigo de siempre, dio un golpe a un coche aparcado y se fue sin dejar una nota. / El dueño tiene un testigo. Emilio se juega el trabajo y te pide que digas que esa noche estabais juntos. · [Decir que estabais juntos] [No mentir por nadie] []
+SUCESO x1 [greco] «¿Y tú quién eras?» · Domingo te ha explicado lo mismo tres veces en diez minutos. / A la cuarta te ha preguntado tu nombre. · [Ir a verle todas las semanas] [Pagar a alguien que le cuide] []
+SUCESO x1 [libre] Carla casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Carla te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x1 [libre] Conoces a alguien · Se llama Carla. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [libre] Conoces a alguien · Se llama Cristina. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [libre] Conoces a alguien · Se llama Irene. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [libre] Conoces a alguien · Se llama Lucía. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [libre] Duerme en un sofá · Os mandan una foto. Le han puesto un jersey. / Mercedes la amplía para ver si está contento. · [Ir a verle] [Pedir una foto al mes] []
+SUCESO x1 [libre] El brazo del otro · La final de Mundial UWV de Lucha Libre se va en el último segundo, por una acción que la mesa no ha visto. El árbitro levanta el brazo del otro. / Tu esquina grita que no te bajes. · [Quedarte ahí de pie] [Saludar y bajarte] [Reclamar por escrito]
+SUCESO x1 [libre] El capítulo cuatro · Una editorial quiere tu vida entera. Por el capítulo cuatro pagan el triple. / Mercedes sale en él, y no sale bien. · [Contarlo todo] [Quitar ese capítulo] [Enseñárselo antes]
+SUCESO x1 [libre] El plazo previsto · Llega un sobre de la federación. Han mirado el vídeo: el punto era tuyo. / «No obstante, el resultado es definitivo.» Adjuntan un cheque con lo que pagaste. · [Enmarcar la carta] [Mandársela al que ganó] []
+SUCESO x1 [libre] El teléfono boca abajo · Carla ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [libre] El último recibo · Domingo ha guardado todos los recibos en una caja de galletas. / El de hoy es el último. · [Quemarlos en el patio] [Guardar la caja] []
+SUCESO x1 [libre] Eres tú, y no eres tú · Un anuncio usa tu cara y tu voz para vender un curso que no existe. / Domingo lo ha comprado. «Es que lo decías tan convencido…» · [Llevarles a juicio] [Reírte de ello en las redes] [Devolver el dinero a los que picaron]
+SUCESO x1 [libre] Eso solo lo sabía una persona · Un programa cuenta algo tuyo con pelos y señales: las noches sin dormir, el miedo antes de salir. / Solo se lo habías contado a Quique, tu amigo de siempre. · [Preguntárselo a la cara] [Dejar de hablarle] []
+SUCESO x1 [libre] Gotea en mitad de la sala · Torneo de las Comarcas: ahí te colgaste tu primera medalla. Ahora entra agua por el techo y este año no hay torneo. / El conserje, que sigue siendo el mismo, te ha buscado el teléfono. · [Pagar el arreglo ($9000)] [Dar un seminario para recaudar] [Decirle que ahora no puedes]
+SUCESO x1 [libre] Iros a vivir juntos · Carla te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [libre] La foto · Os piden una foto a los dos en la calle. Era para ti, pero Shamil Kurbanaliev se ha puesto a tu lado. · [Pasarle el brazo por el hombro] [Decir que tenéis prisa] []
+SUCESO x1 [libre] La lista del seleccionador · Tu nombre sale en la lista de la selección de lucha libre olímpica. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. · [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+SUCESO x1 [libre] La puerta abierta · Vuelves de entrenar y la luz del pasillo está encendida. / Han ido a por la vitrina. Falta una pieza: Torneo de las Comarcas. · [Ofrecer $1500 por ella] [Denunciarlo y esperar] [Contarlo en redes]
+SUCESO x1 [libre] Lo has leído tú también · «Juan Prueba entrena a escondidas en APEX FIGHT LAB.» / Un foro. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 [libre] No fue Quique · Quique te mira como si no te conociera. «¿De verdad has pensado que fui yo?» / Un técnico del programa lo confirma: la grabación salió del hotel. · [Pedir perdón por dudar] [Denunciar al hotel] []
+SUCESO x1 [libre] Novecientos kilómetros · Las tres de la mañana. Quique llama desde una gasolinera, a novecientos kilómetros. Llevaba dos meses sin contestar a nadie. / «Ven a por mí.» · [Coger las llaves] [Mandarle un billete] [Avisar a su familia]
+SUCESO x1 [libre] OFERTA DE PATROCINIO · Banco Digital Neo /  / Mensaje directo: 'Banco Digital Neo te ha enviado una propuesta de patrocinio. +$200/mes.' /  / Banco online que quiere imagen joven y agresiva. /  / Letra pequeña: / Prima de $150 por cada victoria. / 2 publicaciones al mes en tus redes. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [libre] OFERTA DE PATROCINIO · Cadena Hotelera Nordic /  / Su agente de marketing te llama directamente. 'Cadena Hotelera Nordic quiere tu cara en su campaña. +$200/mes.' /  / Alojamiento gratis en desplazamientos + fijo mensual. /  / Letra pequeña: / Prima de $100 por cada victoria. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [libre] OFERTA DE PATROCINIO · Clinica RendimientoMax /  / Un representante de Clinica RendimientoMax te espera en el hotel del evento. +$200/mes. /  / Centro de medicina deportiva. Te cubren revisiones + imagen de marca. /  / Letra pequeña: / Prima de $150 por cada victoria. / 2 publicaciones al mes en tus redes. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [libre] OFERTA DE PATROCINIO · Ropa Urbana STREETFIGHT /  / 'Ropa Urbana STREETFIGHT te ha seguido durante tus últimos combates. Queremos hablar. +$200/mes.' /  / Marca de streetwear con estetica de combate. /  / Letra pequeña: / Prima de $150 si acabas antes del límite. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [libre] OFERTA DE PATROCINIO · RumbleGear España /  / Un representante de RumbleGear España te espera en el hotel del evento. +$60/mes. /  / Ropa técnica de calidad media. Muy seguidos en redes. · [FIRMAR (+$60/mes)] [DECLINAR] []
+SUCESO x1 [libre] Once cartas sin abrir · Domingo saca una caja de zapatos de encima del armario. Hay once cartas, una por cumpleaños. / No abrió ninguna. · [Llevárselas a él] [Dejar la caja donde estaba] []
+SUCESO x1 [libre] Quien durmió en tu cama · El que se quedó con tu cama en el centro acaba de ganar el nacional júnior. En la entrevista da las gracias «al que dijo que no». / Lo ves en el bar del club, con tu maestro al lado. · [Pedirle a tu maestro el doble de horas] [Mandarle la enhorabuena] []
+SUCESO x1 [libre] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Domingo, tu padre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Domingo] [Decirle que se equivoca]
+SUCESO x1 [libre] Treinta años y una caja · Han cerrado donde trabajaba Mercedes, tu madre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [libre] Turista · Umidjon Jaloviar lleva toda la vida en lucha libre olímpica. Le preguntan por ti y dice una palabra: «Turista». / Te lo mandan catorce personas. · [Presentarte en su gimnasio] [Contestarle en público] [Imprimirlo y pegarlo en tu taquilla]
+SUCESO x1 [libre] Un banco del parque · Son las once de un martes. Mercedes está en un banco, con la ropa de trabajar y la fiambrera cerrada. / No te ha visto. · [Sentarte a su lado] [Cambiar de acera] []
+SUCESO x1 [libre] Un cajón lleno de cartas · Buscas un bolígrafo en casa de Domingo y encuentras un año de cartas del banco. / Debe $5400. No se lo ha dicho a nadie. · [Hacerte cargo de la deuda] [Decirle que venda la casa] []
+SUCESO x1 [libre] Un coche en la cuneta · Vas con Quique y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [libre] Un jueves bueno · Hoy Rafael se acuerda de todo. / Te corrige el pie de atrás, como hace quince años. Y tiene razón. · [Trabajarlo hasta que salga] [Grabarle mientras habla] []
+SUCESO x1 [libre] Un local en la esquina · Quique ha visto un local. Ha medido las mesas con pasos y ha dibujado la barra en una servilleta. / Lleva una libreta con lo que ha gastado en gasolina desde 2009. / Hacen falta $30.0K, y nadie ha dicho todavía de dónde van a salir. · [Entrar a medias] [Decirle que no] [Darle algo y no querer saber más]
+SUCESO x1 [libre] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Mercedes ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [libre] Una cama libre · El centro de alto rendimiento tiene una cama libre. Mañana y tarde con los mejores de tu país; a casa, un fin de semana de cada tres. / La carta la han abierto en casa. La han vuelto a cerrar. · [Hacer la maleta] [Seguir en tu club] [Ir solo los veranos]
+SUCESO x1 [libre] Una silla libre · Uno que fue alguien en lucha libre olímpica abre hueco para un alumno. Cobra $1100 por cada tarde a la semana, todos los meses. / El de siempre te está esperando para cerrar, con la fregona en la mano. · [Irte con el que estuvo arriba] [Quedarte con el de siempre] [Aprender por tu cuenta]
+SUCESO x1 [libre] Veinte segundos · Tu final sale en la tele. Veinte segundos, entre el tiempo y un anuncio de colchones. / «Campeón de… de lucha libre olímpica», dice el presentador, y mira a su compañera. · [Invitarle a una clase] [Contestarle en un vídeo] [Apagar la tele]
+SUCESO x1 [libre] «Contesta tú» · Carla lo ha leído todo y te cree. / Pero quiere ver qué le dices a esa persona. · [Escribirle que no vuelva a hacerlo] [Bloquearla sin contestar] []
+SUCESO x1 [libre] «¿Y tú quién eras?» · Rafael te ha explicado lo mismo tres veces en diez minutos. / A la cuarta te ha preguntado tu nombre. · [Ir a verle todas las semanas] [Pagar a alguien que le cuide] []
+SUCESO x1 [sinGi] A las seis, en la puerta · El perro no perdona un día. Ni la lluvia ni los domingos. / Remedios se tapa la cabeza con la almohada. · [Salir a correr con él] [Hacer turnos] []
+SUCESO x1 [sinGi] Aquí no llama nadie · No hay cobertura y el corral sigue igual. Pasas un fin de semana arreglando el tejado y duermes nueve horas. / Vicente pregunta si puede llevar a los suyos en agosto. · [Que sea suya en verano] [Guardarla para ti] []
+SUCESO x1 [sinGi] Conoces a alguien · Se llama Paula. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [sinGi] El teléfono boca abajo · Paula ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [sinGi] Eres tú, y no eres tú · Un anuncio usa tu cara y tu voz para vender un curso que no existe. / Remedios lo ha comprado. «Es que lo decías tan convencido…» · [Llevarles a juicio] [Reírte de ello en las redes] [Devolver el dinero a los que picaron]
+SUCESO x1 [sinGi] Eso solo lo sabía una persona · Un programa cuenta algo tuyo con pelos y señales: las noches sin dormir, el miedo antes de salir. / Solo se lo habías contado a Felipe, tu amigo de siempre. · [Preguntárselo a la cara] [Dejar de hablarle] []
+SUCESO x1 [sinGi] Iros a vivir juntos · Paula te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [sinGi] La boda · Lleváis tiempo juntos y Paula quiere casarse. Una boda como Dios manda cuesta unos $4K. / Paula dice que lo importante es la gente. / En gananciales, lo que ganes desde la boda es de los dos. Con separación de bienes, cada uno tiene lo suyo, pero hay que firmarlo antes. · [Casaros en gananciales] [Más adelante] [Pedirle casaros con separación de bienes]
+SUCESO x1 [sinGi] La dirección de la empresa · Remedios ha ido a dar las gracias en persona. En esa dirección hay una peluquería. / Te espera en tu portal con la carta en la mano. · [Reconocerlo] [Jurar que será un error] []
+SUCESO x1 [sinGi] La lista del seleccionador · Tu nombre sale en la lista de la selección de grappling. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. · [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+SUCESO x1 [sinGi] La puerta abierta · Vuelves de entrenar y la luz del pasillo está encendida. / Han ido a por la vitrina. Falta una pieza: Nacional de Grappling. · [Ofrecer $800 por ella] [Denunciarlo y esperar] [Contarlo en redes]
+SUCESO x1 [sinGi] La verdad, tarde · Un cámara que ya no trabaja en aquel programa te lo cuenta sin darle importancia. / La grabación salió de un hotel. Felipe nunca dijo nada. · [Ir a su casa] [Dejarlo como está] []
+SUCESO x1 [sinGi] Las cinco de la mañana · Gregorio Tejada está en tu puerta, con dos cafés y el cronómetro. · [Salir a correr] [Volver a la cama] []
+SUCESO x1 [sinGi] Los papeles del divorcio · Paula no grita. Eso es lo que da miedo. / Os casasteis en gananciales, y no hay nada que repartir. · [Pedir otra oportunidad] [Firmar] []
+SUCESO x1 [sinGi] Novecientos kilómetros · Las tres de la mañana. Felipe llama desde una gasolinera, a novecientos kilómetros. Llevaba dos meses sin contestar a nadie. / «Ven a por mí.» · [Coger las llaves] [Mandarle un billete] [Avisar a su familia]
+SUCESO x1 [sinGi] OFERTA DE PATROCINIO · Banco Digital Neo /  / Su agente de marketing te llama directamente. 'Banco Digital Neo quiere tu cara en su campaña. +$260/mes.' /  / Banco online que quiere imagen joven y agresiva. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$260/mes)] [DECLINAR] []
+SUCESO x1 [sinGi] OFERTA DE PATROCINIO · BossGear International /  / Su agente de marketing te llama directamente. 'BossGear International quiere tu cara en su campaña. +$250/mes.' /  / Equipación de combate de nivel medio-alto. Buena presencia en redes. /  / Letra pequeña: / Prima de $150 por cada victoria. / 4 publicaciones al mes en tus redes. · [FIRMAR (+$250/mes)] [DECLINAR] []
+SUCESO x1 [sinGi] OFERTA DE PATROCINIO · Hinchas Fight Merch /  / 'Hinchas Fight Merch te ha seguido durante tus últimos combates. Queremos hablar. +$750/mes.' /  / Gigante del merchandising deportivo. Tu linea de camisetas. /  / Letra pequeña: / Prima de $700 si acabas antes del límite. · [FIRMAR (+$750/mes)] [DECLINAR] []
+SUCESO x1 [sinGi] OFERTA DE PATROCINIO · ProGuard Equipment /  / Su agente de marketing te llama directamente. 'ProGuard Equipment quiere tu cara en su campaña. +$250/mes.' /  / Fabricante de equipos de protección. Contrato de 2 años. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. · [FIRMAR (+$250/mes)] [DECLINAR] []
+SUCESO x1 [sinGi] OFERTA DE PATROCINIO · Proteinex Labs /  / 'Proteinex Labs te ha seguido durante tus últimos combates. Queremos hablar. +$50/mes.' /  / Laboratorio de suplementos emergente. Contrato modesto pero estable. /  / Letra pequeña: / Prima de $50 por cada victoria. / 2 publicaciones al mes en tus redes. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [sinGi] OFERTA DE PATROCINIO · Rebel Combat /  / Su agente de marketing te llama directamente. 'Rebel Combat quiere tu cara en su campaña. +$200/mes.' /  / División de combate de Rebel. Imagen de marca internacional. /  / Letra pequeña: / Prima de $150 por cada victoria. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [sinGi] Once cartas sin abrir · Manuel saca una caja de zapatos de encima del armario. Hay once cartas, una por cumpleaños. / No abrió ninguna. · [Llevárselas a él] [Dejar la caja donde estaba] []
+SUCESO x1 [sinGi] Paula casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Paula te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x1 [sinGi] Solo es una firma · Felipe necesita $12.0K y el banco le ha pedido un nombre que valga algo. / Ya empezó una cosa con un primo. No habla del primo. / «No tienes que poner nada. Solo firmar.» · [Firmar] [No firmar] [Prestárselo tú]
+SUCESO x1 [sinGi] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Manuel, tu padre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Manuel] [Decirle que se equivoca]
+SUCESO x1 [sinGi] Treinta años y una caja · Han cerrado donde trabajaba Remedios, tu madre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [sinGi] Tres asaltos y sin ganador · Submission Undertown te ofrece $4000 por una exhibición: sin jueces, sin récord y con un rapero cantando en medio. / «O peleas de verdad, por lo que diga el público». · [Hacer la exhibición] [Pelear de verdad] [Ni una cosa ni la otra]
+SUCESO x1 [sinGi] Turista · Craig Jonas lleva toda la vida en grappling. Le preguntan por ti y dice una palabra: «Turista». / Te lo mandan catorce personas. · [Presentarte en su gimnasio] [Contestarle en público] [Imprimirlo y pegarlo en tu taquilla]
+SUCESO x1 [sinGi] Un cajón lleno de cartas · Buscas un bolígrafo en casa de Manuel y encuentras un año de cartas del banco. / Debe $5400. No se lo ha dicho a nadie. · [Hacerte cargo de la deuda] [Decirle que venda la casa] []
+SUCESO x1 [sinGi] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Remedios ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [sinGi] Un tejado con goteras · Vuestro abuelo os ha dejado la casa del pueblo, a medias. / Vicente quiere venderla ya. Tú aprendiste a andar en ese corral. · [Venderla] [Decir que no se vende] [Comprar su mitad]
+SUCESO x1 [sinGi] Una litera en el salón · Vicente se va un año a trabajar fuera. Tiene un hijo de nueve años y nadie con quien dejarlo. / «Solo me fío de ti.» · [Que se venga contigo] [Decirle que no puedes] [Pagarle un internado]
+SUCESO x1 [sinGi] Vicente se ha quedado sin trabajo · Era lo que temía. No te llama para contártelo. / Te enteras por la familia de otro. · [Buscarle algo] [Respetar su silencio] []
+SUCESO x1 [sinGi] Ya no pregunta a qué hora vuelves · Paula ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [sinGi] «Contesta tú» · Paula lo ha leído todo y te cree. / Pero quiere ver qué le dices a esa persona. · [Escribirle que no vuelva a hacerlo] [Bloquearla sin contestar] []
+SUCESO x1 [sinGi] «Di que estaba contigo» · Vicente, tu hermano, dio un golpe a un coche aparcado y se fue sin dejar una nota. / El dueño tiene un testigo. Vicente se juega el trabajo y te pide que digas que esa noche estabais juntos. · [Decir que estabais juntos] [No mentir por nadie] []
+SUCESO x1 ¡MMA! ¡JAULA! [sinGi] Lo has leído tú también · «Juan Prueba entrena a escondidas en Lemaire Boxe & MMA.» / Un foro. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x11 [sinGi] TURRÓN EN LA MESA · Nochebuena en casa. Hay turrón duro, blando y del de chocolate con arroz inflado, y toda la familia mirando a ver qué haces. Tú estás a dieta. · [Un trocito, que es Navidad] [Ni lo pruebo] []
+SUCESO x13 [sinGi] Semana de Fisio · Vas cargado. El fisio del gimnasio te ofrece una semana de masajes y recuperación por $300. · [Pagarla ($300)] [Aguantar] []
+SUCESO x17 [sinGi] Charla en un Colegio · El colegio de tu barrio te pide una charla sobre deporte y disciplina. · [Dar la charla] [No tengo tiempo] []
+SUCESO x17 [sinGi] Coche Averiado · El coche se para camino del gimnasio. El taller pide $250. · [Arreglarlo ($250)] [Ir en autobús un tiempo] []
+SUCESO x17 [sinGi] Una Nutricionista Nueva · Una nutricionista que trabaja con peleadores te ofrece un plan de un mes: comidas pesadas, sin azúcar y a horas fijas. $300. · [Contratar el plan] [Sigo como voy] []
+SUCESO x17 [sinGi] Visita al Hospital · Un niño ingresado en el hospital de tu ciudad es fan tuyo, y su familia pregunta si podrías ir a verle. · [Ir a verle] [Mandarle una camiseta firmada] []
+SUCESO x18 [sinGi] Boda de un Amigo · Se casa uno de tus mejores amigos. Banquete, barra libre y hasta las tantas. · [Ir a la boda] [Excusarte] []
+SUCESO x18 [sinGi] Tu Familia Viene a Verte · Tu familia se planta en el gimnasio para verte entrenar y llevarte a comer. · [Pasar el día con ellos] [Entrenar igual] []
+SUCESO x19 [sinGi] Clase para los Chavales · El club del barrio te pide que des una clase a los niños el sábado. Ni un euro, pero media escuela te tiene de fondo de pantalla. · [Dar la clase] [Necesito descansar] []
+SUCESO x2 [libre] El cumpleaños de Shamil Kurbanaliev · Nadie en el gimnasio lo sabe. Tú lo has visto en un papel. · [Montarle una cena] [Felicitar y a entrenar] []
+SUCESO x2 [libre] El último tren · Queda el preolímpico. Ciento veinte personas de cuarenta países y las plazas que han sobrado. / Tres combates en un día. Con dos no basta. · [Ir a por la plaza] [Quedarse] []
+SUCESO x2 [libre] Un papel doblado en cuatro · Marouan Knizia pelea en tres semanas y no va a poder: le faltan $1400 para las pruebas médicas. / No te lo ha pedido. Lo has visto contando billetes en el banco del vestuario. · [Pagárselas sin que se entere] [Pagárselas en persona] [No decir que lo has visto]
+SUCESO x2 [sinGi] Alguien grabó tu coche · Se te ve de pie en el arcén, con el teléfono en la oreja. / La mujer se salvó. Eso casi nadie lo cuenta. · [Explicar lo que hiciste y por qué] [Esperar a que pase] []
+SUCESO x2 [sinGi] Eloy Castillo cumple su palabra · Te espera a la salida del gimnasio con un sobre. / Dentro están los $1500 que le dejaste. · [Coger el sobre] [Decirle que se lo quede] []
+SUCESO x2 [sinGi] La pregunta de la cena · Alguien lo pregunta con la boca llena, sin mala intención: «¿Y cuando esto se acabe, qué?» / Todo el mundo mira su plato. · [Decir que no se va a acabar] [Apuntarte a un curso] []
+SUCESO x2 [sinGi] Te lo cuenta su madre · Está mejor. Come, duerme y trabaja por las mañanas. / No quiere hablar contigo. «Te llamó a ti», dice su madre. · [Ir a verle igual] [Escribirle] []
+SUCESO x2 [sinGi] Un coche en la cuneta · Vas con Felipe y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x20 [sinGi] Sesión de Fotos · Una tienda de deportes de tu ciudad quiere fotos tuyas para su escaparate y sus redes. Paga $550 por una mañana. · [Hacer las fotos (+$550)] [No me interesa] []
+SUCESO x20 [sinGi] Un Día con la Cámara · La televisión local quiere seguirte un día entero para un reportaje: entrenamiento, comida y casa. Da visibilidad, pero es un día perdido para el gimnasio. · [Que graben] [Prefiero entrenar] []
+SUCESO x3 [sinGi] Duerme en el coche · Lo descubres por casualidad: la noche de antes, Gregorio Tejada ha dormido en el coche para no pagar hotel. · [Pagarle el hotel] [Hacer como que no lo has visto] []
+SUCESO x3 [sinGi] El mismo lado del cuadro · Marouan Knizia entrena contigo cada mañana y también se ha apuntado a Clasificatorio Nacional ADKC. El sorteo os pone juntos en la primera ronda. / Él necesita la plaza más que tú, y lo sabéis los dos. · [Ir a ganarle] [No presentarte y que pase] []
+SUCESO x3 [sinGi] El segundo de la lista · Solo hay una plaza para Clasificatorio Continental ADKC y es tuya. El siguiente es Eloy Castillo, 20 años, que no ha hecho otra cosa en su vida. / Su madre te espera a la salida. No pide nada. Solo quería verte. · [La plaza es tuya: vas tú] [Renunciar y que vaya él] []
+SUCESO x3 [sinGi] Eloy Castillo te pide dinero · Eloy Castillo pasa por un mal momento y le cuesta decírtelo. / Necesita $1500 y promete devolvértelos en unos meses. · [Dejárselo] [Decirle que no] []
+SUCESO x3 [sinGi] Habitación 214 · Vas a firmar unas fotos y un crío te pregunta si duele que te cosan. A él le cosen mañana. / Llevas en la bolsa la medalla que venías de recoger de una exposición. · [Dejarlo en la mesilla] [Contarle la verdad: sí, duele] [Dejárselo hasta que salga]
+SUCESO x3 [sinGi] La matrícula · La carta de la universidad lleva tres días en la mesa de la cocina. Las prácticas caen a la misma hora que el entrenamiento. / Nadie saca el tema. Todos la miran al pasar. · [Matricularte] [Solo competir] [Hacerlo a distancia]
+SUCESO x3 [sinGi] La rodilla, a dos semanas · Un mal apoyo en el calentamiento. No está rota, pero no dobla del todo. / Quedan 14 días para Clasificatorio Continental ADKC. · [Competir igual] [Retirarte del cuadro] [Ir, y parar si duele]
+SUCESO x3 [sinGi] Otro escudo en el pecho · Una academia grande te paga $500 al mes si compites con su escudo. El que llevas te lo cosió tu maestro a mano, el primer año. / Se ve desde aquí que está torcido. · [Coserte el nuevo] [Seguir con el torcido] [Llevar los dos]
+SUCESO x4 [sinGi] TURRÓN EN LA MESA · Nochebuena en casa. Hay turrón duro, blando y del de chocolate con arroz inflado, y toda la familia mirando a ver qué haces. · [Una tableta, que es Navidad] [Ni lo pruebo] []
+SUCESO x5 [sinGi] Clases Particulares · Un empresario quiere clases de defensa personal dos tardes por semana este mes. Paga $1350. · [Dar las clases (+$1350)] [Descansar esas tardes] []
+SUCESO x9 [sinGi] Carta de Hacienda · Hacienda revisa tu declaración del año pasado y te reclama $300. Tu gestor cree que un recurso tiene opciones. · [Pagar ($300)] [Recurrir] []

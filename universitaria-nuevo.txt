@@ -1,0 +1,1068 @@
+BUZON x1 [combateDeSuelo] La prensa deportiva: Finalista: Mayor sorpresa del año. Se lo ha llevado otro.
+BUZON x1 [combateDeSuelo] Suelo y Palma: Queremos verte antes de hablar de nada. Un día, a puerta cerrada.
+BUZON x1 [soloSumision] EBJ Invitational: Queremos verte antes de hablar de nada. Un día, a puerta cerrada.
+BUZON x1 [soloSumision] EBJ Invitational: Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+BUZON x1 [soloSumision] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Control Suelo y Llaves +1.
+BUZON x1 [soloSumision] Tu gimnasio: Jean Claude da Silvano ha dejado los asaltos duros. Dice que quiere seguir viniendo a los cuarenta, y ya se le nota mejor.
+BUZON x1 [universitaria] Michel Martos: He alquilado un local. Tiene goteras y es mío. Pásate cuando quieras, pero a entrenar ya no vuelvo.
+BUZON x1 [universitaria] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Control Suelo y Derribos +1.
+BUZON x1 [universitaria] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Sprawl y Derribos +1.
+BUZON x10 [soloSumision] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Control Suelo y Juego de Guardia +1.
+BUZON x14 [universitaria] Campeonato NCAV: Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+BUZON x17 [combateDeSuelo] A Sobre Limpio: Esta semana hay directo de cartas. Tienes un sobre guardado.
+BUZON x2 [combateDeSuelo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Def. Sumision y Juego de Guardia +1.
+BUZON x2 [soloSumision] Polar Grappling: No han contestado.
+BUZON x2 [soloSumision] Redes: No te ibas a ninguna parte. Los que te creyeron no se ríen.
+BUZON x2 [soloSumision] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Control Suelo y Def. Sumision +1.
+BUZON x2 [soloSumision] Tu maestro: Se te nota lo que has trabajado: Llaves +1.
+BUZON x2 [universitaria] Adrian Prisceahu: He cogido un turno en un almacén. Medio año sin aparecer por allí, hasta que pague lo que debo.
+BUZON x2 [universitaria] Tu maestro: Se te nota lo que has trabajado: Derribos +1.
+BUZON x3 [soloSumision] Tu maestro: Este mes no le has podido pagar. Vuelves a entrenar con lo que hay.
+BUZON x3 [universitaria] Tu maestro: Se te nota lo que has trabajado: Sprawl +1.
+BUZON x4 [combateDeSuelo] Suelo y Palma: Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+BUZON x4 [universitaria] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Control Suelo y Sprawl +1.
+BUZON x5 [soloSumision] Tu maestro: Se te nota lo que has trabajado: Def. Sumision +1.
+BUZON x5 [universitaria] Tu maestro: Se te nota lo que has trabajado: Control Suelo +1.
+BUZON x6 [soloSumision] Tu maestro: Se te nota lo que has trabajado: Estrangulaciones +1.
+HITO x1 [combateDeSuelo] Lo dejas con Marta: 
+HITO x1 [combateDeSuelo] Oro: Nacional de Combat Jiu-Jitsu: Combat jiu-jitsu
+HITO x1 [combateDeSuelo] Plata: Continental CJK: Combat jiu-jitsu
+HITO x1 [universitaria] Lo dejas con Andrea: 
+HITO x1 [universitaria] Plata: Campeonato NCAV: Lucha universitaria
+HITO x2 [combateDeSuelo] Oro: Suelo y Palma: Combat jiu-jitsu
+HITO x2 [combateDeSuelo] Temporada redonda: Los 3 objetivos de 2027, cumplidos.
+HITO x3 [universitaria] Os vais a vivir juntos: Con Andrea.
+LOGRO x1 [combateDeSuelo] dep.combateDeSuelo.fin
+LOGRO x1 [combateDeSuelo] dep.combateDeSuelo.fin10
+LOGRO x1 [combateDeSuelo] dep.combateDeSuelo.nacional
+LOGRO x1 [combateDeSuelo] dep.combateDeSuelo.oro
+LOGRO x1 [combateDeSuelo] dep.combateDeSuelo.podio
+LOGRO x1 [combateDeSuelo] dep.combateDeSuelo.primera
+LOGRO x1 [combateDeSuelo] dep.combateDeSuelo.veinte
+LOGRO x1 [combateDeSuelo] season_perfect
+LOGRO x1 [soloSumision] dep.soloSumision.fin
+LOGRO x1 [soloSumision] dep.soloSumision.oro
+LOGRO x1 [soloSumision] dep.soloSumision.podio
+LOGRO x1 [soloSumision] dep.soloSumision.primera
+LOGRO x1 [universitaria] dep.universitaria.fin
+LOGRO x1 [universitaria] dep.universitaria.podio
+LOGRO x1 [universitaria] dep.universitaria.primera
+LOGRO x2 [combateDeSuelo] dep.combateDeSuelo.racha5
+LOGRO x3 [universitaria] homework
+MENSAJE x1 [combateDeSuelo] +34 600 638 237 (+34 600 638 237): Retírate ya, que da pena verte. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x1 [combateDeSuelo] +34 645 214 792 (+34 645 214 792): Siempre digo que vas a perder. Algún día acierto. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x1 [combateDeSuelo] +34 647 052 848 (+34 647 052 848): Eres un paquete. El próximo te pasa por encima. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x1 [combateDeSuelo] +34 652 790 318 (+34 652 790 318): Los árbitros te lo han regalado todo. Todo el mundo lo sabe. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x1 [combateDeSuelo] +34 684 059 067 (+34 684 059 067): Cuánto postureo y qué poco competir. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x1 [combateDeSuelo] Adrian (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. 
+MENSAJE x1 [combateDeSuelo] Alexandre (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Alexandre (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [combateDeSuelo] Antonio (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Dani el Toro (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Dani el Toro (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [combateDeSuelo] Dani el Toro (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Dani el Toro (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Dani el Toro (El vestuario): ¡Felicidades, máquina! <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [combateDeSuelo] Dani el Toro (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] El Chino (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [combateDeSuelo] El Chino (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] El Chino (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Geiker (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Geiker (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Guillermo (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [combateDeSuelo] Iván (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Iván (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [combateDeSuelo] Iván (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [combateDeSuelo] Iván (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Iván (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Iván (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Iván (Iván): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [combateDeSuelo] Jesus (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x1 [combateDeSuelo] Kike (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [combateDeSuelo] Kike (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Lucas (sparring) (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x1 [combateDeSuelo] Lucas (sparring) (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [combateDeSuelo] Lucas (sparring) (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Lucas (sparring) (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [combateDeSuelo] Lucas (sparring) (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Lucas (sparring) (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [combateDeSuelo] Marcos (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [combateDeSuelo] Marcos (El vestuario): Felicidades, crack. Los bollos, el lunes. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [combateDeSuelo] Marcos (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Marcos (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [combateDeSuelo] Marta (Marta): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [combateDeSuelo] Marta (Marta): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [combateDeSuelo] Marta (Marta): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [combateDeSuelo] Marta (Marta): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [combateDeSuelo] Marta (Marta): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [combateDeSuelo] Marta (Marta): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [combateDeSuelo] Marta (Marta): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [combateDeSuelo] Marta (Marta): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [combateDeSuelo] Marta (Marta): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [combateDeSuelo] Marta (Marta): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [combateDeSuelo] Natalia (Natalia): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [combateDeSuelo] Natalia (Natalia): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [combateDeSuelo] Natalia (Natalia): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [combateDeSuelo] Natalia (Natalia): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [combateDeSuelo] Natalia (Natalia): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [combateDeSuelo] Natalia (Natalia): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [combateDeSuelo] Natalia (Natalia): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [combateDeSuelo] Natalia (Natalia): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [combateDeSuelo] Sara (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Sara (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [combateDeSuelo] Sara (Sara): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [combateDeSuelo] Toni (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Toni (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combateDeSuelo] Toni (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [combateDeSuelo] Toni (Toni): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [combateDeSuelo] Toni (Toni): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [soloSumision] Axel (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [soloSumision] Axel (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [soloSumision] Dani el Toro (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [soloSumision] Dani el Toro (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x1 [soloSumision] Dani el Toro (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [soloSumision] Dara (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [soloSumision] El Chino (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [soloSumision] El Chino (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [soloSumision] El Chino (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [soloSumision] El Chino (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [soloSumision] Erasmo (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [soloSumision] Iván (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [soloSumision] Iván (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [soloSumision] Iván (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [soloSumision] Iván (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [soloSumision] Iván (Iván): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [soloSumision] Kike (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [soloSumision] Kike (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [soloSumision] Kike (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [soloSumision] Kike (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [soloSumision] Laxandro (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [soloSumision] Laxandro (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [soloSumision] Lucas (sparring) (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [soloSumision] Lucas (sparring) (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [soloSumision] Lucas (sparring) (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [soloSumision] Lucas (sparring) (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [soloSumision] Lucas (sparring) (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x1 [soloSumision] Lucas (sparring) (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [soloSumision] Lucas (sparring) (Lucas (sparring)): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [soloSumision] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [soloSumision] Marcos (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [soloSumision] Marcos (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [soloSumision] Michel (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [soloSumision] Michel (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [soloSumision] Sara (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [soloSumision] Sara (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [soloSumision] Sara (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [soloSumision] Sara (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [soloSumision] Sara (El vestuario): ¡Felicidades, máquina! <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [soloSumision] Sara (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [soloSumision] Sara (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [soloSumision] Sara (Sara): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [soloSumision] Silvia (Silvia): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [soloSumision] Silvia (Silvia): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [soloSumision] Silvia (Silvia): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [soloSumision] Silvia (Silvia): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [soloSumision] Silvia (Silvia): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [soloSumision] Silvia (Silvia): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [soloSumision] Silvia (Silvia): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [soloSumision] Silvia (Silvia): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [soloSumision] Silvia (Silvia): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [soloSumision] Silvia (Silvia): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [soloSumision] Silvia (Silvia): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [soloSumision] Silvia (Silvia): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [soloSumision] Toni (El vestuario): Felicidades, crack. Los bollos, el lunes. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [soloSumision] Toni (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [soloSumision] Toni (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [soloSumision] Toni (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. 
+MENSAJE x1 [soloSumision] Willmar (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [soloSumision] Youri (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [universitaria] Andrea (Andrea): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [universitaria] Andrea (Andrea): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [universitaria] Andrea (Andrea): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [universitaria] Andrea (Andrea): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [universitaria] Andrea (Andrea): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [universitaria] Andrea (Andrea): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [universitaria] Andrea (Andrea): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [universitaria] Andrea (Andrea): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [universitaria] Andrea (Andrea): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [universitaria] Andrea (Andrea): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [universitaria] Andrea (Andrea): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [universitaria] Andrea (Andrea): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [universitaria] Andrea (Andrea): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [universitaria] Antonio (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [universitaria] Claudia (Claudia): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [universitaria] Claudia (Claudia): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [universitaria] Claudia (Claudia): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [universitaria] Claudia (Claudia): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [universitaria] Claudia (Claudia): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [universitaria] Claudia (Claudia): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [universitaria] Claudia (Claudia): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [universitaria] Claudia (Claudia): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [universitaria] Dani el Toro (Dani el Toro): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [universitaria] Dani el Toro (Dani el Toro): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [universitaria] Dani el Toro (Dani el Toro): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [universitaria] Dani el Toro (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [universitaria] Dani el Toro (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [universitaria] El Chino (El Chino): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [universitaria] El Chino (El Chino): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [universitaria] El Chino (El Chino): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [universitaria] El Chino (El vestuario): Felicidades, crack. Los bollos, el lunes. <¡Gracias a todos!>
+MENSAJE x1 [universitaria] El Chino (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [universitaria] El Chino (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [universitaria] El Chino (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [universitaria] Gabriel (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [universitaria] Geiker (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [universitaria] Gerard (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x1 [universitaria] Iván (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [universitaria] Iván (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [universitaria] Iván (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. <¡Gracias a todos!>
+MENSAJE x1 [universitaria] Iván (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. <¡Gracias a todos!>
+MENSAJE x1 [universitaria] Iván (Iván): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [universitaria] Iván (Iván): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [universitaria] Iván (Iván): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [universitaria] Kike (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [universitaria] Kike (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [universitaria] Kike (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [universitaria] Kike (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. 
+MENSAJE x1 [universitaria] Kike (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [universitaria] Leo (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [universitaria] Lito (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [universitaria] Lito (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. <¡Gracias a todos!>
+MENSAJE x1 [universitaria] Lucas (sparring) (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [universitaria] Lucas (sparring) (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [universitaria] Lucas (sparring) (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [universitaria] Mamá (Mamá): Hace 23 años que me cambiaste la vida. Felicidades, mi niño. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [universitaria] Mamá (Mamá): ¡21! Esta noche, tarta. Aunque estés a dieta. Un trozo pequeño. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [universitaria] Mamá (Mamá): ¡Felicidades, hijo! 22 años. Cuídate mucho, que te conozco. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [universitaria] Marcos (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [universitaria] Marcos (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x1 [universitaria] Marcos (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [universitaria] Marcos (Marcos): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [universitaria] Marcos (Marcos): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [universitaria] Michel (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [universitaria] Nahuel (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [universitaria] Nahuel (El vestuario): ¡Felicidades, máquina! <¡Gracias a todos!>
+MENSAJE x1 [universitaria] Sara (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [universitaria] Sara (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [universitaria] Sara (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [universitaria] Sara (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [universitaria] Sara (Sara): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [universitaria] Sara (Sara): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [universitaria] Sara (Sara): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [universitaria] Toni (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [universitaria] Toni (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [universitaria] Toni (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [universitaria] Toni (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [universitaria] Toni (Toni): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x10 [universitaria] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos? <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Es muy lejos, no os compensa.>
+MENSAJE x11 [universitaria] Primo Luis (Primo Luis): Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión. <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x2 [combateDeSuelo] +34 627 984 255 (+34 627 984 255): Siempre digo que vas a perder. Algún día acierto. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x2 [combateDeSuelo] +34 682 172 119 (+34 682 172 119): Los árbitros te lo han regalado todo. Todo el mundo lo sabe. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x2 [combateDeSuelo] Chema (Chema): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [combateDeSuelo] Chema (Chema): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [combateDeSuelo] Chema (Chema): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [combateDeSuelo] Chema (Chema): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [combateDeSuelo] Chema (Chema): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [combateDeSuelo] Chema (Chema): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [combateDeSuelo] Chema (Chema): Nos vamos de casa rural el finde. Dime que esta vez sí. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [combateDeSuelo] Chema (Chema): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [combateDeSuelo] Chema (Chema): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [combateDeSuelo] Chema (Chema): ¿Quedamos mañana? Hace mil que no te veo la cara. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [soloSumision] Dani el Toro (Dani el Toro): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [soloSumision] Dani el Toro (Dani el Toro): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [soloSumision] Dani el Toro (Dani el Toro): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [soloSumision] El Chino (El Chino): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [soloSumision] El Chino (El Chino): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [soloSumision] El Chino (El Chino): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [soloSumision] El Chino (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x2 [soloSumision] Iván (Iván): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [soloSumision] Mamá (Mamá): Hace 21 años que me cambiaste la vida. Felicidades, mi niño. <¡Gracias a todos!>
+MENSAJE x2 [soloSumision] Mamá (Mamá): ¡22! Esta noche, tarta. Aunque estés a dieta. Un trozo pequeño. <¡Gracias a todos!>
+MENSAJE x2 [soloSumision] Marcos (Marcos): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [soloSumision] Marcos (Marcos): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [soloSumision] Rafa (Rafa): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [soloSumision] Rafa (Rafa): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [soloSumision] Rafa (Rafa): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [soloSumision] Rafa (Rafa): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [soloSumision] Rafa (Rafa): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [soloSumision] Rafa (Rafa): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [soloSumision] Rafa (Rafa): Nos vamos de casa rural el finde. Dime que esta vez sí. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [soloSumision] Rafa (Rafa): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [soloSumision] Rafa (Rafa): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [soloSumision] Rafa (Rafa): ¿Quedamos mañana? Hace mil que no te veo la cara. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [soloSumision] Sara (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x2 [soloSumision] Sara (Sara): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [soloSumision] Silvia (Silvia): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [soloSumision] Silvia (Silvia): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [soloSumision] Silvia (Silvia): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [soloSumision] Tu entrenador (Tu entrenador): Duerme. Es lo que más te va a ayudar ahora mismo. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x2 [soloSumision] Tu entrenador (Tu entrenador): Repasamos el plan una vez más el jueves y ya no se toca. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x2 [universitaria] +34 679 933 846 (+34 679 933 846): Cuánto postureo y qué poco competir. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x2 [universitaria] Dani el Toro (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x2 [universitaria] Dani el Toro (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x2 [universitaria] El Chino (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x2 [universitaria] El Chino (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x2 [universitaria] Iván (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x2 [universitaria] Kike (Kike): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [universitaria] Lucas (sparring) (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x2 [universitaria] Lucas (sparring) (Lucas (sparring)): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [universitaria] Lucas (sparring) (Lucas (sparring)): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [universitaria] Mamá (Mamá): 20 ya. Parece que fue ayer cuando te apuntaste al gimnasio del barrio. Felicidades. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x2 [universitaria] Marcos (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x2 [universitaria] Marcos (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x2 [universitaria] Marcos (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x2 [universitaria] Marcos (Marcos): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [universitaria] Toni (Toni): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [universitaria] Tu entrenador (Tu entrenador): Repasamos el plan una vez más el jueves y ya no se toca. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x2 [universitaria] Álvaro (Álvaro): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [universitaria] Álvaro (Álvaro): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [universitaria] Álvaro (Álvaro): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [universitaria] Álvaro (Álvaro): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [universitaria] Álvaro (Álvaro): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [universitaria] Álvaro (Álvaro): Nos vamos de casa rural el finde. Dime que esta vez sí. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [universitaria] Álvaro (Álvaro): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [universitaria] Álvaro (Álvaro): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [combateDeSuelo] Mamá (Mamá): ¿Has comido? <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x3 [combateDeSuelo] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x3 [soloSumision] +34 616 582 079 (+34 616 582 079): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [soloSumision] +34 634 776 804 (+34 634 776 804): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x3 [soloSumision] +34 657 911 323 (+34 657 911 323): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [soloSumision] +34 669 654 484 (+34 669 654 484): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [soloSumision] +34 683 501 177 (+34 683 501 177): Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo. <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x3 [soloSumision] Mamá (Mamá): 20 ya. Parece que fue ayer cuando te apuntaste al gimnasio del barrio. Felicidades. <¡Gracias a todos!>
+MENSAJE x3 [soloSumision] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x3 [soloSumision] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x3 [soloSumision] Mamá (Mamá): ¡Felicidades, hijo! 23 años. Cuídate mucho, que te conozco. <¡Gracias a todos!>
+MENSAJE x3 [soloSumision] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x3 [soloSumision] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x3 [soloSumision] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x3 [soloSumision] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x3 [soloSumision] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x3 [soloSumision] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x3 [soloSumision] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x3 [soloSumision] Toni (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x3 [soloSumision] Tu entrenador (Tu entrenador): Esta semana, poco y bueno. Lo difícil ya está hecho. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x3 [universitaria] +34 623 147 949 (+34 623 147 949): Retírate ya, que da pena verte. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x3 [universitaria] +34 655 868 675 (+34 655 868 675): Eres un paquete. El próximo te pasa por encima. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x3 [universitaria] Dani el Toro (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x3 [universitaria] Kike (Kike): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x3 [universitaria] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x3 [universitaria] Papá (Familia): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x3 [universitaria] Papá (Familia): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x3 [universitaria] Papá (Familia): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. 
+MENSAJE x3 [universitaria] Papá (Familia): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x3 [universitaria] Papá (Familia): ¡Felicidades, máquina! 
+MENSAJE x3 [universitaria] Toni (Toni): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x3 [universitaria] Tu entrenador (Tu entrenador): Duerme. Es lo que más te va a ayudar ahora mismo. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [universitaria] Tu entrenador (Tu entrenador): Esta semana, poco y bueno. Lo difícil ya está hecho. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [universitaria] Tu entrenador (Tu entrenador): Nada de leer lo que dicen en las redes esta semana. Nada. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x3 [universitaria] Tu entrenador (Tu entrenador): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [universitaria] Tu entrenador (Tu entrenador): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x3 [universitaria] Álvaro (Álvaro): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [universitaria] Álvaro (Álvaro): ¿Quedamos mañana? Hace mil que no te veo la cara. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x4 [combateDeSuelo] +34 644 866 291 (+34 644 866 291): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [combateDeSuelo] +34 645 212 302 (+34 645 212 302): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [combateDeSuelo] +34 658 582 300 (+34 658 582 300): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [combateDeSuelo] +34 679 219 133 (+34 679 219 133): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [combateDeSuelo] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x4 [combateDeSuelo] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x4 [combateDeSuelo] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x4 [combateDeSuelo] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x4 [combateDeSuelo] Primo Luis (Primo Luis): Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío. <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x4 [combateDeSuelo] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más? <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Es muy lejos, no os compensa.>
+MENSAJE x4 [soloSumision] +34 618 379 724 (+34 618 379 724): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [soloSumision] Mamá (Mamá): ¿Has comido? <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x4 [soloSumision] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos? <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x4 [soloSumision] Primo Luis (Primo Luis): Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío. <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x4 [universitaria] Kike (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x4 [universitaria] Kike (Kike): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x4 [universitaria] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x4 [universitaria] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x4 [universitaria] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x4 [universitaria] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x4 [universitaria] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x4 [universitaria] Mamá (Mamá): ¿Has comido? <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x4 [universitaria] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x4 [universitaria] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x4 [universitaria] Tu entrenador (Tu entrenador): Nada de leer lo que dicen en las redes esta semana. Nada. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x5 [soloSumision] Primo Luis (Primo Luis): Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión. <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x5 [soloSumision] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más? <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x5 [universitaria] +34 646 066 284 (+34 646 066 284): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x5 [universitaria] +34 655 285 473 (+34 655 285 473): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x5 [universitaria] +34 657 582 964 (+34 657 582 964): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x5 [universitaria] +34 672 499 109 (+34 672 499 109): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x6 [soloSumision] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x6 [universitaria] Primo Luis (Primo Luis): Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío. <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Es muy lejos, no os compensa.>
+MENSAJE x7 [soloSumision] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x7 [universitaria] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x7 [universitaria] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x7 [universitaria] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más? <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x8 [universitaria] +34 672 027 940 (+34 672 027 940): Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x8 [universitaria] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x8 [universitaria] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x9 [universitaria] +34 678 295 250 (+34 678 295 250): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MOMENTO x1 [combateDeSuelo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Judoka de Tokio, Cinturón negro de BJJ de Río.
+MOMENTO x1 [combateDeSuelo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Judoka de Tokio, Cinturón negro de BJJ de Toronto.
+MOMENTO x1 [combateDeSuelo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Sambista kazajo, Cinturón negro de BJJ de Río.
+MOMENTO x1 [soloSumision] Dara O'Sullavan se va de Gimnasio Local (Tu Barrio) y llega Laxandro Barao a entrenar contigo.
+MOMENTO x1 [soloSumision] Dara O'Sullavan se va de Gimnasio Local (Tu Barrio) y llega Saint-Cyr Monzade a entrenar contigo.
+MOMENTO x1 [soloSumision] Francesco Morita se va de Gimnasio Local (Tu Barrio) y llega Saint-Cyr Monzade a entrenar contigo.
+MOMENTO x1 [soloSumision] Jean Claude da Silvano se va de Gimnasio Local (Tu Barrio) y llega Dara O'Sullavan a entrenar contigo.
+MOMENTO x1 [soloSumision] Jean Claude da Silvano se va de Gimnasio Local (Tu Barrio) y llega Youri Poudrat a entrenar contigo.
+MOMENTO x1 [soloSumision] Laxandro Barao se va de Gimnasio Local (Tu Barrio) y llega Dara O'Sullavan a entrenar contigo.
+MOMENTO x1 [soloSumision] Los deberes del último combate (lo que falló) se quedan sin hacer.
+MOMENTO x1 [soloSumision] Michel Martos, tu compañero de gimnasio, lo deja. El vestuario le despide.
+MOMENTO x1 [universitaria] +1 Control Suelo · +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x1 [universitaria] +1 Derribos · +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x1 [universitaria] +1 Sprawl · +4 fatiga · Cien defensas de derribo. La última sale igual que la primera.
+MOMENTO x1 [universitaria] +1 cardio · +7 fatiga · Veinte minutos de tapiz con la sudadera puesta.
+MOMENTO x1 [universitaria] +4 fatiga · Cien defensas de derribo. La última sale igual que la primera.
+MOMENTO x1 [universitaria] +4 fatiga · Clase a las ocho, tapiz a las diez, biblioteca a las seis. Te duermes a las seis y diez.
+MOMENTO x1 [universitaria] +5 fatiga · Te sangra la oreja y nadie para. Es un martes.
+MOMENTO x1 [universitaria] +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x1 [universitaria] +7 fatiga · Veinte minutos de tapiz con la sudadera puesta.
+MOMENTO x1 [universitaria] -3 moral · +1 disciplina · Ves tu último combate sin sonido. Tres veces.
+MOMENTO x1 [universitaria] -3 moral · -1 disciplina · Ves tu último combate sin sonido. Tres veces.
+MOMENTO x1 [universitaria] Gerard Lorenz se va de Club de Boxeo Rincón y llega Cristian Morais a entrenar contigo.
+MOMENTO x1 [universitaria] Llega un sparring nuevo a Club de Boxeo Rincón: Luchador universitario de Iowa.
+MOMENTO x1 [universitaria] Llega un sparring nuevo a Club de Boxeo Rincón: Sambista kazajo.
+MOMENTO x1 [universitaria] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Luchador cubano.
+MOMENTO x1 [universitaria] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Luchador mongol.
+MOMENTO x1 [universitaria] Sparrings nuevos en Gimnasio Local (Tu Barrio): Judoka de Tokio, Luchador mongol.
+MOMENTO x1 [universitaria] Sparrings nuevos en Gimnasio Local (Tu Barrio): Judoka de Tokio, Luchador universitario de Iowa.
+MOMENTO x1 [universitaria] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador cubano, Luchador mongol.
+MOMENTO x1 [universitaria] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador de Ontario, Judoka de Tokio.
+MOMENTO x1 [universitaria] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador mongol, Sambista kazajo.
+MOMENTO x2 [combateDeSuelo] Lito Gonzales se va de Gimnasio Local (Tu Barrio).
+MOMENTO x2 [soloSumision] +1 Def. Sumision · +4 fatiga · Seis rondas en el suelo sin levantarte. Ves el techo más que tu casa.
+MOMENTO x2 [soloSumision] +1 Estrangulaciones · +4 fatiga · Seis rondas en el suelo sin levantarte. Ves el techo más que tu casa.
+MOMENTO x2 [soloSumision] +1 Llaves · +4 fatiga · Seis rondas en el suelo sin levantarte. Ves el techo más que tu casa.
+MOMENTO x2 [soloSumision] +4 fatiga · Seis rondas en el suelo sin levantarte. Ves el techo más que tu casa.
+MOMENTO x2 [soloSumision] Alejandro Pajaros se va de Gimnasio Local (Tu Barrio) y llega Jean Claude da Silvano a entrenar contigo.
+MOMENTO x2 [soloSumision] En el vestuario han colgado una foto tuya. Está torcida.
+MOMENTO x2 [soloSumision] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Cinturón negro de BJJ de Río.
+MOMENTO x2 [soloSumision] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Cinturón negro de BJJ de Toronto.
+MOMENTO x2 [soloSumision] Por fin te sale la llave que llevabas meses buscando. Y con el que nunca se deja.
+MOMENTO x2 [soloSumision] Saint-Cyr Monzade se va de Gimnasio Local (Tu Barrio) y llega Michel Martos a entrenar contigo.
+MOMENTO x2 [universitaria] +3 fatiga · -1 disciplina · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x2 [universitaria] -3 moral · Ves tu último combate sin sonido. Tres veces.
+MOMENTO x2 [universitaria] Llega un sparring nuevo a Club de Boxeo Rincón: Luchador de Ontario.
+MOMENTO x2 [universitaria] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador de Ontario, Sambista kazajo.
+MOMENTO x2 [universitaria] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador universitario de Iowa, Judoka de Tokio.
+MOMENTO x3 [combateDeSuelo] +3 moral · En el vestuario han colgado una foto tuya. Está torcida.
+MOMENTO x3 [soloSumision] +2 moral · Por fin te sale la llave que llevabas meses buscando. Y con el que nunca se deja.
+MOMENTO x3 [soloSumision] +3 moral · +4 fatiga · Seis rondas en el suelo sin levantarte. Ves el techo más que tu casa.
+MOMENTO x3 [universitaria] +$120 · Das una clase a una empresa. Vienen con zapatillas de correr.
+MOMENTO x3 [universitaria] +1 cardio · +6 fatiga · Series en la pista hasta que se va la luz.
+MOMENTO x3 [universitaria] +1 disciplina · Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [universitaria] +3 fatiga · +1 disciplina · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x3 [universitaria] +3 fatiga · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x3 [universitaria] +4 fatiga · Ayudas con los pequeños. Uno te gana y lo celebra en serio.
+MOMENTO x3 [universitaria] +5 fatiga · Doble sesión. Cenas de pie, mirando la nevera.
+MOMENTO x3 [universitaria] +6 fatiga · -2 moral · Cuatro horas de furgoneta para entrenar una.
+MOMENTO x3 [universitaria] +6 fatiga · Series en la pista hasta que se va la luz.
+MOMENTO x3 [universitaria] -$70 · Licencia federativa y seguro. Todos los años sube un poco.
+MOMENTO x3 [universitaria] -1 disciplina · Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [universitaria] -3 fatiga · Cena del equipo. Nadie habla de pesos en toda la noche.
+MOMENTO x3 [universitaria] -3 moral · Uno que empezó después que tú te gana en el entrenamiento.
+MOMENTO x3 [universitaria] -5 fatiga · El fisio del club te hace un hueco y no te cobra.
+MOMENTO x3 [universitaria] -7 fatiga · Hoy solo estirar y a casa. El cuerpo lo agradece.
+MOMENTO x3 [universitaria] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Luchador de Ontario.
+MOMENTO x3 [universitaria] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Sambista kazajo.
+MOMENTO x3 [universitaria] Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [universitaria] Tu maestro te pone de ejemplo. Te arde la cara.
+MOMENTO x39 [universitaria] Alexandre Williams Souto se va de Gimnasio Local (Tu Barrio) y llega Michel Martos a entrenar contigo.
+MOMENTO x49 [universitaria] +42 seguidores · Un vídeo tuyo de once segundos le gusta a gente que no conoces.
+MOMENTO x5 [universitaria] +2 moral · -3 fatiga · Cena del equipo. Nadie habla de pesos en toda la noche.
+MOMENTO x6 [universitaria] -5 fatiga · +3 moral · El fisio del club te hace un hueco y no te cobra.
+MOMENTO x9 [universitaria] +2 moral · Tu maestro te pone de ejemplo. Te arde la cara.
+NOTICIA x1 [combateDeSuelo] Absolute Championship League se lanza a Turquía: hará eventos allí los dos próximos años.
+NOTICIA x1 [combateDeSuelo] Cage Warlords y Bravura Combat Federation se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [combateDeSuelo] Chris Padrón cuelga los guantes y abre su gimnasio en Ottawa: Gimnasio Padrón.
+NOTICIA x1 [combateDeSuelo] Cody Freemann cuelga los guantes y abre su gimnasio en Santiago: Gimnasio Freemann.
+NOTICIA x1 [combateDeSuelo] El cinturón de Fight Nations Tour queda vacante. Lom-Ali Eskiyev es el nuevo campeón.
+NOTICIA x1 [combateDeSuelo] El cinturón de KSV Fight Night queda vacante. MarQuel Mendes es el nuevo campeón.
+NOTICIA x1 [combateDeSuelo] Juan Prueba cierra acuerdo con Kraken Energy (regional).
+NOTICIA x1 [combateDeSuelo] Juan Prueba cierra acuerdo con Rent a Car Velox.
+NOTICIA x1 [combateDeSuelo] Juan Prueba competirá en Continental CJK: combat jiu-jitsu.
+NOTICIA x1 [combateDeSuelo] Juan Prueba no va a Continental CJK. La rodilla no le deja competir.
+NOTICIA x1 [combateDeSuelo] Juan Prueba, plata en Continental CJK (combat jiu-jitsu).
+NOTICIA x1 [combateDeSuelo] KSV Fight Night se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x1 [combateDeSuelo] Kim Kyung-pyon no se va del todo: abre Kyung-pyon Management y ya busca a quién representar.
+NOTICIA x1 [combateDeSuelo] Kim Kyung-pyon vuelve a pelear a los 36 años y firma con RIZ. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [combateDeSuelo] Kimihiro Ende vuelve a pelear a los 38 años y firma con CBC. Solo ha dado un nombre: Takeshi Izumida.
+NOTICIA x1 [combateDeSuelo] La agencia EuroFight Agency contacta a Juan Prueba.
+NOTICIA x1 [combateDeSuelo] Pro Fighters Championship y ONI Championship se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [combateDeSuelo] Rent a Car Velox rompe con Juan Prueba tras la polémica.
+NOTICIA x1 [combateDeSuelo] Rizen FF recorta gastos: se quedó sin tele.
+NOTICIA x1 [combateDeSuelo] Rizen FF se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x1 [combateDeSuelo] Rizen FF vuelve a la televisión.
+NOTICIA x1 [combateDeSuelo] Timofey Nastyukhov vuelve a pelear a los 38 años y firma con BCF. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [combateDeSuelo] Todos hablan de Sang-hoon Lee: 21 años, 0-0 y un techo que asusta. Apunta el nombre.
+NOTICIA x1 [combateDeSuelo] 🃏 El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Feliz 1 de abril)
+NOTICIA x1 [combateDeSuelo] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente)
+NOTICIA x1 [combateDeSuelo] 🏅 LOGRO: 🎯 Temporada Redonda — Cumple los tres objetivos de un año.
+NOTICIA x1 [soloSumision] Abdul-Kareem Al-Salhi prueba en boxeo: debuta con Riyad Fight Season.
+NOTICIA x1 [soloSumision] Abdul-Kareem Al-Salhi prueba en kickboxing: debuta con Título Continental ISKB.
+NOTICIA x1 [soloSumision] Absolute Championship League asalta a Gulf Warriors: se lleva a Hikaru Yoshida, Omar El Hajjamini, Fathy Mahmudov.
+NOTICIA x1 [soloSumision] Chester Lindqvist deja los banquillos a los 62 años. Se va de APEX FIGHT LAB (Las Vegas).
+NOTICIA x1 [soloSumision] Chico Kwan, campeón en GLORYA Kickboxing (kickboxing).
+NOTICIA x1 [soloSumision] El cinturón de Blackout Combat queda vacante. Ki-hyun Han es el nuevo campeón.
+NOTICIA x1 [soloSumision] Fanil Rafikhanov cuelga los guantes y abre su gimnasio en Monterrey: Gimnasio Rafikhanov.
+NOTICIA x1 [soloSumision] Fight Nations Tour asalta a Cage Furor FC: se lleva a A.J. Cunninghem, Abdullah Al-Ghamdi, Omar Rzgorov y 1 más.
+NOTICIA x1 [soloSumision] Ivan Bondarenko deja APEX FIGHT LAB (Las Vegas) y se va a Atlantic Elite Team (Florida).
+NOTICIA x1 [soloSumision] Juan Prueba cierra acuerdo con BossGear International.
+NOTICIA x1 [soloSumision] Juan Prueba competirá en EBJ Invitational: solo sumisión.
+NOTICIA x1 [soloSumision] Juan Prueba competirá en Polar Grappling: solo sumisión.
+NOTICIA x1 [soloSumision] Juan Prueba no va a Nacional sin Puntos. No se presenta.
+NOTICIA x1 [soloSumision] KSV Fight Night abre la cartera: ficha a Pavel Gordenev, Rany Saadulov, Kim Kyung-pyon y 3 más.
+NOTICIA x1 [soloSumision] KSV Fight Night asalta a Cage Warlords: se lleva a Kengo Fujiwara, Solomon Simone, Khusein Shaikhov y 1 más.
+NOTICIA x1 [soloSumision] KSV Fight Night se lanza a Portugal: hará eventos allí los dos próximos años.
+NOTICIA x1 [soloSumision] MarQuel Mendes prueba en kickboxing: debuta con Título Continental ISKB.
+NOTICIA x1 [soloSumision] Maxime-Gael Ngayaper, campeón en Masters IJK (judo).
+NOTICIA x1 [soloSumision] ONI Championship cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x1 [soloSumision] Pro Fighters Championship recorta gastos: no llena.
+NOTICIA x1 [soloSumision] Rizen FF se lanza a Filipinas: hará eventos allí los dos próximos años.
+NOTICIA x1 [soloSumision] Todos hablan de Eun-woo Cha: 23 años, 0-0 y un techo que asusta. Apunta el nombre.
+NOTICIA x1 [soloSumision] Toshihiro Shimizani vuelve a pelear a los 41 años y firma con AKL. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [soloSumision] Ultimate Fighting Association se lanza a Colombia: hará eventos allí los dos próximos años.
+NOTICIA x1 [soloSumision] Un fondo de inversión compra KSV Fight Night: bolsas dobles y fichajes de nombre.
+NOTICIA x1 [soloSumision] Usman Nurmalov deja Atlantic Elite Team (Florida) y se va a APEX FIGHT LAB (Las Vegas).
+NOTICIA x1 [universitaria] Absolute Championship League recorta gastos: está mal llevada.
+NOTICIA x1 [universitaria] Alexander Shablin cuelga los guantes y abre su gimnasio en Detroit: Gimnasio Shablin.
+NOTICIA x1 [universitaria] Andre Borgez cuelga los guantes y abre su gimnasio en Bakú: Gimnasio Borgez.
+NOTICIA x1 [universitaria] Cody Freemann cuelga los guantes y abre su gimnasio en Seattle: Gimnasio Freemann.
+NOTICIA x1 [universitaria] Dale Boone deja los banquillos a los 62 años. Se va de Atlantic Elite Team (Florida).
+NOTICIA x1 [universitaria] El cinturón de M-2 Global queda vacante. Silvestre Sanches es el nuevo campeón.
+NOTICIA x1 [universitaria] Juan Prueba competirá en Campeonato NCAV: lucha universitaria.
+NOTICIA x1 [universitaria] Juan Prueba, plata en Campeonato NCAV (lucha universitaria).
+NOTICIA x1 [universitaria] KSV Fight Night y ONI Championship se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [universitaria] Michael Duforte cuelga los guantes y abre su gimnasio en Vancouver: Gimnasio Duforte.
+NOTICIA x1 [universitaria] Nandin-Erdene Mungunbat cuelga los guantes a los 41 años con un récord de 23-13. Se acaba una era en la división.
+NOTICIA x1 [universitaria] ONI Championship se lanza a Tailandia: hará eventos allí los dos próximos años.
+NOTICIA x1 [universitaria] Todos hablan de Min-jun Nam: 20 años, 0-0 y un techo que asusta. Apunta el nombre.
+NOTICIA x1 [universitaria] Ultimate Fighting Association se lanza a México: hará eventos allí los dos próximos años.
+NOTICIA x1 ¡JAULA! [soloSumision] Canon Swansen (10-1-1) se gana la UFA en la Contender: gana a Jarrod St. Jeanne por KO en el 1.
+NOTICIA x1 ¡MMA! ¡JAULA! [combateDeSuelo] Makkasharip Zaynulov deja Desert Mind MMA (Albuquerque): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x1 ¡MMA! ¡JAULA! [soloSumision] Grant Dawes deja AKC (American Kombat Center) y se va a Desert Mind MMA (Albuquerque).
+NOTICIA x1 ¡MMA! ¡JAULA! [universitaria] Ilia Topurava deja APEX FIGHT LAB (Las Vegas) y se va a Desert Mind MMA (Albuquerque).
+NOTICIA x1 ¡jaula! ¡JAULA! [combateDeSuelo] Dayyan Boulemtafis deja judo y debuta en la jaula: JSK.
+NOTICIA x1 ¡jaula! ¡JAULA! [combateDeSuelo] Nonthachai Jitmuangon deja muay thai y debuta en la jaula: RCH.
+NOTICIA x1 ¡jaula! ¡JAULA! [soloSumision] Jovan Novotný deja sambo y debuta en la jaula: ALP.
+NOTICIA x1 ¡jaula! ¡JAULA! [soloSumision] Siavash Moradi deja lucha libre olímpica y debuta en la jaula: RFC.
+NOTICIA x1 ¡jaula! ¡JAULA! [soloSumision] Uladzislau Mardusech deja sambo y debuta en la jaula: NZF.
+NOTICIA x1 ¡jaula! ¡JAULA! [universitaria] Gaëtan André deja muay thai y debuta en la jaula: RFC.
+NOTICIA x1 ¡jaula! ¡JAULA! [universitaria] Kazbek Naguchimov deja judo y debuta en la jaula: CFF.
+NOTICIA x10 [universitaria] Nicolas Simon, campeón en Copa del Mundo FIAZ de Combat Sambo (combat sambo).
+NOTICIA x10 ¡JAULA! [universitaria] Husein Kadimagomaliev (18-3) se gana la UFA en la Contender: gana a Min Guk Yoono por SUB en el 1.
+NOTICIA x10 ¡JAULA! [universitaria] Marcelo Marquez (19-2) se gana la UFA en la Contender: gana a Ethan Burmington por DEC en el 3.
+NOTICIA x12 [universitaria] Todos hablan de Ren Tanaka: 21 años, 0-0 y un techo que asusta. Apunta el nombre.
+NOTICIA x12 [universitaria] Volkan Öztürk, campeón en Copa del Mundo de Sanda (sanda).
+NOTICIA x13 [universitaria] Giancarlo Bodowski, campeón en Invitacional del Millón (grappling).
+NOTICIA x13 [universitaria] Juan Prueba cierra 2026 con 1 de 3 objetivos cumplidos.
+NOTICIA x13 ¡JAULA! [universitaria] Joao Miyabi, campeón en UFA BJJ (grappling).
+NOTICIA x15 [universitaria] La agencia Sandra Vidal Management contacta a Juan Prueba.
+NOTICIA x2 [combateDeSuelo] Juan Prueba cierra 2027 con todos sus objetivos cumplidos.
+NOTICIA x2 [soloSumision] Alasha Pride ficha a Willmar Quiroga.
+NOTICIA x2 [soloSumision] El cinturón de ONI Championship queda vacante. Ivan Bondarenko es el nuevo campeón.
+NOTICIA x2 [soloSumision] Lucas Caios cuelga los guantes y abre su gimnasio en Bogotá: Gimnasio Caios.
+NOTICIA x2 [soloSumision] Marcin Heldt cuelga los guantes y abre su gimnasio en Atlanta: Gimnasio Heldt.
+NOTICIA x2 [soloSumision] Marek Novotny hará desde ahora los combates de KSV Fight Night.
+NOTICIA x2 [soloSumision] Mikuru Asakawa cambia de representante: deja Apex Fight Group por Amir "Golden Boy" Hassan.
+NOTICIA x2 [soloSumision] ONI Championship recorta gastos: le faltan nombres arriba.
+NOTICIA x2 [soloSumision] Rus Cage Championship abre la cartera: ficha a Rustambek Amanbayev, Lester Batreson Jr., Maike Linhares Galvao Amorin y 3 más.
+NOTICIA x2 [soloSumision] Un fondo de inversión compra Rus Cage Championship: bolsas dobles y fichajes de nombre.
+NOTICIA x2 [universitaria] Abdisalam Kubanychbekov deja Northstar Gym (Montreal): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x2 [universitaria] Alexandre Khalil deja Brenner Performance: dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x2 [universitaria] Alfie Davison prueba en kickboxing: debuta con Título Continental ISKB.
+NOTICIA x2 [universitaria] Gadzhi Rabadan no se va del todo: abre Rabadan Partners y ya busca a quién representar.
+NOTICIA x2 [universitaria] KSV Fight Night recorta gastos: le faltan nombres arriba.
+NOTICIA x2 [universitaria] Kenji Baek hará desde ahora los combates de ONI Championship.
+NOTICIA x2 [universitaria] Lom-Ali Eskiyev cuelga los guantes a los 36 años con un récord de 26-10. Se acaba una era en la división.
+NOTICIA x2 [universitaria] Mikuru Asakawa prueba en boxeo sin guantes: debuta con Bare Knuckle Fight Kings.
+NOTICIA x2 [universitaria] Ray Calloway deja los banquillos a los 62 años. Se va de Calloway Combat Club.
+NOTICIA x2 [universitaria] Rizen FF se lanza a Indonesia: hará eventos allí los dos próximos años.
+NOTICIA x2 [universitaria] Usman Nurmalov deja Atlantic Elite Team (Florida): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x2 [universitaria] 🃏 La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Feliz 1 de abril)
+NOTICIA x2 ¡Lona! [universitaria] Jai Opetara, campeón en Cinturón de la Lona (boxeo).
+NOTICIA x2 ¡jaula! ¡JAULA! [soloSumision] Amaury Wako-Zaba pelea en la jaula de ONI y ahora también en ONI Kickboxing.
+NOTICIA x3 [soloSumision] Aleksei Zaitsov, campeón en Copa del Mundo FIAZ de Sambo (sambo).
+NOTICIA x3 [soloSumision] Endy Semeler, campeón en ONI Kickboxing (kickboxing).
+NOTICIA x3 [universitaria] Archie Mason, campeón en EBJ Invitational (solo sumisión).
+NOTICIA x3 [universitaria] Cage Warlords recorta gastos: tuvo que devolver las entradas de una noche grande.
+NOTICIA x3 [universitaria] El cinturón de AMK Fight Nights queda vacante. Muslim Nurmagometov es el nuevo campeón.
+NOTICIA x3 [universitaria] La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+NOTICIA x3 [universitaria] Ultimate Fighting Association recorta gastos: creció más de la cuenta.
+NOTICIA x3 [universitaria] 🃏 El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Inocente, inocente)
+NOTICIA x3 [universitaria] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril)
+NOTICIA x3 [universitaria] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril)
+NOTICIA x3 [universitaria] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente)
+NOTICIA x3 [universitaria] 🃏 La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Inocente, inocente)
+NOTICIA x3 [universitaria] 🃏 Los jueces podrán puntuar desde casa por videollamada a partir del mes que viene. (Feliz 1 de abril)
+NOTICIA x3 [universitaria] 🃏 Los jueces podrán puntuar desde casa por videollamada a partir del mes que viene. (Inocente, inocente)
+NOTICIA x3 [universitaria] 🃏 Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más. (Feliz 1 de abril)
+NOTICIA x3 [universitaria] 🃏 Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más. (Inocente, inocente)
+NOTICIA x3 [universitaria] 🎂 Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz.
+NOTICIA x3 [universitaria] 🏅 LOGRO: 📓 Buen Alumno — Haz los deberes de cinco peleas.
+NOTICIA x3 ¡jaula! ¡JAULA! [soloSumision] Francisco Pradera pelea en la jaula de ONI y ahora también en ONI Grappling.
+NOTICIA x4 [combateDeSuelo] Usman Nurmalov deja AKC (American Kombat Center): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x4 [universitaria] El cinturón de DEPTH FC queda vacante. Assane Gaidarov es el nuevo campeón.
+NOTICIA x4 [universitaria] Jahmal Harris, campeón en Final de la Copa World Boxeo (boxeo amateur).
+NOTICIA x4 [universitaria] Josh Barrie, campeón en Campeonato NCAV (lucha universitaria).
+NOTICIA x4 [universitaria] Kane Johnson, campeón en Mundial CJK (combat jiu-jitsu).
+NOTICIA x42 [universitaria] Blake Smithe cuelga los guantes a los 37 años con un récord de 12-4. Se acaba una era en la división.
+NOTICIA x5 [universitaria] Ilia Topurava prueba en boxeo: debuta con Riyad Fight Season.
+NOTICIA x5 [universitaria] Santeri Lilei, campeón en ONI Grappling (grappling).
+NOTICIA x58 [universitaria] El cinturón de Rizen FF queda vacante. Roberto Satoshi Souzano es el nuevo campeón.
+NOTICIA x6 [universitaria] Abdelrahman Al-Masa, campeón en Copa del Mundo WKV (karate).
+NOTICIA x6 [universitaria] Antonio Plaza, campeón en Mundial WKM (kickboxing).
+NOTICIA x6 [universitaria] Cage Warlords cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x6 [universitaria] El contrato de Juan Prueba con Videojuegos RetroBox ha expirado.
+NOTICIA x6 [universitaria] Gaëtan André, campeón en Mundial WBK de Muay Thai (muay thai).
+NOTICIA x6 [universitaria] Nakrob Kaewmanee, campeón en Mundial WLB de Lethwei (lethwei).
+NOTICIA x6 ¡jaula! ¡JAULA! [universitaria] Manuel Torreblanca pelea en la jaula de UFA y ahora también en UFA BJJ.
+NOTICIA x6 ¡jaula! ¡JAULA! [universitaria] Zhu Rongfei pelea en la jaula de UFA y ahora también en Zufa Boxing.
+NOTICIA x7 [soloSumision] Bruce Carringon, campeón en Organización Internacional IBQ (boxeo).
+NOTICIA x7 [universitaria] Haisam Ridder, campeón en Mundial sin Puntos (solo sumisión).
+NOTICIA x8 [universitaria] Absolute Championship League recorta gastos: le faltan nombres arriba.
+NOTICIA x8 [universitaria] Batyrkhan Kuandynov, campeón en Copa del Mundo WAKU (full contact).
+NOTICIA x8 [universitaria] Deborah Prescott hará desde ahora los combates de Ultimate Fighting Association.
+NOTICIA x8 [universitaria] Jovan Kovač, campeón en Copa del Mundo IFMO (muay thai amateur).
+NOTICIA x8 [universitaria] Juan Prueba cierra acuerdo con Videojuegos RetroBox.
+NOTICIA x8 [universitaria] Ricardo Calvo, campeón en Mundial WBKB sin Guantes (boxeo sin guantes).
+NOTICIA x8 [universitaria] Saeid Esmaeiri, campeón en Copa del Mundo UWV de Grecorromana (lucha grecorromana).
+NOTICIA x9 [universitaria] Inal Tasket, campeón en Mundial IJK de Judo (judo).
+NOTICIA x9 ¡JAULA! [universitaria] Si Won Parkin (14-2) se gana la UFA en la Contender: gana a Miguel Navarros por KO en el 3.
+OBJETIVO x16 [universitaria] victorias
+OBJETIVO x2 [combateDeSuelo] defensas
+OBJETIVO x2 [combateDeSuelo] invicto
+OBJETIVO x3 [universitaria] finalizaciones
+OBJETIVO x6 [universitaria] seguidores
+OBJETIVO x8 [universitaria] ascenso
+OBJETIVO x8 [universitaria] top
+OBJETIVO x9 [universitaria] peleas
+PRENSA x1 [combateDeSuelo] ACTUALIDAD · Juan Prueba cierra 2030 con todos sus objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [combateDeSuelo] ACTUALIDAD · Rent a Car Velox rompe con Juan Prueba tras la polémica. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [combateDeSuelo] AL MINUTO · Juan Prueba cierra 2029 con 2 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [combateDeSuelo] CAMPEONATO · Juan Prueba, plata en Continental CJK (combat jiu-jitsu). ·  · En su categoría ya saben a quién hay que ganar. · []
+PRENSA x1 [combateDeSuelo] EMPRESA · Juan Prueba cierra acuerdo con Banco Digital Neo. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [combateDeSuelo] EN BREVE · Juan Prueba cierra 2027 con todos sus objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [combateDeSuelo] EN BREVE · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [combateDeSuelo] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [combateDeSuelo] FICHAJE · El contrato de Juan Prueba con Rebel Combat ha expirado. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [combateDeSuelo] INSCRITOS · Juan Prueba competirá en Continental CJK: combat jiu-jitsu. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x1 [combateDeSuelo] INSCRITOS · Juan Prueba no va a Continental CJK. La rodilla no le deja competir. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x1 [combateDeSuelo] NEGOCIOS · Juan Prueba cierra acuerdo con Rent a Car Velox. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [combateDeSuelo] OFICIAL · El contrato de Juan Prueba con Banco Digital Neo ha expirado. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [combateDeSuelo] PATROCINIOS · Juan Prueba cierra acuerdo con Kraken Energy (regional). ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [combateDeSuelo] ÚLTIMA HORA · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [soloSumision] CAMPEONATO · Juan Prueba competirá en EBJ Invitational: solo sumisión. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x1 [soloSumision] CAMPEONATO · Juan Prueba no va a Nacional sin Puntos. No se presenta. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x1 [soloSumision] EN BREVE · Juan Prueba cierra 2028 con 2 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [soloSumision] NEGOCIOS · Juan Prueba cierra acuerdo con BossGear International. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [universitaria] AL MINUTO · Juan Prueba cierra 2026 con 1 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [universitaria] AL MINUTO · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [universitaria] CAMPEONATO · Juan Prueba competirá en Campeonato NCAV: lucha universitaria. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x1 [universitaria] CAMPEONATO · Juan Prueba, plata en Campeonato NCAV (lucha universitaria). ·  · En su categoría ya saben a quién hay que ganar. · []
+PRENSA x1 [universitaria] EMPRESA · Juan Prueba cierra acuerdo con Bebida Isotonica AQUAFIGHT. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [universitaria] EN BREVE · Juan Prueba cierra 2027 con 1 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [universitaria] INSCRITOS · Juan Prueba competirá en Campeonato NCAV: lucha universitaria. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x1 [universitaria] NEGOCIOS · Juan Prueba cierra acuerdo con Videojuegos RetroBox. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [universitaria] PATROCINIOS · Juan Prueba cierra acuerdo con Rebel Combat. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x2 [combateDeSuelo] EN BREVE · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [combateDeSuelo] ÚLTIMA HORA · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [soloSumision] PATROCINIOS · Juan Prueba cierra acuerdo con Restaurante Brasa Negra. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x2 [soloSumision] ÚLTIMA HORA · Juan Prueba cierra 2027 con 2 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x2 [universitaria] ACTUALIDAD · Juan Prueba cierra 2030 con 2 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [universitaria] ACTUALIDAD · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [universitaria] AL MINUTO · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x2 [universitaria] EN BREVE · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x2 [universitaria] FICHAJE · El contrato de Juan Prueba con Videojuegos RetroBox ha expirado. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x2 [universitaria] FUERA DE FOCO · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x2 [universitaria] NEGOCIOS · Juan Prueba cierra acuerdo con Clinica RendimientoMax. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x2 [universitaria] OFICIAL · El contrato de Juan Prueba con Bebida Isotonica AQUAFIGHT ha expirado. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x2 [universitaria] ÚLTIMA HORA · Juan Prueba cierra 2029 con 0 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x21 [universitaria] ACTUALIDAD · La agencia Norte Fight Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x23 [universitaria] EN BREVE · La agencia Norte Fight Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x23 [universitaria] ÚLTIMA HORA · La agencia Norte Fight Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x24 [universitaria] ACTUALIDAD · La agencia Norte Fight Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x24 [universitaria] ÚLTIMA HORA · La agencia Norte Fight Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x25 [universitaria] AL MINUTO · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x26 [universitaria] AL MINUTO · La agencia Norte Fight Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x28 [universitaria] EN BREVE · La agencia Norte Fight Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x3 [combateDeSuelo] CAMPEONATO · Juan Prueba competirá en Continental CJK: combat jiu-jitsu. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x3 [soloSumision] CAMPEONATO · Juan Prueba competirá en Polar Grappling: solo sumisión. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x3 [universitaria] ACTUALIDAD · Juan Prueba cierra 2028 con 0 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x3 [universitaria] ACTUALIDAD · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x3 [universitaria] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x3 [universitaria] FUERA DE FOCO · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x3 [universitaria] FUERA DE FOCO · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente) ·  · Un buen día también es noticia. · []
+PRENSA x4 [combateDeSuelo] ACTUALIDAD · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x4 [combateDeSuelo] AL MINUTO · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x4 [combateDeSuelo] AL MINUTO · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x4 [soloSumision] INSCRITOS · Juan Prueba competirá en Polar Grappling: solo sumisión. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x4 [universitaria] EN BREVE · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x5 [universitaria] ÚLTIMA HORA · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x6 [universitaria] FUERA DE FOCO · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Un buen día también es noticia. · []
+PRENSA x9 [universitaria] EN CASA · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Las felicitaciones llevan horas llegando. · []
+RED x1 [soloSumision] Alexandre Zurawski: Juan Prueba en EBJ Invitational. Lo tengo apuntado en la nevera.
+RED x1 [soloSumision] Cristian: ¿Hasta dónde llega Juan Prueba en EBJ Invitational? Depende del cuadro, y el cuadro no lo elige nadie.
+RED x1 ¡MMA! ¡JAULA! [combateDeSuelo] Doberdan MMA: Juan Prueba cierra acuerdo con Kraken Energy (regional).
+RED x1 ¡MMA! ¡JAULA! [combateDeSuelo] Doberdan MMA: Juan Prueba cierra acuerdo con Rent a Car Velox.
+RED x1 ¡MMA! ¡JAULA! [combateDeSuelo] Doberdan MMA: Juan Prueba no va a Continental CJK. La rodilla no le deja competir.
+RED x1 ¡MMA! ¡JAULA! [combateDeSuelo] Doberdan MMA: Juan Prueba, plata en Continental CJK (combat jiu-jitsu).
+RED x1 ¡MMA! ¡JAULA! [combateDeSuelo] Doberdan MMA: Rent a Car Velox rompe con Juan Prueba tras la polémica.
+RED x1 ¡MMA! ¡JAULA! [combateDeSuelo] Doberdan MMA: 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente)
+RED x1 ¡MMA! ¡JAULA! [soloSumision] Doberdan MMA: Juan Prueba cierra acuerdo con BossGear International.
+RED x1 ¡MMA! ¡JAULA! [soloSumision] Doberdan MMA: Juan Prueba competirá en EBJ Invitational: solo sumisión.
+RED x1 ¡MMA! ¡JAULA! [soloSumision] Doberdan MMA: Juan Prueba no va a Nacional sin Puntos. No se presenta.
+RED x1 ¡MMA! ¡JAULA! [universitaria] Doberdan MMA: Juan Prueba, plata en Campeonato NCAV (lucha universitaria).
+RED x10 [soloSumision] El_doberdan: Repasamos Nacional sin Puntos peso por peso. De Juan Prueba hablamos veinte minutos. Nos pasamos quince.
+RED x11 [universitaria] Alexandre Zurawski: Número 15 y subiendo. Yo a Juan Prueba ya lo seguía antes.
+RED x12 ¡MMA! ¡JAULA! [soloSumision] MMA Sin Límites: 3 victorias seguidas para Juan Prueba. Pocos llevan una racha así ahora mismo en su peso.
+RED x13 [soloSumision] Cristian: ¿Hasta dónde llega Juan Prueba en Nacional sin Puntos? Depende del cuadro, y el cuadro no lo elige nadie.
+RED x13 ¡MMA! ¡JAULA! [combateDeSuelo] MMA Sin Límites: Juan Prueba: 0-1 en combat jiu-jitsu.
+RED x13 ¡MMA! ¡JAULA! [universitaria] Doberdan MMA: Juan Prueba cierra 2026 con 1 de 3 objetivos cumplidos.
+RED x14 ¡MMA! ¡JAULA! [combateDeSuelo] MMA Sin Límites: Juan Prueba es ahora mismo el número 14 de su peso en combat jiu-jitsu.
+RED x14 ¡MMA! ¡JAULA! [soloSumision] MMA Sin Límites: Juan Prueba: 1-1 en solo sumisión.
+RED x15 [universitaria] Alexandre Zurawski: Mi hija se ha apuntado a lucha universitaria por Juan Prueba. Yo solo pago la cuota.
+RED x15 ¡MMA! ¡JAULA! [universitaria] Doberdan MMA: 🎂 Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz.
+RED x16 ¡MMA! ¡JAULA! [combateDeSuelo] Doberdan MMA: La agencia EuroFight Agency contacta a Juan Prueba.
+RED x185 ¡MMA! ¡JAULA! [universitaria] Doberdan MMA: La agencia Sandra Vidal Management contacta a Juan Prueba.
+RED x19 [combateDeSuelo] Alexandre Zurawski: Mi hija se ha apuntado a combat jiu-jitsu por Juan Prueba. Yo solo pago la cuota.
+RED x19 ¡MMA! ¡JAULA! [universitaria] Doberdan MMA: La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+RED x19 ¡MMA! ¡JAULA! [universitaria] MMA Sin Límites: Juan Prueba: 0-1 en lucha universitaria.
+RED x2 [combateDeSuelo] Alexandre Zurawski: Juan Prueba en Suelo y Palma. Lo tengo apuntado en la nevera.
+RED x2 [combateDeSuelo] El_doberdan: Repasamos Suelo y Palma peso por peso. De Juan Prueba hablamos veinte minutos. Nos pasamos quince.
+RED x2 ¡MMA! ¡JAULA! [combateDeSuelo] Doberdan MMA: Juan Prueba cierra 2027 con todos sus objetivos cumplidos.
+RED x2 ¡MMA! ¡JAULA! [universitaria] Doberdan MMA: Juan Prueba competirá en Campeonato NCAV: lucha universitaria.
+RED x24 [soloSumision] Alexandre Zurawski: Mi hija se ha apuntado a solo sumisión por Juan Prueba. Yo solo pago la cuota.
+RED x28 [universitaria] Alexandre Zurawski: Este año voy a ver a Juan Prueba en Liga de Facultades. Ya tengo el billete.
+RED x3 [combateDeSuelo] Alexandre Zurawski: Este año voy a ver a Juan Prueba en Suelo y Palma. Ya tengo el billete.
+RED x3 ¡MMA! ¡JAULA! [universitaria] Doberdan MMA: 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril)
+RED x3 ¡MMA! ¡JAULA! [universitaria] Doberdan MMA: 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente)
+RED x33 [universitaria] El_doberdan: Repasamos Liga de Facultades peso por peso. De Juan Prueba hablamos veinte minutos. Nos pasamos quince.
+RED x34 [universitaria] Alexandre Zurawski: Llevo tiempo siguiendo a Juan Prueba y cada vez está mejor. Acordaos de este nombre.
+RED x34 ¡MMA! ¡JAULA! [universitaria] Gonzalo Campos MMA: Mañana publico la entrevista con Juan Prueba. Habla de Liga de Facultades y no se deja nada dentro.
+RED x35 [universitaria] Cristian: ¿Hasta dónde llega Juan Prueba en Liga de Facultades? Depende del cuadro, y el cuadro no lo elige nadie.
+RED x4 [combateDeSuelo] Cristian: ¿Hasta dónde llega Juan Prueba en Suelo y Palma? Depende del cuadro, y el cuadro no lo elige nadie.
+RED x4 [soloSumision] Alexandre Zurawski: Este año voy a ver a Juan Prueba en EBJ Invitational. Ya tengo el billete.
+RED x4 ¡MMA! ¡JAULA! [combateDeSuelo] Doberdan MMA: Juan Prueba competirá en Continental CJK: combat jiu-jitsu.
+RED x40 [universitaria] Alexandre Zurawski: Juan Prueba en Liga de Facultades. Lo tengo apuntado en la nevera.
+RED x5 [soloSumision] Alexandre Zurawski: Este año voy a ver a Juan Prueba en Nacional sin Puntos. Ya tengo el billete.
+RED x5 [soloSumision] Alexandre Zurawski: Juan Prueba en Nacional sin Puntos. Lo tengo apuntado en la nevera.
+RED x5 ¡MMA! ¡JAULA! [combateDeSuelo] Gonzalo Campos MMA: Mañana publico la entrevista con Juan Prueba. Habla de Suelo y Palma y no se deja nada dentro.
+RED x5 ¡MMA! ¡JAULA! [soloSumision] Gonzalo Campos MMA: Mañana publico la entrevista con Juan Prueba. Habla de Nacional sin Puntos y no se deja nada dentro.
+RED x5 ¡MMA! ¡JAULA! [universitaria] Doberdan MMA: 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril)
+RED x50 [universitaria] El_doberdan: Pregunta de un oyente: ¿cuánto entrena Juan Prueba al día? Se lo preguntamos. Se rio.
+RED x58 [universitaria] Alexandre Zurawski: Me he cruzado con Juan Prueba en el súper. Llevaba tres kilos de pollo y nada más.
+RED x6 ¡MMA! ¡JAULA! [combateDeSuelo] Gonzalo Campos MMA: Le he preguntado a Juan Prueba qué se hace después de ganarlo todo. Me ha dicho a qué hora entrena mañana.
+RED x6 ¡MMA! ¡JAULA! [universitaria] Doberdan MMA: El contrato de Juan Prueba con Videojuegos RetroBox ha expirado.
+RED x7 [soloSumision] Alexandre Zurawski: ¿Alguien sabe cuándo vuelve a competir Juan Prueba? Se le echa de menos.
+RED x7 ¡MMA! ¡JAULA! [soloSumision] Doberdan MMA: Juan Prueba competirá en Polar Grappling: solo sumisión.
+RED x8 ¡MMA! ¡JAULA! [universitaria] Doberdan MMA: Juan Prueba cierra acuerdo con Videojuegos RetroBox.
+RED x9 ¡MMA! ¡JAULA! [universitaria] MMA Sin Límites: Juan Prueba es ahora mismo el número 15 de su peso en lucha universitaria.
+RESULTADO x1 [combateDeSuelo] Alguien grabó tu coche → Pasa. Despacio. / Rent a Car Velox rompe el contrato. / -4 moral · -666 seguidores
+RESULTADO x1 [combateDeSuelo] Archivado → Se nota que eres tú: te equivocas dos veces. / +1,3K seguidores
+RESULTADO x1 [combateDeSuelo] Carta de Hacienda → -$30 · Ganas el recurso: solo pagas al gestor.
+RESULTADO x1 [combateDeSuelo] Cuatro noches en el sofá → «Era tan fácil como eso», dice Marta. / +4 fatiga
+RESULTADO x1 [combateDeSuelo] Duerme en un sofá → Llega siempre el día uno. Alguna vez, con gorro.
+RESULTADO x1 [combateDeSuelo] El chiste → Sabe que finges. Se va a contárselo a otra persona.
+RESULTADO x1 [combateDeSuelo] El ojo morado → «Ya lo sé. Repítelo, pero en el saco.»
+RESULTADO x1 [combateDeSuelo] El teléfono boca abajo → Tienes razón. Y esa noche no te sirve de nada tenerla. / -6 moral
+RESULTADO x1 [combateDeSuelo] El vídeo entero → La segunda disculpa siempre vale la mitad. / -7 moral · -8,9K seguidores
+RESULTADO x1 [combateDeSuelo] El último recibo → La pones junto a los trofeos. Es el que más costó. / +2 moral · -1 disciplina
+RESULTADO x1 [combateDeSuelo] Eres tú, y no eres tú → Tu abogado pregunta cómo se demuestra que uno no ha dicho algo. / -$2000
+RESULTADO x1 [combateDeSuelo] Gotea en mitad de la sala → Ocho horas de pie enseñando lo mismo a doscientas personas. Llega para media obra. / El torneo se hace en la mitad que no gotea.
+RESULTADO x1 [combateDeSuelo] Iros a vivir juntos → Natalia lo entiende, pero no le hace gracia.
+RESULTADO x1 [combateDeSuelo] La habitación del fondo → Arregla la persiana, el grifo y una puerta que no estaba rota. / +6 moral / Mejoras más despacio durante 5 meses.
+RESULTADO x1 [combateDeSuelo] La matrícula → Una asignatura detrás de otra, de noche. Vas a tardar el doble. / Mejoras más despacio durante 58 meses. / +5 fatiga
+RESULTADO x1 [combateDeSuelo] La puerta abierta → A los tres días hay una bolsa de deporte en el felpudo. Nadie llama al timbre. / Está todo menos el orgullo. Pagas y no preguntas.
+RESULTADO x1 [combateDeSuelo] La puerta no estaba forzada → Le miras las manos cada vez que viene. Él se da cuenta. / -$1500 · -6 moral
+RESULTADO x1 [combateDeSuelo] La rodilla, a dos semanas → Tachan tu nombre y sube el primer reserva. Viste la final en el hotel, con hielo. / 8 días de baja. La rodilla se cura entera.
+RESULTADO x1 [combateDeSuelo] Novecientos kilómetros → Amanece por el camino. Está sentado en un bordillo, con una mochila de niño. / +14 fatiga
+RESULTADO x1 [combateDeSuelo] OFERTA DE PATROCINIO → Rechazas a BossGear International. Volverán a llamar otras marcas.
+RESULTADO x1 [combateDeSuelo] OFERTA DE PATROCINIO → Rechazas a IronBody Nutrition. Volverán a llamar otras marcas.
+RESULTADO x1 [combateDeSuelo] Once cartas sin abrir → Chema te da las gracias. Es lo peor que podía decirte. / -5 moral
+RESULTADO x1 [combateDeSuelo] Otro escudo en el pecho → La mitad del dinero y la mitad del pecho: $250 al mes durante año y medio. / En la foto del club te ponen en una esquina.
+RESULTADO x1 [combateDeSuelo] Tres asaltos y sin ganador → Los dos os dais flojo y os abrazáis mucho. Cobras $5000. / En el vestuario de al lado, uno que pelea en serio se venda las manos y no te mira.
+RESULTADO x1 [combateDeSuelo] Tres meses de silencio → Vuelven casi todos. Los de antes, también. / -4 moral · +1,6K seguidores
+RESULTADO x1 [combateDeSuelo] Turista → Letra grande, en negro. La lees cada vez que te atas las zapatillas.
+RESULTADO x1 [combateDeSuelo] Un cajón lleno de cartas → Año y medio pagando $300 al mes. Chema no levanta la vista del suelo.
+RESULTADO x1 [combateDeSuelo] Un coche en la cuneta → Los bomberos tardan once minutos. Los cuentas todos. / -4 moral
+RESULTADO x1 [combateDeSuelo] Un papel doblado en cuatro → Guarda los billetes al verte entrar. / Esa noche se cae una pelea del cartel.
+RESULTADO x1 [combateDeSuelo] Un perro en el felpudo → Tres días de carteles. El felpudo se queda muy grande. / -3 moral
+RESULTADO x1 [combateDeSuelo] Un tejado con goteras → Aurora se levanta sin terminar de comer. «Media casa es mía.» / -3 moral
+RESULTADO x1 [combateDeSuelo] Un vídeo de hace diez años → Medio internet te cree. Ángel apaga el teléfono. / +1,7K seguidores
+RESULTADO x1 [combateDeSuelo] Una carta de su abogado → La compra alguien que no ha estado nunca en el pueblo. Os llega la mitad a cada uno, con prisa y mal pagada. / +$5040 · -7 moral
+RESULTADO x1 [combateDeSuelo] Una foto de su portal → Silencio. El teléfono deja de vibrar encima de la mesa. / -2,5K seguidores
+RESULTADO x1 [combateDeSuelo] Una libreta con tu nombre → No sabe quién eres, pero te sube la guardia con dos dedos. / +1 moral
+RESULTADO x1 [combateDeSuelo] «¿Y tú quién eras?» → Una mujer paciente, tres tardes por semana. Te manda notas de voz. / Cuesta $300 al mes. / -2 moral
+RESULTADO x1 [soloSumision] A las seis, en la puerta → Es el único que nunca te pregunta cómo vas. / +4 fatiga · +1 cardio
+RESULTADO x1 [soloSumision] Alguien llama a las dos de la mañana → Te da las gracias. En el taxi no se despide. / -$1500
+RESULTADO x1 [soloSumision] Dos maletas en la entrada → Un mes entero sin gimnasio y sin pelea. Es lo único que te pide. / +3 moral / Mejoras más despacio durante 3 meses.
+RESULTADO x1 [soloSumision] El cuarto de arriba → Se oyen los mismos ruidos que cuando tenías diez años. / -10 fatiga
+RESULTADO x1 [soloSumision] El escudo viejo → «Llevas las manos bajas», dice. Es lo único que dice. Tenía razón. / +1 Def. Sumision
+RESULTADO x1 [soloSumision] El mismo lado del cuadro → Dices que tienes la espalda mal. Nadie se lo cree y nadie lo dice. / Pierdes el torneo y la inscripción. Erasmo Silvano te deja un café en la taquilla, sin nota.
+RESULTADO x1 [soloSumision] El mote → No lo vuelve a decir. El resto del gimnasio, sí.
+RESULTADO x1 [soloSumision] El segundo de la lista → Firmas un papel de media página. Ya no puedes ir: tendrás que volver a ganártela. / Carlos Lara compite con tu dorsal. Le queda grande.
+RESULTADO x1 [soloSumision] El último recibo → Bailáis alrededor de una hoguera ridícula.
+RESULTADO x1 [soloSumision] Erasmo Silvano te pide dinero → Dice que lo entiende. La conversación se acaba pronto.
+RESULTADO x1 [soloSumision] Iros a vivir juntos → Silvia lo entiende, pero no le hace gracia.
+RESULTADO x1 [soloSumision] La boda → Lo dejáis para más adelante. Silvia no dice nada, y eso dice mucho.
+RESULTADO x1 [soloSumision] La matrícula → La carta acaba en un cajón. En casa dicen que te apoyan, mirando la tele. / Mejoras más deprisa durante 14 meses.
+RESULTADO x1 [soloSumision] La mitad de una casa → Firmas donde te dicen. Emilio no levanta la vista del papel.
+RESULTADO x1 [soloSumision] La mujer del coche → Dice que sí por educación. Se ve en el vídeo. / +842 seguidores
+RESULTADO x1 [soloSumision] La pregunta de la cena → Los jueves, de siete a nueve. Es de contabilidad y te gusta más de lo que vas a reconocer. / Mejoras más despacio durante 9 meses.
+RESULTADO x1 [soloSumision] La puerta abierta → Aparece en un mercadillo, a dos calles, entre un tostador y unos patines. / La policía te la devuelve con una etiqueta y un número.
+RESULTADO x1 [soloSumision] La puerta no estaba forzada → Se lo llevan delante de su madre. / -$1600 · -4 moral
+RESULTADO x1 [soloSumision] La rodilla, a dos semanas → Te la vendas cada mañana antes de que entre nadie. / Vas a llegar por debajo de lo tuyo, y un mal giro puede acabar en meses de baja.
+RESULTADO x1 [soloSumision] Llega antes que tú → Cierra la puerta con cuidado. Las toallas vuelven a subir de precio. / -2 moral · +1 disciplina
+RESULTADO x1 [soloSumision] Lo que sí puedes hacer → Ves entrenar a los demás todos los días, con un cuaderno. Empiezas a ver los golpes antes de que salgan. / +1 Juego de Guardia · -3 moral
+RESULTADO x1 [soloSumision] Nacho levanta cabeza → Habláis hasta las dos de la mañana. Llegáis tarde, pero llegáis.
+RESULTADO x1 [soloSumision] Nadie se enteró → Cada vez que ves un autobús te acuerdas. Se te pasará. / -3 moral
+RESULTADO x1 [soloSumision] No fue él → «Cualquiera no. Tú.» / -8 moral
+RESULTADO x1 [soloSumision] OFERTA DE PATROCINIO → Rechazas a RumbleGear España. Volverán a llamar otras marcas.
+RESULTADO x1 [soloSumision] Once cartas sin abrir → Felipe te da las gracias. Es lo peor que podía decirte. / -5 moral
+RESULTADO x1 [soloSumision] Otro escudo en el pecho → Desde hoy te entrena el suyo y cobras $500 al mes durante dos años. / El escudo viejo no lo tiras. Tampoco sabes dónde ponerlo.
+RESULTADO x1 [soloSumision] Te invita a su casa → Hay una foto tuya en la nevera, sujeta con un imán.
+RESULTADO x1 [soloSumision] Treinta años y una caja → «No quiero limosna.» Al día siguiente está allí a las siete, con la fiambrera. Cobra $500 al mes.
+RESULTADO x1 [soloSumision] Turista → Te abre él. Te deja sin aire tres veces y después pone agua a hervir. / «Mañana, a la misma hora». Sales sabiendo bastante más.
+RESULTADO x1 [soloSumision] Un cajón lleno de cartas → Año y medio pagando $300 al mes. Felipe no levanta la vista del suelo.
+RESULTADO x1 [soloSumision] Un cartel de pisos → Das un rodeo de media hora. Lo darás siempre. / -5 moral
+RESULTADO x1 [soloSumision] Un perro en el felpudo → Se come una zapatilla la primera noche. La izquierda. / -$300 · +6 moral
+RESULTADO x1 [soloSumision] Un tejado con goteras → Firmáis en diez minutos. Cuatro generaciones en diez minutos. / +$18.0K · -5 moral
+RESULTADO x1 [soloSumision] Ya no pregunta a qué hora vuelves → Las tardes son vuestras. En el gimnasio preguntan por ti. / -8 fatiga / Mejoras más despacio durante 4 meses.
+RESULTADO x1 [soloSumision] «Contesta tú» → A la semana inventa que la conoces. Se cansa antes que tú. / +2 moral · -144 seguidores
+RESULTADO x1 [soloSumision] «Di que estaba contigo» → Lo dices sin pestañear. Te sorprende lo fácil que es. / -2 moral · -2 disciplina
+RESULTADO x1 [universitaria] A las seis, en la puerta → Es el único que nunca te pregunta cómo vas. / +1 moral · +4 fatiga · +1 cardio · +2 disciplina
+RESULTADO x1 [universitaria] Andrea casi no te ve → Lo deja estar, por ahora. La tensión sigue ahí.
+RESULTADO x1 [universitaria] Andrea casi no te ve → Una semana sin gimnasio. Descansas, y en casa respiran.
+RESULTADO x1 [universitaria] Antonio se ha quedado sin trabajo → Llamas a tres personas. La tercera necesita a alguien el lunes.
+RESULTADO x1 [universitaria] Habitación 214 → No dice nada. Lo aprieta hasta que se le marca en la mano. / No lo cuentas en ningún sitio.
+RESULTADO x1 [universitaria] La hoja del primer día → «Mejor», dice. «Ya no es verdad.»
+RESULTADO x1 [universitaria] La mujer del coche → El bizcocho está seco. Os lo coméis entero.
+RESULTADO x1 [universitaria] La rodilla, a dos semanas → Se lo prometes al fisio. Él apunta algo y no te lo enseña. / Vas con el freno puesto: es más fácil caer pronto, y más difícil romperte.
+RESULTADO x1 [universitaria] Llaman a Blas Belmonte en pleno entrenamiento → Cuando vuelve, ya has acabado.
+RESULTADO x1 [universitaria] Lo has leído tú también → Grabas once segundos en el coche. «No es verdad». / Ahora más vale que no lo sea.
+RESULTADO x1 [universitaria] Novecientos kilómetros → Van sus padres. En el coche de vuelta nadie pone la radio. / -2 moral
+RESULTADO x1 [universitaria] Once cartas sin abrir → Santiago te da las gracias. Es lo peor que podía decirte. / -5 moral
+RESULTADO x1 [universitaria] Preguntan por ti → Cuelga sin despedirse. Le ha encantado.
+RESULTADO x1 [universitaria] Te lo cuenta su madre → Te deja en la puerta diez minutos. Luego abre.
+RESULTADO x1 [universitaria] Turista → Subes una foto con chanclas y una maleta. Se comparte muchísimo. / En los gimnasios de lucha universitaria no hace la misma gracia.
+RESULTADO x1 [universitaria] Un perro en el felpudo → Se come una zapatilla la primera noche. La izquierda. / -$300
+RESULTADO x1 [universitaria] Una Nutricionista Nueva → -$150 · -0,8 kg (pesas 74,6 kg) · +1 disciplina · Un mes comiendo al gramo. La báscula lo nota.
+RESULTADO x1 [universitaria] Una foto de su portal → Se muda en una semana, con la mitad de sus cosas. / -$390 · -2 moral
+RESULTADO x1 [universitaria] Veinte antiguos alumnos → Ninguno aguanta un asalto. Se ríen todos.
+RESULTADO x1 [universitaria] Visita al Hospital → +1 moral · +516 seguidores · +2 fatiga
+RESULTADO x1 [universitaria] «Contesta tú» → Dos líneas. Andrea te corrige una falta de ortografía.
+RESULTADO x1 [universitaria] «Di que estaba contigo» → «Tú también has necesitado que alguien callara», dice Antonio. Y no le falta razón.
+RESULTADO x10 [universitaria] Charla en un Colegio → +1 reputación · +1 carisma · +2 fatiga
+RESULTADO x11 [universitaria] OFERTA DE PATROCINIO → Contrato firmado: +$50/mes durante 18 meses
+RESULTADO x11 [universitaria] Visita al Hospital → Te mandan una foto suya con la camiseta puesta. Le llega a las rodillas.
+RESULTADO x12 [universitaria] Charla en un Colegio → Lo entienden.
+RESULTADO x12 [universitaria] Sesión de Fotos → +$150 · +3 fatiga
+RESULTADO x13 [universitaria] Sesión de Fotos → Buscarán a otro.
+RESULTADO x16 [universitaria] Semana de Fisio → Te quedas con el dinero.
+RESULTADO x2 [combateDeSuelo] Iros a vivir juntos → Marta lo entiende, pero no le hace gracia.
+RESULTADO x2 [combateDeSuelo] Marta casi no te ve → Una semana sin gimnasio. Descansas, y en casa respiran.
+RESULTADO x2 [soloSumision] Habitación 214 → Le haces firmar un recibo en una servilleta. / Te lo devuelve su padre a las tres semanas, con el recibo. El crío quería venir, pero tenía partido.
+RESULTADO x2 [soloSumision] La lista del seleccionador → Te dan un chándal dos tallas grande con el escudo cosido. / Veinte días durmiendo en litera. Vuelves sabiendo cosas que en tu gimnasio nadie te había contado.
+RESULTADO x2 [soloSumision] Lo has leído tú también → Entrenas como cualquier día. Nadie pregunta, y se nota que nadie pregunta.
+RESULTADO x2 [soloSumision] OFERTA DE PATROCINIO → Rechazas a ProGuard Equipment. Volverán a llamar otras marcas.
+RESULTADO x2 [soloSumision] Silvia casi no te ve → Una semana sin gimnasio. Descansas, y en casa respiran.
+RESULTADO x2 [soloSumision] Solo es una firma → «Ya. Lo entiendo.» No lo entiende.
+RESULTADO x2 [soloSumision] Una silla libre → El primer día te corrige los pies durante dos horas. No sabías que tenías tan mal los pies. / Al otro se lo cuentas por mensaje. Contesta con un pulgar.
+RESULTADO x2 [universitaria] Clase para los Chavales → +3 moral · +1 reputación · +3 fatiga · Veinte chavales imitándote a la vez. Sales con la moral por las nubes.
+RESULTADO x2 [universitaria] Dos maletas en la entrada → El ascensor tarda mucho. Ninguno dice nada. / -18 moral / Mejoras más despacio durante 5 meses.
+RESULTADO x2 [universitaria] El teléfono boca abajo → Se lo das desbloqueado. Tarda veinte minutos en devolvértelo. / -3 moral
+RESULTADO x2 [universitaria] El trabajo de su vida → Cajas y dos viajes. Los de siempre quedan lejos. / Desde hoy entrenas en Club de Boxeo Rincón. / -$2500 · +12 fatiga / Mejoras más despacio durante 5 meses.
+RESULTADO x2 [universitaria] La caja de galletas → Se come una delante de ti. Luego tira el resto.
+RESULTADO x2 [universitaria] Treinta años y una caja → «Qué bien, vacaciones.» Los dos miráis la taza. / -5 moral
+RESULTADO x2 [universitaria] Un banco del parque → Compartís la fiambrera. En abril encuentra algo: repartir. Conoce todas las calles.
+RESULTADO x2 [universitaria] Un coche en la cuneta → Rompes la luna con el codo. Es una mujer mayor, y pregunta por su perro.
+RESULTADO x2 [universitaria] Ya no pregunta a qué hora vuelves → «Siempre es después de la próxima.» Se va a dormir y deja la luz encendida. / -4 moral / Mejoras más deprisa durante 3 meses.
+RESULTADO x3 [combateDeSuelo] Clases Particulares → -6 fatiga · Las tardes libres te sientan bien.
+RESULTADO x3 [soloSumision] Carta de Hacienda → -$360 · Pierdes el recurso y pagas con recargo.
+RESULTADO x3 [soloSumision] Carta de Hacienda → -$550
+RESULTADO x3 [soloSumision] Un Día con la Cámara → +2,6K seguidores · +1 carisma · +3 fatiga
+RESULTADO x3 [universitaria] Iros a vivir juntos → Nueva casa. Por fin un sitio donde descansar de verdad.
+RESULTADO x3 [universitaria] Lo has leído tú también → Una maleta, un guiño y nada más. +713 seguidores antes de comer. / En el vestuario, tu taquilla tiene un cartel: «Se alquila».
+RESULTADO x3 [universitaria] Tiene tu nariz → Tarda mucho en contestar. «Pensé que no lo sabrías nunca.» / -4 moral
+RESULTADO x3 [universitaria] Una Nutricionista Nueva → -$150 · -0,8 kg (pesas 74,5 kg) · Un mes comiendo al gramo. La báscula lo nota.
+RESULTADO x3 [universitaria] Visita al Hospital → +1,6K seguidores · +2 fatiga
+RESULTADO x4 [soloSumision] Visita al Hospital → +2 moral · Te mandan una foto suya con la camiseta puesta. Le llega a las rodillas.
+RESULTADO x4 [universitaria] Boda de un Amigo → +5 moral · +4 fatiga · +0,6 kg (pesas 75,9 kg)
+RESULTADO x4 [universitaria] Semana de Fisio → -$100 · -20 fatiga
+RESULTADO x4 [universitaria] Tu Familia Viene a Verte → Te ven entrenar desde la grada y se van.
+RESULTADO x4 [universitaria] Visita al Hospital → +418 seguidores · +2 fatiga
+RESULTADO x5 [soloSumision] OFERTA DE PATROCINIO → Rechazas a Combat Energy. Volverán a llamar otras marcas.
+RESULTADO x5 [soloSumision] Tu Familia Viene a Verte → -5 fatiga
+RESULTADO x5 [universitaria] Coche Averiado → -$250 · Te lo devuelven en dos días.
+RESULTADO x5 [universitaria] Conoces a alguien → Empezáis a veros. Te ríes más que antes.
+RESULTADO x5 [universitaria] Tu Familia Viene a Verte → +1 disciplina · Te ven entrenar desde la grada y se van.
+RESULTADO x5 [universitaria] Tu Familia Viene a Verte → +6 moral · -5 fatiga
+RESULTADO x5 [universitaria] Un Día con la Cámara → +1 disciplina · Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x5 [universitaria] Un Día con la Cámara → +634 seguidores · +1 carisma · +3 fatiga
+RESULTADO x6 [universitaria] Coche Averiado → +8 fatiga · -3 moral · Una hora más de viaje cada día.
+RESULTADO x6 [universitaria] TURRÓN EN LA MESA → Agua con gas y mirada al frente · -3 moral · +1 disciplina
+RESULTADO x6 [universitaria] Un Día con la Cámara → Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x7 [universitaria] Boda de un Amigo → -5 moral · No se lo toma bien.
+RESULTADO x7 [universitaria] Clase para los Chavales → -5 fatiga · Fin de semana de sofá. El club lo entiende.
+RESULTADO x9 [universitaria] Boda de un Amigo → +4 fatiga · +0,6 kg (pesas 75,9 kg)
+RESULTADO x9 [universitaria] Clase para los Chavales → +1 reputación · +3 fatiga · Veinte chavales imitándote a la vez. Sales con la moral por las nubes.
+RESULTADO x9 [universitaria] TURRÓN EN LA MESA → Feliz Navidad · +8 moral · +0,3 kg en la báscula
+SUCESO x1 [combateDeSuelo] Alguien grabó tu coche · Se te ve de pie en el arcén, con el teléfono en la oreja. / La mujer se salvó. Eso casi nadie lo cuenta. · [Explicar lo que hiciste y por qué] [Esperar a que pase] []
+SUCESO x1 [combateDeSuelo] Archivado · La empresa está en un país que no contesta cartas. Hay un anuncio nuevo. / Esta vez vendes colchones. · [Grabar tu propio vídeo, sin guion] [Dejarlo] []
+SUCESO x1 [combateDeSuelo] Conoces a alguien · Se llama Marta. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [combateDeSuelo] Conoces a alguien · Se llama Natalia. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [combateDeSuelo] Cuatro noches en el sofá · Te duele la espalda y algo más. / Marta pasa por el salón sin encender la luz. · [Contarlo todo desde el principio] [Esperar a que se le pase] []
+SUCESO x1 [combateDeSuelo] Dos maletas en la entrada · Marta no grita. Eso es lo que da miedo. / «Llevo un año viviendo a solas contigo.» · [Pedir otra oportunidad] [Dejar que se vaya] []
+SUCESO x1 [combateDeSuelo] Duerme en un sofá · Os mandan una foto. Le han puesto un jersey. / Teresa la amplía para ver si está contento. · [Ir a verle] [Pedir una foto al mes] []
+SUCESO x1 [combateDeSuelo] El chiste · Daichi Chaiyo lleva una semana contando el mismo chiste. Hoy te toca a ti. · [Reírte] [Decirle el final antes] []
+SUCESO x1 [combateDeSuelo] El ojo morado · Se te escapa un codo y le das a Daichi Chaiyo en la cara. Se sienta en el suelo. · [Ir a por hielo] [Decir que fue sin querer] []
+SUCESO x1 [combateDeSuelo] El teléfono boca abajo · Marta ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [combateDeSuelo] El vídeo entero · Aparece el original, más largo y peor. / Todos quieren saber quién miente. Solo Ángel puede confirmarlo. · [Reconocerlo, tarde] [Echarle la culpa a Ángel] []
+SUCESO x1 [combateDeSuelo] El último recibo · Chema ha guardado todos los recibos en una caja de galletas. / El de hoy es el último. · [Quemarlos en el patio] [Guardar la caja] []
+SUCESO x1 [combateDeSuelo] Eres tú, y no eres tú · Un anuncio usa tu cara y tu voz para vender un curso que no existe. / Teresa lo ha comprado. «Es que lo decías tan convencido…» · [Llevarles a juicio] [Reírte de ello en las redes] [Devolver el dinero a los que picaron]
+SUCESO x1 [combateDeSuelo] Gotea en mitad de la sala · Open de Mano Abierta: ahí te colgaste tu primera medalla. Ahora entra agua por el techo y este año no hay torneo. / El conserje, que sigue siendo el mismo, te ha buscado el teléfono. · [Pagar el arreglo ($9000)] [Dar un seminario para recaudar] [Decirle que ahora no puedes]
+SUCESO x1 [combateDeSuelo] Iros a vivir juntos · Natalia te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [combateDeSuelo] La habitación del fondo · Ángel lleva un mes en tu casa. Hoy se ha afeitado y ha hecho la cena. / Pregunta si puede quedarse hasta el verano. · [Hasta el verano] [Buscarle un piso] []
+SUCESO x1 [combateDeSuelo] La lista del seleccionador · Tu nombre sale en la lista de la selección de combat jiu-jitsu. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. · [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+SUCESO x1 [combateDeSuelo] La puerta abierta · Vuelves de entrenar y la luz del pasillo está encendida. / Han ido a por la vitrina. Falta una pieza: Nacional de Combat Jiu-Jitsu. · [Ofrecer $1800 por ella] [Denunciarlo y esperar] [Contarlo en redes]
+SUCESO x1 [combateDeSuelo] La puerta no estaba forzada · Te han vaciado la casa. Faltan $1500, y quien entró sabía dónde estaba la llave. / Ángel tiene un primo que debe dinero. · [Denunciar al primo] [Hablarlo antes con Ángel] [Cambiar la cerradura y callarte]
+SUCESO x1 [combateDeSuelo] Novecientos kilómetros · Las tres de la mañana. Ángel llama desde una gasolinera, a novecientos kilómetros. Llevaba dos meses sin contestar a nadie. / «Ven a por mí.» · [Coger las llaves] [Mandarle un billete] [Avisar a su familia]
+SUCESO x1 [combateDeSuelo] OFERTA DE PATROCINIO · Banco Digital Neo /  / Un representante de Banco Digital Neo te espera en el hotel del evento. +$350/mes. /  / Banco online que quiere imagen joven y agresiva. /  / Letra pequeña: / Prima de $300 si acabas antes del límite. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$350/mes)] [DECLINAR] []
+SUCESO x1 [combateDeSuelo] OFERTA DE PATROCINIO · Clinica RendimientoMax /  / Un representante de Clinica RendimientoMax te espera en el hotel del evento. +$300/mes. /  / Centro de medicina deportiva. Te cubren revisiones + imagen de marca. /  / Letra pequeña: / Prima de $300 si acabas antes del límite. · [FIRMAR (+$300/mes)] [DECLINAR] []
+SUCESO x1 [combateDeSuelo] OFERTA DE PATROCINIO · IronBody Nutrition /  / Mensaje directo: 'IronBody Nutrition te ha enviado una propuesta de patrocinio. +$80/mes.' /  / Empresa de nutrición deportiva regional con buena imagen. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$80/mes)] [DECLINAR] []
+SUCESO x1 [combateDeSuelo] OFERTA DE PATROCINIO · Kraken Energy (regional) /  / Su agente de marketing te llama directamente. 'Kraken Energy (regional) quiere tu cara en su campaña. +$250/mes.' /  / Acuerdo regional. Tu cara en las latas locales. /  / Letra pequeña: / Prima de $150 por cada victoria. · [FIRMAR (+$250/mes)] [DECLINAR] []
+SUCESO x1 [combateDeSuelo] OFERTA DE PATROCINIO · ProGuard Equipment /  / Mensaje directo: 'ProGuard Equipment te ha enviado una propuesta de patrocinio. +$330/mes.' /  / Fabricante de equipos de protección. Contrato de 2 años. /  / Letra pequeña: / 2 publicaciones al mes en tus redes. · [FIRMAR (+$330/mes)] [DECLINAR] []
+SUCESO x1 [combateDeSuelo] OFERTA DE PATROCINIO · Rebel Combat /  / Mensaje directo: 'Rebel Combat te ha enviado una propuesta de patrocinio. +$300/mes.' /  / División de combate de Rebel. Imagen de marca internacional. /  / Letra pequeña: / Prima de $300 si acabas antes del límite. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$300/mes)] [DECLINAR] []
+SUCESO x1 [combateDeSuelo] OFERTA DE PATROCINIO · Rent a Car Velox /  / Su agente de marketing te llama directamente. 'Rent a Car Velox quiere tu cara en su campaña. +$170/mes.' /  / Coche de empresa a tu disposicion y su logo en el pecho. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$170/mes)] [DECLINAR] []
+SUCESO x1 [combateDeSuelo] OFERTA DE PATROCINIO · Suplementos Titan Labs /  / Tu mánager te avisa: 'Suplementos Titan Labs ha hecho una oferta formal. +$150/mes.' /  / Laboratorio con distribucion en toda la peninsula. /  / Letra pequeña: / Prima de $100 por cada victoria. / 4 publicaciones al mes en tus redes. · [FIRMAR (+$150/mes)] [DECLINAR] []
+SUCESO x1 [combateDeSuelo] Once cartas sin abrir · Chema saca una caja de zapatos de encima del armario. Hay once cartas, una por cumpleaños. / No abrió ninguna. · [Llevárselas a él] [Dejar la caja donde estaba] []
+SUCESO x1 [combateDeSuelo] Solo es una firma · Ángel necesita $12.0K y el banco le ha pedido un nombre que valga algo. / Es la tercera idea este año. Las otras dos también eran la buena. / «No tienes que poner nada. Solo firmar.» · [Firmar] [No firmar] [Prestárselo tú]
+SUCESO x1 [combateDeSuelo] TURRÓN EN LA MESA · Nochebuena en casa. Hay turrón duro, blando y del de chocolate con arroz inflado, y toda la familia mirando a ver qué haces. · [Una tableta, que es Navidad] [Ni lo pruebo] []
+SUCESO x1 [combateDeSuelo] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Chema, tu padre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Chema] [Decirle que se equivoca]
+SUCESO x1 [combateDeSuelo] Treinta años y una caja · Han cerrado donde trabajaba Teresa, tu madre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [combateDeSuelo] Tres asaltos y sin ganador · Who Is First te ofrece $5000 por una exhibición: sin jueces, sin récord y con un rapero cantando en medio. / «O peleas de verdad, por lo que diga el público». · [Hacer la exhibición] [Pelear de verdad] [Ni una cosa ni la otra]
+SUCESO x1 [combateDeSuelo] Tres meses de silencio · Duermes mejor. Tu representante, no: dos marcas han preguntado si sigues vivo. / Aurora dice que hagas lo que quieras. · [Volver a abrirlas] [Dejarlas cerradas] []
+SUCESO x1 [combateDeSuelo] Turista · Scott Watson lleva toda la vida en combat jiu-jitsu. Le preguntan por ti y dice una palabra: «Turista». / Te lo mandan catorce personas. · [Presentarte en su gimnasio] [Contestarle en público] [Imprimirlo y pegarlo en tu taquilla]
+SUCESO x1 [combateDeSuelo] Un banco del parque · Son las once de un martes. Teresa está en un banco, con la ropa de trabajar y la fiambrera cerrada. / No te ha visto. · [Sentarte a su lado] [Cambiar de acera] []
+SUCESO x1 [combateDeSuelo] Un cajón lleno de cartas · Buscas un bolígrafo en casa de Chema y encuentras un año de cartas del banco. / Debe $5400. No se lo ha dicho a nadie. · [Hacerte cargo de la deuda] [Decirle que venda la casa] []
+SUCESO x1 [combateDeSuelo] Un coche en la cuneta · Vas con Aurora y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [combateDeSuelo] Un papel doblado en cuatro · Antonio Josep Marti Segarba pelea en tres semanas y no va a poder: le faltan $1400 para las pruebas médicas. / No te lo ha pedido. Lo has visto contando billetes en el banco del vestuario. · [Pagárselas sin que se entere] [Pagárselas en persona] [No decir que lo has visto]
+SUCESO x1 [combateDeSuelo] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Teresa ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [combateDeSuelo] Un tejado con goteras · Vuestro abuelo os ha dejado la casa del pueblo, a medias. / Aurora quiere venderla ya. Tú aprendiste a andar en ese corral. · [Venderla] [Decir que no se vende] []
+SUCESO x1 [combateDeSuelo] Un vídeo de hace diez años · Sales burlándote de alguien de tu clase. Se ríe todo el mundo menos esa persona. / Ángel salía a tu lado y pregunta qué vais a decir. · [Pedir perdón sin excusas] [Decir que está manipulado] []
+SUCESO x1 [combateDeSuelo] Una carta de su abogado · Aurora no ha llamado. Ha llamado su abogado: o pagas su mitad o la vende un juez. · [Pagarle lo que pide] [Que la venda el juez] []
+SUCESO x1 [combateDeSuelo] Una foto de su portal · Aurora ha recibido doscientos mensajes por algo que dijiste tú. Tres llevan una foto de su portal. / Te lo enseña sin decir nada. · [Cerrar tus cuentas] [Contestar uno por uno] [Denunciar y buscarle otra casa]
+SUCESO x1 [combateDeSuelo] Una libreta con tu nombre · Quien cuida a Rafael te da una libreta. / En cada hoja, tu nombre y algo que hacías mal de joven. · [Leerla entera] [Ir a verle hoy mismo] []
+SUCESO x1 [combateDeSuelo] Una silla libre · Uno que fue alguien en combat jiu-jitsu abre hueco para un alumno. Cobra $1100 por cada tarde a la semana, todos los meses. / El de siempre te está esperando para cerrar, con la fregona en la mano. · [Irte con el que estuvo arriba] [Quedarte con el de siempre] [Aprender por tu cuenta]
+SUCESO x1 [combateDeSuelo] Ya no pregunta a qué hora vuelves · Marta ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [combateDeSuelo] «¿Y tú quién eras?» · Rafael te ha explicado lo mismo tres veces en diez minutos. / A la cuarta te ha preguntado tu nombre. · [Ir a verle todas las semanas] [Pagar a alguien que le cuide] []
+SUCESO x1 [soloSumision] A las seis, en la puerta · El perro no perdona un día. Ni la lluvia ni los domingos. / Rosa se tapa la cabeza con la almohada. · [Salir a correr con él] [Hacer turnos] []
+SUCESO x1 [soloSumision] Alguien llama a las dos de la mañana · Es Nacho, con una maleta y los ojos hinchados. / Le han dejado. No tiene adónde ir. · [Preparar el sofá] [Pagarle un hotel] []
+SUCESO x1 [soloSumision] Conoces a alguien · Se llama Silvia. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [soloSumision] Dos maletas en la entrada · Silvia no grita. Eso es lo que da miedo. / «Llevo un año viviendo a solas contigo.» · [Pedir otra oportunidad] [Dejar que se vaya] []
+SUCESO x1 [soloSumision] El cuarto de arriba · Emilio te ha preparado una habitación, con tus medallas del colegio. / La cama se te ha quedado corta. · [Quedarte a dormir] [Llevarte las medallas] []
+SUCESO x1 [soloSumision] El escudo viejo · Tu antiguo maestro está en la grada, en la esquina contraria. Ha venido con el que te toca en la primera ronda del próximo torneo. / Lleva la misma chaqueta que el día en que te cosió el escudo. · [Ir a saludarle] [No mirar a esa esquina] [Descoserte el nuevo]
+SUCESO x1 [soloSumision] El mismo lado del cuadro · Erasmo Silvano entrena contigo cada mañana y también se ha apuntado a Nacional sin Puntos. El sorteo os pone juntos en la primera ronda. / Él necesita la plaza más que tú, y lo sabéis los dos. · [Ir a ganarle] [No presentarte y que pase] []
+SUCESO x1 [soloSumision] El mote · Anselmo Robledo te ha puesto un mote. Ya lo usa todo el gimnasio. · [Aceptarlo] [Decir que no te gusta] []
+SUCESO x1 [soloSumision] El segundo de la lista · Solo hay una plaza para Continental sin Puntos y es tuya. El siguiente es Carlos Lara, 22 años, que no ha hecho otra cosa en su vida. / Su madre te espera a la salida. No pide nada. Solo quería verte. · [La plaza es tuya: vas tú] [Renunciar y que vaya él] []
+SUCESO x1 [soloSumision] El teléfono boca abajo · Silvia ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [soloSumision] El trabajo de su vida · A Silvia le han dado el puesto que lleva años buscando. Está a cuatro horas de aquí. / Tiene que contestar el viernes. · [Mudaros] [Pedirle que diga que no] []
+SUCESO x1 [soloSumision] El último recibo · Felipe ha guardado todos los recibos en una caja de galletas. / El de hoy es el último. · [Quemarlos en el patio] [Guardar la caja] []
+SUCESO x1 [soloSumision] Erasmo Silvano te pide dinero · Erasmo Silvano pasa por un mal momento y le cuesta decírtelo. / Necesita $1500 y promete devolvértelos en unos meses. · [Dejárselo] [Decirle que no] []
+SUCESO x1 [soloSumision] La boda · Lleváis tiempo juntos y Silvia quiere casarse. Una boda como Dios manda cuesta unos $4K. / Silvia tenía nueve años cuando sus padres se repartieron hasta los cubiertos. / En gananciales, lo que ganes desde la boda es de los dos. Con separación de bienes, cada uno tiene lo suyo, pero hay que firmarlo antes. · [Casaros en gananciales] [Más adelante] [Pedirle casaros con separación de bienes]
+SUCESO x1 [soloSumision] La lista del seleccionador · Tu nombre sale en la lista de la selección de solo sumisión. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. · [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+SUCESO x1 [soloSumision] La mitad de una casa · La familia quiere dejar la casa repartida, para no discutir luego. / Emilio vive en ella y no tiene otra. Tu mitad son $8000. · [Renunciar a tu mitad] [Pedir lo que te toca] []
+SUCESO x1 [soloSumision] La mujer del coche · Te espera a la salida con un bizcocho y el perro. / Nacho quiere grabarlo. Ella no. · [Guardar el teléfono] [Pedirle permiso para contarlo] []
+SUCESO x1 [soloSumision] La pregunta de la cena · Alguien lo pregunta con la boca llena, sin mala intención: «¿Y cuando esto se acabe, qué?» / Todo el mundo mira su plato. · [Decir que no se va a acabar] [Apuntarte a un curso] []
+SUCESO x1 [soloSumision] La puerta abierta · Vuelves de entrenar y la luz del pasillo está encendida. / Han ido a por la vitrina. Falta una pieza: Nacional sin Puntos. · [Ofrecer $800 por ella] [Denunciarlo y esperar] [Contarlo en redes]
+SUCESO x1 [soloSumision] La puerta no estaba forzada · Te han vaciado la casa. Faltan $1600, y quien entró sabía dónde estaba la llave. / Nacho tiene un primo que debe dinero. · [Denunciar al primo] [Hablarlo antes con Nacho] [Cambiar la cerradura y callarte]
+SUCESO x1 [soloSumision] Llega antes que tú · Rosa abre, barre y discute el precio de las toallas. Ha ahorrado más de lo que cobra. / Ahora también opina de cómo trabajas. · [Dejarle opinar] [Pedirle que se quede en la oficina] []
+SUCESO x1 [soloSumision] Lo has leído tú también · «Juan Prueba entrena a escondidas en Aliev Wrestling.» / Un foro. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 [soloSumision] Lo que sí puedes hacer · Te quedan 60 días sin que te dejen tocar a nadie. El gimnasio sigue sonando igual sin ti. / Hay una silla junto a la pared. Alguien le ha puesto un cojín. · [Sentarte en la silla] [Volver antes de tiempo] [Desaparecer con los tuyos]
+SUCESO x1 [soloSumision] Nacho levanta cabeza · Piso nuevo, trabajo nuevo. / «Aquella noche necesitaba hablar, no una cama.» · [Pedirle perdón] [Llevarle una planta] []
+SUCESO x1 [soloSumision] Nadie se enteró · El asunto se archiva. Emilio respira. / El dueño del coche, un hombre mayor, va ahora en autobús. · [Que Emilio le pague el arreglo] [No volver a hablar de ello] []
+SUCESO x1 [soloSumision] No fue él · Fue el del seguro de la caldera. El primo de Nacho perdió el trabajo por aquella tarde. · [Pedirles perdón y ayudarle] [Cualquiera habría pensado lo mismo] []
+SUCESO x1 [soloSumision] OFERTA DE PATROCINIO · Banco Digital Neo /  / Su agente de marketing te llama directamente. 'Banco Digital Neo quiere tu cara en su campaña. +$260/mes.' /  / Banco online que quiere imagen joven y agresiva. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. · [FIRMAR (+$260/mes)] [DECLINAR] []
+SUCESO x1 [soloSumision] OFERTA DE PATROCINIO · Clinica Capilar Renova /  / Un representante de Clinica Capilar Renova te espera en el hotel del evento. +$200/mes. /  / Injerto capilar gratis incluido en el contrato. Sin comentarios. /  / Letra pequeña: / Prima de $200 si acabas antes del límite. / 4 publicaciones al mes en tus redes. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [soloSumision] OFERTA DE PATROCINIO · Combat Energy /  / Un representante de Combat Energy te espera en el hotel del evento. +$60/mes. /  / Bebida energética regional con imagen agresiva y base de fans joven. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$60/mes)] [DECLINAR] []
+SUCESO x1 [soloSumision] OFERTA DE PATROCINIO · ProGuard Equipment /  / 'ProGuard Equipment te ha seguido durante tus últimos combates. Queremos hablar. +$200/mes.' /  / Fabricante de equipos de protección. Contrato de 2 años. /  / Letra pequeña: / Prima de $150 por cada victoria. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [soloSumision] OFERTA DE PATROCINIO · Restaurante Brasa Negra /  / 'Restaurante Brasa Negra te ha seguido durante tus últimos combates. Queremos hablar. +$60/mes.' /  / Asador que te alimenta y te paga. Buen trato. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$60/mes)] [DECLINAR] []
+SUCESO x1 [soloSumision] OFERTA DE PATROCINIO · RumbleGear España /  / Su agente de marketing te llama directamente. 'RumbleGear España quiere tu cara en su campaña. +$60/mes.' /  / Ropa técnica de calidad media. Muy seguidos en redes. · [FIRMAR (+$60/mes)] [DECLINAR] []
+SUCESO x1 [soloSumision] Once cartas sin abrir · Felipe saca una caja de zapatos de encima del armario. Hay once cartas, una por cumpleaños. / No abrió ninguna. · [Llevárselas a él] [Dejar la caja donde estaba] []
+SUCESO x1 [soloSumision] Solo es una firma · Emilio necesita $12.0K y el banco le ha pedido un nombre que valga algo. / Nunca ha llevado nada. Tampoco ha roto nada. / «No tienes que poner nada. Solo firmar.» · [Firmar] [No firmar] [Prestárselo tú]
+SUCESO x1 [soloSumision] Te invita a su casa · Anselmo Robledo quiere que cenes con los suyos el domingo. No invita a nadie. · [Ir] [Decir que tienes que descansar] []
+SUCESO x1 [soloSumision] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Felipe, tu padre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Felipe] [Decirle que se equivoca]
+SUCESO x1 [soloSumision] Treinta años y una caja · Han cerrado donde trabajaba Rosa, tu madre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [soloSumision] Turista · Caio Machado lleva toda la vida en solo sumisión. Le preguntan por ti y dice una palabra: «Turista». / Te lo mandan catorce personas. · [Presentarte en su gimnasio] [Contestarle en público] [Imprimirlo y pegarlo en tu taquilla]
+SUCESO x1 [soloSumision] Un cajón lleno de cartas · Buscas un bolígrafo en casa de Felipe y encuentras un año de cartas del banco. / Debe $5400. No se lo ha dicho a nadie. · [Hacerte cargo de la deuda] [Decirle que venda la casa] []
+SUCESO x1 [soloSumision] Un cartel de pisos · Pasas por el pueblo. Donde estaba la casa hay una valla y un cartel con piscina. / El limonero sigue en pie, por poco. · [Llevarte el limonero] [No volver a pasar por allí] []
+SUCESO x1 [soloSumision] Un coche en la cuneta · Vas con Nacho y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [soloSumision] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Rosa ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [soloSumision] Un tejado con goteras · Vuestro abuelo os ha dejado la casa del pueblo, a medias. / Emilio quiere venderla ya. Tú aprendiste a andar en ese corral. · [Venderla] [Decir que no se vende] []
+SUCESO x1 [soloSumision] Una silla libre · Uno que fue alguien en solo sumisión abre hueco para un alumno. Cobra $1100 por cada tarde a la semana, todos los meses. / El de siempre te está esperando para cerrar, con la fregona en la mano. · [Irte con el que estuvo arriba] [Quedarte con el de siempre] [Aprender por tu cuenta]
+SUCESO x1 [soloSumision] Ya no pregunta a qué hora vuelves · Silvia ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [soloSumision] «Contesta tú» · Silvia lo ha leído todo y te cree. / Pero quiere ver qué le dices a esa persona. · [Escribirle que no vuelva a hacerlo] [Bloquearla sin contestar] []
+SUCESO x1 [soloSumision] «Di que estaba contigo» · Emilio, tu hermano, dio un golpe a un coche aparcado y se fue sin dejar una nota. / El dueño tiene un testigo. Emilio se juega el trabajo y te pide que digas que esa noche estabais juntos. · [Decir que estabais juntos] [No mentir por nadie] []
+SUCESO x1 [universitaria] A las seis, en la puerta · El perro no perdona un día. Ni la lluvia ni los domingos. / Manuela se tapa la cabeza con la almohada. · [Salir a correr con él] [Hacer turnos] []
+SUCESO x1 [universitaria] Antonio se ha quedado sin trabajo · Era lo que temía. No te llama para contártelo. / Te enteras por la familia de otro. · [Buscarle algo] [Respetar su silencio] []
+SUCESO x1 [universitaria] Conoces a alguien · Se llama Andrea. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [universitaria] Conoces a alguien · Se llama Claudia. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [universitaria] Dos maletas en la entrada · Andrea no grita. Eso es lo que da miedo. / «Llevo un año viviendo a solas contigo.» · [Pedir otra oportunidad] [Dejar que se vaya] []
+SUCESO x1 [universitaria] El teléfono boca abajo · Andrea ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [universitaria] El trabajo de su vida · A Claudia le han dado el puesto que lleva años buscando. Está a cuatro horas de aquí. / Tiene que contestar el viernes. · [Mudaros] [Pedirle que diga que no] []
+SUCESO x1 [universitaria] Iros a vivir juntos · Andrea te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [universitaria] Iros a vivir juntos · Claudia te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [universitaria] La hoja del primer día · Blas Belmonte ha encontrado lo que apuntó de ti el primer día: «No aguanta dos minutos.» · [Enmarcarla] [Romperla] []
+SUCESO x1 [universitaria] La mujer del coche · Te espera a la salida con un bizcocho y el perro. / Antonio quiere grabarlo. Ella no. · [Guardar el teléfono] [Pedirle permiso para contarlo] []
+SUCESO x1 [universitaria] Llaman a Blas Belmonte en pleno entrenamiento · Es su madre. Es la cuarta vez hoy. · [Parar hasta que vuelva] [Seguir sin esperar] []
+SUCESO x1 [universitaria] Lo has leído tú también · «Juan Prueba entrena a escondidas en Arata Dojo.» / Una cuenta sin foto. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 [universitaria] Lo has leído tú también · «Juan Prueba entrena a escondidas en Brenner Performance.» / Un vídeo que ya no está. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 [universitaria] Novecientos kilómetros · Las tres de la mañana. Antonio llama desde una gasolinera, a novecientos kilómetros. Llevaba dos meses sin contestar a nadie. / «Ven a por mí.» · [Coger las llaves] [Mandarle un billete] [Avisar a su familia]
+SUCESO x1 [universitaria] OFERTA DE PATROCINIO · Bebida Isotonica AQUAFIGHT /  / Tu mánager te avisa: 'Bebida Isotonica AQUAFIGHT ha hecho una oferta formal. +$150/mes.' /  / Isotonica nacional que patrocina varios gimnasios. /  / Letra pequeña: / Prima de $100 por cada victoria. · [FIRMAR (+$150/mes)] [DECLINAR] []
+SUCESO x1 [universitaria] OFERTA DE PATROCINIO · Rebel Combat /  / 'Rebel Combat te ha seguido durante tus últimos combates. Queremos hablar. +$350/mes.' /  / División de combate de Rebel. Imagen de marca internacional. · [FIRMAR (+$350/mes)] [DECLINAR] []
+SUCESO x1 [universitaria] OFERTA DE PATROCINIO · Videojuegos RetroBox /  / Un representante de Videojuegos RetroBox te espera en el hotel del evento. +$50/mes. /  / Tienda de videojuegos con comunidad enorme en directo. /  / Letra pequeña: / Prima de $50 si acabas antes del límite. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [universitaria] Once cartas sin abrir · Santiago saca una caja de zapatos de encima del armario. Hay once cartas, una por cumpleaños. / No abrió ninguna. · [Llevárselas a él] [Dejar la caja donde estaba] []
+SUCESO x1 [universitaria] Preguntan por ti · Un periodista le pregunta a Blas Belmonte por tu punto débil. Te lo cuenta al momento. · [Decirle que se invente algo] [Decirle que no conteste] []
+SUCESO x1 [universitaria] Te lo cuenta su madre · Está mejor. Come, duerme y trabaja por las mañanas. / No quiere hablar contigo. «Te llamó a ti», dice su madre. · [Ir a verle igual] [Escribirle] []
+SUCESO x1 [universitaria] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Santiago, tu padre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Santiago] [Decirle que se equivoca]
+SUCESO x1 [universitaria] Treinta años y una caja · Han cerrado donde trabajaba Santiago, tu padre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [universitaria] Turista · Nick Feldmani lleva toda la vida en lucha universitaria. Le preguntan por ti y dice una palabra: «Turista». / Te lo mandan catorce personas. · [Presentarte en su gimnasio] [Contestarle en público] [Imprimirlo y pegarlo en tu taquilla]
+SUCESO x1 [universitaria] Un banco del parque · Son las once de un martes. Santiago está en un banco, con la ropa de trabajar y la fiambrera cerrada. / No te ha visto. · [Sentarte a su lado] [Cambiar de acera] []
+SUCESO x1 [universitaria] Un coche en la cuneta · Vas con Antonio y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [universitaria] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Manuela ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [universitaria] Una foto de su portal · Manuela ha recibido doscientos mensajes por algo que dijiste tú. Tres llevan una foto de su portal. / Te lo enseña sin decir nada. · [Cerrar tus cuentas] [Contestar uno por uno] [Denunciar y buscarle otra casa]
+SUCESO x1 [universitaria] Veinte antiguos alumnos · Entran en el gimnasio y llaman «profe» a Blas Belmonte. · [Entrenar con ellos] [Dejarles a solas] []
+SUCESO x1 [universitaria] Ya no pregunta a qué hora vuelves · Andrea ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [universitaria] «Contesta tú» · Andrea lo ha leído todo y te cree. / Pero quiere ver qué le dices a esa persona. · [Escribirle que no vuelva a hacerlo] [Bloquearla sin contestar] []
+SUCESO x1 [universitaria] «Di que estaba contigo» · Antonio, tu amigo de siempre, dio un golpe a un coche aparcado y se fue sin dejar una nota. / El dueño tiene un testigo. Antonio se juega el trabajo y te pide que digas que esa noche estabais juntos. · [Decir que estabais juntos] [No mentir por nadie] []
+SUCESO x11 [universitaria] Coche Averiado · El coche se para camino del gimnasio. El taller pide $250. · [Arreglarlo ($250)] [Ir en autobús un tiempo] []
+SUCESO x11 [universitaria] Semana de Fisio · Vas cargado. El fisio del gimnasio te ofrece una semana de masajes y recuperación por $100. · [Pagarla ($100)] [Aguantar] []
+SUCESO x13 [universitaria] Una Nutricionista Nueva · Una nutricionista que trabaja con peleadores te ofrece un plan de un mes: comidas pesadas, sin azúcar y a horas fijas. $150. · [Contratar el plan] [Sigo como voy] []
+SUCESO x14 [universitaria] TURRÓN EN LA MESA · Nochebuena en casa. Hay turrón duro, blando y del de chocolate con arroz inflado, y toda la familia mirando a ver qué haces. Tú estás a dieta. · [Un trocito, que es Navidad] [Ni lo pruebo] []
+SUCESO x18 [universitaria] Clase para los Chavales · El club del barrio te pide que des una clase a los niños el sábado. Ni un euro, pero media escuela te tiene de fondo de pantalla. · [Dar la clase] [Necesito descansar] []
+SUCESO x19 [universitaria] Tu Familia Viene a Verte · Tu familia se planta en el gimnasio para verte entrenar y llevarte a comer. · [Pasar el día con ellos] [Entrenar igual] []
+SUCESO x19 [universitaria] Un Día con la Cámara · La televisión local quiere seguirte un día entero para un reportaje: entrenamiento, comida y casa. Da visibilidad, pero es un día perdido para el gimnasio. · [Que graben] [Prefiero entrenar] []
+SUCESO x2 [combateDeSuelo] Iros a vivir juntos · Marta te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x2 [combateDeSuelo] Marta casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Marta te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x2 [soloSumision] Iros a vivir juntos · Silvia te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x2 [soloSumision] La matrícula · La carta de la universidad lleva tres días en la mesa de la cocina. Las prácticas caen a la misma hora que el entrenamiento. / Nadie saca el tema. Todos la miran al pasar. · [Matricularte] [Solo competir] [Hacerlo a distancia]
+SUCESO x2 [soloSumision] OFERTA DE PATROCINIO · BossGear International /  / Tu mánager te avisa: 'BossGear International ha hecho una oferta formal. +$280/mes.' /  / Equipación de combate de nivel medio-alto. Buena presencia en redes. · [FIRMAR (+$280/mes)] [DECLINAR] []
+SUCESO x2 [soloSumision] Otro escudo en el pecho · Una academia grande te paga $500 al mes si compites con su escudo. El que llevas te lo cosió tu maestro a mano, el primer año. / Se ve desde aquí que está torcido. · [Coserte el nuevo] [Seguir con el torcido] [Llevar los dos]
+SUCESO x2 [soloSumision] Silvia casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Silvia te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x2 [universitaria] Andrea casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Andrea te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x2 [universitaria] La caja de galletas · Blas Belmonte ha encontrado una caja de galletas en tu bolsa. · [Confesar] [Decir que no es tuya] []
+SUCESO x2 [universitaria] OFERTA DE PATROCINIO · Clinica RendimientoMax /  / Tu mánager te avisa: 'Clinica RendimientoMax ha hecho una oferta formal. +$300/mes.' /  / Centro de medicina deportiva. Te cubren revisiones + imagen de marca. /  / Letra pequeña: / Prima de $250 si acabas antes del límite. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$300/mes)] [DECLINAR] []
+SUCESO x20 [universitaria] Boda de un Amigo · Se casa uno de tus mejores amigos. Banquete, barra libre y hasta las tantas. · [Ir a la boda] [Excusarte] []
+SUCESO x22 [universitaria] Charla en un Colegio · El colegio de tu barrio te pide una charla sobre deporte y disciplina. · [Dar la charla] [No tengo tiempo] []
+SUCESO x22 [universitaria] Sesión de Fotos · Una tienda de deportes de tu ciudad quiere fotos tuyas para su escaparate y sus redes. Paga $150 por una mañana. · [Hacer las fotos (+$150)] [No me interesa] []
+SUCESO x23 [universitaria] Visita al Hospital · Un niño ingresado en el hospital de tu ciudad es fan tuyo, y su familia pregunta si podrías ir a verle. · [Ir a verle] [Mandarle una camiseta firmada] []
+SUCESO x3 [universitaria] Habitación 214 · Vas a firmar unas fotos y un crío te pregunta si duele que te cosan. A él le cosen mañana. / Llevas en la bolsa la medalla que venías de recoger de una exposición. · [Dejarlo en la mesilla] [Contarle la verdad: sí, duele] [Dejárselo hasta que salga]
+SUCESO x3 [universitaria] La rodilla, a dos semanas · Un mal apoyo en el calentamiento. No está rota, pero no dobla del todo. / Quedan 20 días para Campeonato NCAV. · [Competir igual] [Retirarte del cuadro] [Ir, y parar si duele]
+SUCESO x3 ¡MMA! ¡JAULA! [soloSumision] Lo has leído tú también · «Juan Prueba entrena a escondidas en Desert Mind MMA.» / Alguien que dice que entrena allí. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x6 [universitaria] Clases Particulares · Un empresario quiere clases de defensa personal dos tardes por semana este mes. Paga $100. · [Dar las clases (+$100)] [Descansar esas tardes] []
+SUCESO x7 [soloSumision] Carta de Hacienda · Hacienda revisa tu declaración del año pasado y te reclama $300. Tu gestor cree que un recurso tiene opciones. · [Pagar ($300)] [Recurrir] []

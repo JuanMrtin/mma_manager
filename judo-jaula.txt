@@ -1,0 +1,1057 @@
+BUZON x1 [judo] Continental EJK de Judo: No han contestado.
+BUZON x1 [judo] El comité: Tienes plaza para Los Juegos en judo. Por el continental.
+BUZON x1 [judo] El consejo de deportes: Te conceden la mención al mérito deportivo. Por acercar su deporte a la gente.
+BUZON x1 [judo] Warlen Lopez: ¿Te acuerdas de Warlen Lopez? / Vende material deportivo en su ciudad.
+BUZON x1 [sambo] Tu maestro: Este mes no le has podido pagar. Vuelves a entrenar con lo que hay.
+BUZON x1 [sambo] Warlen Lopez: He alquilado un local. Tiene goteras y es mío. Pásate cuando quieras, pero a entrenar ya no vuelvo.
+BUZON x1 ¡Clinch! [judo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Control Suelo y Def. Clinch +1.
+BUZON x1 ¡Clinch! [judo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Def. Clinch y Control Suelo +1.
+BUZON x1 ¡Clinch! [judo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Def. Clinch y Derribos +1.
+BUZON x1 ¡Clinch! [judo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Derribos y Def. Clinch +1.
+BUZON x1 ¡Clinch! [judo] Tu maestro: Se te nota lo que has trabajado: Def. Clinch +1.
+BUZON x13 [judo] Grand Slam IJK: Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+BUZON x2 [combatSambo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Control Suelo y Sprawl +1.
+BUZON x2 [sambo] Tu gimnasio: David Suarez Gonzales ha dejado los asaltos duros. Dice que quiere seguir viniendo a los cuarenta, y ya se le nota mejor.
+BUZON x2 [sambo] Tu maestro: Se te nota lo que has trabajado: Control Suelo +1.
+BUZON x21 [judo] A Sobre Limpio: Esta semana hay directo de cartas. Tienes un sobre guardado.
+BUZON x3 [judo] Grand Slam IJK: No tienen sitio en tu categoría.
+BUZON x3 [judo] Guía: Capítulo nuevo: La edad en cada deporte.
+BUZON x3 [judo] Guía: Capítulo nuevo: La retirada. Y 1 más.
+BUZON x3 ¡Clinch! [judo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Clinch y Derribos +1.
+BUZON x4 [judo] Warlen Lopez: He cogido un turno en un almacén. Medio año sin aparecer por allí, hasta que pague lo que debo.
+BUZON x4 [sambo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Sprawl y Control Suelo +1.
+BUZON x4 [sambo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Sprawl y Llaves +1.
+BUZON x4 [sambo] Tu maestro: Se te nota lo que has trabajado: Llaves +1.
+BUZON x4 ¡Derribos! [judo] Tu maestro: Se te nota lo que has trabajado: Derribos +1.
+BUZON x5 [combatSambo] Tu maestro: Se te nota lo que has trabajado: Cruzado +1.
+BUZON x5 ¡Clinch! [judo] Tu maestro: Se te nota lo que has trabajado: Clinch +1.
+BUZON x7 [sambo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Sprawl y Derribos +1.
+HITO x1 [combatSambo] Gala benéfica: Para el hospital infantil de tu ciudad.
+HITO x1 [combatSambo] Lo dejas con Lucía: 
+HITO x1 [judo] Conoces a tu hermano Emilio: 
+HITO x1 [judo] Lo dejas con Natalia: 
+HITO x1 [judo] Mención al mérito deportivo: El consejo de deportes
+HITO x1 [judo] Plata: Grand Slam IJK: Judo
+HITO x1 [judo] Plaza para Los Juegos: Judo. Por el continental
+HITO x1 [sambo] Lo dejas con Irene: 
+HITO x2 [judo] Bronce: Masters IJK: Judo
+HITO x2 [judo] Oro: Nacional de Judo: Judo
+HITO x2 [judo] Os vais a vivir juntos: Con Natalia.
+HITO x2 [sambo] Plata: Continental FIAZ de Sambo: Sambo
+HITO x4 [judo] Temporada redonda: Los 3 objetivos de 2027, cumplidos.
+LOGRO x1 [combatSambo] dep.combatSambo.fin
+LOGRO x1 [combatSambo] dep.combatSambo.podio
+LOGRO x1 [combatSambo] dep.combatSambo.primera
+LOGRO x1 [judo] dep.judo.fin
+LOGRO x1 [judo] dep.judo.nacional
+LOGRO x1 [judo] dep.judo.oro
+LOGRO x1 [judo] dep.judo.podio
+LOGRO x1 [judo] dep.judo.primera
+LOGRO x1 [judo] dep.judo.veinte
+LOGRO x1 [sambo] dep.sambo.fin
+LOGRO x1 [sambo] dep.sambo.podio
+LOGRO x1 [sambo] dep.sambo.primera
+LOGRO x2 [judo] season_perfect
+LOGRO x3 [judo] homework
+MENSAJE x1 [combatSambo] Adrian (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x1 [combatSambo] Adrian (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Antonio (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Dani el Toro (Dani el Toro): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [combatSambo] Dani el Toro (Dani el Toro): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [combatSambo] Dani el Toro (Dani el Toro): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [combatSambo] Dani el Toro (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Dani el Toro (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Dani el Toro (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Edu (El vestuario): Felicidades, crack. Los bollos, el lunes. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [combatSambo] Edu (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [combatSambo] El Chino (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [combatSambo] El Chino (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combatSambo] El Chino (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combatSambo] El Chino (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Iván (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Iván (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Iván (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Kike (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [combatSambo] Kike (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Kike (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [combatSambo] Lucas (sparring) (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [combatSambo] Lucas (sparring) (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [combatSambo] Lucas (sparring) (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x1 [combatSambo] Lucas (sparring) (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [combatSambo] Lucía (Lucía): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [combatSambo] Lucía (Lucía): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [combatSambo] Lucía (Lucía): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [combatSambo] Lucía (Lucía): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [combatSambo] Lucía (Lucía): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [combatSambo] Lucía (Lucía): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [combatSambo] Lucía (Lucía): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [combatSambo] Lucía (Lucía): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [combatSambo] Lucía (Lucía): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [combatSambo] Lucía (Lucía): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [combatSambo] Lucía (Lucía): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [combatSambo] Lucía (Lucía): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [combatSambo] Lucía (Lucía): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [combatSambo] Lucía (Lucía): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [combatSambo] Lucía (Lucía): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [combatSambo] Marcos (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Marcos (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Marcos (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Marcos (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. 
+MENSAJE x1 [combatSambo] Marcos (Marcos): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [combatSambo] Maxsuel (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Michel (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Sara (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Sara (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Théo (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Théo (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [combatSambo] Toni (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Toni (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Toni (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [combatSambo] Toni (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [combatSambo] Toni (El vestuario): ¡Felicidades, máquina! <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [combatSambo] Toni (Toni): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [combatSambo] Yoann (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [judo] +34 620 632 280 (+34 620 632 280): Los árbitros te lo han regalado todo. Todo el mundo lo sabe. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x1 [judo] +34 623 878 469 (+34 623 878 469): Eres un paquete. El próximo te pasa por encima. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x1 [judo] +34 673 672 152 (+34 673 672 152): Retírate ya, que da pena verte. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x1 [judo] Cristina (Cristina): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [judo] Cristina (Cristina): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [judo] Cristina (Cristina): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [judo] Cristina (Cristina): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [judo] Cristina (Cristina): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [judo] Dani el Toro (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [judo] Dani el Toro (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [judo] Dani el Toro (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [judo] Dani el Toro (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [judo] Dani el Toro (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. <¡Gracias a todos!>
+MENSAJE x1 [judo] Dani el Toro (El vestuario): ¡Felicidades, máquina! <¡Gracias a todos!>
+MENSAJE x1 [judo] El Chino (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [judo] El Chino (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [judo] El Chino (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x1 [judo] El Chino (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [judo] Guillermo (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [judo] Iván (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [judo] Iván (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [judo] Iván (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [judo] Iván (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [judo] Kike (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [judo] Kike (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [judo] Kike (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [judo] Kike (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [judo] Kike (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [judo] Kike (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [judo] Lucas (sparring) (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [judo] Lucas (sparring) (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. <¡Gracias a todos!>
+MENSAJE x1 [judo] Lucas (sparring) (Lucas (sparring)): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [judo] Lucas (sparring) (Lucas (sparring)): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [judo] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [judo] Mamá (Mamá): 29 ya. Parece que fue ayer cuando te apuntaste al gimnasio del barrio. Felicidades. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [judo] Mamá (Mamá): Hace 30 años que me cambiaste la vida. Felicidades, mi niño. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [judo] Mamá (Mamá): ¡31! Esta noche, tarta. Aunque estés a dieta. Un trozo pequeño. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [judo] Marcos (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [judo] Marcos (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [judo] Marcos (Marcos): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [judo] Marcos (Marcos): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [judo] Marcos (Marcos): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [judo] Michel (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [judo] Miguel (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. 
+MENSAJE x1 [judo] Natalia (Natalia): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [judo] Natalia (Natalia): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [judo] Natalia (Natalia): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [judo] Natalia (Natalia): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [judo] Natalia (Natalia): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [judo] Natalia (Natalia): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [judo] Natalia (Natalia): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [judo] Natalia (Natalia): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [judo] Natalia (Natalia): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [judo] Natalia (Natalia): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [judo] Natalia (Natalia): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [judo] Roger (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [judo] Roger (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [judo] Roger (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [judo] Sara (El vestuario): Felicidades, crack. Los bollos, el lunes. <¡Gracias a todos!>
+MENSAJE x1 [judo] Sara (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x1 [judo] Sara (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [judo] Sara (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. <¡Gracias a todos!>
+MENSAJE x1 [judo] Sergio (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [judo] Toni (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [judo] Toni (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [judo] Toni (Toni): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [judo] Toni (Toni): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [judo] Toni (Toni): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sambo] Antonio (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [sambo] Antonio (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [sambo] Dani el Toro (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [sambo] Dani el Toro (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sambo] Dani el Toro (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [sambo] Dani el Toro (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sambo] Dani el Toro (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [sambo] El Chino (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sambo] El Chino (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sambo] El Chino (El vestuario): ¡Felicidades, máquina! <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [sambo] El Chino (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [sambo] Eneas (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [sambo] Fabrice (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x1 [sambo] Irene (Irene): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [sambo] Irene (Irene): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [sambo] Irene (Irene): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [sambo] Irene (Irene): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [sambo] Irene (Irene): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [sambo] Irene (Irene): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [sambo] Irene (Irene): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [sambo] Irene (Irene): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [sambo] Irene (Irene): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [sambo] Irene (Irene): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [sambo] Iván (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sambo] Iván (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [sambo] Kike (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sambo] Kike (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sambo] Kike (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sambo] Lucas (sparring) (El vestuario): Felicidades, crack. Los bollos, el lunes. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [sambo] Lucas (sparring) (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sambo] Lucas (sparring) (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sambo] Marcos (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sambo] Marcos (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x1 [sambo] Marcos (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sambo] Maxime (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sambo] Miquel (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sambo] Nahuel (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [sambo] Noelia (Noelia): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [sambo] Noelia (Noelia): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [sambo] Noelia (Noelia): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [sambo] Noelia (Noelia): Lleva semanas ahí abajo. ¿Cuándo pensabas decírmelo? 
+MENSAJE x1 [sambo] Noelia (Noelia): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [sambo] Noelia (Noelia): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [sambo] Noelia (Noelia): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [sambo] Pau (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sambo] Pau (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. 
+MENSAJE x1 [sambo] Ruben (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sambo] Sara (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [sambo] Sara (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sambo] Sara (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sambo] Sara (Sara): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sambo] Sara (Sara): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sambo] Sara (Sara): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sambo] Toni (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [sambo] Toni (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [sambo] Toni (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sambo] Tu entrenador (Tu entrenador): ¿Tienes un rato? Quiero hablar contigo, y no por aquí. 
+MENSAJE x2 [combatSambo] Iván (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x2 [combatSambo] Iván (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x2 [combatSambo] Marcos (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x2 [combatSambo] Rafa (Rafa): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [combatSambo] Rafa (Rafa): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [combatSambo] Rafa (Rafa): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [combatSambo] Rafa (Rafa): Nos vamos de casa rural el finde. Dime que esta vez sí. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [combatSambo] Rafa (Rafa): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [combatSambo] Rafa (Rafa): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [combatSambo] Sara (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x2 [judo] +34 619 380 840 (+34 619 380 840): Siempre digo que vas a perder. Algún día acierto. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x2 [judo] +34 659 224 594 (+34 659 224 594): Siempre digo que vas a perder. Algún día acierto. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x2 [judo] +34 677 045 341 (+34 677 045 341): Cuánto postureo y qué poco competir. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x2 [judo] +34 688 831 215 (+34 688 831 215): Cuánto postureo y qué poco competir. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x2 [judo] Dani el Toro (Dani el Toro): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [judo] Dani el Toro (Dani el Toro): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [judo] Dani el Toro (Dani el Toro): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [judo] El Chino (El Chino): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [judo] Iván (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x2 [judo] Iván (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x2 [judo] Iván (Iván): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [judo] Kike (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x2 [judo] Kike (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x2 [judo] Mamá (Mamá): ¡Felicidades, hijo! 28 años. Cuídate mucho, que te conozco. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x2 [judo] Marcos (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x2 [judo] Marcos (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x2 [judo] Marcos (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x2 [judo] Marcos (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x2 [judo] Natalia (Natalia): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x2 [judo] Sara (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x2 [judo] Sara (Sara): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [judo] Sara (Sara): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [judo] Sara (Sara): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [judo] Tu entrenador (Tu entrenador): Duerme. Es lo que más te va a ayudar ahora mismo. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x2 [judo] Tu entrenador (Tu entrenador): Esta semana, poco y bueno. Lo difícil ya está hecho. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x2 [judo] Tu entrenador (Tu entrenador): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x2 [judo] Álvaro (Álvaro): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [judo] Álvaro (Álvaro): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [judo] Álvaro (Álvaro): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [judo] Álvaro (Álvaro): Nos vamos de casa rural el finde. Dime que esta vez sí. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [judo] Álvaro (Álvaro): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [judo] Álvaro (Álvaro): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [judo] Álvaro (Álvaro): ¿Quedamos mañana? Hace mil que no te veo la cara. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sambo] Dani el Toro (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x2 [sambo] Edu (Edu): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [sambo] Edu (Edu): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [sambo] Edu (Edu): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sambo] Edu (Edu): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [sambo] Edu (Edu): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sambo] Edu (Edu): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sambo] Iván (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x2 [sambo] Kike (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x2 [sambo] Lucas (sparring) (Lucas (sparring)): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [sambo] Lucas (sparring) (Lucas (sparring)): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [sambo] Mamá (Mamá): 31 ya. Parece que fue ayer cuando te apuntaste al gimnasio del barrio. Felicidades. <¡Gracias a todos!>
+MENSAJE x2 [sambo] Mamá (Mamá): ¡Felicidades, hijo! 29 años. Cuídate mucho, que te conozco. <¡Gracias a todos!>
+MENSAJE x2 [sambo] Marcos (Marcos): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [sambo] Marcos (Marcos): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [sambo] Toni (Toni): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [sambo] Toni (Toni): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [sambo] Tu entrenador (Tu entrenador): Nada de leer lo que dicen en las redes esta semana. Nada. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x3 [combatSambo] +34 663 206 189 (+34 663 206 189): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x3 [combatSambo] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x3 [combatSambo] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x3 [combatSambo] Rafa (Rafa): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [combatSambo] Rafa (Rafa): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [combatSambo] Rafa (Rafa): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x3 [combatSambo] Rafa (Rafa): ¿Quedamos mañana? Hace mil que no te veo la cara. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x3 [judo] +34 600 794 487 (+34 600 794 487): Eres un paquete. El próximo te pasa por encima. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x3 [judo] +34 640 098 994 (+34 640 098 994): Los árbitros te lo han regalado todo. Todo el mundo lo sabe. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x3 [judo] +34 644 212 527 (+34 644 212 527): Retírate ya, que da pena verte. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x3 [judo] +34 694 115 213 (+34 694 115 213): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x3 [judo] El Chino (El Chino): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x3 [judo] El Chino (El Chino): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x3 [judo] Iván (Iván): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x3 [judo] Kike (Kike): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x3 [judo] Kike (Kike): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x3 [judo] Kike (Kike): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x3 [judo] Lucas (sparring) (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x3 [judo] Papá (Familia): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x3 [judo] Papá (Familia): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x3 [judo] Papá (Familia): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. 
+MENSAJE x3 [judo] Papá (Familia): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x3 [judo] Papá (Familia): ¡Felicidades, máquina! 
+MENSAJE x3 [judo] Tomás Serrano (Tomás Serrano): Ganaste tú. El año que viene te la quito. 
+MENSAJE x3 [judo] Toni (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x3 [judo] Tu entrenador (Tu entrenador): Duerme. Es lo que más te va a ayudar ahora mismo. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x3 [judo] Tu entrenador (Tu entrenador): Esta semana, poco y bueno. Lo difícil ya está hecho. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [judo] Tu entrenador (Tu entrenador): Nada de leer lo que dicen en las redes esta semana. Nada. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [judo] Tu entrenador (Tu entrenador): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [judo] Tu entrenador (Tu entrenador): Repasamos el plan una vez más el jueves y ya no se toca. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [judo] Tu entrenador (Tu entrenador): Repasamos el plan una vez más el jueves y ya no se toca. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x3 [judo] Álvaro (Álvaro): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x3 [judo] Álvaro (Álvaro): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [judo] Álvaro (Álvaro): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [sambo] +34 617 263 309 (+34 617 263 309): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x3 [sambo] +34 618 597 812 (+34 618 597 812): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [sambo] +34 687 807 769 (+34 687 807 769): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [sambo] +34 692 941 680 (+34 692 941 680): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x3 [sambo] Edu (Edu): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x3 [sambo] Edu (Edu): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [sambo] Edu (Edu): Nos vamos de casa rural el finde. Dime que esta vez sí. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [sambo] Edu (Edu): ¿Quedamos mañana? Hace mil que no te veo la cara. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x3 [sambo] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x3 [sambo] Mamá (Mamá): Hace 30 años que me cambiaste la vida. Felicidades, mi niño. <¡Gracias a todos!>
+MENSAJE x3 [sambo] Mamá (Mamá): ¡28! Esta noche, tarta. Aunque estés a dieta. Un trozo pequeño. <¡Gracias a todos!>
+MENSAJE x3 [sambo] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x4 [combatSambo] +34 622 087 702 (+34 622 087 702): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [combatSambo] +34 624 897 531 (+34 624 897 531): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [combatSambo] +34 642 410 953 (+34 642 410 953): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [combatSambo] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x4 [combatSambo] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x4 [combatSambo] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x4 [combatSambo] Mamá (Mamá): ¿Has comido? <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x4 [combatSambo] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x4 [combatSambo] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x4 [combatSambo] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x4 [combatSambo] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x4 [judo] +34 602 489 526 (+34 602 489 526): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [judo] +34 624 936 540 (+34 624 936 540): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [judo] +34 648 135 466 (+34 648 135 466): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [judo] Iván (Iván): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x4 [judo] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x4 [judo] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x4 [judo] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x4 [judo] Mamá (Mamá): ¿Has comido? <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x4 [judo] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x4 [judo] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x4 [judo] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos? <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Es muy lejos, no os compensa.>
+MENSAJE x4 [judo] Primo Luis (Primo Luis): Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío. <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Es muy lejos, no os compensa.>
+MENSAJE x4 [judo] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más? <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x4 [sambo] +34 618 987 125 (+34 618 987 125): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [sambo] +34 621 506 531 (+34 621 506 531): Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo. <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [sambo] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x4 [sambo] Mamá (Mamá): ¿Has comido? <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x4 [sambo] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x4 [sambo] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x5 [combatSambo] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x5 [combatSambo] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x5 [judo] Primo Luis (Primo Luis): Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión. <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x5 [sambo] Primo Luis (Primo Luis): Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío. <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x5 [sambo] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más? <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x6 [combatSambo] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos? <Os pago yo el viaje y la comida.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x6 [combatSambo] Primo Luis (Primo Luis): Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío. <Venid. Invito yo, no te preocupes.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x6 [combatSambo] Primo Luis (Primo Luis): Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión. <Venid. Invito yo, no te preocupes.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x6 [combatSambo] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más? <Os pago yo el viaje y la comida.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x6 [sambo] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos? <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x6 [sambo] Primo Luis (Primo Luis): Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión. <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x7 [judo] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x7 [judo] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x8 [judo] +34 601 708 109 (+34 601 708 109): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x8 [judo] +34 610 728 030 (+34 610 728 030): Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x8 [judo] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x8 [judo] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x8 [judo] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x8 [judo] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Dale recuerdos de mi parte.><Luego te llamo.>
+MOMENTO x1 [combatSambo] Antonio Josep Marti Segarba, tu compañero de gimnasio, cuelga los guantes. El vestuario le despide.
+MOMENTO x1 [judo] +3 fatiga · Un maestro mayor te corrige el agarre con dos dedos. Cambia todo.
+MOMENTO x1 [judo] +3 moral · +3 fatiga · Un maestro mayor te corrige el agarre con dos dedos. Cambia todo.
+MOMENTO x1 [judo] +3 moral · En el vestuario han colgado una foto tuya. Está torcida.
+MOMENTO x1 [judo] -$90 · El judogi se abre por la espalda. Iba siendo hora.
+MOMENTO x1 [judo] En el vestuario han colgado una foto tuya. Está torcida.
+MOMENTO x1 [judo] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Nak muay de Bangkok.
+MOMENTO x1 [judo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador de Ontario, Nak muay de Bangkok.
+MOMENTO x1 [judo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador universitario de Iowa, Nak muay de Bangkok.
+MOMENTO x1 [judo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Nak muay de Bangkok, Judoka de Tokio.
+MOMENTO x1 [judo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Nak muay de Bangkok, Luchador mongol.
+MOMENTO x1 [judo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Nak muay de Bangkok, Luchador universitario de Iowa.
+MOMENTO x1 [sambo] Joaquín Tejada ha encontrado el vídeo de vuestro primer entrenamiento. Lo ha visto entero, dos veces.
+MOMENTO x1 [sambo] Joaquín Tejada ha pedido irse antes tres veces este mes.
+MOMENTO x1 [sambo] Joaquín Tejada ha sacado de un cajón los guantes de vuestra primera victoria.
+MOMENTO x1 ¡Clinch! [judo] +1 Def. Clinch · +3 fatiga · Un maestro mayor te corrige el agarre con dos dedos. Cambia todo.
+MOMENTO x1 ¡Clinch! [sambo] +1 Clinch · +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x2 [judo] +4 fatiga · Calientas el doble que los demás. Nadie dice nada.
+MOMENTO x2 [judo] -3 moral · +1 disciplina · Ves tu último combate sin sonido. Tres veces.
+MOMENTO x2 [judo] Michel Martos, tu compañero de gimnasio, lo deja. El vestuario le despide.
+MOMENTO x2 [sambo] -$90 · La chaqueta se abre por la espalda. Iba siendo hora.
+MOMENTO x2 [sambo] -3 moral · -1 disciplina · Ves tu último combate sin sonido. Tres veces.
+MOMENTO x2 [sambo] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Sambista kazajo.
+MOMENTO x2 [sambo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Judoka de Tokio, Luchador universitario de Iowa.
+MOMENTO x2 [sambo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador mongol, Sambista kazajo.
+MOMENTO x3 [judo] +$120 · Das una clase a una empresa. Vienen con zapatillas de correr.
+MOMENTO x3 [judo] +1 Control Suelo · +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x3 [judo] +1 cardio · +6 fatiga · Series en la pista hasta que se va la luz.
+MOMENTO x3 [judo] +1 disciplina · Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [judo] +3 fatiga · +1 disciplina · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x3 [judo] +3 fatiga · -1 disciplina · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x3 [judo] +3 fatiga · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x3 [judo] +4 fatiga · Ayudas con los pequeños. Uno te gana y lo celebra en serio.
+MOMENTO x3 [judo] +4 fatiga · Los dedos no cierran de tanto agarrar. Te atas el cinturón con los dientes.
+MOMENTO x3 [judo] +5 fatiga · Doble sesión. Cenas de pie, mirando la nevera.
+MOMENTO x3 [judo] +6 fatiga · -2 moral · Cuatro horas de furgoneta para entrenar una.
+MOMENTO x3 [judo] +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x3 [judo] +6 fatiga · Series en la pista hasta que se va la luz.
+MOMENTO x3 [judo] -$70 · Licencia federativa y seguro. Todos los años sube un poco.
+MOMENTO x3 [judo] -1 disciplina · Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [judo] -3 fatiga · Cena del equipo. Nadie habla de pesos en toda la noche.
+MOMENTO x3 [judo] -3 moral · Uno que empezó después que tú te gana en el entrenamiento.
+MOMENTO x3 [judo] -3 moral · Ves tu último combate sin sonido. Tres veces.
+MOMENTO x3 [judo] -5 fatiga · El fisio del club te hace un hueco y no te cobra.
+MOMENTO x3 [judo] -7 fatiga · Hoy solo estirar y a casa. El cuerpo lo agradece.
+MOMENTO x3 [judo] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Luchador cubano.
+MOMENTO x3 [judo] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Luchador mongol.
+MOMENTO x3 [judo] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Luchador universitario de Iowa.
+MOMENTO x3 [judo] Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [judo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Judoka de Tokio, Luchador de Ontario.
+MOMENTO x3 [judo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Judoka de Tokio, Luchador mongol.
+MOMENTO x3 [judo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador cubano, Luchador mongol.
+MOMENTO x3 [judo] Tu maestro te pone de ejemplo. Te arde la cara.
+MOMENTO x3 ¡Derribos! [judo] +1 Derribos · +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x4 [judo] +3 moral · +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x4 [sambo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador de Ontario, Sambista kazajo.
+MOMENTO x44 [judo] +47 seguidores · Un vídeo tuyo de once segundos le gusta a gente que no conoces.
+MOMENTO x5 [judo] -5 fatiga · +3 moral · El fisio del club te hace un hueco y no te cobra.
+MOMENTO x5 [judo] Sparrings nuevos en Gimnasio Local (Tu Barrio): Luchador universitario de Iowa, Luchador de Ontario.
+MOMENTO x6 [judo] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Luchador de Ontario.
+MOMENTO x60 [judo] Gia Podoshvili se va de Gimnasio Local (Tu Barrio) y llega Alexandre Williams Souto a entrenar contigo.
+MOMENTO x7 [judo] +4 moral · Tu maestro te pone de ejemplo. Te arde la cara.
+MOMENTO x9 [judo] +1 moral · -3 fatiga · Cena del equipo. Nadie habla de pesos en toda la noche.
+NOTICIA x1 [combatSambo] Abdisalam Kubanychbekov vuelve a pelear a los 36 años y firma con LGA. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [combatSambo] Absolute Championship League se lanza a Kazajistán: hará eventos allí los dos próximos años.
+NOTICIA x1 [combatSambo] Anders Eide, campeón en Mundial IFMO (muay thai amateur).
+NOTICIA x1 [combatSambo] Asadula Imangazaev, campeón en ONI Muay Thai (muay thai).
+NOTICIA x1 [combatSambo] Chuka Willison vuelve a pelear a los 36 años y firma con BKC. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [combatSambo] El cinturón de AMK Fight Nights queda vacante. Yusif Gaysimayev es el nuevo campeón.
+NOTICIA x1 [combatSambo] El cinturón de Fight Nations Tour queda vacante. Lom-Ali Eskiyev es el nuevo campeón.
+NOTICIA x1 [combatSambo] Husiyueto, campeón en Copa del Mundo UWV de Grecorromana (lucha grecorromana).
+NOTICIA x1 [combatSambo] Juan Prueba pelea en una gala benéfica para el hospital infantil. Se agotan las entradas.
+NOTICIA x1 [combatSambo] Juliano Prescendos deja AKC (American Kombat Center): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x1 [combatSambo] Kim Kyung-pyon cuelga los guantes y abre su gimnasio en Tiflis: Gimnasio Kyung-pyon.
+NOTICIA x1 [combatSambo] Luca Achterberg hará desde ahora los combates de KSV Fight Night.
+NOTICIA x1 [combatSambo] Luiz Gustavino deja Ortega Team y se va a Aliev Wrestling.
+NOTICIA x1 [combatSambo] Magomed-Emin Dadagov cuelga los guantes a los 37 años con un récord de 13-3. Se acaba una era en la división.
+NOTICIA x1 [combatSambo] Mauricio Rufino prueba en kickboxing: debuta con Título Continental ISKB.
+NOTICIA x1 [combatSambo] ONI Championship asalta a Absolute Championship League: se lleva a Bogdan Plotnilov, Ali Abdoullov, Sidney Outland y 2 más.
+NOTICIA x1 [combatSambo] Pro Fighters Championship se lanza a Canadá: hará eventos allí los dos próximos años.
+NOTICIA x1 [combatSambo] Rizen FF se lanza a Indonesia: hará eventos allí los dos próximos años.
+NOTICIA x1 [judo] Abdul-Kareem Al-Salhi prueba en boxeo: debuta con Riyad Fight Season.
+NOTICIA x1 [judo] Ali Abdoullov cuelga los guantes y abre su gimnasio en Phoenix: Gimnasio Abdoullov.
+NOTICIA x1 [judo] Andrew Rogers, campeón en Bare Knuckle Fight Kings (boxeo sin guantes).
+NOTICIA x1 [judo] Aslamjon Ortian, campeón en ONI Kickboxing (kickboxing).
+NOTICIA x1 [judo] Juan Prueba cierra acuerdo con ZONA Fight Club.
+NOTICIA x1 [judo] Juan Prueba estará en Los Juegos de 2028 en judo.
+NOTICIA x1 [judo] Juan Prueba recibe un reconocimiento: Mención al mérito deportivo. Por acercar su deporte a la gente.
+NOTICIA x1 [judo] Juan Prueba, oro en Grand Prix IJK (judo).
+NOTICIA x1 [judo] Juan Prueba, plata en Grand Slam IJK (judo).
+NOTICIA x1 [judo] Justin Gaetzen cuelga los guantes y abre su gimnasio en Dallas: Gimnasio Gaetzen.
+NOTICIA x1 [judo] KSV Fight Night recorta gastos: le faltan nombres arriba.
+NOTICIA x1 [judo] KSV Fight Night recorta gastos: se quedó sin tele.
+NOTICIA x1 [judo] KSV Fight Night se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x1 [judo] KSV Fight Night vuelve a la televisión.
+NOTICIA x1 [judo] Khumoyun Ibragirov cuelga los guantes y abre su gimnasio en Bangkok: Gimnasio Ibragirov.
+NOTICIA x1 [judo] Kimihiro Ende cuelga los guantes y abre su gimnasio en Seúl: Gimnasio Ende.
+NOTICIA x1 [judo] La agencia EuroFight Agency contacta a Juan Prueba.
+NOTICIA x1 [judo] Leandro Luján deja los banquillos a los 65 años. Se va de APEX FIGHT LAB (Las Vegas).
+NOTICIA x1 [judo] Luuk van Nieuwameronen, campeón en ONI Grappling (grappling).
+NOTICIA x1 [judo] Michael Duforte cuelga los guantes y abre su gimnasio en Seattle: Gimnasio Duforte.
+NOTICIA x1 [judo] Mikuru Asakawa deja Mendes Jiu-Jitsu y se va a Atlantic Elite Team (Florida).
+NOTICIA x1 [judo] ONI Championship recorta gastos: creció más de la cuenta.
+NOTICIA x1 [judo] ONI Championship recorta gastos: tuvo que devolver las entradas de una noche grande.
+NOTICIA x1 [judo] Pro Fighters Championship asalta a KSV Fight Night: se lleva a Chris Padrón, Robin Moosmason, Si Won Parkin y 1 más.
+NOTICIA x1 [judo] Rizen FF se lanza a Tailandia: hará eventos allí los dos próximos años.
+NOTICIA x1 [judo] Said-Khusein Akhyadayev cuelga los guantes a los 37 años con un récord de 18-10. Se acaba una era en la división.
+NOTICIA x1 [judo] Tae Ho Jino vuelve a pelear a los 40 años y firma con CBC. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [judo] Thiago Limas vuelve a pelear a los 38 años y firma con SHB. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [judo] Usman Nurmalov deja Atlantic Elite Team (Florida) y se va a APEX FIGHT LAB (Las Vegas).
+NOTICIA x1 [judo] 🃏 Los jueces podrán puntuar desde casa por videollamada a partir del mes que viene. (Feliz 1 de abril)
+NOTICIA x1 [sambo] Abdulgadzhi Gazalilov cuelga los guantes y abre su gimnasio en Belo Horizonte: Gimnasio Gazalilov.
+NOTICIA x1 [sambo] Akhmed Alilov vuelve a pelear a los 38 años y firma con BCF. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [sambo] Blayne Richardson cuelga los guantes y abre su gimnasio en Detroit: Gimnasio Richardson.
+NOTICIA x1 [sambo] Brian Hooij cuelga los guantes y abre su gimnasio en Alicante: Gimnasio Hooij.
+NOTICIA x1 [sambo] Juan Prueba cierra acuerdo con Kraken Energy (regional).
+NOTICIA x1 [sambo] Juan Prueba no va a Memorial Kharlamov. La rodilla no le deja competir.
+NOTICIA x1 [sambo] Juan Prueba no va a Nacional de Sambo. El torneo no espera.
+NOTICIA x1 [sambo] Julio Cesar La Crute, campeón en Final de la Copa World Boxeo (boxeo amateur).
+NOTICIA x1 [sambo] Mykola Kazachynskyini vuelve a pelear a los 25 años y firma con M2. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [sambo] Nandin-Erdene Mungunbat vuelve a pelear a los 40 años y firma con CBC. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [sambo] ONI Championship se lanza a Filipinas: hará eventos allí los dos próximos años.
+NOTICIA x1 [sambo] ONI Championship y Absolute Championship League se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [sambo] Pro Fighters Championship se lanza a Colombia: hará eventos allí los dos próximos años.
+NOTICIA x1 [sambo] Salahdine Parnassi deja APEX FIGHT LAB (Las Vegas): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x1 ¡JAULA! [judo] Avliyohon Hamiane vuelve a pelear a los 38 años y firma con AFL. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 ¡JAULA! [sambo] Paulo Cezari (10-2) se gana la UFA en la Contender: gana a Baiel Talavera uulu por DEC en el 3.
+NOTICIA x1 ¡MMA! ¡JAULA! [judo] Ilia Topurava deja Lemaire Boxe & MMA y se va a APEX FIGHT LAB (Las Vegas).
+NOTICIA x1 ¡MMA! ¡JAULA! [judo] Mikuru Asakawa deja Atlantic Elite Team (Florida) y se va a Desert Mind MMA (Albuquerque).
+NOTICIA x1 ¡jaula! ¡JAULA! [combatSambo] İsmail Şen deja lucha libre olímpica y debuta en la jaula: BKC.
+NOTICIA x1 ¡jaula! ¡JAULA! [judo] MarQuel Mendes pelea en la jaula de UFA y ahora también en UFA BJJ.
+NOTICIA x1 ¡jaula! ¡JAULA! [judo] Silvestre Sandigon pelea en la jaula de ONI y ahora también en ONI Kickboxing.
+NOTICIA x1 ¡jaula! ¡JAULA! [sambo] Andrei Kornilov deja sambo y debuta en la jaula: CFF.
+NOTICIA x1 ¡jaula! ¡JAULA! [sambo] Jalin Turnley pelea en la jaula de ONI y ahora también en ONI Muay Thai.
+NOTICIA x10 [judo] Damir Bondarenko, campeón en Copa del Mundo FIAZ de Combat Sambo (combat sambo).
+NOTICIA x10 [judo] Surat Garaykov, campeón en Copa del Mundo WAKU (full contact).
+NOTICIA x10 ¡JAULA! [judo] Jarrod St. Jeanne (9-0) se gana la UFA en la Contender: gana a Adam Livington por KO en el 2.
+NOTICIA x11 [judo] Isaac Parker, campeón en Mundial sin Puntos (solo sumisión).
+NOTICIA x11 [judo] Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos.
+NOTICIA x12 [judo] Goran Lebedev, campeón en Copa del Mundo de Sanda (sanda).
+NOTICIA x12 ¡JAULA! [judo] Michael Paganelli (14-3) se gana la UFA en la Contender: gana a Paulo Cezari por DEC en el 3.
+NOTICIA x14 [judo] La agencia Norte Fight Management contacta a Juan Prueba.
+NOTICIA x15 [judo] Todos hablan de Rashid Jaber: 23 años, 0-0 y un techo que asusta. Apunta el nombre.
+NOTICIA x17 [judo] Micael Galvan, campeón en Invitacional del Millón (grappling).
+NOTICIA x17 ¡JAULA! [judo] Nick Rodrigues, campeón en UFA BJJ (grappling).
+NOTICIA x2 [combatSambo] Akbar Abdullov cambia de representante: deja Apex Sports Group por Amir "Golden Boy" Hassan.
+NOTICIA x2 [combatSambo] Mikuru Asakawa deja Mendes Jiu-Jitsu: dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x2 [judo] Dmitry Menshirov, campeón en GLORYA Kickboxing (kickboxing).
+NOTICIA x2 [judo] El cinturón de ONI Championship queda vacante. Tang Kaifeng es el nuevo campeón.
+NOTICIA x2 [judo] Juan Prueba, bronce en Masters IJK (judo).
+NOTICIA x2 [judo] Murad Aliev deja los banquillos a los 63 años. Se va de Aliev Wrestling.
+NOTICIA x2 [judo] ONI Championship cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x2 [judo] ONI Championship se lanza a Indonesia: hará eventos allí los dos próximos años.
+NOTICIA x2 [judo] Pro Fighters Championship se lanza a Argentina: hará eventos allí los dos próximos años.
+NOTICIA x2 [judo] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril)
+NOTICIA x2 [judo] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente)
+NOTICIA x2 [judo] 🃏 La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Inocente, inocente)
+NOTICIA x2 [judo] 🏅 LOGRO: 🎯 Temporada Redonda — Cumple los tres objetivos de un año.
+NOTICIA x2 [sambo] Alexandr Shabalin cambia de representante: deja Iron Mind Agency por Apex Fight Group.
+NOTICIA x2 [sambo] Arian Saliev, campeón en Grand Slam WTK (taekwondo).
+NOTICIA x2 [sambo] Cage Warlords y AMK Fight Nights se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x2 [sambo] El cinturón de M-2 Global queda vacante. Maheshate Hayrat es el nuevo campeón.
+NOTICIA x2 [sambo] Juan Prueba, plata en Continental FIAZ de Sambo (sambo).
+NOTICIA x2 [sambo] Kane Johnson, campeón en Mundial CJK (combat jiu-jitsu).
+NOTICIA x2 [sambo] ONI Championship recorta gastos: le faltan nombres arriba.
+NOTICIA x2 [sambo] Pro Fighters Championship y Rizen FF se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x2 [sambo] Rizen FF recorta gastos: tuvo que devolver las entradas de una noche grande.
+NOTICIA x2 [sambo] Réjean Dunmore deja los banquillos a los 65 años. Se va de Northstar Gym (Montreal).
+NOTICIA x2 [sambo] Yuna Okabe hará desde ahora los combates de ONI Championship.
+NOTICIA x2 [sambo] 🃏 El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Feliz 1 de abril)
+NOTICIA x2 [sambo] 🃏 Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más. (Inocente, inocente)
+NOTICIA x2 ¡Lona! [judo] Pepe Ramos, campeón en Cinturón de la Lona (boxeo).
+NOTICIA x2 ¡MMA! ¡JAULA! [sambo] Hexa MMA abre la cartera: ficha a Tokitaka Nakanisani, Chikaya Suzukawa, Nico Echeverrye y 3 más.
+NOTICIA x2 ¡MMA! ¡JAULA! [sambo] Un fondo de inversión compra Hexa MMA: bolsas dobles y fichajes de nombre.
+NOTICIA x3 [combatSambo] Chico Kwan, campeón en Mundial ISKB (kickboxing).
+NOTICIA x3 [judo] Asadkhuja Muydinkhuliev, campeón en Mundial World Boxeo (boxeo amateur).
+NOTICIA x3 [judo] El cinturón de DEPTH FC queda vacante. Chihaya Ishizukida es el nuevo campeón.
+NOTICIA x3 [judo] El cinturón de Way of Warlords FC queda vacante. Lluís Castillo es el nuevo campeón.
+NOTICIA x3 [judo] El contrato de Juan Prueba con Restaurante Brasa Negra ha expirado.
+NOTICIA x3 [judo] La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+NOTICIA x3 [judo] Michael Duforte no se va del todo: abre Duforte Fight Agency y ya busca a quién representar.
+NOTICIA x3 [judo] Ultimate Fighting Association recorta gastos: creció más de la cuenta.
+NOTICIA x3 [judo] Ultimate Fighting Association se lanza a México: hará eventos allí los dos próximos años.
+NOTICIA x3 [judo] 🃏 El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Inocente, inocente)
+NOTICIA x3 [judo] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril)
+NOTICIA x3 [judo] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente)
+NOTICIA x3 [judo] 🃏 La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Feliz 1 de abril)
+NOTICIA x3 [judo] 🃏 Los jueces podrán puntuar desde casa por videollamada a partir del mes que viene. (Inocente, inocente)
+NOTICIA x3 [judo] 🃏 Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más. (Feliz 1 de abril)
+NOTICIA x3 [judo] 🎂 Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz.
+NOTICIA x3 [judo] 🏅 LOGRO: 📓 Buen Alumno — Haz los deberes de cinco peleas.
+NOTICIA x3 [sambo] Alfie Davison prueba en boxeo sin guantes: debuta con Bare Knuckle Fight Kings.
+NOTICIA x3 [sambo] Juan Prueba competirá en Memorial Kharlamov: sambo.
+NOTICIA x3 [sambo] Noah Richardson, campeón en Mundial WBKB sin Guantes (boxeo sin guantes).
+NOTICIA x3 [sambo] Rizen FF cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x3 ¡jaula! ¡JAULA! [judo] Ethan Brockway pelea en la jaula de ONI y ahora también en ONI Grappling.
+NOTICIA x4 [judo] Eray Samadi, campeón en Copa del Mundo WKV (karate).
+NOTICIA x4 [judo] Juan Prueba cierra 2027 con todos sus objetivos cumplidos.
+NOTICIA x4 [judo] Juan Prueba competirá en Grand Slam IJK: judo.
+NOTICIA x4 [judo] Pro Fighters Championship recorta gastos: no llena.
+NOTICIA x4 [judo] Turpal Bisultarov, campeón en Copa del Mundo UWV de Grecorromana (lucha grecorromana).
+NOTICIA x4 [judo] Zhandos Beisenbaev, campeón en Copa del Mundo FIAZ de Sambo (sambo).
+NOTICIA x43 [judo] Marcelo Medeiras cuelga los guantes a los 42 años con un récord de 11-2. Se acaba una era en la división.
+NOTICIA x5 [judo] Bruno Nascimento, campeón en EBJ Invitational (solo sumisión).
+NOTICIA x5 [judo] Carter Starodub, campeón en Campeonato NCAV (lucha universitaria).
+NOTICIA x5 [judo] Juan Prueba cierra acuerdo con Restaurante Brasa Negra.
+NOTICIA x5 [judo] Mikuru Asakawa prueba en boxeo: debuta con Riyad Fight Season.
+NOTICIA x5 [sambo] Usman Nurmalov deja Atlantic Elite Team (Florida): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x5 ¡jaula! ¡JAULA! [judo] Akbar Abdullov pelea en la jaula de UFA y ahora también en UFA BJJ.
+NOTICIA x55 [judo] El cinturón de Fight Nations Tour queda vacante. Francisco Albano Barrios es el nuevo campeón.
+NOTICIA x6 [judo] Matheus Ding, campeón en ONI Grappling (grappling).
+NOTICIA x6 [judo] Teofimo Lopes, campeón en Organización Internacional IBQ (boxeo).
+NOTICIA x6 ¡jaula! ¡JAULA! [judo] Salahdine Parnassi pelea en la jaula de UFA y ahora también en Zufa Boxing.
+NOTICIA x7 [judo] Sam Rogers, campeón en Mundial WBK de Muay Thai (muay thai).
+NOTICIA x7 ¡JAULA! [judo] Si Won Parkin (14-2) se gana la UFA en la Contender: gana a Miguel Navarros por SUB en el 1.
+NOTICIA x8 [judo] Cage Warlords recorta gastos: le faltan nombres arriba.
+NOTICIA x8 [judo] Katarina Achterberg hará desde ahora los combates de Cage Warlords.
+NOTICIA x8 [judo] Takeshi Takenaka, campeón en Masters IJK (judo).
+NOTICIA x9 [judo] Hiroki Endo, campeón en World Lethwei Kings (lethwei).
+OBJETIVO x1 [judo] defensas
+OBJETIVO x10 [judo] seguidores
+OBJETIVO x17 [judo] victorias
+OBJETIVO x4 [judo] finalizaciones
+OBJETIVO x5 [judo] peleas
+OBJETIVO x8 [judo] ascenso
+OBJETIVO x9 [judo] top
+PRENSA x1 [combatSambo] EN CASA · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x1 [combatSambo] FUERA DE FOCO · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [combatSambo] FUERA DE FOCO · Juan Prueba pelea en una gala benéfica para el hospital infantil. Se agotan las entradas. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [judo] ACTUALIDAD · Juan Prueba cierra 2028 con 1 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [judo] ACTUALIDAD · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [judo] AL MINUTO · Juan Prueba recibe un reconocimiento: Mención al mérito deportivo. Por acercar su deporte a la gente. ·  · Seguiremos informando. · []
+PRENSA x1 [judo] AL MINUTO · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [judo] CAMPEONATO · Juan Prueba, bronce en Mundial IJK de Judo (judo). ·  · En su categoría ya saben a quién hay que ganar. · []
+PRENSA x1 [judo] CAMPEONATO · Juan Prueba, oro en Grand Prix IJK (judo). ·  · En su categoría ya saben a quién hay que ganar. · []
+PRENSA x1 [judo] CAMPEONATO · Juan Prueba, plata en Grand Slam IJK (judo). ·  · En su categoría ya saben a quién hay que ganar. · []
+PRENSA x1 [judo] EN BREVE · Juan Prueba cierra 2027 con todos sus objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [judo] EN BREVE · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [judo] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [judo] EN CASA · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [judo] FUERA DE FOCO · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Un buen día también es noticia. · []
+PRENSA x1 [judo] FUERA DE FOCO · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente) ·  · Un buen día también es noticia. · []
+PRENSA x1 [judo] NEGOCIOS · Juan Prueba cierra acuerdo con ZONA Fight Club. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [judo] PATROCINIOS · Juan Prueba cierra acuerdo con Restaurante Brasa Negra. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [judo] PODIO · Juan Prueba, bronce en Masters IJK (judo). ·  · Las medallas marcan las carreras, y esta se va a recordar. · []
+PRENSA x1 [judo] ÚLTIMA HORA · Juan Prueba estará en Los Juegos de 2028 en judo. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [judo] ÚLTIMA HORA · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [sambo] ACTUALIDAD · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [sambo] CAMPEONATO · Juan Prueba no va a Memorial Kharlamov. La rodilla no le deja competir. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x1 [sambo] CAMPEONATO · Juan Prueba no va a Nacional de Sambo. El torneo no espera. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x1 [sambo] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x1 [sambo] FICHAJE · El contrato de Juan Prueba con Cadena Hotelera Nordic ha expirado. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [sambo] NEGOCIOS · Juan Prueba cierra acuerdo con Cadena Hotelera Nordic. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [sambo] PATROCINIOS · Juan Prueba cierra acuerdo con Kraken Energy (regional). ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [sambo] ÚLTIMA HORA · Juan Prueba cierra 2030 con todos sus objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x2 [combatSambo] FUERA DE FOCO · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x2 [judo] AL MINUTO · Juan Prueba cierra 2030 con todos sus objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x2 [judo] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x2 [judo] FICHAJE · El contrato de Juan Prueba con Restaurante Brasa Negra ha expirado. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x2 [judo] FUERA DE FOCO · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Un buen día también es noticia. · []
+PRENSA x2 [sambo] CAMPEONATO · Juan Prueba competirá en Memorial Kharlamov: sambo. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x2 [sambo] PODIO · Juan Prueba, plata en Continental FIAZ de Sambo (sambo). ·  · En su categoría ya saben a quién hay que ganar. · []
+PRENSA x21 [judo] AL MINUTO · La agencia Norte Fight Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x23 [judo] ACTUALIDAD · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x23 [judo] ÚLTIMA HORA · La agencia Norte Fight Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x24 [judo] AL MINUTO · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x25 [judo] ACTUALIDAD · La agencia Norte Fight Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x25 [judo] EN BREVE · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x27 [judo] EN BREVE · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x27 [judo] ÚLTIMA HORA · La agencia Norte Fight Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [judo] ACTUALIDAD · Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [judo] AL MINUTO · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x3 [judo] EMPRESA · Juan Prueba cierra acuerdo con Rhino Sports. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x3 [judo] EN BREVE · Juan Prueba cierra 2029 con 2 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [judo] EN BREVE · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [judo] EN CASA · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x3 [judo] ÚLTIMA HORA · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [sambo] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Un buen día también es noticia. · []
+PRENSA x4 [judo] AL MINUTO · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x4 [judo] CAMPEONATO · Juan Prueba competirá en Grand Slam IJK: judo. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x4 [judo] INSCRITOS · Juan Prueba competirá en Grand Slam IJK: judo. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x4 [judo] ÚLTIMA HORA · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x4 [sambo] EN BREVE · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x4 [sambo] INSCRITOS · Juan Prueba competirá en Memorial Kharlamov: sambo. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x4 [sambo] ÚLTIMA HORA · Juan Prueba cierra 2027 con 2 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x5 [judo] ÚLTIMA HORA · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x5 [sambo] ACTUALIDAD · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x5 [sambo] EN CASA · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Un buen día también es noticia. · []
+PRENSA x5 [sambo] FUERA DE FOCO · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x6 [judo] AL MINUTO · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+RED x1 ¡MMA! ¡JAULA! [combatSambo] Doberdan MMA: Juan Prueba pelea en una gala benéfica para el hospital infantil. Se agotan las entradas.
+RED x1 ¡MMA! ¡JAULA! [judo] Doberdan MMA: Juan Prueba cierra acuerdo con ZONA Fight Club.
+RED x1 ¡MMA! ¡JAULA! [judo] Doberdan MMA: Juan Prueba estará en Los Juegos de 2028 en judo.
+RED x1 ¡MMA! ¡JAULA! [judo] Doberdan MMA: Juan Prueba recibe un reconocimiento: Mención al mérito deportivo. Por acercar su deporte a la gente.
+RED x1 ¡MMA! ¡JAULA! [judo] Doberdan MMA: Juan Prueba, oro en Grand Prix IJK (judo).
+RED x1 ¡MMA! ¡JAULA! [judo] Doberdan MMA: Juan Prueba, plata en Grand Slam IJK (judo).
+RED x1 ¡MMA! ¡JAULA! [sambo] Doberdan MMA: Juan Prueba cierra acuerdo con Kraken Energy (regional).
+RED x1 ¡MMA! ¡JAULA! [sambo] Doberdan MMA: Juan Prueba no va a Memorial Kharlamov. La rodilla no le deja competir.
+RED x1 ¡MMA! ¡JAULA! [sambo] Doberdan MMA: Juan Prueba no va a Nacional de Sambo. El torneo no espera.
+RED x10 ¡MMA! ¡JAULA! [judo] MMA Sin Límites: Juan Prueba: 4-1 en judo.
+RED x11 [judo] Alexandre Zurawski: Número 14 y subiendo. Yo a Juan Prueba ya lo seguía antes.
+RED x11 ¡MMA! ¡JAULA! [judo] Doberdan MMA: Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos.
+RED x12 [judo] Alexandre Zurawski: ¿Alguien sabe cuándo vuelve a competir Juan Prueba? Se le echa de menos.
+RED x14 [sambo] Alexandre Zurawski: Mi hija se ha apuntado a sambo por Juan Prueba. Yo solo pago la cuota.
+RED x15 ¡MMA! ¡JAULA! [combatSambo] MMA Sin Límites: Juan Prueba: 1-1 en combat sambo.
+RED x15 ¡MMA! ¡JAULA! [judo] Doberdan MMA: 🎂 Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz.
+RED x182 ¡MMA! ¡JAULA! [judo] Doberdan MMA: La agencia Norte Fight Management contacta a Juan Prueba.
+RED x2 ¡MMA! ¡JAULA! [judo] Doberdan MMA: Juan Prueba, bronce en Masters IJK (judo).
+RED x2 ¡MMA! ¡JAULA! [judo] Doberdan MMA: 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril)
+RED x2 ¡MMA! ¡JAULA! [sambo] Doberdan MMA: Juan Prueba, plata en Continental FIAZ de Sambo (sambo).
+RED x2 ¡MMA! ¡JAULA! [sambo] MMA Sin Límites: Juan Prueba es ahora mismo el número 15 de su peso en sambo.
+RED x22 [judo] Alexandre Zurawski: Mi hija se ha apuntado a judo por Juan Prueba. Yo solo pago la cuota.
+RED x26 [combatSambo] Alexandre Zurawski: Mi hija se ha apuntado a combat sambo por Juan Prueba. Yo solo pago la cuota.
+RED x3 ¡MMA! ¡JAULA! [judo] Doberdan MMA: El contrato de Juan Prueba con Restaurante Brasa Negra ha expirado.
+RED x3 ¡MMA! ¡JAULA! [judo] Doberdan MMA: 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril)
+RED x3 ¡MMA! ¡JAULA! [judo] Doberdan MMA: 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente)
+RED x3 ¡MMA! ¡JAULA! [judo] MMA Sin Límites: 3 victorias seguidas para Juan Prueba. Pocos llevan una racha así ahora mismo en su peso.
+RED x32 ¡MMA! ¡JAULA! [judo] Doberdan MMA: La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+RED x4 ¡MMA! ¡JAULA! [judo] Doberdan MMA: Juan Prueba cierra 2027 con todos sus objetivos cumplidos.
+RED x41 [judo] Alexandre Zurawski: Llevo tiempo siguiendo a Juan Prueba y cada vez está mejor. Acordaos de este nombre.
+RED x44 [judo] Cristian: ¿Hasta dónde llega Juan Prueba en Nacional de Judo? Depende del cuadro, y el cuadro no lo elige nadie.
+RED x44 [judo] El_doberdan: Repasamos Nacional de Judo peso por peso. De Juan Prueba hablamos veinte minutos. Nos pasamos quince.
+RED x44 ¡MMA! ¡JAULA! [judo] Gonzalo Campos MMA: Mañana publico la entrevista con Juan Prueba. Habla de Nacional de Judo y no se deja nada dentro.
+RED x47 [judo] Alexandre Zurawski: Este año voy a ver a Juan Prueba en Nacional de Judo. Ya tengo el billete.
+RED x49 [judo] Alexandre Zurawski: Juan Prueba en Nacional de Judo. Lo tengo apuntado en la nevera.
+RED x5 ¡MMA! ¡JAULA! [judo] Doberdan MMA: Juan Prueba cierra acuerdo con Restaurante Brasa Negra.
+RED x5 ¡MMA! ¡JAULA! [judo] MMA Sin Límites: Juan Prueba es ahora mismo el número 13 de su peso en judo.
+RED x51 [judo] Alexandre Zurawski: Me he cruzado con Juan Prueba en el súper. Llevaba tres kilos de pollo y nada más.
+RED x6 ¡MMA! ¡JAULA! [judo] Doberdan MMA: 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente)
+RED x6 ¡MMA! ¡JAULA! [sambo] Doberdan MMA: Juan Prueba competirá en Memorial Kharlamov: sambo.
+RED x69 [judo] El_doberdan: Pregunta de un oyente: ¿cuánto entrena Juan Prueba al día? Se lo preguntamos. Se rio.
+RED x7 ¡MMA! ¡JAULA! [sambo] MMA Sin Límites: Juan Prueba: 2-2 en sambo.
+RED x8 ¡MMA! ¡JAULA! [judo] Doberdan MMA: Juan Prueba competirá en Grand Slam IJK: judo.
+RED x9 ¡MMA! ¡JAULA! [judo] Doberdan MMA: La agencia EuroFight Agency contacta a Juan Prueba.
+RESULTADO x1 [combatSambo] A las seis, en la puerta → Es el único que nunca te pregunta cómo vas. / +5 moral · +4 fatiga · +1 cardio
+RESULTADO x1 [combatSambo] El negocio de Nacho funciona → Recuperas lo que pusiste y ni un céntimo más. Nacho tarda en poder hablar. / +$4000
+RESULTADO x1 [combatSambo] El reto de Fabricio Farias → Le tocas dos. A la tercera te barre. Limpias tú.
+RESULTADO x1 [combatSambo] El último recibo → Bailáis alrededor de una hoguera ridícula.
+RESULTADO x1 [combatSambo] Ha salido adelante sin ti → El dinero llega. La llamada para dar las gracias, no. / -$1500
+RESULTADO x1 [combatSambo] Iros a vivir juntos → Lucía lo entiende, pero no le hace gracia.
+RESULTADO x1 [combatSambo] La habitación del fondo → Arregla la persiana, el grifo y una puerta que no estaba rota. / +2 moral / Mejoras más despacio durante 5 meses.
+RESULTADO x1 [combatSambo] La mitad de una casa → Es lo justo. Lo dice el notario, lo dice la ley, y no lo dice nadie más. / +$8000 · -4 moral
+RESULTADO x1 [combatSambo] La música → «No sabes lo que te pierdes», dice.
+RESULTADO x1 [combatSambo] Lo has leído tú también → Entrenas como cualquier día. Nadie pregunta, y se nota que nadie pregunta.
+RESULTADO x1 [combatSambo] Lucía casi no te ve → Lo deja estar, por ahora. La tensión sigue ahí.
+RESULTADO x1 [combatSambo] Lucía casi no te ve → Una semana sin gimnasio. Descansas, y en casa respiran.
+RESULTADO x1 [combatSambo] Nacho se ha quedado sin trabajo → Llamas a tres personas. La tercera necesita a alguien el lunes. / +2 moral
+RESULTADO x1 [combatSambo] Nacho tiene una idea → Brindáis con zumo en un local vacío. / -$4000
+RESULTADO x1 [combatSambo] Novecientos kilómetros → Amanece por el camino. Está sentado en un bordillo, con una mochila de niño. / +14 fatiga
+RESULTADO x1 [combatSambo] OFERTA DE PATROCINIO → Rechazas a FuerzaTech Iberia. Volverán a llamar otras marcas.
+RESULTADO x1 [combatSambo] OFERTA DE PATROCINIO → Rechazas a Rent a Car Velox. Volverán a llamar otras marcas.
+RESULTADO x1 [combatSambo] Once cartas sin abrir → Domingo te da las gracias. Es lo peor que podía decirte. / -5 moral
+RESULTADO x1 [combatSambo] Te llaman del hospital → Dice que está bien, que no te preocupes. Al colgar, no te lo crees. / -4 moral · -1 disciplina
+RESULTADO x1 [combatSambo] Tu Familia Viene a Verte → -1 disciplina · Te ven entrenar desde la grada y se van.
+RESULTADO x1 [combatSambo] Turista → Subes una foto con chanclas y una maleta. Se comparte muchísimo. / En los gimnasios de combat sambo no hace la misma gracia.
+RESULTADO x1 [combatSambo] Un cajón lleno de cartas → Año y medio pagando $300 al mes. Domingo no levanta la vista del suelo.
+RESULTADO x1 [combatSambo] Un papel doblado en cuatro → Tarda en cogerlo. «Te lo devuelvo.» / No se le va a olvidar.
+RESULTADO x1 [combatSambo] Un tejado con goteras → Óscar se levanta sin terminar de comer. «Media casa es mía.» / -3 moral
+RESULTADO x1 [combatSambo] Una Nutricionista Nueva → -$150 · -0,8 kg (pesas 74,7 kg) · +1 disciplina · Un mes comiendo al gramo. La báscula lo nota.
+RESULTADO x1 [combatSambo] Una carta de su abogado → La compra alguien que no ha estado nunca en el pueblo. Os llega la mitad a cada uno, con prisa y mal pagada. / +$3500 · -7 moral
+RESULTADO x1 [combatSambo] Una furgoneta y dos viajes → Lo coge. No por el dinero: porque has ido hasta allí. / -$8000
+RESULTADO x1 [combatSambo] Una gala benéfica → Una noche distinta: risas, fotos con los chavales y un buen cheque para el hospital.
+RESULTADO x1 [combatSambo] Una litera en el salón → No se va. Pierde el trabajo y no te lo dice hasta mucho después. / -6 moral
+RESULTADO x1 [combatSambo] «Contesta tú» → Dos líneas. Lucía te corrige una falta de ortografía.
+RESULTADO x1 [combatSambo] «Di que estaba contigo» → «Tú también has necesitado que alguien callara», dice Nacho. Y no le falta razón.
+RESULTADO x1 [judo] A las seis, en la puerta → Es el único que nunca te pregunta cómo vas. / +4 fatiga
+RESULTADO x1 [judo] Alguien tenía una foto → Tres minutos de vídeo, sin guion. Pagas el coche y das la cara. / Óscar también tiene que darla. / -$900 · -3 moral
+RESULTADO x1 [judo] Antonio tiene una idea → Brindáis con zumo en un local vacío. / -$5000
+RESULTADO x1 [judo] Cartas de una desconocida → «Tuviste miedo. Yo también.»
+RESULTADO x1 [judo] Compatible → La clínica encuentra a alguien. Antonio no pregunta por qué no has sido tú. / -$2290 · -5 moral
+RESULTADO x1 [judo] El chiste → Tarda un segundo. Luego se ríe más que con el chiste.
+RESULTADO x1 [judo] El cuarto de arriba → Tercer puesto en salto de longitud. Nadie te lo va a quitar.
+RESULTADO x1 [judo] El cumpleaños de Mateo Pedraza → «¿Cómo lo sabes?» Y no dice nada más en todo el día.
+RESULTADO x1 [judo] El del fondo → Le dices las dos cosas que has visto. El hombre las apunta en la mano. / El chico no se entera de quién eras hasta que ya te has ido.
+RESULTADO x1 [judo] El escudo viejo → Llamas a la academia y renuncias a lo que quedaba. Al día siguiente, en el club, hay aguja e hilo encima de la mesa. / +2 moral
+RESULTADO x1 [judo] Gotea en mitad de la sala → Ocho horas de pie enseñando lo mismo a doscientas personas. Llega para media obra. / El torneo se hace en la mitad que no gotea.
+RESULTADO x1 [judo] La lista del seleccionador → Va otro. En la foto oficial hay un hueco entre dos que nadie explica. / Tú, ese día, haces lo tuyo en tu gimnasio.
+RESULTADO x1 [judo] La mitad de una casa → Firmas donde te dicen. Emilio no levanta la vista del papel.
+RESULTADO x1 [judo] La puerta abierta → A los tres días hay una bolsa de deporte en el felpudo. Nadie llama al timbre. / Está todo menos el orgullo. Pagas y no preguntas.
+RESULTADO x1 [judo] La puerta no estaba forzada → Le miras las manos cada vez que viene. Él se da cuenta. / -$1500 · -6 moral
+RESULTADO x1 [judo] La rodilla, a dos semanas → Se lo prometes al fisio. Él apunta algo y no te lo enseña. / Vas con el freno puesto: es más fácil caer pronto, y más difícil romperte.
+RESULTADO x1 [judo] Lo has leído tú también → Grabas once segundos en el coche. «No es verdad». / Ahora más vale que no lo sea.
+RESULTADO x1 [judo] Natalia casi no te ve → Lo deja estar, por ahora. La tensión sigue ahí.
+RESULTADO x1 [judo] Once cartas sin abrir → Emilio las reconoce por la letra. Las leéis en un banco, en orden.
+RESULTADO x1 [judo] Otro escudo en el pecho → Desde hoy te entrena el suyo y cobras $500 al mes durante dos años. / El escudo viejo no lo tiras. Tampoco sabes dónde ponerlo.
+RESULTADO x1 [judo] Solo va uno → Un martes, sin público. Pierdes. / En el vestuario hay un póster de Los Juegos. Alguien ha escrito debajo un número de teléfono.
+RESULTADO x1 [judo] Un cartel de pisos → Das un rodeo de media hora. Lo darás siempre. / -5 moral
+RESULTADO x1 [judo] Un local en la esquina → $9000. No te lo va a devolver y los dos lo sabéis.
+RESULTADO x1 [judo] Una caja a tu nombre → Va contigo a cada mudanza. Nunca la abres. / -8 moral · +1 disciplina
+RESULTADO x1 [judo] Una foto de su portal → Trescientas respuestas en una noche. La gente aplaude. Los otros, también. / -5 moral · +7 fatiga · +3,1K seguidores
+RESULTADO x1 [judo] Una libreta con tu nombre → No sabe quién eres, pero te sube la guardia con dos dedos. / +1 moral
+RESULTADO x1 [judo] Una silla libre → Le coges la fregona y acabas tú el pasillo. / Irás más despacio. Aquí nadie te va a cobrar las horas de más.
+RESULTADO x1 [judo] Uno ha llamado al timbre → Tres horas de sala de espera, los dos, compartiendo una bolsa de patatas. / +3 fatiga
+RESULTADO x1 [judo] Veinte años tarde → En cuatro trozos. Luego te pasas la noche sabiendo en qué papelera están. / -4 moral
+RESULTADO x1 [judo] «Contesta tú» → Dos líneas. Natalia te corrige una falta de ortografía. / +6 moral
+RESULTADO x1 [judo] «Di que estaba contigo» → Lo dices sin pestañear. Te sorprende lo fácil que es. / -2 moral · -2 disciplina
+RESULTADO x1 [judo] «¿Y tú quién eras?» → Una mujer paciente, tres tardes por semana. Te manda notas de voz. / Cuesta $300 al mes. / -2 moral
+RESULTADO x1 [judo] Ángel no da señales → Dinero que se va, lección que se queda.
+RESULTADO x1 [judo] Ángel te pide dinero → Se lo mandas esa misma tarde. No hacéis papeles. / -$1500
+RESULTADO x1 [sambo] A las seis, en la puerta → Los días que no te toca, se sienta a mirarte. / +6 moral
+RESULTADO x1 [sambo] Alguien llama a las dos de la mañana → Te da las gracias. En el taxi no se despide. / -$1500
+RESULTADO x1 [sambo] Clase para los Chavales → +2 moral · +1 reputación · +3 fatiga · Veinte chavales imitándote a la vez. Sales con la moral por las nubes.
+RESULTADO x1 [sambo] Compatible → Os despertáis en camas de al lado. «¿Y ahora pego como tú?» / Ese torneo ya no lo haces. / -2 cardio
+RESULTADO x1 [sambo] El brazo del otro → Hay que pagar $400 para que miren el vídeo. Rellenas tres hojas. / «Contestaremos en el plazo previsto.» No pone cuál es el plazo.
+RESULTADO x1 [sambo] El cuarto de arriba → Se oyen los mismos ruidos que cuando tenías diez años. / -10 fatiga
+RESULTADO x1 [sambo] El mismo tipo de sangre → Mil personas se apuntan de donantes esa semana. / +54 seguidores
+RESULTADO x1 [sambo] El mote → Acaba escrito en tu taquilla.
+RESULTADO x1 [sambo] El negocio de Ángel cierra → Ángel te promete que te lo devolverá. Los dos sabéis que no. / -$2000 · -3 moral
+RESULTADO x1 [sambo] El plazo previsto → No contesta. En la siguiente concentración se sienta en tu mesa, en silencio, y te pasa el pan.
+RESULTADO x1 [sambo] El último recibo → La pones junto a los trofeos. Es el que más costó.
+RESULTADO x1 [sambo] Gotea en mitad de la sala → «Claro, claro. Tú a lo tuyo». Lo dice sin mala intención y es peor. / Ese año no hay torneo.
+RESULTADO x1 [sambo] Irene casi no te ve → Irene no aguanta más. Se acaba. Te toca seguir solo.
+RESULTADO x1 [sambo] Iros a vivir juntos → Irene lo entiende, pero no le hace gracia.
+RESULTADO x1 [sambo] Iros a vivir juntos → Noelia lo entiende, pero no le hace gracia.
+RESULTADO x1 [sambo] La foto, en portada → Dos días después sale la prueba de sangre. No era un montaje. / -8 moral · -45 seguidores
+RESULTADO x1 [sambo] La luz del pasillo → Las promesas pesan. Esta, menos. / +1 moral
+RESULTADO x1 [sambo] La mitad de una casa → Firmas donde te dicen. Nacho no levanta la vista del papel. / +5 moral
+RESULTADO x1 [sambo] La puerta no estaba forzada → Se lo llevan delante de su madre. / -$1250 · -4 moral
+RESULTADO x1 [sambo] La rodilla, a dos semanas → Tachan tu nombre y sube el primer reserva. Viste la final en el hotel, con hielo. / 8 días de baja. La rodilla se cura entera.
+RESULTADO x1 [sambo] Las manoplas viejas → Se acaban de romper a los diez minutos. Os reís los dos.
+RESULTADO x1 [sambo] Medio segundo → Llegas una hora antes y te vas una hora después. El medio segundo sigue ahí, pero ahora está más cansado. / +1 cardio · +1 potencia · +15 fatiga · -4 resistencia a lesiones
+RESULTADO x1 [sambo] No está de acuerdo → Tardas dos semanas en quitarte la costumbre. Merece la pena.
+RESULTADO x1 [sambo] Noelia casi no te ve → Lo deja estar, por ahora. La tensión sigue ahí.
+RESULTADO x1 [sambo] Otro escudo en el pecho → La mitad del dinero y la mitad del pecho: $250 al mes durante año y medio. / En la foto del club te ponen en una esquina.
+RESULTADO x1 [sambo] Te llaman del hospital → Duermes tres noches en una silla. Cuando abre los ojos, estás. / +12 fatiga
+RESULTADO x1 [sambo] Tiene tu nariz → Guarda la foto con cuidado. «Tranquilo. Solo quería verte de cerca.» / -5 moral
+RESULTADO x1 [sambo] Tu Familia Viene a Verte → +1 disciplina · Te ven entrenar desde la grada y se van.
+RESULTADO x1 [sambo] Turista → Te abre él. Te deja sin aire tres veces y después pone agua a hervir. / «Mañana, a la misma hora». Sales sabiendo bastante más.
+RESULTADO x1 [sambo] Un cajón lleno de cartas → Año y medio pagando $300 al mes. Vicente no levanta la vista del suelo.
+RESULTADO x1 [sambo] Una Nutricionista Nueva → -$700 · -0,8 kg (pesas 74,6 kg) · -1 disciplina · Un mes comiendo al gramo. La báscula lo nota.
+RESULTADO x1 [sambo] Una foto de su portal → Se muda en una semana, con la mitad de sus cosas. / -$1500 · -2 moral
+RESULTADO x1 [sambo] Una litera en el salón → Trae un pez y una lista de cosas que no come. / +3 moral / Mejoras más despacio durante 12 meses.
+RESULTADO x1 [sambo] Una silla libre → El primer día te corrige los pies durante dos horas. No sabías que tenías tan mal los pies. / Al otro se lo cuentas por mensaje. Contesta con un pulgar.
+RESULTADO x1 [sambo] Vicente vuelve a casa → La primera semana protesta. La segunda ya son íntimos. / -$1500
+RESULTADO x1 [sambo] Vienen sus padres → Su madre te pregunta si Joaquín Tejada come bien. Le dices que sí.
+RESULTADO x1 [sambo] Visita al Hospital → +6 moral · +1,1K seguidores · +2 fatiga
+RESULTADO x1 [sambo] Ya no pregunta a qué hora vuelves → Las tardes son vuestras. En el gimnasio preguntan por ti. / -8 fatiga / Mejoras más despacio durante 4 meses.
+RESULTADO x1 [sambo] «Contesta tú» → Dos líneas. Irene te corrige una falta de ortografía. / +3 moral
+RESULTADO x1 [sambo] Ángel tiene una idea → Brindáis con zumo en un local vacío. / -$4000
+RESULTADO x1 [sambo] Óscar levanta cabeza → Se le muere en un mes. Guarda la maceta.
+RESULTADO x10 [judo] OFERTA DE PATROCINIO → Rechazas a Rebel Combat. Volverán a llamar otras marcas.
+RESULTADO x11 [judo] Clase para los Chavales → -5 fatiga · Fin de semana de sofá. El club lo entiende.
+RESULTADO x11 [judo] Coche Averiado → +8 fatiga · -3 moral · Una hora más de viaje cada día.
+RESULTADO x12 [judo] Charla en un Colegio → +1 reputación · +1 carisma · +2 fatiga
+RESULTADO x14 [judo] Sesión de Fotos → +$200 · +3 fatiga
+RESULTADO x17 [judo] Semana de Fisio → Te quedas con el dinero.
+RESULTADO x2 [combatSambo] Conoces a alguien → Le dices que ahora no es el momento. Todo para la carrera.
+RESULTADO x2 [judo] Alguien grabó tu coche → Pasa. Despacio. / -4 moral · -2,5K seguidores
+RESULTADO x2 [judo] Carta de Hacienda → -$1500 · Pierdes el recurso y pagas con recargo.
+RESULTADO x2 [judo] Dos maletas en la entrada → Se lo piensa. Te coge la mano. Y se va igual. / -18 moral / Mejoras más despacio durante 5 meses.
+RESULTADO x2 [judo] Iros a vivir juntos → Nueva casa. Por fin un sitio donde descansar de verdad.
+RESULTADO x2 [judo] Llega tarde tres días → Te dice que sí. Luego te dice que no. Entrenáis más despacio ese día.
+RESULTADO x2 [judo] Novecientos kilómetros → Autobús de las siete, ventanilla. «Vale», dice. Cuelga él. / -$150 · -3 moral
+RESULTADO x2 [judo] Plazas para deportistas → La federación te escucha con mucha atención. No te vuelve a llamar. / -4 moral
+RESULTADO x2 [judo] Sabe dónde vives → Entras por el garaje. Un día, y otro. / Las llaves las llevas ya en la mano desde la calle de atrás.
+RESULTADO x2 [judo] Tiene tu nariz → Tarda mucho en contestar. «Pensé que no lo sabrías nunca.» / -4 moral
+RESULTADO x2 [judo] Un asiento vacío → Llama en primavera, a otra persona. / -8 moral
+RESULTADO x2 [judo] Un coche en la cuneta → Los bomberos tardan once minutos. Los cuentas todos. / -4 moral
+RESULTADO x2 [judo] Un tejado con goteras → Firmáis en diez minutos. Cuatro generaciones en diez minutos. / +$6000 · -5 moral
+RESULTADO x2 [judo] Ya no pregunta a qué hora vuelves → «Siempre es después de la próxima.» Se va a dormir y deja la luz encendida. / -4 moral / Mejoras más deprisa durante 3 meses.
+RESULTADO x2 [sambo] La puerta abierta → Miles la buscan una semana. Luego pasa otra cosa y dejan de buscarla. / No aparece.
+RESULTADO x2 [sambo] Treinta años y una caja → «Qué bien, vacaciones.» Los dos miráis la taza. / -5 moral
+RESULTADO x2 [sambo] Un Día con la Cámara → +1 disciplina · Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x2 [sambo] Un banco del parque → Le ahorras el mal trago. A ti no. / -7 moral
+RESULTADO x3 [judo] El mismo lado del cuadro → Esa semana entrenáis en horarios distintos. / Será tu primer combate del día. Pase lo que pase, el lunes os veis en el vestuario.
+RESULTADO x3 [judo] El segundo de la lista → La has ganado compitiendo y nadie dice lo contrario. / Por la noche te escribe el chaval. Va a entrenar más que nunca.
+RESULTADO x3 [judo] El teléfono boca abajo → Se lo das desbloqueado. Tarda veinte minutos en devolvértelo. / -3 moral
+RESULTADO x3 [judo] Habitación 214 → «Un poco. Luego pica», le dices. Le enseñas la ceja. / Se pasa la tarde buscando una cicatriz mejor que la tuya.
+RESULTADO x3 [judo] Un perro en el felpudo → Se come una zapatilla la primera noche. La izquierda. / -$300
+RESULTADO x3 [judo] Una Nutricionista Nueva → -$600 · -0,8 kg (pesas 74,6 kg) · Un mes comiendo al gramo. La báscula lo nota.
+RESULTADO x3 [judo] Visita al Hospital → +1,3K seguidores · +2 fatiga
+RESULTADO x3 [judo] Visita al Hospital → +264 seguidores · +2 fatiga
+RESULTADO x3 [judo] Visita al Hospital → +3 moral · +109 seguidores · +2 fatiga
+RESULTADO x3 [judo] Visita al Hospital → Te mandan una foto suya con la camiseta puesta. Le llega a las rodillas.
+RESULTADO x4 [judo] Boda de un Amigo → +2 moral · +4 fatiga · +0,6 kg (pesas 75,9 kg)
+RESULTADO x4 [judo] Carta de Hacienda → -$105 · Ganas el recurso: solo pagas al gestor.
+RESULTADO x4 [judo] Tu Familia Viene a Verte → Te ven entrenar desde la grada y se van.
+RESULTADO x4 [judo] Un Día con la Cámara → +6,6K seguidores · +1 carisma · +3 fatiga
+RESULTADO x4 [sambo] Visita al Hospital → +2 moral · Te mandan una foto suya con la camiseta puesta. Le llega a las rodillas.
+RESULTADO x5 [judo] Tu Familia Viene a Verte → +2 moral · -5 fatiga
+RESULTADO x5 [judo] Tu Familia Viene a Verte → -5 fatiga
+RESULTADO x5 [sambo] Coche Averiado → -$250 · Te lo devuelven en dos días.
+RESULTADO x6 [judo] Carta de Hacienda → -$300
+RESULTADO x6 [judo] Charla en un Colegio → Lo entienden.
+RESULTADO x6 [judo] Clase para los Chavales → +1 reputación · +3 fatiga · Veinte chavales imitándote a la vez. Sales con la moral por las nubes.
+RESULTADO x6 [judo] Conoces a alguien → Empezáis a veros. Te ríes más que antes.
+RESULTADO x6 [judo] Un Día con la Cámara → +180 seguidores · +1 carisma · +3 fatiga
+RESULTADO x6 [judo] Un Día con la Cámara → Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x7 [judo] Boda de un Amigo → -5 moral · No se lo toma bien.
+RESULTADO x7 [judo] OFERTA DE PATROCINIO → Contrato firmado: +$60/mes durante 18 meses
+RESULTADO x7 [judo] TURRÓN EN LA MESA → Agua con gas y mirada al frente · -3 moral · +1 disciplina
+RESULTADO x7 [sambo] Boda de un Amigo → +4 fatiga · +0,6 kg (pesas 76,3 kg)
+RESULTADO x8 [judo] TURRÓN EN LA MESA → Feliz Navidad · +8 moral · +1,2 kg en la báscula
+RESULTADO x9 [judo] Semana de Fisio → -$700 · -20 fatiga
+RESULTADO x9 [judo] Sesión de Fotos → Buscarán a otro.
+SUCESO x1 [combatSambo] A las seis, en la puerta · El perro no perdona un día. Ni la lluvia ni los domingos. / Remedios se tapa la cabeza con la almohada. · [Salir a correr con él] [Hacer turnos] []
+SUCESO x1 [combatSambo] Conoces a alguien · Se llama Claudia. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [combatSambo] Conoces a alguien · Se llama Elena. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [combatSambo] Conoces a alguien · Se llama Lucía. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [combatSambo] Dos maletas en la entrada · Lucía no grita. Eso es lo que da miedo. / «Llevo un año viviendo a solas contigo.» · [Pedir otra oportunidad] [Dejar que se vaya] []
+SUCESO x1 [combatSambo] El negocio de Nacho funciona · Hay cola los sábados. / Nacho te enseña las cuentas y te ofrece devolvértelo todo, con tu parte. · [Cobrar y cerrar el trato] [Dejarle tu parte] []
+SUCESO x1 [combatSambo] El reto de Fabricio Farias · Dice que si le tocas la cara tres veces en un asalto, limpia el gimnasio un mes. · [Aceptar el reto] [Decirle que no quieres hacerle daño] []
+SUCESO x1 [combatSambo] El teléfono boca abajo · Lucía ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [combatSambo] El último recibo · Domingo ha guardado todos los recibos en una caja de galletas. / El de hoy es el último. · [Quemarlos en el patio] [Guardar la caja] []
+SUCESO x1 [combatSambo] Ha salido adelante sin ti · Domingo ya está en casa. / Cuando llamas, se pone otra persona. Dice que está descansando. · [Presentarte con la maleta] [Mandar dinero] []
+SUCESO x1 [combatSambo] Iros a vivir juntos · Lucía te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [combatSambo] La habitación del fondo · Nacho lleva un mes en tu casa. Hoy se ha afeitado y ha hecho la cena. / Pregunta si puede quedarse hasta el verano. · [Hasta el verano] [Buscarle un piso] []
+SUCESO x1 [combatSambo] La mitad de una casa · La familia quiere dejar la casa repartida, para no discutir luego. / Óscar vive en ella y no tiene otra. Tu mitad son $8000. · [Renunciar a tu mitad] [Pedir lo que te toca] []
+SUCESO x1 [combatSambo] La música · Fabricio Farias ha cambiado la lista del gimnasio. Suena algo de hace cuarenta años. · [Dejarla] [Quitarla] []
+SUCESO x1 [combatSambo] Lo has leído tú también · «Juan Prueba entrena a escondidas en Ortega Team.» / El taxista que los llevó. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 [combatSambo] Nacho se ha quedado sin trabajo · Era lo que temía. No te llama para contártelo. / Te enteras por la familia de otro. · [Buscarle algo] [Respetar su silencio] []
+SUCESO x1 [combatSambo] Nacho tiene una idea · Nacho, tu amigo de siempre, quiere abrir un taller de motos y te pide $4000. / Trae los números hechos y un local ya mirado. · [Poner el dinero] [Decir que no] []
+SUCESO x1 [combatSambo] Novecientos kilómetros · Las tres de la mañana. Nacho llama desde una gasolinera, a novecientos kilómetros. Llevaba dos meses sin contestar a nadie. / «Ven a por mí.» · [Coger las llaves] [Mandarle un billete] [Avisar a su familia]
+SUCESO x1 [combatSambo] OFERTA DE PATROCINIO · FuerzaTech Iberia /  / Tu mánager te avisa: 'FuerzaTech Iberia ha hecho una oferta formal. +$130/mes.' /  / Distribuidora ibérica de una marca americana conocida en el gym. · [FIRMAR (+$130/mes)] [DECLINAR] []
+SUCESO x1 [combatSambo] OFERTA DE PATROCINIO · Lucha Motors /  / Su agente de marketing te llama directamente. 'Lucha Motors quiere tu cara en su campaña. +$70/mes.' /  / Concesionario que patrocina luchadores para darse a conocer. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. · [FIRMAR (+$70/mes)] [DECLINAR] []
+SUCESO x1 [combatSambo] OFERTA DE PATROCINIO · Motos ScooterOne /  / 'Motos ScooterOne te ha seguido durante tus últimos combates. Queremos hablar. +$160/mes.' /  / Marca de motos electricas urbanas. Te dan una y la publicitas. · [FIRMAR (+$160/mes)] [DECLINAR] []
+SUCESO x1 [combatSambo] OFERTA DE PATROCINIO · Rent a Car Velox /  / Tu mánager te avisa: 'Rent a Car Velox ha hecho una oferta formal. +$150/mes.' /  / Coche de empresa a tu disposicion y su logo en el pecho. /  / Letra pequeña: / Prima de $100 por cada victoria. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$150/mes)] [DECLINAR] []
+SUCESO x1 [combatSambo] OFERTA DE PATROCINIO · Seguros Aguila /  / Su agente de marketing te llama directamente. 'Seguros Aguila quiere tu cara en su campaña. +$70/mes.' /  / Correduria de seguros local. Aburrido pero paga puntual. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$70/mes)] [DECLINAR] []
+SUCESO x1 [combatSambo] Once cartas sin abrir · Domingo saca una caja de zapatos de encima del armario. Hay once cartas, una por cumpleaños. / No abrió ninguna. · [Llevárselas a él] [Dejar la caja donde estaba] []
+SUCESO x1 [combatSambo] Te llaman del hospital · Domingo, tu padre, lleva desde anoche en el hospital. / Los médicos no prometen nada. · [Dejarlo todo e ir] [Llamar cada noche] []
+SUCESO x1 [combatSambo] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Domingo, tu padre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Domingo] [Decirle que se equivoca]
+SUCESO x1 [combatSambo] Treinta años y una caja · Han cerrado donde trabajaba Remedios, tu madre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [combatSambo] Turista · Filip Horvat lleva toda la vida en combat sambo. Le preguntan por ti y dice una palabra: «Turista». / Te lo mandan catorce personas. · [Presentarte en su gimnasio] [Contestarle en público] [Imprimirlo y pegarlo en tu taquilla]
+SUCESO x1 [combatSambo] Un banco del parque · Son las once de un martes. Remedios está en un banco, con la ropa de trabajar y la fiambrera cerrada. / No te ha visto. · [Sentarte a su lado] [Cambiar de acera] []
+SUCESO x1 [combatSambo] Un cajón lleno de cartas · Buscas un bolígrafo en casa de Domingo y encuentras un año de cartas del banco. / Debe $5400. No se lo ha dicho a nadie. · [Hacerte cargo de la deuda] [Decirle que venda la casa] []
+SUCESO x1 [combatSambo] Un papel doblado en cuatro · Adrian Prisceahu pelea en tres semanas y no va a poder: le faltan $1400 para las pruebas médicas. / No te lo ha pedido. Lo has visto contando billetes en el banco del vestuario. · [Pagárselas sin que se entere] [Pagárselas en persona] [No decir que lo has visto]
+SUCESO x1 [combatSambo] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Remedios ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [combatSambo] Un tejado con goteras · Vuestro abuelo os ha dejado la casa del pueblo, a medias. / Óscar quiere venderla ya. Tú aprendiste a andar en ese corral. · [Venderla] [Decir que no se vende] []
+SUCESO x1 [combatSambo] Una carta de su abogado · Óscar no ha llamado. Ha llamado su abogado: o pagas su mitad o la vende un juez. · [Pagarle lo que pide] [Que la venda el juez] []
+SUCESO x1 [combatSambo] Una furgoneta y dos viajes · Óscar se ha mudado a un piso más pequeño. No te ha avisado. / Te enteras por una vecina. · [Devolverle el dinero] [Era lo justo] []
+SUCESO x1 [combatSambo] Una gala benéfica · Una fundación de tu ciudad organiza una exhibición para el hospital infantil y cuenta con ti: tres asaltos de guantes grandes, sin récord, con los chavales en primera fila. · [Participar] [Esta vez no] []
+SUCESO x1 [combatSambo] Una litera en el salón · Óscar se va un año a trabajar fuera. Tiene un hijo de nueve años y nadie con quien dejarlo. / «Solo me fío de ti.» · [Que se venga contigo] [Decirle que no puedes] [Pagarle un internado]
+SUCESO x1 [combatSambo] Ya no pregunta a qué hora vuelves · Lucía ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [combatSambo] «Contesta tú» · Lucía lo ha leído todo y te cree. / Pero quiere ver qué le dices a esa persona. · [Escribirle que no vuelva a hacerlo] [Bloquearla sin contestar] []
+SUCESO x1 [combatSambo] «Di que estaba contigo» · Nacho, tu amigo de siempre, dio un golpe a un coche aparcado y se fue sin dejar una nota. / El dueño tiene un testigo. Nacho se juega el trabajo y te pide que digas que esa noche estabais juntos. · [Decir que estabais juntos] [No mentir por nadie] []
+SUCESO x1 [judo] A las seis, en la puerta · El perro no perdona un día. Ni la lluvia ni los domingos. / Amparo se tapa la cabeza con la almohada. · [Salir a correr con él] [Hacer turnos] []
+SUCESO x1 [judo] Alguien tenía una foto · Un aficionado se hizo una foto contigo esa misma noche, en otro barrio. / La publica sin mala intención. El dueño del coche la ve. · [Reconocerlo en público] [Decir que te equivocaste de día] []
+SUCESO x1 [judo] Antonio tiene una idea · Antonio, tu hermano, quiere abrir una tienda de material deportivo y te pide $5000. / Trae los números hechos y un local ya mirado. · [Poner el dinero] [Decir que no] []
+SUCESO x1 [judo] Cartas de una desconocida · Antonio se escribe con quien le donó la médula. Tiene su foto en la nevera. / La tuya ya no está. · [Pedirle perdón] [No sacar el tema] []
+SUCESO x1 [judo] Compatible · Antonio necesita un trasplante de médula. De toda la familia, solo vales tú. / Es un mes sin entrenar. · [Donar ya] [Después de la pelea] [Pagar para que busquen a otro]
+SUCESO x1 [judo] Conoces a alguien · Se llama Cristina. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [judo] Dos maletas en la entrada · Natalia no grita. Eso es lo que da miedo. / «Llevo un año viviendo a solas contigo.» · [Pedir otra oportunidad] [Dejar que se vaya] []
+SUCESO x1 [judo] El chiste · Mateo Pedraza lleva una semana contando el mismo chiste. Hoy te toca a ti. · [Reírte] [Decirle el final antes] []
+SUCESO x1 [judo] El cuarto de arriba · Emilio te ha preparado una habitación, con tus medallas del colegio. / La cama se te ha quedado corta. · [Quedarte a dormir] [Llevarte las medallas] []
+SUCESO x1 [judo] El cumpleaños de Mateo Pedraza · Nadie en el gimnasio lo sabe. Tú lo has visto en un papel. · [Montarle una cena] [Felicitar y a entrenar] []
+SUCESO x1 [judo] El del fondo · Un torneo pequeño, un sábado por la mañana. Al fondo hay uno que pierde los dos combates y no da un paso atrás en ninguno. / Se llama Lluís Castillo, tiene 21 años y ha venido en autobús. · [Dejarle tu número] [Hablar con su entrenador] [Aplaudirle y marcharte]
+SUCESO x1 [judo] El escudo viejo · Tu antiguo maestro está en la grada, en la esquina contraria. Ha venido con el que te toca en la primera ronda del próximo torneo. / Lleva la misma chaqueta que el día en que te cosió el escudo. · [Ir a saludarle] [No mirar a esa esquina] [Descoserte el nuevo]
+SUCESO x1 [judo] El teléfono boca abajo · Natalia ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [judo] Gotea en mitad de la sala · Copa de la Ciudad: ahí te colgaste tu primera medalla. Ahora entra agua por el techo y este año no hay torneo. / El conserje, que sigue siendo el mismo, te ha buscado el teléfono. · [Pagar el arreglo ($9000)] [Dar un seminario para recaudar] [Decirle que ahora no puedes]
+SUCESO x1 [judo] Iros a vivir juntos · Cristina te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [judo] Iros a vivir juntos · Natalia te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [judo] La lista del seleccionador · Tu nombre sale en la lista de la selección de judo. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. · [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+SUCESO x1 [judo] La mitad de una casa · La familia quiere dejar la casa repartida, para no discutir luego. / Emilio vive en ella y no tiene otra. Tu mitad son $8000. · [Renunciar a tu mitad] [Pedir lo que te toca] []
+SUCESO x1 [judo] Lo has leído tú también · «Juan Prueba entrena a escondidas en Northstar Gym.» / Alguien que dice que entrena allí. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 [judo] Natalia casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Natalia te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x1 [judo] OFERTA DE PATROCINIO · Hinchas Fight Merch /  / Su agente de marketing te llama directamente. 'Hinchas Fight Merch quiere tu cara en su campaña. +$1300/mes.' /  / Gigante del merchandising deportivo. Tu linea de camisetas. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$1300/mes)] [DECLINAR] []
+SUCESO x1 [judo] OFERTA DE PATROCINIO · Nordic Whey Elite /  / Un representante de Nordic Whey Elite te espera en el hotel del evento. +$1360/mes. /  / Proteina escandinava de gama alta. Imagen limpia y cara. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$1360/mes)] [DECLINAR] []
+SUCESO x1 [judo] OFERTA DE PATROCINIO · Omega Sports Lab /  / Un representante de Omega Sports Lab te espera en el hotel del evento. +$390/mes. /  / Laboratorio de nutrición de alto nivel. Contrato de embajador científico. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$390/mes)] [DECLINAR] []
+SUCESO x1 [judo] OFERTA DE PATROCINIO · Rebel Combat /  / Un representante de Rebel Combat te espera en el hotel del evento. +$440/mes. /  / División de combate de Rebel. Imagen de marca internacional. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$440/mes)] [DECLINAR] []
+SUCESO x1 [judo] OFERTA DE PATROCINIO · Restaurante Brasa Negra /  / Su agente de marketing te llama directamente. 'Restaurante Brasa Negra quiere tu cara en su campaña. +$60/mes.' /  / Asador que te alimenta y te paga. Buen trato. /  / Letra pequeña: / 2 publicaciones al mes en tus redes. · [FIRMAR (+$60/mes)] [DECLINAR] []
+SUCESO x1 [judo] OFERTA DE PATROCINIO · Rhino Sports /  / Un representante de Rhino Sports te espera en el hotel del evento. +$550/mes. /  / Equipamiento de combate con presencia mundial. /  / Letra pequeña: / Prima de $300 por cada victoria. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$550/mes)] [DECLINAR] []
+SUCESO x1 [judo] Once cartas sin abrir · Amparo saca una caja de zapatos de encima del armario. Hay once cartas, una por cumpleaños. / No abrió ninguna. · [Llevárselas a él] [Dejar la caja donde estaba] []
+SUCESO x1 [judo] Plazas para deportistas · Han salido plazas en el cuerpo de bomberos, con cupo para deportistas. Sueldo todos los meses y turnos de noche el primer año. / Amparo ha imprimido las bases y las ha subrayado. · [Presentarte] [Dejar pasar el plazo] [Pedir una beca a cambio de resultados]
+SUCESO x1 [judo] Sabe dónde vives · Lleva cuatro tardes sentado enfrente del portal. No molesta. Tiene una carpeta con fotos tuyas, también de las que no has subido. / Natalia todavía no se ha fijado. · [Cruzar y hablar con él] [Llamar a la policía] [No decírselo a nadie]
+SUCESO x1 [judo] Solo va uno · Por el continental, el país tiene plaza en tu peso. Una. Y Salvador Casella también la quiere: 31 años, 93-27. / El seleccionador os ha citado a los dos en su despacho. Hay dos sillas y una carpeta. · [Que se decida compitiendo] [Que decida el seleccionador] [Dejársela a él]
+SUCESO x1 [judo] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Amparo, tu madre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Amparo] [Decirle que se equivoca]
+SUCESO x1 [judo] Un cartel de pisos · Pasas por el pueblo. Donde estaba la casa hay una valla y un cartel con piscina. / El limonero sigue en pie, por poco. · [Llevarte el limonero] [No volver a pasar por allí] []
+SUCESO x1 [judo] Un coche en la cuneta · Vas con Antonio y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [judo] Un local en la esquina · Óscar ha visto un local. Ha medido las mesas con pasos y ha dibujado la barra en una servilleta. / Nunca ha llevado nada. Tampoco ha roto nada. / Hacen falta $30.0K, y nadie ha dicho todavía de dónde van a salir. · [Entrar a medias] [Decirle que no] [Darle algo y no querer saber más]
+SUCESO x1 [judo] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Amparo ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [judo] Un tejado con goteras · Vuestro abuelo os ha dejado la casa del pueblo, a medias. / Emilio quiere venderla ya. Tú aprendiste a andar en ese corral. · [Venderla] [Decir que no se vende] [Comprar su mitad]
+SUCESO x1 [judo] Una caja a tu nombre · Tu padre ha muerto. Llega una caja llena de recortes. Sales en todos, también en los de los días malos. · [Abrirla con Amparo] [Guardarla cerrada] []
+SUCESO x1 [judo] Una foto de su portal · Cristina ha recibido doscientos mensajes por algo que dijiste tú. Tres llevan una foto de su portal. / Te lo enseña sin decir nada. · [Cerrar tus cuentas] [Contestar uno por uno] [Denunciar y buscarle otra casa]
+SUCESO x1 [judo] Una libreta con tu nombre · Quien cuida a Ángel te da una libreta. / En cada hoja, tu nombre y algo que hacías mal de joven. · [Leerla entera] [Ir a verle hoy mismo] []
+SUCESO x1 [judo] Una silla libre · Uno que fue alguien en judo abre hueco para un alumno. Cobra $1100 por cada tarde a la semana, todos los meses. / El de siempre te está esperando para cerrar, con la fregona en la mano. · [Irte con el que estuvo arriba] [Quedarte con el de siempre] [Aprender por tu cuenta]
+SUCESO x1 [judo] Uno ha llamado al timbre · Un chico de veinte años, con gorra. Cristina no abrió. Él se quedó una hora. / Sabes dónde vive. · [Ir tú] [Ir a la policía] []
+SUCESO x1 [judo] Veinte años tarde · Alguien ha dejado una nota para ti. La firma «papá». / Se fue cuando tenías seis años. Amparo nunca ha dicho su nombre delante de ti. · [Quedar con él] [Romper la nota] [Enseñársela a Amparo]
+SUCESO x1 [judo] Ya no pregunta a qué hora vuelves · Natalia ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [judo] «Contesta tú» · Natalia lo ha leído todo y te cree. / Pero quiere ver qué le dices a esa persona. · [Escribirle que no vuelva a hacerlo] [Bloquearla sin contestar] []
+SUCESO x1 [judo] «Di que estaba contigo» · Óscar, tu amigo de siempre, dio un golpe a un coche aparcado y se fue sin dejar una nota. / El dueño tiene un testigo. Óscar se juega el trabajo y te pide que digas que esa noche estabais juntos. · [Decir que estabais juntos] [No mentir por nadie] []
+SUCESO x1 [judo] «¿Y tú quién eras?» · Ángel te ha explicado lo mismo tres veces en diez minutos. / A la cuarta te ha preguntado tu nombre. · [Ir a verle todas las semanas] [Pagar a alguien que le cuide] []
+SUCESO x1 [judo] Ángel no da señales · El plazo ya pasó y los $1500 no han vuelto. / Ángel ha dejado de contestar a tus mensajes. · [Reclamárselo] [Darlo por perdido] []
+SUCESO x1 [judo] Ángel te pide dinero · Ángel pasa por un mal momento y le cuesta decírtelo. / Necesita $1500 y promete devolvértelos en unos meses. · [Dejárselo] [Decirle que no] []
+SUCESO x1 [sambo] A las seis, en la puerta · El perro no perdona un día. Ni la lluvia ni los domingos. / Carmen se tapa la cabeza con la almohada. · [Salir a correr con él] [Hacer turnos] []
+SUCESO x1 [sambo] Alguien llama a las dos de la mañana · Es Óscar, con una maleta y los ojos hinchados. / Le han dejado. No tiene adónde ir. · [Preparar el sofá] [Pagarle un hotel] []
+SUCESO x1 [sambo] Compatible · Ángel necesita un trasplante de médula. De toda la familia, solo vales tú. / Es un mes sin entrenar. Nacional de Sambo: faltan 24 días. · [Donar ya] [Después de la pelea] [Pagar para que busquen a otro]
+SUCESO x1 [sambo] Conoces a alguien · Se llama Irene. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [sambo] Conoces a alguien · Se llama Noelia. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [sambo] El brazo del otro · La final de Nacional de Sambo se va en el último segundo, por una acción que la mesa no ha visto. El árbitro levanta el brazo del otro. / Tu esquina grita que no te bajes. · [Quedarte ahí de pie] [Saludar y bajarte] [Reclamar por escrito]
+SUCESO x1 [sambo] El cuarto de arriba · Nacho te ha preparado una habitación, con tus medallas del colegio. / La cama se te ha quedado corta. · [Quedarte a dormir] [Llevarte las medallas] []
+SUCESO x1 [sambo] El mismo tipo de sangre · Los análisis de Ángel salen limpios. Un periodista se ha enterado y quiere contarlo. · [Que lo cuente] [Que se quede en casa] []
+SUCESO x1 [sambo] El mote · Joaquín Tejada te ha puesto un mote. Ya lo usa todo el gimnasio. · [Aceptarlo] [Decir que no te gusta] []
+SUCESO x1 [sambo] El negocio de Ángel cierra · Ángel lleva semanas sin cogerte el teléfono. / Te enteras por un proveedor: debe $2000, y dio tu nombre. · [Pagar lo que se debe] [Que dé la cara] []
+SUCESO x1 [sambo] El plazo previsto · Llega un sobre de la federación. Han mirado el vídeo: el punto era tuyo. / «No obstante, el resultado es definitivo.» Adjuntan un cheque con lo que pagaste. · [Enmarcar la carta] [Mandársela al que ganó] []
+SUCESO x1 [sambo] El teléfono boca abajo · Irene ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [sambo] El último recibo · Vicente ha guardado todos los recibos en una caja de galletas. / El de hoy es el último. · [Quemarlos en el patio] [Guardar la caja] []
+SUCESO x1 [sambo] Gotea en mitad de la sala · Nacional de Sambo: ahí te colgaste tu primera medalla. Ahora entra agua por el techo y este año no hay torneo. / El conserje, que sigue siendo el mismo, te ha buscado el teléfono. · [Pagar el arreglo ($9000)] [Dar un seminario para recaudar] [Decirle que ahora no puedes]
+SUCESO x1 [sambo] Irene casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Irene te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x1 [sambo] Iros a vivir juntos · Irene te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [sambo] Iros a vivir juntos · Noelia te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [sambo] La foto, en portada · Alguien ha publicado la foto vieja al lado de una tuya. La nariz es la misma. / Él no ha dicho una palabra. A Vicente le tiemblan las manos. · [Ir a buscarle] [Decir que es un montaje] []
+SUCESO x1 [sambo] La luz del pasillo · Llegas y hay dos platos en la mesa. / Noelia te pregunta cómo te ha ido, y quiere saberlo de verdad. · [Prometer que seguirá así] [No prometer nada y fregar] []
+SUCESO x1 [sambo] La mitad de una casa · La familia quiere dejar la casa repartida, para no discutir luego. / Nacho vive en ella y no tiene otra. Tu mitad son $8000. · [Renunciar a tu mitad] [Pedir lo que te toca] []
+SUCESO x1 [sambo] Las manoplas viejas · Joaquín Tejada te regala las manoplas con las que empezó. Están rotas por tres sitios. · [Colgarlas en la pared] [Usarlas hoy mismo] []
+SUCESO x1 [sambo] Medio segundo · Ves venir el golpe. Sabes cuál es la respuesta. Y llegas tarde. / Es medio segundo. El chico con el que entrenas tiene veintiún años y pide perdón. · [Aprender a pelear de otra manera] [Entrenar más fuerte que él] [Elegir mejor las noches]
+SUCESO x1 [sambo] No está de acuerdo · Joaquín Tejada para el entrenamiento: «Eso que haces te va a costar una pelea.» · [Cambiarlo] [Decirle que a ti te funciona] []
+SUCESO x1 [sambo] Noelia casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Noelia te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x1 [sambo] OFERTA DE PATROCINIO · Bebida Isotonica AQUAFIGHT /  / Tu mánager te avisa: 'Bebida Isotonica AQUAFIGHT ha hecho una oferta formal. +$150/mes.' /  / Isotonica nacional que patrocina varios gimnasios. /  / Letra pequeña: / Prima de $150 si acabas antes del límite. · [FIRMAR (+$150/mes)] [DECLINAR] []
+SUCESO x1 [sambo] OFERTA DE PATROCINIO · Cadena Hotelera Nordic /  / Tu mánager te avisa: 'Cadena Hotelera Nordic ha hecho una oferta formal. +$220/mes.' /  / Alojamiento gratis en desplazamientos + fijo mensual. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. · [FIRMAR (+$220/mes)] [DECLINAR] []
+SUCESO x1 [sambo] OFERTA DE PATROCINIO · Clinica Capilar Renova /  / 'Clinica Capilar Renova te ha seguido durante tus últimos combates. Queremos hablar. +$230/mes.' /  / Injerto capilar gratis incluido en el contrato. Sin comentarios. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. · [FIRMAR (+$230/mes)] [DECLINAR] []
+SUCESO x1 [sambo] OFERTA DE PATROCINIO · Clinica RendimientoMax /  / 'Clinica RendimientoMax te ha seguido durante tus últimos combates. Queremos hablar. +$330/mes.' /  / Centro de medicina deportiva. Te cubren revisiones + imagen de marca. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. · [FIRMAR (+$330/mes)] [DECLINAR] []
+SUCESO x1 [sambo] OFERTA DE PATROCINIO · Dario Tech Sports /  / Tu mánager te avisa: 'Dario Tech Sports ha hecho una oferta formal. +$750/mes.' /  / Wearables y tecnología deportiva. Tu cara en su campaña global. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$750/mes)] [DECLINAR] []
+SUCESO x1 [sambo] OFERTA DE PATROCINIO · Kraken Energy (regional) /  / 'Kraken Energy (regional) te ha seguido durante tus últimos combates. Queremos hablar. +$320/mes.' /  / Acuerdo regional. Tu cara en las latas locales. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$320/mes)] [DECLINAR] []
+SUCESO x1 [sambo] OFERTA DE PATROCINIO · Padel Indoor Center /  / Mensaje directo: 'Padel Indoor Center te ha enviado una propuesta de patrocinio. +$60/mes.' /  / Club deportivo que quiere asociarse a un deporte mas duro. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$60/mes)] [DECLINAR] []
+SUCESO x1 [sambo] Plazas para deportistas · Han salido plazas en el cuerpo de bomberos, con cupo para deportistas. Sueldo todos los meses y turnos de noche el primer año. / Carmen ha imprimido las bases y las ha subrayado. · [Presentarte] [Dejar pasar el plazo] [Pedir una beca a cambio de resultados]
+SUCESO x1 [sambo] Sabe dónde vives · Lleva cuatro tardes sentado enfrente del portal. No molesta. Tiene una carpeta con fotos tuyas, también de las que no has subido. / Noelia todavía no se ha fijado. · [Cruzar y hablar con él] [Llamar a la policía] [No decírselo a nadie]
+SUCESO x1 [sambo] Te llaman del hospital · Vicente, tu padre, lleva desde anoche en el hospital. / Los médicos no prometen nada. · [Dejarlo todo e ir] [Llamar cada noche] []
+SUCESO x1 [sambo] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Vicente, tu padre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Vicente] [Decirle que se equivoca]
+SUCESO x1 [sambo] Treinta años y una caja · Han cerrado donde trabajaba Carmen, tu madre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [sambo] Turista · Nika Kapanadze lleva toda la vida en sambo. Le preguntan por ti y dice una palabra: «Turista». / Te lo mandan catorce personas. · [Presentarte en su gimnasio] [Contestarle en público] [Imprimirlo y pegarlo en tu taquilla]
+SUCESO x1 [sambo] Un banco del parque · Son las once de un martes. Carmen está en un banco, con la ropa de trabajar y la fiambrera cerrada. / No te ha visto. · [Sentarte a su lado] [Cambiar de acera] []
+SUCESO x1 [sambo] Un cajón lleno de cartas · Buscas un bolígrafo en casa de Vicente y encuentras un año de cartas del banco. / Debe $5400. No se lo ha dicho a nadie. · [Hacerte cargo de la deuda] [Decirle que venda la casa] []
+SUCESO x1 [sambo] Un coche en la cuneta · Vas con Nacho y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [sambo] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Carmen ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [sambo] Un tejado con goteras · Vuestro abuelo os ha dejado la casa del pueblo, a medias. / Nacho quiere venderla ya. Tú aprendiste a andar en ese corral. · [Venderla] [Decir que no se vende] [Comprar su mitad]
+SUCESO x1 [sambo] Una foto de su portal · Carmen ha recibido doscientos mensajes por algo que dijiste tú. Tres llevan una foto de su portal. / Te lo enseña sin decir nada. · [Cerrar tus cuentas] [Contestar uno por uno] [Denunciar y buscarle otra casa]
+SUCESO x1 [sambo] Una litera en el salón · Ángel se va un año a trabajar fuera. Tiene un hijo de nueve años y nadie con quien dejarlo. / «Solo me fío de ti.» · [Que se venga contigo] [Decirle que no puedes] [Pagarle un internado]
+SUCESO x1 [sambo] Una silla libre · Uno que fue alguien en sambo abre hueco para un alumno. Cobra $1100 por cada tarde a la semana, todos los meses. / El de siempre te está esperando para cerrar, con la fregona en la mano. · [Irte con el que estuvo arriba] [Quedarte con el de siempre] [Aprender por tu cuenta]
+SUCESO x1 [sambo] Vicente vuelve a casa · Vicente sale del hospital, pero necesitará ayuda unos meses. · [Pagar a alguien que le ayude] [Turnarte con los tuyos] []
+SUCESO x1 [sambo] Vienen sus padres · Han viajado ocho horas para ver dónde trabaja Joaquín Tejada. · [Enseñarles tú el gimnasio] [Saludar y seguir] []
+SUCESO x1 [sambo] Ya no pregunta a qué hora vuelves · Noelia ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». / Memorial Kharlamov: faltan 32 días. · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [sambo] «Contesta tú» · Irene lo ha leído todo y te cree. / Pero quiere ver qué le dices a esa persona. · [Escribirle que no vuelva a hacerlo] [Bloquearla sin contestar] []
+SUCESO x1 [sambo] Ángel tiene una idea · Ángel, tu hermano, quiere abrir una tienda de material deportivo y te pide $4000. / Se le ilumina la cara al contarlo. De los números habláis poco. · [Poner el dinero] [Decir que no] []
+SUCESO x1 [sambo] Óscar levanta cabeza · Piso nuevo, trabajo nuevo. / «Aquella noche necesitaba hablar, no una cama.» · [Pedirle perdón] [Llevarle una planta] []
+SUCESO x1 ¡Plataforma! [judo] OFERTA DE PATROCINIO · ZONA Fight Club /  / Tu mánager te avisa: 'ZONA Fight Club ha hecho una oferta formal. +$1470/mes.' /  / Plataforma global de deportes de combate. Contrato de imagen. · [FIRMAR (+$1470/mes)] [DECLINAR] []
+SUCESO x12 [judo] Carta de Hacienda · Hacienda revisa tu declaración del año pasado y te reclama $300. Tu gestor cree que un recurso tiene opciones. · [Pagar ($300)] [Recurrir] []
+SUCESO x13 [judo] TURRÓN EN LA MESA · Nochebuena en casa. Hay turrón duro, blando y del de chocolate con arroz inflado, y toda la familia mirando a ver qué haces. Tú estás a dieta. · [Un trocito, que es Navidad] [Ni lo pruebo] []
+SUCESO x15 [judo] Semana de Fisio · Vas cargado. El fisio del gimnasio te ofrece una semana de masajes y recuperación por $100. · [Pagarla ($100)] [Aguantar] []
+SUCESO x16 [judo] Coche Averiado · El coche se para camino del gimnasio. El taller pide $250. · [Arreglarlo ($250)] [Ir en autobús un tiempo] []
+SUCESO x16 [judo] Tu Familia Viene a Verte · Tu familia se planta en el gimnasio para verte entrenar y llevarte a comer. · [Pasar el día con ellos] [Entrenar igual] []
+SUCESO x16 [judo] Una Nutricionista Nueva · Una nutricionista que trabaja con peleadores te ofrece un plan de un mes: comidas pesadas, sin azúcar y a horas fijas. $700. · [Contratar el plan] [Sigo como voy] []
+SUCESO x17 [judo] Sesión de Fotos · Una tienda de deportes de tu ciudad quiere fotos tuyas para su escaparate y sus redes. Paga $200 por una mañana. · [Hacer las fotos (+$200)] [No me interesa] []
+SUCESO x17 [judo] Visita al Hospital · Un niño ingresado en el hospital de tu ciudad es fan tuyo, y su familia pregunta si podrías ir a verle. · [Ir a verle] [Mandarle una camiseta firmada] []
+SUCESO x18 [judo] Boda de un Amigo · Se casa uno de tus mejores amigos. Banquete, barra libre y hasta las tantas. · [Ir a la boda] [Excusarte] []
+SUCESO x18 [judo] Charla en un Colegio · El colegio de tu barrio te pide una charla sobre deporte y disciplina. · [Dar la charla] [No tengo tiempo] []
+SUCESO x18 [judo] Clase para los Chavales · El club del barrio te pide que des una clase a los niños el sábado. Ni un euro, pero media escuela te tiene de fondo de pantalla. · [Dar la clase] [Necesito descansar] []
+SUCESO x18 [judo] Un Día con la Cámara · La televisión local quiere seguirte un día entero para un reportaje: entrenamiento, comida y casa. Da visibilidad, pero es un día perdido para el gimnasio. · [Que graben] [Prefiero entrenar] []
+SUCESO x2 [combatSambo] Lucía casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Lucía te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x2 [judo] Alguien grabó tu coche · Se te ve de pie en el arcén, con el teléfono en la oreja. / La mujer se salvó. Eso casi nadie lo cuenta. · [Explicar lo que hiciste y por qué] [Esperar a que pase] []
+SUCESO x2 [judo] Conoces a alguien · Se llama Natalia. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x2 [judo] La puerta no estaba forzada · Te han vaciado la casa. Faltan $1500, y quien entró sabía dónde estaba la llave. / Óscar tiene un primo que debe dinero. · [Denunciar al primo] [Hablarlo antes con Óscar] [Cambiar la cerradura y callarte]
+SUCESO x2 [judo] La rodilla, a dos semanas · Un mal apoyo en el calentamiento. No está rota, pero no dobla del todo. / Quedan 14 días para Grand Slam IJK. · [Competir igual] [Retirarte del cuadro] [Ir, y parar si duele]
+SUCESO x2 [judo] Llega tarde tres días · Mateo Pedraza nunca llega tarde. Hoy ha sido el tercer día. · [Preguntarle si está bien] [Decirle que no puede ser] []
+SUCESO x2 [judo] Novecientos kilómetros · Las tres de la mañana. Óscar llama desde una gasolinera, a novecientos kilómetros. Llevaba dos meses sin contestar a nadie. / «Ven a por mí.» · [Coger las llaves] [Mandarle un billete] [Avisar a su familia]
+SUCESO x2 [judo] Otro escudo en el pecho · Una academia grande te paga $500 al mes si compites con su escudo. El que llevas te lo cosió tu maestro a mano, el primer año. / Se ve desde aquí que está torcido. · [Coserte el nuevo] [Seguir con el torcido] [Llevar los dos]
+SUCESO x2 [judo] TURRÓN EN LA MESA · Nochebuena en casa. Hay turrón duro, blando y del de chocolate con arroz inflado, y toda la familia mirando a ver qué haces. · [Una tableta, que es Navidad] [Ni lo pruebo] []
+SUCESO x2 [judo] Un asiento vacío · La compañía te devuelve el billete. Óscar no subió al autobús. / El teléfono está apagado. · [Ir a buscarle] [Esperar a que llame] []
+SUCESO x3 [judo] El mismo lado del cuadro · Warlen Lopez entrena contigo cada mañana y también se ha apuntado a Nacional de Judo. El sorteo os pone juntos en la primera ronda. / Él necesita la plaza más que tú, y lo sabéis los dos. · [Ir a ganarle] [No presentarte y que pase] []
+SUCESO x3 [judo] El segundo de la lista · Solo hay una plaza para Continental EJK de Judo y es tuya. El siguiente es Tomás Serrano, 22 años, que no ha hecho otra cosa en su vida. / Su madre te espera a la salida. No pide nada. Solo quería verte. · [La plaza es tuya: vas tú] [Renunciar y que vaya él] []
+SUCESO x3 [judo] Habitación 214 · Vas a firmar unas fotos y un crío te pregunta si duele que te cosan. A él le cosen mañana. / Llevas en la bolsa la medalla que venías de recoger de una exposición. · [Dejarlo en la mesilla] [Contarle la verdad: sí, duele] [Dejárselo hasta que salga]
+SUCESO x3 [judo] La puerta abierta · Vuelves de entrenar y la luz del pasillo está encendida. / Han ido a por la vitrina. Falta una pieza: Nacional de Judo. · [Ofrecer $900 por ella] [Denunciarlo y esperar] [Contarlo en redes]
+SUCESO x6 [judo] Clases Particulares · Un empresario quiere clases de defensa personal dos tardes por semana este mes. Paga $900. · [Dar las clases (+$900)] [Descansar esas tardes] []

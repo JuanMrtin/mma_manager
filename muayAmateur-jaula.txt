@@ -1,0 +1,1191 @@
+BUZON x1 [fullContact] Copa WAKU: No tienen sitio en tu categoría.
+BUZON x1 [fullContact] Hugo Gili: He cogido un turno en un almacén. Medio año sin aparecer por allí, hasta que pague lo que debo.
+BUZON x1 [fullContact] Redes: No te ibas a ninguna parte. Los que te creyeron no se ríen.
+BUZON x1 [fullContact] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Jab y Cruzado +1.
+BUZON x1 [fullContact] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Jab y Movimiento +1.
+BUZON x1 [fullContact] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Movimiento y Jab +1.
+BUZON x1 [lethwei] Guía: Capítulo nuevo: Boxeo sin guantes.
+BUZON x1 [lethwei] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Cruzado y Ganchos +1.
+BUZON x1 [lethwei] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Ganchos y Patadas +1.
+BUZON x1 [lethwei] Tu maestro: Este mes no le has podido pagar. Vuelves a entrenar con lo que hay.
+BUZON x1 [muayAmateur] La prensa deportiva: Finalista: Mejor historia de superación. Se lo ha llevado otro.
+BUZON x1 [muayAmateur] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Def. Clinch y Clinch +1.
+BUZON x1 [muayAmateur] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Def. Clinch y Cruzado +1.
+BUZON x1 [muayAmateur] Tu gimnasio: Gia Podoshvili ha dejado los asaltos duros. Dice que quiere seguir viniendo a los cuarenta, y ya se le nota mejor.
+BUZON x11 [lethwei] Nueve Armas: Tenemos algo para ti. Lo tienes en Inicio.
+BUZON x2 [lethwei] Tu maestro: Se te nota lo que has trabajado: Ganchos +1.
+BUZON x3 [fullContact] Tu maestro: Se te nota lo que has trabajado: Cruzado +1.
+BUZON x3 [lethwei] Bare Knuckle Fight Kings: Tenemos algo para ti. Está en la app Deportes.
+BUZON x3 [muayAmateur] Guía: Capítulo nuevo: La edad en cada deporte.
+BUZON x3 [muayAmateur] Guía: Capítulo nuevo: La retirada. Y 1 más.
+BUZON x34 [muayAmateur] A Sobre Limpio: Esta semana hay directo de cartas. Tienes un sobre guardado.
+BUZON x4 [fullContact] Tu maestro: Se te nota lo que has trabajado: Movimiento +1.
+BUZON x5 [fullContact] Copa WAKU: Queremos verte antes de hablar de nada. Un día, a puerta cerrada.
+BUZON x5 [muayAmateur] Mundial IFMO: No han contestado.
+BUZON x5 [muayAmateur] Tu maestro: Se te nota lo que has trabajado: Patadas +1.
+BUZON x6 [fullContact] Copa del Mundo WAKU: Dicen que aún no sabes competir a sus reglas.
+BUZON x7 [muayAmateur] Continental IFMO: Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+BUZON x8 [muayAmateur] Tu maestro: Se te nota lo que has trabajado: Clinch +1.
+HITO x1 [fullContact] Lo dejas con Nerea: 
+HITO x1 [fullContact] Te despides de tu padre: 
+HITO x1 [lethwei] Conoces a tu hermano Rafael: 
+HITO x1 [lethwei] Fermín Robledo deja tu esquina: Quería estar con los suyos.
+HITO x1 [lethwei] Te casas con Laura: 
+HITO x1 [muayAmateur] Bronce: Mundial IFMO: Muay thai amateur
+HITO x1 [muayAmateur] Conoces a tu hermano Manuel: 
+HITO x1 [muayAmateur] Gala benéfica: Para el hospital infantil de tu ciudad.
+HITO x1 [muayAmateur] Julián Robledo deja tu esquina: Quería parar.
+HITO x1 [muayAmateur] Lo dejas con Lucía: 
+HITO x1 [muayAmateur] Lo dejas con Silvia: 
+HITO x3 [fullContact] Oro: Nacional de Full Contact: Full contact
+HITO x3 [muayAmateur] Oro: Nacional de Muay Thai: Muay thai amateur
+HITO x3 [muayAmateur] Os vais a vivir juntos: Con Lucía.
+HITO x3 [muayAmateur] Temporada redonda: Los 3 objetivos de 2027, cumplidos.
+LOGRO x1 [fullContact] dep.fullContact.nacional
+LOGRO x1 [fullContact] dep.fullContact.oro
+LOGRO x1 [fullContact] dep.fullContact.podio
+LOGRO x1 [fullContact] dep.fullContact.primera
+LOGRO x1 [fullContact] dep.fullContact.racha5
+LOGRO x1 [lethwei] dep.lethwei.fin
+LOGRO x1 [lethwei] dep.lethwei.primera
+LOGRO x1 [lethwei] dep.sinGuantes.primera
+LOGRO x1 [muayAmateur] dep.muayAmateur.continental
+LOGRO x1 [muayAmateur] dep.muayAmateur.nacional
+LOGRO x1 [muayAmateur] dep.muayAmateur.oro
+LOGRO x1 [muayAmateur] dep.muayAmateur.podio
+LOGRO x1 [muayAmateur] dep.muayAmateur.primera
+LOGRO x2 [muayAmateur] dep.muayAmateur.racha5
+LOGRO x2 [muayAmateur] season_perfect
+MENSAJE x1 [fullContact] Antonio (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [fullContact] Dani el Toro (Dani el Toro): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [fullContact] Dani el Toro (Dani el Toro): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [fullContact] Dani el Toro (Dani el Toro): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [fullContact] Dani el Toro (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [fullContact] Dani el Toro (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [fullContact] El Chino (El Chino): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [fullContact] El Chino (El Chino): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [fullContact] El Chino (El Chino): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [fullContact] El Chino (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [fullContact] El Chino (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [fullContact] El Chino (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [fullContact] El Chino (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [fullContact] El Chino (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [fullContact] Guillermo (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [fullContact] Iván (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [fullContact] Iván (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [fullContact] Iván (Iván): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [fullContact] Iván (Iván): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [fullContact] Kike (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [fullContact] Kike (El vestuario): Felicidades, crack. Los bollos, el lunes. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [fullContact] Kike (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [fullContact] Kike (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [fullContact] Kike (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [fullContact] Kike (Kike): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [fullContact] Kike (Kike): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [fullContact] Lito (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [fullContact] Lito (El vestuario): ¡Felicidades, máquina! <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [fullContact] Lucas (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [fullContact] Lucas (sparring) (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [fullContact] Lucas (sparring) (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. 
+MENSAJE x1 [fullContact] Lucas (sparring) (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [fullContact] Lucas (sparring) (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [fullContact] Lucas (sparring) (Lucas (sparring)): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [fullContact] Lucas (sparring) (Lucas (sparring)): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [fullContact] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [fullContact] Mamá (Mamá): 31 ya. Parece que fue ayer cuando te apuntaste al gimnasio del barrio. Felicidades. <¡Gracias a todos!>
+MENSAJE x1 [fullContact] Mamá (Mamá): Hace 30 años que me cambiaste la vida. Felicidades, mi niño. <¡Gracias a todos!>
+MENSAJE x1 [fullContact] Mamá (Mamá): ¡Felicidades, hijo! 29 años. Cuídate mucho, que te conozco. <¡Gracias a todos!>
+MENSAJE x1 [fullContact] Marcos (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [fullContact] Marcos (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [fullContact] Marcos (El vestuario): Felicidades, crack. Los bollos, el lunes. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [fullContact] Marcos (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [fullContact] Marcos (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [fullContact] Marcos (Marcos): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [fullContact] Marcos (Marcos): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [fullContact] Marcos (Marcos): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [fullContact] Marouan (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [fullContact] Marouan (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [fullContact] Nahuel (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [fullContact] Nahuel (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [fullContact] Nerea (Nerea): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [fullContact] Nerea (Nerea): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [fullContact] Nerea (Nerea): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [fullContact] Nerea (Nerea): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [fullContact] Nerea (Nerea): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [fullContact] Nerea (Nerea): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [fullContact] Nerea (Nerea): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [fullContact] Nerea (Nerea): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [fullContact] Nerea (Nerea): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [fullContact] Nerea (Nerea): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [fullContact] Nerea (Nerea): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [fullContact] Nerea (Nerea): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [fullContact] Nerea (Nerea): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [fullContact] Nerea (Nerea): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [fullContact] Sara (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. 
+MENSAJE x1 [fullContact] Sara (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [fullContact] Sara (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [fullContact] Sara (Sara): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [fullContact] Sara (Sara): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [fullContact] Sara (Sara): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [fullContact] Toni (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [fullContact] Toni (Toni): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [fullContact] Toni (Toni): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [fullContact] Toni (Toni): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [fullContact] Vitaliy (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. 
+MENSAJE x1 [lethwei] Alexandre (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [lethwei] Dani el Toro (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [lethwei] Dani el Toro (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. 
+MENSAJE x1 [lethwei] Dani el Toro (El vestuario): ¡Felicidades, máquina! <¡Gracias a todos!>
+MENSAJE x1 [lethwei] Dani el Toro (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [lethwei] El Chino (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [lethwei] El Chino (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [lethwei] El Chino (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [lethwei] El Chino (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. <¡Gracias a todos!>
+MENSAJE x1 [lethwei] Fermín Robledo (Fermín Robledo): Duerme. Es lo que más te va a ayudar ahora mismo. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x1 [lethwei] Fermín Robledo (Fermín Robledo): Esta semana, poco y bueno. Lo difícil ya está hecho. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x1 [lethwei] Fermín Robledo (Fermín Robledo): Nada de leer lo que dicen en las redes esta semana. Nada. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x1 [lethwei] Fermín Robledo (Fermín Robledo): Nada de leer lo que dicen en las redes esta semana. Nada. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x1 [lethwei] Fermín Robledo (Fermín Robledo): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x1 [lethwei] Fermín Robledo (Fermín Robledo): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x1 [lethwei] Fermín Robledo (Fermín Robledo): Repasamos el plan una vez más el jueves y ya no se toca. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x1 [lethwei] Fermín Robledo (Fermín Robledo): Repasamos el plan una vez más el jueves y ya no se toca. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x1 [lethwei] Geiker (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [lethwei] Iván (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [lethwei] Iván (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [lethwei] Iván (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. <¡Gracias a todos!>
+MENSAJE x1 [lethwei] Iván (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [lethwei] Iván (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [lethwei] Iván (Iván): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [lethwei] Jesus (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [lethwei] Kike (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [lethwei] Kike (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [lethwei] Kike (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [lethwei] Kike (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. 
+MENSAJE x1 [lethwei] Kike (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [lethwei] Kike (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [lethwei] Laura (Laura): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [lethwei] Laura (Laura): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [lethwei] Laura (Laura): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [lethwei] Laura (Laura): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [lethwei] Laura (Laura): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [lethwei] Laura (Laura): Lleva semanas ahí abajo. ¿Cuándo pensabas decírmelo? 
+MENSAJE x1 [lethwei] Laura (Laura): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [lethwei] Laura (Laura): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [lethwei] Laura (Laura): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [lethwei] Laura (Laura): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [lethwei] Lucas (sparring) (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [lethwei] Lucas (sparring) (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [lethwei] Lucas (sparring) (El vestuario): Felicidades, crack. Los bollos, el lunes. <¡Gracias a todos!>
+MENSAJE x1 [lethwei] Lucas (sparring) (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [lethwei] Lucas (sparring) (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [lethwei] Lucas (sparring) (Lucas (sparring)): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [lethwei] Lucas (sparring) (Lucas (sparring)): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [lethwei] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [lethwei] Marcos (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. <¡Gracias a todos!>
+MENSAJE x1 [lethwei] Marcos (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [lethwei] Marcos (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [lethwei] Marcos (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [lethwei] Marouan (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [lethwei] Marouan (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [lethwei] Marouan (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [lethwei] Michel (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [lethwei] Nico (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [lethwei] Sara (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [lethwei] Sara (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [lethwei] Sara (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [lethwei] Sara (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [lethwei] Toni (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [lethwei] Toni (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [lethwei] Toni (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [lethwei] Toni (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [lethwei] Toni (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [lethwei] Toni (Toni): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [lethwei] Toni (Toni): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [lethwei] Toni (Toni): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [muayAmateur] Adrien (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [muayAmateur] Adrien (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Antonio (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [muayAmateur] Cristina (Cristina): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [muayAmateur] Cristina (Cristina): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [muayAmateur] Cristina (Cristina): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [muayAmateur] Cristina (Cristina): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [muayAmateur] Cristina (Cristina): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [muayAmateur] Cristina (Cristina): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [muayAmateur] Cristina (Cristina): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [muayAmateur] Dani el Toro (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [muayAmateur] Dani el Toro (El vestuario): Felicidades, crack. Los bollos, el lunes. <¡Gracias a todos!>
+MENSAJE x1 [muayAmateur] Dani el Toro (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Dani el Toro (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Dani el Toro (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. 
+MENSAJE x1 [muayAmateur] El Chino (El Chino): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [muayAmateur] El Chino (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] El Chino (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] El Chino (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] El Chino (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. <¡Gracias a todos!>
+MENSAJE x1 [muayAmateur] Fidel Hidalgo (Fidel Hidalgo): Ganaste tú. El año que viene te la quito. 
+MENSAJE x1 [muayAmateur] Iván (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Iván (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [muayAmateur] Iván (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Jesus (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [muayAmateur] Jesus (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. <¡Gracias a todos!>
+MENSAJE x1 [muayAmateur] Jesus (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Jose (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Kike (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [muayAmateur] Kike (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. 
+MENSAJE x1 [muayAmateur] Kike (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Kike (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Kike (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Lito (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Lucas (sparring) (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Lucas (sparring) (Lucas (sparring)): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [muayAmateur] Lucas (sparring) (Lucas (sparring)): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [muayAmateur] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [muayAmateur] Lucía (Lucía): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [muayAmateur] Lucía (Lucía): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [muayAmateur] Lucía (Lucía): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [muayAmateur] Lucía (Lucía): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [muayAmateur] Lucía (Lucía): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [muayAmateur] Lucía (Lucía): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [muayAmateur] Lucía (Lucía): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [muayAmateur] Marcos (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Marcos (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Marcos (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Marcos (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [muayAmateur] Marcos (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [muayAmateur] Marcos (El vestuario): ¡Felicidades, máquina! <¡Gracias a todos!>
+MENSAJE x1 [muayAmateur] Marcos (Marcos): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [muayAmateur] Pablo (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Salah (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Sara (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Sara (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Sara (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Sara (Sara): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [muayAmateur] Silvia (Silvia): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [muayAmateur] Silvia (Silvia): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [muayAmateur] Silvia (Silvia): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [muayAmateur] Toni (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [muayAmateur] Toni (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. <¡Gracias a todos!>
+MENSAJE x1 [muayAmateur] Toni (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Toni (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayAmateur] Toni (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [muayAmateur] Toni (Toni): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [muayAmateur] Toni (Toni): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [muayAmateur] Toni (Toni): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [muayAmateur] Yuri (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. 
+MENSAJE x10 [muayAmateur] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x10 [muayAmateur] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x2 [fullContact] El Chino (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x2 [fullContact] Mamá (Mamá): ¡28! Esta noche, tarta. Aunque estés a dieta. Un trozo pequeño. <¡Gracias a todos!>
+MENSAJE x2 [fullContact] Nerea (Nerea): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [fullContact] Pablo (Pablo): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [fullContact] Pablo (Pablo): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [fullContact] Pablo (Pablo): Nos vamos de casa rural el finde. Dime que esta vez sí. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [fullContact] Pablo (Pablo): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [lethwei] Dani el Toro (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x2 [lethwei] Edu (Edu): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [lethwei] Edu (Edu): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [lethwei] Edu (Edu): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [lethwei] Edu (Edu): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [lethwei] Edu (Edu): Nos vamos de casa rural el finde. Dime que esta vez sí. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [lethwei] Edu (Edu): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [lethwei] Edu (Edu): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [lethwei] Edu (Edu): ¿Quedamos mañana? Hace mil que no te veo la cara. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [lethwei] Iván (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x2 [lethwei] Laura (Laura): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [lethwei] Laura (Laura): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [lethwei] Laura (Laura): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [lethwei] Laura (Laura): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [lethwei] Laura (Laura): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [lethwei] Laura (Laura): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [lethwei] Lucas (sparring) (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x2 [lethwei] Sara (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x2 [lethwei] Toni (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x2 [lethwei] Tu entrenador (Tu entrenador): Nada de leer lo que dicen en las redes esta semana. Nada. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x2 [lethwei] Tu entrenador (Tu entrenador): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x2 [lethwei] Tu entrenador (Tu entrenador): Repasamos el plan una vez más el jueves y ya no se toca. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x2 [muayAmateur] Chema (Chema): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [muayAmateur] Chema (Chema): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Voy, pero un rato.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [muayAmateur] Chema (Chema): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Voy, pero un rato.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [muayAmateur] Chema (Chema): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [muayAmateur] Chema (Chema): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Voy, pero un rato.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [muayAmateur] Chema (Chema): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Voy, pero un rato.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [muayAmateur] Chema (Chema): Nos vamos de casa rural el finde. Dime que esta vez sí. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [muayAmateur] Chema (Chema): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [muayAmateur] Dani el Toro (Dani el Toro): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [muayAmateur] Dani el Toro (Dani el Toro): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [muayAmateur] Dani el Toro (Dani el Toro): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [muayAmateur] Dani el Toro (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x2 [muayAmateur] El Chino (El Chino): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [muayAmateur] El Chino (El Chino): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [muayAmateur] Iván (Iván): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [muayAmateur] Iván (Iván): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [muayAmateur] Julián Robledo (Julián Robledo): Duerme. Es lo que más te va a ayudar ahora mismo. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x2 [muayAmateur] Julián Robledo (Julián Robledo): He dejado tu libreta en la taquilla. Léela antes de cada pelea. 
+MENSAJE x2 [muayAmateur] Julián Robledo (Julián Robledo): ¿Tienes un rato? Quiero hablar contigo, y no por aquí. 
+MENSAJE x2 [muayAmateur] Kike (Kike): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [muayAmateur] Kike (Kike): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [muayAmateur] Kike (Kike): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [muayAmateur] Mamá (Mamá): 29 ya. Parece que fue ayer cuando te apuntaste al gimnasio del barrio. Felicidades. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x2 [muayAmateur] Mamá (Mamá): Hace 31 años que me cambiaste la vida. Felicidades, mi niño. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x2 [muayAmateur] Marcos (Marcos): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [muayAmateur] Marcos (Marcos): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [muayAmateur] Sara (Sara): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [muayAmateur] Sara (Sara): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [muayAmateur] Toni (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x2 [muayAmateur] Tu entrenador (Tu entrenador): Ya tengo tres cosas que cambiar. Te las digo mañana en persona. 
+MENSAJE x3 [fullContact] Dani el Toro (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x3 [fullContact] El Chino (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x3 [fullContact] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x3 [fullContact] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x3 [fullContact] Mamá (Mamá): ¿Has comido? <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x3 [fullContact] Pablo (Pablo): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x3 [fullContact] Pablo (Pablo): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [fullContact] Pablo (Pablo): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [fullContact] Pablo (Pablo): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x3 [fullContact] Pablo (Pablo): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x3 [fullContact] Pablo (Pablo): ¿Quedamos mañana? Hace mil que no te veo la cara. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [fullContact] Sara (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x3 [fullContact] Sara (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x3 [fullContact] Tu entrenador (Tu entrenador): Duerme. Es lo que más te va a ayudar ahora mismo. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x3 [fullContact] Tu entrenador (Tu entrenador): Esta semana, poco y bueno. Lo difícil ya está hecho. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [lethwei] +34 616 106 611 (+34 616 106 611): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x3 [lethwei] +34 691 213 059 (+34 691 213 059): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [lethwei] Edu (Edu): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x3 [lethwei] Edu (Edu): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [lethwei] El Chino (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x3 [lethwei] El Chino (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x3 [lethwei] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x3 [lethwei] Mamá (Mamá): ¿Has comido? <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x3 [lethwei] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x3 [muayAmateur] +34 627 421 848 (+34 627 421 848): Cuánto postureo y qué poca pelea. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x3 [muayAmateur] +34 644 192 623 (+34 644 192 623): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [muayAmateur] +34 669 741 194 (+34 669 741 194): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x3 [muayAmateur] Chema (Chema): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [muayAmateur] Chema (Chema): ¿Quedamos mañana? Hace mil que no te veo la cara. <Voy, pero un rato.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x3 [muayAmateur] Mamá (Mamá): ¡28! Esta noche, tarta. Aunque estés a dieta. Un trozo pequeño. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x3 [muayAmateur] Mamá (Mamá): ¡Felicidades, hijo! 30 años. Cuídate mucho, que te conozco. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x3 [muayAmateur] Papá (Familia): Hoy no hay sparring para el cumpleañero. Mañana, doble. 
+MENSAJE x3 [muayAmateur] Sara (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x3 [muayAmateur] Tu entrenador (Tu entrenador): Duerme. Es lo que más te va a ayudar ahora mismo. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [muayAmateur] Tu entrenador (Tu entrenador): ¿Tienes un rato? Quiero hablar contigo, y no por aquí. 
+MENSAJE x4 [fullContact] +34 621 034 450 (+34 621 034 450): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [fullContact] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x4 [lethwei] +34 616 616 010 (+34 616 616 010): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [lethwei] +34 622 283 436 (+34 622 283 436): Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [lethwei] +34 688 472 843 (+34 688 472 843): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [lethwei] +34 699 110 457 (+34 699 110 457): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [lethwei] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x4 [lethwei] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x4 [lethwei] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x4 [lethwei] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x4 [lethwei] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x4 [lethwei] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x4 [lethwei] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x4 [lethwei] Primo Luis (Primo Luis): Primo, ¿me puedes conseguir dos entradas para tu próxima pelea? Te las pago, eh. <Te las regalo yo.><Te las consigo, pero pagando.><Esta vez no puedo, están imposibles.>
+MENSAJE x4 [lethwei] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay descuento para los tuyos o qué? <Invito yo, no te preocupes.><Te paso el enlace de la promotora.><Están agotadas, lo siento.>
+MENSAJE x4 [muayAmateur] +34 601 576 249 (+34 601 576 249): Siempre digo que vas a perder. Algún día acierto. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x4 [muayAmateur] +34 622 220 898 (+34 622 220 898): Retírate ya, que da pena verte. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x4 [muayAmateur] +34 628 713 548 (+34 628 713 548): Eres un paquete. El próximo te duerme. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x4 [muayAmateur] +34 629 539 989 (+34 629 539 989): Te han regalado todas las peleas. Todo el mundo lo sabe. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x4 [muayAmateur] +34 633 641 884 (+34 633 641 884): Eres un paquete. El próximo te duerme. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x4 [muayAmateur] +34 637 364 746 (+34 637 364 746): Siempre digo que vas a perder. Algún día acierto. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x4 [muayAmateur] +34 637 499 055 (+34 637 499 055): Retírate ya, que da pena verte. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x4 [muayAmateur] +34 682 736 868 (+34 682 736 868): Te han regalado todas las peleas. Todo el mundo lo sabe. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x4 [muayAmateur] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x4 [muayAmateur] Mamá (Mamá): ¿Has comido? <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x4 [muayAmateur] Papá (Familia): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x4 [muayAmateur] Papá (Familia): Un año más viejo y todavía pegas como un crío. Felicidades. 
+MENSAJE x4 [muayAmateur] Papá (Familia): ¡Felicidades, máquina! 
+MENSAJE x4 [muayAmateur] Tu entrenador (Tu entrenador): Esta semana, poco y bueno. Lo difícil ya está hecho. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x4 [muayAmateur] Tu entrenador (Tu entrenador): Nada de leer lo que dicen en las redes esta semana. Nada. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x5 [fullContact] +34 605 984 417 (+34 605 984 417): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x5 [fullContact] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más? <Os pago yo el viaje y la comida.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x5 [lethwei] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Habría forma de conseguirle una entrada? <Invito yo, no te preocupes.><Te paso el enlace de la promotora.><Están agotadas, lo siento.>
+MENSAJE x5 [lethwei] Primo Luis (Primo Luis): Que dice mi novia que si hay entradas para la pelea, que le hace ilusión. <Te las regalo yo.><Te las consigo, pero pagando.><Esta vez no puedo, están imposibles.>
+MENSAJE x5 [muayAmateur] +34 697 868 176 (+34 697 868 176): Cuánto postureo y qué poca pelea. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x5 [muayAmateur] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x5 [muayAmateur] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x5 [muayAmateur] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x5 [muayAmateur] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x5 [muayAmateur] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos? <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x5 [muayAmateur] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más? <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x5 [muayAmateur] Tu entrenador (Tu entrenador): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x5 [muayAmateur] Tu entrenador (Tu entrenador): Repasamos el plan una vez más el jueves y ya no se toca. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x6 [fullContact] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x6 [fullContact] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x6 [fullContact] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos? <Os pago yo el viaje y la comida.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x6 [fullContact] Primo Luis (Primo Luis): Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío. <Venid. Invito yo, no te preocupes.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x6 [fullContact] Primo Luis (Primo Luis): Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión. <Venid. Invito yo, no te preocupes.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x6 [muayAmateur] Primo Luis (Primo Luis): Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío. <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x6 [muayAmateur] Primo Luis (Primo Luis): Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión. <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Es muy lejos, no os compensa.>
+MENSAJE x8 [muayAmateur] +34 621 935 783 (+34 621 935 783): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x8 [muayAmateur] +34 692 852 935 (+34 692 852 935): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x8 [muayAmateur] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x8 [muayAmateur] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x9 [muayAmateur] +34 628 959 440 (+34 628 959 440): Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo. <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x9 [muayAmateur] +34 672 828 430 (+34 672 828 430): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x9 [muayAmateur] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x9 [muayAmateur] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MOMENTO x1 [fullContact] -3 moral · Ves tu último combate sin sonido. Tres veces.
+MOMENTO x1 [fullContact] Antonio Josep Marti Segarba, tu compañero de gimnasio, cuelga los guantes. El vestuario le despide.
+MOMENTO x1 [fullContact] Vitaliy Kozlov le ha pedido a Ginés Cifuentes, delante de todos, que se quede.
+MOMENTO x1 [lethwei] +5 fatiga · Las manos en hielo mientras cenas. Coges el tenedor como puedes.
+MOMENTO x1 [lethwei] -3 moral · +1 disciplina · Ves tu último combate sin sonido. Tres veces.
+MOMENTO x1 [muayAmateur] Julián Robledo ha vaciado media taquilla. «Limpieza», dice.
+MOMENTO x1 [muayAmateur] Lo de Julián Robledo ha salido en las noticias. Ya lo sabe todo el mundo.
+MOMENTO x1 [muayAmateur] Sparrings nuevos en Gimnasio Local (Tu Barrio): Kickboxer de Montreal, Nak muay de Bangkok.
+MOMENTO x1 [muayAmateur] Sparrings nuevos en Gimnasio Local (Tu Barrio): Muay thai de Curitiba, Kickboxer de Denver.
+MOMENTO x12 [muayAmateur] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Kickboxer de Denver.
+MOMENTO x2 [fullContact] +4 fatiga · Calientas el doble que los demás. Nadie dice nada.
+MOMENTO x2 [fullContact] +6 fatiga · Series en la pista hasta que se va la luz.
+MOMENTO x2 [fullContact] Ginés Cifuentes te mira entrenar desde la puerta, sin entrar.
+MOMENTO x2 [lethwei] Nico Medinas, tu compañero de gimnasio, lo deja. El vestuario le despide.
+MOMENTO x2 [muayAmateur] +3 fatiga · -1 disciplina · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x2 [muayAmateur] +3 moral · En el vestuario han colgado una foto tuya. Está torcida.
+MOMENTO x2 [muayAmateur] +6 fatiga · Media hora de agarre sin soltar. Te llevas la frente roja.
+MOMENTO x2 [muayAmateur] En el vestuario han colgado una foto tuya. Está torcida.
+MOMENTO x2 [muayAmateur] Fabrice Yagoue Siaksu le ha dicho a Julián Robledo que se vaya, que aquí nadie le va a dar las gracias.
+MOMENTO x2 [muayAmateur] Fabrice Yagoue Siaksu se va de Gimnasio Local (Tu Barrio).
+MOMENTO x2 [muayAmateur] Sparrings nuevos en Gimnasio Local (Tu Barrio): Nak muay de Bangkok, Kickboxer de Montreal.
+MOMENTO x3 [fullContact] +1 moral · +5 fatiga · Doscientas patadas por lado. El saco se mueve; tú también.
+MOMENTO x3 [muayAmateur] +$120 · Das una clase a una empresa. Vienen con zapatillas de correr.
+MOMENTO x3 [muayAmateur] +1 Patadas · +5 fatiga · Doscientas patadas por lado. El saco se mueve; tú también.
+MOMENTO x3 [muayAmateur] +1 cardio · +6 fatiga · Series en la pista hasta que se va la luz.
+MOMENTO x3 [muayAmateur] +1 disciplina · Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [muayAmateur] +3 fatiga · +1 disciplina · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x3 [muayAmateur] +3 fatiga · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x3 [muayAmateur] +4 fatiga · Ayudas con los pequeños. Uno te gana y lo celebra en serio.
+MOMENTO x3 [muayAmateur] +4 fatiga · La espinilla ya no duele al dar. Duele al dormir.
+MOMENTO x3 [muayAmateur] +5 fatiga · Doble sesión. Cenas de pie, mirando la nevera.
+MOMENTO x3 [muayAmateur] +5 fatiga · Doscientas patadas por lado. El saco se mueve; tú también.
+MOMENTO x3 [muayAmateur] +6 fatiga · -2 moral · Cuatro horas de furgoneta para entrenar una.
+MOMENTO x3 [muayAmateur] -$70 · Licencia federativa y seguro. Todos los años sube un poco.
+MOMENTO x3 [muayAmateur] -1 disciplina · Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [muayAmateur] -3 fatiga · Cena del equipo. Nadie habla de pesos en toda la noche.
+MOMENTO x3 [muayAmateur] -3 moral · Uno que empezó después que tú te gana en el entrenamiento.
+MOMENTO x3 [muayAmateur] -7 fatiga · Hoy solo estirar y a casa. El cuerpo lo agradece.
+MOMENTO x3 [muayAmateur] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Muay thai de Curitiba.
+MOMENTO x3 [muayAmateur] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Nak muay de Bangkok.
+MOMENTO x3 [muayAmateur] Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [muayAmateur] Tu maestro te pone de ejemplo. Te arde la cara.
+MOMENTO x4 [muayAmateur] -5 fatiga · El fisio del club te hace un hueco y no te cobra.
+MOMENTO x44 [muayAmateur] Antonio Josep Marti Segarba se va de Gimnasio Local (Tu Barrio) y llega Lito Gonzales a entrenar contigo.
+MOMENTO x52 [muayAmateur] +42 seguidores · Un vídeo tuyo de once segundos le gusta a gente que no conoces.
+MOMENTO x6 [muayAmateur] -5 fatiga · +3 moral · El fisio del club te hace un hueco y no te cobra.
+MOMENTO x7 [muayAmateur] +2 moral · Tu maestro te pone de ejemplo. Te arde la cara.
+MOMENTO x7 [muayAmateur] +3 moral · -3 fatiga · Cena del equipo. Nadie habla de pesos en toda la noche.
+NOTICIA x1 [fullContact] Abdul-Kareem Al-Salhi prueba en kickboxing: debuta con Título Continental ISKB.
+NOTICIA x1 [fullContact] Absolute Championship League y ONI Championship se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [fullContact] Akhmed Alilov vuelve a pelear a los 38 años y firma con BCF. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [fullContact] Andrew Hughes, campeón en EBJ Invitational (solo sumisión).
+NOTICIA x1 [fullContact] Charles Oliveiro deja Atlantic Elite Team (Florida) y se va a APEX FIGHT LAB (Las Vegas).
+NOTICIA x1 [fullContact] Charles Oliveiro vuelve a Atlantic Elite Team (Florida), donde fue campeón, para llevar el gimnasio.
+NOTICIA x1 [fullContact] El cinturón de Fight Nations Tour queda vacante. Lom-Ali Eskiyev es el nuevo campeón.
+NOTICIA x1 [fullContact] El cinturón de Road Fight Club queda vacante. Sang-hoon Lim es el nuevo campeón.
+NOTICIA x1 [fullContact] El contrato de Juan Prueba con ProGuard Equipment ha expirado.
+NOTICIA x1 [fullContact] Felipe Douglara vuelve a pelear a los 37 años y firma con GWR. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [fullContact] Graeme Kinsella deja los banquillos a los 65 años. Se va de Atlantic Elite Team (Florida).
+NOTICIA x1 [fullContact] Gulf Warriors abre la cartera: ficha a Ori Saruta, Griffin Thomason, A.J. Cunninghem y 3 más.
+NOTICIA x1 [fullContact] Jimmy Sandlimov cuelga los guantes y abre su gimnasio en Pekín: Gimnasio Sandlimov.
+NOTICIA x1 [fullContact] Joan-Benjamin Gabarri, campeón en Masters IJK (judo).
+NOTICIA x1 [fullContact] KSV Fight Night recorta gastos: le faltan nombres arriba.
+NOTICIA x1 [fullContact] KSV Fight Night recorta gastos: no llena.
+NOTICIA x1 [fullContact] Kaecy Raddone vuelve a pelear a los 38 años y firma con JSK. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [fullContact] Kim Min-hyun vuelve a pelear a los 30 años y firma con RFC. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [fullContact] Maike Linhares Galvao Amorin vuelve a pelear a los 37 años y firma con NZF. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [fullContact] Makhmud Sabyrkhin, campeón en Mundial World Boxeo (boxeo amateur).
+NOTICIA x1 [fullContact] Mateusz Gamrat cuelga los guantes y abre su gimnasio en Calgary: Gimnasio Gamrat.
+NOTICIA x1 [fullContact] Mikuru Asakawa cuelga los guantes y abre su gimnasio en Bogotá: Gimnasio Asakawa.
+NOTICIA x1 [fullContact] Pawel Politena vuelve a pelear a los 38 años y firma con DPT. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [fullContact] Rizen FF abre la cartera: ficha a Fathy Mahmudov, Pavel Gordenev, Abdul-Rakhman Dudalov y 3 más.
+NOTICIA x1 [fullContact] Shamil Gasanbek deja Ortega Team y se va a Mendes Jiu-Jitsu.
+NOTICIA x1 [fullContact] Takashi Mochizumi vuelve a pelear a los 30 años y firma con PNK. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [fullContact] Ultimate Fighting Association recorta gastos: tuvo que devolver las entradas de una noche grande.
+NOTICIA x1 [lethwei] Abdulgadzhi Gazalilov cuelga los guantes y abre su gimnasio en Santiago: Gimnasio Gazalilov.
+NOTICIA x1 [lethwei] Bryan Duraev, campeón en Bare Knuckle Fight Kings (boxeo sin guantes).
+NOTICIA x1 [lethwei] El cinturón de AMK Fight Nights queda vacante. Akhmed Alilov es el nuevo campeón.
+NOTICIA x1 [lethwei] Eoghan O'Flanain, campeón en Mundial UWV de Grappling (grappling).
+NOTICIA x1 [lethwei] Fermín Robledo y Juan Prueba dejan de trabajar juntos
+NOTICIA x1 [lethwei] Fermín Robledo: «Lo mejor que he hecho en mi vida lo hice con Juan Prueba»
+NOTICIA x1 [lethwei] Genta Fukamaki vuelve a pelear a los 27 años y firma con SHO. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [lethwei] Heriberto Tablada deja los banquillos a los 66 años. Se va de Brazilian Masters (Río).
+NOTICIA x1 [lethwei] Htet Zin gana a Juan Prueba en Estadio Thein Phyo por TKO en el asalto 5.
+NOTICIA x1 [lethwei] Ivan Bondarenko deja Brenner Performance y se va a AKC (American Kombat Center).
+NOTICIA x1 [lethwei] Jamie Mullarley vuelve a pelear a los 35 años y firma con KSV. Solo ha dado un nombre: Ludovit Kleiner.
+NOTICIA x1 [lethwei] Juan Prueba firma en Bare Knuckle Fight Kings: boxeo sin guantes contra Nacho Gil.
+NOTICIA x1 [lethwei] Juan Prueba gana a Nacho Gil en Bare Knuckle Fight Kings por decisión mayoritaria.
+NOTICIA x1 [lethwei] Juan Prueba se casa con Laura. Fiesta grande en el gimnasio.
+NOTICIA x1 [lethwei] KSV Fight Night abre la cartera: ficha a Bartek Skowyras, Gökhan Aksoy, Dom Mar Fang y 3 más.
+NOTICIA x1 [lethwei] Kacper Formelski deja Escuela Vorontsov y se va a Atlantic Elite Team (Florida).
+NOTICIA x1 [lethwei] La comisión suspende a Juan Prueba 14 días por daño acumulado.
+NOTICIA x1 [lethwei] La comisión suspende a Juan Prueba 90 días por KO.
+NOTICIA x1 [lethwei] La comisión suspende a Juan Prueba hasta alta médica: 180 días si no pasa las pruebas neurológicas, 60 si salen limpias.
+NOTICIA x1 [lethwei] Michael Duforte cuelga los guantes y abre su gimnasio en Ottawa: Gimnasio Duforte.
+NOTICIA x1 [lethwei] O'Shaquie Fostera, campeón en Organización Internacional IBQ (boxeo).
+NOTICIA x1 [lethwei] ONI Championship cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x1 [lethwei] ONI Championship recorta gastos: tuvo que devolver las entradas de una noche grande.
+NOTICIA x1 [lethwei] Pro Fighters Championship recorta gastos: se quedó sin tele.
+NOTICIA x1 [lethwei] Pro Fighters Championship se lanza a México: hará eventos allí los dos próximos años.
+NOTICIA x1 [lethwei] Pro Fighters Championship vuelve a la televisión.
+NOTICIA x1 [lethwei] Ramazan Karimov deja AKC (American Kombat Center): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x1 [lethwei] Rizen FF recorta gastos: no llena.
+NOTICIA x1 [lethwei] Se acaba la suspensión médica de Juan Prueba: ya puede volver a pelear.
+NOTICIA x1 [lethwei] Se retrasa la pelea de Juan Prueba contra Htet Zin: 26 días más.
+NOTICIA x1 [lethwei] Thanawat Daengdee, campeón en Consejo Mundial WMK (muay thai).
+NOTICIA x1 [lethwei] Un fondo de inversión compra KSV Fight Night: bolsas dobles y fichajes de nombre.
+NOTICIA x1 [muayAmateur] Felipe Douglara vuelve a pelear a los 38 años y firma con HXM. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [muayAmateur] Juan Prueba no va a Continental IFMO. La rodilla no le deja competir.
+NOTICIA x1 [muayAmateur] Juan Prueba no va a Nacional de Muay Thai. No se presenta.
+NOTICIA x1 [muayAmateur] Juan Prueba pelea en una gala benéfica para el hospital infantil. Se agotan las entradas.
+NOTICIA x1 [muayAmateur] Juan Prueba, bronce en Mundial IFMO (muay thai amateur).
+NOTICIA x1 [muayAmateur] Juan Prueba, oro en Continental IFMO (muay thai amateur).
+NOTICIA x1 [muayAmateur] Julián Robledo deja los gimnasios después de trabajar con Juan Prueba
+NOTICIA x1 [muayAmateur] Julián Robledo podría dejar a Juan Prueba
+NOTICIA x1 [muayAmateur] KSV Fight Night recorta gastos: se quedó sin tele.
+NOTICIA x1 [muayAmateur] KSV Fight Night se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x1 [muayAmateur] KSV Fight Night y ONI Championship se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [muayAmateur] ONI Championship recorta gastos: le faltan nombres arriba.
+NOTICIA x1 [muayAmateur] PJ Dukuev, campeón en Copa del Mundo UWV de Lucha Libre (lucha libre olímpica).
+NOTICIA x1 [muayAmateur] Pro Fighters Championship se lanza a Canadá: hará eventos allí los dos próximos años.
+NOTICIA x1 [muayAmateur] Ryo Minamoto hará desde ahora los combates de ONI Championship.
+NOTICIA x1 [muayAmateur] Se acaba el dinero del fondo en Naizar FC: vuelve a pagar lo de antes y se habla de despidos.
+NOTICIA x1 [muayAmateur] Taiki Naimi, campeón en ONI Kickboxing (kickboxing).
+NOTICIA x1 [muayAmateur] Takashi Matsumoto vuelve a pelear a los 37 años y firma con PNK. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [muayAmateur] Tatsuya Saikawa cuelga los guantes y abre su gimnasio en Seúl: Gimnasio Saikawa.
+NOTICIA x1 [muayAmateur] Todos hablan de Chan-ho Hwang: 24 años, 0-0 y un techo que asusta. Apunta el nombre.
+NOTICIA x1 [muayAmateur] Todos hablan de Do-yoon Yang: 23 años, 0-0 y un techo que asusta. Apunta el nombre.
+NOTICIA x1 ¡JAULA! [fullContact] Andrew Owen (7-0) se gana la UFA en la Contender: gana a Sang-hoon Lim por DEC en el 3.
+NOTICIA x1 ¡JAULA! [muayAmateur] Gadzhimurad Magomedayev (10-2-1) se gana la UFA en la Contender: gana a Tazabek Bayandy por DEC en el 3.
+NOTICIA x1 ¡JAULA! [muayAmateur] Sang-hoon Hwang (6-3) se gana la UFA en la Contender: gana a Ethan Burmington por DEC en el 3.
+NOTICIA x1 ¡MMA! ¡JAULA! [lethwei] Ilia Topurava deja Lemaire Boxe & MMA y se va a APEX FIGHT LAB (Las Vegas).
+NOTICIA x1 ¡MMA! ¡JAULA! [lethwei] Kacper Formelski cambia de representante: deja Global MMA Partners por Apex Fight Group.
+NOTICIA x1 ¡MMA! ¡JAULA! [muayAmateur] Ilia Topurava deja Desert Mind MMA (Albuquerque) y se va a APEX FIGHT LAB (Las Vegas).
+NOTICIA x1 ¡jaula! ¡JAULA! [lethwei] Turki Nasser deja sambo y debuta en la jaula: PNK.
+NOTICIA x1 ¡jaula! ¡JAULA! [muayAmateur] Rolan Zinnatiev deja combat sambo y debuta en la jaula: OCG.
+NOTICIA x1 ¡kimono! [lethwei] Anderson Munoz, campeón en Mundial Profesional AJK (jiu-jitsu con kimono).
+NOTICIA x10 [muayAmateur] Akzhol Makhmutov, campeón en Copa del Mundo UWV de Grecorromana (lucha grecorromana).
+NOTICIA x10 [muayAmateur] Ivan Tkachento, campeón en Copa del Mundo WAKU (full contact).
+NOTICIA x10 [muayAmateur] Navid Jafari, campeón en Copa del Mundo de Sanda (sanda).
+NOTICIA x10 ¡JAULA! [muayAmateur] Umut Bird (10-1) se gana la UFA en la Contender: gana a Tazabek Bayandy por KO en el 1.
+NOTICIA x11 [muayAmateur] Jamel Herrera, campeón en Mundial WBKB sin Guantes (boxeo sin guantes).
+NOTICIA x11 [muayAmateur] Ye Hlaing, campeón en Mundial WLB de Lethwei (lethwei).
+NOTICIA x11 ¡JAULA! [muayAmateur] Nick Rodrigues, campeón en UFA BJJ (grappling).
+NOTICIA x12 [muayAmateur] Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos.
+NOTICIA x13 [muayAmateur] Damir Bondarenko, campeón en Copa del Mundo FIAZ de Combat Sambo (combat sambo).
+NOTICIA x13 [muayAmateur] Todos hablan de Kenta Fujita: 23 años, 0-0 y un techo que asusta. Apunta el nombre.
+NOTICIA x13 ¡JAULA! [muayAmateur] Steve Collinson (11-1) se gana la UFA en la Contender: gana a Miguel Navarros por DEC en el 3.
+NOTICIA x16 [muayAmateur] Andrew Tackent, campeón en Invitacional del Millón (grappling).
+NOTICIA x2 [fullContact] Gadzhi Rabadan vuelve a pelear a los 37 años y firma con PFC. Le preguntan por qué y se encoge de hombros.
+NOTICIA x2 [fullContact] Juan Pablo Vieiras deja Atlantic Elite Team (Florida): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x2 [fullContact] Juan Prueba competirá en Copa WAKU: full contact.
+NOTICIA x2 [fullContact] Nikita Kulshov deja Northstar Gym (Montreal): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x2 [fullContact] Osleys Iglesintes, campeón en Cinturón de la Lona (boxeo).
+NOTICIA x2 [fullContact] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril)
+NOTICIA x2 [fullContact] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente)
+NOTICIA x2 [fullContact] 🃏 La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Feliz 1 de abril)
+NOTICIA x2 [lethwei] Juan Prueba gana a Htet Zin en Estadio Thein Phyo por KO en el asalto 3.
+NOTICIA x2 [lethwei] Pro Fighters Championship se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x2 [muayAmateur] Andrei Goncharenko prueba en kickboxing: debuta con Título Continental ISKB.
+NOTICIA x2 [muayAmateur] Curro Zamorano entrena desde hoy a Juan Prueba
+NOTICIA x2 [muayAmateur] El cinturón de ONI Championship queda vacante. Evgenii Antonenko es el nuevo campeón.
+NOTICIA x2 [muayAmateur] Juan Prueba cierra acuerdo con ProGuard Equipment.
+NOTICIA x2 [muayAmateur] Juan Prueba competirá en Continental IFMO: muay thai amateur.
+NOTICIA x2 [muayAmateur] La agencia EuroFight Agency contacta a Juan Prueba.
+NOTICIA x2 [muayAmateur] Lom-Ali Eskirov cuelga los guantes a los 38 años con un récord de 30-9. Se acaba una era en la división.
+NOTICIA x2 [muayAmateur] ONI Championship recorta gastos: no llena.
+NOTICIA x2 [muayAmateur] ONI Championship se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x2 [muayAmateur] ONI Championship vuelve a la televisión.
+NOTICIA x2 [muayAmateur] 🃏 El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Feliz 1 de abril)
+NOTICIA x2 [muayAmateur] 🃏 El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Inocente, inocente)
+NOTICIA x2 [muayAmateur] 🏅 LOGRO: 🎯 Temporada Redonda — Cumple los tres objetivos de un año.
+NOTICIA x2 ¡MMA! ¡JAULA! [muayAmateur] Akbar Abdullov deja Desert Mind MMA (Albuquerque): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x24 [muayAmateur] La agencia Norte Fight Management contacta a Juan Prueba.
+NOTICIA x3 [fullContact] Cage Warlords y Legado Fight Alliance se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x3 [fullContact] Mario Reyes, campeón en Mundial CJK (combat jiu-jitsu).
+NOTICIA x3 [lethwei] El cinturón de M-2 Global queda vacante. Silvestre Sanches es el nuevo campeón.
+NOTICIA x3 [lethwei] Jake Marshall gana a Juan Prueba en Estadio Thein Phyo por KO en el asalto 5.
+NOTICIA x3 [lethwei] Juan Prueba gana a Htet Tun en Estadio Thein Phyo por TKO en el asalto 5.
+NOTICIA x3 [muayAmateur] Helena Szalai hará desde ahora los combates de KSV Fight Night.
+NOTICIA x3 [muayAmateur] Ilia Topurava prueba en boxeo sin guantes: debuta con Bare Knuckle Fight Kings.
+NOTICIA x3 [muayAmateur] Juan Prueba cierra 2027 con todos sus objetivos cumplidos.
+NOTICIA x3 [muayAmateur] La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+NOTICIA x3 [muayAmateur] Naizar FC abre la cartera: ficha a Roderik Szilveira, Milson Castedo, Max Metzgara y 3 más.
+NOTICIA x3 [muayAmateur] Rafael Fizikov prueba en boxeo: debuta con Riyad Fight Season.
+NOTICIA x3 [muayAmateur] Tarik Khbaboz, campeón en Mundial WKM (kickboxing).
+NOTICIA x3 [muayAmateur] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente)
+NOTICIA x3 [muayAmateur] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril)
+NOTICIA x3 [muayAmateur] 🃏 La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Inocente, inocente)
+NOTICIA x3 [muayAmateur] 🃏 Los jueces podrán puntuar desde casa por videollamada a partir del mes que viene. (Feliz 1 de abril)
+NOTICIA x3 [muayAmateur] 🃏 Los jueces podrán puntuar desde casa por videollamada a partir del mes que viene. (Inocente, inocente)
+NOTICIA x3 [muayAmateur] 🃏 Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más. (Feliz 1 de abril)
+NOTICIA x3 [muayAmateur] 🃏 Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más. (Inocente, inocente)
+NOTICIA x3 [muayAmateur] 🎂 Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz.
+NOTICIA x3 ¡MMA! ¡JAULA! [muayAmateur] Nick Fiorello deja Centro MMA Iberia: dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x3 ¡jaula! ¡JAULA! [muayAmateur] Steve Collinson pelea en la jaula de ONI y ahora también en ONI Grappling.
+NOTICIA x4 [fullContact] Enkhtur Batsukh, campeón en Copa del Mundo FIAZ de Sambo (sambo).
+NOTICIA x4 [muayAmateur] Billal Bennani, campeón en Final de la Copa World Boxeo (boxeo amateur).
+NOTICIA x4 [muayAmateur] El cinturón de DEPTH FC queda vacante. Shoma Yamagami es el nuevo campeón.
+NOTICIA x4 [muayAmateur] El contrato de Juan Prueba con Lucha Motors ha expirado.
+NOTICIA x4 [muayAmateur] Felipe Froias no se va del todo: abre Froias Sports y ya busca a quién representar.
+NOTICIA x4 [muayAmateur] Paulo Mendes deja los banquillos a los 68 años. Se va de Mendes Jiu-Jitsu.
+NOTICIA x4 ¡JAULA! [muayAmateur] Paulo Cezari (10-0) se gana la UFA en la Contender: gana a Amaury Wako-Zaba por SUB en el 2.
+NOTICIA x4 ¡jaula! ¡JAULA! [muayAmateur] Callum Conrado pelea en la jaula de ONI y ahora también en ONI Kickboxing.
+NOTICIA x43 [muayAmateur] Roberto Satoshi de Sousa cuelga los guantes a los 38 años con un récord de 22-4. Se acaba una era en la división.
+NOTICIA x5 [fullContact] David Benavidoz, campeón en Organización Internacional IBQ (boxeo).
+NOTICIA x5 [fullContact] Pro Fighters Championship cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x5 [lethwei] Juan Prueba y Jake Marshall empatan en Estadio Thein Phyo.
+NOTICIA x5 [muayAmateur] Alexandre de Jesuro, campeón en ONI Grappling (grappling).
+NOTICIA x5 [muayAmateur] Ben Davies, campeón en Campeonato NCAV (lucha universitaria).
+NOTICIA x5 [muayAmateur] Michael Mitchell, campeón en Mundial sin Puntos (solo sumisión).
+NOTICIA x5 [muayAmateur] Sajad Ganjzadah, campeón en Copa del Mundo WKV (karate).
+NOTICIA x5 [muayAmateur] Un fondo de inversión compra Naizar FC: bolsas dobles y fichajes de nombre.
+NOTICIA x6 [muayAmateur] Wei Li, campeón en Copa del Mundo IFMO (muay thai amateur).
+NOTICIA x6 ¡jaula! ¡JAULA! [muayAmateur] Zhu Rongfei pelea en la jaula de UFA y ahora también en Zufa Boxing.
+NOTICIA x62 [muayAmateur] El cinturón de Cage Warlords queda vacante. Tom Noonan es el nuevo campeón.
+NOTICIA x7 [lethwei] Juan Prueba firma en Estadio Thein Phyo: lethwei contra Htet Zin.
+NOTICIA x7 [muayAmateur] Rizen FF recorta gastos: le faltan nombres arriba.
+NOTICIA x7 ¡jaula! ¡JAULA! [muayAmateur] Manuel Torreblanca pelea en la jaula de UFA y ahora también en UFA BJJ.
+NOTICIA x8 [muayAmateur] Juan Prueba cierra acuerdo con Lucha Motors.
+NOTICIA x8 [muayAmateur] Tato Grigalashiri, campeón en Masters IJK (judo).
+NOTICIA x9 [muayAmateur] Goran Sadykov hará desde ahora los combates de Absolute Championship League.
+OBJETIVO x12 [muayAmateur] top
+OBJETIVO x15 [muayAmateur] victorias
+OBJETIVO x2 [muayAmateur] invicto
+OBJETIVO x3 [muayAmateur] ascenso
+OBJETIVO x3 [muayAmateur] defensas
+OBJETIVO x4 [muayAmateur] peleas
+OBJETIVO x6 [muayAmateur] seguidores
+OBJETIVO x9 [muayAmateur] finalizaciones
+PRENSA x1 [fullContact] CAMPEONATO · Juan Prueba competirá en Copa del Mundo WAKU: full contact. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x1 [fullContact] EMPRESA · Juan Prueba cierra acuerdo con ProGuard Equipment. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [fullContact] EN BREVE · Juan Prueba cierra 2028 con todos sus objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [fullContact] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x1 [fullContact] FICHAJE · El contrato de Juan Prueba con ProGuard Equipment ha expirado. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [fullContact] FUERA DE FOCO · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [fullContact] FUERA DE FOCO · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [fullContact] FUERA DE FOCO · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [fullContact] PATROCINIOS · Juan Prueba cierra acuerdo con Clinica RendimientoMax. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [fullContact] ÚLTIMA HORA · Juan Prueba cierra 2026 con todos sus objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [lethwei] ACTUALIDAD · Juan Prueba y Kyaw Htun empatan en Estadio Thein Phyo. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [lethwei] AL MINUTO · Fermín Robledo y Juan Prueba dejan de trabajar juntos ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [lethwei] AL MINUTO · Fermín Robledo: «Lo mejor que he hecho en mi vida lo hice con Juan Prueba» ·  · Seguiremos informando. · []
+PRENSA x1 [lethwei] AL MINUTO · Juan Prueba y Htet Zin empatan en Estadio Thein Phyo. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [lethwei] AL MINUTO · Juan Prueba y Toshiki Inoue empatan en Estadio Thein Phyo. ·  · Seguiremos informando. · []
+PRENSA x1 [lethwei] CINTURÓN · Juan Prueba gana a Jesús Nieto en Cinturón Dorado por KO en el asalto 4. ·  · Los cinturones marcan las carreras, y este reescribe la clasificación del peso. · []
+PRENSA x1 [lethwei] COMISIÓN · La comisión suspende a Juan Prueba 90 días por KO. ·  · Las normas se aplican sin excepciones. · []
+PRENSA x1 [lethwei] CONTRATIEMPO · La comisión suspende a Juan Prueba hasta alta médica: 180 días si no pasa las pruebas neurológicas, 60 si salen limpias. ·  · En su entorno piden calma: lo primero es volver sano. · []
+PRENSA x1 [lethwei] EMPRESA · Juan Prueba cierra acuerdo con Rebel Combat. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [lethwei] EN BREVE · Juan Prueba y Matthew Watson empatan en Estadio Thein Phyo. ·  · Seguiremos informando. · []
+PRENSA x1 [lethwei] EN BREVE · Se retrasa la pelea de Juan Prueba contra Htet Zin: 26 días más. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [lethwei] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [lethwei] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [lethwei] ENTRE LAS CUERDAS · Jake Marshall gana a Juan Prueba en Estadio Thein Phyo por KO en el asalto 5. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [lethwei] ENTRE LAS CUERDAS · Juan Prueba gana a Htet Zin en Estadio Thein Phyo por KO en el asalto 3. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [lethwei] ENTRE LAS CUERDAS · Juan Prueba gana a Nacho Gil en Bare Knuckle Fight Kings por decisión mayoritaria. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [lethwei] EXPEDIENTE · Se acaba la suspensión médica de Juan Prueba: ya puede volver a pelear. ·  · Podrá recurrir, aunque los precedentes no invitan al optimismo. · []
+PRENSA x1 [lethwei] FICHAJE · El contrato de Juan Prueba con Clinica Capilar Renova ha expirado. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [lethwei] FICHAJE · Juan Prueba firma en Bare Knuckle Fight Kings: boxeo sin guantes contra Nacho Gil. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [lethwei] FICHAJE · Juan Prueba firma en Bare Knuckle Fight Kings: boxeo sin guantes contra Nacho Gil. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [lethwei] FUERA DE FOCO · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Un buen día también es noticia. · []
+PRENSA x1 [lethwei] FUERA DE FOCO · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x1 [lethwei] FUERA DE FOCO · Juan Prueba se casa con Laura. Fiesta grande en el gimnasio. ·  · Un buen día también es noticia. · []
+PRENSA x1 [lethwei] LA NOCHE · Htet Zin gana a Juan Prueba en Estadio Thein Phyo por TKO en el asalto 5. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [lethwei] LA NOCHE · Nacho Gil gana a Juan Prueba en Bare Knuckle Fight Kings por KO en el asalto 3. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [lethwei] LESIÓN · La comisión suspende a Juan Prueba hasta alta médica: 180 días si no pasa las pruebas neurológicas, 60 si salen limpias. ·  · Habrá que esperar a las pruebas para conocer el alcance real. · []
+PRENSA x1 [lethwei] MERCADO · Juan Prueba firma en Bare Knuckle Fight Kings: boxeo sin guantes contra Nacho Gil. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [lethwei] PATROCINIOS · Juan Prueba cierra acuerdo con Clinica Capilar Renova. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [lethwei] RESULTADOS · Juan Prueba gana a Htet Tun en Estadio Thein Phyo por TKO en el asalto 5. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [lethwei] RESULTADOS · Juan Prueba gana a Htet Zin en Estadio Thein Phyo por KO en el asalto 3. ·  · Un resultado que mueve el ranking de la categoría. · []
+PRENSA x1 [lethwei] RESULTADOS · Nacho Gil gana a Juan Prueba en Bare Knuckle Fight Kings por KO en el asalto 2. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [lethwei] SANCIÓN · La comisión suspende a Juan Prueba 90 días por KO. ·  · La salud de quien compite es lo primero, insisten desde el organismo. · []
+PRENSA x1 [lethwei] TÍTULO · Juan Prueba firma en Cinturón Dorado: lethwei contra Jesús Nieto. ·  · Los aspirantes ya miran el calendario: el que tiene el título es el que todos quieren. · []
+PRENSA x1 [lethwei] ÚLTIMA HORA · Joaquín Illescas entrena desde hoy a Juan Prueba ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [lethwei] ÚLTIMA HORA · Juan Prueba y Kyaw Htun empatan en Estadio Thein Phyo. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [lethwei] ÚLTIMA HORA · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [muayAmateur] ACTUALIDAD · Juan Prueba cierra 2027 con todos sus objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [muayAmateur] ACTUALIDAD · Juan Prueba cierra 2029 con 2 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [muayAmateur] ACTUALIDAD · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [muayAmateur] CAMPEONATO · Juan Prueba, bronce en Mundial IFMO (muay thai amateur). ·  · Las medallas marcan las carreras, y esta se va a recordar. · []
+PRENSA x1 [muayAmateur] CAMPEONATO · Juan Prueba, oro en Continental IFMO (muay thai amateur). ·  · Las medallas marcan las carreras, y esta se va a recordar. · []
+PRENSA x1 [muayAmateur] EMPRESA · Juan Prueba cierra acuerdo con Hinchas Fight Merch. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [muayAmateur] EN BREVE · Curro Zamorano entrena desde hoy a Juan Prueba ·  · Seguiremos informando. · []
+PRENSA x1 [muayAmateur] EN BREVE · Julián Robledo podría dejar a Juan Prueba ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [muayAmateur] EN CASA · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x1 [muayAmateur] FUERA DE FOCO · Juan Prueba pelea en una gala benéfica para el hospital infantil. Se agotan las entradas. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [muayAmateur] GIMNASIOS · Julián Robledo deja los gimnasios después de trabajar con Juan Prueba ·  · Detrás de cada uno hay un equipo que también compite. · []
+PRENSA x1 [muayAmateur] INSCRITOS · Juan Prueba competirá en Mundial IFMO: muay thai amateur. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x1 [muayAmateur] INSCRITOS · Juan Prueba no va a Continental IFMO. La rodilla no le deja competir. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x1 [muayAmateur] INSCRITOS · Juan Prueba no va a Nacional de Muay Thai. No se presenta. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x1 [muayAmateur] PATROCINIOS · Juan Prueba cierra acuerdo con ProGuard Equipment. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [muayAmateur] ÚLTIMA HORA · Juan Prueba cierra 2028 con 1 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x13 [muayAmateur] ACTUALIDAD · La agencia Iron Mind Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x2 [fullContact] ACTUALIDAD · Juan Prueba cierra 2029 con 0 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x2 [fullContact] EN BREVE · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x2 [fullContact] INSCRITOS · Juan Prueba competirá en Copa WAKU: full contact. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x2 [fullContact] NEGOCIOS · Juan Prueba cierra acuerdo con Padel Indoor Center. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x2 [lethwei] AL MINUTO · Juan Prueba cierra 2026 con 2 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x2 [lethwei] COMISIÓN · Se acaba la suspensión médica de Juan Prueba: ya puede volver a pelear. ·  · Las normas se aplican sin excepciones. · []
+PRENSA x2 [lethwei] EXPEDIENTE · La comisión suspende a Juan Prueba 14 días por daño acumulado. ·  · Podrá recurrir, aunque los precedentes no invitan al optimismo. · []
+PRENSA x2 [lethwei] FICHAJE · Juan Prueba firma en Estadio Thein Phyo: lethwei contra Htet Zin. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x2 [lethwei] FUERA DE FOCO · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Un buen día también es noticia. · []
+PRENSA x2 [lethwei] LA NOCHE · Juan Prueba gana a Matthew Watson en Estadio Thein Phyo por TKO en el asalto 4. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x2 [lethwei] MERCADO · Juan Prueba firma en Estadio Thein Phyo: lethwei contra Htet Zin. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x2 [lethwei] MERCADO · Juan Prueba firma en Estadio Thein Phyo: lethwei contra Jake Marshall. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x2 [lethwei] OFICIAL · Juan Prueba firma en Estadio Thein Phyo: lethwei contra Jake Marshall. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x2 [lethwei] SANCIÓN · Se acaba la suspensión médica de Juan Prueba: ya puede volver a pelear. ·  · La salud de quien compite es lo primero, insisten desde el organismo. · []
+PRENSA x2 [lethwei] ÚLTIMA HORA · Juan Prueba cierra 2027 con 1 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [lethwei] ÚLTIMA HORA · Juan Prueba y Jake Marshall empatan en Estadio Thein Phyo. ·  · Seguiremos informando. · []
+PRENSA x2 [muayAmateur] AL MINUTO · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [muayAmateur] AL MINUTO · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x2 [muayAmateur] EN BREVE · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [muayAmateur] NEGOCIOS · Juan Prueba cierra acuerdo con Lucha Motors. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x20 ¡MMA! ¡JAULA! [muayAmateur] EN BREVE · La agencia Global MMA Partners contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x22 [muayAmateur] AL MINUTO · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x23 [muayAmateur] ÚLTIMA HORA · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x26 [muayAmateur] AL MINUTO · La agencia Norte Fight Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x27 [muayAmateur] ACTUALIDAD · La agencia Whitlock Partners contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [fullContact] AL MINUTO · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x3 [lethwei] EN CASA · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x3 [lethwei] FICHAJE · Juan Prueba firma en Estadio Thein Phyo: lethwei contra Htet Tun. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x3 [lethwei] OFICIAL · Juan Prueba firma en Estadio Thein Phyo: lethwei contra Matthew Watson. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x3 [muayAmateur] CAMPEONATO · Juan Prueba competirá en Continental IFMO: muay thai amateur. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x3 [muayAmateur] FUERA DE FOCO · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x3 [muayAmateur] OFICIAL · El contrato de Juan Prueba con Lucha Motors ha expirado. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x3 [muayAmateur] ÚLTIMA HORA · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [muayAmateur] ÚLTIMA HORA · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x30 [muayAmateur] EN BREVE · La agencia Norte Fight Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x35 [muayAmateur] ÚLTIMA HORA · La agencia Norte Fight Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x4 [lethwei] EN CASA · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x4 [muayAmateur] AL MINUTO · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x4 [muayAmateur] EN BREVE · Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x5 [fullContact] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Un buen día también es noticia. · []
+PRENSA x5 [muayAmateur] EN BREVE · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x5 [muayAmateur] EN CASA · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Un buen día también es noticia. · []
+PRENSA x5 [muayAmateur] FUERA DE FOCO · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x6 [muayAmateur] ACTUALIDAD · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+RED x1 ¡MMA! ¡JAULA! [fullContact] Doberdan MMA: El contrato de Juan Prueba con ProGuard Equipment ha expirado.
+RED x1 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: Fermín Robledo y Juan Prueba dejan de trabajar juntos
+RED x1 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: Fermín Robledo: «Lo mejor que he hecho en mi vida lo hice con Juan Prueba»
+RED x1 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: Htet Zin gana a Juan Prueba en Estadio Thein Phyo por TKO en el asalto 5.
+RED x1 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: Juan Prueba gana a Nacho Gil en Bare Knuckle Fight Kings por decisión mayoritaria.
+RED x1 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: Juan Prueba se casa con Laura. Fiesta grande en el gimnasio.
+RED x1 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: Se retrasa la pelea de Juan Prueba contra Htet Zin: 26 días más.
+RED x1 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: Juan Prueba no va a Continental IFMO. La rodilla no le deja competir.
+RED x1 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: Juan Prueba no va a Nacional de Muay Thai. No se presenta.
+RED x1 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: Juan Prueba pelea en una gala benéfica para el hospital infantil. Se agotan las entradas.
+RED x1 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: Juan Prueba, bronce en Mundial IFMO (muay thai amateur).
+RED x1 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: Juan Prueba, oro en Continental IFMO (muay thai amateur).
+RED x1 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: Julián Robledo deja los gimnasios después de trabajar con Juan Prueba
+RED x1 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: Julián Robledo podría dejar a Juan Prueba
+RED x10 [lethwei] Cristian: Hilo: por qué Juan Prueba contra Htet Zin es más igualada de lo que dicen los expertos. 1/7
+RED x10 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente)
+RED x12 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos.
+RED x13 [lethwei] Alexandre Zurawski: Ya tengo la entrada para ver a Juan Prueba contra Jesús Pérez. Que nadie me diga que no va a ser una guerra.
+RED x14 [lethwei] El_doberdan: Claves de Juan Prueba contra Jesús Pérez. Hoy previa en el canal, y hay mucho que contar.
+RED x14 ¡MMA! ¡JAULA! [fullContact] MMA Sin Límites: Juan Prueba: 3-0 en full contact.
+RED x14 ¡MMA! ¡JAULA! [lethwei] MMA Sin Límites: Juan Prueba: 2-1-2 en lethwei.
+RED x14 ¡MMA! ¡JAULA! [muayAmateur] MMA Sin Límites: Juan Prueba: 0-1 en muay thai amateur.
+RED x15 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: Juan Prueba firma en Estadio Thein Phyo: lethwei contra Htet Zin.
+RED x15 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: 🎂 Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz.
+RED x15 ¡MMA! ¡JAULA! [muayAmateur] MMA Sin Límites: 3 victorias seguidas para Juan Prueba. Pocos llevan una racha así ahora mismo en su peso.
+RED x17 [fullContact] Alexandre Zurawski: Mi hija se ha apuntado a full contact por Juan Prueba. Yo solo pago la cuota.
+RED x17 [muayAmateur] Alexandre Zurawski: Llevo tiempo siguiendo a Juan Prueba y cada vez está mejor. Acordaos de este nombre.
+RED x17 ¡MMA! ¡JAULA! [lethwei] MMA Sin Límites: Juan Prueba es ahora mismo el número 15 de su peso en lethwei.
+RED x17 ¡MMA! ¡JAULA! [muayAmateur] Gonzalo Campos MMA: Le he preguntado a Juan Prueba qué se hace después de ganarlo todo. Me ha dicho a qué hora entrena mañana.
+RED x18 [muayAmateur] Alexandre Zurawski: Número 7 y subiendo. Yo a Juan Prueba ya lo seguía antes.
+RED x186 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: La agencia Norte Fight Management contacta a Juan Prueba.
+RED x2 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: La comisión suspende a Juan Prueba 14 días por daño acumulado.
+RED x2 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: La comisión suspende a Juan Prueba 90 días por KO.
+RED x2 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: La comisión suspende a Juan Prueba hasta alta médica: 180 días si no pasa las pruebas neurológicas, 60 si salen limpias.
+RED x2 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: Curro Zamorano entrena desde hoy a Juan Prueba
+RED x2 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: Juan Prueba cierra acuerdo con ProGuard Equipment.
+RED x2 ¡MMA! ¡JAULA! [muayAmateur] MMA Sin Límites: Juan Prueba es ahora mismo el número 7 de su peso en muay thai amateur.
+RED x20 [lethwei] Alexandre Zurawski: Mi hija se ha apuntado a lethwei por Juan Prueba. Yo solo pago la cuota.
+RED x22 [muayAmateur] Alexandre Zurawski: Mi hija se ha apuntado a muay thai amateur por Juan Prueba. Yo solo pago la cuota.
+RED x25 [muayAmateur] Cristian: ¿Hasta dónde llega Juan Prueba en Nacional de Muay Thai? Depende del cuadro, y el cuadro no lo elige nadie.
+RED x25 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: La agencia EuroFight Agency contacta a Juan Prueba.
+RED x28 [muayAmateur] Alexandre Zurawski: Este año voy a ver a Juan Prueba en Nacional de Muay Thai. Ya tengo el billete.
+RED x3 ¡MMA! ¡JAULA! [fullContact] Doberdan MMA: Juan Prueba competirá en Copa WAKU: full contact.
+RED x3 ¡MMA! ¡JAULA! [fullContact] Doberdan MMA: 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril)
+RED x3 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: Jake Marshall gana a Juan Prueba en Estadio Thein Phyo por KO en el asalto 5.
+RED x3 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: Juan Prueba firma en Bare Knuckle Fight Kings: boxeo sin guantes contra Nacho Gil.
+RED x3 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: Juan Prueba gana a Htet Tun en Estadio Thein Phyo por TKO en el asalto 5.
+RED x3 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: Juan Prueba gana a Htet Zin en Estadio Thein Phyo por KO en el asalto 3.
+RED x3 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: Juan Prueba cierra 2027 con todos sus objetivos cumplidos.
+RED x3 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril)
+RED x35 [muayAmateur] El_doberdan: Repasamos Nacional de Muay Thai peso por peso. De Juan Prueba hablamos veinte minutos. Nos pasamos quince.
+RED x38 [muayAmateur] Alexandre Zurawski: Juan Prueba en Nacional de Muay Thai. Lo tengo apuntado en la nevera.
+RED x4 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: El contrato de Juan Prueba con Lucha Motors ha expirado.
+RED x4 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: Juan Prueba competirá en Continental IFMO: muay thai amateur.
+RED x42 ¡MMA! ¡JAULA! [muayAmateur] Gonzalo Campos MMA: Mañana publico la entrevista con Juan Prueba. Habla de Nacional de Muay Thai y no se deja nada dentro.
+RED x5 ¡MMA! ¡JAULA! [fullContact] Doberdan MMA: 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente)
+RED x5 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: Se acaba la suspensión médica de Juan Prueba: ya puede volver a pelear.
+RED x53 [muayAmateur] El_doberdan: Pregunta de un oyente: ¿cuánto entrena Juan Prueba al día? Se lo preguntamos. Se rio.
+RED x63 [muayAmateur] Alexandre Zurawski: Me he cruzado con Juan Prueba en el súper. Llevaba tres kilos de pollo y nada más.
+RED x7 ¡MMA! ¡JAULA! [lethwei] Doberdan MMA: Juan Prueba y Jake Marshall empatan en Estadio Thein Phyo.
+RED x8 [lethwei] Alexandre Zurawski: Juan Prueba contra Jesús Pérez. Ese día no me llaméis.
+RED x8 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: Juan Prueba cierra acuerdo con Lucha Motors.
+RED x8 ¡MMA! ¡JAULA! [muayAmateur] Doberdan MMA: La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+RED x9 [muayAmateur] Alexandre Zurawski: ¿Alguien sabe cuándo vuelve a competir Juan Prueba? Se le echa de menos.
+RESULTADO x1 [fullContact] Alguien llama a las dos de la mañana → Te da las gracias. En el taxi no se despide. / -$1500
+RESULTADO x1 [fullContact] Carta de Hacienda → -$1620 · Pierdes el recurso y pagas con recargo.
+RESULTADO x1 [fullContact] Donde acabó Santiago → Durante la cena no habláis de trabajo. Casi os sale.
+RESULTADO x1 [fullContact] El capítulo cuatro → Número uno en ventas la primera semana. / +$9000 · -2 moral · +2,3K seguidores
+RESULTADO x1 [fullContact] El del fondo → Aplaudes tú y media grada se gira. Él también. / En el coche te preguntas cuántos como él has visto sin mirarlos.
+RESULTADO x1 [fullContact] El mismo lado del cuadro → Esa semana entrenáis en horarios distintos. / Será tu primer combate del día. Pase lo que pase, el lunes os veis en el vestuario.
+RESULTADO x1 [fullContact] El segundo de la lista → Firmas un papel de media página. Ya no puedes ir: tendrás que volver a ganártela. / Manu Santos compite con tu dorsal. Le queda grande.
+RESULTADO x1 [fullContact] Ginés Cifuentes no da señales → Discutís. Te devuelve la mitad y te bloquea en todas partes. / +$750 · -3 moral
+RESULTADO x1 [fullContact] Gotea en mitad de la sala → Ocho horas de pie enseñando lo mismo a doscientas personas. Llega para media obra. / El torneo se hace en la mitad que no gotea.
+RESULTADO x1 [fullContact] Habitación 214 → No dice nada. Lo aprieta hasta que se le marca en la mano. / No lo cuentas en ningún sitio.
+RESULTADO x1 [fullContact] Iros a vivir juntos → Nerea lo entiende, pero no le hace gracia.
+RESULTADO x1 [fullContact] La lista del seleccionador → Va otro. En la foto oficial hay un hueco entre dos que nadie explica. / Tú, ese día, haces lo tuyo en tu gimnasio.
+RESULTADO x1 [fullContact] La puerta abierta → A los tres días hay una bolsa de deporte en el felpudo. Nadie llama al timbre. / Está todo menos el orgullo. Pagas y no preguntas.
+RESULTADO x1 [fullContact] La rodilla, a dos semanas → Se lo prometes al fisio. Él apunta algo y no te lo enseña. / Vas con el freno puesto: es más fácil caer pronto, y más difícil romperte.
+RESULTADO x1 [fullContact] Llega tarde tres días → Asiente. Al día siguiente llega una hora antes, y no te saluda.
+RESULTADO x1 [fullContact] Lo ha leído en el autobús → Cuesta dinero y no borra lo leído. Pero lo has hecho. / -$2000
+RESULTADO x1 [fullContact] Lo has leído tú también → Una maleta, un guiño y nada más. +168 seguidores antes de comer. / En el vestuario, tu taquilla tiene un cartel: «Se alquila».
+RESULTADO x1 [fullContact] Nerea casi no te ve → Una semana sin gimnasio. Descansas, y en casa respiran.
+RESULTADO x1 [fullContact] No fue Pilar → Santiago no abre la puerta. Desde dentro dice que lo hizo por ti, para que se te conociera. / -4 moral
+RESULTADO x1 [fullContact] OFERTA DE PATROCINIO → Rechazas a RumbleGear España. Volverán a llamar otras marcas.
+RESULTADO x1 [fullContact] Plazas para deportistas → Subes la cuerda más rápido que nadie y te dan el casco. Durante tres años cobras $1300 al mes. / Mejoras más despacio durante 14 meses.
+RESULTADO x1 [fullContact] Por qué ha venido ahora → Un otoño entero. No le perdonas, pero le sujetas la mano. / -4 moral / Mejoras más despacio durante 5 meses.
+RESULTADO x1 [fullContact] Preguntan por ti → «La paciencia», responde. Es mentira, y sale en todas partes.
+RESULTADO x1 [fullContact] Sabe dónde vives → Dos agentes, cinco minutos, mucha educación. / Se va andando. En la esquina se gira y te saluda con la mano.
+RESULTADO x1 [fullContact] Santiago levanta cabeza → Se le muere en un mes. Guarda la maceta. / +2 moral
+RESULTADO x1 [fullContact] Santiago quiere trabajar contigo → «Claro, claro», dice Santiago. Lo dice dos veces.
+RESULTADO x1 [fullContact] Santiago tiene una idea → «Lo entiendo», dice Santiago. Y cambia de tema demasiado rápido.
+RESULTADO x1 [fullContact] Solo es una firma → «Ya. Lo entiendo.» No lo entiende.
+RESULTADO x1 [fullContact] Todavía estás a tiempo → Aparece un donante en otro país, a última hora. No eres tú, y los dos lo sabréis siempre. / -14 moral
+RESULTADO x1 [fullContact] Tres asaltos y sin ganador → El rapero lo hace con otro. Lo ves en el sofá, sin sonido.
+RESULTADO x1 [fullContact] Tu Familia Viene a Verte → +2 moral · -5 fatiga
+RESULTADO x1 [fullContact] Turno de noche → Se encoge de hombros. En la siguiente salida te guarda el sitio de la ventanilla. / +8 fatiga · +4 moral
+RESULTADO x1 [fullContact] Un local en la esquina → $9000. No te lo va a devolver y los dos lo sabéis.
+RESULTADO x1 [fullContact] Una foto de su portal → Trescientas respuestas en una noche. La gente aplaude. Los otros, también. / -5 moral · +7 fatiga · +615 seguidores
+RESULTADO x1 [fullContact] Una gala benéfica → Les deseas suerte. Habrá más ocasiones.
+RESULTADO x1 [fullContact] Una libreta con tu nombre → Algunas cosas las sigues haciendo. / Mejoras más deprisa durante 5 meses.
+RESULTADO x1 [fullContact] Uno ha llamado al timbre → Tres horas de sala de espera, los dos, compartiendo una bolsa de patatas. / +3 fatiga
+RESULTADO x1 [fullContact] Veinte años tarde → Habla de ti como si hubiera estado. Se sabe tu vida por los periódicos. / -2 moral
+RESULTADO x1 [fullContact] «Contesta tú» → Dos líneas. Nerea te corrige una falta de ortografía.
+RESULTADO x1 [lethwei] Cinco meses de «unos días» → Laura se va unos días con su familia. Dice que necesita silencio. / +12 fatiga / Mejoras más despacio durante 3 meses.
+RESULTADO x1 [lethwei] Dos focos y una lona → Firmas donde te dicen. $300.
+RESULTADO x1 [lethwei] Dos maletas en la entrada → Un mes entero sin gimnasio y sin pelea. Es lo único que te pide. / La pelea contra Htet Zin se retrasa hasta que puedas. / +3 moral / Mejoras más despacio durante 3 meses.
+RESULTADO x1 [lethwei] Duerme en un sofá → Llega siempre el día uno. Alguna vez, con gorro.
+RESULTADO x1 [lethwei] El coche de Joaquín Illescas → Le pone tu nombre al coche. No es un halago: se cala.
+RESULTADO x1 [lethwei] El domingo pide algo → Llega antes que nadie y no pierde una maleta. Le pagas $450 al mes, año y medio. / +4 moral / Mejoras más deprisa durante 10 meses.
+RESULTADO x1 [lethwei] El fin de semana de Joaquín Illescas → Lo cambia. Pasa el sábado mirando el móvil.
+RESULTADO x1 [lethwei] Emilio se ha quedado sin trabajo → Hiciste lo correcto. No sienta como dicen. / -2 moral
+RESULTADO x1 [lethwei] Fermín Robledo te pide dinero → Dice que lo entiende. La conversación se acaba pronto.
+RESULTADO x1 [lethwei] La boda → Laura firma en la notaría sin leer. Os casáis el sábado. / En la foto sale muy guapa y un poco lejos.
+RESULTADO x1 [lethwei] La boda → Lo dejáis para más adelante. Laura no dice nada, y eso dice mucho.
+RESULTADO x1 [lethwei] Las sillas de atrás → Cobrarás $700 por noche y un diez por ciento de lo que valga esto algún día. / Hoy, un diez por ciento de esto son dos focos y una lona.
+RESULTADO x1 [lethwei] Laura casi no te ve → Una semana sin gimnasio. Descansas, y en casa respiran.
+RESULTADO x1 [lethwei] No fue Nacho → «Me ha dolido», dice Nacho. «Pero has venido a preguntarlo.»
+RESULTADO x1 [lethwei] OFERTA DE PATROCINIO → Rechazas a Kraken Energy (regional). Volverán a llamar otras marcas.
+RESULTADO x1 [lethwei] OFERTA DE PATROCINIO → Rechazas a ProGuard Equipment. Volverán a llamar otras marcas.
+RESULTADO x1 [lethwei] Preguntan por ti → Cuelga sin despedirse. Le ha encantado.
+RESULTADO x1 [lethwei] Sabe dónde vives → Entras por el garaje. Un día, y otro. / Las llaves las llevas ya en la mano desde la calle de atrás.
+RESULTADO x1 [lethwei] Solo es una firma → Tu nombre va debajo del suyo, en letra más pequeña. / El director te pide un autógrafo aparte.
+RESULTADO x1 [lethwei] Tiene tu nariz → Rafael se sienta en el borde del sofá, como quien no quiere arrugarlo. Toni no sale de la cocina.
+RESULTADO x1 [lethwei] Todavía estás a tiempo → Llega justo. Llega. / +4 moral · -2 cardio
+RESULTADO x1 [lethwei] Treinta años y una caja → «Qué bien, vacaciones.» Los dos miráis la taza. / -5 moral
+RESULTADO x1 [lethwei] Tres asaltos y sin ganador → Tuercen el gesto y sacan otra carpeta. Dentro hay un nombre: Nacho Gil. / La propuesta está en la app Deportes. Todavía no has firmado nada.
+RESULTADO x1 [lethwei] Turista → Letra grande, en negro. La lees cada vez que te atas las zapatillas.
+RESULTADO x1 [lethwei] Un Día con la Cámara → -1 disciplina · Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x1 [lethwei] Un banco del parque → Compartís la fiambrera. En abril encuentra algo: repartir. Conoce todas las calles.
+RESULTADO x1 [lethwei] Un cajón lleno de cartas → Año y medio pagando $400 al mes. Toni no levanta la vista del suelo.
+RESULTADO x1 [lethwei] Un coche en la cuneta → Rompes la luna con el codo. Es una mujer mayor, y pregunta por su perro.
+RESULTADO x1 [lethwei] Un papel doblado en cuatro → Guarda los billetes al verte entrar. / Esa noche se cae una pelea del cartel.
+RESULTADO x1 [lethwei] Un tejado con goteras → Nacho se levanta sin terminar de comer. «Media casa es mía.» / -3 moral
+RESULTADO x1 [lethwei] Una cama de más → Leo llega con una bolsa de basura por maleta. La primera noche duerme con los zapatos puestos. / Mejoras más despacio durante 6 meses.
+RESULTADO x1 [lethwei] Una carta de su abogado → La casa es tuya. El primer invierno se cae medio tejado. / -$6000
+RESULTADO x1 [lethwei] Una libreta con tu nombre → No sabe quién eres, pero te sube la guardia con dos dedos.
+RESULTADO x1 [lethwei] Una llamada de Fermín Robledo → Hay un silencio. «Haces bien», dice. Y cuelga.
+RESULTADO x1 [lethwei] Visita al Hospital → Te mandan una foto suya con la camiseta puesta. Le llega a las rodillas.
+RESULTADO x1 [lethwei] Ya no pregunta a qué hora vuelves → Las tardes son vuestras. En el gimnasio preguntan por ti. / -8 fatiga / Mejoras más despacio durante 4 meses.
+RESULTADO x1 [lethwei] «Di que estaba contigo» → «Tú también has necesitado que alguien callara», dice Emilio. Y no le falta razón.
+RESULTADO x1 [muayAmateur] Aquí no llama nadie → Te manda una foto cada día. En todas hay alguien mojado.
+RESULTADO x1 [muayAmateur] Chema vuelve a casa → Martes y jueves son tuyos. Llegas al gimnasio con ojeras. / +14 fatiga · -1 disciplina / Mejoras más despacio durante 5 meses.
+RESULTADO x1 [muayAmateur] Cinco meses de «unos días» → Silvia se va unos días con su familia. Dice que necesita silencio. / +12 fatiga / Mejoras más despacio durante 3 meses.
+RESULTADO x1 [muayAmateur] Curro Zamorano no da señales → Promete que el mes que viene. Los dos sabéis que no. / -5 moral
+RESULTADO x1 [muayAmateur] Duerme en un sofá → Se acuerda de vosotros. O de la zapatilla. / +6 moral
+RESULTADO x1 [muayAmateur] El capítulo cuatro → Lo lee dos veces y lo rompe. El libro sale sin él. / +$3000 · -3 moral
+RESULTADO x1 [muayAmateur] El homenaje a Julián Robledo → Te ve desde el escenario. Señala tu fila. Todo el mundo se gira.
+RESULTADO x1 [muayAmateur] El mismo lado del cuadro → Dices que tienes la espalda mal. Nadie se lo cree y nadie lo dice. / Pierdes el torneo y la inscripción. Jesus Ela Mba te deja un café en la taquilla, sin nota.
+RESULTADO x1 [muayAmateur] El segundo de la lista → La has ganado compitiendo y nadie dice lo contrario. / Por la noche te escribe el chaval. Va a entrenar más que nunca.
+RESULTADO x1 [muayAmateur] Era él → No llama. Tenías razón, y no sirve de nada. / +$2100 · -4 moral
+RESULTADO x1 [muayAmateur] Eres tú, y no eres tú → Cuatro millones de reproducciones. Chema no se ríe. / +3 moral · +6,1K seguidores
+RESULTADO x1 [muayAmateur] Habitación 214 → Le haces firmar un recibo en una servilleta. / Te lo devuelve su padre a las tres semanas, con el recibo. El crío quería venir, pero tenía partido.
+RESULTADO x1 [muayAmateur] La habitación del fondo → Un cuarto con ventana. Le pagas $350 al mes hasta que pueda él. / +2 moral
+RESULTADO x1 [muayAmateur] La mujer del coche → El bizcocho está seco. Os lo coméis entero.
+RESULTADO x1 [muayAmateur] La puerta abierta → Tu gente la encuentra antes que nadie: alguien reconoce la foto en un anuncio. / Te la traen cuatro desconocidos con la camiseta puesta.
+RESULTADO x1 [muayAmateur] La puerta no estaba forzada → Se lo llevan delante de su madre. / -$3000 · -4 moral
+RESULTADO x1 [muayAmateur] La rodilla, a dos semanas → Tachan tu nombre y sube el primer reserva. Viste la final en el hotel, con hielo. / 8 días de baja. La rodilla se cura entera.
+RESULTADO x1 [muayAmateur] Llega antes que tú → Cierra la puerta con cuidado. Las toallas vuelven a subir de precio. / -2 moral
+RESULTADO x1 [muayAmateur] Lucía casi no te ve → Lucía no aguanta más. Se acaba. Te toca seguir solo.
+RESULTADO x1 [muayAmateur] Manuel se ha quedado sin trabajo → Hiciste lo correcto. No sienta como dicen. / -2 moral
+RESULTADO x1 [muayAmateur] No está de acuerdo → «Como quieras.» Es lo peor que te puede decir.
+RESULTADO x1 [muayAmateur] Novecientos kilómetros → Amanece por el camino. Está sentado en un bordillo, con una mochila de niño. / +4 moral · +14 fatiga
+RESULTADO x1 [muayAmateur] Once cartas sin abrir → Manuel las reconoce por la letra. Las leéis en un banco, en orden.
+RESULTADO x1 [muayAmateur] Perdéis el vuelo → Acabáis haciendo sombra en la puerta de embarque. Os aplauden.
+RESULTADO x1 [muayAmateur] Plazas para deportistas → La federación te escucha con mucha atención. No te vuelve a llamar. / -4 moral
+RESULTADO x1 [muayAmateur] Sabe dónde vives → Ahora sabe tu nombre de pila, y tú el suyo. A la mañana siguiente trae dos cafés. / Tardas un mes en dormir una noche entera.
+RESULTADO x1 [muayAmateur] Sin noticias de Julián Robledo → Te contesta por la noche. Cuatro líneas, pero buenas.
+RESULTADO x1 [muayAmateur] Solo es una firma → La mitad, de tu cuenta a la suya: $6000. / Dice que empieza a devolvértelo el mes que viene.
+RESULTADO x1 [muayAmateur] Te llaman del hospital → Duermes tres noches en una silla. Cuando abre los ojos, estás. / +12 fatiga
+RESULTADO x1 [muayAmateur] Tiene tu nariz → Tarda mucho en contestar. «Pensé que no lo sabrías nunca.» / -4 moral
+RESULTADO x1 [muayAmateur] Todavía estás a tiempo → Llega justo. Llega. / -2 cardio
+RESULTADO x1 [muayAmateur] Treinta años y una caja → «No quiero limosna.» Al día siguiente está allí a las siete, con la fiambrera. Cobra $500 al mes.
+RESULTADO x1 [muayAmateur] Turista → Subes una foto con chanclas y una maleta. Se comparte muchísimo. / En los gimnasios de muay thai amateur no hace la misma gracia.
+RESULTADO x1 [muayAmateur] Un cajón lleno de cartas → Año y medio pagando $400 al mes. Aurora no levanta la vista del suelo.
+RESULTADO x1 [muayAmateur] Un mensaje de Julián Robledo → No contestas. Julián Robledo ve que lo has leído.
+RESULTADO x1 [muayAmateur] Un papel doblado en cuatro → En recepción le dicen que ha habido un error a su favor. / Pelea. Todo el gimnasio sabe quién fue el error.
+RESULTADO x1 [muayAmateur] Un tejado con goteras → Te quedas la llave. Pesa más de lo que recordabas. / -$5000
+RESULTADO x1 [muayAmateur] Una foto de su portal → Se muda en una semana, con la mitad de sus cosas. / -$1500 · -2 moral
+RESULTADO x1 [muayAmateur] Una gala benéfica → Una noche distinta: risas, fotos con los chavales y un buen cheque para el hospital.
+RESULTADO x1 [muayAmateur] Una libreta con tu nombre → Algunas cosas las sigues haciendo. / +1 Def. Clinch / Mejoras más deprisa durante 5 meses.
+RESULTADO x1 [muayAmateur] Una silla libre → Le coges la fregona y acabas tú el pasillo. / Irás más despacio. Aquí nadie te va a cobrar las horas de más.
+RESULTADO x1 [muayAmateur] Veinte segundos → Al día siguiente, en el gimnasio, sois once. Los once saben quién eres. / Mejoras más deprisa durante 5 meses.
+RESULTADO x1 [muayAmateur] «Contesta tú» → Dos líneas. Lucía te corrige una falta de ortografía. / +6 moral
+RESULTADO x1 [muayAmateur] «Di que estaba contigo» → «Tú también has necesitado que alguien callara», dice Manuel. Y no le falta razón.
+RESULTADO x1 [muayAmateur] Ángel baja la mirada → Dejas el dinero del café encima de la mesa. Son muchos años en un gesto. / -6 moral
+RESULTADO x10 [muayAmateur] Charla en un Colegio → +1 reputación · +1 carisma · +2 fatiga
+RESULTADO x10 [muayAmateur] Coche Averiado → -$250 · Te lo devuelven en dos días.
+RESULTADO x10 [muayAmateur] OFERTA DE PATROCINIO → Contrato firmado: +$50/mes durante 24 meses
+RESULTADO x10 [muayAmateur] TURRÓN EN LA MESA → Agua con gas y mirada al frente · -3 moral · +1 disciplina
+RESULTADO x14 [muayAmateur] Una Nutricionista Nueva → Te quedas con el dinero.
+RESULTADO x16 [muayAmateur] Sesión de Fotos → +$150 · +3 fatiga
+RESULTADO x2 [fullContact] La mujer del coche → Dice que sí por educación. Se ve en el vídeo. / +7,3K seguidores
+RESULTADO x2 [fullContact] Lo has leído tú también → Grabas once segundos en el coche. «No es verdad». / Ahora más vale que no lo sea.
+RESULTADO x2 [fullContact] Una silla libre → El primer día te corrige los pies durante dos horas. No sabías que tenías tan mal los pies. / Al otro se lo cuentas por mensaje. Contesta con un pulgar.
+RESULTADO x2 [muayAmateur] Alguien llama a las dos de la mañana → «Solo unos días», dice. Lo dice cada semana. / +6 fatiga
+RESULTADO x2 [muayAmateur] Conoces a alguien → Le dices que ahora no es el momento. Todo para la carrera.
+RESULTADO x2 [muayAmateur] Curro Zamorano te pide dinero → Se lo mandas esa misma tarde. No hacéis papeles. / -$1500
+RESULTADO x2 [muayAmateur] Dos maletas en la entrada → El ascensor tarda mucho. Ninguno dice nada. / -18 moral / Mejoras más despacio durante 5 meses.
+RESULTADO x2 [muayAmateur] El teléfono boca abajo → Se lo das desbloqueado. Tarda veinte minutos en devolvértelo. / -3 moral
+RESULTADO x2 [muayAmateur] La mitad de una casa → Es lo justo. Lo dice el notario, lo dice la ley, y no lo dice nadie más. / +$8000 · -4 moral
+RESULTADO x2 [muayAmateur] Lo has leído tú también → Entrenas como cualquier día. Nadie pregunta, y se nota que nadie pregunta.
+RESULTADO x2 [muayAmateur] Línea 14, asiento de atrás → Llega con un lazo y tres cámaras: +1062 seguidores. Es tuyo; el seguro, también. / En la línea 14 han pegado la foto detrás del conductor.
+RESULTADO x2 [muayAmateur] OFERTA DE PATROCINIO → Rechazas a BossGear International. Volverán a llamar otras marcas.
+RESULTADO x2 [muayAmateur] Tu Familia Viene a Verte → -1 disciplina · Te ven entrenar desde la grada y se van.
+RESULTADO x2 [muayAmateur] Tu Familia Viene a Verte → Te ven entrenar desde la grada y se van.
+RESULTADO x2 [muayAmateur] Un Día con la Cámara → +557 seguidores · +1 carisma · +3 fatiga
+RESULTADO x2 [muayAmateur] Un Día con la Cámara → Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x2 [muayAmateur] Un coche en la cuneta → Rompes la luna con el codo. Es una mujer mayor, y pregunta por su perro. / +2 moral
+RESULTADO x2 [muayAmateur] Un perro en el felpudo → Tres días de carteles. El felpudo se queda muy grande. / -3 moral
+RESULTADO x2 [muayAmateur] Una furgoneta y dos viajes → Lo sigue siendo. Este año no hay cena en familia. / -7 moral
+RESULTADO x2 [muayAmateur] Una litera en el salón → No se va. Pierde el trabajo y no te lo dice hasta mucho después. / -6 moral
+RESULTADO x2 [muayAmateur] Ya no pregunta a qué hora vuelves → «Siempre es después de la próxima.» Se va a dormir y deja la luz encendida. / -4 moral / Mejoras más deprisa durante 3 meses.
+RESULTADO x3 [fullContact] Clases Particulares → -6 fatiga · Las tardes libres te sientan bien.
+RESULTADO x3 [fullContact] Visita al Hospital → +2 moral · Te mandan una foto suya con la camiseta puesta. Le llega a las rodillas.
+RESULTADO x3 [muayAmateur] Boda de un Amigo → +2 moral · +4 fatiga · +0,6 kg (pesas 76,4 kg)
+RESULTADO x3 [muayAmateur] Clase para los Chavales → +3 moral · +1 reputación · +3 fatiga · Veinte chavales imitándote a la vez. Sales con la moral por las nubes.
+RESULTADO x3 [muayAmateur] Compatible → «Claro. Tú tranquilo.» Lo dice con la mascarilla puesta. / -9 moral
+RESULTADO x3 [muayAmateur] Eso solo lo sabía una persona → Le escribes: «Tenemos que vernos». Contesta con un «vale» y nada más. / -4 moral
+RESULTADO x3 [muayAmateur] Iros a vivir juntos → Nueva casa. Por fin un sitio donde descansar de verdad.
+RESULTADO x3 [muayAmateur] Otro escudo en el pecho → Tu maestro se entera por otro. No lo menciona, pero ese mes no te cobra las clases sueltas.
+RESULTADO x3 [muayAmateur] Un Día con la Cámara → +1 disciplina · Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x3 [muayAmateur] Una Nutricionista Nueva → -$150 · -0,8 kg (pesas 74,8 kg) · +1 disciplina · Un mes comiendo al gramo. La báscula lo nota.
+RESULTADO x3 [muayAmateur] Una Nutricionista Nueva → -$350 · -0,8 kg (pesas 74,7 kg) · -1 disciplina · Un mes comiendo al gramo. La báscula lo nota.
+RESULTADO x3 [muayAmateur] «¿Y tú quién eras?» → Una mujer paciente, tres tardes por semana. Te manda notas de voz. / Cuesta $300 al mes. / -2 moral
+RESULTADO x4 [fullContact] Tu Familia Viene a Verte → +1 disciplina · Te ven entrenar desde la grada y se van.
+RESULTADO x4 [fullContact] Visita al Hospital → +1,1K seguidores · +2 fatiga
+RESULTADO x4 [muayAmateur] Visita al Hospital → +3 moral · +2,3K seguidores · +2 fatiga
+RESULTADO x5 [muayAmateur] Carta de Hacienda → -$100 · Ganas el recurso: solo pagas al gestor.
+RESULTADO x5 [muayAmateur] Conoces a alguien → Empezáis a veros. Te ríes más que antes.
+RESULTADO x5 [muayAmateur] OFERTA DE PATROCINIO → Rechazas a Sansei Sports Tech. Volverán a llamar otras marcas.
+RESULTADO x5 [muayAmateur] Semana de Fisio → -$350 · -20 fatiga
+RESULTADO x5 [muayAmateur] Sesión de Fotos → Buscarán a otro.
+RESULTADO x5 [muayAmateur] TURRÓN EN LA MESA → Feliz Navidad · +8 moral · +0,3 kg en la báscula
+RESULTADO x6 [muayAmateur] Boda de un Amigo → -5 moral · No se lo toma bien.
+RESULTADO x6 [muayAmateur] Carta de Hacienda → -$300
+RESULTADO x6 [muayAmateur] Coche Averiado → +8 fatiga · -3 moral · Una hora más de viaje cada día.
+RESULTADO x6 [muayAmateur] Una Nutricionista Nueva → -$1450 · -0,8 kg (pesas 74,9 kg) · Un mes comiendo al gramo. La báscula lo nota.
+RESULTADO x6 [muayAmateur] Visita al Hospital → +94 seguidores · +2 fatiga
+RESULTADO x7 [muayAmateur] Boda de un Amigo → +4 fatiga · +0,6 kg (pesas 77,2 kg)
+RESULTADO x7 [muayAmateur] Tu Familia Viene a Verte → -5 fatiga
+RESULTADO x8 [muayAmateur] Clase para los Chavales → +1 reputación · +3 fatiga · Veinte chavales imitándote a la vez. Sales con la moral por las nubes.
+RESULTADO x8 [muayAmateur] Clase para los Chavales → -5 fatiga · Fin de semana de sofá. El club lo entiende.
+RESULTADO x8 [muayAmateur] Un Día con la Cámara → +1,6K seguidores · +1 carisma · +3 fatiga
+RESULTADO x9 [muayAmateur] Charla en un Colegio → Lo entienden.
+SUCESO x1 [fullContact] Compatible · Pilar necesita un trasplante de médula. De toda la familia, solo vales tú. / Es un mes sin entrenar. · [Donar ya] [Después de la pelea] [Pagar para que busquen a otro]
+SUCESO x1 [fullContact] Conoces a alguien · Se llama Claudia. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [fullContact] Conoces a alguien · Se llama Nerea. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [fullContact] Donde acabó Santiago · Santiago lleva la agenda de otro peleador. Lo hace bien. / Os cruzáis en un hotel, cada uno con su acreditación. · [Invitarle a cenar] [Saludarle de lejos] []
+SUCESO x1 [fullContact] Dos maletas en la entrada · Nerea no grita. Eso es lo que da miedo. / «Llevo un año viviendo a solas contigo.» · [Pedir otra oportunidad] [Dejar que se vaya] []
+SUCESO x1 [fullContact] El capítulo cuatro · Una editorial quiere tu vida entera. Por el capítulo cuatro pagan el triple. / Antonia sale en él, y no sale bien. · [Contarlo todo] [Quitar ese capítulo] [Enseñárselo antes]
+SUCESO x1 [fullContact] El del fondo · Un torneo pequeño, un sábado por la mañana. Al fondo hay uno que pierde los dos combates y no da un paso atrás en ninguno. / Se llama Diego Cavalcante, tiene 19 años y ha venido en autobús. · [Dejarle tu número] [Hablar con su entrenador] [Aplaudirle y marcharte]
+SUCESO x1 [fullContact] El teléfono boca abajo · Nerea ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [fullContact] Eso solo lo sabía una persona · Un programa cuenta algo tuyo con pelos y señales: las noches sin dormir, el miedo antes de salir. / Solo se lo habías contado a Pilar, tu hermana. / Hace tiempo que casi no os veis. · [Preguntárselo a la cara] [Dejar de hablarle] []
+SUCESO x1 [fullContact] Gotea en mitad de la sala · Copa de los Botines: ahí te colgaste tu primera medalla. Ahora entra agua por el techo y este año no hay torneo. / El conserje, que sigue siendo el mismo, te ha buscado el teléfono. · [Pagar el arreglo ($9000)] [Dar un seminario para recaudar] [Decirle que ahora no puedes]
+SUCESO x1 [fullContact] La lista del seleccionador · Tu nombre sale en la lista de la selección de full contact. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. · [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+SUCESO x1 [fullContact] La mujer del coche · Te espera a la salida con un bizcocho y el perro. / Pilar quiere grabarlo. Ella no. · [Guardar el teléfono] [Pedirle permiso para contarlo] []
+SUCESO x1 [fullContact] Llega tarde tres días · Ginés Cifuentes nunca llega tarde. Hoy ha sido el tercer día. · [Preguntarle si está bien] [Decirle que no puede ser] []
+SUCESO x1 [fullContact] Lo ha leído en el autobús · Antonia se bajó cuatro paradas antes. Una señora le reconoció por el libro. / Van a imprimir más. · [Quitarlo de la segunda edición] [Dejarlo como está] []
+SUCESO x1 [fullContact] Lo has leído tú también · «Juan Prueba entrena a escondidas en Club de Boxeo Rincón.» / Un foro. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 [fullContact] Lo has leído tú también · «Juan Prueba entrena a escondidas en Nova Guardia.» / El taxista que los llevó. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 [fullContact] Nerea casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Nerea te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x1 [fullContact] No fue Pilar · Pilar te mira como si no te conociera. «¿De verdad has pensado que fui yo?» / Luego te enseña un mensaje: quien preguntaba por ti en ese programa era Santiago. · [Pedir perdón por dudar] [Ir a buscar a Santiago] []
+SUCESO x1 [fullContact] OFERTA DE PATROCINIO · Clinica RendimientoMax /  / 'Clinica RendimientoMax te ha seguido durante tus últimos combates. Queremos hablar. +$370/mes.' /  / Centro de medicina deportiva. Te cubren revisiones + imagen de marca. · [FIRMAR (+$370/mes)] [DECLINAR] []
+SUCESO x1 [fullContact] OFERTA DE PATROCINIO · Omega Sports Lab /  / Un representante de Omega Sports Lab te espera en el hotel del evento. +$200/mes. /  / Laboratorio de nutrición de alto nivel. Contrato de embajador científico. /  / Letra pequeña: / Prima de $200 si acabas antes del límite. / 4 publicaciones al mes en tus redes. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [fullContact] OFERTA DE PATROCINIO · Padel Indoor Center /  / Tu mánager te avisa: 'Padel Indoor Center ha hecho una oferta formal. +$60/mes.' /  / Club deportivo que quiere asociarse a un deporte mas duro. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$60/mes)] [DECLINAR] []
+SUCESO x1 [fullContact] OFERTA DE PATROCINIO · ProGuard Equipment /  / 'ProGuard Equipment te ha seguido durante tus últimos combates. Queremos hablar. +$300/mes.' /  / Fabricante de equipos de protección. Contrato de 2 años. /  / Letra pequeña: / Prima de $300 si acabas antes del límite. / 2 publicaciones al mes en tus redes. · [FIRMAR (+$300/mes)] [DECLINAR] []
+SUCESO x1 [fullContact] OFERTA DE PATROCINIO · RumbleGear España /  / Un representante de RumbleGear España te espera en el hotel del evento. +$50/mes. /  / Ropa técnica de calidad media. Muy seguidos en redes. /  / Letra pequeña: / Prima de $50 por cada victoria. / 2 publicaciones al mes en tus redes. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [fullContact] Plazas para deportistas · Han salido plazas en el cuerpo de bomberos, con cupo para deportistas. Sueldo todos los meses y turnos de noche el primer año. / Antonia ha imprimido las bases y las ha subrayado. · [Presentarte] [Dejar pasar el plazo] [Pedir una beca a cambio de resultados]
+SUCESO x1 [fullContact] Por qué ha venido ahora · Está enfermo. No te lo dice: se le cae un informe al sacar la cartera. / Le quedan meses. · [Estar con él hasta el final] [Despedirte hoy] []
+SUCESO x1 [fullContact] Sabe dónde vives · Lleva cuatro tardes sentado enfrente del portal. No molesta. Tiene una carpeta con fotos tuyas, también de las que no has subido. / Nerea todavía no se ha fijado. · [Cruzar y hablar con él] [Llamar a la policía] [No decírselo a nadie]
+SUCESO x1 [fullContact] Santiago levanta cabeza · Piso nuevo, trabajo nuevo. / «Aquella noche necesitaba hablar, no una cama.» · [Pedirle perdón] [Llevarle una planta] []
+SUCESO x1 [fullContact] Santiago quiere trabajar contigo · Santiago, tu amigo de siempre, se ofrece a llevarte los viajes, los papeles y lo que haga falta. / Ganas no le faltan. Experiencia, sí. · [Meterle en el equipo] [No mezclar las cosas] []
+SUCESO x1 [fullContact] Santiago tiene una idea · Santiago, tu amigo de siempre, quiere abrir un taller de motos y te pide $5500. / Se le ilumina la cara al contarlo. De los números habláis poco. · [Poner el dinero] [Decir que no] []
+SUCESO x1 [fullContact] Solo es una firma · Pilar necesita $12.0K y el banco le ha pedido un nombre que valga algo. / Lleva una libreta con lo que ha gastado en gasolina desde 2009. / «No tienes que poner nada. Solo firmar.» · [Firmar] [No firmar] [Prestárselo tú]
+SUCESO x1 [fullContact] Todavía estás a tiempo · Pilar pesa doce kilos menos y sigue haciendo los mismos chistes. / El médico no te mira cuando dice «cuanto antes». · [Donar] [Decir que no puedes] []
+SUCESO x1 [fullContact] Tres asaltos y sin ganador · Thai Fury te ofrece $4000 por una exhibición: sin jueces, sin récord y con un rapero cantando en medio. / «O peleas de verdad, por lo que diga el público». · [Hacer la exhibición] [Pelear de verdad] [Ni una cosa ni la otra]
+SUCESO x1 [fullContact] Turno de noche · Tu jefe de turno te lo dice bajito: hay un puesto fijo de día, para toda la vida, si dejas de faltar por los torneos. / En la pared del parque hay una foto tuya con una medalla. · [Coger el puesto de día] [Seguir de noche] [Devolver el casco]
+SUCESO x1 [fullContact] Un coche en la cuneta · Vas con Pilar y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [fullContact] Un local en la esquina · Santiago ha visto un local. Ha medido las mesas con pasos y ha dibujado la barra en una servilleta. / Es la tercera idea este año. Las otras dos también eran la buena. / Hacen falta $30.0K, y nadie ha dicho todavía de dónde van a salir. · [Entrar a medias] [Decirle que no] [Darle algo y no querer saber más]
+SUCESO x1 [fullContact] Una foto de su portal · Antonia ha recibido doscientos mensajes por algo que dijiste tú. Tres llevan una foto de su portal. / Te lo enseña sin decir nada. · [Cerrar tus cuentas] [Contestar uno por uno] [Denunciar y buscarle otra casa]
+SUCESO x1 [fullContact] Una libreta con tu nombre · Quien cuida a Quique te da una libreta. / En cada hoja, tu nombre y algo que hacías mal de joven. · [Leerla entera] [Ir a verle hoy mismo] []
+SUCESO x1 [fullContact] Una silla libre · Uno que fue alguien en full contact abre hueco para un alumno. Cobra $1100 por cada tarde a la semana, todos los meses. / El de siempre te está esperando para cerrar, con la fregona en la mano. · [Irte con el que estuvo arriba] [Quedarte con el de siempre] [Aprender por tu cuenta]
+SUCESO x1 [fullContact] Uno ha llamado al timbre · Un chico de veinte años, con gorra. Antonia no abrió. Él se quedó una hora. / Sabes dónde vive. · [Ir tú] [Ir a la policía] []
+SUCESO x1 [fullContact] Veinte años tarde · Alguien ha dejado una nota para ti. La firma «papá». / Se fue cuando tenías seis años. Antonia nunca ha dicho su nombre delante de ti. · [Quedar con él] [Romper la nota] [Enseñársela a Antonia]
+SUCESO x1 [fullContact] Ya no pregunta a qué hora vuelves · Nerea ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». / Copa WAKU: faltan 30 días. · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [fullContact] «Contesta tú» · Nerea lo ha leído todo y te cree. / Pero quiere ver qué le dices a esa persona. · [Escribirle que no vuelva a hacerlo] [Bloquearla sin contestar] []
+SUCESO x1 [fullContact] «¿Y tú quién eras?» · Quique te ha explicado lo mismo tres veces en diez minutos. / A la cuarta te ha preguntado tu nombre. · [Ir a verle todas las semanas] [Pagar a alguien que le cuide] []
+SUCESO x1 [lethwei] Cinco meses de «unos días» · Laura cuenta los días en voz alta. Emilio hace como que no lo oye. / Has dormido mal toda la semana. · [Decirle que ya es hora] [Un mes más] []
+SUCESO x1 [lethwei] Compatible · Rafael necesita un trasplante de médula. De toda la familia, solo vales tú. / Es un mes sin entrenar. La pelea contra Jesús Nieto es en 14 días. · [Donar ya] [Después de la pelea] [Pagar para que busquen a otro]
+SUCESO x1 [lethwei] Conoces a alguien · Se llama Laura. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [lethwei] Dos focos y una lona · Han cerrado. Tu diez por ciento llega en una furgoneta: dos focos y una lona. / Por los focos te dan $300. · [Cobrarlo] [Dárselo a los que trabajaban allí] []
+SUCESO x1 [lethwei] Dos maletas en la entrada · Laura no grita. Eso es lo que da miedo. / «Llevo un año viviendo a solas contigo.» · [Pedir otra oportunidad] [Dejar que se vaya] []
+SUCESO x1 [lethwei] Duerme en un sofá · Os mandan una foto. Le han puesto un jersey. / Laura la amplía para ver si está contento. · [Ir a verle] [Pedir una foto al mes] []
+SUCESO x1 [lethwei] El coche de Joaquín Illescas · Se le ha muerto el coche. Viene al gimnasio en autobús, hora y media. · [Comprarle uno usado por $6K] [Pasar a buscarle] []
+SUCESO x1 [lethwei] El domingo pide algo · Rafael lleva meses viniendo los domingos. Hoy no ha tocado el plato. / «Necesito trabajo. De lo que sea.» · [Que lleve tus cosas] [No mezclar las cosas] [Presentarle a alguien que contrata]
+SUCESO x1 [lethwei] El fin de semana de Joaquín Illescas · Le tocan sus hijos y tú querías entrenar el sábado. · [Que los traiga al gimnasio] [Pedirle que cambie el fin de semana] []
+SUCESO x1 [lethwei] Emilio se ha quedado sin trabajo · Era lo que temía. No te llama para contártelo. / Te enteras por la familia de otro. · [Buscarle algo] [Respetar su silencio] []
+SUCESO x1 [lethwei] Eso solo lo sabía una persona · Un programa cuenta algo tuyo con pelos y señales: las noches sin dormir, el miedo antes de salir. / Solo se lo habías contado a Nacho, tu hermano. · [Preguntárselo a la cara] [Dejar de hablarle] []
+SUCESO x1 [lethwei] Iros a vivir juntos · Laura te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [lethwei] La mitad de una casa · La familia quiere dejar la casa repartida, para no discutir luego. / Nacho vive en ella y no tiene otra. Tu mitad son $8000. · [Renunciar a tu mitad] [Pedir lo que te toca] []
+SUCESO x1 [lethwei] La mujer del coche · Te espera a la salida con un bizcocho y el perro. / Emilio quiere grabarlo. Ella no. · [Guardar el teléfono] [Pedirle permiso para contarlo] []
+SUCESO x1 [lethwei] Las sillas de atrás · Estadio Thein Phyo no llega a fin de mes. En la última noche taparon las sillas de atrás con una lona. / El jefe te pide que lo que queda de contrato lo pelees a $1000, en vez de a $2000. · [Pelear por la mitad] [Irte ahora] [Quedarte con una parte de la casa]
+SUCESO x1 [lethwei] Laura casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Laura te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x1 [lethwei] Lo has leído tú también · «Juan Prueba entrena a escondidas en Dojo Zen.» / Un vídeo que ya no está. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 [lethwei] Lo has leído tú también · «Juan Prueba entrena a escondidas en Nova Guardia.» / Una cuenta sin foto. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 [lethwei] No fue Nacho · Nacho te mira como si no te conociera. «¿De verdad has pensado que fui yo?» / Luego te enseña un mensaje: quien preguntaba por ti en ese programa era Rafael. · [Pedir perdón por dudar] [Ir a buscar a Rafael] []
+SUCESO x1 [lethwei] OFERTA DE PATROCINIO · Banco Digital Neo /  / Un representante de Banco Digital Neo te espera en el hotel del evento. +$300/mes. /  / Banco online que quiere imagen joven y agresiva. /  / Letra pequeña: / Prima de $300 si acabas antes del límite. · [FIRMAR (+$300/mes)] [DECLINAR] []
+SUCESO x1 [lethwei] OFERTA DE PATROCINIO · BossGear International /  / Un representante de BossGear International te espera en el hotel del evento. +$300/mes. /  / Equipación de combate de nivel medio-alto. Buena presencia en redes. /  / Letra pequeña: / Prima de $200 por cada victoria. / 4 publicaciones al mes en tus redes. · [FIRMAR (+$300/mes)] [DECLINAR] []
+SUCESO x1 [lethwei] OFERTA DE PATROCINIO · Clinica Capilar Renova /  / Mensaje directo: 'Clinica Capilar Renova te ha enviado una propuesta de patrocinio. +$250/mes.' /  / Injerto capilar gratis incluido en el contrato. Sin comentarios. /  / Letra pequeña: / Prima de $250 si acabas antes del límite. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$250/mes)] [DECLINAR] []
+SUCESO x1 [lethwei] OFERTA DE PATROCINIO · Clinica RendimientoMax /  / Su agente de marketing te llama directamente. 'Clinica RendimientoMax quiere tu cara en su campaña. +$300/mes.' /  / Centro de medicina deportiva. Te cubren revisiones + imagen de marca. /  / Letra pequeña: / Prima de $150 por cada victoria. · [FIRMAR (+$300/mes)] [DECLINAR] []
+SUCESO x1 [lethwei] OFERTA DE PATROCINIO · Kraken Energy (regional) /  / Su agente de marketing te llama directamente. 'Kraken Energy (regional) quiere tu cara en su campaña. +$250/mes.' /  / Acuerdo regional. Tu cara en las latas locales. /  / Letra pequeña: / Prima de $250 si acabas antes del límite. · [FIRMAR (+$250/mes)] [DECLINAR] []
+SUCESO x1 [lethwei] OFERTA DE PATROCINIO · Omega Sports Lab /  / 'Omega Sports Lab te ha seguido durante tus últimos combates. Queremos hablar. +$310/mes.' /  / Laboratorio de nutrición de alto nivel. Contrato de embajador científico. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. · [FIRMAR (+$310/mes)] [DECLINAR] []
+SUCESO x1 [lethwei] OFERTA DE PATROCINIO · ProGuard Equipment /  / Mensaje directo: 'ProGuard Equipment te ha enviado una propuesta de patrocinio. +$340/mes.' /  / Fabricante de equipos de protección. Contrato de 2 años. · [FIRMAR (+$340/mes)] [DECLINAR] []
+SUCESO x1 [lethwei] OFERTA DE PATROCINIO · Rebel Combat /  / Tu mánager te avisa: 'Rebel Combat ha hecho una oferta formal. +$300/mes.' /  / División de combate de Rebel. Imagen de marca internacional. /  / Letra pequeña: / Prima de $200 por cada victoria. / 2 publicaciones al mes en tus redes. · [FIRMAR (+$300/mes)] [DECLINAR] []
+SUCESO x1 [lethwei] OFERTA DE PATROCINIO · Seguros Aguila /  / Un representante de Seguros Aguila te espera en el hotel del evento. +$100/mes. /  / Correduria de seguros local. Aburrido pero paga puntual. /  / Letra pequeña: / Prima de $50 por cada victoria. / 4 publicaciones al mes en tus redes. · [FIRMAR (+$100/mes)] [DECLINAR] []
+SUCESO x1 [lethwei] Sabe dónde vives · Lleva cuatro tardes sentado enfrente del portal. No molesta. Tiene una carpeta con fotos tuyas, también de las que no has subido. / Laura todavía no se ha fijado. · [Cruzar y hablar con él] [Llamar a la policía] [No decírselo a nadie]
+SUCESO x1 [lethwei] Solo es una firma · Rafael necesita $15.7K y el banco le ha pedido un nombre que valga algo. / Nunca ha llevado nada. Tampoco ha roto nada. / «No tienes que poner nada. Solo firmar.» · [Firmar] [No firmar] [Prestárselo tú]
+SUCESO x1 [lethwei] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Toni, tu padre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Toni] [Decirle que se equivoca]
+SUCESO x1 [lethwei] Todavía estás a tiempo · Rafael pesa doce kilos menos y sigue haciendo los mismos chistes. / El médico no te mira cuando dice «cuanto antes». · [Donar] [Decir que no puedes] []
+SUCESO x1 [lethwei] Treinta años y una caja · Han cerrado donde trabajaba Toni, tu padre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [lethwei] Tres asaltos y sin ganador · Bare Knuckle Fight Kings te ofrece $13.3K por una exhibición: sin jueces, sin récord y con un rapero cantando en medio. / «O peleas de verdad, por lo que diga el público». · [Hacer la exhibición] [Pelear de verdad] [Ni una cosa ni la otra]
+SUCESO x1 [lethwei] Turista · Gareth Rogers lleva toda la vida en lethwei. Le preguntan por ti y dice una palabra: «Turista». / Te lo mandan catorce personas. · [Presentarte en su gimnasio] [Contestarle en público] [Imprimirlo y pegarlo en tu taquilla]
+SUCESO x1 [lethwei] Un banco del parque · Son las once de un martes. Toni está en un banco, con la ropa de trabajar y la fiambrera cerrada. / No te ha visto. · [Sentarte a su lado] [Cambiar de acera] []
+SUCESO x1 [lethwei] Un cajón lleno de cartas · Buscas un bolígrafo en casa de Toni y encuentras un año de cartas del banco. / Debe $7200. No se lo ha dicho a nadie. · [Hacerte cargo de la deuda] [Decirle que venda la casa] []
+SUCESO x1 [lethwei] Un coche en la cuneta · Vas con Emilio y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [lethwei] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Laura ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [lethwei] Un tejado con goteras · Vuestro abuelo os ha dejado la casa del pueblo, a medias. / Nacho quiere venderla ya. Tú aprendiste a andar en ese corral. · [Venderla] [Decir que no se vende] []
+SUCESO x1 [lethwei] Una cama de más · Laura ha ido a una charla sobre niños de acogida. Vuelve con un papel y un nombre: Leo, nueve años, seis meses en vuestra casa. / No te lo pide. Lo deja en la nevera. · [Pintar la habitación] [Quitar el papel de la nevera] [Probar los fines de semana]
+SUCESO x1 [lethwei] Una carta de su abogado · Nacho no ha llamado. Ha llamado su abogado: o pagas su mitad o la vende un juez. · [Pagarle lo que pide] [Que la venda el juez] []
+SUCESO x1 [lethwei] Una furgoneta y dos viajes · Nacho se ha mudado a un piso más pequeño. No te ha avisado. / Te enteras por una vecina. · [Devolverle el dinero] [Era lo justo] []
+SUCESO x1 [lethwei] Una libreta con tu nombre · Quien cuida a Domingo te da una libreta. / En cada hoja, tu nombre y algo que hacías mal de joven. · [Leerla entera] [Ir a verle hoy mismo] []
+SUCESO x1 [lethwei] Una litera en el salón · Rafael se va un año a trabajar fuera. Tiene un hijo de nueve años y nadie con quien dejarlo. / «Solo me fío de ti.» · [Que se venga contigo] [Decirle que no puedes] [Pagarle un internado]
+SUCESO x1 [lethwei] Una llamada de Fermín Robledo · «Me ha tocado ver a Matthew Watson mucho tiempo. ¿Quieres que te cuente una cosa?» / Suena como cuando estaba en tu esquina. · [Escucharle] [Darle las gracias y colgar] []
+SUCESO x1 [lethwei] Una silla libre · Uno que fue alguien en lethwei abre hueco para un alumno. Cobra $1100 por cada tarde a la semana, todos los meses. / El de siempre te está esperando para cerrar, con la fregona en la mano. · [Irte con el que estuvo arriba] [Quedarte con el de siempre] [Aprender por tu cuenta]
+SUCESO x1 [lethwei] Ya no pregunta a qué hora vuelves · Laura ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». / La pelea contra Kyaw Htun es en 36 días. · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [lethwei] «Di que estaba contigo» · Emilio, tu amigo de siempre, dio un golpe a un coche aparcado y se fue sin dejar una nota. / El dueño tiene un testigo. Emilio se juega el trabajo y te pide que digas que esa noche estabais juntos. · [Decir que estabais juntos] [No mentir por nadie] []
+SUCESO x1 [lethwei] «¿Y tú quién eras?» · Domingo te ha explicado lo mismo tres veces en diez minutos. / A la cuarta te ha preguntado tu nombre. · [Ir a verle todas las semanas] [Pagar a alguien que le cuide] []
+SUCESO x1 [muayAmateur] Aquí no llama nadie · No hay cobertura y el corral sigue igual. Pasas un fin de semana arreglando el tejado y duermes nueve horas. / Ángel pregunta si puede llevar a los suyos en agosto. · [Que sea suya en verano] [Guardarla para ti] []
+SUCESO x1 [muayAmateur] Chema vuelve a casa · Chema sale del hospital, pero necesitará ayuda unos meses. · [Pagar a alguien que le ayude] [Turnarte con los tuyos] []
+SUCESO x1 [muayAmateur] Cinco meses de «unos días» · Silvia cuenta los días en voz alta. Emilio hace como que no lo oye. / Has dormido mal toda la semana. · [Decirle que ya es hora] [Un mes más] []
+SUCESO x1 [muayAmateur] Compatible · Quique necesita un trasplante de médula. De toda la familia, solo vales tú. / Es un mes sin entrenar. · [Donar ya] [Después de la pelea] [Pagar para que busquen a otro]
+SUCESO x1 [muayAmateur] Conoces a alguien · Se llama Cristina. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [muayAmateur] Conoces a alguien · Se llama Lucía. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [muayAmateur] Conoces a alguien · Se llama Noelia. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [muayAmateur] Conoces a alguien · Se llama Silvia. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [muayAmateur] Dos maletas en la entrada · Silvia no grita. Eso es lo que da miedo. / «Llevo un año viviendo a solas contigo.» · [Pedir otra oportunidad] [Dejar que se vaya] []
+SUCESO x1 [muayAmateur] Duerme en un sofá · Os mandan una foto. Le han puesto un jersey. / Aurora la amplía para ver si está contento. · [Ir a verle] [Pedir una foto al mes] []
+SUCESO x1 [muayAmateur] El capítulo cuatro · Una editorial quiere tu vida entera. Por el capítulo cuatro pagan el triple. / Quique sale en él, y no sale bien. · [Contarlo todo] [Quitar ese capítulo] [Enseñárselo antes]
+SUCESO x1 [muayAmateur] El homenaje a Julián Robledo · El barrio le pone su nombre a la sala donde empezó. / Han preguntado si puedes decir unas palabras. · [Hablar tú] [Ir y sentarte atrás] []
+SUCESO x1 [muayAmateur] El teléfono boca abajo · Lucía ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [muayAmateur] Era él · Encuentran tus cosas en su garaje. Emilio no ha vuelto a llamar. / Había dado la cara por su primo. · [Ir a buscarle] [Esperar a que llame él] []
+SUCESO x1 [muayAmateur] Eres tú, y no eres tú · Un anuncio usa tu cara y tu voz para vender un curso que no existe. / Chema lo ha comprado. «Es que lo decías tan convencido…» · [Llevarles a juicio] [Reírte de ello en las redes] [Devolver el dinero a los que picaron]
+SUCESO x1 [muayAmateur] Eso solo lo sabía una persona · Un programa cuenta algo tuyo con pelos y señales: las noches sin dormir, el miedo antes de salir. / Solo se lo habías contado a Ángel, tu hermano. · [Preguntárselo a la cara] [Dejar de hablarle] []
+SUCESO x1 [muayAmateur] Iros a vivir juntos · Lucía te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [muayAmateur] La habitación del fondo · Emilio lleva un mes en tu casa. Hoy se ha afeitado y ha hecho la cena. / Pregunta si puede quedarse hasta el verano. · [Hasta el verano] [Buscarle un piso] []
+SUCESO x1 [muayAmateur] La mitad de una casa · La familia quiere dejar la casa repartida, para no discutir luego. / Ángel vive en ella y no tiene otra. Tu mitad son $8000. · [Renunciar a tu mitad] [Pedir lo que te toca] []
+SUCESO x1 [muayAmateur] La mujer del coche · Te espera a la salida con un bizcocho y el perro. / Manuel quiere grabarlo. Ella no. · [Guardar el teléfono] [Pedirle permiso para contarlo] []
+SUCESO x1 [muayAmateur] La puerta no estaba forzada · Te han vaciado la casa. Faltan $3000, y quien entró sabía dónde estaba la llave. / Emilio tiene un primo que debe dinero. · [Denunciar al primo] [Hablarlo antes con Emilio] [Cambiar la cerradura y callarte]
+SUCESO x1 [muayAmateur] Llega antes que tú · Aurora abre, barre y discute el precio de las toallas. Ha ahorrado más de lo que cobra. / Ahora también opina de cómo trabajas. · [Dejarle opinar] [Pedirle que se quede en la oficina] []
+SUCESO x1 [muayAmateur] Lo has leído tú también · «Juan Prueba entrena a escondidas en Nova Guardia.» / Alguien que dice que entrena allí. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 [muayAmateur] Lucía casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Lucía te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x1 [muayAmateur] Manuel se ha quedado sin trabajo · Era lo que temía. No te llama para contártelo. / Te enteras por la familia de otro. · [Buscarle algo] [Respetar su silencio] []
+SUCESO x1 [muayAmateur] No está de acuerdo · Curro Zamorano para el entrenamiento: «Eso que haces te va a costar una pelea.» · [Cambiarlo] [Decirle que a ti te funciona] []
+SUCESO x1 [muayAmateur] Novecientos kilómetros · Las tres de la mañana. Emilio llama desde una gasolinera, a novecientos kilómetros. Llevaba dos meses sin contestar a nadie. / «Ven a por mí.» · [Coger las llaves] [Mandarle un billete] [Avisar a su familia]
+SUCESO x1 [muayAmateur] OFERTA DE PATROCINIO · BossGear International /  / Mensaje directo: 'BossGear International te ha enviado una propuesta de patrocinio. +$510/mes.' /  / Equipación de combate de nivel medio-alto. Buena presencia en redes. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. · [FIRMAR (+$510/mes)] [DECLINAR] []
+SUCESO x1 [muayAmateur] OFERTA DE PATROCINIO · Dario Tech Sports /  / 'Dario Tech Sports te ha seguido durante tus últimos combates. Queremos hablar. +$750/mes.' /  / Wearables y tecnología deportiva. Tu cara en su campaña global. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. · [FIRMAR (+$750/mes)] [DECLINAR] []
+SUCESO x1 [muayAmateur] OFERTA DE PATROCINIO · Hinchas Fight Merch /  / Su agente de marketing te llama directamente. 'Hinchas Fight Merch quiere tu cara en su campaña. +$700/mes.' /  / Gigante del merchandising deportivo. Tu linea de camisetas. · [FIRMAR (+$700/mes)] [DECLINAR] []
+SUCESO x1 [muayAmateur] OFERTA DE PATROCINIO · Lucha Motors /  / 'Lucha Motors te ha seguido durante tus últimos combates. Queremos hablar. +$50/mes.' /  / Concesionario que patrocina luchadores para darse a conocer. /  / Letra pequeña: / Prima de $50 si acabas antes del límite. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [muayAmateur] OFERTA DE PATROCINIO · ProGuard Equipment /  / Un representante de ProGuard Equipment te espera en el hotel del evento. +$380/mes. /  / Fabricante de equipos de protección. Contrato de 2 años. · [FIRMAR (+$380/mes)] [DECLINAR] []
+SUCESO x1 [muayAmateur] OFERTA DE PATROCINIO · Sansei Sports Tech /  / Tu mánager te avisa: 'Sansei Sports Tech ha hecho una oferta formal. +$810/mes.' /  / Wearables y moviles. Campana internacional con tu cara. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$810/mes)] [DECLINAR] []
+SUCESO x1 [muayAmateur] Once cartas sin abrir · Chema saca una caja de zapatos de encima del armario. Hay once cartas, una por cumpleaños. / No abrió ninguna. · [Llevárselas a él] [Dejar la caja donde estaba] []
+SUCESO x1 [muayAmateur] Perdéis el vuelo · Curro Zamorano se ha equivocado de día con los billetes. Nueve horas en un aeropuerto. · [Tomártelo con humor] [Enfadarte] []
+SUCESO x1 [muayAmateur] Plazas para deportistas · Han salido plazas en el cuerpo de bomberos, con cupo para deportistas. Sueldo todos los meses y turnos de noche el primer año. / Aurora ha imprimido las bases y las ha subrayado. · [Presentarte] [Dejar pasar el plazo] [Pedir una beca a cambio de resultados]
+SUCESO x1 [muayAmateur] Sabe dónde vives · Lleva cuatro tardes sentado enfrente del portal. No molesta. Tiene una carpeta con fotos tuyas, también de las que no has subido. / Cristina todavía no se ha fijado. · [Cruzar y hablar con él] [Llamar a la policía] [No decírselo a nadie]
+SUCESO x1 [muayAmateur] Sin noticias de Julián Robledo · Han pasado unas semanas desde que dejaste en visto a Julián Robledo y no ha vuelto a escribir. · [Escribirle ahora] [Dejarlo estar] []
+SUCESO x1 [muayAmateur] Solo es una firma · Manuel necesita $12.0K y el banco le ha pedido un nombre que valga algo. / Nunca ha llevado nada. Tampoco ha roto nada. / «No tienes que poner nada. Solo firmar.» · [Firmar] [No firmar] [Prestárselo tú]
+SUCESO x1 [muayAmateur] Te llaman del hospital · Chema, tu padre, lleva desde anoche en el hospital. / Los médicos no prometen nada. · [Dejarlo todo e ir] [Llamar cada noche] []
+SUCESO x1 [muayAmateur] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Chema, tu padre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Chema] [Decirle que se equivoca]
+SUCESO x1 [muayAmateur] Todavía estás a tiempo · Quique pesa doce kilos menos y sigue haciendo los mismos chistes. / El médico no te mira cuando dice «cuanto antes». · [Donar] [Decir que no puedes] []
+SUCESO x1 [muayAmateur] Treinta años y una caja · Han cerrado donde trabajaba Aurora, tu madre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [muayAmateur] Turista · Rit Boonmee lleva toda la vida en muay thai amateur. Le preguntan por ti y dice una palabra: «Turista». / Te lo mandan catorce personas. · [Presentarte en su gimnasio] [Contestarle en público] [Imprimirlo y pegarlo en tu taquilla]
+SUCESO x1 [muayAmateur] Un cajón lleno de cartas · Buscas un bolígrafo en casa de Aurora y encuentras un año de cartas del banco. / Debe $7200. No se lo ha dicho a nadie. · [Hacerte cargo de la deuda] [Decirle que venda la casa] []
+SUCESO x1 [muayAmateur] Un coche en la cuneta · Vas con Manuel y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [muayAmateur] Un mensaje de Julián Robledo · Hace 2 años que dejasteis de trabajar juntos. Hoy Julián Robledo te escribe: está en tu ciudad y quiere verte. · [Quedar a tomar algo] [Dejarlo en visto] []
+SUCESO x1 [muayAmateur] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Aurora ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [muayAmateur] Un tejado con goteras · Vuestro abuelo os ha dejado la casa del pueblo, a medias. / Ángel quiere venderla ya. Tú aprendiste a andar en ese corral. · [Venderla] [Decir que no se vende] [Comprar su mitad]
+SUCESO x1 [muayAmateur] Una foto de su portal · Cristina ha recibido doscientos mensajes por algo que dijiste tú. Tres llevan una foto de su portal. / Te lo enseña sin decir nada. · [Cerrar tus cuentas] [Contestar uno por uno] [Denunciar y buscarle otra casa]
+SUCESO x1 [muayAmateur] Una furgoneta y dos viajes · Ángel se ha mudado a un piso más pequeño. No te ha avisado. / Te enteras por una vecina. · [Devolverle el dinero] [Era lo justo] []
+SUCESO x1 [muayAmateur] Una libreta con tu nombre · Quien cuida a Santiago te da una libreta. / En cada hoja, tu nombre y algo que hacías mal de joven. · [Leerla entera] [Ir a verle hoy mismo] []
+SUCESO x1 [muayAmateur] Una litera en el salón · Quique se va un año a trabajar fuera. Tiene un hijo de nueve años y nadie con quien dejarlo. / «Solo me fío de ti.» · [Que se venga contigo] [Decirle que no puedes] [Pagarle un internado]
+SUCESO x1 [muayAmateur] Una silla libre · Uno que fue alguien en muay thai amateur abre hueco para un alumno. Cobra $1100 por cada tarde a la semana, todos los meses. / El de siempre te está esperando para cerrar, con la fregona en la mano. · [Irte con el que estuvo arriba] [Quedarte con el de siempre] [Aprender por tu cuenta]
+SUCESO x1 [muayAmateur] Veinte segundos · Tu final sale en la tele. Veinte segundos, entre el tiempo y un anuncio de colchones. / «Campeón de… de muay thai amateur», dice el presentador, y mira a su compañera. · [Invitarle a una clase] [Contestarle en un vídeo] [Apagar la tele]
+SUCESO x1 [muayAmateur] Ya no pregunta a qué hora vuelves · Silvia ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [muayAmateur] «Contesta tú» · Lucía lo ha leído todo y te cree. / Pero quiere ver qué le dices a esa persona. · [Escribirle que no vuelva a hacerlo] [Bloquearla sin contestar] []
+SUCESO x1 [muayAmateur] «Di que estaba contigo» · Manuel, tu hermano, dio un golpe a un coche aparcado y se fue sin dejar una nota. / El dueño tiene un testigo. Manuel se juega el trabajo y te pide que digas que esa noche estabais juntos. · [Decir que estabais juntos] [No mentir por nadie] []
+SUCESO x1 [muayAmateur] «¿Y tú quién eras?» · Santiago te ha explicado lo mismo tres veces en diez minutos. / A la cuarta te ha preguntado tu nombre. · [Ir a verle todas las semanas] [Pagar a alguien que le cuide] []
+SUCESO x1 [muayAmateur] Ángel baja la mirada · «Cuando te necesité, miraste para otro lado», dice Ángel. / No pide perdón. Tampoco lo niega. · [Perdonarle] [Levantarte de la mesa] []
+SUCESO x12 [muayAmateur] Carta de Hacienda · Hacienda revisa tu declaración del año pasado y te reclama $300. Tu gestor cree que un recurso tiene opciones. · [Pagar ($300)] [Recurrir] []
+SUCESO x12 [muayAmateur] TURRÓN EN LA MESA · Nochebuena en casa. Hay turrón duro, blando y del de chocolate con arroz inflado, y toda la familia mirando a ver qué haces. Tú estás a dieta. · [Un trocito, que es Navidad] [Ni lo pruebo] []
+SUCESO x13 [muayAmateur] Semana de Fisio · Vas cargado. El fisio del gimnasio te ofrece una semana de masajes y recuperación por $350. · [Pagarla ($350)] [Aguantar] []
+SUCESO x16 [muayAmateur] Boda de un Amigo · Se casa uno de tus mejores amigos. Banquete, barra libre y hasta las tantas. · [Ir a la boda] [Excusarte] []
+SUCESO x16 [muayAmateur] Coche Averiado · El coche se para camino del gimnasio. El taller pide $250. · [Arreglarlo ($250)] [Ir en autobús un tiempo] []
+SUCESO x16 [muayAmateur] Tu Familia Viene a Verte · Tu familia se planta en el gimnasio para verte entrenar y llevarte a comer. · [Pasar el día con ellos] [Entrenar igual] []
+SUCESO x16 [muayAmateur] Un Día con la Cámara · La televisión local quiere seguirte un día entero para un reportaje: entrenamiento, comida y casa. Da visibilidad, pero es un día perdido para el gimnasio. · [Que graben] [Prefiero entrenar] []
+SUCESO x17 [muayAmateur] Sesión de Fotos · Una tienda de deportes de tu ciudad quiere fotos tuyas para su escaparate y sus redes. Paga $150 por una mañana. · [Hacer las fotos (+$150)] [No me interesa] []
+SUCESO x18 [muayAmateur] Una Nutricionista Nueva · Una nutricionista que trabaja con peleadores te ofrece un plan de un mes: comidas pesadas, sin azúcar y a horas fijas. $150. · [Contratar el plan] [Sigo como voy] []
+SUCESO x18 [muayAmateur] Visita al Hospital · Un niño ingresado en el hospital de tu ciudad es fan tuyo, y su familia pregunta si podrías ir a verle. · [Ir a verle] [Mandarle una camiseta firmada] []
+SUCESO x19 [muayAmateur] Charla en un Colegio · El colegio de tu barrio te pide una charla sobre deporte y disciplina. · [Dar la charla] [No tengo tiempo] []
+SUCESO x19 [muayAmateur] Clase para los Chavales · El club del barrio te pide que des una clase a los niños el sábado. Ni un euro, pero media escuela te tiene de fondo de pantalla. · [Dar la clase] [Necesito descansar] []
+SUCESO x2 [fullContact] Iros a vivir juntos · Nerea te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x2 [fullContact] Preguntan por ti · Un periodista le pregunta a Ginés Cifuentes por tu punto débil. Te lo cuenta al momento. · [Decirle que se invente algo] [Decirle que no conteste] []
+SUCESO x2 [lethwei] La boda · Lleváis tiempo juntos y Laura quiere casarse. Una boda como Dios manda cuesta unos $4K. / Laura ya ha pensado hasta la canción. / En gananciales, lo que ganes desde la boda es de los dos. Con separación de bienes, cada uno tiene lo suyo, pero hay que firmarlo antes. · [Casaros en gananciales] [Más adelante] [Pedirle casaros con separación de bienes]
+SUCESO x2 [muayAmateur] Curro Zamorano no da señales · El plazo ya pasó y los $1500 no han vuelto. / Curro Zamorano ha dejado de contestar a tus mensajes. · [Reclamárselo] [Darlo por perdido] []
+SUCESO x2 [muayAmateur] El mismo lado del cuadro · Jesus Ela Mba entrena contigo cada mañana y también se ha apuntado a Nacional de Muay Thai. El sorteo os pone juntos en la primera ronda. / Él necesita la plaza más que tú, y lo sabéis los dos. · [Ir a ganarle] [No presentarte y que pase] []
+SUCESO x2 [muayAmateur] El segundo de la lista · Solo hay una plaza para Continental IFMO y es tuya. El siguiente es Fidel Hidalgo, 21 años, que no ha hecho otra cosa en su vida. / Su madre te espera a la salida. No pide nada. Solo quería verte. · [La plaza es tuya: vas tú] [Renunciar y que vaya él] []
+SUCESO x2 [muayAmateur] Habitación 214 · Vas a firmar unas fotos y un crío te pregunta si duele que te cosan. A él le cosen mañana. / Llevas en la bolsa la medalla que venías de recoger de una exposición. · [Dejarlo en la mesilla] [Contarle la verdad: sí, duele] [Dejárselo hasta que salga]
+SUCESO x2 [muayAmateur] La puerta abierta · Vuelves de entrenar y la luz del pasillo está encendida. / Han ido a por la vitrina. Falta una pieza: Nacional de Muay Thai. · [Ofrecer $2900 por ella] [Denunciarlo y esperar] [Contarlo en redes]
+SUCESO x2 [muayAmateur] La rodilla, a dos semanas · Un mal apoyo en el calentamiento. No está rota, pero no dobla del todo. / Quedan 14 días para Continental IFMO. · [Competir igual] [Retirarte del cuadro] [Ir, y parar si duele]
+SUCESO x2 [muayAmateur] Línea 14, asiento de atrás · Alguien te ha hecho una foto dormido en el autobús, con la bolsa entre las piernas y un ojo morado. / La ha visto medio país. Una marca de coches pregunta si te apetece dejar de ir en autobús. · [Que manden el coche] [Decir que vas bien así] []
+SUCESO x2 [muayAmateur] Un papel doblado en cuatro · Pablo Mantilima pelea en tres semanas y no va a poder: le faltan $1400 para las pruebas médicas. / No te lo ha pedido. Lo has visto contando billetes en el banco del vestuario. · [Pagárselas sin que se entere] [Pagárselas en persona] [No decir que lo has visto]
+SUCESO x2 [muayAmateur] Una gala benéfica · Una fundación de tu ciudad organiza una exhibición para el hospital infantil y cuenta con ti: tres asaltos de guantes grandes, sin récord, con los chavales en primera fila. · [Participar] [Esta vez no] []
+SUCESO x3 [fullContact] TURRÓN EN LA MESA · Nochebuena en casa. Hay turrón duro, blando y del de chocolate con arroz inflado, y toda la familia mirando a ver qué haces. · [Una tableta, que es Navidad] [Ni lo pruebo] []
+SUCESO x3 [muayAmateur] Alguien llama a las dos de la mañana · Es Emilio, con una maleta y los ojos hinchados. / Le han dejado. No tiene adónde ir. · [Preparar el sofá] [Pagarle un hotel] []
+SUCESO x3 [muayAmateur] Curro Zamorano te pide dinero · Curro Zamorano pasa por un mal momento y le cuesta decírtelo. / Necesita $1500 y promete devolvértelos en unos meses. · [Dejárselo] [Decirle que no] []
+SUCESO x3 [muayAmateur] Otro escudo en el pecho · Una academia grande te paga $500 al mes si compites con su escudo. El que llevas te lo cosió tu maestro a mano, el primer año. / Se ve desde aquí que está torcido. · [Coserte el nuevo] [Seguir con el torcido] [Llevar los dos]
+SUCESO x7 [fullContact] Clases Particulares · Un empresario quiere clases de defensa personal dos tardes por semana este mes. Paga $450. · [Dar las clases (+$450)] [Descansar esas tardes] []

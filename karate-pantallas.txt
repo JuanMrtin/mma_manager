@@ -1,0 +1,782 @@
+[karate/pestaña 0] KARATE
+[karate/pestaña 0] Día #, Mes # / #
+[karate/pestaña 0] -$#
+[karate/pestaña 0] JUAN PRUEBA
+[karate/pestaña 0] Karate  ·  # kg
+[karate/pestaña 0] #-#
+[karate/pestaña 0] FATIGA
+[karate/pestaña 0] #%
+[karate/pestaña 0] MORAL
+[karate/pestaña 0] #
+[karate/pestaña 0] NACIONAL DE KARATE
+[karate/pestaña 0] PREPELEA
+[karate/pestaña 0] JUAN
+[karate/pestaña 0] PRUEBA
+[karate/pestaña 0] ESP  #-#-#
+[karate/pestaña 0] SORTEO
+[karate/pestaña 0] Sin rival aún
+[karate/pestaña 0] Faltan # días  ·  Día #, Mes # / #
+[karate/pestaña 0] Karate, # kg
+[karate/pestaña 0] El último oro, Dario Fernández.
+[karate/pestaña 0] CAMPAMENTO PARA LA PELEA
+[karate/pestaña 0] Movimiento + Patadas
+[karate/pestaña 0] El torneo
+[karate/pestaña 0] llegarías a punto (#%)
+[karate/pestaña 0] AVANZAR # DÍAS
+[karate/pestaña 0] JUGAR LA SESIÓN
+[karate/pestaña 0] SALTAR AL DÍA
+[karate/pestaña 0] DESCANSAR
+[karate/pestaña 0] Objetivos de # · #/#
+[karate/pestaña 0] Métete entre los # primeros de tu categoría
+[karate/pestaña 0] sin clasificar
+[karate/pestaña 0] INICIO
+[karate/pestaña 0] PELEADOR
+[karate/pestaña 0] GIMNASIO
+[karate/pestaña 0] RANKING
+[karate/pestaña 1] Karate
+[karate/pestaña 1] # kg
+[karate/pestaña 1] España
+[karate/pestaña 1] # años
+[karate/pestaña 1] # cm
+[karate/pestaña 1] Alcance # cm
+[karate/pestaña 1] Diestro
+[karate/pestaña 1] # de diciembre
+[karate/pestaña 1] MOVIMIENTO
+[karate/pestaña 1] PATADAS
+[karate/pestaña 1] CRUZADO
+¡JAB! [karate/pestaña 1] JAB
+[karate/pestaña 1] CARDIO
+[karate/pestaña 1] Cabeza: Tranquilo
+[karate/pestaña 1] Sin nada en la cabeza que le frene.
+[karate/pestaña 1] Te conocen los tuyos
+[karate/pestaña 1] Aprendes a buen ritmo.
+[karate/pestaña 1] VICTORIAS
+[karate/pestaña 1] DERROTAS
+[karate/pestaña 1] EMPATES
+[karate/pestaña 1] TÉCNICA
+[karate/pestaña 1] TÍTULOS
+[karate/pestaña 1] LA VITRINA
+[karate/pestaña 1] TU VIDA
+[karate/pestaña 1] Sin pareja. Toda tu vida es competir.
+[karate/pestaña 1] HISTORIAL
+[karate/pestaña 1] Todavía no has competido.
+¡JAULA! [karate/pestaña 1] CAMBIAR DE DEPORTE O IR A LA JAULA
+[karate/pestaña 1] Karate #-#
+[karate/pestaña 1] MEDIA
+[karate/pestaña 1] CENTRO DE DESARROLLO
+[karate/pestaña 1] Atributos, evolución y potencial
+[karate/pestaña 1] +# este mes
+[karate/pestaña 2] Quedan # días para el torneo
+[karate/pestaña 2] CAMPAMENTO
+[karate/pestaña 2] Entrenar
+[karate/pestaña 2] Sparring
+[karate/pestaña 2] Descansar
+[karate/pestaña 2] Uno más
+[karate/pestaña 2] Lo que más cuenta aquí: movimiento, patadas, cruzado. Va marcado abajo.
+[karate/pestaña 2] QUIÉN TE ENSEÑA
+[karate/pestaña 2] Con lo que hay en tu gimnasio
+[karate/pestaña 2] Gratis
+[karate/pestaña 2] QUÉ ENTRENAR
+[karate/pestaña 2] #/#
+[karate/pestaña 2] STRIKING — GOLPEO
+¡Jab! [karate/pestaña 2] Jab
+[karate/pestaña 2] NACIONAL
+[karate/pestaña 2] $#
+[karate/pestaña 2] Cruzado
+[karate/pestaña 2] REGIONAL
+[karate/pestaña 2] Patadas
+[karate/pestaña 2] Movimiento
+[karate/pestaña 2] EQUIPO
+[karate/pestaña 2] Gimnasio Local (Tu Barrio)
+[karate/pestaña 2] Lo básico para empezar. Sacos viejos, hierros oxidados y muchas ganas.
+[karate/pestaña 2] $#/mes
+[karate/pestaña 2] LOS GIMNASIOS DEL MUNDO
+[karate/pestaña 2] El tuyo: estable
+[karate/pestaña 2] Tus compañeros
+[karate/pestaña 2] Maxsuel de Jesus Silvano
+[karate/pestaña 2] El dinero le tira · Quiere callar a alguien
+[karate/pestaña 2] #-#-#  ·  AFL
+[karate/pestaña 2] Jesus Ela Mba
+[karate/pestaña 2] Da lo que no tiene · Quiere un cinturón
+[karate/pestaña 2] #-#-#  ·  AFL  ·  ##
+[karate/pestaña 2] Son tus sparrings gratis en el campamento. Si te ofrecen pelear con uno, puedes decir que no sin castigo.
+[karate/pestaña 2] STAFF
+[karate/pestaña 2] Sin Staff Adicional
+[karate/pestaña 2] Entrenas solo con el gimnasio afiliado.
+[karate/pestaña 2] TU GENTE
+[karate/pestaña 2] Ramón Cabezas
+[karate/pestaña 2] Entrenador principal
+[karate/pestaña 2] Lo paga su gimnasio
+[karate/pestaña 2] PESO Y CATEGORÍA
+[karate/pestaña 2] #,# KG
+[karate/pestaña 2] GRASA
+[karate/pestaña 2] #,# kg
+[karate/pestaña 2] MÚSCULO
+[karate/pestaña 2] LÍMITE
+[karate/pestaña 2] Tu peso, los últimos # días.
+[karate/pestaña 2] Dieta del campamento
+[karate/pestaña 2] Suave
+[karate/pestaña 2] Normal
+[karate/pestaña 2] Duro
+[karate/pestaña 2] Hasta un #% a la semana: lo que planifica cualquier nutricionista.
+[karate/pestaña 2] Llegarás a la semana de pelea con #,# kg, lo planeado: #,#% de agua que sacar, corte normal.
+[karate/pestaña 2] En peso ligero
+[karate/pestaña 2] El día de competir subirías con unos #,# kg; los de esta categoría suben con # a # kg.
+[karate/pestaña 2] BAJAR
+[karate/pestaña 2] SUBIR
+[karate/pestaña 2] PLAN DE DIETA
+[karate/pestaña 2] En el campamento manda la dieta del corte; esta vuelve al acabar la pelea.
+[karate/pestaña 2] Comes bien y sin pasarte: fuera del campamento te quedas en un #% de grasa. Entrenando ganas algo de músculo.
+[karate/pestaña 2] Volumen
+[karate/pestaña 2] Comes de más: con pesas ganas músculo (unos #,# kg al mes si eres joven), y también grasa, hasta un #%. Para subir de categoría.
+[karate/pestaña 2] Definición
+[karate/pestaña 2] Déficit fuera del campamento: bajas al #% de grasa y llegas al campamento con menos que quitar. No ganas músculo.
+[karate/pestaña 2] Keto
+[karate/pestaña 2] Sin hidratos: bajas al #% de grasa. Ganas menos músculo que con la normal.
+[karate/pestaña 2] ESTILO DE VIDA
+[karate/pestaña 2] Equilibrado
+[karate/pestaña 2] Vida normal. Sin efectos especiales.
+[karate/pestaña 2] Recuperación Activa
+[karate/pestaña 2] Prioridad a descanso: yoga, saunas, crioterapia. Recuperación de fatiga +#% más rápida. Riesgo de lesión -#%.
+[karate/pestaña 2] Vida Social
+[karate/pestaña 2] Sales, conoces gente, medios. +Carisma/mes, +Seguidores. Moral alta pero fatiga acumula más rápido.
+[karate/pestaña 2] Modo Monje
+[karate/pestaña 2] Sin distracciones. Solo gym y cama. Disciplina +, Crecimiento de stats +#%. Moral baja lentamente.
+[karate/pestaña 2] DÓNDE VIVES
+[karate/pestaña 2] Madrid  ·  España
+[karate/pestaña 2] Buenos gimnasios y la familia cerca; Hacienda, también.
+[karate/pestaña 2] Impuestos de casa  ·  Vivir: $#/mes
+[karate/pestaña 2] MUDARSE
+[karate/pestaña 2] Con una pelea firmada no es momento de mudarse.
+[karate/pestaña 2] EJECUTAR DÍA DE CAMP
+[karate/pestaña 3] Mundial WKV de Karate
+[karate/pestaña 3] Copa del Mundo WKV
+[karate/pestaña 3] MUNDIAL WKV DE KARATE
+[karate/pestaña 3] Karate  ·  # kg  ·  Mundial
+[karate/pestaña 3] Último oro
+[karate/pestaña 3] ABDALLA ABDELLAOUI
+[karate/pestaña 3] Desde #/#
+[karate/pestaña 3] Bahman Asgari Ghonchouch
+[karate/pestaña 3] Irán  ·  # años
+[karate/pestaña 3] Karoly Harspatani
+[karate/pestaña 3] Hungría  ·  # años
+[karate/pestaña 3] Andrii Zaplitani
+[karate/pestaña 3] Ucrania  ·  # años
+[karate/pestaña 3] Erman Eltemer
+[karate/pestaña 3] Turquía  ·  # años
+[karate/pestaña 3] Kilian Cizos
+[karate/pestaña 3] Francia  ·  # años
+[karate/pestaña 3] Omer Faruk Yurar
+[karate/pestaña 3] Suren Harutyunan
+[karate/pestaña 3] Armenia  ·  # años
+[karate/pestaña 3] TÍTULOS Y MEDALLAS
+[karate/pestaña 3] # KG
+[karate/pestaña 3] Mundial
+[karate/pestaña 3] Abdalla Abdellaoui
+[karate/pestaña 3] Internacional
+[karate/pestaña 3] Karate Uno Premier
+[karate/pestaña 3] Morteza Nematov
+[karate/pestaña 3] Karate Serie A
+[karate/pestaña 3] Ken Nishihara
+[karate/pestaña 3] Continental
+[karate/pestaña 3] Continental EKV de Karate
+[karate/pestaña 3] Thomas Fournier
+[karate/pestaña 3] Nacional
+[karate/pestaña 3] Nacional de Karate
+[karate/pestaña 3] Dario Fernández
+[karate/pestaña 3] Local
+[karate/pestaña 3] Trofeo de los Dojos
+[karate/pestaña 3] Guille Pérez
+[karate/pestaña 3] Open Comarcal de Kárate
+[karate/pestaña 3] Samuel Navarro
+[karate/pestaña 3] LOS DE ANTES Y LO QUE HA PASADO
+[karate/móvil] Juan Prueba  ·  #,#K seguidores
+[karate/móvil] SEGUIDORES
+[karate/móvil] #,#K
+[karate/móvil] Prensa #/#
+[karate/móvil] MARCAS
+[karate/móvil] # de # contratos
+[karate/móvil] PRÓXIMO TORNEO
+[karate/móvil] Día #, Mes # / #  ·  en # días
+[karate/móvil] MMARC
+[karate/móvil] Charles Oliveiro contra Justin Gaetzen: lo que de verdad nos dejó la pelea
+[karate/móvil] # abr #
+[karate/móvil] Cada día
+[karate/móvil] Mensajes
+[karate/móvil] Buzón
+[karate/móvil] Agenda
+[karate/móvil] Mi vida
+[karate/móvil] Agente
+[karate/móvil] Esquina
+[karate/móvil] Clínica
+[karate/móvil] # abr
+[karate/móvil] NOTIFICACIONES
+[karate/móvil] Sin notificaciones.
+[karate/app-mensajes] Buscar
+[karate/app-mensajes] Todos
+[karate/app-mensajes] Sin leer
+[karate/app-mensajes] Grupos
+[karate/app-mensajes] El vestuario
+[karate/app-mensajes] Sara: ¿Alguien se apunta a correr el domingo a las ocho?
+[karate/app-mensajes] Papá
+[karate/app-mensajes] Tu madre dice que comes mal. Yo no digo nada. Pero come bien.
+[karate/app-mensajes] El Chino
+[karate/app-mensajes] El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves?
+[karate/app-mensajes] Primo Luis
+[karate/app-mensajes] Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos?
+[karate/app-mensajes] +# # # #
+[karate/app-mensajes] Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras.
+[karate/app-mensajes] Mamá
+[karate/app-mensajes] He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta?
+[karate/app-mensajes] Sara
+[karate/app-mensajes] Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes?
+[karate/app-mensajes] Rafa
+[karate/app-mensajes] Nos vamos de casa rural el finde. Dime que esta vez sí.
+[karate/app-mensajes] Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar.
+[karate/app-mensajes] Lucas (sparring)
+[karate/app-mensajes] Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato.
+[karate/app-mensajes] MENSAJES
+[karate/app-buzon] # sin leer
+[karate/app-buzon] LEER TODO
+[karate/app-buzon] ERASMO SILVANO
+[karate/app-buzon] # mar #
+[karate/app-buzon] He cogido un turno en un almacén. Medio año sin aparecer por allí, hasta que pague lo que debo.
+[karate/app-buzon] TU MAESTRO
+[karate/app-buzon] # ago #
+[karate/app-buzon] Se te nota lo que has trabajado: Movimiento +#.
+[karate/app-buzon] BUZÓN
+[karate/app-agenda] Abril #
+[karate/app-agenda] Día # abr
+[karate/app-agenda] Nada este día.
+[karate/app-agenda] Lo que viene
+[karate/app-agenda] ABR
+[karate/app-agenda] Torneo: Nacional de Karate
+[karate/app-agenda] DIC
+[karate/app-agenda] Cierre de la temporada
+[karate/app-agenda] Se cuentan los objetivos
+[karate/app-agenda] ENE
+[karate/app-agenda] Último pago
+[karate/app-agenda] Un sueldo para tus padres
+[karate/app-agenda] FEB
+[karate/app-agenda] Acaba el contrato con Seguros Aguila
+[karate/app-agenda] AGENDA
+[karate/app-mi-vida] Tu gente
+[karate/app-mi-vida] Tu tiempo
+[karate/app-mi-vida] Tu imagen
+[karate/app-mi-vida] Te quedan # tardes sueltas este mes. Una visita se lleva #.
+[karate/app-mi-vida] Remedios
+[karate/app-mi-vida] Tu madre
+[karate/app-mi-vida] # años · Tiene las manos de un taller
+[karate/app-mi-vida] Estáis bien
+[karate/app-mi-vida] El dinero le da igual
+[karate/app-mi-vida] PASAR UNA TARDE
+[karate/app-mi-vida] Emilio
+[karate/app-mi-vida] Tu padre
+[karate/app-mi-vida] # años · Lleva un gimnasio de barrio
+[karate/app-mi-vida] Os veis menos de lo que deberíais
+[karate/app-mi-vida] No olvida una
+[karate/app-mi-vida] Te mostró respeto · #
+[karate/app-mi-vida] Domingo
+[karate/app-mi-vida] Tu hermano
+[karate/app-mi-vida] # años · Reparte paquetes
+[karate/app-mi-vida] Habla antes de pensar
+[karate/app-mi-vida] MI VIDA
+[karate/app-agente] REPRESENTANTE
+[karate/app-agente] Sin representante: llevas tu carrera tú solo. Los agentes llaman cuando tu nombre tira: ganando y con público.
+[karate/app-agente] AGENTE
+[karate/app-esquina] EQUIPO DE ESQUINA
+[karate/app-esquina] Tu Hermano (Amateur)
+[karate/app-esquina] Grita mucho, ayuda poco. Gratis.
+[karate/app-esquina] Cutman Local
+[karate/app-esquina] Sabe cerrar cortes y poner hielo.
+[karate/app-esquina] $#/pelea
+[karate/app-esquina] Coach de Élite
+[karate/app-esquina] Lectura táctica perfecta y masajes recuperadores.
+[karate/app-esquina] Esquina Legendaria
+[karate/app-esquina] El mejor equipo del mundo. Te curan como por arte de magia.
+[karate/app-esquina] $#K/pelea
+[karate/app-esquina] Tu esquina curará vida y estamina entre rounds durante la pelea.
+[karate/app-esquina] ESQUINA
+[karate/app-clinica] LA CABEZA
+[karate/app-clinica] Tranquilo. Sin nada en la cabeza que le frene.
+[karate/app-clinica] SESIÓN CON EL PSICÓLOGO ($#)
+[karate/app-clinica] LA COMISIÓN
+[karate/app-clinica] Sin suspensiones: puedes pelear.
+[karate/app-clinica] TU SERVICIO MÉDICO
+[karate/app-clinica] Sin servicio médico: la edad y los golpes hacen su trabajo enteros.
+[karate/app-clinica] Necesita # meses contigo para rendir entero. Cambiar de servicio pierde la mitad de lo hecho.
+[karate/app-clinica] Fisio de confianza
+[karate/app-clinica] Un fisioterapeuta que te conoce: descargas después de cada sesión y revisiones.
+[karate/app-clinica] $#/MES
+[karate/app-clinica] Equipo médico propio
+[karate/app-clinica] Médico deportivo, fisio y preparador de prevención: cuello, articulaciones y pruebas cada mes.
+[karate/app-clinica] Centro de alto rendimiento
+[karate/app-clinica] Lo de las estrellas: tu propio centro, con médicos, fisios, nutrición y seguimiento diario.
+[karate/app-clinica] $#.#K/MES
+[karate/app-clinica] CLÍNICA
+[karate/app-prensa] Portada
+[karate/app-prensa] Tu carrera
+[karate/app-prensa] El mundo
+[karate/app-prensa] A fondo
+[karate/app-prensa] Tu reputación en prensa
+[karate/app-prensa] Desconocido: los medios no te han descubierto aún.
+[karate/app-prensa] OPINIÓN
+[karate/app-prensa] La lección de Ilia Topurava que la UFA no debería olvidar
+¡MMA! [karate/app-prensa] Llevo años haciendo vídeos de MMA y pocas veces me he quedado tan pegado a la pantalla como con Ilia Topurava.
+[karate/app-prensa] ·  # mar #
+[karate/app-prensa] Lo último
+[karate/app-prensa] FUERA DE FOCO
+[karate/app-prensa] La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Feliz # de abril)
+[karate/app-prensa] Las felicitaciones llevan horas llegando.
+¡MMA! [karate/app-prensa] Doberdan MMA
+[karate/app-prensa] ·  Hoy
+[karate/app-prensa] PRENSA
+[karate/app-redes] seguidores
+[karate/app-redes] Juan Prueba
+[karate/app-redes] @juanprueba
+[karate/app-redes] LA AFICIÓN
+[karate/app-redes] Quién te sigue, las peñas y lo que se dice
+[karate/app-redes] vs Óscar Álvarez
+[karate/app-redes] TRASH TALK
+[karate/app-redes] RESPETAR
+[karate/app-redes] HABLAN DE TI
+[karate/app-redes] El_doberdan
+[karate/app-redes] @eldoberdanMMA
+[karate/app-redes] · ahora
+[karate/app-redes] Repasamos Nacional de Karate peso por peso. De Juan Prueba hablamos veinte minutos. Nos pasamos quince.
+[karate/app-redes] Alexandre Zurawski
+[karate/app-redes] @eldiammante
+[karate/app-redes] Mi hija se ha apuntado a karate por Juan Prueba. Yo solo pago la cuota.
+[karate/app-redes] REDES
+[karate/app-marcas] PATROCINADORES
+[karate/app-marcas] Tu valor para las marcas
+[karate/app-marcas] tirón
+[karate/app-marcas] prensa
+[karate/app-marcas] INGRESOS AL MES
+[karate/app-marcas] HUECOS
+[karate/app-marcas] Seguros Aguila
+[karate/app-marcas] Quedan # mes(es)  ·  # año(s)
+[karate/app-marcas] AL MES
+[karate/app-marcas] # publicaciones al mes en tus redes
+[karate/app-marcas] RESCINDIR
+[karate/app-marcas] Hueco #
+[karate/app-marcas] Las marcas llegan con victorias, seguidores y tirón.
+[karate/app-banco] Cuenta Pro
+[karate/app-banco] Saldo disponible
+[karate/app-banco] •••• #
+[karate/app-banco] Entra
+[karate/app-banco] +$#
+[karate/app-banco] Sale
+[karate/app-banco] Balance
+[karate/app-banco] TU BOLSILLO
+[karate/app-banco] Cómo vives, lo que debes y en qué estás metido
+[karate/app-banco] Cada mes
+[karate/app-banco] Patrocinios
+[karate/app-banco] Gimnasio
+[karate/app-banco] Coste de vida
+[karate/app-banco] Balance mensual
+[karate/app-banco] Movimientos de #
+[karate/app-banco] Entra $#
+[karate/app-banco] Sale $#
+[karate/app-banco] Clases en el gimnasio
+[karate/app-banco] Médico
+[karate/app-banco] Eventos
+[karate/app-banco] BANCO
+[karate/app-imagen] TU CANCIÓN DE ENTRADA
+[karate/app-imagen] ÉPICA
+[karate/app-imagen] Banda sonora de película: el público se viene arriba.
+[karate/app-imagen] RAP
+[karate/app-imagen] Con carisma, conecta con la gente joven.
+[karate/app-imagen] FLAMENCO
+[karate/app-imagen] En casa (España), el pabellón se cae.
+[karate/app-imagen] ROCK · AHORA
+[karate/app-imagen] Clásica: suma algo, siempre.
+[karate/app-imagen] SIN MÚSICA
+[karate/app-imagen] Sale concentrado, sin teatro: menos nervios, menos tirón.
+[karate/app-imagen] FUERA DEL GIMNASIO
+[karate/app-imagen] Encuentro con aficionados
+[karate/app-imagen] Una tarde de fotos y firmas: seguidores y tirón. Cansa un poco.
+[karate/app-imagen] HACERLO
+[karate/app-imagen] Aparición pagada
+[karate/app-imagen] Una firma o un evento de marca: $#.
+[karate/app-imagen] En las dos últimas semanas antes de una pelea, el campamento es sagrado.
+[karate/app-imagen] IMAGEN
+[karate/app-negocios] ACADEMIA
+[karate/app-negocios] Sin academia. Abre una y cobra cada mes dando clases.
+[karate/app-negocios] Nivel #
+[karate/app-negocios] al mes
+[karate/app-negocios] $#.#K
+[karate/app-negocios] Cuesta $#.#K
+[karate/app-negocios] Te faltan $#.#K
+[karate/app-negocios] ABRIR ACADEMIA
+[karate/app-negocios] MARCA PERSONAL
+[karate/app-negocios] Registra tu marca personal. Aumenta carisma y atrae mejores patrocinadores.
+[karate/app-negocios] REGISTRAR MARCA
+[karate/app-negocios] NEGOCIOS
+[karate/app-patrimonio] LO QUE VALES
+[karate/app-patrimonio] Dinero, tu casa a precio de venta y lo invertido.
+[karate/app-patrimonio] TU CASA
+[karate/app-patrimonio] Piso de alquiler
+[karate/app-patrimonio] Pagas alquiler: el coste de vida, entero.
+[karate/app-patrimonio] Piso en propiedad
+[karate/app-patrimonio] Sin alquiler: el coste de vida baja un #%. Descansas algo mejor. $# al mes.
+[karate/app-patrimonio] Casa con jardín
+[karate/app-patrimonio] Descansas mejor y en casa se respira: la carrera pesa menos. $# al mes.
+[karate/app-patrimonio] Casa con gimnasio
+[karate/app-patrimonio] Recuperas mucho mejor y tu familia te tiene más cerca. $# al mes.
+[karate/app-patrimonio] Mansión
+[karate/app-patrimonio] La mejor recuperación, y la casa que sale en las revistas: seguidores cada mes. $# al mes.
+[karate/app-patrimonio] $#.#M
+[karate/app-patrimonio] PATRIMONIO
+¡jaula! [karate/app-deportes] Fuera de la jaula también se pelea
+[karate/app-deportes] OTROS DEPORTES
+[karate/app-deportes] Lo tuyo
+[karate/app-deportes] Dónde competir
+[karate/app-deportes] LO PRÓXIMO
+[karate/app-deportes] Faltan # días.
+[karate/app-deportes] VIVES DE ESTO
+[karate/app-deportes] Clases en el gimnasio: $# al mes.
+[karate/app-deportes] El siguiente paso
+[karate/app-deportes] Puedes apuntarte ya.
+[karate/app-deportes] DÓNDE COMPETIR
+[karate/app-deportes] DEPORTES
+[karate/app-tubo] Tubo
+[karate/app-tubo] Todo
+[karate/app-tubo] Sobre ti
+[karate/app-tubo] Tendencias
+[karate/app-tubo] DOCUMENTAL
+[karate/app-tubo] #:#
+[karate/app-tubo] La historia de la UFA: de la nada a la élite
+¡MMA! [karate/app-tubo] Gonzalo Campos MMA · # visualizaciones · hace # día
+[karate/app-tubo] NADIE
+[karate/app-tubo] PUEDE
+[karate/app-tubo] Raul Tutaravi gana a Maheshate Hayrat. ¿Se acaba el debate en la M#?
+¡Jaula! [karate/app-tubo] Desde La Jaula MMA · # visualizaciones · hace # día
+[karate/app-tubo] SIN
+[karate/app-tubo] SALIDA
+[karate/app-tubo] Justin Gaetzen aguantó lo que pudo: Charles Oliveiro y su llave
+[karate/app-cartas] Mis cartas
+[karate/app-cartas] Directo
+[karate/app-cartas] Completar
+[karate/app-cartas] Todas
+[karate/app-cartas] Tuyas
+[karate/app-cartas] Rivales
+[karate/app-cartas] Series
+[karate/app-cartas] Aún no hay ninguna. Se ganan peleando: el debut, el primer nocaut, los rivales grandes.
+[karate/app-cartas] CARTAS
+[karate/app-guia] Has leído # de # capítulos
+[karate/app-guia] LA GUÍA
+¡reja! [karate/app-guia] Buscar: ippon, permiso, reja
+[karate/app-guia] Capítulos
+[karate/app-guia] Deportes
+[karate/app-guia] Manual
+[karate/app-guia] NUEVO PARA TI
+¡derribo! [karate/app-guia] Entrar, marcar y salir. Puño, uno; patada al cuerpo, dos; a la cabeza o derribo con remate, tres. Con ocho de ventaja se acaba. Pegar de verdad está penado.
+[karate/app-guia] EL DEBUT PROFESIONAL
+[karate/app-guia] La primera pelea en la que se cobra y que se queda para siempre en tu récord.
+[karate/app-guia] HACER DOS COSAS A LA VEZ
+[karate/app-guia] Vivir de un deporte y dedicarle horas a otro.
+[karate/app-guia] MODALIDADES DEL MISMO DEPORTE
+¡kimono! [karate/app-guia] Hay deportes que son varios: jiu-jitsu con kimono o sin él, lucha libre o grecorromana, boxeo profesional o amateur.
+[karate/app-logros] TUS LOGROS
+[karate/app-logros] # / # desbloqueados
+[karate/app-logros] # / # secretos
+[karate/app-logros] El estreno
+[karate/app-logros] Tu primera victoria en este deporte.
+[karate/app-logros] En racha
+[karate/app-logros] # victorias seguidas en este deporte.
+[karate/app-logros] Imparable
+[karate/app-logros] Al podio
+[karate/app-logros] Tu primera medalla o título.
+[karate/app-logros] El primer oro
+[karate/app-logros] Queda campeón por primera vez.
+[karate/app-logros] Veterano
+[karate/app-logros] # combates en este deporte.
+[karate/app-logros] Campeón nacional
+[karate/app-logros] Gana un título nacional.
+[karate/app-logros] Campeón continental
+[karate/app-logros] Gana un título continental.
+[karate/app-logros] LOGROS
+[karate/app-vitrina] Lo que ya no te quita nadie
+[karate/app-vitrina] La pared
+[karate/app-vitrina] Honores
+[karate/app-vitrina] Lo que eres
+[karate/app-vitrina] La pared está vacía. El primer clavo se pone solo, el día que toque.
+[karate/app-vitrina] VITRINA
+[karate/app-archivo] PALMARÉS
+[karate/app-archivo] Los premios de la gala de fin de año aparecerán aquí.
+[karate/app-archivo] CARA A CARA
+[karate/app-archivo] Aquí estarán los nombres con los que tienes historia.
+[karate/app-archivo] RETIRADOS
+[karate/app-archivo] Anthony Birchan
+[karate/app-archivo] Combate Continental  ·  # años  ·  #
+[karate/app-archivo] #-#-#
+[karate/app-archivo] Lom-Ali Eskirov
+[karate/app-archivo] Fight Nations Tour  ·  # años  ·  #
+[karate/app-archivo] Vener Galilov
+[karate/app-archivo] Absolute Championship League  ·  # años  ·  #
+[karate/app-archivo] Shinya Aokira
+[karate/app-archivo] Rizen FF  ·  # años  ·  #
+[karate/app-archivo] Yuki Okami
+[karate/app-archivo] Pankration Pro  ·  # años  ·  #
+[karate/app-archivo] Renato Mocano
+[karate/app-archivo] Ultimate Fighting Association  ·  # años  ·  #
+[karate/app-archivo] Timofey Nastyukhov
+[karate/app-archivo] AMK Fight Nights  ·  # años  ·  #
+[karate/app-archivo] ARCHIVO
+ APPS karate: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}
+[karate/retirada] Ver y consultar
+[karate/retirada] Cartas
+[karate/retirada] Guía
+[karate/retirada] Logros
+[karate/retirada] Vitrina
+[karate/retirada] Archivo
+[taekwondo/pestaña 0] TAEKWONDO
+[taekwondo/pestaña 0] Taekwondo  ·  # kg
+[taekwondo/pestaña 0] NACIONAL DE TAEKWONDO
+[taekwondo/pestaña 0] Faltan # meses y # días  ·  Día #, Mes # / #
+[taekwondo/pestaña 0] Taekwondo, # kg
+[taekwondo/pestaña 0] El último oro, Jon Flores.
+[taekwondo/pestaña 0] Patadas + Movimiento
+[taekwondo/pestaña 0] Gana # combates
+[taekwondo/pestaña 1] Taekwondo
+[taekwondo/pestaña 1] Lo que sacas aquí lo sacas trabajando.
+[taekwondo/pestaña 1] Bronce  ·  Nacional de Taekwondo  ·  feb #
+[taekwondo/pestaña 1] Bronce  ·  Trofeo de Primavera  ·  oct #
+[taekwondo/pestaña 1] Joel Arias
+[taekwondo/pestaña 1] Nacional de Taekwondo  ·  #/#
+[taekwondo/pestaña 1] #-#, #-#
+[taekwondo/pestaña 1] Semifinal
+[taekwondo/pestaña 1] Nacho Vicente
+[taekwondo/pestaña 1] Cuartos
+[taekwondo/pestaña 1] Gonzalo Giménez
+[taekwondo/pestaña 1] Trofeo de Primavera  ·  #/#
+[taekwondo/pestaña 1] #-#, #-#, #-#
+[taekwondo/pestaña 1] Luis Sánchez
+[taekwondo/pestaña 1] Taekwondo #-#
+[taekwondo/pestaña 2] Lo que más cuenta aquí: patadas, movimiento. Va marcado abajo.
+[taekwondo/pestaña 2] AMATEUR
+[taekwondo/pestaña 2] MÁX
+[taekwondo/pestaña 2] Adrian Prisceahu
+[taekwondo/pestaña 2] Se piensa mucho las cosas · Quiere un sueldo todos los meses
+[taekwondo/pestaña 2] Alexandre Williams Souto
+[taekwondo/pestaña 2] El dinero le da igual · Quiere un cinturón
+[taekwondo/pestaña 2] Jean Pierre Ramon
+[taekwondo/pestaña 2] No falla nunca · Quiere un sueldo todos los meses
+[taekwondo/pestaña 3] Mundial WTK de Taekwondo
+[taekwondo/pestaña 3] Grand Slam WTK
+[taekwondo/pestaña 3] MUNDIAL WTK DE TAEKWONDO
+[taekwondo/pestaña 3] Taekwondo  ·  # kg  ·  Mundial
+[taekwondo/pestaña 3] Entre todos los de tu categoría, el #.
+[taekwondo/pestaña 3] HENRIQUE MARQUEZ
+[taekwondo/pestaña 3] Firas Katoda
+[taekwondo/pestaña 3] Túnez  ·  # años
+[taekwondo/pestaña 3] Mehran Barkhordani
+[taekwondo/pestaña 3] Simone Alessono
+[taekwondo/pestaña 3] Italia  ·  # años
+[taekwondo/pestaña 3] CJ Nickal
+[taekwondo/pestaña 3] EE.UU.  ·  # años
+[taekwondo/pestaña 3] Seo Geon-woods
+[taekwondo/pestaña 3] Corea del Sur  ·  # años
+[taekwondo/pestaña 3] Najmiddin Kosimkhojaev
+[taekwondo/pestaña 3] Uzbekistán  ·  # años
+[taekwondo/pestaña 3] Xiang Qizhaig
+[taekwondo/pestaña 3] China  ·  # años
+[taekwondo/pestaña 3] España  ·  # años
+[taekwondo/pestaña 3] Henrique Marquez
+[taekwondo/pestaña 3] Grand Prix WTK
+[taekwondo/pestaña 3] Amir Sina Bakhtiyar
+[taekwondo/pestaña 3] Open Internacional WTK
+[taekwondo/pestaña 3] Edi Hrnicek
+[taekwondo/pestaña 3] Continental ETK de Taekwondo
+[taekwondo/pestaña 3] Stefan Takao
+[taekwondo/pestaña 3] Nacional de Taekwondo
+[taekwondo/pestaña 3] Jon Flores
+[taekwondo/pestaña 3] Trofeo de Primavera
+[taekwondo/pestaña 3] Open Comarcal de Taekwondo
+[taekwondo/móvil] Charles Oliveiro contra Manuel Torreblanca: lo que de verdad nos dejó la pelea
+[taekwondo/app-mensajes] Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión.
+[taekwondo/app-mensajes] Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto.
+[taekwondo/app-mensajes] Toni: ¿Alguien se apunta a correr el domingo a las ocho?
+[taekwondo/app-mensajes] Ricardo Navarro
+[taekwondo/app-mensajes] Ganaste tú. El año que viene te la quito.
+[taekwondo/app-mensajes] Dani el Toro
+[taekwondo/app-mensajes] El domingo es el santo de la abuela. Que no se te olvide llamarla.
+[taekwondo/app-mensajes] Tu entrenador
+[taekwondo/app-mensajes] Pesaje en unos días. Controla la báscula y no hagas tonterías.
+[taekwondo/app-mensajes] Familia
+[taekwondo/app-mensajes] Papá: Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades.
+[taekwondo/app-buzon] TU ENTRENADOR
+[taekwondo/app-buzon] # feb #
+[taekwondo/app-buzon] Deberes hechos (lo que falló): la lección se queda. Patadas y Movimiento +#.
+[taekwondo/app-buzon] # oct #
+[taekwondo/app-buzon] Deberes hechos (lo que falló): la lección se queda. Movimiento y Patadas +#.
+[taekwondo/app-buzon] Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+[taekwondo/app-buzon] Se te nota lo que has trabajado: Patadas +#.
+[taekwondo/app-agenda] Torneo: Nacional de Taekwondo
+[taekwondo/app-agenda] JUN
+[taekwondo/app-mi-vida] # años · Trabaja en una oficina
+[taekwondo/app-mi-vida] Os habéis distanciado
+[taekwondo/app-mi-vida] Te dejó de lado · #
+[taekwondo/app-prensa] EN CASA
+[taekwondo/app-prensa] Un estudio concluye que quien come turrón fuera de temporada rinde un #% más. (Feliz # de abril)
+[taekwondo/app-prensa] Un buen día también es noticia.
+¡MMA! [taekwondo/app-prensa] MMA con Diego Ortiz
+[taekwondo/app-redes] vs Jon Flores
+[taekwondo/app-redes] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz # de abril)
+[taekwondo/app-redes] Llevo tiempo siguiendo a Juan Prueba y cada vez está mejor. Acordaos de este nombre.
+[taekwondo/app-banco] Objetivos
+[taekwondo/app-banco] Bolsas
+[taekwondo/app-tubo] BRUTAL
+[taekwondo/app-tubo] Vi Charles Oliveiro vs Manuel Torreblanca dos veces y cambié de opinión 🥊
+¡Jaula! [taekwondo/app-tubo] Desde La Jaula MMA · # visualizaciones · hace un momento
+[taekwondo/app-tubo] UNA PENA
+[taekwondo/app-tubo] ✅ Charles Oliveiro GANA A Manuel Torreblanca: ANÁLISIS Y OPINIÓN #UFA
+[taekwondo/app-tubo] UFACombis · # visualizaciones · hace un momento
+[taekwondo/app-tubo] ¿QUÉ
+[taekwondo/app-tubo] ESTABA
+[taekwondo/app-tubo] PENSANDO?
+[taekwondo/app-tubo] # Veces que el Trash Talk Salió MAL
+[taekwondo/app-tubo] MMARC · # K visualizaciones · hace # días
+[taekwondo/app-guia] Patadas al peto y al casco, y los sensores mandan. Al mejor de tres asaltos. Con quince de ventaja, asalto cerrado.
+[taekwondo/app-vitrina] # piezas en la pared.
+[taekwondo/app-archivo] Avliyohon Hamiane
+[taekwondo/app-archivo] Mangol Pro League  ·  # años  ·  #
+[taekwondo/app-archivo] Adriano Martinelli
+[taekwondo/app-archivo] Koshi Matsuto
+ APPS taekwondo: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}
+[boxeoAmateur/pestaña 0] BOXEO
+[boxeoAmateur/pestaña 0] Boxeo amateur  ·  # kg
+[boxeoAmateur/pestaña 0] NACIONAL DE BOXEO
+[boxeoAmateur/pestaña 0] Boxeo amateur, # kg
+[boxeoAmateur/pestaña 0] El último oro, Manu Iglesias.
+[boxeoAmateur/pestaña 0] Jab + Movimiento
+[boxeoAmateur/pestaña 0] llegarías cargado (#%)
+[boxeoAmateur/pestaña 1] Boxeo amateur
+[boxeoAmateur/pestaña 1] GANCHOS
+[boxeoAmateur/pestaña 1] No es lo tuyo. Se puede llegar igual, pero más tarde.
+[boxeoAmateur/pestaña 1] Plata  ·  Nacional de Boxeo  ·  mar #
+[boxeoAmateur/pestaña 1] Bronce  ·  Nacional de Boxeo  ·  nov #
+[boxeoAmateur/pestaña 1] TU HISTORIA
+[boxeoAmateur/pestaña 1] # momentos
+[boxeoAmateur/pestaña 1] Conoces a tu hermano Nacho
+[boxeoAmateur/pestaña 1] Conociéndoos con Silvia
+[boxeoAmateur/pestaña 1] Tensión en casa
+[boxeoAmateur/pestaña 1] Confianza
+[boxeoAmateur/pestaña 1] La tensión sube con los campamentos y el cansancio; baja con los meses tranquilos. Con la casa en calma, la moral se sostiene sola.
+[boxeoAmateur/pestaña 1] La confianza se gana despacio y se pierde de golpe.
+[boxeoAmateur/pestaña 1] Manu Iglesias
+[boxeoAmateur/pestaña 1] Nacional de Boxeo  ·  #/#
+[boxeoAmateur/pestaña 1] Decisión #-#
+[boxeoAmateur/pestaña 1] Final
+[boxeoAmateur/pestaña 1] Marcos Ruiz
+[boxeoAmateur/pestaña 1] Carlos Garrido
+[boxeoAmateur/pestaña 1] Jesús Muñoz
+[boxeoAmateur/pestaña 1] Laxandro Barao
+[boxeoAmateur/pestaña 1] Boxeo amateur #-#
+[boxeoAmateur/pestaña 2] BOXEO AMATEUR
+[boxeoAmateur/pestaña 2] Lo que más cuenta aquí: jab, movimiento, cruzado. Va marcado abajo.
+[boxeoAmateur/pestaña 2] Ganchos
+[boxeoAmateur/pestaña 2] Se piensa mucho las cosas · Quiere callar a alguien
+[boxeoAmateur/pestaña 3] Mundial World Boxeo
+[boxeoAmateur/pestaña 3] Final de la Copa World Boxeo
+[boxeoAmateur/pestaña 3] MUNDIAL WORLD BOXEO
+[boxeoAmateur/pestaña 3] Boxeo amateur  ·  # kg  ·  Mundial
+[boxeoAmateur/pestaña 3] TOREKHAN SABYRKAN
+[boxeoAmateur/pestaña 3] Marco Verdinez
+[boxeoAmateur/pestaña 3] México  ·  # años
+[boxeoAmateur/pestaña 3] Omari Jonas
+[boxeoAmateur/pestaña 3] Sewon Okazaki
+[boxeoAmateur/pestaña 3] Japón  ·  # años
+[boxeoAmateur/pestaña 3] Aslanbek Shymbergeev
+[boxeoAmateur/pestaña 3] Kazajistán  ·  # años
+[boxeoAmateur/pestaña 3] Lewis Richards
+[boxeoAmateur/pestaña 3] Reino Unido  ·  # años
+[boxeoAmateur/pestaña 3] Jorge Cueller
+[boxeoAmateur/pestaña 3] Cuba  ·  # años
+[boxeoAmateur/pestaña 3] Makan Trad
+[boxeoAmateur/pestaña 3] Torekhan Sabyrkan
+[boxeoAmateur/pestaña 3] Copa World Boxeo
+[boxeoAmateur/pestaña 3] Zeyad Ishaich
+[boxeoAmateur/pestaña 3] Torneo de los Balcanes
+[boxeoAmateur/pestaña 3] Vakhid Abbas
+[boxeoAmateur/pestaña 3] Continental de Boxeo
+[boxeoAmateur/pestaña 3] Nacional de Boxeo
+[boxeoAmateur/pestaña 3] Guantes de Oro
+[boxeoAmateur/pestaña 3] Open Comarcal de Boxeo
+[boxeoAmateur/pestaña 3] Veladas de Clubes de Boxeo
+[boxeoAmateur/móvil] Por qué la pelea de Zhu Rongfei importa más de lo que parece
+[boxeoAmateur/app-mensajes] Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso.
+[boxeoAmateur/app-mensajes] Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes?
+[boxeoAmateur/app-mensajes] Esta semana, poco y bueno. Lo difícil ya está hecho.
+[boxeoAmateur/app-mensajes] Lucas (sparring): El sábado, camisetas del gimnasio en primera fila.
+[boxeoAmateur/app-mensajes] Te he dejado un táper de lentejas en la nevera. No digas que no.
+[boxeoAmateur/app-mensajes] Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo.
+[boxeoAmateur/app-mensajes] Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas.
+[boxeoAmateur/app-mensajes] Silvia
+[boxeoAmateur/app-mensajes] Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto?
+[boxeoAmateur/app-mensajes] Toni
+[boxeoAmateur/app-mensajes] Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento.
+[boxeoAmateur/app-mensajes] Papá: Felicidades, crack. Los bollos, el lunes.
+[boxeoAmateur/app-buzon] MICHEL MARTOS
+[boxeoAmateur/app-buzon] He alquilado un local. Tiene goteras y es mío. Pásate cuando quieras, pero a entrenar ya no vuelvo.
+[boxeoAmateur/app-buzon] Deberes hechos (lo que falló): la lección se queda. Jab y Ganchos +#.
+[boxeoAmateur/app-buzon] # dic #
+[boxeoAmateur/app-buzon] Deberes hechos (lo que falló): la lección se queda. Ganchos y Movimiento +#.
+[boxeoAmateur/app-agenda] NOV
+[boxeoAmateur/app-agenda] Torneo: Nacional de Boxeo
+[boxeoAmateur/app-agenda] AGO
+[boxeoAmateur/app-agenda] Acaba el contrato con Lucha Motors
+[boxeoAmateur/app-agenda] OBJETIVOS
+[boxeoAmateur/app-agenda] Temporada #: # de # cumplidos
+[boxeoAmateur/app-agenda] Premio: $# y reputación
+[boxeoAmateur/app-agenda] Llega a #.# seguidores
+[boxeoAmateur/app-agenda] Cumplido
+[boxeoAmateur/app-agenda] #.#
+[boxeoAmateur/app-agenda] Los que quedan sin cumplir al cerrar el año pesan en la moral.
+[boxeoAmateur/app-mi-vida] Tu pareja
+[boxeoAmateur/app-mi-vida] # años · Da clases en un colegio
+[boxeoAmateur/app-mi-vida] Uña y carne
+[boxeoAmateur/app-mi-vida] No le gusta destacar
+[boxeoAmateur/app-mi-vida] Se cansa pronto de todo
+[boxeoAmateur/app-mi-vida] Te echó una mano · #
+[boxeoAmateur/app-mi-vida] # años · Trabaja en la obra
+[boxeoAmateur/app-prensa] Hay peleas que se olvidan al día siguiente y peleas que te obligan a escribir. La de Zhu Rongfei es de las segundas.
+[boxeoAmateur/app-prensa] ·  # feb #
+¡MMA! [boxeoAmateur/app-prensa] Gonzalo Campos MMA
+[boxeoAmateur/app-redes] vs Manu Iglesias
+[boxeoAmateur/app-redes] @campos_gon
+[boxeoAmateur/app-redes] Mañana publico la entrevista con Juan Prueba. Habla de Nacional de Boxeo y no se deja nada dentro.
+[boxeoAmateur/app-redes] #.#K
+[boxeoAmateur/app-redes] La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+[boxeoAmateur/app-marcas] Lucha Motors
+[boxeoAmateur/app-marcas] Prima de $# por cada victoria
+[boxeoAmateur/app-banco] Otros deportes
+[boxeoAmateur/app-negocios] Te faltan $#
+[boxeoAmateur/app-deportes] EN TU MISMA ACADEMIA
+[boxeoAmateur/app-deportes] Se entrena con la misma gente y a la misma hora. Puedes competir en todas a la vez.
+[boxeoAmateur/app-deportes] Profesional
+[boxeoAmateur/app-deportes] Con bolsa, veladas y cinturones. Un combate por noche.
+[boxeoAmateur/app-deportes] COMPETIR
+[boxeoAmateur/app-deportes] QUE SEA LO TUYO
+[boxeoAmateur/app-deportes] Primero, lo que tienes firmado.
+[boxeoAmateur/app-deportes] Sin guantes
+[boxeoAmateur/app-deportes] Las manos vendadas y nada más. Asaltos cortos y muchos cortes.
+[boxeoAmateur/app-tubo] OLVIDADO
+¡MMA! [boxeoAmateur/app-tubo] La pelea que cambió las MMA para siempre
+¡MMA! [boxeoAmateur/app-tubo] MMA SIN LÍMITES · # visualizaciones · hace un momento
+[boxeoAmateur/app-tubo] HISTÓRICO
+[boxeoAmateur/app-tubo] Las # Rivalidades Más Calientes de la UFA
+[boxeoAmateur/app-tubo] MMARC · # K visualizaciones · hace # día
+[boxeoAmateur/app-tubo] TOP
+[boxeoAmateur/app-tubo] Las # mayores sorpresas de la UFA
+¡MMA! [boxeoAmateur/app-tubo] MMA SIN LÍMITES · #,# K visualizaciones · hace # día
+[boxeoAmateur/app-guia] Tres asaltos de tres minutos. Cinco jueces dan # puntos al que gana cada asalto y # al otro. Gana quien convence a más jueces. No se cobra por pelear.
+[boxeoAmateur/app-logros] La cuenta de diez
+[boxeoAmateur/app-logros] Gana un combate antes del último gong.
+[boxeoAmateur/app-logros] Rematador
+[boxeoAmateur/app-logros] # victorias antes del final.
+[boxeoAmateur/app-archivo] Fabiano Silvas
+[boxeoAmateur/app-archivo] Justin Van Heerdon
+[boxeoAmateur/app-archivo] Jue Sheng Kings  ·  # años  ·  #
+ APPS boxeoAmateur: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}

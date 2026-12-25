@@ -1,0 +1,784 @@
+[judo/pestaña 0] JUDO
+[judo/pestaña 0] Día #, Mes # / #
+[judo/pestaña 0] $#
+[judo/pestaña 0] JUAN PRUEBA
+[judo/pestaña 0] Judo  ·  # kg
+[judo/pestaña 0] #-#
+[judo/pestaña 0] FATIGA
+[judo/pestaña 0] #%
+[judo/pestaña 0] MORAL
+[judo/pestaña 0] #
+[judo/pestaña 0] NACIONAL DE JUDO
+[judo/pestaña 0] PREPELEA
+[judo/pestaña 0] JUAN
+[judo/pestaña 0] PRUEBA
+[judo/pestaña 0] ESP  #-#-#
+[judo/pestaña 0] SORTEO
+[judo/pestaña 0] Sin rival aún
+[judo/pestaña 0] Faltan # meses y # días  ·  Día #, Mes # / #
+[judo/pestaña 0] Judo, # kg
+[judo/pestaña 0] El último oro, Hugo Giménez.
+[judo/pestaña 0] CAMPAMENTO PARA LA PELEA
+¡Clinch! [judo/pestaña 0] Clinch + Def. Clinch
+¡Clinch! [judo/pestaña 0] Deberes: Control Suelo o Clinch (#/#)
+[judo/pestaña 0] El torneo
+[judo/pestaña 0] llegarías a punto (#%)
+[judo/pestaña 0] AVANZAR # DÍAS
+[judo/pestaña 0] JUGAR LA SESIÓN
+[judo/pestaña 0] SALTAR AL DÍA
+[judo/pestaña 0] DESCANSAR
+[judo/pestaña 0] Objetivos de # · #/#
+[judo/pestaña 0] Compite un escalón más arriba
+[judo/pestaña 0] pendiente
+[judo/pestaña 0] INICIO
+[judo/pestaña 0] PELEADOR
+[judo/pestaña 0] GIMNASIO
+[judo/pestaña 0] RANKING
+[judo/pestaña 1] Judo
+[judo/pestaña 1] # kg
+[judo/pestaña 1] España
+[judo/pestaña 1] # años
+[judo/pestaña 1] # cm
+[judo/pestaña 1] Alcance # cm
+[judo/pestaña 1] Diestro
+[judo/pestaña 1] # de diciembre
+¡CLINCH! [judo/pestaña 1] CLINCH
+¡CLINCH! [judo/pestaña 1] DEF. CLINCH
+¡DERRIBOS! [judo/pestaña 1] DERRIBOS
+[judo/pestaña 1] CONTROL SUELO
+[judo/pestaña 1] CARDIO
+[judo/pestaña 1] Cabeza: Tranquilo
+[judo/pestaña 1] Sin nada en la cabeza que le frene.
+[judo/pestaña 1] Te conocen los tuyos
+[judo/pestaña 1] No es lo tuyo. Se puede llegar igual, pero más tarde.
+[judo/pestaña 1] VICTORIAS
+[judo/pestaña 1] DERROTAS
+[judo/pestaña 1] EMPATES
+[judo/pestaña 1] IPPON
+[judo/pestaña 1] TÍTULOS
+[judo/pestaña 1] Bronce  ·  Nacional de Judo  ·  mar #
+[judo/pestaña 1] LA VITRINA
+[judo/pestaña 1] TU HISTORIA
+[judo/pestaña 1] # momentos
+[judo/pestaña 1] Conoces a tu hermano Felipe
+[judo/pestaña 1] #/#
+[judo/pestaña 1] TU VIDA
+[judo/pestaña 1] Conociéndoos con Claudia
+[judo/pestaña 1] Tensión en casa
+[judo/pestaña 1] Confianza
+[judo/pestaña 1] La tensión sube con los campamentos y el cansancio; baja con los meses tranquilos. Con la casa en calma, la moral se sostiene sola.
+[judo/pestaña 1] La confianza se gana despacio y se pierde de golpe.
+[judo/pestaña 1] HISTORIAL
+[judo/pestaña 1] Biel Gil
+[judo/pestaña 1] Nacional de Judo  ·  #/#
+[judo/pestaña 1] un uchi-mata de libro
+[judo/pestaña 1] Semifinal
+[judo/pestaña 1] Ángel Diez
+[judo/pestaña 1] Técnica de oro
+[judo/pestaña 1] Cuartos
+¡JAULA! [judo/pestaña 1] CAMBIAR DE DEPORTE O IR A LA JAULA
+[judo/pestaña 1] Judo #-#
+[judo/pestaña 1] MEDIA
+[judo/pestaña 1] CENTRO DE DESARROLLO
+[judo/pestaña 1] Atributos, evolución y potencial
+[judo/pestaña 2] Quedan # días para el torneo
+[judo/pestaña 2] CAMPAMENTO
+[judo/pestaña 2] Entrenar
+[judo/pestaña 2] Sparring
+[judo/pestaña 2] Descansar
+[judo/pestaña 2] Uno más
+¡clinch! [judo/pestaña 2] Lo que más cuenta aquí: clinch, def. clinch, derribos. Va marcado abajo.
+[judo/pestaña 2] QUIÉN TE ENSEÑA
+[judo/pestaña 2] Con lo que hay en tu gimnasio
+[judo/pestaña 2] Gratis
+[judo/pestaña 2] QUÉ ENTRENAR
+[judo/pestaña 2] GRAPPLING — LUCHA
+¡Derribos! [judo/pestaña 2] Derribos
+[judo/pestaña 2] NACIONAL
+¡Clinch! [judo/pestaña 2] Clinch
+[judo/pestaña 2] Control Suelo
+[judo/pestaña 2] REGIONAL
+¡DERRIBO! [judo/pestaña 2] DEFENSA — DERRIBO
+[judo/pestaña 2] Sprawl
+[judo/pestaña 2] AMATEUR
+¡Clinch! [judo/pestaña 2] Def. Clinch
+[judo/pestaña 2] SUMISIONES — BJJ
+[judo/pestaña 2] Estrangulaciones
+[judo/pestaña 2] NOVATO
+[judo/pestaña 2] Llaves
+[judo/pestaña 2] Def. Sumision
+[judo/pestaña 2] EQUIPO
+[judo/pestaña 2] Gimnasio Local (Tu Barrio)
+[judo/pestaña 2] Lo básico para empezar. Sacos viejos, hierros oxidados y muchas ganas.
+[judo/pestaña 2] $#/mes
+[judo/pestaña 2] LOS GIMNASIOS DEL MUNDO
+[judo/pestaña 2] El tuyo: estable
+[judo/pestaña 2] Tus compañeros
+[judo/pestaña 2] Nahuel Rodriganez
+[judo/pestaña 2] No olvida una · Quiere sacar adelante a los pequeños
+[judo/pestaña 2] #-#-#  ·  AFL  ·  ##
+[judo/pestaña 2] Alexandre Williams Souto
+[judo/pestaña 2] El dinero le da igual · Quiere un cinturón
+[judo/pestaña 2] #-#-#  ·  AFL
+[judo/pestaña 2] Adrian Prisceahu
+[judo/pestaña 2] Se piensa mucho las cosas · Quiere callar a alguien
+[judo/pestaña 2] Son tus sparrings gratis en el campamento. Si te ofrecen pelear con uno, puedes decir que no sin castigo.
+[judo/pestaña 2] STAFF
+[judo/pestaña 2] Sin Staff Adicional
+[judo/pestaña 2] Entrenas solo con el gimnasio afiliado.
+[judo/pestaña 2] TU GENTE
+[judo/pestaña 2] Ramón Cabezas
+[judo/pestaña 2] Entrenador principal
+[judo/pestaña 2] Lo paga su gimnasio
+[judo/pestaña 2] PESO Y CATEGORÍA
+[judo/pestaña 2] #,# KG
+[judo/pestaña 2] GRASA
+[judo/pestaña 2] #,# kg
+[judo/pestaña 2] MÚSCULO
+[judo/pestaña 2] LÍMITE
+[judo/pestaña 2] Tu peso, los últimos # días.
+[judo/pestaña 2] Dieta del campamento
+[judo/pestaña 2] Suave
+[judo/pestaña 2] Normal
+[judo/pestaña 2] Duro
+[judo/pestaña 2] Hasta un #% a la semana: lo que planifica cualquier nutricionista.
+[judo/pestaña 2] Llegarás a la semana de pelea con #,# kg, lo planeado: #,#% de agua que sacar, corte normal.
+[judo/pestaña 2] En peso ligero
+[judo/pestaña 2] El día de competir subirías con unos #,# kg; los de esta categoría suben con # a # kg.
+[judo/pestaña 2] BAJAR
+[judo/pestaña 2] SUBIR
+[judo/pestaña 2] PLAN DE DIETA
+[judo/pestaña 2] En el campamento manda la dieta del corte; esta vuelve al acabar la pelea.
+[judo/pestaña 2] Comes bien y sin pasarte: fuera del campamento te quedas en un #% de grasa. Entrenando ganas algo de músculo.
+[judo/pestaña 2] Volumen
+[judo/pestaña 2] Comes de más: con pesas ganas músculo (unos #,# kg al mes si eres joven), y también grasa, hasta un #%. Para subir de categoría.
+[judo/pestaña 2] Definición
+[judo/pestaña 2] Déficit fuera del campamento: bajas al #% de grasa y llegas al campamento con menos que quitar. No ganas músculo.
+[judo/pestaña 2] Keto
+[judo/pestaña 2] Sin hidratos: bajas al #% de grasa. Ganas menos músculo que con la normal.
+[judo/pestaña 2] ESTILO DE VIDA
+[judo/pestaña 2] Equilibrado
+[judo/pestaña 2] Vida normal. Sin efectos especiales.
+[judo/pestaña 2] Recuperación Activa
+[judo/pestaña 2] Prioridad a descanso: yoga, saunas, crioterapia. Recuperación de fatiga +#% más rápida. Riesgo de lesión -#%.
+[judo/pestaña 2] Vida Social
+[judo/pestaña 2] Sales, conoces gente, medios. +Carisma/mes, +Seguidores. Moral alta pero fatiga acumula más rápido.
+[judo/pestaña 2] Modo Monje
+[judo/pestaña 2] Sin distracciones. Solo gym y cama. Disciplina +, Crecimiento de stats +#%. Moral baja lentamente.
+[judo/pestaña 2] DÓNDE VIVES
+[judo/pestaña 2] Madrid  ·  España
+[judo/pestaña 2] Buenos gimnasios y la familia cerca; Hacienda, también.
+[judo/pestaña 2] Impuestos de casa  ·  Vivir: $#/mes
+[judo/pestaña 2] MUDARSE
+[judo/pestaña 2] EJECUTAR DÍA DE CAMP
+[judo/pestaña 3] Mundial IJK de Judo
+[judo/pestaña 3] Masters IJK
+[judo/pestaña 3] MUNDIAL IJK DE JUDO
+[judo/pestaña 3] Judo  ·  # kg  ·  Mundial
+[judo/pestaña 3] Entre todos los de tu categoría, el #.
+[judo/pestaña 3] Último oro
+[judo/pestaña 3] HIDAYAT HEYDAREV
+[judo/pestaña 3] Desde #/#
+[judo/pestaña 3] Ryuga Tanabe
+[judo/pestaña 3] Japón  ·  # años
+[judo/pestaña 3] Joan-Benjamin Gabarri
+[judo/pestaña 3] Francia  ·  # años
+[judo/pestaña 3] Soichi Hashigami
+[judo/pestaña 3] Makhmadbek Makhmatbekov
+[judo/pestaña 3] Emiratos  ·  # años
+[judo/pestaña 3] Rashid Mammadaliev
+[judo/pestaña 3] Azerbaiyán  ·  # años
+[judo/pestaña 3] Tatsuki Ishikura
+[judo/pestaña 3] Manuel Lombardia
+[judo/pestaña 3] Italia  ·  # años
+[judo/pestaña 3] Juan Prueba
+[judo/pestaña 3] España  ·  # años
+[judo/pestaña 3] TÍTULOS Y MEDALLAS
+[judo/pestaña 3] # KG
+[judo/pestaña 3] Mundial
+[judo/pestaña 3] Hidayat Heydarev
+[judo/pestaña 3] Internacional
+[judo/pestaña 3] Grand Slam IJK
+[judo/pestaña 3] Lasha Shavdatuashvandi
+[judo/pestaña 3] Grand Prix IJK
+[judo/pestaña 3] Zafer Aktaş
+[judo/pestaña 3] Continental
+[judo/pestaña 3] Continental EJK de Judo
+[judo/pestaña 3] Mikheil Gogoladze
+[judo/pestaña 3] Copa Continental EJK
+[judo/pestaña 3] Dayyan Boulemtafis
+[judo/pestaña 3] Nacional
+[judo/pestaña 3] Nacional de Judo
+[judo/pestaña 3] Hugo Giménez
+[judo/pestaña 3] Local
+[judo/pestaña 3] Copa de la Ciudad
+[judo/pestaña 3] Oriol Hidalgo
+[judo/pestaña 3] Open Comarcal de Judo
+[judo/pestaña 3] Oriol Torres
+[judo/pestaña 3] LOS DE ANTES Y LO QUE HA PASADO
+[judo/móvil] Juan Prueba  ·  #,#K seguidores
+[judo/móvil] SEGUIDORES
+[judo/móvil] #,#K
+[judo/móvil] Prensa #/#
+[judo/móvil] MARCAS
+[judo/móvil] # de # contratos
+[judo/móvil] PRÓXIMO TORNEO
+[judo/móvil] Día #, Mes # / #  ·  en # días
+[judo/móvil] MMARC
+[judo/móvil] La lección de Ilia Topurava que la UFA no debería olvidar
+[judo/móvil] # mar #
+[judo/móvil] Cada día
+[judo/móvil] Mensajes
+[judo/móvil] Buzón
+[judo/móvil] Agenda
+[judo/móvil] Mi vida
+[judo/móvil] Agente
+[judo/móvil] Esquina
+[judo/móvil] Clínica
+[judo/móvil] # abr
+[judo/móvil] NOTIFICACIONES
+[judo/móvil] Sin notificaciones.
+[judo/app-mensajes] Buscar
+[judo/app-mensajes] Todos
+[judo/app-mensajes] Sin leer
+[judo/app-mensajes] Grupos
+[judo/app-mensajes] Chema
+[judo/app-mensajes] ayer
+[judo/app-mensajes] Esta noche cumple Nacho en el bar de siempre. ¿Te vienes?
+[judo/app-mensajes] El vestuario
+[judo/app-mensajes] Toni: Última semana. Ya está todo hecho. A disfrutar.
+[judo/app-mensajes] Tu entrenador
+[judo/app-mensajes] Duerme. Es lo que más te va a ayudar ahora mismo.
+[judo/app-mensajes] Primo Luis
+[judo/app-mensajes] Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos?
+[judo/app-mensajes] Mamá
+[judo/app-mensajes] Te he dejado un táper de lentejas en la nevera. No digas que no.
+[judo/app-mensajes] Claudia
+[judo/app-mensajes] Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto?
+[judo/app-mensajes] Iván
+[judo/app-mensajes] El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves?
+[judo/app-mensajes] Papá
+[judo/app-mensajes] ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda.
+[judo/app-mensajes] +# # # #
+[judo/app-mensajes] Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras.
+[judo/app-mensajes] Familia
+[judo/app-mensajes] Papá: ¡Felicidades, máquina!
+[judo/app-mensajes] MENSAJES
+[judo/app-buzon] # sin leer
+[judo/app-buzon] LEER TODO
+[judo/app-buzon] TU ENTRENADOR
+[judo/app-buzon] # dic #
+¡Clinch! [judo/app-buzon] Deberes hechos (lo que falló): la lección se queda. Control Suelo y Clinch +#.
+[judo/app-buzon] TU MAESTRO
+[judo/app-buzon] # oct #
+¡Derribos! [judo/app-buzon] Se te nota lo que has trabajado: Derribos +#.
+[judo/app-buzon] ADRIAN PRISCEAHU
+[judo/app-buzon] # jul #
+[judo/app-buzon] He cogido un turno en un almacén. Medio año sin aparecer por allí, hasta que pague lo que debo.
+[judo/app-buzon] BUZÓN
+[judo/app-agenda] Abril #
+[judo/app-agenda] Día # abr
+[judo/app-agenda] Nada este día.
+[judo/app-agenda] Lo que viene
+[judo/app-agenda] DIC
+[judo/app-agenda] Torneo: Nacional de Judo
+[judo/app-agenda] Cierre de la temporada
+[judo/app-agenda] Se cuentan los objetivos
+[judo/app-agenda] ABR
+[judo/app-agenda] Último pago
+[judo/app-agenda] El perro
+[judo/app-agenda] OBJETIVOS
+[judo/app-agenda] Temporada #: # de # cumplidos
+[judo/app-agenda] Premio: $# y reputación
+[judo/app-agenda] Gana # combates
+[judo/app-agenda] Llega a #.# seguidores
+[judo/app-agenda] Cumplido
+[judo/app-agenda] #.#
+[judo/app-agenda] Los que quedan sin cumplir al cerrar el año pesan en la moral.
+[judo/app-agenda] AGENDA
+[judo/app-mi-vida] Tu gente
+[judo/app-mi-vida] Tu tiempo
+[judo/app-mi-vida] Tu imagen
+[judo/app-mi-vida] Te quedan # tardes sueltas este mes. Una visita se lleva #.
+[judo/app-mi-vida] Tu pareja
+[judo/app-mi-vida] # años · Trabaja en un hospital
+[judo/app-mi-vida] Os veis menos de lo que deberíais
+[judo/app-mi-vida] No falla nunca
+[judo/app-mi-vida] Te dejó de lado · #
+[judo/app-mi-vida] Remedios
+[judo/app-mi-vida] Tu madre
+[judo/app-mi-vida] # años · Tiene las manos de un taller
+[judo/app-mi-vida] Estáis bien
+[judo/app-mi-vida] El dinero le da igual
+[judo/app-mi-vida] Lleva la cuenta de todo
+[judo/app-mi-vida] Te mostró respeto · #
+[judo/app-mi-vida] PASAR UNA TARDE
+[judo/app-mi-vida] MI VIDA
+[judo/app-agente] REPRESENTANTE
+[judo/app-agente] Sin representante: llevas tu carrera tú solo. Los agentes llaman cuando tu nombre tira: ganando y con público.
+[judo/app-agente] AGENTE
+[judo/app-esquina] EQUIPO DE ESQUINA
+[judo/app-esquina] Tu Hermano (Amateur)
+[judo/app-esquina] Grita mucho, ayuda poco. Gratis.
+[judo/app-esquina] Cutman Local
+[judo/app-esquina] Sabe cerrar cortes y poner hielo.
+[judo/app-esquina] $#/pelea
+[judo/app-esquina] Coach de Élite
+[judo/app-esquina] Lectura táctica perfecta y masajes recuperadores.
+[judo/app-esquina] Esquina Legendaria
+[judo/app-esquina] El mejor equipo del mundo. Te curan como por arte de magia.
+[judo/app-esquina] $#K/pelea
+[judo/app-esquina] Tu esquina curará vida y estamina entre rounds durante la pelea.
+[judo/app-esquina] ESQUINA
+[judo/app-clinica] LA CABEZA
+[judo/app-clinica] Tranquilo. Sin nada en la cabeza que le frene.
+[judo/app-clinica] SESIÓN CON EL PSICÓLOGO ($#)
+[judo/app-clinica] LA COMISIÓN
+[judo/app-clinica] Sin suspensiones: puedes pelear.
+[judo/app-clinica] TU SERVICIO MÉDICO
+[judo/app-clinica] Sin servicio médico: la edad y los golpes hacen su trabajo enteros.
+[judo/app-clinica] Necesita # meses contigo para rendir entero. Cambiar de servicio pierde la mitad de lo hecho.
+[judo/app-clinica] Fisio de confianza
+[judo/app-clinica] Un fisioterapeuta que te conoce: descargas después de cada sesión y revisiones.
+[judo/app-clinica] $#/MES
+[judo/app-clinica] Equipo médico propio
+[judo/app-clinica] Médico deportivo, fisio y preparador de prevención: cuello, articulaciones y pruebas cada mes.
+[judo/app-clinica] Centro de alto rendimiento
+[judo/app-clinica] Lo de las estrellas: tu propio centro, con médicos, fisios, nutrición y seguimiento diario.
+[judo/app-clinica] $#.#K/MES
+[judo/app-clinica] CLÍNICA
+[judo/app-prensa] Portada
+[judo/app-prensa] Tu carrera
+[judo/app-prensa] El mundo
+[judo/app-prensa] A fondo
+[judo/app-prensa] Tu reputación en prensa
+[judo/app-prensa] Desconocido: los medios no te han descubierto aún.
+[judo/app-prensa] OPINIÓN
+¡MMA! [judo/app-prensa] Llevo años haciendo vídeos de MMA y pocas veces me he quedado tan pegado a la pantalla como con Ilia Topurava.
+[judo/app-prensa] ·  # mar #
+[judo/app-prensa] Lo último
+[judo/app-prensa] FUERA DE FOCO
+[judo/app-prensa] Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz # de abril)
+[judo/app-prensa] Las felicitaciones llevan horas llegando.
+¡MMA! [judo/app-prensa] Gonzalo Campos MMA
+[judo/app-prensa] ·  Hoy
+[judo/app-prensa] PRENSA
+[judo/app-redes] seguidores
+[judo/app-redes] @juanprueba
+[judo/app-redes] LA AFICIÓN
+[judo/app-redes] Quién te sigue, las peñas y lo que se dice
+[judo/app-redes] vs Hugo Giménez
+[judo/app-redes] TRASH TALK
+[judo/app-redes] RESPETAR
+[judo/app-redes] HABLAN DE TI
+[judo/app-redes] El_doberdan
+[judo/app-redes] @eldoberdanMMA
+[judo/app-redes] · ahora
+[judo/app-redes] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz # de abril)
+[judo/app-redes] La agencia Sandra Vidal Management contacta a Juan Prueba.
+[judo/app-redes] #.#K
+[judo/app-redes] REDES
+[judo/app-marcas] PATROCINADORES
+[judo/app-marcas] Tu valor para las marcas
+[judo/app-marcas] tirón
+[judo/app-marcas] prensa
+[judo/app-marcas] Hueco #
+[judo/app-marcas] Las marcas llegan con victorias, seguidores y tirón.
+[judo/app-banco] Cuenta Pro
+[judo/app-banco] Saldo disponible
+[judo/app-banco] •••• #
+[judo/app-banco] Entra
+[judo/app-banco] Sale
+[judo/app-banco] -$#
+[judo/app-banco] Balance
+[judo/app-banco] TU BOLSILLO
+[judo/app-banco] Cómo vives, lo que debes y en qué estás metido
+[judo/app-banco] Cada mes
+[judo/app-banco] Patrocinios
+[judo/app-banco] +$#
+[judo/app-banco] Gimnasio
+[judo/app-banco] Coste de vida
+[judo/app-banco] Balance mensual
+[judo/app-banco] Movimientos de #
+[judo/app-banco] Entra $#
+[judo/app-banco] Sale $#
+[judo/app-banco] Clases en el gimnasio
+[judo/app-banco] Objetivos
+[judo/app-banco] Eventos
+[judo/app-banco] Bolsas
+[judo/app-banco] Otros deportes
+[judo/app-banco] BANCO
+[judo/app-imagen] TU CANCIÓN DE ENTRADA
+[judo/app-imagen] ÉPICA
+[judo/app-imagen] Banda sonora de película: el público se viene arriba.
+[judo/app-imagen] RAP
+[judo/app-imagen] Con carisma, conecta con la gente joven.
+[judo/app-imagen] FLAMENCO
+[judo/app-imagen] En casa (España), el pabellón se cae.
+[judo/app-imagen] ROCK · AHORA
+[judo/app-imagen] Clásica: suma algo, siempre.
+[judo/app-imagen] SIN MÚSICA
+[judo/app-imagen] Sale concentrado, sin teatro: menos nervios, menos tirón.
+[judo/app-imagen] FUERA DEL GIMNASIO
+[judo/app-imagen] Encuentro con aficionados
+[judo/app-imagen] Una tarde de fotos y firmas: seguidores y tirón. Cansa un poco.
+[judo/app-imagen] HACERLO
+[judo/app-imagen] Aparición pagada
+[judo/app-imagen] Una firma o un evento de marca: $#.
+[judo/app-imagen] En las dos últimas semanas antes de una pelea, el campamento es sagrado.
+[judo/app-imagen] IMAGEN
+[judo/app-negocios] ACADEMIA
+[judo/app-negocios] Sin academia. Abre una y cobra cada mes dando clases.
+[judo/app-negocios] Nivel #
+[judo/app-negocios] al mes
+[judo/app-negocios] $#.#K
+[judo/app-negocios] Cuesta $#.#K
+[judo/app-negocios] Te faltan $#.#K
+[judo/app-negocios] ABRIR ACADEMIA
+[judo/app-negocios] MARCA PERSONAL
+[judo/app-negocios] Registra tu marca personal. Aumenta carisma y atrae mejores patrocinadores.
+[judo/app-negocios] REGISTRAR MARCA
+[judo/app-negocios] NEGOCIOS
+[judo/app-patrimonio] LO QUE VALES
+[judo/app-patrimonio] Dinero, tu casa a precio de venta y lo invertido.
+[judo/app-patrimonio] TU CASA
+[judo/app-patrimonio] Piso de alquiler
+[judo/app-patrimonio] Pagas alquiler: el coste de vida, entero.
+[judo/app-patrimonio] Piso en propiedad
+[judo/app-patrimonio] Sin alquiler: el coste de vida baja un #%. Descansas algo mejor. $# al mes.
+[judo/app-patrimonio] Casa con jardín
+[judo/app-patrimonio] Descansas mejor y en casa se respira: la carrera pesa menos. $# al mes.
+[judo/app-patrimonio] Casa con gimnasio
+[judo/app-patrimonio] Recuperas mucho mejor y tu familia te tiene más cerca. $# al mes.
+[judo/app-patrimonio] Mansión
+[judo/app-patrimonio] La mejor recuperación, y la casa que sale en las revistas: seguidores cada mes. $# al mes.
+[judo/app-patrimonio] $#.#M
+[judo/app-patrimonio] PATRIMONIO
+¡jaula! [judo/app-deportes] Fuera de la jaula también se pelea
+[judo/app-deportes] OTROS DEPORTES
+[judo/app-deportes] Lo tuyo
+[judo/app-deportes] Dónde competir
+[judo/app-deportes] LO PRÓXIMO
+[judo/app-deportes] Faltan # días.
+[judo/app-deportes] VIVES DE ESTO
+[judo/app-deportes] Clases en el gimnasio: $# al mes.
+[judo/app-deportes] El siguiente paso
+[judo/app-deportes] Puedes apuntarte ya.
+[judo/app-deportes] DÓNDE COMPETIR
+[judo/app-deportes] DEPORTES
+[judo/app-tubo] Tubo
+[judo/app-tubo] Todo
+[judo/app-tubo] Sobre ti
+[judo/app-tubo] Tendencias
+[judo/app-tubo] VELADA
+[judo/app-tubo] EN DIRECTO
+[judo/app-tubo] LA PFC EN DIRECTO con Diego Ortiz El Matador | Usman Nurmalov vs Bogdan Plotnilov
+¡MMA! [judo/app-tubo] MMA con Diego Ortiz · EN DIRECTO · hace un momento
+[judo/app-tubo] NADIE LO VIO
+[judo/app-tubo] #:#
+[judo/app-tubo] REPASAMOS LA ACL PELEA A PELEA: Amir Elzhurkov, Bibert Tumanbek Y MÁS ✅
+[judo/app-tubo] UFACombis · # visualizaciones · hace un momento
+[judo/app-tubo] PIE
+¡JAULA! [judo/app-tubo] JAULA
+[judo/app-tubo] El campeón olvidado de la UFA
+¡MMA! [judo/app-tubo] Luis Rodriguez MMA · # visualizaciones · hace # días
+[judo/app-cartas] Mis cartas
+[judo/app-cartas] Directo
+[judo/app-cartas] Completar
+[judo/app-cartas] Todas
+[judo/app-cartas] Tuyas
+[judo/app-cartas] Rivales
+[judo/app-cartas] Series
+[judo/app-cartas] Aún no hay ninguna. Se ganan peleando: el debut, el primer nocaut, los rivales grandes.
+[judo/app-cartas] CARTAS
+[judo/app-guia] Has leído # de # capítulos
+[judo/app-guia] LA GUÍA
+¡reja! [judo/app-guia] Buscar: ippon, permiso, reja
+[judo/app-guia] Capítulos
+[judo/app-guia] Deportes
+[judo/app-guia] Manual
+[judo/app-guia] NUEVO PARA TI
+[judo/app-guia] Un ippon lo acaba: la espalda contra el suelo, veinte segundos de inmovilización o una rendición. Dos waza-ari valen lo mismo. El yuko suma, pero cien yukos no hacen un waza-ari.
+[judo/app-guia] EL DEBUT PROFESIONAL
+[judo/app-guia] La primera pelea en la que se cobra y que se queda para siempre en tu récord.
+[judo/app-guia] HACER DOS COSAS A LA VEZ
+[judo/app-guia] Vivir de un deporte y dedicarle horas a otro.
+[judo/app-guia] MODALIDADES DEL MISMO DEPORTE
+¡kimono! [judo/app-guia] Hay deportes que son varios: jiu-jitsu con kimono o sin él, lucha libre o grecorromana, boxeo profesional o amateur.
+[judo/app-logros] TUS LOGROS
+[judo/app-logros] # / # desbloqueados
+[judo/app-logros] # / # secretos
+[judo/app-logros] El estreno
+[judo/app-logros] Tu primera victoria en este deporte.
+[judo/app-logros] Al podio
+[judo/app-logros] Tu primera medalla o título.
+[judo/app-logros] Ippon
+[judo/app-logros] Gana un combate antes de que acabe el tiempo.
+[judo/app-logros] En racha
+[judo/app-logros] # victorias seguidas en este deporte.
+[judo/app-logros] Imparable
+[judo/app-logros] El primer oro
+[judo/app-logros] Queda campeón por primera vez.
+[judo/app-logros] Veterano
+[judo/app-logros] # combates en este deporte.
+[judo/app-logros] Rematador
+[judo/app-logros] # victorias antes del final.
+[judo/app-logros] LOGROS
+[judo/app-vitrina] Lo que ya no te quita nadie
+[judo/app-vitrina] La pared
+[judo/app-vitrina] Honores
+[judo/app-vitrina] Lo que eres
+[judo/app-vitrina] Una pieza en la pared.
+[judo/app-vitrina] VITRINA
+[judo/app-archivo] PALMARÉS
+[judo/app-archivo] Los premios de la gala de fin de año aparecerán aquí.
+[judo/app-archivo] CARA A CARA
+[judo/app-archivo] Aquí estarán los nombres con los que tienes historia.
+[judo/app-archivo] RETIRADOS
+[judo/app-archivo] Garry Tonelli
+[judo/app-archivo] ONI Championship  ·  # años  ·  #
+[judo/app-archivo] #-#-#
+[judo/app-archivo] Paulo Ricardo Rodriguez
+[judo/app-archivo] Shoto Brasil  ·  # años  ·  #
+[judo/app-archivo] Anthony Birchan
+[judo/app-archivo] Combate Continental  ·  # años  ·  #
+[judo/app-archivo] Chris Bungay
+[judo/app-archivo] Cage Warlords  ·  # años  ·  #
+[judo/app-archivo] Avliyohon Hamiane
+[judo/app-archivo] Mangol Pro League  ·  # años  ·  #
+[judo/app-archivo] Bruno Cannetali
+[judo/app-archivo] Koshi Matsuto
+[judo/app-archivo] Pankration Pro  ·  # años  ·  #
+[judo/app-archivo] ARCHIVO
+ APPS judo: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}
+[judo/retirada] Ver y consultar
+[judo/retirada] Cartas
+[judo/retirada] Guía
+[judo/retirada] Logros
+[judo/retirada] Vitrina
+[judo/retirada] Archivo
+[sambo/pestaña 0] SAMBO
+[sambo/pestaña 0] Sambo  ·  # kg
+[sambo/pestaña 0] NACIONAL DE SAMBO
+[sambo/pestaña 0] Sambo, # kg
+[sambo/pestaña 0] El último oro, Ander Sosa.
+¡Clinch! [sambo/pestaña 0] Derribos + Clinch
+[sambo/pestaña 1] Sambo
+[sambo/pestaña 1] LLAVES
+[sambo/pestaña 1] SPRAWL
+[sambo/pestaña 1] Hay cosas que no se enseñan. Tú ya las traías.
+[sambo/pestaña 1] TOTALES
+[sambo/pestaña 1] Conoces a tu hermano Santiago
+[sambo/pestaña 1] Conociéndoos con Natalia
+[sambo/pestaña 1] Pedro Romero
+[sambo/pestaña 1] Nacional de Sambo  ·  #/#
+[sambo/pestaña 1] una proyección perfecta, sin caer con él
+[sambo/pestaña 1] Sambo #-#
+[sambo/pestaña 1] +# este mes
+¡clinch! [sambo/pestaña 2] Lo que más cuenta aquí: derribos, clinch, control suelo. Va marcado abajo.
+[sambo/pestaña 2] Se piensa mucho las cosas · Quiere un sueldo todos los meses
+[sambo/pestaña 3] Mundial FIAZ de Sambo
+[sambo/pestaña 3] Copa del Mundo FIAZ de Sambo
+[sambo/pestaña 3] MUNDIAL FIAZ DE SAMBO
+[sambo/pestaña 3] Sambo  ·  # kg  ·  Mundial
+[sambo/pestaña 3] ELIZBAR TURNER
+[sambo/pestaña 3] Enkhtur Batsukh
+[sambo/pestaña 3] Mongolia  ·  # años
+[sambo/pestaña 3] Lazar Kuznetsov
+[sambo/pestaña 3] Bielorrusia  ·  # años
+[sambo/pestaña 3] Rasul Nashaev
+[sambo/pestaña 3] Rusia  ·  # años
+[sambo/pestaña 3] Jovan Novotný
+[sambo/pestaña 3] Arnur Kuatov
+[sambo/pestaña 3] Kazajistán  ·  # años
+[sambo/pestaña 3] Andrei Kornilov
+[sambo/pestaña 3] Nemanja Bondarenko
+[sambo/pestaña 3] Bulgaria  ·  # años
+[sambo/pestaña 3] Elizbar Turner
+[sambo/pestaña 3] Memorial Kharlamov
+[sambo/pestaña 3] Uladzislau Mardusech
+[sambo/pestaña 3] Continental FIAZ de Sambo
+[sambo/pestaña 3] Nacional de Sambo
+[sambo/pestaña 3] Ander Sosa
+[sambo/pestaña 3] Copa de los Clubes de Sambo
+[sambo/pestaña 3] Aleix Ruiz
+[sambo/pestaña 3] Open Comarcal de Sambo
+[sambo/móvil] Juan Prueba  ·  # seguidores
+[sambo/móvil] Por qué la pelea de Alexander Herrera importa más de lo que parece
+[sambo/móvil] # abr #
+[sambo/app-mensajes] Natalia
+[sambo/app-mensajes] Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías.
+[sambo/app-mensajes] Marcos: Nueva norma del coach: el que llegue tarde, cien burpees. No es broma.
+[sambo/app-mensajes] Han sacado tu foto en el periódico del pueblo. La he comprado tres veces.
+[sambo/app-mensajes] Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío.
+[sambo/app-mensajes] ¿Duermes bien? Te noto cansado en las fotos.
+[sambo/app-mensajes] Marcos
+[sambo/app-mensajes] Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes?
+[sambo/app-mensajes] Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio?
+[sambo/app-mensajes] Nos vamos de casa rural el finde. Dime que esta vez sí.
+[sambo/app-buzon] # feb #
+[sambo/app-buzon] Deberes hechos (lo que falló): la lección se queda. Sprawl y Llaves +#.
+[sambo/app-buzon] JEAN PIERRE RAMON
+[sambo/app-buzon] # ago #
+[sambo/app-buzon] Se te nota lo que has trabajado: Control Suelo +#.
+[sambo/app-buzon] # jun #
+[sambo/app-agenda] OCT
+[sambo/app-agenda] Torneo: Nacional de Sambo
+[sambo/app-agenda] JUL
+[sambo/app-agenda] El sueldo de tu hermano
+[sambo/app-agenda] JUN
+[sambo/app-agenda] Acaba el contrato con Seguros Aguila
+[sambo/app-mi-vida] Perdona pronto
+[sambo/app-mi-vida] Te echó una mano · #
+[sambo/app-mi-vida] Emilio
+[sambo/app-mi-vida] Tu padre
+[sambo/app-mi-vida] # años · Trabaja en la obra
+[sambo/app-mi-vida] No olvida una
+[sambo/app-prensa] Lo dije en el canal y lo repito aquí: lo de Alexander Herrera hay que verlo con calma.
+[sambo/app-prensa] EN CASA
+[sambo/app-prensa] El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Feliz # de abril)
+[sambo/app-prensa] Un buen día también es noticia.
+¡MMA! [sambo/app-prensa] Doberdan MMA
+[sambo/app-redes] vs Ander Sosa
+[sambo/app-redes] La agencia Norte Fight Management contacta a Juan Prueba.
+[sambo/app-marcas] INGRESOS AL MES
+[sambo/app-marcas] HUECOS
+[sambo/app-marcas] Seguros Aguila
+[sambo/app-marcas] Quedan # mes(es)  ·  # año(s)
+[sambo/app-marcas] AL MES
+[sambo/app-marcas] Prima de $# por cada victoria
+[sambo/app-marcas] # publicaciones al mes en tus redes
+[sambo/app-marcas] RESCINDIR
+[sambo/app-banco] Médico
+[sambo/app-deportes] EN TU MISMA ACADEMIA
+[sambo/app-deportes] Se entrena con la misma gente y a la misma hora. Puedes competir en todas a la vez.
+[sambo/app-deportes] De combate
+¡jaula! [sambo/app-deportes] Con golpes, casco y estrangulaciones. Casi la jaula.
+[sambo/app-deportes] COMPETIR
+[sambo/app-deportes] QUE SEA LO TUYO
+[sambo/app-deportes] Primero, lo que tienes firmado.
+[sambo/app-tubo] BOOM!
+[sambo/app-tubo] ESTE EVENTO NO TIENE NINGÚN SENTIDO: Alexander Herrera vs Akbar Abdullov
+[sambo/app-tubo] MMARC · # K visualizaciones · hace # días
+[sambo/app-tubo] SORPRESA
+[sambo/app-tubo] Bibert Tumanbek cogió y pasó lo que pasó. NO COJA (Amir Elzhurkov vs Bibert Tumanbek)
+[sambo/app-tubo] Plátano · # visualizaciones · hace # días
+[sambo/app-tubo] IMPOSIBLE
+[sambo/app-tubo] Lo de Salahdine Parnassi no es para enterrarle | Opinión tras la UFA
+¡Jaula! [sambo/app-tubo] Desde La Jaula MMA · # visualizaciones · hace # días
+¡Estrangula! [sambo/app-guia] Proyecciones, inmovilizaciones y llaves de pierna. Estrangular está prohibido. Con ocho de ventaja se acaba.
+[sambo/app-logros] Victoria total
+[sambo/app-vitrina] La pared está vacía. El primer clavo se pone solo, el día que toque.
+[sambo/app-archivo] Vener Galilov
+[sambo/app-archivo] Absolute Championship League  ·  # años  ·  #
+[sambo/app-archivo] Shinya Aokira
+[sambo/app-archivo] Rizen FF  ·  # años  ·  #
+[sambo/app-archivo] Adriano Martinelli
+[sambo/app-archivo] AMK Fight Nights  ·  # años  ·  #
+[sambo/app-archivo] Yuki Okami
+[sambo/app-archivo] Michel Martos
+[sambo/app-archivo] Way of Warlords FC  ·  # años  ·  #
+ APPS sambo: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}
+[combatSambo/pestaña 0] COMBAT S.
+[combatSambo/pestaña 0] Combat sambo  ·  # kg
+[combatSambo/pestaña 0] NACIONAL DE COMBAT SAMBO
+[combatSambo/pestaña 0] Combat sambo, # kg
+[combatSambo/pestaña 0] El último oro, Jaime Giménez.
+[combatSambo/pestaña 0] Derribos + Sprawl
+[combatSambo/pestaña 0] Métete entre los # primeros de tu categoría
+[combatSambo/pestaña 0] sin clasificar
+[combatSambo/pestaña 1] Combat sambo
+[combatSambo/pestaña 1] GOLPEO
+[combatSambo/pestaña 1] SUMISIÓN
+[combatSambo/pestaña 1] POTENCIA
+[combatSambo/pestaña 1] Lo que sacas aquí lo sacas trabajando.
+[combatSambo/pestaña 1] Bronce  ·  Nacional de Combat Sambo  ·  oct #
+[combatSambo/pestaña 1] Conoces a tu hermano Óscar
+[combatSambo/pestaña 1] Sin pareja. Toda tu vida es competir.
+[combatSambo/pestaña 1] Jaime Giménez
+[combatSambo/pestaña 1] Nacional de Combat Sambo  ·  #/#
+[combatSambo/pestaña 1] un golpe del que no se levanta
+[combatSambo/pestaña 1] Nacho Álvarez
+[combatSambo/pestaña 1] una llave de pierna
+[combatSambo/pestaña 1] Gia Podoshvili
+[combatSambo/pestaña 1] Combat sambo #-#
+[combatSambo/pestaña 2] COMBAT SAMBO
+[combatSambo/pestaña 2] Lo que más cuenta aquí: derribos, sprawl, control suelo. Va marcado abajo.
+[combatSambo/pestaña 2] Juego de Guardia
+[combatSambo/pestaña 2] STRIKING — GOLPEO
+[combatSambo/pestaña 2] Jab
+[combatSambo/pestaña 2] Cruzado
+[combatSambo/pestaña 2] Ganchos
+[combatSambo/pestaña 2] Patadas
+[combatSambo/pestaña 2] Movimiento
+[combatSambo/pestaña 2] Carlos Teysiere Luqua
+[combatSambo/pestaña 2] Oscar Hernanez
+[combatSambo/pestaña 2] El dinero le da igual · Quiere que se hable de él
+[combatSambo/pestaña 2] German Aleman
+[combatSambo/pestaña 2] A veces va a lo suyo · Quiere pelear fuera
+[combatSambo/pestaña 3] Mundial FIAZ de Combat Sambo
+[combatSambo/pestaña 3] MUNDIAL FIAZ DE COMBAT SAMBO
+[combatSambo/pestaña 3] Combat sambo  ·  # kg  ·  Mundial
+[combatSambo/pestaña 3] MUMINJAN ARZIKULIEV
+[combatSambo/pestaña 3] Loïc Bonnet
+[combatSambo/pestaña 3] Sébastien Robert
+[combatSambo/pestaña 3] Kurmanbek Zamirbeko Uulu
+[combatSambo/pestaña 3] Kirguistán  ·  # años
+[combatSambo/pestaña 3] Andrii Kucherenco
+[combatSambo/pestaña 3] Ucrania  ·  # años
+[combatSambo/pestaña 3] Niyetkhan Toleukhin
+[combatSambo/pestaña 3] Rolan Zinnatiev
+[combatSambo/pestaña 3] Arsen Avedisian
+[combatSambo/pestaña 3] Armenia  ·  # años
+[combatSambo/pestaña 3] Muminjan Arzikuliev
+[combatSambo/pestaña 3] Copa del Mundo FIAZ de Combat Sambo
+[combatSambo/pestaña 3] Copa FIAZ del Cáucaso
+[combatSambo/pestaña 3] Bilal Jaber
+[combatSambo/pestaña 3] Continental FIAZ de Combat Sambo
+[combatSambo/pestaña 3] Nacional de Combat Sambo
+[combatSambo/pestaña 3] Copa de los Clubes de Combat Sambo
+[combatSambo/pestaña 3] Open Comarcal de Combat Sambo
+[combatSambo/pestaña 3] Sito Navarro
+[combatSambo/móvil] Por qué la pelea de Ilia Topurava importa más de lo que parece
+[combatSambo/app-mensajes] Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas.
+[combatSambo/app-mensajes] Alexandre: Vamos todos a verte. Ya tenemos las entradas.
+[combatSambo/app-mensajes] Repasamos el plan una vez más el jueves y ya no se toca.
+[combatSambo/app-mensajes] Me ha preguntado la vecina si le puedes firmar una foto para su nieto.
+[combatSambo/app-mensajes] Papá: Felicidades, crack. Los bollos, el lunes.
+[combatSambo/app-mensajes] Dani el Toro
+[combatSambo/app-buzon] Deberes hechos (lo que falló): la lección se queda. Sprawl y Control Suelo +#.
+[combatSambo/app-buzon] Deberes hechos (lo que falló): la lección se queda. Sprawl y Derribos +#.
+[combatSambo/app-agenda] Torneo: Nacional de Combat Sambo
+[combatSambo/app-agenda] MAY
+[combatSambo/app-agenda] ENE
+[combatSambo/app-agenda] Acaba el contrato con Rent a Car Velox
+[combatSambo/app-mi-vida] # años · Reparte paquetes
+[combatSambo/app-mi-vida] Domingo
+[combatSambo/app-mi-vida] Tu hermano
+[combatSambo/app-mi-vida] # años · Conduce un taxi
+[combatSambo/app-mi-vida] Habla antes de pensar
+[combatSambo/app-prensa] Hay peleas que se olvidan al día siguiente y peleas que te obligan a escribir. La de Ilia Topurava es de las segundas.
+¡MMA! [combatSambo/app-prensa] SPANISH MMA
+[combatSambo/app-redes] vs Jaime Giménez
+[combatSambo/app-redes] Alexandre Zurawski
+[combatSambo/app-redes] @eldiammante
+[combatSambo/app-redes] Me he cruzado con Juan Prueba en el súper. Llevaba tres kilos de pollo y nada más.
+[combatSambo/app-marcas] Rent a Car Velox
+[combatSambo/app-marcas] Prima de $# si acabas antes del límite
+[combatSambo/app-deportes] Deportivo
+[combatSambo/app-deportes] Proyecciones y llaves de pierna, sin golpes.
+[combatSambo/app-tubo] ¿QUÉ PASA CON Darragh Kellan? Hablemos claro
+[combatSambo/app-tubo] eldoberdanMMA · # visualizaciones · hace un momento
+[combatSambo/app-tubo] EN ESPAÑOL
+[combatSambo/app-tubo] Charles Oliveiro lo intentó todo contra Ilia Topurava
+¡MMA! [combatSambo/app-tubo] MMA con Diego Ortiz · #,# K visualizaciones · hace # día
+[combatSambo/app-tubo] #MMASPAIN
+[combatSambo/app-tubo] RESULTADO: Ilia Topurava vs Charles Oliveiro en la UFA #MMASPAIN
+¡MMA! [combatSambo/app-tubo] SPANISH MMA · # visualizaciones · hace # día
+[combatSambo/app-guia] Sambo con golpes: puños, codos, rodillas y patadas, y además se puede estrangular. Con ocho de ventaja se acaba.
+[combatSambo/app-archivo] Denis Sulimanov
+[combatSambo/app-archivo] Rus Cage Championship  ·  # años  ·  #
+[combatSambo/app-archivo] Shinichi Tairov
+[combatSambo/app-archivo] Mikhail Gogitidge
+[combatSambo/app-archivo] Alasha Pride  ·  # años  ·  #
+ APPS combatSambo: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}

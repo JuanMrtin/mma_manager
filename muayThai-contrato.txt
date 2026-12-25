@@ -1,0 +1,1041 @@
+BUZON x1 [jiujitsu] Adrian Prisceahu: He cogido un turno en un almacén. Medio año sin aparecer por allí, hasta que pague lo que debo.
+BUZON x1 [jiujitsu] El consejo de deportes: Te conceden la mención al mérito deportivo. Por una vida compitiendo.
+BUZON x1 [jiujitsu] Peña Prueba: Somos 22 y ya tenemos pancarta. Avisa de cuándo peleas.
+BUZON x1 [jiujitsu] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Control Suelo y Def. Sumision +1.
+BUZON x1 [jiujitsu] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Def. Sumision y Llaves +1.
+BUZON x1 [jiujitsu] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Juego de Guardia y Llaves +1.
+BUZON x1 [muayThai] Tu gimnasio: David Suarez Gonzales ha dejado los asaltos duros. Dice que quiere seguir viniendo a los cuarenta, y ya se le nota mejor.
+BUZON x1 [sanda] Tu maestro: Se te nota lo que has trabajado: Patadas +1.
+BUZON x2 [jiujitsu] Tu maestro: Se te nota lo que has trabajado: Estrangulaciones +1.
+BUZON x2 [muayThai] Michel Martos: He alquilado un local. Tiene goteras y es mío. Pásate cuando quieras, pero a entrenar ya no vuelvo.
+BUZON x3 [muayThai] Guía: Capítulo nuevo: La edad en cada deporte.
+BUZON x3 [muayThai] Guía: Capítulo nuevo: La retirada. Y 1 más.
+BUZON x3 [sanda] Tu maestro: Se te nota lo que has trabajado: Sprawl +1.
+BUZON x3 ¡Derribos! [sanda] Tu maestro: Se te nota lo que has trabajado: Derribos +1.
+BUZON x4 [jiujitsu] Superpeleas de Academias: Tenemos algo para ti. Lo tienes en Inicio.
+BUZON x4 [jiujitsu] Tu maestro: Se te nota lo que has trabajado: Def. Sumision +1.
+BUZON x4 [jiujitsu] Tu maestro: Se te nota lo que has trabajado: Juego de Guardia +1.
+BUZON x6 [jiujitsu] Open de Jiu-Jitsu: Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+HITO x1 [jiujitsu] Conoces a tu hermano Toni: 
+HITO x1 [jiujitsu] Damián Belmonte deja tu esquina: Quería estar con los suyos.
+HITO x1 [jiujitsu] Lo dejas con Cristina: 
+HITO x1 [jiujitsu] Mención al mérito deportivo: El consejo de deportes
+HITO x1 [jiujitsu] Te casas con Cristina: 
+HITO x1 [jiujitsu] Temporada redonda: Los 3 objetivos de 2030, cumplidos.
+HITO x1 [muayThai] Nace tu primer hijo: 
+HITO x1 [muayThai] Te casas con Raquel: 
+HITO x1 [sanda] Adoptas a Lucas: 
+HITO x1 [sanda] Conoces a tu hermano Nacho: 
+HITO x1 [sanda] Esteban Quintanar deja tu esquina: No supo decirle que no a una selección.
+HITO x1 [sanda] Esteban Quintanar vuelve a tu esquina: Hacía 3 años que no trabajabais juntos.
+HITO x1 [sanda] Te casas con Carla: 
+HITO x4 [muayThai] Os vais a vivir juntos: Con Raquel.
+LOGRO x1 [jiujitsu] dep.jiujitsu.fin
+LOGRO x1 [jiujitsu] dep.jiujitsu.fin10
+LOGRO x1 [jiujitsu] dep.jiujitsu.oro
+LOGRO x1 [jiujitsu] dep.jiujitsu.podio
+LOGRO x1 [jiujitsu] dep.jiujitsu.primera
+LOGRO x1 [jiujitsu] dep.jiujitsu.veinte
+LOGRO x1 [jiujitsu] season_perfect
+LOGRO x2 [jiujitsu] dep.jiujitsu.racha5
+MENSAJE x1 [jiujitsu] Adrian (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [jiujitsu] Alexandre (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [jiujitsu] Alexandre (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Alexandre (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [jiujitsu] Alvaro (El vestuario): El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Alvaro (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [jiujitsu] Cristina (Cristina): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [jiujitsu] Cristina (Cristina): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [jiujitsu] Cristina (Cristina): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [jiujitsu] Cristina (Cristina): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [jiujitsu] Cristina (Cristina): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [jiujitsu] Cristina (Cristina): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [jiujitsu] Cristina (Cristina): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [jiujitsu] Cristina (Cristina): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [jiujitsu] Cristina (Cristina): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [jiujitsu] Cristina (Cristina): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [jiujitsu] Cristina (Cristina): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [jiujitsu] Cristina (Cristina): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [jiujitsu] Damián Belmonte (Damián Belmonte): Duerme. Es lo que más te va a ayudar ahora mismo. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x1 [jiujitsu] Damián Belmonte (Damián Belmonte): Duerme. Es lo que más te va a ayudar ahora mismo. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x1 [jiujitsu] Damián Belmonte (Damián Belmonte): Esta semana, poco y bueno. Lo difícil ya está hecho. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x1 [jiujitsu] Damián Belmonte (Damián Belmonte): Esta semana, poco y bueno. Lo difícil ya está hecho. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x1 [jiujitsu] Damián Belmonte (Damián Belmonte): Nada de leer lo que dicen en las redes esta semana. Nada. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x1 [jiujitsu] Damián Belmonte (Damián Belmonte): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x1 [jiujitsu] Damián Belmonte (Damián Belmonte): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x1 [jiujitsu] Damián Belmonte (Damián Belmonte): Repasamos el plan una vez más el jueves y ya no se toca. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x1 [jiujitsu] Damián Belmonte (Damián Belmonte): Repasamos el plan una vez más el jueves y ya no se toca. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x1 [jiujitsu] Dani el Toro (Dani el Toro): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [jiujitsu] Dani el Toro (Dani el Toro): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [jiujitsu] Dani el Toro (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [jiujitsu] Dani el Toro (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [jiujitsu] Dani el Toro (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Dani el Toro (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Dani el Toro (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [jiujitsu] Dani el Toro (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [jiujitsu] Dylan (El vestuario): ¡Felicidades, máquina! <¡Gracias a todos!>
+MENSAJE x1 [jiujitsu] Dylan (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [jiujitsu] El Chino (El Chino): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [jiujitsu] El Chino (El Chino): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [jiujitsu] El Chino (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [jiujitsu] El Chino (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] El Chino (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] El Chino (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. <¡Gracias a todos!>
+MENSAJE x1 [jiujitsu] El Chino (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] El Chino (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [jiujitsu] El Chino (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. <¡Gracias a todos!>
+MENSAJE x1 [jiujitsu] Elena (Elena): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [jiujitsu] Elena (Elena): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [jiujitsu] Elena (Elena): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [jiujitsu] Elena (Elena): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [jiujitsu] Elena (Elena): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [jiujitsu] Elena (Elena): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [jiujitsu] Elena (Elena): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [jiujitsu] Gia (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [jiujitsu] Gia (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [jiujitsu] Gia (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Gia (El vestuario): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. 
+MENSAJE x1 [jiujitsu] Gia (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [jiujitsu] Iván (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [jiujitsu] Iván (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [jiujitsu] Iván (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [jiujitsu] Iván (El vestuario): Hay que fregar la sala antes de entrenar. Le toca al que lea esto primero. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Iván (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Iván (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [jiujitsu] Iván (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [jiujitsu] Iván (Iván): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [jiujitsu] Iván (Iván): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [jiujitsu] Jesus (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [jiujitsu] Jesus (El vestuario): La furgoneta sale el sábado a las cinco de la mañana. Repito: de la mañana. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Kike (El vestuario): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x1 [jiujitsu] Kike (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [jiujitsu] Kike (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Kike (El vestuario): ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Kike (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [jiujitsu] Kike (Kike): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [jiujitsu] Kike (Kike): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [jiujitsu] Kike (Kike): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [jiujitsu] Lucas (sparring) (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Lucas (sparring) (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [jiujitsu] Lucas (sparring) (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Lucas (sparring) (El vestuario): Hoy he entrenado hora y media con Dani y sigo vivo. Lo pongo por aquí para que conste. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Lucas (sparring) (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [jiujitsu] Lucas (sparring) (Lucas (sparring)): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [jiujitsu] Lucas (sparring) (Lucas (sparring)): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [jiujitsu] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [jiujitsu] Mamá (Mamá): 29 ya. Parece que fue ayer cuando te apuntaste al gimnasio del barrio. Felicidades. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [jiujitsu] Mamá (Mamá): Hace 31 años que me cambiaste la vida. Felicidades, mi niño. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [jiujitsu] Mamá (Mamá): ¡30! Esta noche, tarta. Aunque estés a dieta. Un trozo pequeño. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [jiujitsu] Marcos (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Marcos (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [jiujitsu] Marcos (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Marcos (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [jiujitsu] Marcos (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [jiujitsu] Marcos (Marcos): Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [jiujitsu] Marcos (Marcos): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [jiujitsu] Papá (Familia): Hoy no entrena el cumpleañero. Mañana, doble. 
+MENSAJE x1 [jiujitsu] Papá (Familia): Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades. 
+MENSAJE x1 [jiujitsu] Papá (Familia): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x1 [jiujitsu] Sara (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [jiujitsu] Sara (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [jiujitsu] Sara (El vestuario): Felicidades, crack. Los bollos, el lunes. <¡Gracias a todos!>
+MENSAJE x1 [jiujitsu] Sara (El vestuario): Ha venido un chaval nuevo que no se cansa nunca. Mañana lo veis. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Sara (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Sara (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Sara (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [jiujitsu] Sara (Sara): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [jiujitsu] Sara (Sara): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Claro. El jueves a las seis.><Ahora no, lo siento.>
+MENSAJE x1 [jiujitsu] Toni (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [jiujitsu] Toni (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Toni (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [jiujitsu] Toni (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. 
+MENSAJE x1 [jiujitsu] Toni (El vestuario): ¡Felicidades! Que este año caiga una medalla de las buenas. <¡Gracias a todos!>
+MENSAJE x1 [jiujitsu] Toni (Toni): El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [jiujitsu] Toni (Toni): Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato. <Cuenta conmigo.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [jiujitsu] Tu entrenador (Tu entrenador): Gracias por la confianza. Vamos a conocernos despacio y a trabajar deprisa. 
+MENSAJE x1 [muayThai] Alejandro (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayThai] Alejandro (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayThai] Alexandre (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayThai] Dani el Toro (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayThai] David (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayThai] El Chino (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayThai] Gia (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayThai] Iván (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayThai] Iván (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayThai] Jose (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayThai] Kike (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayThai] Kike (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [muayThai] Kike (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayThai] Kike (Kike): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [muayThai] Kike (Kike): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [muayThai] Kike (Kike): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [muayThai] Lucas (sparring) (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayThai] Lucas (sparring) (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. 
+MENSAJE x1 [muayThai] Lucas (sparring) (Lucas (sparring)): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [muayThai] Lucas (sparring) (Lucas (sparring)): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [muayThai] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [muayThai] Marcos (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayThai] Marcos (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayThai] Marcos (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [muayThai] Marcos (El vestuario): ¡Felicidades, máquina! <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [muayThai] Raquel (Raquel): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [muayThai] Raquel (Raquel): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [muayThai] Raquel (Raquel): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [muayThai] Raquel (Raquel): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [muayThai] Raquel (Raquel): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [muayThai] Raquel (Raquel): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [muayThai] Raquel (Raquel): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [muayThai] Raquel (Raquel): Ya está aquí. Tiene tus manos. 
+MENSAJE x1 [muayThai] Raquel (Raquel): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [muayThai] Raquel (Raquel): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [muayThai] Sara (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayThai] Sara (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. 
+MENSAJE x1 [muayThai] Sara (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [muayThai] Sara (El vestuario): ¡Felicidades, máquina! <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [muayThai] Sara (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayThai] Toni (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayThai] Toni (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [muayThai] Warlen (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [sanda] Adrian (El vestuario): Felicidades, crack. Los bollos, el lunes. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [sanda] Carla (Carla): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [sanda] Carla (Carla): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [sanda] Carla (Carla): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [sanda] Carla (Carla): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [sanda] Carla (Carla): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [sanda] Dani el Toro (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sanda] Dani el Toro (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [sanda] Dani el Toro (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sanda] El Chino (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sanda] El Chino (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sanda] Gabriel (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sanda] Gia (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sanda] Iván (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sanda] Iván (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. 
+MENSAJE x1 [sanda] Iván (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sanda] Jesus (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sanda] Kike (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sanda] Kike (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sanda] Kike (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sanda] Kike (El vestuario): ¡Felicidades, máquina! <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [sanda] Kike (Kike): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sanda] Kike (Kike): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sanda] Kike (Kike): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sanda] Lucas (sparring) (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sanda] Lucas (sparring) (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sanda] Lucas (sparring) (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [sanda] Lucas (sparring) (Lucas (sparring)): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sanda] Lucas (sparring) (Lucas (sparring)): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sanda] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sanda] Luis (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sanda] Maksymilian (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [sanda] Marcos (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sanda] Marcos (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sanda] Ramón Ordóñez (Ramón Ordóñez): Mañana a las ocho. Trae las manoplas. 
+MENSAJE x1 [sanda] Ramón Ordóñez (Ramón Ordóñez): Me alegro por ti, de verdad. Llámame la noche antes de cada pelea. 
+MENSAJE x1 [sanda] Sara (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sanda] Sara (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x1 [sanda] Toni (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sanda] Tu entrenador (Tu entrenador): Mañana a las ocho. Trae las manoplas. 
+MENSAJE x10 [muayThai] +34 681 895 428 (+34 681 895 428): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x10 [muayThai] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x2 [jiujitsu] +34 613 201 992 (+34 613 201 992): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x2 [jiujitsu] Damián Belmonte (Damián Belmonte): Nada de leer lo que dicen en las redes esta semana. Nada. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x2 [jiujitsu] El Chino (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x2 [jiujitsu] El Chino (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x2 [jiujitsu] Jesus (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x2 [jiujitsu] Lucas (sparring) (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x2 [jiujitsu] Mamá (Mamá): ¡Felicidades, hijo! 28 años. Cuídate mucho, que te conozco. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x2 [jiujitsu] Marcos (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x2 [jiujitsu] Rafa (Rafa): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [jiujitsu] Rafa (Rafa): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [jiujitsu] Rafa (Rafa): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [jiujitsu] Rafa (Rafa): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [jiujitsu] Rafa (Rafa): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [jiujitsu] Rafa (Rafa): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [jiujitsu] Rafa (Rafa): Nos vamos de casa rural el finde. Dime que esta vez sí. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [jiujitsu] Rafa (Rafa): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [jiujitsu] Rafa (Rafa): ¿Quedamos mañana? Hace mil que no te veo la cara. <Me paso un rato y me voy pronto.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [jiujitsu] Sara (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x2 [jiujitsu] Sara (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x2 [jiujitsu] Toni (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x2 [jiujitsu] Toni (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x2 [jiujitsu] Toni (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x2 [jiujitsu] Toni (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x2 [muayThai] Dani el Toro (Dani el Toro): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [muayThai] Dani el Toro (Dani el Toro): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [muayThai] Dani el Toro (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x2 [muayThai] El Chino (El Chino): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [muayThai] El Chino (El Chino): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [muayThai] El Chino (El Chino): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [muayThai] El Chino (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x2 [muayThai] El Chino (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x2 [muayThai] Iván (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x2 [muayThai] Iván (Iván): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [muayThai] Iván (Iván): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [muayThai] Iván (Iván): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [muayThai] Kike (El vestuario): Felicidades, crack. Los bollos, el lunes. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x2 [muayThai] Lucas (sparring) (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x2 [muayThai] Mamá (Mamá): 31 ya. Parece que fue ayer cuando te apuntaste al gimnasio del barrio. Felicidades. <¡Gracias a todos!>
+MENSAJE x2 [muayThai] Mamá (Mamá): Hace 30 años que me cambiaste la vida. Felicidades, mi niño. <¡Gracias a todos!>
+MENSAJE x2 [muayThai] Mamá (Mamá): ¡29! Esta noche, tarta. Aunque estés a dieta. Un trozo pequeño. <¡Gracias a todos!>
+MENSAJE x2 [muayThai] Marcos (Marcos): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [muayThai] Marcos (Marcos): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [muayThai] Raquel (Raquel): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [muayThai] Raquel (Raquel): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [muayThai] Raquel (Raquel): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [muayThai] Raquel (Raquel): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [muayThai] Raquel (Raquel): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [muayThai] Raquel (Raquel): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [muayThai] Sara (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x2 [muayThai] Sara (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x2 [muayThai] Sara (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. 
+MENSAJE x2 [muayThai] Sara (Sara): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [muayThai] Sara (Sara): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [muayThai] Toni (Toni): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [muayThai] Toni (Toni): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [muayThai] Toni (Toni): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [sanda] Carla (Carla): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [sanda] Carla (Carla): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [sanda] Carla (Carla): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [sanda] Carla (Carla): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [sanda] Carla (Carla): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [sanda] Carla (Carla): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [sanda] Carla (Carla): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [sanda] Carla (Carla): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [sanda] Carla (Carla): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x2 [sanda] Carla (Carla): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x2 [sanda] Esteban Quintanar (Esteban Quintanar): He dejado tu libreta en la taquilla. Léela antes de cada pelea. 
+MENSAJE x2 [sanda] Esteban Quintanar (Esteban Quintanar): ¿Tienes un rato? Quiero hablar contigo, y no por aquí. 
+MENSAJE x2 [sanda] Nacho (Nacho): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sanda] Nacho (Nacho): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [sanda] Nacho (Nacho): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x2 [sanda] Nacho (Nacho): Nos vamos de casa rural el finde. Dime que esta vez sí. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sanda] Nacho (Nacho): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sanda] Nacho (Nacho): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x3 [jiujitsu] +34 600 269 914 (+34 600 269 914): Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [jiujitsu] +34 648 769 537 (+34 648 769 537): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x3 [jiujitsu] +34 675 541 648 (+34 675 541 648): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x3 [jiujitsu] +34 685 697 139 (+34 685 697 139): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [jiujitsu] +34 689 431 234 (+34 689 431 234): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x3 [jiujitsu] Iván (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x3 [jiujitsu] Jesus (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x3 [jiujitsu] Kike (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x3 [jiujitsu] Kike (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x3 [jiujitsu] Lucas (sparring) (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x3 [jiujitsu] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x3 [jiujitsu] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x3 [jiujitsu] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x3 [jiujitsu] Rafa (Rafa): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Voy, pero un rato.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [jiujitsu] Tu entrenador (Tu entrenador): Duerme. Es lo que más te va a ayudar ahora mismo. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [jiujitsu] Tu entrenador (Tu entrenador): Duerme. Es lo que más te va a ayudar ahora mismo. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x3 [jiujitsu] Tu entrenador (Tu entrenador): Esta semana, poco y bueno. Lo difícil ya está hecho. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [jiujitsu] Tu entrenador (Tu entrenador): Esta semana, poco y bueno. Lo difícil ya está hecho. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x3 [jiujitsu] Tu entrenador (Tu entrenador): Nada de leer lo que dicen en las redes esta semana. Nada. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [jiujitsu] Tu entrenador (Tu entrenador): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x3 [jiujitsu] Tu entrenador (Tu entrenador): Repasamos el plan una vez más el jueves y ya no se toca. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x3 [muayThai] Dani el Toro (Dani el Toro): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x3 [muayThai] Edu (Edu): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [muayThai] Edu (Edu): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [muayThai] Edu (Edu): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x3 [muayThai] Edu (Edu): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x3 [muayThai] Edu (Edu): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x3 [muayThai] Edu (Edu): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x3 [muayThai] Edu (Edu): Nos vamos de casa rural el finde. Dime que esta vez sí. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x3 [muayThai] Edu (Edu): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [muayThai] Edu (Edu): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [muayThai] Edu (Edu): ¿Quedamos mañana? Hace mil que no te veo la cara. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [muayThai] Marcos (Marcos): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x3 [muayThai] Papá (Familia): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x3 [muayThai] Papá (Familia): Hoy no hay sparring para el cumpleañero. Mañana, doble. 
+MENSAJE x3 [muayThai] Papá (Familia): Un año más viejo y todavía pegas como un crío. Felicidades. 
+MENSAJE x3 [muayThai] Papá (Familia): ¡Felicidades, máquina! 
+MENSAJE x3 [muayThai] Sara (Sara): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x3 [muayThai] Tu entrenador (Tu entrenador): ¿Tienes un rato? Quiero hablar contigo, y no por aquí. 
+MENSAJE x3 [sanda] Nacho (Nacho): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [sanda] Nacho (Nacho): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x3 [sanda] Nacho (Nacho): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Voy, pero un rato.><Me apunto, que lo necesito.><Estoy en campamento, otra vez será.>
+MENSAJE x3 [sanda] Nacho (Nacho): ¿Quedamos mañana? Hace mil que no te veo la cara. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Esta vez no puedo, de verdad.>
+MENSAJE x3 [sanda] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x4 [jiujitsu] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x4 [jiujitsu] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x4 [jiujitsu] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x4 [jiujitsu] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x4 [jiujitsu] Mamá (Mamá): ¿Has comido? <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x4 [jiujitsu] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x4 [jiujitsu] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x4 [jiujitsu] Tu entrenador (Tu entrenador): Nada de leer lo que dicen en las redes esta semana. Nada. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x4 [jiujitsu] Tu entrenador (Tu entrenador): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x4 [jiujitsu] Tu entrenador (Tu entrenador): Repasamos el plan una vez más el jueves y ya no se toca. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x4 [muayThai] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x4 [muayThai] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x4 [muayThai] Mamá (Mamá): ¡Felicidades, hijo! 28 años. Cuídate mucho, que te conozco. <¡Gracias a todos!>
+MENSAJE x4 [muayThai] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x4 [sanda] +34 605 250 081 (+34 605 250 081): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [sanda] +34 637 719 223 (+34 637 719 223): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [sanda] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x4 [sanda] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x4 [sanda] Mamá (Mamá): ¿Has comido? <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x4 [sanda] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x4 [sanda] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x4 [sanda] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x4 [sanda] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x4 [sanda] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x5 [jiujitsu] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más? <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x5 [muayThai] +34 656 449 267 (+34 656 449 267): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x5 [muayThai] +34 676 772 533 (+34 676 772 533): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x5 [muayThai] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x5 [muayThai] Mamá (Mamá): ¿Has comido? <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x5 [muayThai] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x5 [muayThai] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x5 [muayThai] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x5 [sanda] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x6 [jiujitsu] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos? <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Es muy lejos, no os compensa.>
+MENSAJE x6 [jiujitsu] Primo Luis (Primo Luis): Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío. <Os pago yo el viaje y la comida.><Venid pronto y coged sitio.><Es muy lejos, no os compensa.>
+MENSAJE x6 [jiujitsu] Primo Luis (Primo Luis): Que dice mi novia que si puede ir a verte al próximo campeonato, que le hace ilusión. <Venid. Invito yo, no te preocupes.><Hay que estar allí a las ocho. Tú verás.><Esta vez prefiero ir solo, lo siento.>
+MENSAJE x8 [muayThai] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x9 [muayThai] +34 615 442 856 (+34 615 442 856): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Cuenta con ello.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x9 [muayThai] +34 622 031 463 (+34 622 031 463): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x9 [muayThai] +34 676 539 047 (+34 676 539 047): Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo. <Claro. Pasaos por el gimnasio.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x9 [muayThai] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x9 [muayThai] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Dale recuerdos de mi parte.><Luego te llamo.>
+MOMENTO x1 [jiujitsu] +1 Def. Sumision · +4 fatiga · Seis rondas en el suelo sin levantarte. Ves el techo más que tu casa.
+MOMENTO x1 [jiujitsu] +1 Derribos · +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x1 [jiujitsu] +1 Estrangulaciones · +4 fatiga · Seis rondas en el suelo sin levantarte. Ves el techo más que tu casa.
+MOMENTO x1 [jiujitsu] +1 Llaves · +4 fatiga · Seis rondas en el suelo sin levantarte. Ves el techo más que tu casa.
+MOMENTO x1 [jiujitsu] +2 moral · Por fin te sale la llave que llevabas meses buscando. Y con el que nunca se deja.
+MOMENTO x1 [jiujitsu] +3 fatiga · +1 disciplina · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x1 [jiujitsu] +3 fatiga · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x1 [jiujitsu] +4 fatiga · Calientas el doble que los demás. Nadie dice nada.
+MOMENTO x1 [jiujitsu] +4 fatiga · Los dedos no cierran de tanto agarrar. Te atas el cinturón con los dientes.
+MOMENTO x1 [jiujitsu] +4 fatiga · Seis rondas en el suelo sin levantarte. Ves el techo más que tu casa.
+MOMENTO x1 [jiujitsu] +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x1 [jiujitsu] -$90 · El kimono se abre por la espalda. Iba siendo hora.
+MOMENTO x1 [jiujitsu] -3 moral · +1 disciplina · Ves tu último combate sin sonido. Tres veces.
+MOMENTO x1 [jiujitsu] Damián Belmonte te mira entrenar desde la puerta, sin entrar.
+MOMENTO x1 [jiujitsu] En el vestuario han colgado una foto tuya. Está torcida.
+MOMENTO x1 [jiujitsu] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Cinturón negro de BJJ de Río.
+MOMENTO x1 [jiujitsu] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Cinturón negro de BJJ de Toronto.
+MOMENTO x1 [jiujitsu] Los deberes del último combate (lo que falló) se quedan sin hacer.
+MOMENTO x1 [jiujitsu] Mattin Collard mejora su cardio entrenando contigo.
+MOMENTO x1 [jiujitsu] Mattin Collard mejora su golpeo entrenando contigo.
+MOMENTO x1 [jiujitsu] Mattin Collard mejora su sumisiones entrenando contigo.
+MOMENTO x1 [jiujitsu] Por fin te sale la llave que llevabas meses buscando. Y con el que nunca se deja.
+MOMENTO x1 [jiujitsu] Sparrings nuevos en Gimnasio Local (Tu Barrio): Judoka de Tokio, Cinturón negro de BJJ de Río.
+MOMENTO x1 [jiujitsu] Sparrings nuevos en Gimnasio Local (Tu Barrio): Judoka de Tokio, Cinturón negro de BJJ de Toronto.
+MOMENTO x1 [jiujitsu] Sparrings nuevos en Gimnasio Local (Tu Barrio): Sambista kazajo, Cinturón negro de BJJ de Río.
+MOMENTO x1 [muayThai] +6 fatiga · Media hora de agarre sin soltar. Te llevas la frente roja.
+MOMENTO x1 [muayThai] Alguien ha visto a Curro Sepúlveda comiendo con gente de otro gimnasio.
+MOMENTO x1 [muayThai] Circula una foto de Curro Sepúlveda con Park Si-woods. Se dan la mano.
+MOMENTO x1 [muayThai] Curro Sepúlveda te ha escrito a las cuatro de la mañana. Cuando lo abres, ya lo ha borrado.
+MOMENTO x1 [muayThai] Sparrings nuevos en Gimnasio Local (Tu Barrio): Kickboxer de Montreal, Nak muay de Bangkok.
+MOMENTO x1 [muayThai] Sparrings nuevos en Gimnasio Local (Tu Barrio): Muay thai de Curitiba, Kickboxer de Denver.
+MOMENTO x1 [sanda] +6 fatiga · Series en la pista hasta que se va la luz.
+MOMENTO x1 [sanda] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Luchador cubano.
+MOMENTO x1 [sanda] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Luchador mongol.
+MOMENTO x1 [sanda] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Luchador universitario de Iowa.
+MOMENTO x1 [sanda] Ves una carpeta en el coche de Esteban Quintanar con un logotipo que no es el tuyo.
+MOMENTO x11 [muayThai] +4 moral · Tu maestro te pone de ejemplo. Te arde la cara.
+MOMENTO x2 [jiujitsu] +1 Juego de Guardia · +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x2 [jiujitsu] +3 moral · +4 fatiga · Seis rondas en el suelo sin levantarte. Ves el techo más que tu casa.
+MOMENTO x2 [jiujitsu] +3 moral · +6 fatiga · Rondas con uno de la categoría de arriba. Pesa como un armario.
+MOMENTO x2 [jiujitsu] +3 moral · En el vestuario han colgado una foto tuya. Está torcida.
+MOMENTO x2 [muayThai] +1 Patadas · +5 fatiga · Doscientas patadas por lado. El saco se mueve; tú también.
+MOMENTO x2 [muayThai] +3 moral · +5 fatiga · Doscientas patadas por lado. El saco se mueve; tú también.
+MOMENTO x2 [muayThai] +4 fatiga · La espinilla ya no duele al dar. Duele al dormir.
+MOMENTO x2 [muayThai] +5 fatiga · Doscientas patadas por lado. El saco se mueve; tú también.
+MOMENTO x2 [muayThai] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Muay thai de Curitiba.
+MOMENTO x2 [muayThai] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Nak muay de Bangkok.
+MOMENTO x2 [muayThai] Sparrings nuevos en Gimnasio Local (Tu Barrio): Nak muay de Bangkok, Kickboxer de Montreal.
+MOMENTO x2 [sanda] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Sambista kazajo.
+MOMENTO x3 [muayThai] +$120 · Das una clase a una empresa. Vienen con zapatillas de correr.
+MOMENTO x3 [muayThai] +1 cardio · +6 fatiga · Series en la pista hasta que se va la luz.
+MOMENTO x3 [muayThai] +1 disciplina · Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [muayThai] +4 fatiga · Ayudas con los pequeños. Uno te gana y lo celebra en serio.
+MOMENTO x3 [muayThai] +5 fatiga · Doble sesión. Cenas de pie, mirando la nevera.
+MOMENTO x3 [muayThai] +6 fatiga · -2 moral · Cuatro horas de furgoneta para entrenar una.
+MOMENTO x3 [muayThai] -$70 · Licencia federativa y seguro. Todos los años sube un poco.
+MOMENTO x3 [muayThai] -1 disciplina · Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [muayThai] -3 fatiga · Cena del equipo. Nadie habla de pesos en toda la noche.
+MOMENTO x3 [muayThai] -3 moral · Uno que empezó después que tú te gana en el entrenamiento.
+MOMENTO x3 [muayThai] -5 fatiga · El fisio del club te hace un hueco y no te cobra.
+MOMENTO x3 [muayThai] -7 fatiga · Hoy solo estirar y a casa. El cuerpo lo agradece.
+MOMENTO x3 [muayThai] Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [muayThai] Tu maestro te pone de ejemplo. Te arde la cara.
+MOMENTO x49 [muayThai] Antonio Josep Marti Segarba se va de Gimnasio Local (Tu Barrio) y llega Michel Martos a entrenar contigo.
+MOMENTO x6 [muayThai] -5 fatiga · +2 moral · El fisio del club te hace un hueco y no te cobra.
+MOMENTO x60 [muayThai] +45 seguidores · Un vídeo tuyo de once segundos le gusta a gente que no conoces.
+MOMENTO x7 [muayThai] +2 moral · -3 fatiga · Cena del equipo. Nadie habla de pesos en toda la noche.
+MOMENTO x7 [muayThai] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Kickboxer de Denver.
+NOTICIA x1 [jiujitsu] Absolute Championship League se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x1 [jiujitsu] Cage Warlords y AMK Fight Nights se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [jiujitsu] Damián Belmonte y Juan Prueba dejan de trabajar juntos
+NOTICIA x1 [jiujitsu] Decha Boonmee, campeón en ONI Muay Thai (muay thai).
+NOTICIA x1 [jiujitsu] El cinturón de Alasha Pride queda vacante. Baiel Talavera uulu es el nuevo campeón.
+NOTICIA x1 [jiujitsu] El cinturón de Way of Warlords FC queda vacante. Mor Dieng es el nuevo campeón.
+NOTICIA x1 [jiujitsu] El contrato de Juan Prueba con IronBody Nutrition ha expirado.
+NOTICIA x1 [jiujitsu] Ewa Tarrega hará desde ahora los combates de KSV Fight Night.
+NOTICIA x1 [jiujitsu] Gino van Steijn vuelve a pelear a los 32 años y firma con PFC. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [jiujitsu] Hector Saenze cuelga los guantes y abre su gimnasio en Toronto: Gimnasio Saenze.
+NOTICIA x1 [jiujitsu] Juan Prueba cierra 2030 con todos sus objetivos cumplidos.
+NOTICIA x1 [jiujitsu] Juan Prueba cierra acuerdo con IronBody Nutrition.
+NOTICIA x1 [jiujitsu] Juan Prueba no va a Open Comarcal de Jiu-jitsu. El torneo no espera.
+NOTICIA x1 [jiujitsu] Juan Prueba no va a Open de Jiu-Jitsu. No se presenta.
+NOTICIA x1 [jiujitsu] Juan Prueba recibe un reconocimiento: Mención al mérito deportivo. Por una vida compitiendo.
+NOTICIA x1 [jiujitsu] Juan Prueba se casa con Cristina. Fiesta grande en el gimnasio.
+NOTICIA x1 [jiujitsu] KSV Fight Night recorta gastos: se quedó sin tele.
+NOTICIA x1 [jiujitsu] Kazuma Maruyamura vuelve a pelear a los 36 años y firma con PNK. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [jiujitsu] La agencia Amir "Golden Boy" Hassan contacta a Juan Prueba.
+NOTICIA x1 [jiujitsu] La agencia EuroFight Agency contacta a Juan Prueba.
+NOTICIA x1 [jiujitsu] Lom-Ali Eskirov vuelve a pelear a los 38 años y firma con DPT. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [jiujitsu] Marcin Heldt vuelve a pelear a los 38 años y firma con GWR. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [jiujitsu] Nandin-Erdene Mungunbat cuelga los guantes a los 41 años con un récord de 22-13. Se acaba una era en la división.
+NOTICIA x1 [jiujitsu] ONI Championship asalta a KSV Fight Night: se lleva a Daniel Rutecki, Amaury Wako-Zaba, Miloš Janković.
+NOTICIA x1 [jiujitsu] ONI Championship recorta gastos: creció más de la cuenta.
+NOTICIA x1 [jiujitsu] ONI Championship se lanza a Indonesia: hará eventos allí los dos próximos años.
+NOTICIA x1 [jiujitsu] ONI Championship y Absolute Championship League se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [jiujitsu] Samuel Johnson, campeón en EBJ Invitational (solo sumisión).
+NOTICIA x1 [jiujitsu] Ultimate Fighting Association se lanza a Colombia: hará eventos allí los dos próximos años.
+NOTICIA x1 [jiujitsu] 🎂 Juan Prueba cumple años y pelea estos días. En el gimnasio ya han encargado la tarta, por si acaso.
+NOTICIA x1 [jiujitsu] 🏅 LOGRO: 🎯 Temporada Redonda — Cumple los tres objetivos de un año.
+NOTICIA x1 [muayThai] Ali Abdoullov cuelga los guantes y abre su gimnasio en Atlanta: Gimnasio Abdoullov.
+NOTICIA x1 [muayThai] Charles Oliveiro vuelve a pelear a los 39 años y firma con PFC. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [muayThai] El cinturón de KSV Fight Night queda vacante. Valeriu Mircescu es el nuevo campeón.
+NOTICIA x1 [muayThai] Han Guk Junio vuelve a pelear a los 37 años y firma con BKC. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [muayThai] Jacinto Machado deja los banquillos a los 64 años. Se va de APEX FIGHT LAB (Las Vegas).
+NOTICIA x1 [muayThai] Juan Prueba es padre.
+NOTICIA x1 [muayThai] Juan Prueba se casa con Raquel. Fiesta grande en el gimnasio.
+NOTICIA x1 [muayThai] KSV Fight Night cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x1 [muayThai] Kamil Magomaliev vuelve a pelear a los 38 años y firma con ALP. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [muayThai] Magomed-Emin Dadagov cuelga los guantes a los 37 años con un récord de 11-4. Se acaba una era en la división.
+NOTICIA x1 [muayThai] Marco Verdinez, campeón en Mundial World Boxeo (boxeo amateur).
+NOTICIA x1 [muayThai] Nurkhan Zhumagaz deja Ortega Team y se va a Brazilian Masters (Río).
+NOTICIA x1 [muayThai] O'Shaquie Fostera, campeón en Cinturón de la Lona (boxeo).
+NOTICIA x1 [muayThai] ONI Championship cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x1 [muayThai] ONI Championship y KSV Fight Night se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [muayThai] Rany Saadulov vuelve a pelear a los 38 años y firma con HXM. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [muayThai] Rizen FF asalta a KSV Fight Night: se lleva a Adam Soltaev, Kristians Bogdanovs, Hugo Deuxel.
+NOTICIA x1 [muayThai] Rizen FF se lanza a Indonesia: hará eventos allí los dos próximos años.
+NOTICIA x1 [muayThai] Roberto Satoshi de Sousa cambia de representante: deja Sandra Vidal Management por Apex Fight Group.
+NOTICIA x1 [muayThai] Se acaba el dinero del fondo en Rizen FF: vuelve a pagar lo de antes y se habla de despidos.
+NOTICIA x1 [sanda] Akhmed Alilov vuelve a pelear a los 40 años y firma con BCF. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [sanda] Cage Warlords recorta gastos: está mal llevada.
+NOTICIA x1 [sanda] Corneliu Rotarel cuelga los guantes y abre su gimnasio en Málaga: Gimnasio Rotarel.
+NOTICIA x1 [sanda] Dedrek Sanderson vuelve a pelear a los 40 años y firma con RFC. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [sanda] El cinturón de Legado Fight Alliance queda vacante. McCoy Tekaume es el nuevo campeón.
+NOTICIA x1 [sanda] El cinturón de M-2 Global queda vacante. Adam Livington es el nuevo campeón.
+NOTICIA x1 [sanda] Esteban Quintanar deja a Juan Prueba por la selección
+NOTICIA x1 [sanda] Han Guk Junio vuelve a pelear a los 39 años y firma con CBC. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [sanda] Henrique Gomez cuelga los guantes y abre su gimnasio en Almaty: Gimnasio Gomez.
+NOTICIA x1 [sanda] Ilkhom Nozimek deja Escuela Vorontsov y se va a Atlantic Elite Team (Florida).
+NOTICIA x1 [sanda] Joan-Benjamin Gabarri, campeón en Masters IJK (judo).
+NOTICIA x1 [sanda] Juan Prueba se casa con Carla. Fiesta grande en el gimnasio.
+NOTICIA x1 [sanda] Justin Gaetzen cuelga los guantes y abre su gimnasio en Vigo: Gimnasio Gaetzen.
+NOTICIA x1 [sanda] ONI Championship recorta gastos: le faltan nombres arriba.
+NOTICIA x1 [sanda] ONI Championship recorta gastos: se quedó sin tele.
+NOTICIA x1 [sanda] ONI Championship se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x1 [sanda] ONI Championship vuelve a la televisión.
+NOTICIA x1 [sanda] Rizen FF se lanza a Tailandia: hará eventos allí los dos próximos años.
+NOTICIA x1 [sanda] Rizen FF y KSV Fight Night se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [sanda] Ryo Baek hará desde ahora los combates de ONI Championship.
+NOTICIA x1 [sanda] Sheikh-Mansur Khabibullaev, campeón en Copa del Mundo FIAZ de Combat Sambo (combat sambo).
+NOTICIA x1 [sanda] 🃏 La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Inocente, inocente)
+NOTICIA x1 ¡JAULA! [muayThai] Maksim Orlov (7-1) se gana la UFA en la Contender: gana a Ha-joon Jung por DEC en el 3.
+NOTICIA x1 ¡JAULA! [sanda] Kyung-min Na (7-1) se gana la UFA en la Contender: gana a Mattin Collard por DEC en el 3.
+NOTICIA x1 ¡MMA! ¡JAULA! [jiujitsu] Ilia Topurava deja Lemaire Boxe & MMA y se va a Desert Mind MMA (Albuquerque).
+NOTICIA x1 ¡MMA! ¡JAULA! [jiujitsu] Roberto Satoshi Souzano deja Brenner Performance y se va a Desert Mind MMA (Albuquerque).
+NOTICIA x1 ¡MMA! ¡JAULA! [jiujitsu] Usman Nurmalov deja Northstar Gym (Montreal) y se va a Desert Mind MMA (Albuquerque).
+NOTICIA x1 ¡MMA! ¡JAULA! [muayThai] Bogdan Plotnilov deja Desert Mind MMA (Albuquerque): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x1 ¡MMA! ¡JAULA! [sanda] Curtis Garrity deja los banquillos a los 64 años. Se va de Desert Mind MMA (Albuquerque).
+NOTICIA x1 ¡jaula! ¡JAULA! [jiujitsu] Gaëtan André deja muay thai y debuta en la jaula: ARS.
+NOTICIA x1 ¡jaula! ¡JAULA! [jiujitsu] Loïc Bonnet deja combat sambo y debuta en la jaula: DPT.
+NOTICIA x1 ¡jaula! ¡JAULA! [muayThai] Luka Kapanadze deja combat sambo y debuta en la jaula: OCG.
+NOTICIA x10 [muayThai] Kyle Beaumont hará desde ahora los combates de Pro Fighters Championship.
+NOTICIA x14 [muayThai] Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos.
+NOTICIA x15 [muayThai] Luke Griffin, campeón en Mundial UWV de Grappling (grappling).
+NOTICIA x15 [muayThai] Todos hablan de Shota Murakami: 24 años, 0-0 y un techo que asusta. Apunta el nombre.
+NOTICIA x16 [muayThai] La agencia Sandra Vidal Management contacta a Juan Prueba.
+NOTICIA x17 ¡JAULA! [muayThai] Raycon Matiele Barboza (7-1) se gana la UFA en la Contender: gana a Alex Hutton por DEC en el 3.
+NOTICIA x2 [jiujitsu] Lom-Ali Eskiyev cuelga los guantes a los 36 años con un récord de 26-11. Se acaba una era en la división.
+NOTICIA x2 [muayThai] El cinturón de Fight Nations Tour queda vacante. Lom-Ali Eskiyev es el nuevo campeón.
+NOTICIA x2 [muayThai] Gadzhi Rabadan cuelga los guantes y abre su gimnasio en Detroit: Gimnasio Rabadan.
+NOTICIA x2 [muayThai] KSV Fight Night recorta gastos: le quitaron a sus figuras.
+NOTICIA x2 [muayThai] KSV Fight Night recorta gastos: no llena.
+NOTICIA x2 [muayThai] KSV Fight Night se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x2 [muayThai] Liang Yushuli, campeón en Mundial WTK de Taekwondo (taekwondo).
+NOTICIA x2 [muayThai] Mauricio Rufino prueba en boxeo sin guantes: debuta con Bare Knuckle Fight Kings.
+NOTICIA x2 [muayThai] Pro Fighters Championship se lanza a México: hará eventos allí los dos próximos años.
+NOTICIA x2 [muayThai] Pro Fighters Championship y Rizen FF se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x2 [muayThai] Ray Calloway deja los banquillos a los 62 años. Se va de Calloway Combat Club.
+NOTICIA x2 [muayThai] 🃏 El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Feliz 1 de abril)
+NOTICIA x2 [muayThai] 🃏 El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Inocente, inocente)
+NOTICIA x2 [muayThai] 🃏 La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Feliz 1 de abril)
+NOTICIA x2 [sanda] El cinturón de AMK Fight Nights queda vacante. Tumer Ondarov es el nuevo campeón.
+NOTICIA x2 [sanda] Niko Aikonin deja Aliev Wrestling: dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x2 [sanda] Ramón Ordóñez entrena desde hoy a Juan Prueba
+NOTICIA x2 [sanda] Roberto Satoshi de Sousa cuelga los guantes y abre su gimnasio en Belo Horizonte: Gimnasio Sousa.
+NOTICIA x2 [sanda] Tim Brouwer, campeón en ONI Kickboxing (kickboxing).
+NOTICIA x2 [sanda] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente)
+NOTICIA x2 [sanda] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente)
+NOTICIA x2 ¡Lona! [sanda] Junto Nakamura, campeón en Cinturón de la Lona (boxeo).
+NOTICIA x2 ¡jaula! ¡JAULA! [sanda] Daniel Tărchian pelea en la jaula de ONI y ahora también en ONI Kickboxing.
+NOTICIA x3 [muayThai] Akmaljon Isroilev, campeón en Final de la Copa World Boxeo (boxeo amateur).
+NOTICIA x3 [muayThai] La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+NOTICIA x3 [muayThai] Rizen FF abre la cartera: ficha a Wilson Varelo, Alexander Herrera, Alexandr Shabalin y 3 más.
+NOTICIA x3 [muayThai] Ultimate Fighting Association recorta gastos: no llena.
+NOTICIA x3 [muayThai] Un fondo de inversión compra Rizen FF: bolsas dobles y fichajes de nombre.
+NOTICIA x3 [muayThai] Usman Nurmalov deja Northstar Gym (Montreal): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x3 [muayThai] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril)
+NOTICIA x3 [muayThai] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril)
+NOTICIA x3 [muayThai] 🃏 Los jueces podrán puntuar desde casa por videollamada a partir del mes que viene. (Inocente, inocente)
+NOTICIA x3 [muayThai] 🃏 Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más. (Feliz 1 de abril)
+NOTICIA x3 [muayThai] 🃏 Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más. (Inocente, inocente)
+NOTICIA x3 [muayThai] 🎂 Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz.
+NOTICIA x3 ¡kimono! [sanda] Carlos Alberto Silvano, campeón en Mundial Profesional AJK (jiu-jitsu con kimono).
+NOTICIA x4 [muayThai] Charles Oliveiro no se va del todo: abre Oliveiro Management y ya busca a quién representar.
+NOTICIA x4 [muayThai] El contrato de Juan Prueba con Combat Energy ha expirado.
+NOTICIA x4 [muayThai] Pro Fighters Championship recorta gastos: creció más de la cuenta.
+NOTICIA x4 [muayThai] Tang Kaifeng prueba en kickboxing: debuta con Título Continental ISKB.
+NOTICIA x4 [muayThai] Tofiq Musaliev prueba en boxeo: debuta con Riyad Fight Season.
+NOTICIA x4 [muayThai] Tom Hill, campeón en Mundial CJK (combat jiu-jitsu).
+NOTICIA x4 [sanda] Absolute Championship League cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x4 [sanda] Sergio Vegh, campeón en Campeonato NCAV (lucha universitaria).
+NOTICIA x4 [sanda] Vergil Ortian, campeón en Organización Internacional IBQ (boxeo).
+NOTICIA x41 [muayThai] Makkasharip Zaynulov cuelga los guantes a los 36 años con un récord de 21-5. Se acaba una era en la división.
+NOTICIA x5 [muayThai] Caio Barbosa, campeón en Mundial WBKB sin Guantes (boxeo sin guantes).
+NOTICIA x5 ¡JAULA! [muayThai] Abe Alsaadi (12-1) se gana la UFA en la Contender: gana a Marcelo Marquez por KO en el 1.
+NOTICIA x5 ¡jaula! ¡JAULA! [muayThai] Khalil Pirmagomedayev pelea en la jaula de ONI y ahora también en ONI Grappling.
+NOTICIA x5 ¡jaula! ¡JAULA! [muayThai] Marko Bojkovac pelea en la jaula de UFA y ahora también en Zufa Boxing.
+NOTICIA x51 [muayThai] El cinturón de Road Fight Club queda vacante. Han Sang-hooi es el nuevo campeón.
+NOTICIA x6 [muayThai] El cinturón de DEPTH FC queda vacante. Kenshiro Yamamori es el nuevo campeón.
+NOTICIA x6 [muayThai] Juan Prueba cierra acuerdo con Combat Energy.
+NOTICIA x6 [muayThai] Youssef Badrov, campeón en Copa del Mundo WKV (karate).
+NOTICIA x6 ¡JAULA! [muayThai] Nick Rodrigues, campeón en UFA BJJ (grappling).
+NOTICIA x6 ¡JAULA! [muayThai] Shawn Tillayev (7-3) se gana la UFA en la Contender: gana a Tomas Holeceko por SUB en el 1.
+NOTICIA x7 [muayThai] Chen Zhou, campeón en Copa del Mundo de Sanda (sanda).
+NOTICIA x7 [muayThai] Fardin Hedayani, campeón en Copa del Mundo UWV de Grecorromana (lucha grecorromana).
+NOTICIA x7 [muayThai] Hamza Racho, campeón en Mundial IFMO (muay thai amateur).
+NOTICIA x7 [muayThai] Jonathan Di Bellato, campeón en Mundial WKM (kickboxing).
+NOTICIA x7 [muayThai] Nemanja Kučera, campeón en Mundial FIAZ de Sambo (sambo).
+NOTICIA x7 [muayThai] Ultimate Fighting Association recorta gastos: le faltan nombres arriba.
+NOTICIA x7 ¡jaula! ¡JAULA! [muayThai] Rafael Fizikov pelea en la jaula de UFA y ahora también en UFA BJJ.
+NOTICIA x8 [muayThai] Franco Dias, campeón en ONI Grappling (grappling).
+NOTICIA x8 [muayThai] Kongthoranee Somov, campeón en Consejo Mundial WMK (muay thai).
+NOTICIA x8 [muayThai] Nicolas Bernard, campeón en Copa del Mundo FIAZ de Combat Sambo (combat sambo).
+NOTICIA x8 [muayThai] Takeshi Takenaka, campeón en Masters IJK (judo).
+NOTICIA x9 [muayThai] Jovan Bondarenko, campeón en Copa del Mundo WAKU (full contact).
+NOTICIA x9 [muayThai] Matthew Hamilton, campeón en Mundial sin Puntos (solo sumisión).
+NOTICIA x9 [muayThai] Phyo Hlaing, campeón en Mundial WLB de Lethwei (lethwei).
+OBJETIVO x1 [jiujitsu] finalizaciones
+OBJETIVO x11 [muayThai] peleas
+OBJETIVO x11 [muayThai] top
+OBJETIVO x18 [muayThai] victorias
+OBJETIVO x6 [muayThai] seguidores
+OBJETIVO x7 [muayThai] ascenso
+PRENSA x1 [jiujitsu] ACTUALIDAD · La agencia Amir "Golden Boy" Hassan contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [jiujitsu] ACTUALIDAD · La agencia Amir "Golden Boy" Hassan contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [jiujitsu] ACTUALIDAD · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [jiujitsu] AL MINUTO · Andrés Valcárcel entrena desde hoy a Juan Prueba ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [jiujitsu] AL MINUTO · Juan Prueba cierra 2030 con todos sus objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [jiujitsu] AL MINUTO · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [jiujitsu] CAMPEONATO · Juan Prueba no va a Open Comarcal de Jiu-jitsu. El torneo no espera. ·  · El cuadro se conocerá en el sorteo. · []
+PRENSA x1 [jiujitsu] EMPRESA · Juan Prueba cierra acuerdo con Restaurante Brasa Negra. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [jiujitsu] EN BREVE · Damián Belmonte y Juan Prueba dejan de trabajar juntos ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [jiujitsu] EN BREVE · Juan Prueba recibe un reconocimiento: Mención al mérito deportivo. Por una vida compitiendo. ·  · Seguiremos informando. · []
+PRENSA x1 [jiujitsu] EN BREVE · La agencia Amir "Golden Boy" Hassan contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [jiujitsu] FICHAJE · El contrato de Juan Prueba con Seguros Aguila ha expirado. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [jiujitsu] FUERA DE FOCO · Juan Prueba cumple años y pelea estos días. En el gimnasio ya han encargado la tarta, por si acaso. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [jiujitsu] FUERA DE FOCO · Juan Prueba se casa con Cristina. Fiesta grande en el gimnasio. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [jiujitsu] INSCRITOS · Juan Prueba no va a Open de Jiu-Jitsu. No se presenta. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+PRENSA x1 [jiujitsu] NEGOCIOS · Juan Prueba cierra acuerdo con IronBody Nutrition. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [jiujitsu] NEGOCIOS · Juan Prueba cierra acuerdo con Padel Indoor Center. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [jiujitsu] OFICIAL · El contrato de Juan Prueba con IronBody Nutrition ha expirado. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [jiujitsu] OFICIAL · El contrato de Juan Prueba con Restaurante Brasa Negra ha expirado. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [jiujitsu] PATROCINIOS · Juan Prueba cierra acuerdo con IronBody Nutrition. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [jiujitsu] PATROCINIOS · Juan Prueba cierra acuerdo con Restaurante Brasa Negra. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [jiujitsu] ÚLTIMA HORA · Juan Prueba cierra 2026 con 2 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [jiujitsu] ÚLTIMA HORA · Juan Prueba cierra 2027 con 2 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [jiujitsu] ÚLTIMA HORA · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [jiujitsu] ÚLTIMA HORA · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [muayThai] ACTUALIDAD · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [muayThai] AL MINUTO · Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [muayThai] FICHAJE · El contrato de Juan Prueba con Combat Energy ha expirado. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [muayThai] FUERA DE FOCO · Juan Prueba es padre. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [muayThai] FUERA DE FOCO · Juan Prueba se casa con Raquel. Fiesta grande en el gimnasio. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [muayThai] OFICIAL · El contrato de Juan Prueba con Lucha Motors ha expirado. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [muayThai] PATROCINIOS · Juan Prueba cierra acuerdo con Combat Energy. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [sanda] ACTUALIDAD · Juan Prueba cierra 2029 con 0 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [sanda] ACTUALIDAD · Ramón Ordóñez entrena desde hoy a Juan Prueba ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [sanda] EN BREVE · Esteban Quintanar deja a Juan Prueba por la selección ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [sanda] EN BREVE · Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [sanda] FUERA DE FOCO · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [sanda] FUERA DE FOCO · Juan Prueba se casa con Carla. Fiesta grande en el gimnasio. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x10 [muayThai] EN CASA · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Un buen día también es noticia. · []
+PRENSA x19 [muayThai] ACTUALIDAD · La agencia Oliveiro Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x19 [muayThai] AL MINUTO · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [jiujitsu] AL MINUTO · La agencia Amir "Golden Boy" Hassan contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [jiujitsu] AL MINUTO · La agencia Amir "Golden Boy" Hassan contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x2 [jiujitsu] EN BREVE · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x2 [muayThai] AL MINUTO · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [muayThai] EN CASA · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x2 [muayThai] NEGOCIOS · Juan Prueba cierra acuerdo con Lucha Motors. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x2 [sanda] AL MINUTO · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x2 [sanda] EMPRESA · Juan Prueba cierra acuerdo con Combat Energy. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x2 [sanda] FUERA DE FOCO · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x2 [sanda] ÚLTIMA HORA · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x21 [muayThai] AL MINUTO · La agencia Norte Fight Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x24 [muayThai] EN BREVE · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x27 [muayThai] ÚLTIMA HORA · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x29 [muayThai] ACTUALIDAD · La agencia Norte Fight Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x3 [muayThai] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x3 [muayThai] FUERA DE FOCO · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x3 [sanda] EN CASA · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente) ·  · Un buen día también es noticia. · []
+PRENSA x30 [muayThai] ÚLTIMA HORA · La agencia Norte Fight Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x34 [muayThai] EN BREVE · La agencia Norte Fight Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x4 [muayThai] EN BREVE · Juan Prueba cierra 2028 con 0 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x4 [muayThai] FUERA DE FOCO · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x4 [muayThai] FUERA DE FOCO · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x4 [sanda] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Un buen día también es noticia. · []
+PRENSA x5 [muayThai] AL MINUTO · Juan Prueba cierra 2027 con 0 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x6 [muayThai] EN BREVE · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+RED x1 ¡MMA! ¡JAULA! [jiujitsu] Doberdan MMA: Damián Belmonte y Juan Prueba dejan de trabajar juntos
+RED x1 ¡MMA! ¡JAULA! [jiujitsu] Doberdan MMA: El contrato de Juan Prueba con IronBody Nutrition ha expirado.
+RED x1 ¡MMA! ¡JAULA! [jiujitsu] Doberdan MMA: Juan Prueba cierra 2030 con todos sus objetivos cumplidos.
+RED x1 ¡MMA! ¡JAULA! [jiujitsu] Doberdan MMA: Juan Prueba no va a Open Comarcal de Jiu-jitsu. El torneo no espera.
+RED x1 ¡MMA! ¡JAULA! [jiujitsu] Doberdan MMA: Juan Prueba no va a Open de Jiu-Jitsu. No se presenta.
+RED x1 ¡MMA! ¡JAULA! [jiujitsu] Doberdan MMA: Juan Prueba recibe un reconocimiento: Mención al mérito deportivo. Por una vida compitiendo.
+RED x1 ¡MMA! ¡JAULA! [jiujitsu] Doberdan MMA: Juan Prueba se casa con Cristina. Fiesta grande en el gimnasio.
+RED x1 ¡MMA! ¡JAULA! [jiujitsu] Doberdan MMA: 🎂 Juan Prueba cumple años y pelea estos días. En el gimnasio ya han encargado la tarta, por si acaso.
+RED x1 ¡MMA! ¡JAULA! [muayThai] Doberdan MMA: Juan Prueba es padre.
+RED x1 ¡MMA! ¡JAULA! [muayThai] Doberdan MMA: Juan Prueba se casa con Raquel. Fiesta grande en el gimnasio.
+RED x1 ¡MMA! ¡JAULA! [sanda] Doberdan MMA: Esteban Quintanar deja a Juan Prueba por la selección
+RED x1 ¡MMA! ¡JAULA! [sanda] Doberdan MMA: Juan Prueba se casa con Carla. Fiesta grande en el gimnasio.
+RED x12 ¡MMA! ¡JAULA! [jiujitsu] MMA Sin Límites: 6 victorias seguidas para Juan Prueba. Pocos llevan una racha así ahora mismo en su peso.
+RED x13 [jiujitsu] Alexandre Zurawski: Mi hija se ha apuntado a jiu-jitsu con kimono por Juan Prueba. Yo solo pago la cuota.
+RED x13 ¡MMA! ¡JAULA! [muayThai] Doberdan MMA: La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+RED x14 ¡MMA! ¡JAULA! [muayThai] Doberdan MMA: Juan Prueba cierra 2026 con 0 de 3 objetivos cumplidos.
+RED x14 ¡MMA! ¡JAULA! [muayThai] Doberdan MMA: 🎂 Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz.
+RED x15 [jiujitsu] Alexandre Zurawski: Juan Prueba en Open de Jiu-Jitsu. Lo tengo apuntado en la nevera.
+RED x16 [jiujitsu] Cristian: ¿Hasta dónde llega Juan Prueba en Open de Jiu-Jitsu? Depende del cuadro, y el cuadro no lo elige nadie.
+RED x17 ¡MMA! ¡JAULA! [jiujitsu] Gonzalo Campos MMA: Mañana publico la entrevista con Juan Prueba. Habla de Open de Jiu-Jitsu y no se deja nada dentro.
+RED x19 [jiujitsu] Alexandre Zurawski: Este año voy a ver a Juan Prueba en Open de Jiu-Jitsu. Ya tengo el billete.
+RED x19 ¡MMA! ¡JAULA! [jiujitsu] MMA Sin Límites: Juan Prueba: 1-1 en jiu-jitsu con kimono.
+RED x197 ¡MMA! ¡JAULA! [muayThai] Doberdan MMA: La agencia Sandra Vidal Management contacta a Juan Prueba.
+RED x2 ¡MMA! ¡JAULA! [jiujitsu] Doberdan MMA: Juan Prueba cierra acuerdo con IronBody Nutrition.
+RED x2 ¡MMA! ¡JAULA! [jiujitsu] MMA Sin Límites: Juan Prueba es ahora mismo el número 15 de su peso en jiu-jitsu con kimono.
+RED x2 ¡MMA! ¡JAULA! [sanda] Doberdan MMA: Ramón Ordóñez entrena desde hoy a Juan Prueba
+RED x32 [sanda] Alexandre Zurawski: Mi hija se ha apuntado a sanda por Juan Prueba. Yo solo pago la cuota.
+RED x36 [muayThai] Alexandre Zurawski: Mi hija se ha apuntado a muay thai por Juan Prueba. Yo solo pago la cuota.
+RED x4 ¡MMA! ¡JAULA! [jiujitsu] Doberdan MMA: La agencia EuroFight Agency contacta a Juan Prueba.
+RED x4 ¡MMA! ¡JAULA! [muayThai] Doberdan MMA: El contrato de Juan Prueba con Combat Energy ha expirado.
+RED x5 ¡MMA! ¡JAULA! [sanda] Doberdan MMA: 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente)
+RED x5 ¡MMA! ¡JAULA! [sanda] Doberdan MMA: 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente)
+RED x6 [jiujitsu] Alexandre Zurawski: Número 15 y subiendo. Yo a Juan Prueba ya lo seguía antes.
+RED x6 ¡MMA! ¡JAULA! [jiujitsu] Doberdan MMA: La agencia Amir "Golden Boy" Hassan contacta a Juan Prueba.
+RED x6 ¡MMA! ¡JAULA! [muayThai] Doberdan MMA: 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril)
+RED x6 ¡MMA! ¡JAULA! [muayThai] Doberdan MMA: 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril)
+RED x65 [muayThai] Alexandre Zurawski: ¿Alguien sabe cuándo vuelve a competir Juan Prueba? Se le echa de menos.
+RED x8 ¡MMA! ¡JAULA! [muayThai] Doberdan MMA: Juan Prueba cierra acuerdo con Combat Energy.
+RED x84 [muayThai] El_doberdan: Pregunta de un oyente: ¿cuánto entrena Juan Prueba al día? Se lo preguntamos. Se rio.
+RED x9 [jiujitsu] El_doberdan: Repasamos Open de Jiu-Jitsu peso por peso. De Juan Prueba hablamos veinte minutos. Nos pasamos quince.
+RED x92 [muayThai] Alexandre Zurawski: Llevo tiempo siguiendo a Juan Prueba y cada vez está mejor. Acordaos de este nombre.
+RED x95 [muayThai] Alexandre Zurawski: Me he cruzado con Juan Prueba en el súper. Llevaba tres kilos de pollo y nada más.
+RESULTADO x1 [jiujitsu] Alguien llama a las dos de la mañana → Te da las gracias. En el taxi no se despide. / -$1500
+RESULTADO x1 [jiujitsu] Antonio vuelve a casa → Martes y jueves son tuyos. Llegas al gimnasio con ojeras. / +14 fatiga · +1 disciplina / Mejoras más despacio durante 5 meses.
+RESULTADO x1 [jiujitsu] Carta de Hacienda → -$300
+RESULTADO x1 [jiujitsu] Compatible → Os despertáis en camas de al lado. «¿Y ahora pego como tú?» / Ese torneo ya no lo haces. / +2 moral · -2 cardio
+RESULTADO x1 [jiujitsu] Cristina casi no te ve → Lo deja estar, por ahora. La tensión sigue ahí.
+RESULTADO x1 [jiujitsu] Cristina casi no te ve → Una semana sin gimnasio. Descansas, y en casa respiran.
+RESULTADO x1 [jiujitsu] Cuatro noches en el sofá → «Era tan fácil como eso», dice Elena. / +4 fatiga
+RESULTADO x1 [jiujitsu] Dos maletas → Lunes, miércoles y viernes, una cosa. Lo demás, la otra. / En ninguno de los dos sitios te preguntan ya a qué hora vienes.
+RESULTADO x1 [jiujitsu] Duerme en un sofá → Se acuerda de vosotros. O de la zapatilla.
+RESULTADO x1 [jiujitsu] El cuarto de arriba → Se oyen los mismos ruidos que cuando tenías diez años. / -10 fatiga
+RESULTADO x1 [jiujitsu] El del fondo → Lo mira como si fuera un billete. Llama el lunes a las siete de la mañana. / Desde hoy va contigo: es tu ahijado.
+RESULTADO x1 [jiujitsu] El mismo lado del cuadro → Dices que tienes la espalda mal. Nadie se lo cree y nadie lo dice. / Pierdes el torneo y la inscripción. Alexandre Williams Souto te deja un café en la taquilla, sin nota.
+RESULTADO x1 [jiujitsu] El mismo tipo de sangre → Mil personas se apuntan de donantes esa semana. / +117 seguidores
+RESULTADO x1 [jiujitsu] Felipe levanta cabeza → Habláis hasta las dos de la mañana. Llegáis tarde, pero llegáis.
+RESULTADO x1 [jiujitsu] Gotea en mitad de la sala → Pones $9000. El torneo se hace. / En la pared, junto al extintor, alguien ha escrito tu nombre a rotulador. Con una falta.
+RESULTADO x1 [jiujitsu] Habitación 214 → Le haces firmar un recibo en una servilleta. / Te lo devuelve su padre a las tres semanas, con el recibo. El crío quería venir, pero tenía partido.
+RESULTADO x1 [jiujitsu] La dirección de la empresa → Asiente. Desde ese día firma las hojas con otro nombre, por si te das cuenta. / -5 moral
+RESULTADO x1 [jiujitsu] La foto → La lleva de fondo de pantalla. Lo descubres meses después.
+RESULTADO x1 [jiujitsu] La lista del seleccionador → Te dan un chándal dos tallas grande con el escudo cosido. / Veinte días durmiendo en litera. Vuelves sabiendo cosas que en tu gimnasio nadie te había contado.
+RESULTADO x1 [jiujitsu] La mitad de una casa → Firmas donde te dicen. Toni no levanta la vista del papel.
+RESULTADO x1 [jiujitsu] La mujer del coche → Dice que sí por educación. Se ve en el vídeo. / +1,7K seguidores
+RESULTADO x1 [jiujitsu] La música → «No sabes lo que te pierdes», dice.
+RESULTADO x1 [jiujitsu] La puerta abierta → Miles la buscan una semana. Luego pasa otra cosa y dejan de buscarla. / No aparece.
+RESULTADO x1 [jiujitsu] Las cinco de la mañana → Corréis sin hablar. Al volver ya es de día.
+RESULTADO x1 [jiujitsu] Los papeles del divorcio → Un bolígrafo que no pinta. Hasta para eso hay que intentarlo dos veces. / Teníais separación de bienes: cada uno se va con lo suyo. / -18 moral / Mejoras más despacio durante 5 meses.
+RESULTADO x1 [jiujitsu] Nadie se enteró → Un sobre sin nombre en un buzón. Toni protesta, pero lo echa.
+RESULTADO x1 [jiujitsu] Novecientos kilómetros → Autobús de las siete, ventanilla. «Vale», dice. Cuelga él. / -$150 · -3 moral
+RESULTADO x1 [jiujitsu] OFERTA DE PATROCINIO → Rechazas a IronBody Nutrition. Volverán a llamar otras marcas.
+RESULTADO x1 [jiujitsu] Once cartas sin abrir → Toni las reconoce por la letra. Las leéis en un banco, en orden.
+RESULTADO x1 [jiujitsu] Otro escudo en el pecho → La mitad del dinero y la mitad del pecho: $250 al mes durante año y medio. / En la foto del club te ponen en una esquina.
+RESULTADO x1 [jiujitsu] Sin noticias de Damián Belmonte → Cada uno por su lado. Hay historias que se quedan donde estaban.
+RESULTADO x1 [jiujitsu] Su primera maleta → Se queda. Entrena igual, pero ha dejado de hablar de lo que hará de mayor. / Te toca a ti demostrarle que no se ha equivocado.
+RESULTADO x1 [jiujitsu] Te invita a su casa → «Claro, claro. Descansa.»
+RESULTADO x1 [jiujitsu] Tiene tu nariz → Tarda mucho en contestar. «Pensé que no lo sabrías nunca.» / -4 moral
+RESULTADO x1 [jiujitsu] Tu Familia Viene a Verte → -1 disciplina · Te ven entrenar desde la grada y se van.
+RESULTADO x1 [jiujitsu] Un asiento vacío → Doce días y once pueblos. Está fregando platos en un hostal. «Has venido», dice. / +8 fatiga
+RESULTADO x1 [jiujitsu] Un cajón lleno de cartas → Año y medio pagando $300 al mes. Manuela no levanta la vista del suelo.
+RESULTADO x1 [jiujitsu] Un coche en la cuneta → Rompes la luna con el codo. Es una mujer mayor, y pregunta por su perro.
+RESULTADO x1 [jiujitsu] Una libreta con tu nombre → Algunas cosas las sigues haciendo. / +1 Def. Sumision / Mejoras más deprisa durante 5 meses.
+RESULTADO x1 [jiujitsu] Una sábana y un bote de pintura → Lo pintan esa misma noche en una sábana vieja. Se corre la última letra. / Desde hoy son «Barrio Prueba».
+RESULTADO x1 [jiujitsu] Ya no pregunta a qué hora vuelves → «Siempre es después de la próxima.» Se va a dormir y deja la luz encendida. / -4 moral / Mejoras más deprisa durante 3 meses.
+RESULTADO x1 [jiujitsu] «Di que estaba contigo» → Lo dices sin pestañear. Te sorprende lo fácil que es. / -2 moral · -2 disciplina
+RESULTADO x1 [muayThai] A las seis, en la puerta → Los días que no te toca, se sienta a mirarte. / +2 moral
+RESULTADO x1 [muayThai] Alguien en la puerta → Desde entonces, es quien abre el gimnasio cada mañana.
+RESULTADO x1 [muayThai] Conoces a alguien → Le dices que ahora no es el momento. Todo para la carrera.
+RESULTADO x1 [muayThai] Duerme en el coche → Al día siguiente le duele la espalda. No te dice por qué.
+RESULTADO x1 [muayThai] El cuaderno de Curro Sepúlveda → Llamas para decir que no vas a ir en un tiempo. Te guardan la taquilla. / El cuaderno se vuelve a llenar.
+RESULTADO x1 [muayThai] El ojo morado → «Bien dado», dice con la bolsa de hielo puesta.
+RESULTADO x1 [muayThai] El trabajo de su vida → Raquel llama delante de ti y dice que no. Luego sale a dar una vuelta y tarda en volver. / -3 moral
+RESULTADO x1 [muayThai] Hoy no se entrena → Entrenas a solas, con la mitad de las luces.
+RESULTADO x1 [muayThai] La dirección de la empresa → «Contaba las cajas de verdad.» Te devuelve hasta el último sobre. / -8 moral
+RESULTADO x1 [muayThai] La foto, en portada → Dos días después sale la prueba de sangre. No era un montaje. / -8 moral · -45 seguidores
+RESULTADO x1 [muayThai] Lo que dejó pasar → Lo agradece. Era lo mínimo, y lo sabéis.
+RESULTADO x1 [muayThai] Lola vuelve a casa → La primera semana protesta. La segunda ya son íntimos. / -$1500
+RESULTADO x1 [muayThai] Manuel se ha quedado sin trabajo → Hiciste lo correcto. No sienta como dicen. / -2 moral
+RESULTADO x1 [muayThai] Tiene tu nariz → Guarda la foto con cuidado. «Tranquilo. Solo quería verte de cerca.» / -5 moral
+RESULTADO x1 [muayThai] Un Día con la Cámara → -1 disciplina · Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x1 [muayThai] Un jueves bueno → Cuarenta y dos minutos. No los borrarás nunca.
+RESULTADO x1 [muayThai] Un perro en el felpudo → Se come una zapatilla la primera noche. La izquierda. / -$300 · +3 moral
+RESULTADO x1 [muayThai] Una gala benéfica → Les deseas suerte. Habrá más ocasiones.
+RESULTADO x1 [muayThai] Vais a ser padres → Ahora peleas por alguien más.
+RESULTADO x1 [muayThai] «Di que estaba contigo» → «Tú también has necesitado que alguien callara», dice Manuel. Y no le falta razón.
+RESULTADO x1 [muayThai] «¿Y tú quién eras?» → Los jueves son suyos. Unos te reconoce; otros te enseña desde el principio. / -4 moral / Mejoras más despacio durante 8 meses.
+RESULTADO x1 [sanda] Adrian Prisceahu te llama → Lo entiende. Queda la puerta abierta.
+RESULTADO x1 [sanda] Alguien en la puerta → Esteban Quintanar lo paga de su bolsillo. Te enteras después.
+RESULTADO x1 [sanda] Alguien grabó tu coche → Pasa. Despacio. / -4 moral · -511 seguidores
+RESULTADO x1 [sanda] Compatible → Os despertáis en camas de al lado. «¿Y ahora pego como tú?» / -2 cardio
+RESULTADO x1 [sanda] Cuatro noches en el sofá → Se le pasa. A ti te queda la espalda. / +12 fatiga / Mejoras más despacio durante 3 meses.
+RESULTADO x1 [sanda] Duerme en un sofá → Llega siempre el día uno. Alguna vez, con gorro.
+RESULTADO x1 [sanda] El aparato, en un cajón → Tardas medio año en contarle un chiste. Se ríe antes de que acabes. / Mejoras más despacio durante 6 meses.
+RESULTADO x1 [sanda] El domingo pide algo → Le hacen una prueba y no le llaman. A ti sí: para pedirte entradas. / -2 moral
+RESULTADO x1 [sanda] El mismo tipo de sangre → Mercedes te lo agradece dos veces: por esto y por lo otro.
+RESULTADO x1 [sanda] El pez se queda → La casa vuelve a ser grande. Demasiado. / -5 moral · -1 disciplina
+RESULTADO x1 [sanda] Esteban Quintanar habla de ti → Cuesta, pero habláis. Nadie se entera, y se queda en nada.
+RESULTADO x1 [sanda] Esteban Quintanar quiere volver → Ramón Ordóñez recoge sus cosas sin hacer ruido. / Esteban Quintanar cuelga la chaqueta donde la colgaba antes.
+RESULTADO x1 [sanda] Ha salido adelante sin ti → Abre la puerta y no dice nada. Pone otro plato en la mesa. / +2 moral · +6 fatiga
+RESULTADO x1 [sanda] Iros a vivir juntos → Carla lo entiende, pero no le hace gracia.
+RESULTADO x1 [sanda] La boda → Una boda que nadie olvidará. Ni la cuenta del banco.
+RESULTADO x1 [sanda] La dirección de la empresa → «Contaba las cajas de verdad», dice, y le da la risa. / +6 moral
+RESULTADO x1 [sanda] La mitad de una casa → Firmas donde te dicen. Nacho no levanta la vista del papel. / +2 moral
+RESULTADO x1 [sanda] Llaman a Esteban Quintanar en pleno entrenamiento → Vuelve a los veinte minutos. «Quería saber si había comido», dice.
+RESULTADO x1 [sanda] No se ha girado → Cuatro horas de quirófano. Pasas las cuatro de pie. / -$110 · -4 moral · +6 fatiga
+RESULTADO x1 [sanda] Seis meses después → Firma él también, con su nombre y el tuyo detrás. Lucas ya es tu hijo. / +1 moral / Mejoras más despacio durante 10 meses.
+RESULTADO x1 [sanda] Te llaman del hospital → Dice que está bien, que no te preocupes. Al colgar, no te lo crees. / -4 moral
+RESULTADO x1 [sanda] Tiene tu nariz → Nacho se sienta en el borde del sofá, como quien no quiere arrugarlo. Quique no sale de la cocina.
+RESULTADO x1 [sanda] Tres horas de vídeo → En la última, para la imagen y no dice nada. Tú lo ves también.
+RESULTADO x1 [sanda] Un cinturón blanco en la lavadora → Del agua al gimnasio con el pelo mojado. Merienda en el coche. / En junio elige la piscina. Os dais la mano, muy serios.
+RESULTADO x1 [sanda] Un coche en la cuneta → Los bomberos tardan once minutos. Los cuentas todos. / -4 moral
+RESULTADO x1 [sanda] Un mensaje de Adrian Prisceahu → Os ponéis al día. Hay cosas que no se habían dicho.
+RESULTADO x1 [sanda] Un tejado con goteras → Mercedes se levanta sin terminar de comer. «Media casa es mía.» / -3 moral
+RESULTADO x1 [sanda] Una cama de más → Lucas llega los viernes y se va los domingos. Los domingos no cena. / Mejoras más despacio durante 6 meses.
+RESULTADO x1 [sanda] Una carta de su abogado → La compra alguien que no ha estado nunca en el pueblo. Os llega la mitad a cada uno, con prisa y mal pagada. / +$3500 · -7 moral
+RESULTADO x1 [sanda] Una libreta con tu nombre → No sabe quién eres, pero te sube la guardia con dos dedos.
+RESULTADO x1 [sanda] Una litera en el salón → Trae un pez y una lista de cosas que no come. / Mejoras más despacio durante 12 meses.
+RESULTADO x1 [sanda] Veinte antiguos alumnos → Se quedan hasta la noche. Se oyen las risas desde la calle.
+RESULTADO x10 [muayThai] OFERTA DE PATROCINIO → Contrato firmado: +$60/mes durante 24 meses
+RESULTADO x10 [muayThai] Tu Familia Viene a Verte → -5 fatiga
+RESULTADO x10 [muayThai] Visita al Hospital → Te mandan una foto suya con la camiseta puesta. Le llega a las rodillas.
+RESULTADO x11 [muayThai] Charla en un Colegio → +1 reputación · +1 carisma · +2 fatiga
+RESULTADO x11 [muayThai] OFERTA DE PATROCINIO → Rechazas a Seguros Aguila. Volverán a llamar otras marcas.
+RESULTADO x12 [muayThai] Clase para los Chavales → -5 fatiga · Fin de semana de sofá. El club lo entiende.
+RESULTADO x15 [muayThai] Charla en un Colegio → Lo entienden.
+RESULTADO x2 [jiujitsu] Una Nutricionista Nueva → -$1100 · -0,8 kg (pesas 74,6 kg) · Un mes comiendo al gramo. La báscula lo nota.
+RESULTADO x2 [muayThai] Alguien llama a las dos de la mañana → «Solo unos días», dice. Lo dice cada semana. / +6 fatiga
+RESULTADO x2 [muayThai] Cinco meses de «unos días» → Lo entiende. Deja las sábanas dobladas y una nota que no lees hasta la noche. / -2 moral · -10 fatiga
+RESULTADO x2 [muayThai] La boda → «Te lo iba a pedir yo.» Firmáis un martes y os casáis el sábado.
+RESULTADO x2 [muayThai] La habitación del fondo → Arregla la persiana, el grifo y una puerta que no estaba rota. / Mejoras más despacio durante 5 meses.
+RESULTADO x2 [muayThai] Llega tarde tres días → Asiente. Al día siguiente llega una hora antes, y no te saluda.
+RESULTADO x2 [muayThai] Novecientos kilómetros → Amanece por el camino. Está sentado en un bordillo, con una mochila de niño. / +14 fatiga
+RESULTADO x2 [muayThai] Te llaman del hospital → Duermes tres noches en una silla. Cuando abre los ojos, estás. / +12 fatiga
+RESULTADO x2 [muayThai] Tu Familia Viene a Verte → Te ven entrenar desde la grada y se van.
+RESULTADO x2 [sanda] El cuaderno de Esteban Quintanar → Se pasa la hora de pie, con los brazos cruzados. A la salida pide un número de teléfono. / Os quedáis en menos tardes, y las elige él.
+RESULTADO x2 [sanda] El teléfono boca abajo → Tienes razón. Y esa noche no te sirve de nada tenerla. / -6 moral
+RESULTADO x2 [sanda] Lo has leído tú también → Grabas once segundos en el coche. «No es verdad». / Ahora más vale que no lo sea.
+RESULTADO x2 [sanda] OFERTA DE PATROCINIO → Rechazas a RumbleGear España. Volverán a llamar otras marcas.
+RESULTADO x2 [sanda] Un mensaje de Esteban Quintanar → No contestas. Esteban Quintanar ve que lo has leído.
+RESULTADO x2 [sanda] Un perro en el felpudo → Tres días de carteles. El felpudo se queda muy grande. / -3 moral
+RESULTADO x2 [sanda] «¿Y tú quién eras?» → Una mujer paciente, tres tardes por semana. Te manda notas de voz. / Cuesta $300 al mes. / -2 moral
+RESULTADO x21 [muayThai] Sesión de Fotos → +$550 · +3 fatiga
+RESULTADO x21 [muayThai] Sesión de Fotos → Buscarán a otro.
+RESULTADO x3 [muayThai] Clase para los Chavales → +2 moral · +1 reputación · +3 fatiga · Veinte chavales imitándote a la vez. Sales con la moral por las nubes.
+RESULTADO x3 [muayThai] Lo has leído tú también → Entrenas como cualquier día. Nadie pregunta, y se nota que nadie pregunta.
+RESULTADO x3 [muayThai] Treinta años y una caja → Le llega una carta de una empresa que te has inventado. Trabajará desde casa, contando cajas. Son $600 al mes.
+RESULTADO x3 [muayThai] Tu Familia Viene a Verte → +6 moral · -5 fatiga
+RESULTADO x3 [muayThai] Visita al Hospital → +6 moral · +232 seguidores · +2 fatiga
+RESULTADO x4 [muayThai] Boda de un Amigo → +3 moral · +4 fatiga · +0,6 kg (pesas 76,8 kg)
+RESULTADO x4 [muayThai] Coche Averiado → -$250 · Te lo devuelven en dos días.
+RESULTADO x4 [muayThai] Conoces a alguien → Empezáis a veros. Te ríes más que antes.
+RESULTADO x4 [muayThai] Iros a vivir juntos → Nueva casa. Por fin un sitio donde descansar de verdad.
+RESULTADO x4 [sanda] Coche Averiado → +8 fatiga · -3 moral · Una hora más de viaje cada día.
+RESULTADO x4 [sanda] Semana de Fisio → -$1100 · -20 fatiga
+RESULTADO x5 [muayThai] Clases Particulares → -6 fatiga · Las tardes libres te sientan bien.
+RESULTADO x5 [muayThai] Semana de Fisio → Te quedas con el dinero.
+RESULTADO x5 [muayThai] Visita al Hospital → +2 moral · Te mandan una foto suya con la camiseta puesta. Le llega a las rodillas.
+RESULTADO x6 [muayThai] Tu Familia Viene a Verte → +1 disciplina · Te ven entrenar desde la grada y se van.
+RESULTADO x6 [muayThai] Un Día con la Cámara → +1 disciplina · Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x6 [muayThai] Un Día con la Cámara → Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x7 [muayThai] Clase para los Chavales → +1 reputación · +3 fatiga · Veinte chavales imitándote a la vez. Sales con la moral por las nubes.
+RESULTADO x7 [muayThai] TURRÓN EN LA MESA → Feliz Navidad · +8 moral · +1,2 kg en la báscula
+RESULTADO x8 [muayThai] Boda de un Amigo → -5 moral · No se lo toma bien.
+RESULTADO x8 [muayThai] TURRÓN EN LA MESA → Agua con gas y mirada al frente · -3 moral · +1 disciplina
+RESULTADO x8 [muayThai] Visita al Hospital → +143 seguidores · +2 fatiga
+RESULTADO x9 [muayThai] Boda de un Amigo → +4 fatiga · +0,6 kg (pesas 77,6 kg)
+RESULTADO x9 [muayThai] Un Día con la Cámara → +210 seguidores · +1 carisma · +3 fatiga
+SUCESO x1 [jiujitsu] Antonio vuelve a casa · Antonio sale del hospital, pero necesitará ayuda unos meses. · [Pagar a alguien que le ayude] [Turnarte con los tuyos] []
+SUCESO x1 [jiujitsu] Carta de Hacienda · Hacienda revisa tu declaración del año pasado y te reclama $300. Tu gestor cree que un recurso tiene opciones. · [Pagar ($300)] [Recurrir] []
+SUCESO x1 [jiujitsu] Compatible · Toni necesita un trasplante de médula. De toda la familia, solo vales tú. / Es un mes sin entrenar. Open Comarcal de Jiu-jitsu: faltan 10 días. · [Donar ya] [Después de la pelea] [Pagar para que busquen a otro]
+SUCESO x1 [jiujitsu] Conoces a alguien · Se llama Cristina. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [jiujitsu] Conoces a alguien · Se llama Elena. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [jiujitsu] Cuatro noches en el sofá · Te duele la espalda y algo más. / Elena pasa por el salón sin encender la luz. · [Contarlo todo desde el principio] [Esperar a que se le pase] []
+SUCESO x1 [jiujitsu] Duerme en un sofá · Os mandan una foto. Le han puesto un jersey. / Cristina la amplía para ver si está contento. · [Ir a verle] [Pedir una foto al mes] []
+SUCESO x1 [jiujitsu] El cuaderno de Damián Belmonte · Damián Belmonte lleva un cuaderno con tus sesiones. Desde que haces jiu-jitsu con kimono hay páginas en blanco. / Te lo enseña sin decir nada. · [Seguir con las dos cosas] [Dejar lo otro una temporada] [Llevarle un día a verlo]
+SUCESO x1 [jiujitsu] El cuarto de arriba · Toni te ha preparado una habitación, con tus medallas del colegio. / La cama se te ha quedado corta. · [Quedarte a dormir] [Llevarte las medallas] []
+SUCESO x1 [jiujitsu] El del fondo · Un torneo pequeño, un sábado por la mañana. Al fondo hay uno que pierde los dos combates y no da un paso atrás en ninguno. / Se llama Mattin Collard, tiene 21 años y ha venido en autobús. · [Dejarle tu número] [Hablar con su entrenador] [Aplaudirle y marcharte]
+SUCESO x1 [jiujitsu] El mismo lado del cuadro · Alexandre Williams Souto entrena contigo cada mañana y también se ha apuntado a Open de Jiu-Jitsu. El sorteo os pone juntos en la primera ronda. / Él necesita la plaza más que tú, y lo sabéis los dos. · [Ir a ganarle] [No presentarte y que pase] []
+SUCESO x1 [jiujitsu] El mismo tipo de sangre · Los análisis de Toni salen limpios. Un periodista se ha enterado y quiere contarlo. · [Que lo cuente] [Que se quede en casa] []
+SUCESO x1 [jiujitsu] El teléfono boca abajo · Elena ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [jiujitsu] Felipe levanta cabeza · Piso nuevo, trabajo nuevo. / «Aquella noche necesitaba hablar, no una cama.» · [Pedirle perdón] [Llevarle una planta] []
+SUCESO x1 [jiujitsu] Gotea en mitad de la sala · Open de Jiu-Jitsu: ahí te colgaste tu primera medalla. Ahora entra agua por el techo y este año no hay torneo. / El conserje, que sigue siendo el mismo, te ha buscado el teléfono. · [Pagar el arreglo ($9000)] [Dar un seminario para recaudar] [Decirle que ahora no puedes]
+SUCESO x1 [jiujitsu] Habitación 214 · Vas a firmar unas fotos y un crío te pregunta si duele que te cosan. A él le cosen mañana. / Llevas en la bolsa la medalla que venías de recoger de una exposición. · [Dejarlo en la mesilla] [Contarle la verdad: sí, duele] [Dejárselo hasta que salga]
+SUCESO x1 [jiujitsu] Iros a vivir juntos · Cristina te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [jiujitsu] Iros a vivir juntos · Elena te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [jiujitsu] La boda · Lleváis tiempo juntos y Cristina quiere casarse. Una boda como Dios manda cuesta unos $4K. / Cristina tenía nueve años cuando sus padres se repartieron hasta los cubiertos. / En gananciales, lo que ganes desde la boda es de los dos. Con separación de bienes, cada uno tiene lo suyo, pero hay que firmarlo antes. · [Casaros en gananciales] [Más adelante] [Pedirle casaros con separación de bienes]
+SUCESO x1 [jiujitsu] La dirección de la empresa · Manuela ha ido a dar las gracias en persona. En esa dirección hay una peluquería. / Te espera en tu portal con la carta en la mano. · [Reconocerlo] [Jurar que será un error] []
+SUCESO x1 [jiujitsu] La foto · Os piden una foto a los dos en la calle. Era para ti, pero Damián Belmonte se ha puesto a tu lado. · [Pasarle el brazo por el hombro] [Decir que tenéis prisa] []
+SUCESO x1 [jiujitsu] La lista del seleccionador · Tu nombre sale en la lista de la selección de jiu-jitsu con kimono. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. · [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+SUCESO x1 [jiujitsu] La mitad de una casa · La familia quiere dejar la casa repartida, para no discutir luego. / Toni vive en ella y no tiene otra. Tu mitad son $8000. · [Renunciar a tu mitad] [Pedir lo que te toca] []
+SUCESO x1 [jiujitsu] La mujer del coche · Te espera a la salida con un bizcocho y el perro. / Felipe quiere grabarlo. Ella no. · [Guardar el teléfono] [Pedirle permiso para contarlo] []
+SUCESO x1 [jiujitsu] La música · Damián Belmonte ha cambiado la lista del gimnasio. Suena algo de hace cuarenta años. · [Dejarla] [Quitarla] []
+SUCESO x1 [jiujitsu] La puerta abierta · Vuelves de entrenar y la luz del pasillo está encendida. / Han ido a por la vitrina. Falta una pieza: Open de Jiu-Jitsu. · [Ofrecer $800 por ella] [Denunciarlo y esperar] [Contarlo en redes]
+SUCESO x1 [jiujitsu] Las cinco de la mañana · Andrés Valcárcel está en tu puerta, con dos cafés y el cronómetro. · [Salir a correr] [Volver a la cama] []
+SUCESO x1 [jiujitsu] Los papeles del divorcio · Cristina no grita. Eso es lo que da miedo. / Tenéis separación de bienes: no se lleva nada tuyo. · [Pedir otra oportunidad] [Firmar] []
+SUCESO x1 [jiujitsu] Nadie se enteró · El asunto se archiva. Toni respira. / El dueño del coche, un hombre mayor, va ahora en autobús. · [Que Toni le pague el arreglo] [No volver a hablar de ello] []
+SUCESO x1 [jiujitsu] Novecientos kilómetros · Las tres de la mañana. Felipe llama desde una gasolinera, a novecientos kilómetros. Llevaba dos meses sin contestar a nadie. / «Ven a por mí.» / Open de Jiu-Jitsu: faltan 28 días. · [Coger las llaves] [Mandarle un billete] [Avisar a su familia]
+SUCESO x1 [jiujitsu] OFERTA DE PATROCINIO · Inmobiliaria TuCasa /  / Tu mánager te avisa: 'Inmobiliaria TuCasa ha hecho una oferta formal. +$70/mes.' /  / Agencia local que patrocina deportistas del barrio. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$70/mes)] [DECLINAR] []
+SUCESO x1 [jiujitsu] OFERTA DE PATROCINIO · Inmobiliaria TuCasa /  / Un representante de Inmobiliaria TuCasa te espera en el hotel del evento. +$50/mes. /  / Agencia local que patrocina deportistas del barrio. /  / Letra pequeña: / Prima de $50 si acabas antes del límite. / 2 publicaciones al mes en tus redes. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [jiujitsu] OFERTA DE PATROCINIO · IronBody Nutrition /  / 'IronBody Nutrition te ha seguido durante tus últimos combates. Queremos hablar. +$50/mes.' /  / Empresa de nutrición deportiva regional con buena imagen. /  / Letra pequeña: / Prima de $50 por cada victoria. / 3 publicaciones al mes en tus redes. /  / No te quedan huecos: firmar rescinde tu contrato con Restaurante Brasa Negra ($50/mes). · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [jiujitsu] OFERTA DE PATROCINIO · IronBody Nutrition /  / Su agente de marketing te llama directamente. 'IronBody Nutrition quiere tu cara en su campaña. +$50/mes.' /  / Empresa de nutrición deportiva regional con buena imagen. /  / Letra pequeña: / Prima de $50 por cada victoria. / 4 publicaciones al mes en tus redes. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [jiujitsu] OFERTA DE PATROCINIO · IronBody Nutrition /  / Un representante de IronBody Nutrition te espera en el hotel del evento. +$50/mes. /  / Empresa de nutrición deportiva regional con buena imagen. /  / Letra pequeña: / Prima de $50 por cada victoria. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [jiujitsu] OFERTA DE PATROCINIO · Padel Indoor Center /  / Un representante de Padel Indoor Center te espera en el hotel del evento. +$60/mes. /  / Club deportivo que quiere asociarse a un deporte mas duro. · [FIRMAR (+$60/mes)] [DECLINAR] []
+SUCESO x1 [jiujitsu] OFERTA DE PATROCINIO · Restaurante Brasa Negra /  / Su agente de marketing te llama directamente. 'Restaurante Brasa Negra quiere tu cara en su campaña. +$50/mes.' /  / Asador que te alimenta y te paga. Buen trato. /  / Letra pequeña: / Prima de $50 por cada victoria. / 4 publicaciones al mes en tus redes. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [jiujitsu] OFERTA DE PATROCINIO · Restaurante Brasa Negra /  / Un representante de Restaurante Brasa Negra te espera en el hotel del evento. +$50/mes. /  / Asador que te alimenta y te paga. Buen trato. /  / Letra pequeña: / Prima de $50 si acabas antes del límite. / 4 publicaciones al mes en tus redes. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [jiujitsu] OFERTA DE PATROCINIO · RumbleGear España /  / Un representante de RumbleGear España te espera en el hotel del evento. +$60/mes. /  / Ropa técnica de calidad media. Muy seguidos en redes. · [FIRMAR (+$60/mes)] [DECLINAR] []
+SUCESO x1 [jiujitsu] OFERTA DE PATROCINIO · Seguros Aguila /  / 'Seguros Aguila te ha seguido durante tus últimos combates. Queremos hablar. +$70/mes.' /  / Correduria de seguros local. Aburrido pero paga puntual. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$70/mes)] [DECLINAR] []
+SUCESO x1 [jiujitsu] OFERTA DE PATROCINIO · Seguros Aguila /  / Su agente de marketing te llama directamente. 'Seguros Aguila quiere tu cara en su campaña. +$50/mes.' /  / Correduria de seguros local. Aburrido pero paga puntual. /  / Letra pequeña: / Prima de $50 si acabas antes del límite. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [jiujitsu] OFERTA DE PATROCINIO · Seguros Aguila /  / Tu mánager te avisa: 'Seguros Aguila ha hecho una oferta formal. +$50/mes.' /  / Correduria de seguros local. Aburrido pero paga puntual. /  / Letra pequeña: / Prima de $50 si acabas antes del límite. / 2 publicaciones al mes en tus redes. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [jiujitsu] Once cartas sin abrir · Antonio saca una caja de zapatos de encima del armario. Hay once cartas, una por cumpleaños. / No abrió ninguna. · [Llevárselas a él] [Dejar la caja donde estaba] []
+SUCESO x1 [jiujitsu] Otro escudo en el pecho · Una academia grande te paga $500 al mes si compites con su escudo. El que llevas te lo cosió tu maestro a mano, el primer año. / Se ve desde aquí que está torcido. · [Coserte el nuevo] [Seguir con el torcido] [Llevar los dos]
+SUCESO x1 [jiujitsu] Sin noticias de Damián Belmonte · Han pasado unas semanas desde que dejaste en visto a Damián Belmonte y no ha vuelto a escribir. · [Escribirle ahora] [Dejarlo estar] []
+SUCESO x1 [jiujitsu] Su primera maleta · Un gimnasio grande quiere a Mattin Collard. Buenos compañeros, buena comida, un fisio. / Te lo cuenta mirando al suelo, con la bolsa del autobús al hombro. · [Decirle que se vaya] [Pedirle que se quede] [Ir con él la primera semana]
+SUCESO x1 [jiujitsu] Te invita a su casa · Andrés Valcárcel quiere que cenes con los suyos el domingo. No invita a nadie. · [Ir] [Decir que tienes que descansar] []
+SUCESO x1 [jiujitsu] Te llaman del hospital · Antonio, tu padre, lleva desde anoche en el hospital. / Los médicos no prometen nada. / Open de Jiu-Jitsu: faltan 24 días. · [Dejarlo todo e ir] [Llamar cada noche] []
+SUCESO x1 [jiujitsu] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Antonio, tu padre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Antonio] [Decirle que se equivoca]
+SUCESO x1 [jiujitsu] Treinta años y una caja · Han cerrado donde trabajaba Manuela, tu madre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [jiujitsu] Un asiento vacío · La compañía te devuelve el billete. Felipe no subió al autobús. / El teléfono está apagado. · [Ir a buscarle] [Esperar a que llame] []
+SUCESO x1 [jiujitsu] Un cajón lleno de cartas · Buscas un bolígrafo en casa de Manuela y encuentras un año de cartas del banco. / Debe $5400. No se lo ha dicho a nadie. · [Hacerte cargo de la deuda] [Decirle que venda la casa] []
+SUCESO x1 [jiujitsu] Un coche en la cuneta · Vas con Felipe y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [jiujitsu] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Cristina ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [jiujitsu] Una libreta con tu nombre · Quien cuida a Emilio te da una libreta. / En cada hoja, tu nombre y algo que hacías mal de joven. · [Leerla entera] [Ir a verle hoy mismo] []
+SUCESO x1 [jiujitsu] Ya no pregunta a qué hora vuelves · Cristina ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». / Open de Jiu-Jitsu: faltan 34 días. · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [jiujitsu] «Di que estaba contigo» · Toni, tu hermano, dio un golpe a un coche aparcado y se fue sin dejar una nota. / El dueño tiene un testigo. Toni se juega el trabajo y te pide que digas que esa noche estabais juntos. · [Decir que estabais juntos] [No mentir por nadie] []
+SUCESO x1 [jiujitsu] «¿Y tú quién eras?» · Emilio te ha explicado lo mismo tres veces en diez minutos. / A la cuarta te ha preguntado tu nombre. · [Ir a verle todas las semanas] [Pagar a alguien que le cuide] []
+SUCESO x1 [muayThai] A las seis, en la puerta · El perro no perdona un día. Ni la lluvia ni los domingos. / Raquel se tapa la cabeza con la almohada. · [Salir a correr con él] [Hacer turnos] []
+SUCESO x1 [muayThai] Cinco meses de «unos días» · Manuel ronca, canta y se acaba el café. / Has dormido mal toda la semana. · [Decirle que ya es hora] [Un mes más] []
+SUCESO x1 [muayThai] Conoces a alguien · Se llama Andrea. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [muayThai] Conoces a alguien · Se llama Raquel. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [muayThai] Duerme en el coche · Lo descubres por casualidad: la noche de antes, Curro Sepúlveda ha dormido en el coche para no pagar hotel. · [Pagarle el hotel] [Hacer como que no lo has visto] []
+SUCESO x1 [muayThai] El cuaderno de Curro Sepúlveda · Curro Sepúlveda lleva un cuaderno con tus sesiones. Desde que haces muay thai hay páginas en blanco. / Te lo enseña sin decir nada. · [Seguir con las dos cosas] [Dejar lo otro una temporada] [Llevarle un día a verlo]
+SUCESO x1 [muayThai] El ojo morado · Se te escapa un codo y le das a Curro Sepúlveda en la cara. Se sienta en el suelo. · [Ir a por hielo] [Decir que fue sin querer] []
+SUCESO x1 [muayThai] El trabajo de su vida · A Raquel le han dado el puesto que lleva años buscando. Está a cuatro horas de aquí. / Tiene que contestar el viernes. · [Mudaros] [Pedirle que diga que no] []
+SUCESO x1 [muayThai] Hoy no se entrena · Curro Sepúlveda echa el cierre a mediodía. «Nos vamos al mar.» · [Ir con todos] [Quedarte a entrenar] []
+SUCESO x1 [muayThai] Iros a vivir juntos · Raquel te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [muayThai] La boda · Lleváis tiempo juntos y Raquel quiere casarse. Una boda como Dios manda cuesta unos $4K. / Raquel tenía nueve años cuando sus padres se repartieron hasta los cubiertos. / En gananciales, lo que ganes desde la boda es de los dos. Con separación de bienes, cada uno tiene lo suyo, pero hay que firmarlo antes. · [Casaros en gananciales] [Más adelante] [Pedirle casaros con separación de bienes]
+SUCESO x1 [muayThai] La dirección de la empresa · Lola ha ido a dar las gracias en persona. En esa dirección hay una peluquería. / Te espera en tu portal con la carta en la mano. · [Reconocerlo] [Jurar que será un error] []
+SUCESO x1 [muayThai] La foto, en portada · Alguien ha publicado la foto vieja al lado de una tuya. La nariz es la misma. / Él no ha dicho una palabra. A Vicente le tiemblan las manos. · [Ir a buscarle] [Decir que es un montaje] []
+SUCESO x1 [muayThai] La habitación del fondo · Manuel lleva un mes en tu casa. Hoy se ha afeitado y ha hecho la cena. / Pregunta si puede quedarse hasta el verano. · [Hasta el verano] [Buscarle un piso] []
+SUCESO x1 [muayThai] Lo que dejó pasar · Le dieron el puesto a otra persona, y Raquel la conoce. / No te lo echa en cara. Lo cuenta mirando el plato. · [Ayudarle a montar lo suyo aquí] [Darle las gracias por quedarse] []
+SUCESO x1 [muayThai] Lola vuelve a casa · Lola sale del hospital, pero necesitará ayuda unos meses. · [Pagar a alguien que le ayude] [Turnarte con los tuyos] []
+SUCESO x1 [muayThai] Manuel se ha quedado sin trabajo · Era lo que temía. No te llama para contártelo. / Te enteras por la familia de otro. · [Buscarle algo] [Respetar su silencio] []
+SUCESO x1 [muayThai] Novecientos kilómetros · Las tres de la mañana. Manuel llama desde una gasolinera, a novecientos kilómetros. Llevaba dos meses sin contestar a nadie. / «Ven a por mí.» · [Coger las llaves] [Mandarle un billete] [Avisar a su familia]
+SUCESO x1 [muayThai] OFERTA DE PATROCINIO · Combat Energy /  / Mensaje directo: 'Combat Energy te ha enviado una propuesta de patrocinio. +$60/mes.' /  / Bebida energética regional con imagen agresiva y base de fans joven. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$60/mes)] [DECLINAR] []
+SUCESO x1 [muayThai] OFERTA DE PATROCINIO · Lucha Motors /  / 'Lucha Motors te ha seguido durante tus últimos combates. Queremos hablar. +$50/mes.' /  / Concesionario que patrocina luchadores para darse a conocer. /  / Letra pequeña: / Prima de $50 por cada victoria. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [muayThai] Te llaman del hospital · Lola, tu madre, lleva desde anoche en el hospital. / Los médicos no prometen nada. · [Dejarlo todo e ir] [Llamar cada noche] []
+SUCESO x1 [muayThai] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Vicente, tu padre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Vicente] [Decirle que se equivoca]
+SUCESO x1 [muayThai] Treinta años y una caja · Han cerrado donde trabajaba Lola, tu madre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [muayThai] Un jueves bueno · Hoy Domingo se acuerda de todo. / Te corrige el pie de atrás, como hace quince años. Y tiene razón. · [Trabajarlo hasta que salga] [Grabarle mientras habla] []
+SUCESO x1 [muayThai] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Raquel ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [muayThai] Una gala benéfica · Una fundación de tu ciudad organiza una exhibición para el hospital infantil y cuenta con ti: tres asaltos de guantes grandes, sin récord, con los chavales en primera fila. · [Participar] [Esta vez no] []
+SUCESO x1 [muayThai] Vais a ser padres · Raquel te lo dice con una sonrisa que no le cabe en la cara: en ocho meses, uno más en casa. · [La mejor noticia] [Asustarse un poco] []
+SUCESO x1 [muayThai] «Di que estaba contigo» · Manuel, tu amigo de siempre, dio un golpe a un coche aparcado y se fue sin dejar una nota. / El dueño tiene un testigo. Manuel se juega el trabajo y te pide que digas que esa noche estabais juntos. · [Decir que estabais juntos] [No mentir por nadie] []
+SUCESO x1 [muayThai] «¿Y tú quién eras?» · Domingo te ha explicado lo mismo tres veces en diez minutos. / A la cuarta te ha preguntado tu nombre. · [Ir a verle todas las semanas] [Pagar a alguien que le cuide] []
+SUCESO x1 [sanda] Adrian Prisceahu te llama · Adrian Prisceahu te conoce de cuando empezabais. Se ofrece a pasar unos días contigo en el gimnasio, sin cobrar. · [Aceptar] [Agradecérselo y seguir a lo tuyo] []
+SUCESO x1 [sanda] Alguien grabó tu coche · Se te ve de pie en el arcén, con el teléfono en la oreja. / La mujer se salvó. Eso casi nadie lo cuenta. · [Explicar lo que hiciste y por qué] [Esperar a que pase] []
+SUCESO x1 [sanda] Cinco meses de «unos días» · Carla cuenta los días en voz alta. Felipe hace como que no lo oye. / Has dormido mal toda la semana. · [Decirle que ya es hora] [Un mes más] []
+SUCESO x1 [sanda] Compatible · Mercedes necesita un trasplante de médula. De toda la familia, solo vales tú. / Es un mes sin entrenar. · [Donar ya] [Pedir unos meses] [Pagar para que busquen a otro]
+SUCESO x1 [sanda] Conoces a alguien · Se llama Carla. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [sanda] Cuatro noches en el sofá · Te duele la espalda y algo más. / Carla pasa por el salón sin encender la luz. · [Contarlo todo desde el principio] [Esperar a que se le pase] []
+SUCESO x1 [sanda] Duerme en un sofá · Os mandan una foto. Le han puesto un jersey. / Amparo la amplía para ver si está contento. · [Ir a verle] [Pedir una foto al mes] []
+SUCESO x1 [sanda] El aparato, en un cajón · No ha funcionado. Lucas lo ha guardado con los calcetines. / «Me gustaba más antes», dice, demasiado alto. · [Intentarlo otra vez] [Aprender tú sus manos] []
+SUCESO x1 [sanda] El cuaderno de Esteban Quintanar · Esteban Quintanar lleva un cuaderno con tus sesiones. Desde que haces sanda hay páginas en blanco. / Te lo enseña sin decir nada. · [Seguir con las dos cosas] [Dejar lo otro una temporada] [Llevarle un día a verlo]
+SUCESO x1 [sanda] El domingo pide algo · Nacho lleva meses viniendo los domingos. Hoy no ha tocado el plato. / «Necesito trabajo. De lo que sea.» · [Que lleve tus cosas] [No mezclar las cosas] [Presentarle a alguien que contrata]
+SUCESO x1 [sanda] El mismo tipo de sangre · Los análisis de Mercedes salen limpios. Un periodista se ha enterado y quiere contarlo. · [Que lo cuente] [Que se quede en casa] []
+SUCESO x1 [sanda] El pez se queda · Nacho ha vuelto a por él. El crío ha crecido cuatro dedos y ya no pide permiso para abrir la nevera. / No quiere soltar la litera. · [Que venga los veranos] [Despedirte en el portal] []
+SUCESO x1 [sanda] El teléfono boca abajo · Carla ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [sanda] Esteban Quintanar habla de ti · Esteban Quintanar cuenta en un programa cómo acabasteis. No sales bien parado. · [Contestarle en público] [Llamarle y cerrarlo en privado] []
+SUCESO x1 [sanda] Esteban Quintanar quiere volver · Hace 3 años que se fue. Aparece en la puerta del gimnasio con la misma bolsa de deporte. / «Me equivoqué. O no. Pero quiero volver.» / Para que entre, Ramón Ordóñez tiene que salir. · [Abrirle la puerta] [Seguir con Ramón Ordóñez] []
+SUCESO x1 [sanda] Ha salido adelante sin ti · Quique ya está en casa. / Cuando llamas, se pone otra persona. Dice que está descansando. · [Presentarte con la maleta] [Mandar dinero] []
+SUCESO x1 [sanda] La boda · Lleváis tiempo juntos y Carla quiere casarse. Una boda como Dios manda cuesta unos $4K. / Carla ya ha pensado hasta la canción. / En gananciales, lo que ganes desde la boda es de los dos. Con separación de bienes, cada uno tiene lo suyo, pero hay que firmarlo antes. · [Casaros en gananciales] [Más adelante] [Pedirle casaros con separación de bienes]
+SUCESO x1 [sanda] La dirección de la empresa · Amparo ha ido a dar las gracias en persona. En esa dirección hay una peluquería. / Te espera en tu portal con la carta en la mano. · [Reconocerlo] [Jurar que será un error] []
+SUCESO x1 [sanda] La habitación del fondo · Felipe lleva un mes en tu casa. Hoy se ha afeitado y ha hecho la cena. / Pregunta si puede quedarse hasta el verano. · [Hasta el verano] [Buscarle un piso] []
+SUCESO x1 [sanda] La mitad de una casa · La familia quiere dejar la casa repartida, para no discutir luego. / Nacho vive en ella y no tiene otra. Tu mitad son $8000. · [Renunciar a tu mitad] [Pedir lo que te toca] []
+SUCESO x1 [sanda] Llaman a Esteban Quintanar en pleno entrenamiento · Es su madre. Es la cuarta vez hoy. · [Parar hasta que vuelva] [Seguir sin esperar] []
+SUCESO x1 [sanda] Lo has leído tú también · «Juan Prueba se va a ONI. Está hecho.» / Un foro. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 [sanda] No se ha girado · Se te cae una bandeja a dos metros de Lucas. No se gira. / El médico lo confirma: no oye casi nada, y no sabe desde cuándo. · [Operarle] [Aprender todos a hablar con las manos] [Pedir otra opinión]
+SUCESO x1 [sanda] Novecientos kilómetros · Las tres de la mañana. Felipe llama desde una gasolinera, a novecientos kilómetros. Llevaba dos meses sin contestar a nadie. / «Ven a por mí.» · [Coger las llaves] [Mandarle un billete] [Avisar a su familia]
+SUCESO x1 [sanda] OFERTA DE PATROCINIO · Combat Energy /  / 'Combat Energy te ha seguido durante tus últimos combates. Queremos hablar. +$60/mes.' /  / Bebida energética regional con imagen agresiva y base de fans joven. · [FIRMAR (+$60/mes)] [DECLINAR] []
+SUCESO x1 [sanda] OFERTA DE PATROCINIO · Lucha Motors /  / Un representante de Lucha Motors te espera en el hotel del evento. +$50/mes. /  / Concesionario que patrocina luchadores para darse a conocer. /  / Letra pequeña: / Prima de $50 si acabas antes del límite. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [sanda] OFERTA DE PATROCINIO · RumbleGear España /  / Su agente de marketing te llama directamente. 'RumbleGear España quiere tu cara en su campaña. +$50/mes.' /  / Ropa técnica de calidad media. Muy seguidos en redes. /  / Letra pequeña: / Prima de $50 por cada victoria. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [sanda] OFERTA DE PATROCINIO · Seguros Aguila /  / Su agente de marketing te llama directamente. 'Seguros Aguila quiere tu cara en su campaña. +$50/mes.' /  / Correduria de seguros local. Aburrido pero paga puntual. /  / Letra pequeña: / Prima de $50 por cada victoria. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x1 [sanda] Seis meses después · Han llamado: Lucas se va el viernes a otra casa. O se queda para siempre, si firmáis. / Hace dos días que no deshace la cama. · [Firmar] [Despedirle bien] []
+SUCESO x1 [sanda] Te llaman del hospital · Quique, tu padre, lleva desde anoche en el hospital. / Los médicos no prometen nada. · [Dejarlo todo e ir] [Llamar cada noche] []
+SUCESO x1 [sanda] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Quique, tu padre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Quique] [Decirle que se equivoca]
+SUCESO x1 [sanda] Treinta años y una caja · Han cerrado donde trabajaba Amparo, tu madre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [sanda] Tres horas de vídeo · Esteban Quintanar quiere que veas todas tus derrotas seguidas. Todas. · [Verlas a su lado] [Decirle que otro día] []
+SUCESO x1 [sanda] Un cinturón blanco en la lavadora · Lucas se ha apuntado a natación sin decírtelo. El traje que le compraste sigue doblado. / «Es que lo tuyo lo haces tú». · [Llevarle a la piscina] [Pedirle que pruebe un año lo tuyo] [Las dos cosas, y que elija al acabar]
+SUCESO x1 [sanda] Un coche en la cuneta · Vas con Nacho y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [sanda] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Amparo ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [sanda] Un tejado con goteras · Vuestro abuelo os ha dejado la casa del pueblo, a medias. / Mercedes quiere venderla ya. Tú aprendiste a andar en ese corral. · [Venderla] [Decir que no se vende] []
+SUCESO x1 [sanda] Una cama de más · Carla ha ido a una charla sobre niños de acogida. Vuelve con un papel y un nombre: Lucas, nueve años, seis meses en vuestra casa. / No te lo pide. Lo deja en la nevera. · [Pintar la habitación] [Quitar el papel de la nevera] [Probar los fines de semana]
+SUCESO x1 [sanda] Una carta de su abogado · Mercedes no ha llamado. Ha llamado su abogado: o pagas su mitad o la vende un juez. · [Pagarle lo que pide] [Que la venda el juez] []
+SUCESO x1 [sanda] Una libreta con tu nombre · Quien cuida a Santiago te da una libreta. / En cada hoja, tu nombre y algo que hacías mal de joven. · [Leerla entera] [Ir a verle hoy mismo] []
+SUCESO x1 [sanda] Una litera en el salón · Nacho se va un año a trabajar fuera. Tiene un hijo de nueve años y nadie con quien dejarlo. / «Solo me fío de ti.» · [Que se venga contigo] [Decirle que no puedes] [Pagarle un internado]
+SUCESO x1 [sanda] Veinte antiguos alumnos · Entran en el gimnasio y llaman «profe» a Ramón Ordóñez. · [Entrenar con ellos] [Dejarles a solas] []
+SUCESO x1 [sanda] «¿Y tú quién eras?» · Santiago te ha explicado lo mismo tres veces en diez minutos. / A la cuarta te ha preguntado tu nombre. · [Ir a verle todas las semanas] [Pagar a alguien que le cuide] []
+SUCESO x1 ¡jaula! ¡JAULA! [jiujitsu] Dos maletas · Quien te enseña jiu-jitsu con kimono te lo dice en el aparcamiento: «Con lo que traes de casa, en dos años estás arriba. Pero de lleno». / De lleno quiere decir sin la jaula. · [Dedicarte del todo] [Quedarte donde estás] [Media semana, y ya se verá]
+SUCESO x1 ¡lona! [jiujitsu] Una sábana y un bote de pintura · Son 36, y llevan viniendo desde que no había que hacer cola. Quieren un nombre y no se ponen de acuerdo. / Te pasan el bote. · [Con mi apellido] [Con el nombre del barrio] [Por la lona donde empecé]
+SUCESO x10 [muayThai] TURRÓN EN LA MESA · Nochebuena en casa. Hay turrón duro, blando y del de chocolate con arroz inflado, y toda la familia mirando a ver qué haces. · [Una tableta, que es Navidad] [Ni lo pruebo] []
+SUCESO x2 [jiujitsu] Cristina casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Cristina te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x2 [muayThai] Alguien en la puerta · Tiene quince años, quiere entrenar y no puede pagar. Curro Sepúlveda te mira. · [Pagarle el primer mes] [Decir que no es cosa tuya] []
+SUCESO x2 [muayThai] Llega tarde tres días · Curro Sepúlveda nunca llega tarde. Hoy ha sido el tercer día. · [Preguntarle si está bien] [Decirle que no puede ser] []
+SUCESO x2 [muayThai] OFERTA DE PATROCINIO · Inmobiliaria TuCasa /  / Mensaje directo: 'Inmobiliaria TuCasa te ha enviado una propuesta de patrocinio. +$50/mes.' /  / Agencia local que patrocina deportistas del barrio. /  / Letra pequeña: / Prima de $50 por cada victoria. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x2 [muayThai] OFERTA DE PATROCINIO · Seguros Aguila /  / Mensaje directo: 'Seguros Aguila te ha enviado una propuesta de patrocinio. +$70/mes.' /  / Correduria de seguros local. Aburrido pero paga puntual. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$70/mes)] [DECLINAR] []
+SUCESO x2 [sanda] Iros a vivir juntos · Carla te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x2 [sanda] Lo has leído tú también · «Juan Prueba entrena a escondidas en Tiger Camp Phuket.» / Un vídeo que ya no está. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x2 [sanda] OFERTA DE PATROCINIO · Restaurante Brasa Negra /  / 'Restaurante Brasa Negra te ha seguido durante tus últimos combates. Queremos hablar. +$50/mes.' /  / Asador que te alimenta y te paga. Buen trato. /  / Letra pequeña: / Prima de $50 por cada victoria. · [FIRMAR (+$50/mes)] [DECLINAR] []
+SUCESO x2 ¡MMA! ¡JAULA! [muayThai] Lo has leído tú también · «Juan Prueba entrena a escondidas en Desert Mind MMA.» / Una cuenta sin foto. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x20 [muayThai] Clases Particulares · Un empresario quiere clases de defensa personal dos tardes por semana este mes. Paga $400. · [Dar las clases (+$400)] [Descansar esas tardes] []
+SUCESO x21 [muayThai] Boda de un Amigo · Se casa uno de tus mejores amigos. Banquete, barra libre y hasta las tantas. · [Ir a la boda] [Excusarte] []
+SUCESO x22 [muayThai] Clase para los Chavales · El club del barrio te pide que des una clase a los niños el sábado. Ni un euro, pero media escuela te tiene de fondo de pantalla. · [Dar la clase] [Necesito descansar] []
+SUCESO x22 [muayThai] Tu Familia Viene a Verte · Tu familia se planta en el gimnasio para verte entrenar y llevarte a comer. · [Pasar el día con ellos] [Entrenar igual] []
+SUCESO x22 [muayThai] Un Día con la Cámara · La televisión local quiere seguirte un día entero para un reportaje: entrenamiento, comida y casa. Da visibilidad, pero es un día perdido para el gimnasio. · [Que graben] [Prefiero entrenar] []
+SUCESO x26 [muayThai] Charla en un Colegio · El colegio de tu barrio te pide una charla sobre deporte y disciplina. · [Dar la charla] [No tengo tiempo] []
+SUCESO x26 [muayThai] Visita al Hospital · Un niño ingresado en el hospital de tu ciudad es fan tuyo, y su familia pregunta si podrías ir a verle. · [Ir a verle] [Mandarle una camiseta firmada] []
+SUCESO x27 [muayThai] Sesión de Fotos · Una tienda de deportes de tu ciudad quiere fotos tuyas para su escaparate y sus redes. Paga $550 por una mañana. · [Hacer las fotos (+$550)] [No me interesa] []
+SUCESO x3 [muayThai] Alguien llama a las dos de la mañana · Es Manuel, con una maleta y los ojos hinchados. / Le han dejado. No tiene adónde ir. · [Preparar el sofá] [Pagarle un hotel] []
+SUCESO x3 [sanda] Un mensaje de Adrian Prisceahu · Hace 2 años que dejasteis de trabajar juntos. Hoy Adrian Prisceahu te escribe: está en tu ciudad y quiere verte. · [Quedar a tomar algo] [Dejarlo en visto] []
+SUCESO x4 [sanda] Una Nutricionista Nueva · Una nutricionista que trabaja con peleadores te ofrece un plan de un mes: comidas pesadas, sin azúcar y a horas fijas. $150. · [Contratar el plan] [Sigo como voy] []
+SUCESO x5 [jiujitsu] TURRÓN EN LA MESA · Nochebuena en casa. Hay turrón duro, blando y del de chocolate con arroz inflado, y toda la familia mirando a ver qué haces. Tú estás a dieta. · [Un trocito, que es Navidad] [Ni lo pruebo] []
+SUCESO x7 [muayThai] Semana de Fisio · Vas cargado. El fisio del gimnasio te ofrece una semana de masajes y recuperación por $300. · [Pagarla ($300)] [Aguantar] []
+SUCESO x8 [muayThai] Coche Averiado · El coche se para camino del gimnasio. El taller pide $250. · [Arreglarlo ($250)] [Ir en autobús un tiempo] []

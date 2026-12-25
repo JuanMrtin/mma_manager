@@ -1,0 +1,771 @@
+[universitaria/pestaña 0] LUCHA
+[universitaria/pestaña 0] Día #, Mes # / #
+[universitaria/pestaña 0] -$#
+[universitaria/pestaña 0] JUAN PRUEBA
+[universitaria/pestaña 0] Lucha universitaria  ·  #,# kg
+[universitaria/pestaña 0] #-#
+[universitaria/pestaña 0] FATIGA
+[universitaria/pestaña 0] #%
+[universitaria/pestaña 0] MORAL
+[universitaria/pestaña 0] #
+[universitaria/pestaña 0] TORNEO DE CONFERENCIA
+[universitaria/pestaña 0] PREPELEA
+[universitaria/pestaña 0] JUAN
+[universitaria/pestaña 0] PRUEBA
+[universitaria/pestaña 0] ESP  #-#-#
+[universitaria/pestaña 0] SORTEO
+[universitaria/pestaña 0] Sin rival aún
+[universitaria/pestaña 0] Faltan # meses y # días  ·  Día #, Mes # / #
+[universitaria/pestaña 0] Lucha universitaria, #,# kg
+[universitaria/pestaña 0] El último oro, Hunter Garvon.
+[universitaria/pestaña 0] CAMPAMENTO PARA LA PELEA
+[universitaria/pestaña 0] Derribos + Control Suelo
+[universitaria/pestaña 0] El torneo
+[universitaria/pestaña 0] llegarías a punto (#%)
+[universitaria/pestaña 0] AVANZAR # DÍAS
+[universitaria/pestaña 0] JUGAR LA SESIÓN
+[universitaria/pestaña 0] SALTAR AL DÍA
+[universitaria/pestaña 0] DESCANSAR
+[universitaria/pestaña 0] Objetivos de # · #/#
+[universitaria/pestaña 0] Gana # combates
+[universitaria/pestaña 0] #/#
+[universitaria/pestaña 0] INICIO
+[universitaria/pestaña 0] PELEADOR
+[universitaria/pestaña 0] GIMNASIO
+[universitaria/pestaña 0] RANKING
+[universitaria/pestaña 1] Lucha universitaria
+[universitaria/pestaña 1] #,# kg
+[universitaria/pestaña 1] España
+[universitaria/pestaña 1] # años
+[universitaria/pestaña 1] # cm
+[universitaria/pestaña 1] Alcance # cm
+[universitaria/pestaña 1] Diestro
+[universitaria/pestaña 1] # de diciembre
+[universitaria/pestaña 1] DERRIBOS
+[universitaria/pestaña 1] CONTROL SUELO
+[universitaria/pestaña 1] SPRAWL
+[universitaria/pestaña 1] CARDIO
+[universitaria/pestaña 1] Cabeza: Tranquilo
+[universitaria/pestaña 1] Sin nada en la cabeza que le frene.
+[universitaria/pestaña 1] Te conocen los tuyos
+[universitaria/pestaña 1] Hay cosas que no se enseñan. Tú ya las traías.
+[universitaria/pestaña 1] VICTORIAS
+[universitaria/pestaña 1] DERROTAS
+[universitaria/pestaña 1] EMPATES
+[universitaria/pestaña 1] TÉCNICA
+[universitaria/pestaña 1] TÍTULOS
+[universitaria/pestaña 1] LA VITRINA
+[universitaria/pestaña 1] TU VIDA
+[universitaria/pestaña 1] Sin pareja. Toda tu vida es competir.
+[universitaria/pestaña 1] HISTORIAL
+[universitaria/pestaña 1] Ty Watteros
+[universitaria/pestaña 1] Torneo de Conferencia  ·  #/#
+[universitaria/pestaña 1] la espalda pegada al tapiz
+[universitaria/pestaña 1] Cuartos
+[universitaria/pestaña 1] Bryce Hepnera
+[universitaria/pestaña 1] Liga de Facultades  ·  #/#
+¡JAULA! [universitaria/pestaña 1] CAMBIAR DE DEPORTE O IR A LA JAULA
+[universitaria/pestaña 1] Lucha universitaria #-#
+[universitaria/pestaña 1] MEDIA
+[universitaria/pestaña 1] CENTRO DE DESARROLLO
+[universitaria/pestaña 1] Atributos, evolución y potencial
+[universitaria/pestaña 2] Quedan # días para el torneo
+[universitaria/pestaña 2] CAMPAMENTO
+[universitaria/pestaña 2] Entrenar
+[universitaria/pestaña 2] Sparring
+[universitaria/pestaña 2] Descansar
+[universitaria/pestaña 2] LUCHA UNIVERSITARIA
+[universitaria/pestaña 2] Uno más
+[universitaria/pestaña 2] Lo que más cuenta aquí: derribos, control suelo, sprawl. Va marcado abajo.
+[universitaria/pestaña 2] QUIÉN TE ENSEÑA
+[universitaria/pestaña 2] Con lo que hay en tu gimnasio
+[universitaria/pestaña 2] Gratis
+[universitaria/pestaña 2] QUÉ ENTRENAR
+[universitaria/pestaña 2] GRAPPLING — LUCHA
+[universitaria/pestaña 2] Derribos
+[universitaria/pestaña 2] NACIONAL
+[universitaria/pestaña 2] $#
+¡Clinch! [universitaria/pestaña 2] Clinch
+[universitaria/pestaña 2] AMATEUR
+[universitaria/pestaña 2] Control Suelo
+[universitaria/pestaña 2] DEFENSA — DERRIBO
+[universitaria/pestaña 2] Sprawl
+[universitaria/pestaña 2] REGIONAL
+¡Clinch! [universitaria/pestaña 2] Def. Clinch
+[universitaria/pestaña 2] NOVATO
+[universitaria/pestaña 2] EQUIPO
+[universitaria/pestaña 2] Gimnasio Local (Tu Barrio)
+[universitaria/pestaña 2] Lo básico para empezar. Sacos viejos, hierros oxidados y muchas ganas.
+[universitaria/pestaña 2] $#/mes
+[universitaria/pestaña 2] LOS GIMNASIOS DEL MUNDO
+[universitaria/pestaña 2] El tuyo: estable
+[universitaria/pestaña 2] Tus compañeros
+[universitaria/pestaña 2] Gia Podoshvili
+[universitaria/pestaña 2] Deja las cosas a medias · Quiere pelear fuera
+[universitaria/pestaña 2] #-#-#  ·  AFL
+[universitaria/pestaña 2] Jesus Ela Mba
+[universitaria/pestaña 2] Da lo que no tiene · Quiere un cinturón
+[universitaria/pestaña 2] #-#-#  ·  AFL  ·  ##
+[universitaria/pestaña 2] Alexandre Williams Souto
+[universitaria/pestaña 2] El dinero le da igual · Quiere que se hable de él
+[universitaria/pestaña 2] Son tus sparrings gratis en el campamento. Si te ofrecen pelear con uno, puedes decir que no sin castigo.
+[universitaria/pestaña 2] STAFF
+[universitaria/pestaña 2] Sin Staff Adicional
+[universitaria/pestaña 2] Entrenas solo con el gimnasio afiliado.
+[universitaria/pestaña 2] TU GENTE
+[universitaria/pestaña 2] Ramón Cabezas
+[universitaria/pestaña 2] Entrenador principal
+[universitaria/pestaña 2] Lo paga su gimnasio
+[universitaria/pestaña 2] PESO Y CATEGORÍA
+[universitaria/pestaña 2] #,# KG
+[universitaria/pestaña 2] GRASA
+[universitaria/pestaña 2] MÚSCULO
+[universitaria/pestaña 2] LÍMITE
+[universitaria/pestaña 2] Tu peso, los últimos # días.
+[universitaria/pestaña 2] Dieta del campamento
+[universitaria/pestaña 2] Suave
+[universitaria/pestaña 2] Normal
+[universitaria/pestaña 2] Duro
+[universitaria/pestaña 2] Hasta un #% a la semana: lo que planifica cualquier nutricionista.
+[universitaria/pestaña 2] Llegarás a la semana de pelea con #,# kg, lo planeado: #,#% de agua que sacar, corte normal.
+[universitaria/pestaña 2] En peso ligero
+[universitaria/pestaña 2] El día de competir subirías con unos #,# kg; los de esta categoría suben con # a # kg.
+[universitaria/pestaña 2] BAJAR
+[universitaria/pestaña 2] SUBIR
+[universitaria/pestaña 2] PLAN DE DIETA
+[universitaria/pestaña 2] En el campamento manda la dieta del corte; esta vuelve al acabar la pelea.
+[universitaria/pestaña 2] Comes bien y sin pasarte: fuera del campamento te quedas en un #% de grasa. Entrenando ganas algo de músculo.
+[universitaria/pestaña 2] Volumen
+[universitaria/pestaña 2] Comes de más: con pesas ganas músculo (unos #,# kg al mes si eres joven), y también grasa, hasta un #%. Para subir de categoría.
+[universitaria/pestaña 2] Definición
+[universitaria/pestaña 2] Déficit fuera del campamento: bajas al #% de grasa y llegas al campamento con menos que quitar. No ganas músculo.
+[universitaria/pestaña 2] Keto
+[universitaria/pestaña 2] Sin hidratos: bajas al #% de grasa. Ganas menos músculo que con la normal.
+[universitaria/pestaña 2] ESTILO DE VIDA
+[universitaria/pestaña 2] Equilibrado
+[universitaria/pestaña 2] Vida normal. Sin efectos especiales.
+[universitaria/pestaña 2] Recuperación Activa
+[universitaria/pestaña 2] Prioridad a descanso: yoga, saunas, crioterapia. Recuperación de fatiga +#% más rápida. Riesgo de lesión -#%.
+[universitaria/pestaña 2] Vida Social
+[universitaria/pestaña 2] Sales, conoces gente, medios. +Carisma/mes, +Seguidores. Moral alta pero fatiga acumula más rápido.
+[universitaria/pestaña 2] Modo Monje
+[universitaria/pestaña 2] Sin distracciones. Solo gym y cama. Disciplina +, Crecimiento de stats +#%. Moral baja lentamente.
+[universitaria/pestaña 2] DÓNDE VIVES
+[universitaria/pestaña 2] Madrid  ·  España
+[universitaria/pestaña 2] Buenos gimnasios y la familia cerca; Hacienda, también.
+[universitaria/pestaña 2] Impuestos de casa  ·  Vivir: $#/mes
+[universitaria/pestaña 2] MUDARSE
+[universitaria/pestaña 2] EJECUTAR DÍA DE CAMP
+[universitaria/pestaña 3] Campeonato NCAV
+[universitaria/pestaña 3] Torneo de Conferencia
+[universitaria/pestaña 3] CAMPEONATO NCAV
+[universitaria/pestaña 3] Lucha universitaria  ·  #,# kg  ·  Mundial
+[universitaria/pestaña 3] Último oro
+[universitaria/pestaña 3] LANDON ROBINSON
+[universitaria/pestaña 3] Desde #/#
+[universitaria/pestaña 3] Mitchell Mesenbrick
+[universitaria/pestaña 3] EE.UU.  ·  # años
+[universitaria/pestaña 3] Antrell Taylon
+[universitaria/pestaña 3] Meyer Shapillo
+[universitaria/pestaña 3] Tyler Kasai
+[universitaria/pestaña 3] Michael Calienno
+[universitaria/pestaña 3] Christopher Minus
+[universitaria/pestaña 3] Joey Blair
+[universitaria/pestaña 3] Juan Prueba
+[universitaria/pestaña 3] España  ·  # años
+[universitaria/pestaña 3] TÍTULOS Y MEDALLAS
+[universitaria/pestaña 3] Mundial
+[universitaria/pestaña 3] Landon Robinson
+[universitaria/pestaña 3] Nacional
+[universitaria/pestaña 3] Hunter Garvon
+[universitaria/pestaña 3] Regional
+[universitaria/pestaña 3] Liga de Facultades
+[universitaria/pestaña 3] Cameron Catrabonte
+[universitaria/pestaña 3] Torneo de Midlans
+[universitaria/pestaña 3] Cesar Alves
+[universitaria/pestaña 3] LOS DE ANTES Y LO QUE HA PASADO
+[universitaria/móvil] Juan Prueba  ·  #,#K seguidores
+[universitaria/móvil] SEGUIDORES
+[universitaria/móvil] #,#K
+[universitaria/móvil] Prensa #/#
+[universitaria/móvil] MARCAS
+[universitaria/móvil] # de # contratos
+[universitaria/móvil] PRÓXIMO TORNEO
+[universitaria/móvil] Día #, Mes # / #  ·  en # días
+[universitaria/móvil] MMARC
+[universitaria/móvil] La lección de Usman Nurmalov que la UFA no debería olvidar
+[universitaria/móvil] # abr #
+[universitaria/móvil] Cada día
+[universitaria/móvil] Mensajes
+[universitaria/móvil] Buzón
+[universitaria/móvil] Agenda
+[universitaria/móvil] Mi vida
+[universitaria/móvil] Agente
+[universitaria/móvil] Esquina
+[universitaria/móvil] Clínica
+[universitaria/móvil] # abr
+[universitaria/móvil] NOTIFICACIONES
+[universitaria/móvil] Sin notificaciones.
+[universitaria/app-mensajes] Buscar
+[universitaria/app-mensajes] Todos
+[universitaria/app-mensajes] Sin leer
+[universitaria/app-mensajes] Grupos
+[universitaria/app-mensajes] Kike
+[universitaria/app-mensajes] El favorito de mi cuadro se mueve igual que tú. ¿Me echarías una mano el jueves?
+[universitaria/app-mensajes] El vestuario
+[universitaria/app-mensajes] Toni: Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí.
+[universitaria/app-mensajes] Tu entrenador
+[universitaria/app-mensajes] Esta semana, poco y bueno. Lo difícil ya está hecho.
+[universitaria/app-mensajes] Primo Luis
+[universitaria/app-mensajes] Vamos a ir media familia a verte. ¿Hay que pagar o se entra sin más?
+[universitaria/app-mensajes] +# # # #
+[universitaria/app-mensajes] Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta?
+[universitaria/app-mensajes] Papá
+[universitaria/app-mensajes] Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo.
+[universitaria/app-mensajes] Mamá
+[universitaria/app-mensajes] Me ha preguntado la vecina si le puedes firmar una foto para su nieto.
+[universitaria/app-mensajes] Chema
+[universitaria/app-mensajes] ¿Quedamos mañana? Hace mil que no te veo la cara.
+[universitaria/app-mensajes] Familia
+[universitaria/app-mensajes] Papá: Hoy no entrena el cumpleañero. Mañana, doble.
+[universitaria/app-mensajes] Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras.
+[universitaria/app-mensajes] MENSAJES
+[universitaria/app-buzon] # sin leer
+[universitaria/app-buzon] LEER TODO
+[universitaria/app-buzon] TU ENTRENADOR
+[universitaria/app-buzon] # mar #
+[universitaria/app-buzon] Deberes hechos (lo que falló): la lección se queda. Sprawl y Derribos +#.
+[universitaria/app-buzon] TU MAESTRO
+[universitaria/app-buzon] Se te nota lo que has trabajado: Control Suelo +#.
+[universitaria/app-buzon] # nov #
+[universitaria/app-buzon] Deberes hechos (lo que falló): la lección se queda. Control Suelo y Derribos +#.
+[universitaria/app-buzon] # sep #
+[universitaria/app-buzon] Se te nota lo que has trabajado: Sprawl +#.
+[universitaria/app-buzon] BUZÓN
+[universitaria/app-agenda] Abril #
+[universitaria/app-agenda] Día # abr
+[universitaria/app-agenda] Nada este día.
+[universitaria/app-agenda] Lo que viene
+[universitaria/app-agenda] DIC
+[universitaria/app-agenda] Cierre de la temporada
+[universitaria/app-agenda] Se cuentan los objetivos
+[universitaria/app-agenda] MAR
+[universitaria/app-agenda] Torneo: Torneo de Conferencia
+[universitaria/app-agenda] State College, EE.UU.
+[universitaria/app-agenda] MAY
+[universitaria/app-agenda] Último pago
+[universitaria/app-agenda] El perro
+[universitaria/app-agenda] OBJETIVOS
+[universitaria/app-agenda] Temporada #: # de # cumplidos
+[universitaria/app-agenda] Compite un escalón más arriba
+[universitaria/app-agenda] Cumplido
+[universitaria/app-agenda] hecho
+[universitaria/app-agenda] Premio: $# y reputación
+[universitaria/app-agenda] Llega a #.# seguidores
+[universitaria/app-agenda] #.#
+[universitaria/app-agenda] Los que quedan sin cumplir al cerrar el año pesan en la moral.
+[universitaria/app-agenda] AGENDA
+[universitaria/app-mi-vida] Tu gente
+[universitaria/app-mi-vida] Tu tiempo
+[universitaria/app-mi-vida] Tu imagen
+[universitaria/app-mi-vida] Te quedan # tardes sueltas este mes. Una visita se lleva #.
+[universitaria/app-mi-vida] Remedios
+[universitaria/app-mi-vida] Tu madre
+[universitaria/app-mi-vida] # años · Tiene las manos de un taller
+[universitaria/app-mi-vida] Estáis bien
+[universitaria/app-mi-vida] El dinero le da igual
+[universitaria/app-mi-vida] Lleva la cuenta de todo
+[universitaria/app-mi-vida] Te mostró respeto · #
+[universitaria/app-mi-vida] PASAR UNA TARDE
+[universitaria/app-mi-vida] Emilio
+[universitaria/app-mi-vida] Tu padre
+[universitaria/app-mi-vida] # años · Busca trabajo
+[universitaria/app-mi-vida] Os habéis distanciado
+[universitaria/app-mi-vida] Te dejó de lado · #
+[universitaria/app-mi-vida] Domingo
+[universitaria/app-mi-vida] Tu hermano
+[universitaria/app-mi-vida] # años · Conduce un taxi
+[universitaria/app-mi-vida] Habla antes de pensar
+[universitaria/app-mi-vida] MI VIDA
+[universitaria/app-agente] REPRESENTANTE
+[universitaria/app-agente] Sin representante: llevas tu carrera tú solo. Los agentes llaman cuando tu nombre tira: ganando y con público.
+[universitaria/app-agente] AGENTE
+[universitaria/app-esquina] EQUIPO DE ESQUINA
+[universitaria/app-esquina] Tu Hermano (Amateur)
+[universitaria/app-esquina] Grita mucho, ayuda poco. Gratis.
+[universitaria/app-esquina] Cutman Local
+[universitaria/app-esquina] Sabe cerrar cortes y poner hielo.
+[universitaria/app-esquina] $#/pelea
+[universitaria/app-esquina] Coach de Élite
+[universitaria/app-esquina] Lectura táctica perfecta y masajes recuperadores.
+[universitaria/app-esquina] Esquina Legendaria
+[universitaria/app-esquina] El mejor equipo del mundo. Te curan como por arte de magia.
+[universitaria/app-esquina] $#K/pelea
+[universitaria/app-esquina] Tu esquina curará vida y estamina entre rounds durante la pelea.
+[universitaria/app-esquina] ESQUINA
+[universitaria/app-clinica] LA CABEZA
+[universitaria/app-clinica] Tranquilo. Sin nada en la cabeza que le frene.
+[universitaria/app-clinica] SESIÓN CON EL PSICÓLOGO ($#)
+[universitaria/app-clinica] LA COMISIÓN
+[universitaria/app-clinica] Sin suspensiones: puedes pelear.
+[universitaria/app-clinica] TU SERVICIO MÉDICO
+[universitaria/app-clinica] Sin servicio médico: la edad y los golpes hacen su trabajo enteros.
+[universitaria/app-clinica] Necesita # meses contigo para rendir entero. Cambiar de servicio pierde la mitad de lo hecho.
+[universitaria/app-clinica] Fisio de confianza
+[universitaria/app-clinica] Un fisioterapeuta que te conoce: descargas después de cada sesión y revisiones.
+[universitaria/app-clinica] $#/MES
+[universitaria/app-clinica] Equipo médico propio
+[universitaria/app-clinica] Médico deportivo, fisio y preparador de prevención: cuello, articulaciones y pruebas cada mes.
+[universitaria/app-clinica] Centro de alto rendimiento
+[universitaria/app-clinica] Lo de las estrellas: tu propio centro, con médicos, fisios, nutrición y seguimiento diario.
+[universitaria/app-clinica] $#.#K/MES
+[universitaria/app-clinica] CLÍNICA
+[universitaria/app-prensa] Portada
+[universitaria/app-prensa] Tu carrera
+[universitaria/app-prensa] El mundo
+[universitaria/app-prensa] A fondo
+[universitaria/app-prensa] Tu reputación en prensa
+[universitaria/app-prensa] Desconocido: los medios no te han descubierto aún.
+[universitaria/app-prensa] OPINIÓN
+[universitaria/app-prensa] Por qué la pelea de Ilia Topurava importa más de lo que parece
+[universitaria/app-prensa] Hay peleas que se olvidan al día siguiente y peleas que te obligan a escribir. La de Ilia Topurava es de las segundas.
+[universitaria/app-prensa] ·  # mar #
+[universitaria/app-prensa] Lo último
+[universitaria/app-prensa] FUERA DE FOCO
+[universitaria/app-prensa] El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Feliz # de abril)
+[universitaria/app-prensa] Un buen día también es noticia.
+¡MMA! [universitaria/app-prensa] Gonzalo Campos MMA
+[universitaria/app-prensa] ·  Hoy
+[universitaria/app-prensa] PRENSA
+[universitaria/app-redes] seguidores
+[universitaria/app-redes] @juanprueba
+[universitaria/app-redes] LA AFICIÓN
+[universitaria/app-redes] Quién te sigue, las peñas y lo que se dice
+[universitaria/app-redes] vs Hunter Garvon
+[universitaria/app-redes] TRASH TALK
+[universitaria/app-redes] RESPETAR
+[universitaria/app-redes] HABLAN DE TI
+[universitaria/app-redes] El_doberdan
+[universitaria/app-redes] @eldoberdanMMA
+[universitaria/app-redes] · ahora
+[universitaria/app-redes] Pregunta de un oyente: ¿cuánto entrena Juan Prueba al día? Se lo preguntamos. Se rio.
+[universitaria/app-redes] #.#K
+[universitaria/app-redes] Alexandre Zurawski
+[universitaria/app-redes] @eldiammante
+[universitaria/app-redes] Este año voy a ver a Juan Prueba en Torneo de Conferencia. Ya tengo el billete.
+[universitaria/app-redes] REDES
+[universitaria/app-marcas] PATROCINADORES
+[universitaria/app-marcas] Tu valor para las marcas
+[universitaria/app-marcas] tirón
+[universitaria/app-marcas] prensa
+[universitaria/app-marcas] Hueco #
+[universitaria/app-marcas] Las marcas llegan con victorias, seguidores y tirón.
+[universitaria/app-banco] Cuenta Pro
+[universitaria/app-banco] Saldo disponible
+[universitaria/app-banco] •••• #
+[universitaria/app-banco] Entra
+[universitaria/app-banco] Sale
+[universitaria/app-banco] Balance
+[universitaria/app-banco] TU BOLSILLO
+[universitaria/app-banco] Cómo vives, lo que debes y en qué estás metido
+[universitaria/app-banco] Cada mes
+[universitaria/app-banco] Patrocinios
+[universitaria/app-banco] +$#
+[universitaria/app-banco] Gimnasio
+[universitaria/app-banco] Coste de vida
+[universitaria/app-banco] Balance mensual
+[universitaria/app-banco] Movimientos de #
+[universitaria/app-banco] Entra $#
+[universitaria/app-banco] Sale $#
+[universitaria/app-banco] Beca de la universidad
+[universitaria/app-banco] Objetivos
+[universitaria/app-banco] Eventos
+[universitaria/app-banco] BANCO
+[universitaria/app-imagen] TU CANCIÓN DE ENTRADA
+[universitaria/app-imagen] ÉPICA
+[universitaria/app-imagen] Banda sonora de película: el público se viene arriba.
+[universitaria/app-imagen] RAP
+[universitaria/app-imagen] Con carisma, conecta con la gente joven.
+[universitaria/app-imagen] FLAMENCO
+[universitaria/app-imagen] En casa (España), el pabellón se cae.
+[universitaria/app-imagen] ROCK · AHORA
+[universitaria/app-imagen] Clásica: suma algo, siempre.
+[universitaria/app-imagen] SIN MÚSICA
+[universitaria/app-imagen] Sale concentrado, sin teatro: menos nervios, menos tirón.
+[universitaria/app-imagen] FUERA DEL GIMNASIO
+[universitaria/app-imagen] Encuentro con aficionados
+[universitaria/app-imagen] Una tarde de fotos y firmas: seguidores y tirón. Cansa un poco.
+[universitaria/app-imagen] HACERLO
+[universitaria/app-imagen] Aparición pagada
+[universitaria/app-imagen] Una firma o un evento de marca: $#.
+[universitaria/app-imagen] En las dos últimas semanas antes de una pelea, el campamento es sagrado.
+[universitaria/app-imagen] IMAGEN
+[universitaria/app-negocios] ACADEMIA
+[universitaria/app-negocios] Sin academia. Abre una y cobra cada mes dando clases.
+[universitaria/app-negocios] Nivel #
+[universitaria/app-negocios] al mes
+[universitaria/app-negocios] $#.#K
+[universitaria/app-negocios] Cuesta $#.#K
+[universitaria/app-negocios] Te faltan $#.#K
+[universitaria/app-negocios] ABRIR ACADEMIA
+[universitaria/app-negocios] MARCA PERSONAL
+[universitaria/app-negocios] Registra tu marca personal. Aumenta carisma y atrae mejores patrocinadores.
+[universitaria/app-negocios] REGISTRAR MARCA
+[universitaria/app-negocios] NEGOCIOS
+[universitaria/app-patrimonio] LO QUE VALES
+[universitaria/app-patrimonio] Dinero, tu casa a precio de venta y lo invertido.
+[universitaria/app-patrimonio] TU CASA
+[universitaria/app-patrimonio] Piso de alquiler
+[universitaria/app-patrimonio] Pagas alquiler: el coste de vida, entero.
+[universitaria/app-patrimonio] Piso en propiedad
+[universitaria/app-patrimonio] Sin alquiler: el coste de vida baja un #%. Descansas algo mejor. $# al mes.
+[universitaria/app-patrimonio] Casa con jardín
+[universitaria/app-patrimonio] Descansas mejor y en casa se respira: la carrera pesa menos. $# al mes.
+[universitaria/app-patrimonio] Casa con gimnasio
+[universitaria/app-patrimonio] Recuperas mucho mejor y tu familia te tiene más cerca. $# al mes.
+[universitaria/app-patrimonio] Mansión
+[universitaria/app-patrimonio] La mejor recuperación, y la casa que sale en las revistas: seguidores cada mes. $# al mes.
+[universitaria/app-patrimonio] $#.#M
+[universitaria/app-patrimonio] PATRIMONIO
+¡jaula! [universitaria/app-deportes] Fuera de la jaula también se pelea
+[universitaria/app-deportes] OTROS DEPORTES
+[universitaria/app-deportes] Lo tuyo
+[universitaria/app-deportes] Dónde competir
+[universitaria/app-deportes] LO PRÓXIMO
+[universitaria/app-deportes] Faltan # días.
+[universitaria/app-deportes] VIVES DE ESTO
+[universitaria/app-deportes] Beca de la universidad: $# al mes.
+[universitaria/app-deportes] El siguiente paso
+[universitaria/app-deportes] Puedes apuntarte ya.
+[universitaria/app-deportes] EN TU MISMA ACADEMIA
+[universitaria/app-deportes] Se entrena con la misma gente y a la misma hora. Puedes competir en todas a la vez.
+[universitaria/app-deportes] Libre olímpica
+[universitaria/app-deportes] Se cogen las piernas. La de Los Juegos.
+[universitaria/app-deportes] COMPETIR
+[universitaria/app-deportes] QUE SEA LO TUYO
+[universitaria/app-deportes] Primero, lo que tienes firmado.
+[universitaria/app-deportes] Grecorromana
+[universitaria/app-deportes] Solo de cintura para arriba. También va a Los Juegos.
+[universitaria/app-deportes] DEPORTES
+[universitaria/app-tubo] Tubo
+[universitaria/app-tubo] Todo
+[universitaria/app-tubo] Sobre ti
+[universitaria/app-tubo] Tendencias
+[universitaria/app-tubo] NADIE
+[universitaria/app-tubo] VIO
+[universitaria/app-tubo] #:#
+[universitaria/app-tubo] Lo de Nurkhan Zhumagaz no es para enterrarle | Opinión tras la RIZ
+¡Jaula! [universitaria/app-tubo] Desde La Jaula MMA · # visualizaciones · hace un momento
+[universitaria/app-tubo] BRUTAL
+[universitaria/app-tubo] # Veces que el Trash Talk Salió MAL
+[universitaria/app-tubo] MMARC · #,# K visualizaciones · hace # día
+[universitaria/app-tubo] ¿Por qué PERDIÓ Seiya Matsuoka contra Ramazan Sultanbetov? | MI OPINIÓN
+¡MMA! [universitaria/app-tubo] MMA SIN LÍMITES · #,# K visualizaciones · hace # días
+[universitaria/app-cartas] Mis cartas
+[universitaria/app-cartas] Directo
+[universitaria/app-cartas] Completar
+[universitaria/app-cartas] Todas
+[universitaria/app-cartas] Tuyas
+[universitaria/app-cartas] Rivales
+[universitaria/app-cartas] Series
+[universitaria/app-cartas] Aún no hay ninguna. Se ganan peleando: el debut, el primer nocaut, los rivales grandes.
+[universitaria/app-cartas] CARTAS
+[universitaria/app-guia] Has leído # de # capítulos
+[universitaria/app-guia] LA GUÍA
+¡reja! [universitaria/app-guia] Buscar: ippon, permiso, reja
+[universitaria/app-guia] Capítulos
+[universitaria/app-guia] Deportes
+[universitaria/app-guia] Manual
+[universitaria/app-guia] NUEVO PARA TI
+[universitaria/app-guia] La lucha de las universidades de EE.UU. Se premia controlar al otro abajo y escaparse. Tres minutos y dos periodos de dos. Con quince de ventaja se acaba.
+[universitaria/app-guia] EL DEBUT PROFESIONAL
+[universitaria/app-guia] La primera pelea en la que se cobra y que se queda para siempre en tu récord.
+[universitaria/app-guia] HACER DOS COSAS A LA VEZ
+[universitaria/app-guia] Vivir de un deporte y dedicarle horas a otro.
+[universitaria/app-guia] MODALIDADES DEL MISMO DEPORTE
+¡kimono! [universitaria/app-guia] Hay deportes que son varios: jiu-jitsu con kimono o sin él, lucha libre o grecorromana, boxeo profesional o amateur.
+[universitaria/app-logros] TUS LOGROS
+[universitaria/app-logros] # / # desbloqueados
+[universitaria/app-logros] # / # secretos
+[universitaria/app-logros] El estreno
+[universitaria/app-logros] Tu primera victoria en este deporte.
+[universitaria/app-logros] Espalda en el tapiz
+[universitaria/app-logros] Gana por tocado.
+[universitaria/app-logros] En racha
+[universitaria/app-logros] # victorias seguidas en este deporte.
+[universitaria/app-logros] Imparable
+[universitaria/app-logros] Al podio
+[universitaria/app-logros] Tu primera medalla o título.
+[universitaria/app-logros] El primer oro
+[universitaria/app-logros] Queda campeón por primera vez.
+[universitaria/app-logros] Veterano
+[universitaria/app-logros] # combates en este deporte.
+[universitaria/app-logros] Rematador
+[universitaria/app-logros] # victorias antes del final.
+[universitaria/app-logros] LOGROS
+[universitaria/app-vitrina] Lo que ya no te quita nadie
+[universitaria/app-vitrina] La pared
+[universitaria/app-vitrina] Honores
+[universitaria/app-vitrina] Lo que eres
+[universitaria/app-vitrina] La pared está vacía. El primer clavo se pone solo, el día que toque.
+[universitaria/app-vitrina] VITRINA
+[universitaria/app-archivo] PALMARÉS
+[universitaria/app-archivo] Los premios de la gala de fin de año aparecerán aquí.
+[universitaria/app-archivo] CARA A CARA
+[universitaria/app-archivo] Aquí estarán los nombres con los que tienes historia.
+[universitaria/app-archivo] RETIRADOS
+[universitaria/app-archivo] Jameson Oliveiros
+[universitaria/app-archivo] Shoto Brasil  ·  # años  ·  #
+[universitaria/app-archivo] #-#-#
+[universitaria/app-archivo] Avliyohon Hamiane
+[universitaria/app-archivo] Mangol Pro League  ·  # años  ·  #
+[universitaria/app-archivo] Pawel Politena
+[universitaria/app-archivo] Fight Nations Tour  ·  # años  ·  #
+[universitaria/app-archivo] Anthony Birchan
+[universitaria/app-archivo] Combate Continental  ·  # años  ·  #
+[universitaria/app-archivo] Renato Mocano
+[universitaria/app-archivo] Ultimate Fighting Association  ·  # años  ·  #
+[universitaria/app-archivo] Shinya Aokira
+[universitaria/app-archivo] Rizen FF  ·  # años  ·  #
+[universitaria/app-archivo] Toshihiro Shimizani
+[universitaria/app-archivo] Shoto Pro  ·  # años  ·  #
+[universitaria/app-archivo] ARCHIVO
+ APPS universitaria: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}
+[universitaria/retirada] Ver y consultar
+[universitaria/retirada] Cartas
+[universitaria/retirada] Guía
+[universitaria/retirada] Logros
+[universitaria/retirada] Vitrina
+[universitaria/retirada] Archivo
+[soloSumision/pestaña 0] SUMISIÓN
+[soloSumision/pestaña 0] Solo sumisión  ·  # kg
+[soloSumision/pestaña 0] NACIONAL SIN PUNTOS
+[soloSumision/pestaña 0] Faltan # días  ·  Día #, Mes # / #
+[soloSumision/pestaña 0] Solo sumisión, # kg
+[soloSumision/pestaña 0] El último oro, Tomás López.
+[soloSumision/pestaña 0] Llaves + Estrangulaciones
+[soloSumision/pestaña 0] pendiente
+[soloSumision/pestaña 1] Solo sumisión
+[soloSumision/pestaña 1] # kg
+[soloSumision/pestaña 1] LLAVES
+[soloSumision/pestaña 1] ESTRANGULACIONES
+[soloSumision/pestaña 1] DEF. SUMISION
+[soloSumision/pestaña 1] JUEGO DE GUARDIA
+[soloSumision/pestaña 1] Lo que sacas aquí lo sacas trabajando.
+[soloSumision/pestaña 1] TU HISTORIA
+[soloSumision/pestaña 1] # momentos
+[soloSumision/pestaña 1] Conoces a tu hermano Rafael
+[soloSumision/pestaña 1] Todavía no has competido.
+[soloSumision/pestaña 1] Solo sumisión #-#
+[soloSumision/pestaña 2] SOLO SUMISIÓN
+[soloSumision/pestaña 2] Lo que más cuenta aquí: llaves, estrangulaciones, def. sumision. Va marcado abajo.
+[soloSumision/pestaña 2] SUMISIONES — BJJ
+[soloSumision/pestaña 2] Estrangulaciones
+[soloSumision/pestaña 2] Llaves
+[soloSumision/pestaña 2] Def. Sumision
+[soloSumision/pestaña 2] Juego de Guardia
+[soloSumision/pestaña 2] Con una pelea firmada no es momento de mudarse.
+[soloSumision/pestaña 3] EBJ Invitational
+[soloSumision/pestaña 3] Mundial sin Puntos
+[soloSumision/pestaña 3] EBJ INVITATIONAL
+[soloSumision/pestaña 3] Solo sumisión  ·  # kg  ·  Mundial
+[soloSumision/pestaña 3] ADAM BENAMAR
+[soloSumision/pestaña 3] Archie Mason
+[soloSumision/pestaña 3] Reino Unido  ·  # años
+[soloSumision/pestaña 3] Samuel Johnson
+[soloSumision/pestaña 3] Australia  ·  # años
+[soloSumision/pestaña 3] Kyle Edwards
+[soloSumision/pestaña 3] Canadá  ·  # años
+[soloSumision/pestaña 3] Leon Carter
+[soloSumision/pestaña 3] Ben Eddyan
+[soloSumision/pestaña 3] Jeremy Skinnor
+[soloSumision/pestaña 3] Everton Barbosa
+[soloSumision/pestaña 3] Brasil  ·  # años
+[soloSumision/pestaña 3] # KG
+[soloSumision/pestaña 3] Adam Benamar
+[soloSumision/pestaña 3] Internacional
+[soloSumision/pestaña 3] Polar Grappling
+[soloSumision/pestaña 3] Ross Nicholas
+[soloSumision/pestaña 3] Submission Undertown
+[soloSumision/pestaña 3] Gabriel Daffran
+[soloSumision/pestaña 3] Continental
+[soloSumision/pestaña 3] Continental sin Puntos
+[soloSumision/pestaña 3] Nacional sin Puntos
+[soloSumision/pestaña 3] Tomás López
+[soloSumision/pestaña 3] Local
+[soloSumision/pestaña 3] Open sin Puntos
+[soloSumision/pestaña 3] Joan González
+[soloSumision/pestaña 3] Open Comarcal de Sumisión
+[soloSumision/móvil] Renato Carnero contra Mauricio Rufino: lo que de verdad nos dejó la pelea
+[soloSumision/app-mensajes] El domingo es el santo de la abuela. Que no se te olvide llamarla.
+[soloSumision/app-mensajes] Toni
+[soloSumision/app-mensajes] Oye, compito en un mes y me vendría genial entrenar contigo. ¿Puedes?
+[soloSumision/app-mensajes] Tu madre dice que comes mal. Yo no digo nada. Pero come bien.
+[soloSumision/app-mensajes] Jesus: ¿Quién viene el sábado al campeonato del pabellón? Compite el chaval de Iván.
+[soloSumision/app-mensajes] Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío.
+[soloSumision/app-mensajes] Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar.
+[soloSumision/app-mensajes] Edu
+[soloSumision/app-mensajes] Barbacoa el domingo en el campo. Tú pones el hielo y nada más.
+[soloSumision/app-mensajes] Sara
+[soloSumision/app-mensajes] Sé que estás liado, pero un par de sesiones contigo me salvarían el campeonato.
+[soloSumision/app-mensajes] Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo.
+[soloSumision/app-mensajes] Papá: Un año más viejo y todavía no hay quien te siga el ritmo. Felicidades.
+[soloSumision/app-buzon] Se te nota lo que has trabajado: Estrangulaciones +#.
+[soloSumision/app-buzon] Se te nota lo que has trabajado: Llaves +#.
+[soloSumision/app-agenda] ABR
+[soloSumision/app-agenda] Torneo: Nacional sin Puntos
+[soloSumision/app-agenda] JUN
+[soloSumision/app-agenda] Acaba el contrato con Proteinex Labs
+[soloSumision/app-agenda] Haz # combates
+[soloSumision/app-mi-vida] Te echó una mano · #
+[soloSumision/app-mi-vida] # años · Trabaja en la obra
+[soloSumision/app-mi-vida] Os veis menos de lo que deberíais
+[soloSumision/app-mi-vida] No olvida una
+[soloSumision/app-mi-vida] Da lo que no tiene
+[soloSumision/app-prensa] Hay peleas que se olvidan al día siguiente y peleas que te obligan a escribir. La de Renato Carnero es de las segundas.
+[soloSumision/app-prensa] Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz # de abril)
+¡MMA! [soloSumision/app-prensa] Doberdan MMA
+[soloSumision/app-redes] vs Tomás López
+[soloSumision/app-redes] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz # de abril)
+[soloSumision/app-redes] Repasamos Nacional sin Puntos peso por peso. De Juan Prueba hablamos veinte minutos. Nos pasamos quince.
+[soloSumision/app-marcas] INGRESOS AL MES
+[soloSumision/app-marcas] HUECOS
+[soloSumision/app-marcas] Proteinex Labs
+[soloSumision/app-marcas] Quedan # mes(es)  ·  # año(s)
+[soloSumision/app-marcas] AL MES
+[soloSumision/app-marcas] Prima de $# por cada victoria
+[soloSumision/app-marcas] # publicaciones al mes en tus redes
+[soloSumision/app-marcas] RESCINDIR
+[soloSumision/app-banco] Clases en el gimnasio
+[soloSumision/app-deportes] Clases en el gimnasio: $# al mes.
+¡kimono! [soloSumision/app-deportes] Con kimono
+[soloSumision/app-deportes] El de siempre. Agarres en la tela, puntos y sumisiones.
+¡kimono! [soloSumision/app-deportes] Sin kimono
+¡jaula! [soloSumision/app-deportes] Más rápido y más piernas. Es el que más sirve en la jaula.
+[soloSumision/app-deportes] Combat jiu-jitsu
+[soloSumision/app-deportes] En el suelo se pega con la mano abierta.
+[soloSumision/app-tubo] GRAN
+[soloSumision/app-tubo] SECRETO
+[soloSumision/app-tubo] ASÍ SON los RIVALES de Erzhan Zhanybek - CONOCE la DIVISIÓN del peso ligero de la UFA
+¡MMA! [soloSumision/app-tubo] Gonzalo Campos MMA · # visualizaciones · hace un momento
+[soloSumision/app-tubo] SEMANA DE #ONI 🔥 Tang Kaifeng VS Ivan Bondarenko Y TODA LA CARTELERA
+[soloSumision/app-tubo] UFACombis · # visualizaciones · hace un momento
+[soloSumision/app-tubo] HERMANITOS
+[soloSumision/app-tubo] Ramazan Sultanbetov vs Erzhan Zhanybek: ¿SORPRESA en la ONI?
+¡MMA! [soloSumision/app-tubo] MMA con Diego Ortiz · # visualizaciones · hace # día
+[soloSumision/app-guia] Sin golpes y sin puntos: o rindes al otro, o decide un juez quién lo buscó más. Aquí no se gana aguantando.
+[soloSumision/app-logros] La palmada
+[soloSumision/app-logros] Gana rindiendo al rival.
+[soloSumision/app-archivo] Vener Galilov
+[soloSumision/app-archivo] Absolute Championship League  ·  # años  ·  #
+[soloSumision/app-archivo] Roberto Satoshi de Sousa
+[soloSumision/app-archivo] Koshi Matsuto
+[soloSumision/app-archivo] Pankration Pro  ·  # años  ·  #
+[soloSumision/app-archivo] Paulo Ricardo Rodriguez
+[soloSumision/app-archivo] Mikhail Gogitidge
+[soloSumision/app-archivo] Alasha Pride  ·  # años  ·  #
+ APPS soloSumision: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}
+[combateDeSuelo/pestaña 0] COMBAT JJ
+[combateDeSuelo/pestaña 0] ##
+[combateDeSuelo/pestaña 0] Combat jiu-jitsu  ·  # kg
+[combateDeSuelo/pestaña 0] OFERTA DE REPRESENTANTE
+[combateDeSuelo/pestaña 0] NORTE FIGHT MANAGEMENT
+[combateDeSuelo/pestaña 0] "Con mi agenda y tu talento, lo grande es solo cuestión de tiempo."
+[combateDeSuelo/pestaña 0] #% de comisión  ·  # meses  ·  +# de reputación
+[combateDeSuelo/pestaña 0] RECHAZAR
+[combateDeSuelo/pestaña 0] FIRMAR
+[combateDeSuelo/pestaña 0] SUELO Y PALMA
+[combateDeSuelo/pestaña 0] Combat jiu-jitsu, # kg
+[combateDeSuelo/pestaña 0] El último oro, Bruno Silva Celeste.
+[combateDeSuelo/pestaña 0] Control Suelo + Estrangulaciones
+[combateDeSuelo/pestaña 0] llegarías pasado de vueltas (#%)
+[combateDeSuelo/pestaña 0] Métete entre los # primeros de tu categoría
+[combateDeSuelo/pestaña 1] Aprendes a buen ritmo.
+[combateDeSuelo/pestaña 1] Bronce  ·  Suelo y Palma  ·  nov #
+[combateDeSuelo/pestaña 1] Rob Gray
+[combateDeSuelo/pestaña 1] Suelo y Palma  ·  #/#
+[combateDeSuelo/pestaña 1] una estrangulación
+[combateDeSuelo/pestaña 1] Julen Crespo
+[combateDeSuelo/pestaña 1] Prórroga
+[combateDeSuelo/pestaña 1] Semifinal
+[combateDeSuelo/pestaña 1] una estrangulación por la espalda
+[combateDeSuelo/pestaña 1] Combat jiu-jitsu #-#
+[combateDeSuelo/pestaña 1] +# este mes
+[combateDeSuelo/pestaña 2] COMBAT JIU-JITSU
+[combateDeSuelo/pestaña 2] Lo que más cuenta aquí: control suelo, estrangulaciones, llaves. Va marcado abajo.
+[combateDeSuelo/pestaña 2] Alejandro Anglin
+[combateDeSuelo/pestaña 3] Mundial CJK
+[combateDeSuelo/pestaña 3] Continental CJK
+[combateDeSuelo/pestaña 3] MUNDIAL CJK
+[combateDeSuelo/pestaña 3] Combat jiu-jitsu  ·  # kg  ·  Mundial
+[combateDeSuelo/pestaña 3] Entre todos los de tu categoría, el #.
+[combateDeSuelo/pestaña 3] SCOTT WATSON
+[combateDeSuelo/pestaña 3] Marcus Adams
+[combateDeSuelo/pestaña 3] Stuart Cook
+[combateDeSuelo/pestaña 3] Aitor Diez
+[combateDeSuelo/pestaña 3] México  ·  # años
+[combateDeSuelo/pestaña 3] Arthur Monteiro
+[combateDeSuelo/pestaña 3] Elijah Carlson
+[combateDeSuelo/pestaña 3] Nathan Orchand
+[combateDeSuelo/pestaña 3] Jorge Santoro
+[combateDeSuelo/pestaña 3] Scott Watson
+[combateDeSuelo/pestaña 3] Sito Bravo
+[combateDeSuelo/pestaña 3] Suelo y Palma
+[combateDeSuelo/pestaña 3] Bruno Silva Celeste
+[combateDeSuelo/pestaña 3] Nacional de Combat Jiu-Jitsu
+[combateDeSuelo/pestaña 3] Andrés Esteban
+[combateDeSuelo/pestaña 3] Open de Mano Abierta
+[combateDeSuelo/pestaña 3] Open Comarcal de Combate de Suelo
+[combateDeSuelo/móvil] Tang Kaifeng contra Seiya Matsuoka: lo que de verdad nos dejó la pelea
+[combateDeSuelo/app-mensajes] Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso.
+[combateDeSuelo/app-mensajes] Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos?
+[combateDeSuelo/app-mensajes] Alejandro: El que se haya llevado mi esparadrapo, que lo devuelva. Tengo diez dedos y los necesito.
+[combateDeSuelo/app-mensajes] Nada de leer lo que dicen en las redes esta semana. Nada.
+[combateDeSuelo/app-mensajes] Iván
+[combateDeSuelo/app-buzon] # feb #
+[combateDeSuelo/app-buzon] Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+[combateDeSuelo/app-buzon] # ene #
+[combateDeSuelo/app-buzon] Deberes hechos (lo que falló): la lección se queda. Juego de Guardia y Control Suelo +#.
+[combateDeSuelo/app-buzon] # dic #
+[combateDeSuelo/app-buzon] Deberes hechos (lo que falló): la lección se queda. Juego de Guardia y Def. Sumision +#.
+[combateDeSuelo/app-buzon] # ago #
+[combateDeSuelo/app-agenda] Torneo: Suelo y Palma
+[combateDeSuelo/app-agenda] San Diego, EE.UU.
+[combateDeSuelo/app-agenda] Gana un combate antes del final
+[combateDeSuelo/app-mi-vida] # años · Reparte paquetes
+[combateDeSuelo/app-agente] TE QUIERE REPRESENTAR
+[combateDeSuelo/app-agente] Norte Fight Management
+[combateDeSuelo/app-agente] COMISIÓN
+[combateDeSuelo/app-agente] +#
+[combateDeSuelo/app-agente] TIRÓN
+[combateDeSuelo/app-agente] MESES
+[combateDeSuelo/app-agente] ACEPTAR
+[combateDeSuelo/app-prensa] La lección de Ilia Topurava que la UFA no debería olvidar
+¡MMA! [combateDeSuelo/app-prensa] Llevo años haciendo vídeos de MMA y pocas veces me he quedado tan pegado a la pantalla como con Ilia Topurava.
+[combateDeSuelo/app-prensa] EN BREVE
+[combateDeSuelo/app-prensa] La agencia Norte Fight Management contacta a Juan Prueba.
+[combateDeSuelo/app-prensa] Seguiremos informando.
+[combateDeSuelo/app-redes] vs Bruno Silva Celeste
+[combateDeSuelo/app-redes] Me he cruzado con Juan Prueba en el súper. Llevaba tres kilos de pollo y nada más.
+[combateDeSuelo/app-deportes] Ya puedes hablar con ellos.
+[combateDeSuelo/app-deportes] Sin puntos: o rindes al otro, o no has ganado.
+[combateDeSuelo/app-tubo] TOP
+[combateDeSuelo/app-tubo] MMARC · # K visualizaciones · hace # día
+[combateDeSuelo/app-tubo] RINDE
+[combateDeSuelo/app-tubo] Miloš Janković aguantó lo que pudo: Manuel Torreblanca y su llave
+¡MMA! [combateDeSuelo/app-tubo] MMA con Diego Ortiz · #,# K visualizaciones · hace # día
+[combateDeSuelo/app-tubo] SIGUE
+[combateDeSuelo/app-tubo] REINANDO
+[combateDeSuelo/app-tubo] Usman Nurmalov NO ES PARA TANTO... ¿o sí? Análisis y Opinión
+¡MMA! [combateDeSuelo/app-tubo] MMA SIN LÍMITES · #,# K visualizaciones · hace # día
+¡jaula! [combateDeSuelo/app-guia] Grappling con la mano abierta: en el suelo se puede pegar con la palma. De pie, no. No hay puntos: o lo acabas, o prórroga con la espalda cogida. Es lo más cerca de la jaula sin entrar en ella.
+[combateDeSuelo/app-logros] Victoria total
+[combateDeSuelo/app-logros] Gana un combate antes de que acabe el tiempo.
+[combateDeSuelo/app-vitrina] Una pieza en la pared.
+[combateDeSuelo/app-archivo] Garry Tonelli
+[combateDeSuelo/app-archivo] ONI Championship  ·  # años  ·  #
+[combateDeSuelo/app-archivo] Fabiano Silvas
+[combateDeSuelo/app-archivo] Bruno Cannetali
+[combateDeSuelo/app-archivo] Serikbay Khodzhaev
+[combateDeSuelo/app-archivo] Naizar FC  ·  # años  ·  #
+ APPS combateDeSuelo: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}

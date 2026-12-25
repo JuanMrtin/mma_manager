@@ -1,0 +1,824 @@
+[boxeo/pestaña 0] BOXEO
+[boxeo/pestaña 0] Día #, Mes # / #
+[boxeo/pestaña 0] $#.#K
+[boxeo/pestaña 0] JUAN PRUEBA
+[boxeo/pestaña 0] Boxeo  ·  #,# kg
+[boxeo/pestaña 0] #-#-#
+[boxeo/pestaña 0] FATIGA
+[boxeo/pestaña 0] #%
+[boxeo/pestaña 0] MORAL
+[boxeo/pestaña 0] #
+[boxeo/pestaña 0] CINTURÓN DE PLATA  ·  BOXEO, A # ASALTOS
+[boxeo/pestaña 0] PREPELEA
+[boxeo/pestaña 0] JUAN
+[boxeo/pestaña 0] PRUEBA
+[boxeo/pestaña 0] ESP  #-#-#
+[boxeo/pestaña 0] FER
+[boxeo/pestaña 0] BLANCO
+[boxeo/pestaña 0] Faltan # días  ·  Día #, Mes # / #
+[boxeo/pestaña 0] CAMPAMENTO PARA LA PELEA
+[boxeo/pestaña 0] Jab + Cruzado
+[boxeo/pestaña 0] Pesas #,# kg. Llegarás a la semana de pelea con #,# kg: #,#% de agua que sacar.
+[boxeo/pestaña 0] Centro de prepelea
+[boxeo/pestaña 0] llegarías a punto (#%)
+[boxeo/pestaña 0] AVANZAR # DÍAS
+[boxeo/pestaña 0] JUGAR LA SESIÓN
+[boxeo/pestaña 0] SALTAR AL DÍA
+[boxeo/pestaña 0] DESCANSAR
+[boxeo/pestaña 0] Objetivos de # · #/#
+[boxeo/pestaña 0] Compite un escalón más arriba
+[boxeo/pestaña 0] pendiente
+[boxeo/pestaña 0] INICIO
+[boxeo/pestaña 0] PELEADOR
+[boxeo/pestaña 0] GIMNASIO
+[boxeo/pestaña 0] RANKING
+[boxeo/pestaña 1] Boxeo
+[boxeo/pestaña 1] #,# kg
+[boxeo/pestaña 1] España
+[boxeo/pestaña 1] # años
+[boxeo/pestaña 1] # cm
+[boxeo/pestaña 1] Alcance # cm
+[boxeo/pestaña 1] Diestro
+[boxeo/pestaña 1] # de diciembre
+[boxeo/pestaña 1] JAB
+[boxeo/pestaña 1] CRUZADO
+[boxeo/pestaña 1] GANCHOS
+[boxeo/pestaña 1] MOVIMIENTO
+[boxeo/pestaña 1] CARDIO
+[boxeo/pestaña 1] Cabeza: Tranquilo
+[boxeo/pestaña 1] Sin nada en la cabeza que le frene.
+[boxeo/pestaña 1] Te conocen los tuyos
+[boxeo/pestaña 1] Lo que sacas aquí lo sacas trabajando.
+[boxeo/pestaña 1] VICTORIAS
+[boxeo/pestaña 1] DERROTAS
+[boxeo/pestaña 1] EMPATES
+[boxeo/pestaña 1] TÍTULOS
+[boxeo/pestaña 1] LA VITRINA
+[boxeo/pestaña 1] TU VIDA
+[boxeo/pestaña 1] Sin pareja. Toda tu vida es competir.
+[boxeo/pestaña 1] HISTORIAL
+[boxeo/pestaña 1] Víctor Arias
+[boxeo/pestaña 1] Cinturón de Plata  ·  #/#
+[boxeo/pestaña 1] Decisión unánime
+[boxeo/pestaña 1] Asalto #
+[boxeo/pestaña 1] Aleix Sosa
+[boxeo/pestaña 1] Guille Crespo
+[boxeo/pestaña 1] Guantes de Barrio  ·  #/#
+[boxeo/pestaña 1] Tomás Domínguez
+[boxeo/pestaña 1] Empate
+¡JAULA! [boxeo/pestaña 1] CAMBIAR DE DEPORTE O IR A LA JAULA
+[boxeo/pestaña 1] Boxeo #-#-#
+¡MMA! [boxeo/pestaña 1] Récord de boxeo: #-#-#. No cuenta en el de MMA.
+[boxeo/pestaña 1] MEDIA
+[boxeo/pestaña 1] CENTRO DE DESARROLLO
+[boxeo/pestaña 1] Atributos, evolución y potencial
+[boxeo/pestaña 1] +# este mes
+[boxeo/pestaña 2] Quedan # días para la pelea
+[boxeo/pestaña 2] CAMPAMENTO
+[boxeo/pestaña 2] Entrenar
+[boxeo/pestaña 2] Sparring
+[boxeo/pestaña 2] Descansar
+[boxeo/pestaña 2] Pareces de aquí de toda la vida
+[boxeo/pestaña 2] Lo que más cuenta aquí: jab, cruzado, ganchos. Va marcado abajo.
+[boxeo/pestaña 2] QUIÉN TE ENSEÑA
+[boxeo/pestaña 2] Con lo que hay en tu gimnasio
+[boxeo/pestaña 2] Gratis
+[boxeo/pestaña 2] QUÉ ENTRENAR
+[boxeo/pestaña 2] #/#
+[boxeo/pestaña 2] STRIKING — GOLPEO
+[boxeo/pestaña 2] Jab
+[boxeo/pestaña 2] REGIONAL
+[boxeo/pestaña 2] $#
+[boxeo/pestaña 2] Cruzado
+[boxeo/pestaña 2] NACIONAL
+[boxeo/pestaña 2] Ganchos
+[boxeo/pestaña 2] Movimiento
+[boxeo/pestaña 2] EQUIPO
+[boxeo/pestaña 2] Gimnasio Local (Tu Barrio)
+[boxeo/pestaña 2] Lo básico para empezar. Sacos viejos, hierros oxidados y muchas ganas.
+[boxeo/pestaña 2] $#/mes
+[boxeo/pestaña 2] LOS GIMNASIOS DEL MUNDO
+[boxeo/pestaña 2] El tuyo: estable
+[boxeo/pestaña 2] Tus compañeros
+[boxeo/pestaña 2] Gia Podoshvili
+[boxeo/pestaña 2] Deja las cosas a medias · Quiere pelear fuera
+[boxeo/pestaña 2] #-#-#  ·  AFL  ·  ##
+[boxeo/pestaña 2] Hangyul Junio
+[boxeo/pestaña 2] A veces va a lo suyo · Quiere que se hable de él
+[boxeo/pestaña 2] #-#-#  ·  AFL
+[boxeo/pestaña 2] Saint-Cyr Monzade
+[boxeo/pestaña 2] Es de no rendirse · Quiere que se hable de él
+[boxeo/pestaña 2] #-#-#  ·  WOW
+[boxeo/pestaña 2] Son tus sparrings gratis en el campamento. Si te ofrecen pelear con uno, puedes decir que no sin castigo.
+[boxeo/pestaña 2] STAFF
+[boxeo/pestaña 2] Sin Staff Adicional
+[boxeo/pestaña 2] Entrenas solo con el gimnasio afiliado.
+[boxeo/pestaña 2] TU GENTE
+[boxeo/pestaña 2] Ramón Cabezas
+[boxeo/pestaña 2] Entrenador principal
+[boxeo/pestaña 2] Lo paga su gimnasio
+[boxeo/pestaña 2] PESO Y CATEGORÍA
+[boxeo/pestaña 2] #,# KG
+[boxeo/pestaña 2] GRASA
+[boxeo/pestaña 2] MÚSCULO
+[boxeo/pestaña 2] LÍMITE
+[boxeo/pestaña 2] Tu peso, los últimos # días.
+[boxeo/pestaña 2] Dieta del campamento
+[boxeo/pestaña 2] Suave
+[boxeo/pestaña 2] Normal
+[boxeo/pestaña 2] Duro
+[boxeo/pestaña 2] Hasta un #% a la semana: lo que planifica cualquier nutricionista.
+[boxeo/pestaña 2] Llegarás a la semana de pelea con #,# kg, lo planeado: #,#% de agua que sacar, corte normal.
+[boxeo/pestaña 2] En peso ligero
+[boxeo/pestaña 2] El día de competir subirías con unos #,# kg; los de esta categoría suben con # a # kg.
+[boxeo/pestaña 2] BAJAR
+[boxeo/pestaña 2] SUBIR
+[boxeo/pestaña 2] PLAN DE DIETA
+[boxeo/pestaña 2] En el campamento manda la dieta del corte; esta vuelve al acabar la pelea.
+[boxeo/pestaña 2] Comes bien y sin pasarte: fuera del campamento te quedas en un #% de grasa. Entrenando ganas algo de músculo.
+[boxeo/pestaña 2] Volumen
+[boxeo/pestaña 2] Comes de más: con pesas ganas músculo (unos #,# kg al mes si eres joven), y también grasa, hasta un #%. Para subir de categoría.
+[boxeo/pestaña 2] Definición
+[boxeo/pestaña 2] Déficit fuera del campamento: bajas al #% de grasa y llegas al campamento con menos que quitar. No ganas músculo.
+[boxeo/pestaña 2] Keto
+[boxeo/pestaña 2] Sin hidratos: bajas al #% de grasa. Ganas menos músculo que con la normal.
+[boxeo/pestaña 2] ESTILO DE VIDA
+[boxeo/pestaña 2] Equilibrado
+[boxeo/pestaña 2] Vida normal. Sin efectos especiales.
+[boxeo/pestaña 2] Recuperación Activa
+[boxeo/pestaña 2] Prioridad a descanso: yoga, saunas, crioterapia. Recuperación de fatiga +#% más rápida. Riesgo de lesión -#%.
+[boxeo/pestaña 2] Vida Social
+[boxeo/pestaña 2] Sales, conoces gente, medios. +Carisma/mes, +Seguidores. Moral alta pero fatiga acumula más rápido.
+[boxeo/pestaña 2] Modo Monje
+[boxeo/pestaña 2] Sin distracciones. Solo gym y cama. Disciplina +, Crecimiento de stats +#%. Moral baja lentamente.
+[boxeo/pestaña 2] DÓNDE VIVES
+[boxeo/pestaña 2] Madrid  ·  España
+[boxeo/pestaña 2] Buenos gimnasios y la familia cerca; Hacienda, también.
+[boxeo/pestaña 2] Impuestos de casa  ·  Vivir: $#/mes
+[boxeo/pestaña 2] MUDARSE
+[boxeo/pestaña 2] Con una pelea firmada no es momento de mudarse.
+[boxeo/pestaña 2] EJECUTAR DÍA DE CAMP
+[boxeo/pestaña 3] Consejo Mundial WBK
+[boxeo/pestaña 3] Riyad Fight Season
+[boxeo/pestaña 3] CINTURÓN DE PLATA
+[boxeo/pestaña 3] Boxeo  ·  #,# kg  ·  Nacional
+[boxeo/pestaña 3] Entre todos los de tu categoría, el #.
+[boxeo/pestaña 3] Campeón
+[boxeo/pestaña 3] ORIOL LORENZO
+[boxeo/pestaña 3] # defensas  ·  Desde #/#
+[boxeo/pestaña 3] Fer Pérez
+[boxeo/pestaña 3] España  ·  # años
+[boxeo/pestaña 3] #-#
+[boxeo/pestaña 3] Fer Blanco
+[boxeo/pestaña 3] Juan Prueba
+[boxeo/pestaña 3] LOS CINTURONES
+[boxeo/pestaña 3] Mundial
+[boxeo/pestaña 3] Vergil Ortian
+[boxeo/pestaña 3] Austin Willians
+[boxeo/pestaña 3] Asociación Mundial WBE
+[boxeo/pestaña 3] Jaron Enners
+[boxeo/pestaña 3] Federación Internacional IBV
+[boxeo/pestaña 3] Josh Kelany
+[boxeo/pestaña 3] Organización Mundial WBQ
+[boxeo/pestaña 3] Janibek Alimkhaney
+[boxeo/pestaña 3] Organización Internacional IBQ
+[boxeo/pestaña 3] Cinturón de la Lona
+[boxeo/pestaña 3] Sebastian Fundoda
+[boxeo/pestaña 3] Internacional
+[boxeo/pestaña 3] Matchrun Boxing
+[boxeo/pestaña 3] Liam Smish
+[boxeo/pestaña 3] Golden Kid Promotions
+[boxeo/pestaña 3] Shane Moska Jr
+[boxeo/pestaña 3] Top Rink
+[boxeo/pestaña 3] Jesus Gonzales
+[boxeo/pestaña 3] Queensbridge Promotions
+[boxeo/pestaña 3] Endry Saavera
+[boxeo/pestaña 3] Título Internacional WBK
+[boxeo/pestaña 3] Zufa Boxing
+[boxeo/pestaña 3] Jon Torres
+[boxeo/pestaña 3] Premier Boxing Kings
+[boxeo/pestaña 3] Troy Williams
+[boxeo/pestaña 3] Continental
+[boxeo/pestaña 3] Título Continental de Boxeo
+[boxeo/pestaña 3] Caoimhin Agyario
+[boxeo/pestaña 3] Nacional
+[boxeo/pestaña 3] Cinturón de Plata
+[boxeo/pestaña 3] Oriol Lorenzo
+[boxeo/pestaña 3] Título Nacional de Boxeo
+[boxeo/pestaña 3] Kerman Lejarrada
+[boxeo/pestaña 3] Local
+[boxeo/pestaña 3] Guantes de Barrio
+[boxeo/pestaña 3] Ángel Santos
+[boxeo/pestaña 3] LOS DE ANTES Y LO QUE HA PASADO
+[boxeo/móvil] Juan Prueba  ·  #,#K seguidores
+[boxeo/móvil] SEGUIDORES
+[boxeo/móvil] #,#K
+[boxeo/móvil] Prensa #/#
+[boxeo/móvil] MARCAS
+[boxeo/móvil] # de # contratos
+[boxeo/móvil] PRÓXIMA PELEA
+[boxeo/móvil] vs Fer Blanco
+[boxeo/móvil] Día #, Mes # / #  ·  en # días
+[boxeo/móvil] MMARC
+[boxeo/móvil] Por qué la pelea de Ilia Topurava importa más de lo que parece
+[boxeo/móvil] # abr #
+[boxeo/móvil] Cada día
+[boxeo/móvil] Mensajes
+[boxeo/móvil] Buzón
+[boxeo/móvil] Agenda
+[boxeo/móvil] Mi vida
+[boxeo/móvil] Agente
+[boxeo/móvil] Esquina
+[boxeo/móvil] Clínica
+[boxeo/móvil] # abr
+[boxeo/móvil] NOTIFICACIONES
+[boxeo/móvil] Sin notificaciones.
+[boxeo/app-mensajes] Buscar
+[boxeo/app-mensajes] Todos
+[boxeo/app-mensajes] Sin leer
+[boxeo/app-mensajes] Grupos
+[boxeo/app-mensajes] Primo Luis
+[boxeo/app-mensajes] ayer
+[boxeo/app-mensajes] Primo, ¿me puedes conseguir dos entradas para tu próxima pelea? Te las pago, eh.
+[boxeo/app-mensajes] Rafa
+[boxeo/app-mensajes] Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso.
+[boxeo/app-mensajes] El vestuario
+[boxeo/app-mensajes] Marcos: Mañana el coach llega tarde. Calentamiento por nuestra cuenta.
+[boxeo/app-mensajes] Papá
+[boxeo/app-mensajes] ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda.
+[boxeo/app-mensajes] Mamá
+[boxeo/app-mensajes] Te he dejado un táper de lentejas en la nevera. No digas que no.
+[boxeo/app-mensajes] +# # # #
+[boxeo/app-mensajes] Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio?
+[boxeo/app-mensajes] Tu entrenador
+[boxeo/app-mensajes] Nada de leer lo que dicen en las redes esta semana. Nada.
+[boxeo/app-mensajes] Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo.
+[boxeo/app-mensajes] Familia
+[boxeo/app-mensajes] Papá: Felicidades, crack. Los bollos, el lunes.
+[boxeo/app-mensajes] Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar.
+[boxeo/app-mensajes] MENSAJES
+[boxeo/app-buzon] # sin leer
+[boxeo/app-buzon] LEER TODO
+[boxeo/app-buzon] # mar #
+[boxeo/app-buzon] Tenemos algo para ti. Lo tienes en Inicio.
+[boxeo/app-buzon] TU MAESTRO
+[boxeo/app-buzon] # feb #
+[boxeo/app-buzon] Se te nota lo que has trabajado: Cruzado +#.
+[boxeo/app-buzon] # dic #
+[boxeo/app-buzon] TU ENTRENADOR
+[boxeo/app-buzon] Deberes hechos (lo que falló): la lección se queda. Movimiento y Jab +#.
+[boxeo/app-buzon] # nov #
+[boxeo/app-buzon] # oct #
+[boxeo/app-buzon] # sep #
+[boxeo/app-buzon] BUZÓN
+[boxeo/app-agenda] Abril #
+[boxeo/app-agenda] Día # abr
+[boxeo/app-agenda] Nada este día.
+[boxeo/app-agenda] Lo que viene
+[boxeo/app-agenda] ABR
+[boxeo/app-agenda] Pesaje
+[boxeo/app-agenda] Pelea vs Fer Blanco
+[boxeo/app-agenda] DIC
+[boxeo/app-agenda] Cierre de la temporada
+[boxeo/app-agenda] Se cuentan los objetivos
+[boxeo/app-agenda] OBJETIVOS
+[boxeo/app-agenda] Temporada #: # de # cumplidos
+[boxeo/app-agenda] Premio: $# y reputación
+[boxeo/app-agenda] Gana # combates
+[boxeo/app-agenda] Llega a #.# seguidores
+[boxeo/app-agenda] Cumplido
+[boxeo/app-agenda] #.#
+[boxeo/app-agenda] Los que quedan sin cumplir al cerrar el año pesan en la moral.
+[boxeo/app-agenda] AGENDA
+[boxeo/app-mi-vida] Tu gente
+[boxeo/app-mi-vida] Tu tiempo
+[boxeo/app-mi-vida] Tu imagen
+[boxeo/app-mi-vida] Te quedan # tardes sueltas este mes. Una visita se lleva #.
+[boxeo/app-mi-vida] Remedios
+[boxeo/app-mi-vida] Tu madre
+[boxeo/app-mi-vida] # años · Reparte paquetes
+[boxeo/app-mi-vida] Uña y carne
+[boxeo/app-mi-vida] El dinero le da igual
+[boxeo/app-mi-vida] Lleva la cuenta de todo
+[boxeo/app-mi-vida] Te echó una mano · #
+[boxeo/app-mi-vida] PASAR UNA TARDE
+[boxeo/app-mi-vida] Emilio
+[boxeo/app-mi-vida] Tu padre
+[boxeo/app-mi-vida] # años · Trabaja en la obra
+[boxeo/app-mi-vida] Os veis menos de lo que deberíais
+[boxeo/app-mi-vida] No olvida una
+[boxeo/app-mi-vida] Domingo
+[boxeo/app-mi-vida] Tu hermano
+[boxeo/app-mi-vida] # años · Busca trabajo
+[boxeo/app-mi-vida] Le cuesta pedir perdón
+[boxeo/app-mi-vida] Te dejó de lado · #
+[boxeo/app-mi-vida] MI VIDA
+[boxeo/app-agente] REPRESENTANTE
+[boxeo/app-agente] Sin representante: llevas tu carrera tú solo. Los agentes llaman cuando tu nombre tira: ganando y con público.
+[boxeo/app-agente] AGENTE
+[boxeo/app-esquina] EQUIPO DE ESQUINA
+[boxeo/app-esquina] Tu Hermano (Amateur)
+[boxeo/app-esquina] Grita mucho, ayuda poco. Gratis.
+[boxeo/app-esquina] Cutman Local
+[boxeo/app-esquina] Sabe cerrar cortes y poner hielo.
+[boxeo/app-esquina] $#/pelea
+[boxeo/app-esquina] Coach de Élite
+[boxeo/app-esquina] Lectura táctica perfecta y masajes recuperadores.
+[boxeo/app-esquina] Esquina Legendaria
+[boxeo/app-esquina] El mejor equipo del mundo. Te curan como por arte de magia.
+[boxeo/app-esquina] $#K/pelea
+[boxeo/app-esquina] Tu esquina curará vida y estamina entre rounds durante la pelea.
+[boxeo/app-esquina] ESQUINA
+[boxeo/app-clinica] LA CABEZA
+[boxeo/app-clinica] Tranquilo. Sin nada en la cabeza que le frene.
+[boxeo/app-clinica] SESIÓN CON EL PSICÓLOGO ($#)
+[boxeo/app-clinica] LA COMISIÓN
+[boxeo/app-clinica] Sin suspensiones: puedes pelear.
+[boxeo/app-clinica] LESIONES CRÓNICAS
+[boxeo/app-clinica] Moderada: tobillo
+[boxeo/app-clinica] OPERAR
+[boxeo/app-clinica] Operar cuesta $# (nada con seguro) y deja de baja unas semanas; la lesión se va para siempre.
+[boxeo/app-clinica] Lo que arrastras te resta un #% de rendimiento al entrenar, sube el riesgo de lesión y puede recaer en cualquier momento.
+[boxeo/app-clinica] TU SERVICIO MÉDICO
+[boxeo/app-clinica] Sin servicio médico: la edad y los golpes hacen su trabajo enteros.
+[boxeo/app-clinica] Necesita # meses contigo para rendir entero. Cambiar de servicio pierde la mitad de lo hecho.
+[boxeo/app-clinica] Fisio de confianza
+[boxeo/app-clinica] Un fisioterapeuta que te conoce: descargas después de cada sesión y revisiones.
+[boxeo/app-clinica] $#/MES
+[boxeo/app-clinica] Equipo médico propio
+[boxeo/app-clinica] Médico deportivo, fisio y preparador de prevención: cuello, articulaciones y pruebas cada mes.
+[boxeo/app-clinica] Centro de alto rendimiento
+[boxeo/app-clinica] Lo de las estrellas: tu propio centro, con médicos, fisios, nutrición y seguimiento diario.
+[boxeo/app-clinica] $#.#K/MES
+[boxeo/app-clinica] CLÍNICA
+[boxeo/app-prensa] Portada
+[boxeo/app-prensa] Tu carrera
+[boxeo/app-prensa] El mundo
+[boxeo/app-prensa] A fondo
+[boxeo/app-prensa] Tu reputación en prensa
+[boxeo/app-prensa] Desconocido: los medios no te han descubierto aún.
+[boxeo/app-prensa] OPINIÓN
+¡MMA! [boxeo/app-prensa] Llevo años haciendo vídeos de MMA y pocas veces me he quedado tan pegado a la pantalla como con Ilia Topurava.
+[boxeo/app-prensa] ·  Hoy
+[boxeo/app-prensa] Lo último
+[boxeo/app-prensa] FUERA DE FOCO
+[boxeo/app-prensa] Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz # de abril)
+[boxeo/app-prensa] Las felicitaciones llevan horas llegando.
+¡MMA! [boxeo/app-prensa] Doberdan MMA
+[boxeo/app-prensa] PRENSA
+[boxeo/app-redes] seguidores
+[boxeo/app-redes] @juanprueba
+[boxeo/app-redes] LA AFICIÓN
+[boxeo/app-redes] Quién te sigue, las peñas y lo que se dice
+[boxeo/app-redes] TRASH TALK
+[boxeo/app-redes] RESPETAR
+[boxeo/app-redes] HABLAN DE TI
+[boxeo/app-redes] El_doberdan
+[boxeo/app-redes] @eldoberdanMMA
+[boxeo/app-redes] · ahora
+[boxeo/app-redes] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz # de abril)
+[boxeo/app-redes] #.#K
+[boxeo/app-redes] Alexandre Zurawski
+[boxeo/app-redes] @eldiammante
+[boxeo/app-redes] Juan Prueba contra Fer Blanco. Ese día no me llaméis.
+[boxeo/app-redes] REDES
+[boxeo/app-marcas] PATROCINADORES
+[boxeo/app-marcas] Tu valor para las marcas
+[boxeo/app-marcas] tirón
+[boxeo/app-marcas] prensa
+[boxeo/app-marcas] Hueco #
+[boxeo/app-marcas] Las marcas llegan con victorias, seguidores y tirón.
+[boxeo/app-banco] Cuenta Pro
+[boxeo/app-banco] Saldo disponible
+[boxeo/app-banco] •••• #
+[boxeo/app-banco] Entra
+[boxeo/app-banco] Sale
+[boxeo/app-banco] -$#
+[boxeo/app-banco] Balance
+[boxeo/app-banco] TU BOLSILLO
+[boxeo/app-banco] Cómo vives, lo que debes y en qué estás metido
+[boxeo/app-banco] Cada mes
+[boxeo/app-banco] Patrocinios
+[boxeo/app-banco] +$#
+[boxeo/app-banco] Gimnasio
+[boxeo/app-banco] Coste de vida
+[boxeo/app-banco] Balance mensual
+[boxeo/app-banco] Movimientos de #
+[boxeo/app-banco] Entra $#
+[boxeo/app-banco] Sale $#
+[boxeo/app-banco] Viajes
+[boxeo/app-banco] Bolsas
+[boxeo/app-banco] Objetivos
+[boxeo/app-banco] Eventos
+[boxeo/app-banco] BANCO
+[boxeo/app-imagen] TU CANCIÓN DE ENTRADA
+[boxeo/app-imagen] ÉPICA
+[boxeo/app-imagen] Banda sonora de película: el público se viene arriba.
+[boxeo/app-imagen] RAP
+[boxeo/app-imagen] Con carisma, conecta con la gente joven.
+[boxeo/app-imagen] FLAMENCO
+[boxeo/app-imagen] En casa (España), el pabellón se cae.
+[boxeo/app-imagen] ROCK · AHORA
+[boxeo/app-imagen] Clásica: suma algo, siempre.
+[boxeo/app-imagen] SIN MÚSICA
+[boxeo/app-imagen] Sale concentrado, sin teatro: menos nervios, menos tirón.
+[boxeo/app-imagen] FUERA DEL GIMNASIO
+[boxeo/app-imagen] Encuentro con aficionados
+[boxeo/app-imagen] Una tarde de fotos y firmas: seguidores y tirón. Cansa un poco.
+[boxeo/app-imagen] HACERLO
+[boxeo/app-imagen] Aparición pagada
+[boxeo/app-imagen] Una firma o un evento de marca: $#.
+[boxeo/app-imagen] En las dos últimas semanas antes de una pelea, el campamento es sagrado.
+[boxeo/app-imagen] IMAGEN
+[boxeo/app-negocios] ACADEMIA
+[boxeo/app-negocios] Sin academia. Abre una y cobra cada mes dando clases.
+[boxeo/app-negocios] Nivel #
+[boxeo/app-negocios] al mes
+[boxeo/app-negocios] Cuesta $#.#K
+[boxeo/app-negocios] Te faltan $#.#K
+[boxeo/app-negocios] ABRIR ACADEMIA
+[boxeo/app-negocios] MARCA PERSONAL
+[boxeo/app-negocios] Registra tu marca personal. Aumenta carisma y atrae mejores patrocinadores.
+[boxeo/app-negocios] Te faltan $#
+[boxeo/app-negocios] REGISTRAR MARCA
+[boxeo/app-negocios] NEGOCIOS
+[boxeo/app-patrimonio] LO QUE VALES
+[boxeo/app-patrimonio] Dinero, tu casa a precio de venta y lo invertido.
+[boxeo/app-patrimonio] TU CASA
+[boxeo/app-patrimonio] Piso de alquiler
+[boxeo/app-patrimonio] Pagas alquiler: el coste de vida, entero.
+[boxeo/app-patrimonio] Piso en propiedad
+[boxeo/app-patrimonio] Sin alquiler: el coste de vida baja un #%. Descansas algo mejor. $# al mes.
+[boxeo/app-patrimonio] Casa con jardín
+[boxeo/app-patrimonio] Descansas mejor y en casa se respira: la carrera pesa menos. $# al mes.
+[boxeo/app-patrimonio] Casa con gimnasio
+[boxeo/app-patrimonio] Recuperas mucho mejor y tu familia te tiene más cerca. $# al mes.
+[boxeo/app-patrimonio] Mansión
+[boxeo/app-patrimonio] La mejor recuperación, y la casa que sale en las revistas: seguidores cada mes. $# al mes.
+[boxeo/app-patrimonio] $#.#M
+[boxeo/app-patrimonio] PATRIMONIO
+¡jaula! [boxeo/app-deportes] Fuera de la jaula también se pelea
+[boxeo/app-deportes] OTROS DEPORTES
+[boxeo/app-deportes] Lo tuyo
+[boxeo/app-deportes] Dónde competir
+[boxeo/app-deportes] LO PRÓXIMO
+[boxeo/app-deportes] Boxeo, a # asaltos / Contra Fer Blanco
+[boxeo/app-deportes] Faltan # días.
+[boxeo/app-deportes] VIVES DE ESTO
+[boxeo/app-deportes] Vives de lo que cobras por combate.
+[boxeo/app-deportes] El siguiente paso
+[boxeo/app-deportes] Ya puedes hablar con ellos.
+[boxeo/app-deportes] EN TU MISMA ACADEMIA
+[boxeo/app-deportes] Se entrena con la misma gente y a la misma hora. Puedes competir en todas a la vez.
+[boxeo/app-deportes] Amateur
+[boxeo/app-deportes] Torneos y tres asaltos. No se cobra: es el camino de Los Juegos.
+[boxeo/app-deportes] COMPETIR
+[boxeo/app-deportes] QUE SEA LO TUYO
+[boxeo/app-deportes] Primero, lo que tienes firmado.
+[boxeo/app-deportes] Sin guantes
+[boxeo/app-deportes] Las manos vendadas y nada más. Asaltos cortos y muchos cortes.
+[boxeo/app-deportes] DEPORTES
+[boxeo/app-tubo] Tubo
+[boxeo/app-tubo] Todo
+[boxeo/app-tubo] Sobre ti
+[boxeo/app-tubo] Tendencias
+[boxeo/app-tubo] RUMORES
+[boxeo/app-tubo] #:#
+¡MMA! [boxeo/app-tubo] Resumen semanal de las MMA: Ali Suleybekov, Magomed Sulimov y más
+¡Jaula! [boxeo/app-tubo] Desde La Jaula MMA · # visualizaciones · hace # días
+[boxeo/app-tubo] LOS
+[boxeo/app-tubo] PEORES
+[boxeo/app-tubo] Clasificando las # Peleas de abril en la UFA
+[boxeo/app-tubo] MMARC · # K visualizaciones · hace # días
+[boxeo/app-tubo] TOP
+[boxeo/app-tubo] Libra por libra en abril: mi top # actualizado
+¡MMA! [boxeo/app-tubo] MMA con Diego Ortiz · #,# K visualizaciones · hace # días
+[boxeo/app-cartas] Mis cartas
+[boxeo/app-cartas] Directo
+[boxeo/app-cartas] Completar
+[boxeo/app-cartas] Todas
+[boxeo/app-cartas] Tuyas
+[boxeo/app-cartas] Rivales
+[boxeo/app-cartas] Series
+[boxeo/app-cartas] Aún no hay ninguna. Se ganan peleando: el debut, el primer nocaut, los rivales grandes.
+[boxeo/app-cartas] CARTAS
+[boxeo/app-guia] Has leído # de # capítulos
+[boxeo/app-guia] LA GUÍA
+¡reja! [boxeo/app-guia] Buscar: ippon, permiso, reja
+[boxeo/app-guia] Capítulos
+[boxeo/app-guia] Deportes
+[boxeo/app-guia] Manual
+[boxeo/app-guia] NUEVO PARA TI
+[boxeo/app-guia] Solo puños, de la cintura para arriba. Quien cae tiene hasta diez. Se empieza a cuatro asaltos y se llega a doce en los grandes títulos.
+[boxeo/app-guia] EL DEBUT PROFESIONAL
+[boxeo/app-guia] La primera pelea en la que se cobra y que se queda para siempre en tu récord.
+[boxeo/app-guia] CONTRATOS
+[boxeo/app-guia] Cuántas peleas debes, lo que cobras por cada una y lo que no puedes hacer mientras tanto.
+[boxeo/app-guia] NEGOCIAR
+[boxeo/app-guia] La mesa donde se decide todo lo anterior.
+[boxeo/app-logros] TUS LOGROS
+[boxeo/app-logros] # / # desbloqueados
+[boxeo/app-logros] # / # secretos
+[boxeo/app-logros] El estreno
+[boxeo/app-logros] Tu primera victoria en este deporte.
+[boxeo/app-logros] La cuenta de diez
+[boxeo/app-logros] Gana un combate antes del último gong.
+[boxeo/app-logros] En racha
+[boxeo/app-logros] # victorias seguidas en este deporte.
+[boxeo/app-logros] Imparable
+[boxeo/app-logros] El primer cinturón
+[boxeo/app-logros] Queda campeón por primera vez.
+[boxeo/app-logros] Veterano
+[boxeo/app-logros] # combates en este deporte.
+[boxeo/app-logros] Rematador
+[boxeo/app-logros] # victorias antes del final.
+[boxeo/app-logros] Campeón nacional
+[boxeo/app-logros] Gana un título nacional.
+[boxeo/app-logros] LOGROS
+[boxeo/app-vitrina] Lo que ya no te quita nadie
+[boxeo/app-vitrina] La pared
+[boxeo/app-vitrina] Honores
+[boxeo/app-vitrina] Lo que eres
+[boxeo/app-vitrina] La pared está vacía. El primer clavo se pone solo, el día que toque.
+[boxeo/app-vitrina] VITRINA
+[boxeo/app-archivo] PALMARÉS
+[boxeo/app-archivo] Los premios de la gala de fin de año aparecerán aquí.
+[boxeo/app-archivo] CARA A CARA
+[boxeo/app-archivo] Aquí estarán los nombres con los que tienes historia.
+[boxeo/app-archivo] RETIRADOS
+[boxeo/app-archivo] Anthony Birchan
+[boxeo/app-archivo] Combate Continental  ·  # años  ·  #
+[boxeo/app-archivo] Renato Mocano
+[boxeo/app-archivo] Ultimate Fighting Association  ·  # años  ·  #
+[boxeo/app-archivo] Shinichi Tairov
+[boxeo/app-archivo] Pankration Pro  ·  # años  ·  #
+[boxeo/app-archivo] Bruno Cannetali
+[boxeo/app-archivo] Adriano Martinelli
+[boxeo/app-archivo] AMK Fight Nights  ·  # años  ·  #
+[boxeo/app-archivo] Satoru Kitaoki
+[boxeo/app-archivo] DEPTH FC  ·  # años  ·  #
+[boxeo/app-archivo] ARCHIVO
+ APPS boxeo: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}
+[boxeo/retirada] Ver y consultar
+[boxeo/retirada] Cartas
+[boxeo/retirada] Guía
+[boxeo/retirada] Logros
+[boxeo/retirada] Vitrina
+[boxeo/retirada] Archivo
+[sinGuantes/pestaña 0] SIN GUANTES
+[sinGuantes/pestaña 0] Boxeo sin guantes  ·  #,# kg
+[sinGuantes/pestaña 0] TÍTULO CONTINENTAL BKR  ·  BOXEO SIN GUANTES, A # ASALTOS
+[sinGuantes/pestaña 0] REECE
+[sinGuantes/pestaña 0] BROWN
+[sinGuantes/pestaña 0] GBR  #-#-#
+[sinGuantes/pestaña 0] Faltan # mes y # días  ·  Día #, Mes # / #
+[sinGuantes/pestaña 0] Cruzado + Ganchos
+[sinGuantes/pestaña 0] Gana # veces con el título en juego
+[sinGuantes/pestaña 1] Boxeo sin guantes
+[sinGuantes/pestaña 1] BARBILLA
+[sinGuantes/pestaña 1] POTENCIA
+[sinGuantes/pestaña 1] Suspensión médica por KO: te quedan # días sin pelear.
+[sinGuantes/pestaña 1] Campeón de Título Nacional sin Guantes desde oct #  ·  # defensas
+[sinGuantes/pestaña 1] TU HISTORIA
+[sinGuantes/pestaña 1] # momentos
+[sinGuantes/pestaña 1] Temporada redonda
+[sinGuantes/pestaña 1] Los # objetivos de #, cumplidos.
+[sinGuantes/pestaña 1] Campeón en Título Nacional sin Guantes
+[sinGuantes/pestaña 1] Conoces a tu hermano Ángel
+[sinGuantes/pestaña 1] Conociéndoos con Natalia
+[sinGuantes/pestaña 1] Tensión en casa
+[sinGuantes/pestaña 1] Confianza
+[sinGuantes/pestaña 1] La tensión sube con los campamentos y el cansancio; baja con los meses tranquilos. Con la casa en calma, la moral se sostiene sola.
+[sinGuantes/pestaña 1] La confianza se gana despacio y se pierde de golpe.
+[sinGuantes/pestaña 1] Reece King
+[sinGuantes/pestaña 1] Top Dogs  ·  #/#
+[sinGuantes/pestaña 1] TKO
+[sinGuantes/pestaña 1] Tino León
+[sinGuantes/pestaña 1] Título Nacional sin Guantes  ·  #/#
+[sinGuantes/pestaña 1] Gonzalo Montero
+[sinGuantes/pestaña 1] Hugo Domínguez
+[sinGuantes/pestaña 1] Nudillo Viejo  ·  #/#
+[sinGuantes/pestaña 1] Andrés Bravo
+[sinGuantes/pestaña 1] Decisión dividida
+[sinGuantes/pestaña 1] Boxeo sin guantes #-#
+[sinGuantes/pestaña 2] BOXEO SIN GUANTES
+[sinGuantes/pestaña 2] Lo que más cuenta aquí: cruzado, ganchos, jab. Va marcado abajo.
+[sinGuantes/pestaña 2] El maestro del barrio
+[sinGuantes/pestaña 2] $# al mes
+[sinGuantes/pestaña 2] Fabrice Yagoue Siaksu
+[sinGuantes/pestaña 2] Deja las cosas a medias · Quiere un cinturón
+[sinGuantes/pestaña 3] Bare Knuckle Fight Kings
+[sinGuantes/pestaña 3] Mundial WBKB sin Guantes
+[sinGuantes/pestaña 3] BARE KNUCKLE FIGHT KINGS
+[sinGuantes/pestaña 3] Boxeo sin guantes  ·  #,# kg  ·  Mundial
+[sinGuantes/pestaña 3] JON LARA
+[sinGuantes/pestaña 3] # defensa  ·  Desde #/#
+[sinGuantes/pestaña 3] Callum Morgan
+[sinGuantes/pestaña 3] Reino Unido  ·  # años
+[sinGuantes/pestaña 3] Elliot Palmer
+[sinGuantes/pestaña 3] EE.UU.  ·  # años
+[sinGuantes/pestaña 3] Gareth Owen
+[sinGuantes/pestaña 3] Ben Bonnin
+[sinGuantes/pestaña 3] Lalo Garrido
+[sinGuantes/pestaña 3] Cuba  ·  # años
+[sinGuantes/pestaña 3] Tony Sotero
+[sinGuantes/pestaña 3] Jonny Graves
+[sinGuantes/pestaña 3] Jon Lara
+[sinGuantes/pestaña 3] BKR Bareknuckle
+[sinGuantes/pestaña 3] Marcin Kozłowski
+[sinGuantes/pestaña 3] Gromada
+[sinGuantes/pestaña 3] James Lilei
+[sinGuantes/pestaña 3] Top Dogs
+[sinGuantes/pestaña 3] Mario Parra
+[sinGuantes/pestaña 3] Título Continental BKR
+[sinGuantes/pestaña 3] Título Nacional sin Guantes
+[sinGuantes/pestaña 3] Regional
+[sinGuantes/pestaña 3] Nudillo Viejo
+[sinGuantes/móvil] vs Reece Brown
+[sinGuantes/móvil] Por qué la pelea de Vladyslav Rudnilov importa más de lo que parece
+[sinGuantes/app-mensajes] ¿Has comido?
+[sinGuantes/app-mensajes] Chema
+[sinGuantes/app-mensajes] Esta noche cumple Nacho en el bar de siempre. ¿Te vienes?
+[sinGuantes/app-mensajes] Natalia
+[sinGuantes/app-mensajes] Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías.
+[sinGuantes/app-mensajes] El Chino: ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo.
+[sinGuantes/app-mensajes] Pesaje en unos días. Controla la báscula y no hagas tonterías.
+[sinGuantes/app-mensajes] Iván
+[sinGuantes/app-mensajes] Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes?
+[sinGuantes/app-mensajes] Papá: Hoy no hay sparring para el cumpleañero. Mañana, doble.
+[sinGuantes/app-mensajes] Tu madre dice que comes mal. Yo no digo nada. Pero come bien.
+[sinGuantes/app-buzon] A SOBRE LIMPIO
+[sinGuantes/app-buzon] Esta semana hay directo de cartas. Tienes un sobre guardado.
+[sinGuantes/app-buzon] TÍTULO CONTINENTAL BKR
+[sinGuantes/app-buzon] Queremos verte antes de hablar de nada. Un día, a puerta cerrada.
+[sinGuantes/app-buzon] BKR BAREKNUCKLE
+[sinGuantes/app-buzon] No tienen sitio en tu categoría.
+[sinGuantes/app-buzon] Deberes hechos (lo que falló): la lección se queda. Ganchos y Jab +#.
+[sinGuantes/app-agenda] MAY
+[sinGuantes/app-agenda] Fin de la suspensión
+[sinGuantes/app-agenda] Pelea vs Reece Brown
+[sinGuantes/app-agenda] Londres, Reino Unido
+[sinGuantes/app-agenda] Último pago
+[sinGuantes/app-agenda] El perro
+[sinGuantes/app-mi-vida] Tu pareja
+[sinGuantes/app-mi-vida] # años · Trabaja en un hospital
+[sinGuantes/app-mi-vida] # años · Tiene las manos de un taller
+[sinGuantes/app-prensa] Lo dije en el canal y lo repito aquí: lo de Vladyslav Rudnilov hay que verlo con calma.
+[sinGuantes/app-prensa] EN CASA
+¡MMA! [sinGuantes/app-prensa] SPANISH MMA
+[sinGuantes/app-redes] La agencia Vértice Management contacta a Juan Prueba.
+[sinGuantes/app-banco] +$#.#K
+[sinGuantes/app-banco] Entra $#.#K
+[sinGuantes/app-banco] Clases en el gimnasio
+[sinGuantes/app-banco] Otros deportes
+[sinGuantes/app-deportes] Boxeo sin guantes, a # asaltos / Contra Reece Brown
+[sinGuantes/app-deportes] Clases en el gimnasio: $# al mes.
+[sinGuantes/app-deportes] Te dijeron que no hace poco. Espera un par de meses.
+[sinGuantes/app-deportes] Profesional
+[sinGuantes/app-deportes] Con bolsa, veladas y cinturones. Un combate por noche.
+[sinGuantes/app-tubo] LUDOVIT KLEINER
+[sinGuantes/app-tubo] BRUTAL
+[sinGuantes/app-tubo] ABRO SOBRES tras la victoria de Ludovit Kleiner: ¿saldrá su carta? 😍
+[sinGuantes/app-tubo] A Sobre Limpio · # visualizaciones · hace un momento
+[sinGuantes/app-tubo] NADIE LO VIO
+[sinGuantes/app-tubo] Nadie daba un duro por Vladyslav Rudnilov... y ganó a Ilhom Nazimbaev
+¡Jaula! [sinGuantes/app-tubo] Desde La Jaula MMA · # visualizaciones · hace # día
+[sinGuantes/app-tubo] APRENDE
+[sinGuantes/app-tubo] COMBATE con Yoshinori Horiuchi Por Segunda Vez
+[sinGuantes/app-tubo] Cesar Alonso Fight · #,# K visualizaciones · hace # días
+[sinGuantes/app-cartas] Campeón en otro deporte
+[sinGuantes/app-cartas] #-#-#  ·  #
+[sinGuantes/app-cartas] NUEVA
+[sinGuantes/app-guia] Boxeo con las manos vendadas y nada más. Asaltos de dos minutos. Los cortes deciden más que los jueces.
+[sinGuantes/app-logros] A puño limpio
+[sinGuantes/app-vitrina] Cinturón de Título Nacional sin Guantes
+[sinGuantes/app-vitrina] Boxeo sin guantes  ·  #,# kg  ·  # meses
+[sinGuantes/app-vitrina] Lo llevas tú
+[sinGuantes/app-vitrina] # defensas
+[sinGuantes/app-vitrina] Una pieza en la pared.
+[sinGuantes/app-archivo] Pedro Sousa
+¡MMA! [sinGuantes/app-archivo] Hexa MMA  ·  # años  ·  #
+[sinGuantes/app-archivo] Vener Galilov
+[sinGuantes/app-archivo] Absolute Championship League  ·  # años  ·  #
+[sinGuantes/app-archivo] Shinya Aokira
+[sinGuantes/app-archivo] Rizen FF  ·  # años  ·  #
+[sinGuantes/app-archivo] Pawel Politena
+[sinGuantes/app-archivo] Fight Nations Tour  ·  # años  ·  #
+ APPS sinGuantes: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}
+[kickboxing/pestaña 0] KICKBOXING
+[kickboxing/pestaña 0] Kickboxing  ·  # kg
+[kickboxing/pestaña 0] LO SIGUIENTE
+[kickboxing/pestaña 0] K-# World
+[kickboxing/pestaña 0] Mientras tanto, aquí te cogen.
+[kickboxing/pestaña 0] Tu meta: Liga de los Pabellones.
+[kickboxing/pestaña 0] Esperas respuesta de ONI Kickboxing.
+[kickboxing/pestaña 0] Si no buscas, según pasen los días te llamará alguien.
+[kickboxing/pestaña 0] HABLAR CON ELLOS
+[kickboxing/pestaña 0] DÓNDE COMPETIR
+[kickboxing/pestaña 0] CAMBIAR
+[kickboxing/pestaña 0] ENTRENAMIENTO
+[kickboxing/pestaña 0] Patadas + Cruzado
+[kickboxing/pestaña 0] DESCANSAR # DÍAS
+[kickboxing/pestaña 1] Kickboxing
+[kickboxing/pestaña 1] # kg
+[kickboxing/pestaña 1] PATADAS
+[kickboxing/pestaña 1] Aprendes a buen ritmo.
+[kickboxing/pestaña 1] Conociéndoos con Carla
+[kickboxing/pestaña 1] Pepe Soto
+[kickboxing/pestaña 1] Liga de los Pabellones  ·  #/#
+[kickboxing/pestaña 1] Quique Jiménez
+[kickboxing/pestaña 1] Biel Muñoz
+[kickboxing/pestaña 1] Quique Moreno
+[kickboxing/pestaña 1] Kickboxing #-#
+¡MMA! [kickboxing/pestaña 1] Récord de kickboxing: #-#. No cuenta en el de MMA.
+[kickboxing/pestaña 2] Lo que más cuenta aquí: patadas, cruzado, ganchos. Va marcado abajo.
+[kickboxing/pestaña 2] Patadas
+[kickboxing/pestaña 2] Jesus Ela Mba
+[kickboxing/pestaña 2] Da lo que no tiene · Quiere un cinturón
+[kickboxing/pestaña 2] Gabriel Claudio Landi
+[kickboxing/pestaña 2] El dinero le tira · Quiere un cinturón
+[kickboxing/pestaña 2] Sin pelea, con esta dieta y tu vida, tu cuerpo va hacia #,# kg.
+[kickboxing/pestaña 2] Llegando bien a la semana de pelea (con #,# kg) sacarías un #,#% de agua: corte normal.
+[kickboxing/pestaña 3] GLORYA Kickboxing
+[kickboxing/pestaña 3] ONI Kickboxing
+[kickboxing/pestaña 3] GLORYA KICKBOXING
+[kickboxing/pestaña 3] Kickboxing  ·  # kg  ·  Mundial
+[kickboxing/pestaña 3] CHINGIZ ALLAMOV
+[kickboxing/pestaña 3] Matteo Rinaldi
+[kickboxing/pestaña 3] Surinam  ·  # años
+[kickboxing/pestaña 3] Tyjani Beztali
+[kickboxing/pestaña 3] Países Bajos  ·  # años
+[kickboxing/pestaña 3] Marat Grigoryan
+[kickboxing/pestaña 3] Armenia  ·  # años
+[kickboxing/pestaña 3] Sitthichai Sitsongpeenang
+[kickboxing/pestaña 3] Tailandia  ·  # años
+[kickboxing/pestaña 3] Rukiya Anpos
+[kickboxing/pestaña 3] Japón  ·  # años
+[kickboxing/pestaña 3] Kaito Onorez
+[kickboxing/pestaña 3] Tayfun Ozcon
+[kickboxing/pestaña 3] Turquía  ·  # años
+[kickboxing/pestaña 3] # KG
+[kickboxing/pestaña 3] Chingiz Allamov
+[kickboxing/pestaña 3] Superbon Singmakin
+[kickboxing/pestaña 3] Mundial ISKB
+[kickboxing/pestaña 3] Mundial WKM
+[kickboxing/pestaña 3] Kacper Muszynsari
+[kickboxing/pestaña 3] Enfurion
+[kickboxing/pestaña 3] Ruslan Nagibin
+[kickboxing/pestaña 3] RISER
+[kickboxing/pestaña 3] Kazuki Matsuto
+[kickboxing/pestaña 3] Kunlan Fight
+[kickboxing/pestaña 3] Ouyang Fengtao
+[kickboxing/pestaña 3] Título Continental ISKB
+[kickboxing/pestaña 3] Darryl Verdugo
+[kickboxing/pestaña 3] Liga de los Pabellones
+[kickboxing/pestaña 3] Dídac Crespo
+[kickboxing/pestaña 3] Título Nacional de Kickboxing
+[kickboxing/pestaña 3] Krash
+[kickboxing/pestaña 3] Kakushi Takano
+[kickboxing/pestaña 3] Golpe Limpio
+[kickboxing/pestaña 3] Aitor Hidalgo
+[kickboxing/móvil] Tang Kaifeng contra Niko Aikonin: lo que de verdad nos dejó la pelea
+[kickboxing/app-mensajes] Carla
+[kickboxing/app-mensajes] Estoy viendo la serie sin ti. Lo siento, no he podido aguantar.
+[kickboxing/app-mensajes] Han sacado tu foto en el periódico del pueblo. La he comprado tres veces.
+[kickboxing/app-mensajes] He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta?
+[kickboxing/app-mensajes] Sara: Vamos todos a verte. Ya tenemos las entradas.
+[kickboxing/app-mensajes] Duerme. Es lo que más te va a ayudar ahora mismo.
+[kickboxing/app-mensajes] Vamos a ir media familia a verte. ¿Hay descuento para los tuyos o qué?
+[kickboxing/app-mensajes] El Chino
+[kickboxing/app-mensajes] Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento.
+[kickboxing/app-mensajes] Nos vamos de casa rural el finde. Dime que esta vez sí.
+[kickboxing/app-mensajes] Papá: ¡Felicidades, máquina!
+[kickboxing/app-mensajes] El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves?
+[kickboxing/app-buzon] Dicen que aún no sabes competir a sus reglas.
+[kickboxing/app-buzon] LIGA DE LOS PABELLONES
+[kickboxing/app-buzon] Se te nota lo que has trabajado: Movimiento +#.
+[kickboxing/app-agenda] Contesta ONI Kickboxing
+[kickboxing/app-agenda] A tu solicitud
+[kickboxing/app-agenda] FEB
+[kickboxing/app-agenda] Un sueldo para tus padres
+[kickboxing/app-mi-vida] # años · Da clases en un colegio
+[kickboxing/app-mi-vida] Habla antes de pensar
+[kickboxing/app-mi-vida] Lo que empieza, lo acaba
+[kickboxing/app-prensa] Hay peleas que se olvidan al día siguiente y peleas que te obligan a escribir. La de Tang Kaifeng es de las segundas.
+[kickboxing/app-prensa] Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz # de abril)
+¡MMA! [kickboxing/app-prensa] MMA con Diego Ortiz
+[kickboxing/app-redes] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz # de abril)
+[kickboxing/app-redes] ¿Alguien sabe cuándo vuelve a competir Juan Prueba? Se le echa de menos.
+[kickboxing/app-deportes] Full contact
+[kickboxing/app-deportes] Solo por encima de la cintura, y en torneos.
+[kickboxing/app-deportes] Sanda
+¡plataforma! [kickboxing/app-deportes] La versión china: además se proyecta y se tira de la plataforma.
+[kickboxing/app-tubo] HERMANITOS
+[kickboxing/app-tubo] Opinión de Lucas Corbella tras ganar a Stefan Zuparec
+¡MMA! [kickboxing/app-tubo] MMA con Diego Ortiz · # visualizaciones · hace # día
+[kickboxing/app-tubo] PELEAS POR HACER TRAS LA ÚLTIMA VELADA DE LA UFA!
+[kickboxing/app-tubo] DORMIR
+[kickboxing/app-tubo] Alexander Shablin tras su victoria ante Park Si-woods
+¡derribos! [kickboxing/app-guia] Puños, patadas y una rodilla por agarre. Sin codos, sin derribos. Tres asaltos, o cinco si hay un cinturón: no hay tiempo de estudiar.
+[kickboxing/app-logros] Sin esperar a la campana
+[kickboxing/app-archivo] Koshi Matsuto
+[kickboxing/app-archivo] Paulo Ricardo Rodriguez
+[kickboxing/app-archivo] Shoto Brasil  ·  # años  ·  #
+ APPS kickboxing: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}

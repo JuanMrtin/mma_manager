@@ -1,0 +1,1264 @@
+BUZON x1 [boxeo] Cinturón de Plata: Se acabó el plazo para defenderlo. El cinturón queda vacante. / Lo que ganaste sigue siendo tuyo.
+BUZON x1 [boxeo] Cinturón de Plata: Se ha cumplido el plazo para defender el cinturón. Te damos 3 meses más. Después queda vacante.
+BUZON x1 [boxeo] La prensa deportiva: Finalista: Premio a la deportividad. Se lo ha llevado otro.
+BUZON x1 [boxeo] Redes: No te ibas a ninguna parte. Los que te creyeron no se ríen.
+BUZON x1 [boxeo] Submission Undertown: Tenemos algo para ti. Está en la app Deportes.
+BUZON x1 [boxeo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Ganchos y Cruzado +1.
+BUZON x1 [kickboxing] El consejo de deportes: Te conceden la mención al mérito deportivo. Por acercar su deporte a la gente.
+BUZON x1 [kickboxing] GLORYA Kickboxing: No han contestado.
+BUZON x1 [kickboxing] GLORYA Kickboxing: No tienen sitio en tu categoría.
+BUZON x1 [kickboxing] Guía: Capítulo nuevo: Tu promotora y sus otras disciplinas.
+BUZON x1 [kickboxing] K-2 World: No han contestado.
+BUZON x1 [kickboxing] Liga de los Pabellones: Queremos verte antes de hablar de nada. Un día, a puerta cerrada.
+BUZON x1 [kickboxing] Liga de los Pabellones: Se acabó el plazo para defenderlo. El cinturón queda vacante. / Lo que ganaste sigue siendo tuyo.
+BUZON x1 [kickboxing] Liga de los Pabellones: Se ha cumplido el plazo para defender el cinturón. Te damos 3 meses más. Después queda vacante.
+BUZON x1 [kickboxing] ONI Kickboxing: No tienen sitio en tu categoría.
+BUZON x1 [kickboxing] Raul Santos Saldano: He cogido un turno en un almacén. Medio año sin aparecer por allí, hasta que pague lo que debo.
+BUZON x1 [kickboxing] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Cruzado y Jab +1.
+BUZON x1 [kickboxing] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Jab y Movimiento +1.
+BUZON x1 [kickboxing] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Movimiento y Patadas +1.
+BUZON x1 [kickboxing] Tu gimnasio: Gia Podoshvili ha dejado los asaltos duros. Dice que quiere seguir viniendo a los cuarenta, y ya se le nota mejor.
+BUZON x1 [sinGuantes] BKR Bareknuckle: Dicen que aún no sabes competir a sus reglas.
+BUZON x1 [sinGuantes] BKR Bareknuckle: No tienen sitio en tu categoría.
+BUZON x1 [sinGuantes] La prensa deportiva: Finalista: Deportista del año para la prensa. Se lo ha llevado otro.
+BUZON x1 [sinGuantes] Mundial WBKB sin Guantes: No han contestado.
+BUZON x1 [sinGuantes] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Cruzado y Movimiento +1.
+BUZON x1 [sinGuantes] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Movimiento y Ganchos +1.
+BUZON x1 [sinGuantes] Título Nacional sin Guantes: Se acabó el plazo para defenderlo. El cinturón queda vacante. / Lo que ganaste sigue siendo tuyo.
+BUZON x1 [sinGuantes] Título Nacional sin Guantes: Se ha cumplido el plazo para defender el cinturón. Te damos 3 meses más. Después queda vacante.
+BUZON x10 [sinGuantes] BKR Bareknuckle: Tenemos algo para ti. Lo tienes en Inicio.
+BUZON x2 [boxeo] Consejo Mundial WBK: No han contestado.
+BUZON x2 [boxeo] La prensa deportiva: Finalista: Portada del año. Se lo ha llevado otro.
+BUZON x2 [boxeo] Michel Martos: He alquilado un local. Tiene goteras y es mío. Pásate cuando quieras, pero a entrenar ya no vuelvo.
+BUZON x2 [boxeo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Ganchos y Movimiento +1.
+BUZON x2 [boxeo] Tu maestro: Se te nota lo que has trabajado: Jab +1.
+BUZON x2 [kickboxing] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Cruzado y Ganchos +1.
+BUZON x2 [kickboxing] Tu maestro: Se te nota lo que has trabajado: Patadas +1.
+BUZON x3 [boxeo] Cinturón de Plata: No tienen sitio en tu categoría.
+BUZON x3 [boxeo] Cinturón de Plata: Queremos verte antes de hablar de nada. Un día, a puerta cerrada.
+BUZON x3 [boxeo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Jab y Ganchos +1.
+BUZON x31 [boxeo] Cinturón de Plata: Tenemos algo para ti. Lo tienes en Inicio.
+BUZON x4 [boxeo] Tu maestro: Se te nota lo que has trabajado: Ganchos +1.
+BUZON x4 [boxeo] Tu maestro: Se te nota lo que has trabajado: Movimiento +1.
+BUZON x4 [sinGuantes] BKR Bareknuckle: No han contestado.
+BUZON x4 [sinGuantes] BKR Bareknuckle: Queremos verte antes de hablar de nada. Un día, a puerta cerrada.
+BUZON x4 [sinGuantes] Mundial WBKB sin Guantes: Queremos verte antes de hablar de nada. Un día, a puerta cerrada.
+BUZON x4 [sinGuantes] Título Nacional sin Guantes: Tenemos algo para ti. Lo tienes en Inicio.
+BUZON x5 [kickboxing] K-2 World: Tenemos algo para ti. Lo tienes en Inicio.
+BUZON x6 [kickboxing] Liga de los Pabellones: Tenemos algo para ti. Lo tienes en Inicio.
+BUZON x8 [boxeo] Tu entrenador: Deberes hechos (lo que falló): la lección se queda. Jab y Cruzado +1.
+BUZON x8 [kickboxing] GLORYA Kickboxing: Tenemos algo para ti. Lo tienes en Inicio.
+BUZON x86 [boxeo] A Sobre Limpio: Esta semana hay directo de cartas. Tienes un sobre guardado.
+BUZON x9 [boxeo] Tu maestro: Se te nota lo que has trabajado: Cruzado +1.
+HITO x1 [boxeo] El coche de los carteles: 
+HITO x1 [boxeo] Lo dejas con Elena: 
+HITO x1 [kickboxing] Campeón en GLORYA Kickboxing: Kickboxing
+HITO x1 [kickboxing] Campeón en Liga de los Pabellones: Kickboxing
+HITO x1 [kickboxing] Conoces a tu hermano Ángel: 
+HITO x1 [kickboxing] Lo dejas con Beatriz: 
+HITO x1 [kickboxing] Mención al mérito deportivo: El consejo de deportes
+HITO x1 [sinGuantes] Campeón en BKR Bareknuckle: Boxeo sin guantes
+HITO x1 [sinGuantes] Campeón en Título Nacional sin Guantes: Boxeo sin guantes
+HITO x1 [sinGuantes] Conoces a tu hermano Manuel: 
+HITO x1 [sinGuantes] Lo dejas con Laura: 
+HITO x2 [boxeo] Campeón en Cinturón de Plata: Boxeo
+HITO x2 [sinGuantes] Campeón en Título Continental BKR: Boxeo sin guantes
+HITO x3 [boxeo] Os vais a vivir juntos: Con Elena.
+HITO x4 [boxeo] Temporada redonda: Los 3 objetivos de 2030, cumplidos.
+LOGRO x1 [boxeo] dep.boxeo.fin
+LOGRO x1 [boxeo] dep.boxeo.nacional
+LOGRO x1 [boxeo] dep.boxeo.oro
+LOGRO x1 [boxeo] dep.boxeo.primera
+LOGRO x1 [boxeo] dep.boxeo.racha5
+LOGRO x1 [boxeo] dep.boxeo.veinte
+LOGRO x1 [kickboxing] dep.kickboxing.defensa
+LOGRO x1 [kickboxing] dep.kickboxing.fin
+LOGRO x1 [kickboxing] dep.kickboxing.mundial
+LOGRO x1 [kickboxing] dep.kickboxing.nacional
+LOGRO x1 [kickboxing] dep.kickboxing.oro
+LOGRO x1 [kickboxing] dep.kickboxing.primera
+LOGRO x1 [kickboxing] dep.kickboxing.racha5
+LOGRO x1 [kickboxing] dep.kickboxing.veinte
+LOGRO x1 [sinGuantes] dep.sinGuantes.continental
+LOGRO x1 [sinGuantes] dep.sinGuantes.defensa
+LOGRO x1 [sinGuantes] dep.sinGuantes.fin
+LOGRO x1 [sinGuantes] dep.sinGuantes.nacional
+LOGRO x1 [sinGuantes] dep.sinGuantes.oro
+LOGRO x1 [sinGuantes] dep.sinGuantes.primera
+LOGRO x1 [sinGuantes] dep.sinGuantes.racha5
+LOGRO x1 [sinGuantes] dep.sinGuantes.veinte
+LOGRO x3 [boxeo] homework
+LOGRO x3 [boxeo] season_perfect
+MENSAJE x1 [boxeo] Dani el Toro (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeo] Dani el Toro (El vestuario): Felicidades, crack. Los bollos, el lunes. <¡Gracias a todos!>
+MENSAJE x1 [boxeo] Dani el Toro (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeo] Dani el Toro (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [boxeo] El Chino (El Chino): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [boxeo] El Chino (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeo] El Chino (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeo] El Chino (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [boxeo] Elena (Elena): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [boxeo] Elena (Elena): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [boxeo] Elena (Elena): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [boxeo] Elena (Elena): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [boxeo] Elena (Elena): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [boxeo] Elena (Elena): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [boxeo] Elena (Elena): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [boxeo] Elena (Elena): ¿Cenamos fuera esta noche? Te echo de menos. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [boxeo] Elena (Elena): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [boxeo] Elena (Elena): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [boxeo] Elena (Elena): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [boxeo] Francesco (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [boxeo] Francesco (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeo] Francesco (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. <¡Gracias a todos!>
+MENSAJE x1 [boxeo] Geiker (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [boxeo] Iván (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeo] Iván (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeo] Iván (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeo] Iván (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeo] Kike (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeo] Kike (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeo] Kike (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [boxeo] Kike (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeo] Kike (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [boxeo] Lucas (sparring) (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeo] Lucas (sparring) (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. 
+MENSAJE x1 [boxeo] Lucas (sparring) (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeo] Lucía (Lucía): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [boxeo] Lucía (Lucía): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [boxeo] Lucía (Lucía): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [boxeo] Lucía (Lucía): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [boxeo] Lucía (Lucía): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [boxeo] Lucía (Lucía): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [boxeo] Lucía (Lucía): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [boxeo] Marcos (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeo] Marcos (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeo] Maxsuel (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [boxeo] Pablo (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [boxeo] Roberto (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [boxeo] Roberto (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [boxeo] Roberto (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [boxeo] Rosa (Rosa): Última cuota pagada. Te debo una cena desde hace un año. Hoy. 
+MENSAJE x1 [boxeo] Sara (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [boxeo] Sara (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [boxeo] Sara (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeo] Toni (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [boxeo] Toni (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [boxeo] Toni (Toni): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [boxeo] Toni (Toni): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [kickboxing] Adrian (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Antonio (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [kickboxing] Antonio (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [kickboxing] Antonio (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [kickboxing] Antonio (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Beatriz (Beatriz): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [kickboxing] Beatriz (Beatriz): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [kickboxing] Beatriz (Beatriz): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [kickboxing] Beatriz (Beatriz): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [kickboxing] Beatriz (Beatriz): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [kickboxing] Beatriz (Beatriz): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [kickboxing] Beatriz (Beatriz): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [kickboxing] Beatriz (Beatriz): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [kickboxing] Beatriz (Beatriz): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [kickboxing] Beatriz (Beatriz): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [kickboxing] Beatriz (Beatriz): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Me encanta la idea.><Esta noche, tú y yo en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [kickboxing] Dani el Toro (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Dani el Toro (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [kickboxing] El Chino (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [kickboxing] El Chino (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [kickboxing] El Chino (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [kickboxing] El Chino (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [kickboxing] Florin (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Gia (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [kickboxing] Gia (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Gia (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [kickboxing] Guillermo (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Guillermo (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [kickboxing] Iván (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Iván (Iván): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [kickboxing] Iván (Iván): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [kickboxing] Iván (Iván): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [kickboxing] Kike (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [kickboxing] Kike (El vestuario): Felicidades, crack. Los bollos, el lunes. <¡Gracias a todos!>
+MENSAJE x1 [kickboxing] Kike (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Kike (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [kickboxing] Kike (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. <¡Gracias a todos!>
+MENSAJE x1 [kickboxing] Kike (El vestuario): ¡Felicidades, máquina! <¡Gracias a todos!>
+MENSAJE x1 [kickboxing] Kike (Kike): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [kickboxing] Kike (Kike): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [kickboxing] Kike (Kike): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [kickboxing] Lucas (sparring) (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x1 [kickboxing] Lucas (sparring) (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [kickboxing] Lucas (sparring) (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Lucas (sparring) (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Lucas (sparring) (Lucas (sparring)): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [kickboxing] Lucas (sparring) (Lucas (sparring)): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [kickboxing] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [kickboxing] Marcos (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Marcos (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Marcos (Marcos): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [kickboxing] Marouan (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [kickboxing] Marouan (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [kickboxing] Nahuel (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. 
+MENSAJE x1 [kickboxing] Nahuel (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Raul (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. 
+MENSAJE x1 [kickboxing] Ruben (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [kickboxing] Sara (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Sara (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Sara (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Sara (El vestuario): ¡Felicidades, máquina! <¡Gracias a todos!>
+MENSAJE x1 [kickboxing] Toni (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Toni (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x1 [kickboxing] Toni (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Toni (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Yo me apunto.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [kickboxing] Toni (Toni): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGuantes] Alexander (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [sinGuantes] Dani el Toro (Dani el Toro): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGuantes] Dani el Toro (Dani el Toro): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGuantes] Dani el Toro (Dani el Toro): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGuantes] Dani el Toro (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. <¡Gracias a todos!>
+MENSAJE x1 [sinGuantes] Dani el Toro (El vestuario): Mañana el coach llega tarde. Calentamiento por nuestra cuenta. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Dani el Toro (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. 
+MENSAJE x1 [sinGuantes] Dani el Toro (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [sinGuantes] Eder (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] El Chino (El Chino): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sinGuantes] El Chino (El Chino): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sinGuantes] El Chino (El vestuario): ¿Quién viene el sábado a la velada del pabellón? Pelea el chaval de Iván. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Fabrice (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Gabriel (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [sinGuantes] Gabriel (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Gia (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x1 [sinGuantes] Guillermo (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. <¡Gracias a todos!>
+MENSAJE x1 [sinGuantes] Guillermo (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [sinGuantes] Iván (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Iván (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [sinGuantes] Iván (El vestuario): Felicidades, crack. Los bollos, el lunes. <¡Gracias a todos!>
+MENSAJE x1 [sinGuantes] Kike (El vestuario): Nueva norma del coach: el que llegue tarde, cien burpees. No es broma. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Kike (El vestuario): ¡Felicidades, máquina! 
+MENSAJE x1 [sinGuantes] Kike (Kike): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x1 [sinGuantes] Laura (Laura): Estoy viendo la serie sin ti. Lo siento, no he podido aguantar. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [sinGuantes] Laura (Laura): Hace semanas que no hacemos nada juntos. ¿Este finde? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [sinGuantes] Laura (Laura): Hace semanas que no hacemos nada juntos. ¿Este finde? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [sinGuantes] Laura (Laura): He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea? <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [sinGuantes] Laura (Laura): Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto? <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [sinGuantes] Laura (Laura): Me lo pasé genial. ¿Repetimos cuando acabes de entrenar? 
+MENSAJE x1 [sinGuantes] Laura (Laura): Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [sinGuantes] Laura (Laura): ¿Cenamos fuera esta noche? Te echo de menos. <Me encanta la idea.><Esta noche, tú y yo en casa.><Estoy muerto, ¿mañana?>
+MENSAJE x1 [sinGuantes] Laura (Laura): ¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí. <Claro. Reservo yo.><Mejor peli y sofá en casa.><Esta semana no puedo, el campamento me mata.>
+MENSAJE x1 [sinGuantes] Lucas (sparring) (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Lucas (sparring) (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Lucas (sparring) (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x1 [sinGuantes] Lucas (sparring) (El vestuario): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x1 [sinGuantes] Lucas (sparring) (El vestuario): Se ha roto otra vez la ducha de la izquierda. Aviso. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Luis (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Luis (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [sinGuantes] Marcos (El vestuario): El que se haya llevado mis vendas rojas, que las devuelva. Sé quién eres. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Marcos (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x1 [sinGuantes] Marcos (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. 
+MENSAJE x1 [sinGuantes] Marcos (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Marcos (Marcos): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sinGuantes] Marcos (Marcos): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x1 [sinGuantes] Pablo (El vestuario): Ha venido un chaval nuevo que pega como un camión. Mañana lo veis. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Pablo (Pablo): ¿Quedamos mañana? Hace mil que no te veo la cara. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x1 [sinGuantes] Sara (El vestuario): Cena de equipo el viernes. Sin excusas, que luego nadie viene. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Sara (El vestuario): ¿Alguien tiene un protector bucal que le sobre? El mío ya no es de este mundo. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Toni (El vestuario): Alguien ha dejado el cronómetro puesto en asaltos de cinco minutos. Quiero nombres. <Yo me apunto.><Jajajaja><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Toni (El vestuario): El saco grande se ha descolgado. Yo no he sido. Bueno, un poco. <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x1 [sinGuantes] Toni (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. 
+MENSAJE x1 [sinGuantes] Toni (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x1 [sinGuantes] Toni (El vestuario): ¿Alguien se apunta a correr el domingo a las ocho? <Contad conmigo.><Qué grupo este.><Silenciar el grupo>
+MENSAJE x10 [boxeo] +34 656 141 756 (+34 656 141 756): Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta? <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x10 [boxeo] +34 683 637 420 (+34 683 637 420): Me he tatuado tu frase de la última entrevista. Sé que es raro, pero quería que lo supieras. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x2 [boxeo] Dani el Toro (Dani el Toro): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [boxeo] Dani el Toro (Dani el Toro): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [boxeo] Dani el Toro (Dani el Toro): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [boxeo] Dani el Toro (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x2 [boxeo] Dani el Toro (El vestuario): ¡Felicidades, máquina! <¡Gracias a todos!>
+MENSAJE x2 [boxeo] El Chino (El Chino): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [boxeo] El Chino (El Chino): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [boxeo] Gia (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x2 [boxeo] Iván (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x2 [boxeo] Iván (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x2 [boxeo] Iván (Iván): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [boxeo] Iván (Iván): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [boxeo] Iván (Iván): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [boxeo] Kike (Kike): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [boxeo] Kike (Kike): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [boxeo] Lucas (sparring) (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. 
+MENSAJE x2 [boxeo] Lucas (sparring) (El vestuario): Hoy no hay sparring para el cumpleañero. Mañana, doble. <¡Gracias a todos!>
+MENSAJE x2 [boxeo] Lucas (sparring) (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x2 [boxeo] Lucas (sparring) (Lucas (sparring)): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [boxeo] Lucas (sparring) (Lucas (sparring)): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [boxeo] Lucas (sparring) (Lucas (sparring)): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [boxeo] Marcos (El vestuario): Un año más viejo y todavía pegas como un crío. Felicidades. <¡Gracias a todos!>
+MENSAJE x2 [boxeo] Marcos (Marcos): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [boxeo] Marcos (Marcos): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [boxeo] Rafa (Rafa): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [boxeo] Rafa (Rafa): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [boxeo] Rafa (Rafa): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [boxeo] Rafa (Rafa): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [boxeo] Rafa (Rafa): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [boxeo] Rafa (Rafa): Nos vamos de casa rural el finde. Dime que esta vez sí. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [boxeo] Rafa (Rafa): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [boxeo] Rafa (Rafa): ¿Quedamos mañana? Hace mil que no te veo la cara. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [boxeo] Sara (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x2 [boxeo] Sara (Sara): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [kickboxing] Florin (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x2 [kickboxing] Nacho (Nacho): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [kickboxing] Nacho (Nacho): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [kickboxing] Nacho (Nacho): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [kickboxing] Nacho (Nacho): Nos vamos de casa rural el finde. Dime que esta vez sí. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [kickboxing] Nacho (Nacho): ¿Quedamos mañana? Hace mil que no te veo la cara. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [kickboxing] Nahuel (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x2 [sinGuantes] +34 639 232 954 (+34 639 232 954): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x2 [sinGuantes] El Chino (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x2 [sinGuantes] El Chino (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x2 [sinGuantes] Gabriel (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x2 [sinGuantes] Kike (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x2 [sinGuantes] Luis (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x2 [sinGuantes] Pablo (Pablo): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [sinGuantes] Pablo (Pablo): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [sinGuantes] Pablo (Pablo): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sinGuantes] Pablo (Pablo): Esta noche cumple Nacho en el bar de siempre. ¿Te vienes? <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sinGuantes] Pablo (Pablo): Hay concierto el viernes y tengo una entrada de más. Para ti si la quieres. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sinGuantes] Pablo (Pablo): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [sinGuantes] Pablo (Pablo): Nos vamos de casa rural el finde. Dime que esta vez sí. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sinGuantes] Pablo (Pablo): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x2 [sinGuantes] Pablo (Pablo): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x2 [sinGuantes] Sara (Sara): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x2 [sinGuantes] Toni (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x2 [sinGuantes] Toni (Toni): El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x2 [sinGuantes] Toni (Toni): Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes? <Claro. El jueves a las seis.><Esta vez no puedo, estoy hasta arriba.>
+MENSAJE x3 [boxeo] +34 642 751 058 (+34 642 751 058): Cuánto postureo y qué poca pelea. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x3 [boxeo] +34 690 121 825 (+34 690 121 825): Siempre digo que vas a perder. Algún día acierto. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x3 [boxeo] Dani el Toro (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x3 [boxeo] Iván (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x3 [boxeo] Iván (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x3 [boxeo] Mamá (Mamá): 21 ya. Parece que fue ayer cuando te apuntaste al gimnasio del barrio. Felicidades. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x3 [boxeo] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x3 [boxeo] Mamá (Mamá): ¡23! Esta noche, tarta. Aunque estés a dieta. Un trozo pequeño. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x3 [boxeo] Mamá (Mamá): ¡Felicidades, hijo! 22 años. Cuídate mucho, que te conozco. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x3 [boxeo] Marcos (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x3 [boxeo] Marcos (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x3 [boxeo] Marcos (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x3 [boxeo] Papá (Familia): Un año más viejo y todavía pegas como un crío. Felicidades. 
+MENSAJE x3 [boxeo] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x3 [boxeo] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x3 [boxeo] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x3 [boxeo] Rafa (Rafa): Barbacoa el domingo en el campo. Tú pones el hielo y nada más. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x3 [boxeo] Rafa (Rafa): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [boxeo] Sara (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x3 [boxeo] Sara (Sara): Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento. <Cuenta conmigo.><Ahora no, lo siento.>
+MENSAJE x3 [kickboxing] El Chino (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x3 [kickboxing] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x3 [kickboxing] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x3 [kickboxing] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x3 [kickboxing] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x3 [kickboxing] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Sí, mamá. Gracias.><Luego te cuento.>
+MENSAJE x3 [kickboxing] Nacho (Nacho): Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso. <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x3 [kickboxing] Nacho (Nacho): Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [kickboxing] Nacho (Nacho): Me han regalado dos entradas para el baloncesto. Pista. ¿Vienes? <Me paso un rato y me voy pronto.><¡Cuenta conmigo!><Estoy en campamento, otra vez será.>
+MENSAJE x3 [kickboxing] Nacho (Nacho): Partido del Madrid el sábado en mi casa. Hay sitio en el sofá. <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [kickboxing] Nacho (Nacho): Torneo de pádel de los del barrio. Nos falta uno. ¿Te animas? <Voy, pero un rato.><Me apunto, que lo necesito.><Esta vez no puedo, de verdad.>
+MENSAJE x3 [kickboxing] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x3 [kickboxing] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x3 [sinGuantes] +34 685 852 375 (+34 685 852 375): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x3 [sinGuantes] Mamá (Mamá): El domingo es el santo de la abuela. Que no se te olvide llamarla. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x3 [sinGuantes] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x3 [sinGuantes] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x3 [sinGuantes] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x3 [sinGuantes] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Habría forma de conseguirle una entrada? <Invito yo, no te preocupes.><Te paso el enlace de la promotora.><Están agotadas, lo siento.>
+MENSAJE x3 [sinGuantes] Primo Luis (Primo Luis): Primo, ¿me puedes conseguir dos entradas para tu próxima pelea? Te las pago, eh. <Invito yo, no te preocupes.><Te paso el enlace de la promotora.><Están agotadas, lo siento.>
+MENSAJE x3 [sinGuantes] Primo Luis (Primo Luis): Que dice mi novia que si hay entradas para la pelea, que le hace ilusión. <Te las regalo yo.><Te las consigo, pero pagando.><Esta vez no puedo, están imposibles.>
+MENSAJE x3 [sinGuantes] Toni (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x3 [sinGuantes] Toni (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x4 [boxeo] +34 620 596 133 (+34 620 596 133): Eres un paquete. El próximo te duerme. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x4 [boxeo] +34 679 713 520 (+34 679 713 520): Retírate ya, que da pena verte. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x4 [boxeo] Dani el Toro (El vestuario): Os aviso: he hecho una pancarta y es enorme. 
+MENSAJE x4 [boxeo] Dani el Toro (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x4 [boxeo] Iván (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x4 [boxeo] Lucas (sparring) (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x4 [boxeo] Mamá (Mamá): He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta? <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x4 [boxeo] Papá (Familia): Felicidades, crack. Los bollos, el lunes. 
+MENSAJE x4 [boxeo] Papá (Familia): Hoy no hay sparring para el cumpleañero. Mañana, doble. 
+MENSAJE x4 [boxeo] Papá (Familia): ¡Felicidades, máquina! 
+MENSAJE x4 [boxeo] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x4 [boxeo] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Dale recuerdos de mi parte.><Este finde voy y lo vemos.>
+MENSAJE x4 [boxeo] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Jajaja, qué grande eres, papá.><Luego te llamo.>
+MENSAJE x4 [boxeo] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Habría forma de conseguirle una entrada? <Te las regalo yo.><Te paso el enlace de la promotora.><Están agotadas, lo siento.>
+MENSAJE x4 [boxeo] Primo Luis (Primo Luis): Primo, ¿me puedes conseguir dos entradas para tu próxima pelea? Te las pago, eh. <Invito yo, no te preocupes.><Te las consigo, pero pagando.><Esta vez no puedo, están imposibles.>
+MENSAJE x4 [boxeo] Primo Luis (Primo Luis): Que dice mi novia que si hay entradas para la pelea, que le hace ilusión. <Te las regalo yo.><Te paso el enlace de la promotora.><Están agotadas, lo siento.>
+MENSAJE x4 [boxeo] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay descuento para los tuyos o qué? <Invito yo, no te preocupes.><Te las consigo, pero pagando.><Esta vez no puedo, están imposibles.>
+MENSAJE x4 [boxeo] Sara (El vestuario): El sábado, camisetas del gimnasio en primera fila. 
+MENSAJE x4 [kickboxing] +34 634 164 405 (+34 634 164 405): Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x4 [kickboxing] +34 644 935 152 (+34 644 935 152): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x4 [kickboxing] Mamá (Mamá): ¿Has comido? <Que sí, que estoy bien.><Te llamo esta noche.>
+MENSAJE x4 [kickboxing] Papá (Papá): Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x4 [kickboxing] Papá (Papá): Tu madre dice que comes mal. Yo no digo nada. Pero come bien. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x4 [kickboxing] Primo Luis (Primo Luis): Oye, mi jefe es superfan tuyo. ¿Habría forma de conseguirle una entrada? <Te las regalo yo.><Te paso el enlace de la promotora.><Esta vez no puedo, están imposibles.>
+MENSAJE x4 [kickboxing] Primo Luis (Primo Luis): Primo, ¿me puedes conseguir dos entradas para tu próxima pelea? Te las pago, eh. <Invito yo, no te preocupes.><Te las consigo, pero pagando.><Están agotadas, lo siento.>
+MENSAJE x4 [sinGuantes] Marcos (El vestuario): Última semana. Ya está todo hecho. A disfrutar. 
+MENSAJE x4 [sinGuantes] Papá (Papá): Me he apuntado al gimnasio. Para mayores, tranquilo. Pero ya me duele todo. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x4 [sinGuantes] Papá (Papá): ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x4 [sinGuantes] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay descuento para los tuyos o qué? <Te las regalo yo.><Te las consigo, pero pagando.><Esta vez no puedo, están imposibles.>
+MENSAJE x5 [boxeo] +34 604 980 517 (+34 604 980 517): Te han regalado todas las peleas. Todo el mundo lo sabe. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x5 [boxeo] +34 621 760 186 (+34 621 760 186): Te han regalado todas las peleas. Todo el mundo lo sabe. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x5 [boxeo] +34 639 154 676 (+34 639 154 676): Cuánto postureo y qué poca pelea. <Bloquear><Ven al gimnasio y me lo dices a la cara.><Ignorarlo>
+MENSAJE x5 [boxeo] +34 656 405 098 (+34 656 405 098): Retírate ya, que da pena verte. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x5 [boxeo] +34 688 273 639 (+34 688 273 639): Siempre digo que vas a perder. Algún día acierto. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x5 [boxeo] +34 688 887 910 (+34 688 887 910): Eres un paquete. El próximo te duerme. <Bloquear><Cuando quieras, valiente.><Ignorarlo>
+MENSAJE x5 [boxeo] Dani el Toro (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x5 [boxeo] Lucas (sparring) (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x5 [boxeo] Sara (El vestuario): Vamos todos a verte. Ya tenemos las entradas. 
+MENSAJE x5 [boxeo] Toni (El vestuario): Esta semana te dejo ganar en el sparring. Solo esta. 
+MENSAJE x5 [kickboxing] Primo Luis (Primo Luis): Que dice mi novia que si hay entradas para la pelea, que le hace ilusión. <Te las regalo yo.><Te paso el enlace de la promotora.><Esta vez no puedo, están imposibles.>
+MENSAJE x5 [kickboxing] Primo Luis (Primo Luis): Vamos a ir media familia a verte. ¿Hay descuento para los tuyos o qué? <Invito yo, no te preocupes.><Te las consigo, pero pagando.><Están agotadas, lo siento.>
+MENSAJE x6 [boxeo] Mamá (Mamá): Hace 20 años que me cambiaste la vida. Felicidades, mi niño. <Gracias, de verdad. Sois lo mejor.>
+MENSAJE x6 [boxeo] Mamá (Mamá): Me ha preguntado la vecina si le puedes firmar una foto para su nieto. <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x6 [boxeo] Sara (El vestuario): Come poco, duerme mucho y no mires el móvil. Bueno, este grupo sí. 
+MENSAJE x6 [boxeo] Tu entrenador (Tu entrenador): Duerme. Es lo que más te va a ayudar ahora mismo. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x6 [boxeo] Tu entrenador (Tu entrenador): Esta semana, poco y bueno. Lo difícil ya está hecho. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x6 [boxeo] Tu entrenador (Tu entrenador): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x7 [boxeo] +34 608 534 121 (+34 608 534 121): Mi padre está en el hospital y lo único que le anima es verte competir. ¿Le mandarías un audio? <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x7 [boxeo] +34 612 198 689 (+34 612 198 689): Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x7 [boxeo] +34 661 628 349 (+34 661 628 349): Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar. <Claro. Pasaos por el gimnasio.><Lo miro cuando acabe el campamento.><Dejarlo en visto>
+MENSAJE x7 [boxeo] +34 687 634 271 (+34 687 634 271): Tengo un gimnasio pequeño en mi pueblo. ¿Podríamos usar tu foto en el cartel? Sin ánimo de lucro. <Cuenta con ello.><Ahora no puedo, lo siento.><Dejarlo en visto>
+MENSAJE x7 [boxeo] Mamá (Mamá): Te he dejado un táper de lentejas en la nevera. No digas que no. <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x7 [boxeo] Mamá (Mamá): ¿Duermes bien? Te noto cansado en las fotos. <Que sí, que estoy bien.><Luego te cuento.>
+MENSAJE x7 [boxeo] Mamá (Mamá): ¿Has comido? <Sí, mamá. Gracias.><Te llamo esta noche.>
+MENSAJE x7 [boxeo] Tu entrenador (Tu entrenador): Nada de leer lo que dicen en las redes esta semana. Nada. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x7 [boxeo] Tu entrenador (Tu entrenador): Nada de leer lo que dicen en las redes esta semana. Nada. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x7 [boxeo] Tu entrenador (Tu entrenador): Pesaje en unos días. Controla la báscula y no hagas tonterías. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x7 [boxeo] Tu entrenador (Tu entrenador): Repasamos el plan una vez más el jueves y ya no se toca. <Todo bajo control.><Dejarlo en visto>
+MENSAJE x7 [sinGuantes] Papá (Papá): El coche hace un ruido raro. Ya sé que no sabes de coches, pero te lo cuento. <Jajaja, qué grande eres, papá.><Este finde voy y lo vemos.>
+MENSAJE x8 [boxeo] Tu entrenador (Tu entrenador): Duerme. Es lo que más te va a ayudar ahora mismo. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x8 [boxeo] Tu entrenador (Tu entrenador): Repasamos el plan una vez más el jueves y ya no se toca. <Entendido. Cabeza fría.><Dejarlo en visto>
+MENSAJE x8 [sinGuantes] Papá (Papá): Han sacado tu foto en el periódico del pueblo. La he comprado tres veces. <Dale recuerdos de mi parte.><Luego te llamo.>
+MENSAJE x9 [boxeo] Tu entrenador (Tu entrenador): Esta semana, poco y bueno. Lo difícil ya está hecho. <Todo bajo control.><Dejarlo en visto>
+MOMENTO x1 [boxeo] +3 moral · +5 fatiga · Doce asaltos de manoplas con tu entrenador contando en voz baja.
+MOMENTO x1 [boxeo] Antonio Josep Marti Segarba se va de Gimnasio Local (Tu Barrio) y llega Dara O'Sullavan a entrenar contigo.
+MOMENTO x1 [boxeo] Dara O'Sullavan se va de Gimnasio Local (Tu Barrio) y llega Gia Podoshvili a entrenar contigo.
+MOMENTO x1 [boxeo] Francesco Morita, tu compañero de gimnasio, cuelga los guantes. El vestuario le despide.
+MOMENTO x1 [kickboxing] +1 Patadas · +5 fatiga · Doscientas patadas por lado. El saco se mueve; tú también.
+MOMENTO x1 [kickboxing] +4 fatiga · La espinilla ya no duele al dar. Duele al dormir.
+MOMENTO x1 [kickboxing] +5 fatiga · Doscientas patadas por lado. El saco se mueve; tú también.
+MOMENTO x1 [kickboxing] Los deberes del último combate (lo que falló) se quedan sin hacer.
+MOMENTO x1 [sinGuantes] +5 fatiga · Las manos en hielo mientras cenas. Coges el tenedor como puedes.
+MOMENTO x1 [sinGuantes] -3 moral · Ves tu último combate sin sonido. Tres veces.
+MOMENTO x1 [sinGuantes] Gabriel Claudio Landi, tu compañero de gimnasio, lo deja. El vestuario le despide.
+MOMENTO x12 [boxeo] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Kickboxer de Denver.
+MOMENTO x2 [boxeo] +1 Cruzado · +5 fatiga · Doce asaltos de manoplas con tu entrenador contando en voz baja.
+MOMENTO x2 [boxeo] +1 Ganchos · +5 fatiga · Doce asaltos de manoplas con tu entrenador contando en voz baja.
+MOMENTO x2 [boxeo] +1 Jab · +5 fatiga · Doce asaltos de manoplas con tu entrenador contando en voz baja.
+MOMENTO x2 [boxeo] +1 Movimiento · +3 fatiga · Toda la tarde trabajando solo la izquierda. La derecha, atada al cinturón.
+MOMENTO x2 [boxeo] +1 Movimiento · +5 fatiga · Doce asaltos de manoplas con tu entrenador contando en voz baja.
+MOMENTO x2 [boxeo] +3 fatiga · Toda la tarde trabajando solo la izquierda. La derecha, atada al cinturón.
+MOMENTO x2 [boxeo] +4 fatiga · +2 moral · Comba hasta que el suelo suena solo.
+MOMENTO x2 [boxeo] +4 fatiga · Comba hasta que el suelo suena solo.
+MOMENTO x2 [boxeo] +5 fatiga · Doce asaltos de manoplas con tu entrenador contando en voz baja.
+MOMENTO x2 [boxeo] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Nak muay de Bangkok.
+MOMENTO x2 [sinGuantes] +6 fatiga · Series en la pista hasta que se va la luz.
+MOMENTO x2 [sinGuantes] En el vestuario han colgado una foto tuya. Está torcida.
+MOMENTO x3 [boxeo] +$120 · Das una clase a una empresa. Vienen con zapatillas de correr.
+MOMENTO x3 [boxeo] +1 cardio · +6 fatiga · Series en la pista hasta que se va la luz.
+MOMENTO x3 [boxeo] +1 disciplina · Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [boxeo] +2 moral · +3 fatiga · Toda la tarde trabajando solo la izquierda. La derecha, atada al cinturón.
+MOMENTO x3 [boxeo] +3 fatiga · +1 disciplina · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x3 [boxeo] +3 fatiga · -1 disciplina · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x3 [boxeo] +3 fatiga · Pechuga, arroz y báscula. Mañana, lo mismo.
+MOMENTO x3 [boxeo] +4 fatiga · Ayudas con los pequeños. Uno te gana y lo celebra en serio.
+MOMENTO x3 [boxeo] +5 fatiga · Doble sesión. Cenas de pie, mirando la nevera.
+MOMENTO x3 [boxeo] +6 fatiga · -2 moral · Cuatro horas de furgoneta para entrenar una.
+MOMENTO x3 [boxeo] -$70 · Licencia federativa y seguro. Todos los años sube un poco.
+MOMENTO x3 [boxeo] -1 disciplina · Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [boxeo] -3 fatiga · Cena del equipo. Nadie habla de pesos en toda la noche.
+MOMENTO x3 [boxeo] -3 moral · +1 disciplina · Ves tu último combate sin sonido. Tres veces.
+MOMENTO x3 [boxeo] -3 moral · Uno que empezó después que tú te gana en el entrenamiento.
+MOMENTO x3 [boxeo] -5 fatiga · El fisio del club te hace un hueco y no te cobra.
+MOMENTO x3 [boxeo] -7 fatiga · Hoy solo estirar y a casa. El cuerpo lo agradece.
+MOMENTO x3 [boxeo] Llega un sparring nuevo a Gimnasio Local (Tu Barrio): Muay thai de Curitiba.
+MOMENTO x3 [boxeo] Llegas el primero toda la semana. Ya tienes llave.
+MOMENTO x3 [boxeo] Tu maestro te pone de ejemplo. Te arde la cara.
+MOMENTO x4 [boxeo] +2 moral · En el vestuario han colgado una foto tuya. Está torcida.
+MOMENTO x47 [boxeo] +94 seguidores · Un vídeo tuyo de once segundos le gusta a gente que no conoces.
+MOMENTO x5 [boxeo] +1K seguidores · Un vídeo tuyo de once segundos le gusta a gente que no conoces.
+MOMENTO x5 [boxeo] -5 fatiga · +2 moral · El fisio del club te hace un hueco y no te cobra.
+MOMENTO x55 [boxeo] Gia Podoshvili se va de Gimnasio Local (Tu Barrio) y llega Francesco Morita a entrenar contigo.
+MOMENTO x6 [boxeo] +4 moral · Tu maestro te pone de ejemplo. Te arde la cara.
+MOMENTO x7 [boxeo] +3 moral · -3 fatiga · Cena del equipo. Nadie habla de pesos en toda la noche.
+NOTICIA x1 [boxeo] Absolute Championship League vuelve a la televisión.
+NOTICIA x1 [boxeo] Alexander Matmurov vuelve a pelear a los 39 años y firma con CWL. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [boxeo] El cinturón de M-2 Global queda vacante. Roman Pugas es el nuevo campeón.
+NOTICIA x1 [boxeo] El cinturón de ONI Championship queda vacante. Seiya Matsuoka es el nuevo campeón.
+NOTICIA x1 [boxeo] El cinturón de Road Fight Club queda vacante. Seo-jun Choi es el nuevo campeón.
+NOTICIA x1 [boxeo] El cinturón de Way of Warlords FC queda vacante. Ethan Burmington es el nuevo campeón.
+NOTICIA x1 [boxeo] El contrato de Juan Prueba con BossGear International ha expirado.
+NOTICIA x1 [boxeo] Hikaru Yoshida vuelve a pelear a los 35 años y firma con GWR. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [boxeo] João Pedro Dantas deja Northstar Gym (Montreal): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x1 [boxeo] Juan Prueba cierra acuerdo con BossGear International.
+NOTICIA x1 [boxeo] Juan Prueba cierra acuerdo con ZONA Fight Club.
+NOTICIA x1 [boxeo] Juan Prueba firma en Submission Undertown: solo sumisión contra Kyle Holmes.
+NOTICIA x1 [boxeo] Juan Prueba gana a Liam Smish en Matchrun Boxing por TKO en el asalto 3.
+NOTICIA x1 [boxeo] Juan Prueba y Liam Smish empatan en Matchrun Boxing.
+NOTICIA x1 [boxeo] KSV Fight Night y AMK Fight Nights se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [boxeo] Kim Kyung-pyon vuelve a pelear a los 36 años y firma con RIZ. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [boxeo] ONI Championship recorta gastos: no llena.
+NOTICIA x1 [boxeo] Pro Fighters Championship y Rizen FF se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [boxeo] Roberto Satoshi Souzano vuelve a pelear a los 38 años y firma con KSV. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [boxeo] Tomás Belmonte deja los banquillos a los 64 años. Se va de Northstar Gym (Montreal).
+NOTICIA x1 [boxeo] Usman Nurmalov deja Atlantic Elite Team (Florida) y se va a APEX FIGHT LAB (Las Vegas).
+NOTICIA x1 [kickboxing] Alasha Pride ficha a Guillermo Gascón.
+NOTICIA x1 [kickboxing] DEPTH FC ficha a Marouan Knizia.
+NOTICIA x1 [kickboxing] Dedrek Sanderson vuelve a pelear a los 39 años y firma con RFC. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [kickboxing] El cinturón de Octagram League queda vacante. Baiel Talavera uulu es el nuevo campeón.
+NOTICIA x1 [kickboxing] El contrato de Juan Prueba con EliteForm Gym Chain ha expirado.
+NOTICIA x1 [kickboxing] Juan Prueba cierra acuerdo con EliteForm Gym Chain.
+NOTICIA x1 [kickboxing] Juan Prueba recibe un reconocimiento: Mención al mérito deportivo. Por acercar su deporte a la gente.
+NOTICIA x1 [kickboxing] Juan Prueba y Tayfun Ozcon empatan en GLORYA Kickboxing.
+NOTICIA x1 [kickboxing] KSV Fight Night y Gulf Warriors se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [kickboxing] Koya Saika gana a Juan Prueba en K-2 World por KO en el asalto 2.
+NOTICIA x1 [kickboxing] Koya Saika gana a Juan Prueba en K-2 World por decisión unánime.
+NOTICIA x1 [kickboxing] M-2 Global abre la cartera: ficha a Rafael Azevedo, Brett Pastran, Lom-Ali Eskiyev y 3 más.
+NOTICIA x1 [kickboxing] Nandin-Erdene Mungunbat vuelve a pelear a los 41 años y firma con CBC. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [kickboxing] Nico Echeverrye cuelga los guantes y abre su gimnasio en Seattle: Gimnasio Echeverrye.
+NOTICIA x1 [kickboxing] ONI Championship se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x1 [kickboxing] ONI Championship vuelve a la televisión.
+NOTICIA x1 [kickboxing] ONI Championship y Absolute Championship League se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [kickboxing] Ouyang Fengtao gana a Juan Prueba en GLORYA Kickboxing por KO en el asalto 3.
+NOTICIA x1 [kickboxing] Ricardo Calvo, campeón en Mundial WBKB sin Guantes (boxeo sin guantes).
+NOTICIA x1 [kickboxing] Takashi Matsumoto cuelga los guantes y abre su gimnasio en Tokio: Gimnasio Matsumoto.
+NOTICIA x1 [kickboxing] Tariq Pellow vuelve a pelear a los 30 años y firma con CWL. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [kickboxing] Ultimate Fighting Association recorta gastos: creció más de la cuenta.
+NOTICIA x1 [kickboxing] Ultimate Fighting Association se lanza a Argentina: hará eventos allí los dos próximos años.
+NOTICIA x1 [kickboxing] Un fondo de inversión compra M-2 Global: bolsas dobles y fichajes de nombre.
+NOTICIA x1 [kickboxing] 🎂 Juan Prueba cumple años y pelea estos días. En el gimnasio ya han encargado la tarta, por si acaso.
+NOTICIA x1 [sinGuantes] Absolute Championship League y KSV Fight Night se dan la mano: sus campeones podrán cruzarse.
+NOTICIA x1 [sinGuantes] El contrato de Juan Prueba con ProGuard Equipment ha expirado.
+NOTICIA x1 [sinGuantes] Estevan Martins, campeón en EBJ Invitational (solo sumisión).
+NOTICIA x1 [sinGuantes] Han Guk Junio vuelve a pelear a los 36 años y firma con BKC. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 [sinGuantes] James Lilei gana a Juan Prueba en BKR Bareknuckle por decisión dividida.
+NOTICIA x1 [sinGuantes] James Lilei gana a Juan Prueba en BKR Bareknuckle por decisión unánime.
+NOTICIA x1 [sinGuantes] Jimmy Sandlimov vuelve a pelear a los 35 años y firma con CBC. «Las facturas no se retiran», ha dicho.
+NOTICIA x1 [sinGuantes] Juan Prueba cierra acuerdo con ProGuard Equipment.
+NOTICIA x1 [sinGuantes] Juan Prueba firma en Mundial WBKB sin Guantes: boxeo sin guantes contra Karol Piotrowski.
+NOTICIA x1 [sinGuantes] Juan Prueba gana a Arthur Santos en BKR Bareknuckle por decisión unánime.
+NOTICIA x1 [sinGuantes] Juri Oharada cuelga los guantes y abre su gimnasio en Manila: Gimnasio Oharada.
+NOTICIA x1 [sinGuantes] KSV Fight Night abre la cartera: ficha a Richie Lewin, Raycon Matiele Barborik, Egor Popović y 3 más.
+NOTICIA x1 [sinGuantes] La comisión suspende a Juan Prueba hasta alta médica: 180 días si no pasa las pruebas neurológicas, 60 si salen limpias.
+NOTICIA x1 [sinGuantes] Lom-Ali Eskiyev cuelga los guantes a los 37 años con un récord de 30-8. Se acaba una era en la división.
+NOTICIA x1 [sinGuantes] Park Tae-joun, campeón en Mundial WTK de Taekwondo (taekwondo).
+NOTICIA x1 [sinGuantes] Reece King gana a Juan Prueba en Título Continental BKR por TKO en el asalto 3.
+NOTICIA x1 [sinGuantes] Sidney Outland cuelga los guantes y abre su gimnasio en Lima: Gimnasio Outland.
+NOTICIA x1 [sinGuantes] Tang Kaifeng prueba en boxeo sin guantes: debuta con Bare Knuckle Fight Kings.
+NOTICIA x1 [sinGuantes] Un fondo de inversión compra KSV Fight Night: bolsas dobles y fichajes de nombre.
+NOTICIA x1 [sinGuantes] Vladimir Lengálek vuelve a pelear a los 37 años y firma con OKT. Le preguntan por qué y se encoge de hombros.
+NOTICIA x1 ¡JAULA! [boxeo] Eun-woo Yu (6-0) se gana la UFA en la Contender: gana a Daiki Ikeda por DEC en el 3.
+NOTICIA x1 ¡JAULA! [kickboxing] Canon Swansen (11-3-1) se gana la UFA en la Contender: gana a Marcelo Augusta por SUB en el 3.
+NOTICIA x1 ¡JAULA! [kickboxing] Felipe Nunes (7-0) se gana la UFA en la Contender: gana a Young-jae Min por DEC en el 3.
+NOTICIA x1 ¡JAULA! [sinGuantes] Gadzhimurad Magomedayev (9-0-1) se gana la UFA en la Contender: gana a Davlet Karaev por DEC en el 3.
+NOTICIA x1 ¡MMA! ¡JAULA! [boxeo] Ilia Topurava deja Lemaire Boxe & MMA y se va a APEX FIGHT LAB (Las Vegas).
+NOTICIA x1 ¡MMA! ¡JAULA! [kickboxing] Arman Tsaturyan deja Desert Mind MMA (Albuquerque): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x1 ¡MMA! ¡JAULA! [kickboxing] Hexa MMA abre la cartera: ficha a Jermaine Edwares, Patrick Fisher, Asilbek Qorjonov y 3 más.
+NOTICIA x1 ¡MMA! ¡JAULA! [kickboxing] Un fondo de inversión compra Hexa MMA: bolsas dobles y fichajes de nombre.
+NOTICIA x1 ¡MMA! ¡JAULA! [sinGuantes] Cage Warlords asalta a Oktagen MMA: se lleva a Predrag Bogosavlovic, Mateusz Malinowski, Hugo Boigeol Baggionini y 1 más.
+NOTICIA x1 ¡MMA! ¡JAULA! [sinGuantes] El cinturón de Oktagen MMA queda vacante. Said-Khusein Akhyadayev es el nuevo campeón.
+NOTICIA x1 ¡MMA! ¡JAULA! [sinGuantes] Everett Garrity deja los banquillos a los 65 años. Se va de Desert Mind MMA (Albuquerque).
+NOTICIA x1 ¡MMA! ¡JAULA! [sinGuantes] Ilia Topurava deja Desert Mind MMA (Albuquerque) y se va a APEX FIGHT LAB (Las Vegas).
+NOTICIA x1 ¡jaula! ¡JAULA! [boxeo] Jannes Vercaert deja kickboxing y debuta en la jaula: CFF.
+NOTICIA x1 ¡jaula! ¡JAULA! [boxeo] Rolan Zinnatiev deja combat sambo y debuta en la jaula: SHB.
+NOTICIA x1 ¡jaula! ¡JAULA! [sinGuantes] Andrei Kornilov deja sambo y debuta en la jaula: LGA.
+NOTICIA x1 ¡jaula! ¡JAULA! [sinGuantes] Saleh Essam deja combat sambo y debuta en la jaula: OKT.
+NOTICIA x1 ¡jaula! ¡JAULA! [sinGuantes] Sébastien Robert deja combat sambo y debuta en la jaula: NZF.
+NOTICIA x10 [boxeo] Absolute Championship League recorta gastos: le faltan nombres arriba.
+NOTICIA x10 [boxeo] Nicolas Bernard, campeón en Copa del Mundo FIAZ de Combat Sambo (combat sambo).
+NOTICIA x10 ¡JAULA! [boxeo] Dan Manahan, campeón en UFA BJJ (grappling).
+NOTICIA x10 ¡JAULA! [boxeo] Si Won Parkin (14-3) se gana la UFA en la Contender: gana a Canon Swansen por KO en el 2.
+NOTICIA x11 [boxeo] Juan Prueba cierra 2026 con 2 de 3 objetivos cumplidos.
+NOTICIA x11 [boxeo] Mert Yılmaz, campeón en Copa del Mundo de Sanda (sanda).
+NOTICIA x11 [boxeo] Serkan Ozcaglayton, campeón en Mundial ISKB (kickboxing).
+NOTICIA x11 ¡JAULA! [boxeo] Rian Costello (8-3) se gana la UFA en la Contender: gana a Tyler Ybarna por DEC en el 3.
+NOTICIA x12 [boxeo] Ye Hlaing, campeón en Mundial WLB de Lethwei (lethwei).
+NOTICIA x15 [boxeo] Todos hablan de Koki Yamamoto: 21 años, 0-0 y un techo que asusta. Apunta el nombre.
+NOTICIA x2 [boxeo] Abdul-Kareem Al-Salhi prueba en kickboxing: debuta con Título Continental ISKB.
+NOTICIA x2 [boxeo] Benoit St. Denisov deja APEX FIGHT LAB (Las Vegas): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x2 [boxeo] El contrato de Juan Prueba con Kraken Energy (regional) ha expirado.
+NOTICIA x2 [boxeo] Juan Prueba cierra acuerdo con Kraken Energy (regional).
+NOTICIA x2 [boxeo] Juan Prueba gana a Vadim Tukaev en Título Continental de Boxeo por decisión unánime.
+NOTICIA x2 [boxeo] KSV Fight Night cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x2 [boxeo] Liam Smish gana a Juan Prueba en Matchrun Boxing por decisión dividida.
+NOTICIA x2 [boxeo] Makkasharip Zaynulov deja AKC (American Kombat Center): dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x2 [boxeo] Michael Zerga gana a Juan Prueba en Matchrun Boxing por decisión unánime.
+NOTICIA x2 [boxeo] Nandin-Erdene Mungunbat cuelga los guantes a los 42 años con un récord de 25-13. Se acaba una era en la división.
+NOTICIA x2 [boxeo] Nashkho Galanov prueba en kickboxing: debuta con Título Continental ISKB.
+NOTICIA x2 [boxeo] ONI Championship recorta gastos: le faltan nombres arriba.
+NOTICIA x2 [boxeo] 🃏 Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más. (Inocente, inocente)
+NOTICIA x2 [kickboxing] El contrato de Juan Prueba con Clinica RendimientoMax ha expirado.
+NOTICIA x2 [kickboxing] Juan Prueba gana a Darryl Verdugo en GLORYA Kickboxing por decisión unánime.
+NOTICIA x2 [kickboxing] Juan Prueba gana a Lorn Panfil en K-2 World por decisión unánime.
+NOTICIA x2 [sinGuantes] Juan Prueba gana a Yuri Moreira en BKR Bareknuckle por KO en el asalto 3.
+NOTICIA x2 [sinGuantes] KSV Fight Night recorta gastos: le faltan nombres arriba.
+NOTICIA x2 [sinGuantes] La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+NOTICIA x2 [sinGuantes] La comisión suspende a Juan Prueba 14 días por daño acumulado.
+NOTICIA x2 [sinGuantes] Natan Schultz cuelga los guantes y abre su gimnasio en Phoenix: Gimnasio Schultz.
+NOTICIA x2 [sinGuantes] ONI Championship recorta gastos: creció más de la cuenta.
+NOTICIA x2 [sinGuantes] ONI Championship se lanza a Australia: hará eventos allí los dos próximos años.
+NOTICIA x2 [sinGuantes] Pro Fighters Championship recorta gastos: tuvo que devolver las entradas de una noche grande.
+NOTICIA x2 [sinGuantes] 🃏 La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Inocente, inocente)
+NOTICIA x20 [boxeo] Michael Pixleyi, campeón en Mundial UWV de Grappling (grappling).
+NOTICIA x24 [boxeo] La agencia Norte Fight Management contacta a Juan Prueba.
+NOTICIA x3 [boxeo] Absolute Championship League se queda sin televisión: nadie renueva por lo que pedía.
+NOTICIA x3 [boxeo] Bruce Carringon, campeón en Consejo Mundial WBK (boxeo).
+NOTICIA x3 [boxeo] El cinturón de KSV Fight Night queda vacante. Marko Bojkovac es el nuevo campeón.
+NOTICIA x3 [boxeo] Kaecy Raddone cuelga los guantes y abre su gimnasio en Detroit: Gimnasio Raddone.
+NOTICIA x3 [boxeo] La agencia EuroFight Agency contacta a Juan Prueba.
+NOTICIA x3 [boxeo] La comisión suspende a Juan Prueba 60 días por KO.
+NOTICIA x3 [boxeo] Lazar Kuznetsov, campeón en Copa del Mundo FIAZ de Sambo (sambo).
+NOTICIA x3 [boxeo] Liam Smish gana a Juan Prueba en Matchrun Boxing por KO en el asalto 8.
+NOTICIA x3 [boxeo] Se acaba la suspensión médica de Juan Prueba: ya puede volver a pelear.
+NOTICIA x3 [boxeo] Sito Martínez, campeón en Mundial IFMO (muay thai amateur).
+NOTICIA x3 [boxeo] 🃏 El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Feliz 1 de abril)
+NOTICIA x3 [boxeo] 🃏 El próximo campeonato se celebrará en un ascensor: «un formato más íntimo». (Inocente, inocente)
+NOTICIA x3 [boxeo] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril)
+NOTICIA x3 [boxeo] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente)
+NOTICIA x3 [boxeo] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril)
+NOTICIA x3 [boxeo] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente)
+NOTICIA x3 [boxeo] 🃏 La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Feliz 1 de abril)
+NOTICIA x3 [boxeo] 🃏 Los jueces podrán puntuar desde casa por videollamada a partir del mes que viene. (Feliz 1 de abril)
+NOTICIA x3 [boxeo] 🃏 Los jueces podrán puntuar desde casa por videollamada a partir del mes que viene. (Inocente, inocente)
+NOTICIA x3 [boxeo] 🃏 Un estudio concluye que quien come turrón fuera de temporada rinde un 40% más. (Feliz 1 de abril)
+NOTICIA x3 [boxeo] 🎂 Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz.
+NOTICIA x3 [boxeo] 🏅 LOGRO: 🎯 Temporada Redonda — Cumple los tres objetivos de un año.
+NOTICIA x3 [boxeo] 🏅 LOGRO: 📓 Buen Alumno — Haz los deberes de cinco peleas.
+NOTICIA x3 [kickboxing] Juan Prueba firma en K-2 World: kickboxing contra Koya Saika.
+NOTICIA x3 [kickboxing] Juan Prueba firma en Título Continental ISKB: kickboxing contra Maksim Petkevichi.
+NOTICIA x3 [kickboxing] Juan Prueba gana a Walid Younes en GLORYA Kickboxing por KO en el asalto 3.
+NOTICIA x3 [sinGuantes] El cinturón de AMK Fight Nights queda vacante. Muslim Nurmagometov es el nuevo campeón.
+NOTICIA x3 [sinGuantes] Josef Hall gana a Juan Prueba en BKR Bareknuckle por KO en el asalto 3.
+NOTICIA x3 [sinGuantes] Luke Lilledall, campeón en Campeonato NCAV (lucha universitaria).
+NOTICIA x3 [sinGuantes] Mateusz Gamrat no se va del todo: abre Gamrat Management y ya busca a quién representar.
+NOTICIA x3 ¡MMA! ¡JAULA! [boxeo] Duke Morrow deja los banquillos a los 66 años. Se va de Morrow MMA.
+NOTICIA x3 ¡jaula! ¡JAULA! [boxeo] Evgenii Antonenko pelea en la jaula de ONI y ahora también en ONI Grappling.
+NOTICIA x3 ¡jaula! ¡JAULA! [sinGuantes] Riku Kurumadani pelea en la jaula de ONI y ahora también en ONI Kickboxing.
+NOTICIA x4 [boxeo] Charles Oliveiro vuelve a pelear a los 39 años y firma con PFC. Le preguntan por qué y se encoge de hombros.
+NOTICIA x4 [boxeo] Chris Dunbar prueba en boxeo: debuta con Riyad Fight Season.
+NOTICIA x4 [boxeo] Juan Prueba cierra 2030 con todos sus objetivos cumplidos.
+NOTICIA x4 [boxeo] Makhmud Sabyrkhin, campeón en Final de la Copa World Boxeo (boxeo amateur).
+NOTICIA x4 [boxeo] Meilin Tanaphon hará desde ahora los combates de ONI Championship.
+NOTICIA x4 [boxeo] Mickaël Lefèvre, campeón en Mundial WBK de Muay Thai (muay thai).
+NOTICIA x4 [boxeo] Niko Aikonin deja Aliev Wrestling: dos en el mismo gimnasio querían el mismo cinturón.
+NOTICIA x4 [sinGuantes] Juan Prueba firma en Título Continental BKR: boxeo sin guantes contra Reece King.
+NOTICIA x42 [boxeo] Roman Bogatenko cuelga los guantes a los 36 años con un récord de 14-3. Se acaba una era en la división.
+NOTICIA x5 [boxeo] El cinturón de DEPTH FC queda vacante. Shoma Yamagami es el nuevo campeón.
+NOTICIA x5 [boxeo] Hiromu Hashimzhonov, campeón en Copa del Mundo WKV (karate).
+NOTICIA x5 [boxeo] Pro Fighters Championship cancela su noche grande a cuatro días: se lesiona la estelar y devuelve las entradas.
+NOTICIA x5 [kickboxing] Juan Prueba firma en GLORYA Kickboxing: kickboxing contra Ouyang Fengtao.
+NOTICIA x5 ¡JAULA! [boxeo] Jarrod St. Jeanne (9-0) se gana la UFA en la Contender: gana a Adam Livington por SUB en el 3.
+NOTICIA x6 [sinGuantes] Greta Tsvetkov hará desde ahora los combates de Absolute Championship League.
+NOTICIA x6 [sinGuantes] Juan Prueba firma en BKR Bareknuckle: boxeo sin guantes contra Josef Hall.
+NOTICIA x6 ¡jaula! ¡JAULA! [boxeo] Akbar Abdullov pelea en la jaula de UFA y ahora también en UFA BJJ.
+NOTICIA x60 [boxeo] El cinturón de Cage Warlords queda vacante. Adam Cullinane es el nuevo campeón.
+NOTICIA x7 [boxeo] Eli Braga, campeón en ONI Grappling (grappling).
+NOTICIA x7 [sinGuantes] Rafa Moreno, campeón en Mundial CJK (combat jiu-jitsu).
+NOTICIA x7 ¡jaula! ¡JAULA! [boxeo] Alexander Herrera pelea en la jaula de UFA y ahora también en Zufa Boxing.
+NOTICIA x8 [boxeo] Juan Prueba cierra acuerdo con Hinchas Fight Merch.
+NOTICIA x8 [boxeo] Matvey Kanikovsky, campeón en Masters IJK (judo).
+NOTICIA x8 [boxeo] Sanan Suleymanbaev, campeón en Copa del Mundo UWV de Grecorromana (lucha grecorromana).
+NOTICIA x8 [boxeo] Ultimate Fighting Association recorta gastos: no llena.
+NOTICIA x9 [boxeo] Juan Prueba firma en Matchrun Boxing: boxeo contra Liam Smish.
+NOTICIA x9 [boxeo] Juan Prueba gana a Michael Zerga en Matchrun Boxing por KO en el asalto 8.
+NOTICIA x9 [boxeo] Kyle Edwards, campeón en Mundial sin Puntos (solo sumisión).
+NOTICIA x9 [sinGuantes] Surat Garaykov, campeón en Copa del Mundo WAKU (full contact).
+OBJETIVO x10 [boxeo] victorias
+OBJETIVO x13 [boxeo] seguidores
+OBJETIVO x4 [boxeo] ascenso
+OBJETIVO x4 [boxeo] finalizaciones
+OBJETIVO x4 [boxeo] invicto
+OBJETIVO x5 [boxeo] peleas
+OBJETIVO x6 [boxeo] top
+OBJETIVO x8 [boxeo] defensas
+PRENSA x1 [boxeo] ACTUALIDAD · Juan Prueba y Liam Smish empatan en Matchrun Boxing. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [boxeo] COMISIÓN · La comisión suspende a Juan Prueba 60 días por KO. ·  · Podrá recurrir, aunque los precedentes no invitan al optimismo. · []
+PRENSA x1 [boxeo] COMISIÓN · Se acaba la suspensión médica de Juan Prueba: ya puede volver a pelear. ·  · Podrá recurrir, aunque los precedentes no invitan al optimismo. · []
+PRENSA x1 [boxeo] EL CAMPEONATO · Juan Prueba gana a Vadim Tukaev en Título Continental de Boxeo por decisión unánime. ·  · El pabellón se quedó hasta el último combate. · []
+PRENSA x1 [boxeo] EMPRESA · Juan Prueba cierra acuerdo con BossGear International. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [boxeo] ENTRE LAS CUERDAS · Israil Madrisov gana a Juan Prueba en Consejo Mundial WBK por KO en el asalto 3. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [boxeo] ENTRE LAS CUERDAS · Juan Prueba gana a Michael Zerga en Matchrun Boxing por KO en el asalto 8. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [boxeo] ENTRE LAS CUERDAS · Liam Smish gana a Juan Prueba en Matchrun Boxing por decisión dividida. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [boxeo] EXPEDIENTE · La comisión suspende a Juan Prueba 60 días por KO. ·  · Las normas se aplican sin excepciones. · []
+PRENSA x1 [boxeo] EXPEDIENTE · Se acaba la suspensión médica de Juan Prueba: ya puede volver a pelear. ·  · Las normas se aplican sin excepciones. · []
+PRENSA x1 [boxeo] LA NOCHE · Juan Prueba gana a Liam Smish en Matchrun Boxing por TKO en el asalto 3. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [boxeo] LA NOCHE · Michael Zerga gana a Juan Prueba en Matchrun Boxing por decisión unánime. ·  · Un resultado que mueve el ranking de la categoría. · []
+PRENSA x1 [boxeo] MERCADO · El contrato de Juan Prueba con BossGear International ha expirado. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [boxeo] MERCADO · Juan Prueba firma en Matchrun Boxing: boxeo contra Michael Zerga. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [boxeo] MERCADO · Juan Prueba firma en Submission Undertown: solo sumisión contra Kyle Holmes. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [boxeo] NEGOCIOS · Juan Prueba cierra acuerdo con ZONA Fight Club. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [boxeo] OFICIAL · Juan Prueba firma en Consejo Mundial WBK: boxeo contra Tim Tszya. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [boxeo] PATROCINIOS · Juan Prueba cierra acuerdo con Kraken Energy (regional). ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [boxeo] PODIO · Juan Prueba firma en Título Continental de Boxeo: boxeo contra Vadim Tukaev. ·  · Las medallas marcan las carreras, y esta se va a recordar. · []
+PRENSA x1 [boxeo] RESULTADOS · Juan Prueba gana a Austin Willians en Consejo Mundial WBK por decisión unánime. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [boxeo] RESULTADOS · Juan Prueba gana a Israil Madrisov en Consejo Mundial WBK por KO en el asalto 5. ·  · Un resultado que mueve el ranking de la categoría. · []
+PRENSA x1 [boxeo] RESULTADOS · Juan Prueba gana a Liam Smish en Matchrun Boxing por KO en el asalto 8. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [boxeo] RESULTADOS · Liam Smish gana a Juan Prueba en Matchrun Boxing por KO en el asalto 8. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [boxeo] RESULTADOS · Michael Zerga gana a Juan Prueba en Matchrun Boxing por KO en el asalto 9. ·  · Un resultado que mueve el ranking de la categoría. · []
+PRENSA x1 [boxeo] ÚLTIMA HORA · Juan Prueba cierra 2026 con 2 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [kickboxing] ACTUALIDAD · Juan Prueba y Tayfun Ozcon empatan en GLORYA Kickboxing. ·  · Seguiremos informando. · []
+PRENSA x1 [kickboxing] EMPRESA · Juan Prueba cierra acuerdo con EliteForm Gym Chain. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [kickboxing] EN BREVE · Juan Prueba cierra 2029 con 1 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [kickboxing] EN BREVE · Juan Prueba recibe un reconocimiento: Mención al mérito deportivo. Por acercar su deporte a la gente. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [kickboxing] EN CASA · Juan Prueba cumple años y pelea estos días. En el gimnasio ya han encargado la tarta, por si acaso. ·  · Un buen día también es noticia. · []
+PRENSA x1 [kickboxing] ENTRE LAS CUERDAS · Juan Prueba gana a Masaki Oisai en K-2 World por decisión unánime. ·  · Un resultado que mueve el ranking de la categoría. · []
+PRENSA x1 [kickboxing] ENTRE LAS CUERDAS · Juan Prueba gana a Walid Younes en GLORYA Kickboxing por KO en el asalto 3. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [kickboxing] ENTRE LAS CUERDAS · Koya Saika gana a Juan Prueba en K-2 World por decisión unánime. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [kickboxing] ENTRE LAS CUERDAS · Ouyang Fengtao gana a Juan Prueba en Mundial ISKB por decisión unánime. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [kickboxing] FICHAJE · El contrato de Juan Prueba con Clinica RendimientoMax ha expirado. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [kickboxing] FICHAJE · Juan Prueba firma en GLORYA Kickboxing: kickboxing contra Tayfun Ozcon. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [kickboxing] FICHAJE · Juan Prueba firma en K-2 World: kickboxing contra Koya Saika. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [kickboxing] FUERA DE FOCO · Juan Prueba cumple años y pelea estos días. En el gimnasio ya han encargado la tarta, por si acaso. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [kickboxing] FUERA DE FOCO · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x1 [kickboxing] LA NOCHE · Juan Prueba gana a Darryl Verdugo en GLORYA Kickboxing por decisión unánime. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [kickboxing] LA NOCHE · Juan Prueba gana a Lorn Panfil en K-2 World por decisión unánime. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [kickboxing] LA NOCHE · Juan Prueba gana a Matteo Rinaldi en GLORYA Kickboxing por KO en el asalto 1. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [kickboxing] LA NOCHE · Juan Prueba gana a Ouyang Fengtao en GLORYA Kickboxing por decisión unánime. ·  · Un resultado que mueve el ranking de la categoría. · []
+PRENSA x1 [kickboxing] LA NOCHE · Koya Saika gana a Juan Prueba en K-2 World por KO en el asalto 2. ·  · Un resultado que mueve el ranking de la categoría. · []
+PRENSA x1 [kickboxing] MERCADO · El contrato de Juan Prueba con EliteForm Gym Chain ha expirado. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [kickboxing] MERCADO · Juan Prueba firma en GLORYA Kickboxing: kickboxing contra Ouyang Fengtao. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [kickboxing] MERCADO · Juan Prueba firma en K-2 World: kickboxing contra Masaki Oisai. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [kickboxing] NEGOCIOS · Juan Prueba cierra acuerdo con Vizor Combat. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [kickboxing] OFICIAL · El contrato de Juan Prueba con Dario Tech Sports ha expirado. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [kickboxing] OFICIAL · Juan Prueba firma en GLORYA Kickboxing: kickboxing contra Walid Younes. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [kickboxing] PATROCINIOS · Juan Prueba cierra acuerdo con Dario Tech Sports. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [kickboxing] RESULTADOS · Juan Prueba gana a Masaki Oisai en K-2 World por decisión unánime. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [kickboxing] RESULTADOS · Juan Prueba gana a Matteo Rinaldi en GLORYA Kickboxing por KO en el asalto 2. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [kickboxing] RESULTADOS · Juan Prueba gana a Ouyang Fengtao en GLORYA Kickboxing por decisión unánime. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [kickboxing] RESULTADOS · Maksim Petkevichi gana a Juan Prueba en Título Continental ISKB por decisión dividida. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [kickboxing] RESULTADOS · Ouyang Fengtao gana a Juan Prueba en GLORYA Kickboxing por KO en el asalto 3. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [kickboxing] TÍTULO · Juan Prueba firma en Título Continental ISKB: kickboxing contra Maksim Petkevichi. ·  · Los aspirantes ya miran el calendario: el que tiene el título es el que todos quieren. · []
+PRENSA x1 [kickboxing] ÚLTIMA HORA · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [sinGuantes] ACTUALIDAD · Juan Prueba cierra 2030 con 2 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [sinGuantes] ACTUALIDAD · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x1 [sinGuantes] AL MINUTO · Juan Prueba cierra 2027 con 2 de 3 objetivos cumplidos. ·  · Seguiremos informando. · []
+PRENSA x1 [sinGuantes] AL MINUTO · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [sinGuantes] EMPRESA · Juan Prueba cierra acuerdo con Kraken Energy (regional). ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x1 [sinGuantes] EN BREVE · La agencia Paco "El Tío" Ruiz contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x1 [sinGuantes] ENTRE LAS CUERDAS · James Lilei gana a Juan Prueba en BKR Bareknuckle por decisión dividida. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [sinGuantes] ENTRE LAS CUERDAS · Josef Hall gana a Juan Prueba en BKR Bareknuckle por KO en el asalto 3. ·  · Un resultado que mueve el ranking de la categoría. · []
+PRENSA x1 [sinGuantes] ENTRE LAS CUERDAS · Juan Prueba gana a Yuri Moreira en BKR Bareknuckle por KO en el asalto 3. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [sinGuantes] ENTRE LAS CUERDAS · Reece King gana a Juan Prueba en Título Continental BKR por TKO en el asalto 3. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [sinGuantes] EXPEDIENTE · La comisión suspende a Juan Prueba 14 días por daño acumulado. ·  · Podrá recurrir, aunque los precedentes no invitan al optimismo. · []
+PRENSA x1 [sinGuantes] EXPEDIENTE · La comisión suspende a Juan Prueba 60 días por KO. ·  · Podrá recurrir, aunque los precedentes no invitan al optimismo. · []
+PRENSA x1 [sinGuantes] FICHAJE · Juan Prueba firma en BKR Bareknuckle: boxeo sin guantes contra James Lilei. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [sinGuantes] LA NOCHE · James Lilei gana a Juan Prueba en BKR Bareknuckle por decisión unánime. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [sinGuantes] LA NOCHE · Juan Prueba gana a Arthur Santos en BKR Bareknuckle por decisión unánime. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [sinGuantes] LA NOCHE · Sean Weiro gana a Juan Prueba en BKR Bareknuckle por KO en el asalto 3. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [sinGuantes] LESIÓN · La comisión suspende a Juan Prueba hasta alta médica: 180 días si no pasa las pruebas neurológicas, 60 si salen limpias. ·  · En su entorno piden calma: lo primero es volver sano. · []
+PRENSA x1 [sinGuantes] MERCADO · Juan Prueba firma en Top Dogs: boxeo sin guantes contra Mario Parra. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [sinGuantes] OFICIAL · El contrato de Juan Prueba con ProGuard Equipment ha expirado. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [sinGuantes] OFICIAL · Juan Prueba firma en BKR Bareknuckle: boxeo sin guantes contra Josef Hall. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x1 [sinGuantes] OFICIAL · Juan Prueba firma en Mundial WBKB sin Guantes: boxeo sin guantes contra Karol Piotrowski. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x1 [sinGuantes] PATROCINIOS · Juan Prueba cierra acuerdo con ProGuard Equipment. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x1 [sinGuantes] RESULTADOS · Josef Hall gana a Juan Prueba en BKR Bareknuckle por KO en el asalto 3. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [sinGuantes] RESULTADOS · Juan Prueba gana a Arthur Santos en BKR Bareknuckle por decisión unánime. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [sinGuantes] RESULTADOS · Juan Prueba gana a James Lilei en BKR Bareknuckle por KO en el asalto 2. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x1 [sinGuantes] RESULTADOS · Juan Prueba gana a Jonny Graves en Título Continental BKR por KO en el asalto 4. ·  · Los jueces y el árbitro tuvieron trabajo hasta el último combate. · []
+PRENSA x1 [sinGuantes] RESULTADOS · Patryk Kowalski gana a Juan Prueba en BKR Bareknuckle por KO en el asalto 4. ·  · Un resultado que mueve el ranking de la categoría. · []
+PRENSA x17 [boxeo] ACTUALIDAD · La agencia Sandra Vidal Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [boxeo] ACTUALIDAD · Juan Prueba cierra 2027 con 2 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [boxeo] ACTUALIDAD · Juan Prueba cierra 2030 con todos sus objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [boxeo] AL MINUTO · Juan Prueba cierra 2029 con 2 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [boxeo] AL MINUTO · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x2 [boxeo] EMPRESA · Juan Prueba cierra acuerdo con Katana Premium. ·  · De esto no se vive siempre, y cada vez más buscan asegurar el futuro. · []
+PRENSA x2 [boxeo] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Un buen día también es noticia. · []
+PRENSA x2 [boxeo] ENTRE LAS CUERDAS · Juan Prueba gana a Bilal Jkitsu en Matchrun Boxing por KO en el asalto 2. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+PRENSA x2 [boxeo] FICHAJE · El contrato de Juan Prueba con Kraken Energy (regional) ha expirado. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x2 [boxeo] FICHAJE · Juan Prueba firma en Matchrun Boxing: boxeo contra Michael Zerga. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x2 [boxeo] PATROCINIOS · Juan Prueba cierra acuerdo con Hinchas Fight Merch. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x2 [boxeo] ÚLTIMA HORA · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x2 [kickboxing] FICHAJE · Juan Prueba firma en GLORYA Kickboxing: kickboxing contra Matteo Rinaldi. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x2 [kickboxing] MERCADO · Juan Prueba firma en Mundial ISKB: kickboxing contra Kaito Onorez. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x2 [sinGuantes] AL MINUTO · Juan Prueba cierra 2026 con todos sus objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x2 [sinGuantes] COMISIÓN · La comisión suspende a Juan Prueba 14 días por daño acumulado. ·  · Las normas se aplican sin excepciones. · []
+PRENSA x2 [sinGuantes] COMISIÓN · La comisión suspende a Juan Prueba 60 días por KO. ·  · Las normas se aplican sin excepciones. · []
+PRENSA x2 [sinGuantes] NEGOCIOS · Juan Prueba cierra acuerdo con Dario Tech Sports. ·  · Un movimiento que muestra la otra cara del deporte: la de los números. · []
+PRENSA x2 [sinGuantes] OFICIAL · Juan Prueba firma en BKR Bareknuckle: boxeo sin guantes contra Patryk Kowalski. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x2 [sinGuantes] ÚLTIMA HORA · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x24 [boxeo] AL MINUTO · La agencia Mánager Regional López contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x28 [boxeo] EN BREVE · La agencia Norte Fight Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x29 [boxeo] ÚLTIMA HORA · La agencia Norte Fight Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [boxeo] ACTUALIDAD · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x3 [boxeo] AL MINUTO · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [boxeo] EN BREVE · Juan Prueba cierra 2028 con 1 de 3 objetivos cumplidos. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [boxeo] EN BREVE · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x3 [boxeo] EN CASA · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x3 [boxeo] EN CASA · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente) ·  · Un buen día también es noticia. · []
+PRENSA x3 [boxeo] FICHAJE · Juan Prueba firma en Matchrun Boxing: boxeo contra Liam Smish. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x3 [boxeo] FUERA DE FOCO · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x3 [boxeo] FUERA DE FOCO · Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x3 [boxeo] LA NOCHE · Juan Prueba gana a Tim Tszya en Consejo Mundial WBK por KO en el asalto 2. ·  · Un resultado que mueve el ranking de la categoría. · []
+PRENSA x3 [kickboxing] OFICIAL · Juan Prueba firma en GLORYA Kickboxing: kickboxing contra Ouyang Fengtao. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x3 [kickboxing] OFICIAL · Juan Prueba firma en K-2 World: kickboxing contra Koya Saika. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x3 [sinGuantes] CINTURÓN · Juan Prueba firma en Título Continental BKR: boxeo sin guantes contra Reece King. ·  · Los cinturones marcan las carreras, y este reescribe la clasificación del peso. · []
+PRENSA x3 [sinGuantes] COMISIÓN · Se acaba la suspensión médica de Juan Prueba: ya puede volver a pelear. ·  · Las normas se aplican sin excepciones. · []
+PRENSA x3 [sinGuantes] EN CASA · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril) ·  · Un buen día también es noticia. · []
+PRENSA x3 [sinGuantes] FICHAJE · Juan Prueba firma en BKR Bareknuckle: boxeo sin guantes contra Sean Weiro. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x3 [sinGuantes] FUERA DE FOCO · Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente) ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x3 [sinGuantes] MERCADO · Juan Prueba firma en BKR Bareknuckle: boxeo sin guantes contra Arthur Santos. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x30 [boxeo] EN BREVE · La agencia Norte Fight Management contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x31 [boxeo] ÚLTIMA HORA · La agencia Norte Fight Management contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x34 [boxeo] AL MINUTO · La agencia Mánager Regional López contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x36 [boxeo] ACTUALIDAD · La agencia Mánager Regional López contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x4 [boxeo] MERCADO · Juan Prueba firma en Matchrun Boxing: boxeo contra Liam Smish. ·  · Ahora llega lo difícil: demostrar que el acuerdo tenía sentido. · []
+PRENSA x4 [boxeo] SANCIÓN · Se acaba la suspensión médica de Juan Prueba: ya puede volver a pelear. ·  · La salud de quien compite es lo primero, insisten desde el organismo. · []
+PRENSA x5 [boxeo] ACTUALIDAD · La agencia EuroFight Agency contacta a Juan Prueba. ·  · El tema ya circula por los foros y las redes. · []
+PRENSA x5 [boxeo] OFICIAL · Juan Prueba firma en Matchrun Boxing: boxeo contra Liam Smish. ·  · Las cifras del acuerdo no han trascendido. · []
+PRENSA x5 [boxeo] SANCIÓN · La comisión suspende a Juan Prueba 60 días por KO. ·  · La salud de quien compite es lo primero, insisten desde el organismo. · []
+PRENSA x5 [sinGuantes] EXPEDIENTE · Se acaba la suspensión médica de Juan Prueba: ya puede volver a pelear. ·  · Podrá recurrir, aunque los precedentes no invitan al optimismo. · []
+PRENSA x6 [boxeo] EN BREVE · La agencia EuroFight Agency contacta a Juan Prueba. ·  · Seguiremos informando. · []
+PRENSA x6 [boxeo] FUERA DE FOCO · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Las felicitaciones llevan horas llegando. · []
+PRENSA x7 [boxeo] EN CASA · Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz. ·  · Un buen día también es noticia. · []
+RED x1 [boxeo] El_doberdan: Repasamos Submission Undertown peso por peso. De Juan Prueba hablamos veinte minutos. Nos pasamos quince.
+RED x1 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: El contrato de Juan Prueba con BossGear International ha expirado.
+RED x1 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Juan Prueba cierra acuerdo con BossGear International.
+RED x1 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Juan Prueba cierra acuerdo con ZONA Fight Club.
+RED x1 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Juan Prueba firma en Submission Undertown: solo sumisión contra Kyle Holmes.
+RED x1 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Juan Prueba gana a Liam Smish en Matchrun Boxing por TKO en el asalto 3.
+RED x1 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Juan Prueba y Liam Smish empatan en Matchrun Boxing.
+RED x1 ¡MMA! ¡JAULA! [boxeo] Luis Rodríguez MMA: PODIO | Juan Prueba firma en Título Continental de Boxeo: boxeo contra Vadim Tukaev.
+RED x1 ¡MMA! ¡JAULA! [boxeo] MMA con Diego Ortiz: EL CAMPEONATO | Juan Prueba gana a Vadim Tukaev en Título Continental de Boxeo por decisión unánime.
+RED x1 ¡MMA! ¡JAULA! [kickboxing] Doberdan MMA: El contrato de Juan Prueba con EliteForm Gym Chain ha expirado.
+RED x1 ¡MMA! ¡JAULA! [kickboxing] Doberdan MMA: Juan Prueba cierra acuerdo con EliteForm Gym Chain.
+RED x1 ¡MMA! ¡JAULA! [kickboxing] Doberdan MMA: Juan Prueba recibe un reconocimiento: Mención al mérito deportivo. Por acercar su deporte a la gente.
+RED x1 ¡MMA! ¡JAULA! [kickboxing] Doberdan MMA: Juan Prueba y Tayfun Ozcon empatan en GLORYA Kickboxing.
+RED x1 ¡MMA! ¡JAULA! [kickboxing] Doberdan MMA: Koya Saika gana a Juan Prueba en K-2 World por KO en el asalto 2.
+RED x1 ¡MMA! ¡JAULA! [kickboxing] Doberdan MMA: Koya Saika gana a Juan Prueba en K-2 World por decisión unánime.
+RED x1 ¡MMA! ¡JAULA! [kickboxing] Doberdan MMA: Ouyang Fengtao gana a Juan Prueba en GLORYA Kickboxing por KO en el asalto 3.
+RED x1 ¡MMA! ¡JAULA! [kickboxing] MMA Sin Límites: Juan Prueba: 0-1 en kickboxing.
+RED x1 ¡MMA! ¡JAULA! [kickboxing] SPANISH MMA: RESULTADOS | Maksim Petkevichi gana a Juan Prueba en Título Continental ISKB por decisión dividida.
+RED x1 ¡MMA! ¡JAULA! [kickboxing] SPANISH MMA: TÍTULO | Juan Prueba firma en Título Continental ISKB: kickboxing contra Maksim Petkevichi.
+RED x1 ¡MMA! ¡JAULA! [sinGuantes] Doberdan MMA: El contrato de Juan Prueba con ProGuard Equipment ha expirado.
+RED x1 ¡MMA! ¡JAULA! [sinGuantes] Doberdan MMA: James Lilei gana a Juan Prueba en BKR Bareknuckle por decisión dividida.
+RED x1 ¡MMA! ¡JAULA! [sinGuantes] Doberdan MMA: James Lilei gana a Juan Prueba en BKR Bareknuckle por decisión unánime.
+RED x1 ¡MMA! ¡JAULA! [sinGuantes] Doberdan MMA: Juan Prueba cierra acuerdo con ProGuard Equipment.
+RED x1 ¡MMA! ¡JAULA! [sinGuantes] Doberdan MMA: Juan Prueba firma en Mundial WBKB sin Guantes: boxeo sin guantes contra Karol Piotrowski.
+RED x1 ¡MMA! ¡JAULA! [sinGuantes] Doberdan MMA: La comisión suspende a Juan Prueba hasta alta médica: 180 días si no pasa las pruebas neurológicas, 60 si salen limpias.
+RED x1 ¡MMA! ¡JAULA! [sinGuantes] Doberdan MMA: Reece King gana a Juan Prueba en Título Continental BKR por TKO en el asalto 3.
+RED x1 ¡MMA! ¡JAULA! [sinGuantes] Gonzalo Campos MMA: CINTURÓN | Juan Prueba firma en Título Continental BKR: boxeo sin guantes contra Sean Weiro.
+RED x1 ¡MMA! ¡JAULA! [sinGuantes] MMA con Diego Ortiz: ENTRE LAS CUERDAS | Juan Prueba gana a Sean Weiro en Título Continental BKR por KO en el asalto 2.
+RED x1 ¡MMA! ¡JAULA! [sinGuantes] SPANISH MMA: ENTRE LAS CUERDAS | Reece King gana a Juan Prueba en Título Continental BKR por TKO en el asalto 3.
+RED x1 ¡MMA! ¡JAULA! [sinGuantes] SPANISH MMA: RESULTADOS | Juan Prueba gana a Jonny Graves en Título Continental BKR por KO en el asalto 4.
+RED x10 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: La comisión suspende a Juan Prueba 60 días por KO.
+RED x10 ¡MMA! ¡JAULA! [sinGuantes] Doberdan MMA: Juan Prueba firma en BKR Bareknuckle: boxeo sin guantes contra Josef Hall.
+RED x11 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Juan Prueba cierra 2026 con 2 de 3 objetivos cumplidos.
+RED x11 ¡MMA! ¡JAULA! [boxeo] MMA Sin Límites: Juan Prueba: 2-2 en boxeo.
+RED x13 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: 🎂 Feliz cumpleaños, Juan Prueba. En el gimnasio paran el entrenamiento para cantarte el cumpleaños feliz.
+RED x13 ¡MMA! ¡JAULA! [boxeo] MMA Sin Límites: Juan Prueba: 6-6-1 en boxeo.
+RED x14 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Se acaba la suspensión médica de Juan Prueba: ya puede volver a pelear.
+RED x14 ¡MMA! ¡JAULA! [boxeo] MMA Sin Límites: 3 victorias seguidas para Juan Prueba. Pocos llevan una racha así ahora mismo en su peso.
+RED x14 ¡MMA! ¡JAULA! [sinGuantes] MMA Sin Límites: Juan Prueba: 1-1-1 en boxeo sin guantes.
+RED x15 [boxeo] Alexandre Zurawski: Mi hija se ha apuntado a boxeo por Juan Prueba. Yo solo pago la cuota.
+RED x17 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Juan Prueba firma en Matchrun Boxing: boxeo contra Liam Smish.
+RED x18 [sinGuantes] Alexandre Zurawski: Mi hija se ha apuntado a boxeo sin guantes por Juan Prueba. Yo solo pago la cuota.
+RED x19 [kickboxing] Alexandre Zurawski: Mi hija se ha apuntado a kickboxing por Juan Prueba. Yo solo pago la cuota.
+RED x2 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: El contrato de Juan Prueba con Kraken Energy (regional) ha expirado.
+RED x2 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Juan Prueba cierra acuerdo con Kraken Energy (regional).
+RED x2 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Juan Prueba gana a Vadim Tukaev en Título Continental de Boxeo por decisión unánime.
+RED x2 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Liam Smish gana a Juan Prueba en Matchrun Boxing por decisión dividida.
+RED x2 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Michael Zerga gana a Juan Prueba en Matchrun Boxing por decisión unánime.
+RED x2 ¡MMA! ¡JAULA! [kickboxing] Doberdan MMA: El contrato de Juan Prueba con Clinica RendimientoMax ha expirado.
+RED x2 ¡MMA! ¡JAULA! [kickboxing] Doberdan MMA: 🎂 Juan Prueba cumple años y pelea estos días. En el gimnasio ya han encargado la tarta, por si acaso.
+RED x2 ¡MMA! ¡JAULA! [sinGuantes] Doberdan MMA: Juan Prueba gana a Arthur Santos en BKR Bareknuckle por decisión unánime.
+RED x2 ¡MMA! ¡JAULA! [sinGuantes] Doberdan MMA: Juan Prueba gana a Yuri Moreira en BKR Bareknuckle por KO en el asalto 3.
+RED x2 ¡MMA! ¡JAULA! [sinGuantes] MMA Sin Límites: Juan Prueba: 1-1 en boxeo sin guantes.
+RED x2 ¡MMA! ¡JAULA! [sinGuantes] SPANISH MMA: CINTURÓN | Juan Prueba firma en Título Continental BKR: boxeo sin guantes contra Reece King.
+RED x215 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: La agencia Norte Fight Management contacta a Juan Prueba.
+RED x23 ¡MMA! ¡JAULA! [kickboxing] MMA Sin Límites: Juan Prueba: 0-1-1 en kickboxing.
+RED x25 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: La agencia EuroFight Agency contacta a Juan Prueba.
+RED x29 [boxeo] Alexandre Zurawski: ¿Alguien sabe cuándo vuelve a competir Juan Prueba? Se le echa de menos.
+RED x3 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Liam Smish gana a Juan Prueba en Matchrun Boxing por KO en el asalto 8.
+RED x3 ¡MMA! ¡JAULA! [kickboxing] Doberdan MMA: Juan Prueba firma en Título Continental ISKB: kickboxing contra Maksim Petkevichi.
+RED x3 ¡MMA! ¡JAULA! [kickboxing] Doberdan MMA: Juan Prueba gana a Darryl Verdugo en GLORYA Kickboxing por decisión unánime.
+RED x3 ¡MMA! ¡JAULA! [kickboxing] Doberdan MMA: Juan Prueba gana a Lorn Panfil en K-2 World por decisión unánime.
+RED x3 ¡MMA! ¡JAULA! [kickboxing] Doberdan MMA: Juan Prueba gana a Walid Younes en GLORYA Kickboxing por KO en el asalto 3.
+RED x3 ¡MMA! ¡JAULA! [sinGuantes] Doberdan MMA: La comisión suspende a Juan Prueba 14 días por daño acumulado.
+RED x31 ¡MMA! ¡JAULA! [boxeo] Gonzalo Campos MMA: Mañana publico la entrevista con Juan Prueba. Habla de Aleix Sosa y no se deja nada dentro.
+RED x33 [boxeo] Alexandre Zurawski: Ya tengo la entrada para ver a Juan Prueba contra Aleix Sosa. Que nadie me diga que no va a ser una guerra.
+RED x36 [boxeo] Alexandre Zurawski: Juan Prueba contra Fer Blanco. Ese día no me llaméis.
+RED x36 [boxeo] El_doberdan: Claves de Juan Prueba contra Fer Pérez. Hoy previa en el canal, y hay mucho que contar.
+RED x4 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Juan Prueba cierra 2030 con todos sus objetivos cumplidos.
+RED x4 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz 1 de abril)
+RED x4 ¡MMA! ¡JAULA! [sinGuantes] Doberdan MMA: Josef Hall gana a Juan Prueba en BKR Bareknuckle por KO en el asalto 3.
+RED x4 ¡MMA! ¡JAULA! [sinGuantes] Doberdan MMA: Juan Prueba firma en Título Continental BKR: boxeo sin guantes contra Reece King.
+RED x4 ¡MMA! ¡JAULA! [sinGuantes] Doberdan MMA: La agencia Paco "El Tío" Ruiz contacta a Juan Prueba.
+RED x44 [boxeo] Cristian: Hilo: por qué Juan Prueba contra Aleix Sosa es más igualada de lo que dicen los expertos. 1/7
+RED x5 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Inocente, inocente)
+RED x5 ¡MMA! ¡JAULA! [kickboxing] Doberdan MMA: Juan Prueba firma en K-2 World: kickboxing contra Koya Saika.
+RED x50 [boxeo] Alexandre Zurawski: Llevo tiempo siguiendo a Juan Prueba y cada vez está mejor. Acordaos de este nombre.
+RED x6 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz 1 de abril)
+RED x6 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Inocente, inocente)
+RED x60 [boxeo] Alexandre Zurawski: Me he cruzado con Juan Prueba en el súper. Llevaba tres kilos de pollo y nada más.
+RED x68 [boxeo] El_doberdan: Pregunta de un oyente: ¿cuánto entrena Juan Prueba al día? Se lo preguntamos. Se rio.
+RED x8 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Juan Prueba cierra acuerdo con Hinchas Fight Merch.
+RED x8 ¡MMA! ¡JAULA! [kickboxing] Doberdan MMA: Juan Prueba firma en GLORYA Kickboxing: kickboxing contra Ouyang Fengtao.
+RED x9 ¡MMA! ¡JAULA! [boxeo] Doberdan MMA: Juan Prueba gana a Michael Zerga en Matchrun Boxing por KO en el asalto 8.
+RED x9 ¡MMA! ¡JAULA! [boxeo] Gonzalo Campos MMA: Le he preguntado a Juan Prueba qué se hace después de ganarlo todo. Me ha dicho a qué hora entrena mañana.
+RESULTADO x1 [boxeo] A las seis, en la puerta → Es el único que nunca te pregunta cómo vas. / +4 fatiga · +1 cardio · +2 disciplina
+RESULTADO x1 [boxeo] Alguien grabó tu coche → Pasa. Despacio. / -4 moral · -420 seguidores
+RESULTADO x1 [boxeo] Aquí no llama nadie → Te manda una foto cada día. En todas hay alguien mojado.
+RESULTADO x1 [boxeo] Carta de Hacienda → -$14.4K · Pierdes el recurso y pagas con recargo.
+RESULTADO x1 [boxeo] Cinco meses de «unos días» → Lucía se va unos días con su familia. Dice que necesita silencio. / +12 fatiga / Mejoras más despacio durante 3 meses.
+RESULTADO x1 [boxeo] Donde nació → Guardas el dinero y la curiosidad. En el gimnasio cuelgas una foto de aquella sala. / +1 cardio
+RESULTADO x1 [boxeo] Dos maletas en la entrada → El ascensor tarda mucho. Ninguno dice nada. / -18 moral / Mejoras más despacio durante 5 meses.
+RESULTADO x1 [boxeo] El capítulo cuatro → Del tres se pasa al cinco. Los lectores preguntan. / +$6600 · +857 seguidores
+RESULTADO x1 [boxeo] El que tenías en la pared → Se oye antes de verse. Le hacen más fotos que a ti. / El primer día das tres vueltas a la manzana de tus padres.
+RESULTADO x1 [boxeo] El teléfono boca abajo → Se lo das desbloqueado. Tarda veinte minutos en devolvértelo. / -3 moral
+RESULTADO x1 [boxeo] Eres tú, y no eres tú → Cuatro millones de reproducciones. Julia no se ríe. / +31,4K seguidores
+RESULTADO x1 [boxeo] Felipe te pide dinero → Dice que lo entiende. La conversación se acaba pronto.
+RESULTADO x1 [boxeo] Francesco Morita cumple su palabra → Os dais la mano. Las cuentas, claras. / +$2500
+RESULTADO x1 [boxeo] Francesco Morita te pide dinero → Se lo mandas esa misma tarde. No hacéis papeles. / -$2500
+RESULTADO x1 [boxeo] La caja de galletas → «Ya», dice. Al día siguiente hay una báscula en la puerta.
+RESULTADO x1 [boxeo] La mitad de una casa → Firmas donde te dicen. Rosa no levanta la vista del papel.
+RESULTADO x1 [boxeo] La puerta no estaba forzada → Le miras las manos cada vez que viene. Él se da cuenta. / -$8150 · -6 moral
+RESULTADO x1 [boxeo] Llega tarde tres días → Te dice que sí. Luego te dice que no. Entrenáis más despacio ese día.
+RESULTADO x1 [boxeo] Lo que venía a buscar → Cuenta los billetes delante de ti. No levanta la vista. / -$9900 · -5 moral
+RESULTADO x1 [boxeo] Lucía casi no te ve → Lo deja estar, por ahora. La tensión sigue ahí.
+RESULTADO x1 [boxeo] Línea 14, asiento de atrás → Llega con un lazo y tres cámaras: +877 seguidores. Es tuyo; el seguro, también. / En la línea 14 han pegado la foto detrás del conductor.
+RESULTADO x1 [boxeo] OFERTA DE PATROCINIO → Rechazas a ElSport.es. Volverán a llamar otras marcas.
+RESULTADO x1 [boxeo] Otra vez Michael Zerga → A la gente le hace gracia. A él, no: borra tu número y no falta ni un día al gimnasio. / +7,8K seguidores
+RESULTADO x1 [boxeo] Otro escudo en el pecho → Desde hoy te entrena el suyo y cobras $500 al mes durante dos años. / El escudo viejo no lo tiras. Tampoco sabes dónde ponerlo.
+RESULTADO x1 [boxeo] Perdéis el vuelo → No habla en las nueve horas. Tú tampoco.
+RESULTADO x1 [boxeo] Solo es una firma → Tu nombre va debajo del suyo, en letra más pequeña. / El director te pide un autógrafo aparte.
+RESULTADO x1 [boxeo] Te invita a su casa → Hay una foto tuya en la nevera, sujeta con un imán.
+RESULTADO x1 [boxeo] Tres asaltos y sin ganador → Tuercen el gesto y sacan otra carpeta. Dentro hay un nombre: Kyle Holmes. / La propuesta está en la app Deportes. Todavía no has firmado nada.
+RESULTADO x1 [boxeo] Tu Familia Viene a Verte → Te ven entrenar desde la grada y se van.
+RESULTADO x1 [boxeo] Un coche en la cuneta → Los bomberos tardan once minutos. Los cuentas todos. / -4 moral
+RESULTADO x1 [boxeo] Un jueves bueno → Os dan las diez de la noche. El jueves siguiente ya no se acuerda. Tú, sí. / +8 fatiga / Puedes llegar más lejos que antes: sube tu techo.
+RESULTADO x1 [boxeo] Un papel doblado en cuatro → Tarda en cogerlo. «Te lo devuelvo.» / No se le va a olvidar.
+RESULTADO x1 [boxeo] Un tejado con goteras → Te quedas la llave. Pesa más de lo que recordabas. / -$5000
+RESULTADO x1 [boxeo] Una foto de su portal → Trescientas respuestas en una noche. La gente aplaude. Los otros, también. / -5 moral · +7 fatiga · +3,6K seguidores
+RESULTADO x1 [boxeo] Uno ha llamado al timbre → Abre su madre. Te grabó un vecino, y lo que se ve es a un luchador en la puerta de una señora. / -7 moral
+RESULTADO x1 [boxeo] Veinte años tarde → Habla de ti como si hubiera estado. Se sabe tu vida por los periódicos. / -2 moral
+RESULTADO x1 [boxeo] Visita al Hospital → +5 moral · +6,8K seguidores · +2 fatiga
+RESULTADO x1 [boxeo] Ya no pregunta a qué hora vuelves → Las tardes son vuestras. En el gimnasio preguntan por ti. / -8 fatiga / Mejoras más despacio durante 4 meses.
+RESULTADO x1 [boxeo] «Contesta tú» → A la semana inventa que la conoces. Se cansa antes que tú. / -269 seguidores
+RESULTADO x1 [kickboxing] A las seis, en la puerta → Es el único que nunca te pregunta cómo vas. / +4 fatiga · +1 cardio
+RESULTADO x1 [kickboxing] Archivado → Se nota que eres tú: te equivocas dos veces. / +27,9K seguidores
+RESULTADO x1 [kickboxing] Beatriz ha vuelto a llamar → El lunes ayudas a bajar las maletas. Os abrazáis en la acera como si fuera a volver. / -14 moral
+RESULTADO x1 [kickboxing] Cinco meses de «unos días» → Lo entiende. Deja las sábanas dobladas y una nota que no lees hasta la noche. / -2 moral · -10 fatiga
+RESULTADO x1 [kickboxing] Cuatro noches en el sofá → «Era tan fácil como eso», dice Beatriz. / +5 moral · +4 fatiga
+RESULTADO x1 [kickboxing] El capítulo cuatro → Lo lee dos veces y lo rompe. El libro sale sin él. / +$40.0K · -3 moral
+RESULTADO x1 [kickboxing] El domingo pide algo → Llega antes que nadie y no pierde una maleta. Le pagas $450 al mes, año y medio. / Mejoras más deprisa durante 10 meses.
+RESULTADO x1 [kickboxing] El negocio de Ángel funciona → Os dais la mano como dos socios y os reís como dos críos. / +$29.8K
+RESULTADO x1 [kickboxing] El ojo morado → «Bien dado», dice con la bolsa de hielo puesta.
+RESULTADO x1 [kickboxing] El reto de Fermín Roldán → Se ríe tanto que tiene que sentarse.
+RESULTADO x1 [kickboxing] El trabajo de su vida → Beatriz llama delante de ti y dice que no. Luego sale a dar una vuelta y tarda en volver. / -3 moral
+RESULTADO x1 [kickboxing] El último recibo → La pones junto a los trofeos. Es el que más costó. / -1 disciplina
+RESULTADO x1 [kickboxing] Eres tú, y no eres tú → Tu abogado pregunta cómo se demuestra que uno no ha dicho algo. / -$25.0K
+RESULTADO x1 [kickboxing] Eso solo lo sabía una persona → Bloqueas su número. En el gimnasio pegas más fuerte de la cuenta. / -6 moral · +1 Ganchos · -2 disciplina / Mejoras más despacio durante 3 meses.
+RESULTADO x1 [kickboxing] Iros a vivir juntos → Beatriz lo entiende, pero no le hace gracia.
+RESULTADO x1 [kickboxing] La mujer del coche → El bizcocho está seco. Os lo coméis entero. / +2 moral
+RESULTADO x1 [kickboxing] La puerta no estaba forzada → Se queda blanco. «Dame unos días.» / -$25.0K · -2 moral
+RESULTADO x1 [kickboxing] La tarjeta del tercer juez → «Para eso están los jueces». Y te vas. / La imagen la ponen tres veces más esa noche.
+RESULTADO x1 [kickboxing] La verdad, tarde → Borras el contacto del cámara. El de Antonio ya lo habías borrado. / -5 moral
+RESULTADO x1 [kickboxing] Llega antes que tú → Cierra la puerta con cuidado. Las toallas vuelven a subir de precio. / -2 moral · +1 disciplina
+RESULTADO x1 [kickboxing] Línea 14, asiento de atrás → Al día siguiente, la mitad del autobús te guarda el asiento. / La otra mitad te despierta en tu parada.
+RESULTADO x1 [kickboxing] No quiere que entrenes hoy → Duermes once horas. Tenía razón.
+RESULTADO x1 [kickboxing] OFERTA DE PATROCINIO → Rechazas a ProGuard Equipment. Volverán a llamar otras marcas.
+RESULTADO x1 [kickboxing] Otra vez Quique Moreno → Su madre te pone el plato más grande. Os contáis todos los trucos, menos uno cada uno. /  / +1 Movimiento
+RESULTADO x1 [kickboxing] Otro escudo en el pecho → Tu maestro se entera por otro. No lo menciona, pero ese mes no te cobra las clases sueltas. / +6 moral
+RESULTADO x1 [kickboxing] Por veinte dólares → El del puesto no te reconoce. Te hace descuento. / Lo cuelgas en el baño. Es el que más gracia hace a las visitas.
+RESULTADO x1 [kickboxing] Quique no da señales → Discutís. Te devuelve la mitad y te bloquea en todas partes. / +$2750 · -3 moral
+RESULTADO x1 [kickboxing] Quique te pide dinero → Se lo mandas esa misma tarde. No hacéis papeles. / -$5500
+RESULTADO x1 [kickboxing] Tiene tu nariz → Ángel se sienta en el borde del sofá, como quien no quiere arrugarlo. Remedios no sale de la cocina.
+RESULTADO x1 [kickboxing] Treinta años y una caja → «No quiero limosna.» Al día siguiente está allí a las siete, con la fiambrera. Cobra $500 al mes.
+RESULTADO x1 [kickboxing] Tres asaltos y sin ganador → El rapero lo hace con otro. Lo ves en el sofá, sin sonido.
+RESULTADO x1 [kickboxing] Un cajón lleno de cartas → Año y medio pagando $1500 al mes. Vicente no levanta la vista del suelo. / +2 moral
+RESULTADO x1 [kickboxing] Un jueves bueno → Cuarenta y dos minutos. No los borrarás nunca. / +1 Movimiento
+RESULTADO x1 [kickboxing] Un local en la esquina → Una firma, un apretón de manos y $30.0K menos. / Desde hoy también es cosa tuya.
+RESULTADO x1 [kickboxing] Un sobre con ventanita → $11.4K. Duermes.
+RESULTADO x1 [kickboxing] Un sobre debajo de la puerta → No quiere cogerlo. Se lo metes en el bolsillo, como cuando erais críos. / +$10.0K
+RESULTADO x1 [kickboxing] Una silla libre → Le coges la fregona y acabas tú el pasillo. / Irás más despacio. Aquí nadie te va a cobrar las horas de más.
+RESULTADO x1 [kickboxing] Visita al Hospital → +2 moral · Te mandan una foto suya con la camiseta puesta. Le llega a las rodillas.
+RESULTADO x1 [kickboxing] Ángel tiene una idea → Brindáis con zumo en un local vacío. / -$17.5K
+RESULTADO x1 [sinGuantes] Alguien llama a las dos de la mañana → Te da las gracias. En el taxi no se despide. / -$1500
+RESULTADO x1 [sinGuantes] Alguien tenía una foto → Tres minutos de vídeo, sin guion. Pagas el coche y das la cara. / Ángel también tiene que darla. / -$900 · -3 moral
+RESULTADO x1 [sinGuantes] Cuatro noches en el sofá → Se le pasa. A ti te queda la espalda. / +12 fatiga / Mejoras más despacio durante 3 meses.
+RESULTADO x1 [sinGuantes] Dos maletas en la entrada → Se lo piensa. Te coge la mano. Y se va igual. / -18 moral / Mejoras más despacio durante 5 meses.
+RESULTADO x1 [sinGuantes] Duerme en un sofá → Llega siempre el día uno. Alguna vez, con gorro.
+RESULTADO x1 [sinGuantes] El capítulo cuatro → Número uno en ventas la primera semana. / +$9800 · -2 moral · +4,1K seguidores
+RESULTADO x1 [sinGuantes] El cuarto de arriba → Tercer puesto en salto de longitud. Nadie te lo va a quitar.
+RESULTADO x1 [sinGuantes] El domingo pide algo → Dice que lo entiende. El domingo siguiente llama para avisar de que no viene. / -5 moral
+RESULTADO x1 [sinGuantes] El último recibo → Bailáis alrededor de una hoguera ridícula.
+RESULTADO x1 [sinGuantes] Emilio cumple su palabra → No sabe qué decir. Eso no se le olvida.
+RESULTADO x1 [sinGuantes] Emilio levanta cabeza → Habláis hasta las dos de la mañana. Llegáis tarde, pero llegáis. / +5 moral
+RESULTADO x1 [sinGuantes] Emilio te pide dinero → Se lo mandas esa misma tarde. No hacéis papeles. / -$3000
+RESULTADO x1 [sinGuantes] Eres tú, y no eres tú → Tu abogado pregunta cómo se demuestra que uno no ha dicho algo. / -$2250
+RESULTADO x1 [sinGuantes] Eso solo lo sabía una persona → Le escribes: «Tenemos que vernos». Contesta con un «vale» y nada más. / -4 moral
+RESULTADO x1 [sinGuantes] Gotea en mitad de la sala → Pones $9000. El torneo se hace. / En la pared, junto al extintor, alguien ha escrito tu nombre a rotulador. Con una falta.
+RESULTADO x1 [sinGuantes] La libreta → Cuando vuelve, mira la libreta y luego a ti. «Gracias», dice.
+RESULTADO x1 [sinGuantes] La mitad de una casa → Firmas donde te dicen. Manuel no levanta la vista del papel.
+RESULTADO x1 [sinGuantes] La mujer del coche → Dice que sí por educación. Se ve en el vídeo. / +1K seguidores
+RESULTADO x1 [sinGuantes] La pared del fondo → En el hueco ponen un póster de otro. / En tu salón, por las noches, la placa coge la luz de la calle.
+RESULTADO x1 [sinGuantes] Las cinco de la mañana → Corréis sin hablar. Al volver ya es de día.
+RESULTADO x1 [sinGuantes] Las manoplas viejas → Las mira cada vez que pasa. Cree que no te das cuenta.
+RESULTADO x1 [sinGuantes] Lo ha leído en el autobús → Cuesta dinero y no borra lo leído. Pero lo has hecho. / -$2250
+RESULTADO x1 [sinGuantes] Lo has leído tú también → Grabas once segundos en el coche. «No es verdad». / Ahora más vale que no lo sea.
+RESULTADO x1 [sinGuantes] No fue Manuel → «Me ha dolido», dice Manuel. «Pero has venido a preguntarlo.»
+RESULTADO x1 [sinGuantes] OFERTA DE PATROCINIO → Rechazas a BossGear International. Volverán a llamar otras marcas.
+RESULTADO x1 [sinGuantes] OFERTA DE PATROCINIO → Rechazas a IronBody Nutrition. Volverán a llamar otras marcas.
+RESULTADO x1 [sinGuantes] Otra vez Gonzalo Montero → Su madre te pone el plato más grande. Os contáis todos los trucos, menos uno cada uno.
+RESULTADO x1 [sinGuantes] Otro escudo en el pecho → La mitad del dinero y la mitad del pecho: $250 al mes durante año y medio. / En la foto del club te ponen en una esquina.
+RESULTADO x1 [sinGuantes] Tiene tu nariz → Manuel se sienta en el borde del sofá, como quien no quiere arrugarlo. Chema no sale de la cocina. / +3 moral
+RESULTADO x1 [sinGuantes] Treinta años y una caja → «Qué bien, vacaciones.» Los dos miráis la taza. / -5 moral
+RESULTADO x1 [sinGuantes] Tres asaltos y sin ganador → Los dos os dais flojo y os abrazáis mucho. Cobras $4000. / En el vestuario de al lado, uno que pelea en serio se venda las manos y no te mira.
+RESULTADO x1 [sinGuantes] Turista → Te abre él. Te deja sin aire tres veces y después pone agua a hervir. / «Mañana, a la misma hora». Sales sabiendo bastante más.
+RESULTADO x1 [sinGuantes] Un banco del parque → Compartís la fiambrera. En abril encuentra algo: repartir. Conoce todas las calles.
+RESULTADO x1 [sinGuantes] Un cajón lleno de cartas → Año y medio pagando $1000 al mes. Pilar no levanta la vista del suelo.
+RESULTADO x1 [sinGuantes] Un campeón dice tu nombre → Contestas con dos palabras. En una hora hay cartel. / Quedan por hablar los números: $21.0K. Está en la app Deportes.
+RESULTADO x1 [sinGuantes] Un cartel de pisos → Tres hombres, una grúa y Ángel dando órdenes. Agarra en su terraza. / -$600
+RESULTADO x1 [sinGuantes] Un perro en el felpudo → Tres días de carteles. El felpudo se queda muy grande. / -3 moral
+RESULTADO x1 [sinGuantes] Un tejado con goteras → Firmáis en diez minutos. Cuatro generaciones en diez minutos. / +$5000 · -5 moral
+RESULTADO x1 [sinGuantes] Una litera en el salón → Trae un pez y una lista de cosas que no come. / Mejoras más despacio durante 12 meses.
+RESULTADO x1 [sinGuantes] Veinte segundos → Dos minutos, sin gritar, con las orejas rotas en primer plano. Los tuyos lo comparten todos. En la tele no lo ponen. / +6,3K seguidores
+RESULTADO x1 [sinGuantes] Ya no pregunta a qué hora vuelves → «Siempre es después de la próxima.» Se va a dormir y deja la luz encendida. / -4 moral / Mejoras más deprisa durante 3 meses.
+RESULTADO x1 [sinGuantes] «Di que estaba contigo» → Lo dices sin pestañear. Te sorprende lo fácil que es. / -2 moral · -2 disciplina
+RESULTADO x1 [sinGuantes] Ángel tiene una idea → «Lo entiendo», dice Ángel. Y cambia de tema demasiado rápido.
+RESULTADO x12 [boxeo] Una Nutricionista Nueva → Te quedas con el dinero.
+RESULTADO x13 [boxeo] Sesión de Fotos → +$1650 · +3 fatiga
+RESULTADO x14 [boxeo] OFERTA DE PATROCINIO → Contrato firmado: +$400/mes durante 18 meses
+RESULTADO x2 [boxeo] Alguien llama a las dos de la mañana → «Solo unos días», dice. Lo dice cada semana. / +6 fatiga
+RESULTADO x2 [boxeo] Carta de Hacienda → -$12.0K
+RESULTADO x2 [boxeo] Gotea en mitad de la sala → Ocho horas de pie enseñando lo mismo a doscientas personas. Llega para media obra. / El torneo se hace en la mitad que no gotea.
+RESULTADO x2 [boxeo] Iros a vivir juntos → Elena lo entiende, pero no le hace gracia.
+RESULTADO x2 [boxeo] La pared del fondo → Lo cuelgas con dos tornillos y un nivel. / Esa tarde nadie pide que paren el reloj.
+RESULTADO x2 [boxeo] Las sillas de atrás → No os vais a demandar: ninguno de los dos podría pagarlo. Quedas libre. / Al salir, el de la puerta te pide una foto. / -2 moral
+RESULTADO x2 [boxeo] Lo has leído tú también → Una maleta, un guiño y nada más. +1784 seguidores antes de comer. / En el vestuario, tu taquilla tiene un cartel: «Se alquila».
+RESULTADO x2 [boxeo] Turista → Letra grande, en negro. La lees cada vez que te atas las zapatillas.
+RESULTADO x2 [boxeo] Un Día con la Cámara → -1 disciplina · Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x2 [boxeo] Un perro en el felpudo → Se come una zapatilla la primera noche. La izquierda. / -$300
+RESULTADO x2 [boxeo] Una Nutricionista Nueva → -$2000 · -0,8 kg (pesas 74,8 kg) · +1 disciplina · Un mes comiendo al gramo. La báscula lo nota.
+RESULTADO x2 [boxeo] Una silla libre → Grabas tus asaltos y los ves a cámara lenta. No le debes nada a nadie. / Tardarás más. Y habrá fallos que no vas a ver.
+RESULTADO x2 [boxeo] Visita al Hospital → +899 seguidores · +2 fatiga
+RESULTADO x2 [boxeo] «¿Y tú quién eras?» → Los jueves son suyos. Unos te reconoce; otros te enseña desde el principio. / -4 moral / Mejoras más despacio durante 8 meses.
+RESULTADO x2 [kickboxing] Clase para los Chavales → +6 moral · +1 reputación · +3 fatiga · Veinte chavales imitándote a la vez. Sales con la moral por las nubes.
+RESULTADO x2 [sinGuantes] Boda de un Amigo → +8 moral · +4 fatiga · +0,6 kg (pesas 76,0 kg)
+RESULTADO x2 [sinGuantes] Clases Particulares → -6 fatiga · Las tardes libres te sientan bien.
+RESULTADO x2 [sinGuantes] El teléfono boca abajo → Tienes razón. Y esa noche no te sirve de nada tenerla. / -6 moral
+RESULTADO x2 [sinGuantes] La matrícula → Una asignatura detrás de otra, de noche. Vas a tardar el doble. / Mejoras más despacio durante 58 meses. / +5 fatiga
+RESULTADO x2 [sinGuantes] Laura casi no te ve → Lo deja estar, por ahora. La tensión sigue ahí.
+RESULTADO x2 [sinGuantes] Tu Familia Viene a Verte → +1 disciplina · Te ven entrenar desde la grada y se van.
+RESULTADO x2 [sinGuantes] Tu Familia Viene a Verte → -1 disciplina · Te ven entrenar desde la grada y se van.
+RESULTADO x2 [sinGuantes] Un coche en la cuneta → Rompes la luna con el codo. Es una mujer mayor, y pregunta por su perro. / Te cosen el brazo: dos semanas sin entrenar.
+RESULTADO x2 [sinGuantes] Un papel doblado en cuatro → En recepción le dicen que ha habido un error a su favor. / Pelea. Todo el gimnasio sabe quién fue el error.
+RESULTADO x20 [boxeo] OFERTA DE PATROCINIO → Rechazas a Clinica Capilar Renova. Volverán a llamar otras marcas.
+RESULTADO x3 [boxeo] Clase para los Chavales → +1 reputación · +3 fatiga · Veinte chavales imitándote a la vez. Sales con la moral por las nubes.
+RESULTADO x3 [boxeo] Iros a vivir juntos → Nueva casa. Por fin un sitio donde descansar de verdad.
+RESULTADO x3 [boxeo] Tu Familia Viene a Verte → +3 moral · -5 fatiga
+RESULTADO x3 [boxeo] Un Día con la Cámara → +1 disciplina · Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x3 [boxeo] Ya he avisado en el trabajo → Se quita la mochila despacio. / Su puesto ya lo tiene otro.
+RESULTADO x3 [sinGuantes] Conoces a alguien → Le dices que ahora no es el momento. Todo para la carrera.
+RESULTADO x3 [sinGuantes] Visita al Hospital → +2,1K seguidores · +2 fatiga
+RESULTADO x4 [boxeo] Conoces a alguien → Empezáis a veros. Te ríes más que antes.
+RESULTADO x4 [boxeo] Una Nutricionista Nueva → -$2000 · -0,8 kg (pesas 75,6 kg) · Un mes comiendo al gramo. La báscula lo nota.
+RESULTADO x5 [sinGuantes] Un Día con la Cámara → Les dices que mejor otra semana. En el gimnasio lo agradecen.
+RESULTADO x6 [boxeo] Boda de un Amigo → +4 fatiga · +0,6 kg (pesas 76,4 kg)
+RESULTADO x6 [boxeo] Carta de Hacienda → -$340 · Ganas el recurso: solo pagas al gestor.
+RESULTADO x6 [boxeo] Carta de Hacienda → -$4800
+RESULTADO x6 [boxeo] Coche Averiado → -$250 · Te lo devuelven en dos días.
+RESULTADO x6 [boxeo] Tu Familia Viene a Verte → -5 fatiga
+RESULTADO x6 [boxeo] Un Día con la Cámara → +4,3K seguidores · +1 carisma · +3 fatiga
+RESULTADO x7 [boxeo] Boda de un Amigo → -5 moral · No se lo toma bien.
+RESULTADO x7 [boxeo] Charla en un Colegio → +1 reputación · +1 carisma · +2 fatiga
+RESULTADO x7 [boxeo] Semana de Fisio → -$1500 · -20 fatiga
+RESULTADO x7 [boxeo] TURRÓN EN LA MESA → Feliz Navidad · +8 moral · +1,2 kg en la báscula
+RESULTADO x8 [boxeo] Charla en un Colegio → Lo entienden.
+RESULTADO x8 [boxeo] Coche Averiado → +8 fatiga · -3 moral · Una hora más de viaje cada día.
+RESULTADO x8 [boxeo] TURRÓN EN LA MESA → Agua con gas y mirada al frente · -3 moral · +1 disciplina
+RESULTADO x8 [boxeo] Visita al Hospital → Te mandan una foto suya con la camiseta puesta. Le llega a las rodillas.
+RESULTADO x9 [boxeo] Clase para los Chavales → -5 fatiga · Fin de semana de sofá. El club lo entiende.
+RESULTADO x9 [boxeo] Sesión de Fotos → Buscarán a otro.
+SUCESO x1 [boxeo] A las seis, en la puerta · El perro no perdona un día. Ni la lluvia ni los domingos. / Julia se tapa la cabeza con la almohada. · [Salir a correr con él] [Hacer turnos] []
+SUCESO x1 [boxeo] Alguien grabó tu coche · Se te ve de pie en el arcén, con el teléfono en la oreja. / La mujer se salvó. Eso casi nadie lo cuenta. · [Explicar lo que hiciste y por qué] [Esperar a que pase] []
+SUCESO x1 [boxeo] Aquí no llama nadie · No hay cobertura y el corral sigue igual. Pasas un fin de semana arreglando el tejado y duermes nueve horas. / Rosa pregunta si puede llevar a los suyos en agosto. · [Que sea suya en verano] [Guardarla para ti] []
+SUCESO x1 [boxeo] Cinco meses de «unos días» · Lucía cuenta los días en voz alta. Nacho hace como que no lo oye. / Has dormido mal toda la semana. · [Decirle que ya es hora] [Un mes más] []
+SUCESO x1 [boxeo] Conoces a alguien · Se llama Elena. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [boxeo] Donde nació · Hay una sala en Ciudad de México donde empezó casi todo lo que sabes de boxeo. No tiene web. Se va, se saluda y se espera a que alguien te mire. / Tres meses. $9000, durmiendo en el suelo. · [Ir a Ciudad de México] [Quedarte y seguir compitiendo] [Pagar para que venga uno de allí ($4500)]
+SUCESO x1 [boxeo] Dos maletas en la entrada · Elena no grita. Eso es lo que da miedo. / «Llevo un año viviendo a solas contigo.» · [Pedir otra oportunidad] [Dejar que se vaya] []
+SUCESO x1 [boxeo] El capítulo cuatro · Una editorial quiere tu vida entera. Por el capítulo cuatro pagan el triple. / Rosa sale en él, y no sale bien. · [Contarlo todo] [Quitar ese capítulo] [Enseñárselo antes]
+SUCESO x1 [boxeo] El que tenías en la pared · Está en el escaparate, del mismo color que en el póster de tu cuarto. $165.0K. / El vendedor ya ha dicho tu nombre dos veces. · [Darse el gusto] [Hacerle una foto y seguir andando] [Comprárselo a tus padres]
+SUCESO x1 [boxeo] El teléfono boca abajo · Elena ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [boxeo] Eres tú, y no eres tú · Un anuncio usa tu cara y tu voz para vender un curso que no existe. / Julia lo ha comprado. «Es que lo decías tan convencido…» · [Llevarles a juicio] [Reírte de ello en las redes] [Devolver el dinero a los que picaron]
+SUCESO x1 [boxeo] Felipe te pide dinero · Felipe pasa por un mal momento y le cuesta decírtelo. / Necesita $25.0K y promete devolvértelos en unos meses. · [Dejárselo] [Decirle que no] []
+SUCESO x1 [boxeo] Francesco Morita cumple su palabra · Te espera a la salida del gimnasio con un sobre. / Dentro están los $2500 que le dejaste. · [Coger el sobre] [Decirle que se lo quede] []
+SUCESO x1 [boxeo] Francesco Morita te pide dinero · Francesco Morita pasa por un mal momento y le cuesta decírtelo. / Necesita $2500 y promete devolvértelos en unos meses. · [Dejárselo] [Decirle que no] []
+SUCESO x1 [boxeo] Iros a vivir juntos · Lucía te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x1 [boxeo] La caja de galletas · Julián Tejada ha encontrado una caja de galletas en tu bolsa. · [Confesar] [Decir que no es tuya] []
+SUCESO x1 [boxeo] La mitad de una casa · La familia quiere dejar la casa repartida, para no discutir luego. / Rosa vive en ella y no tiene otra. Tu mitad son $14.8K. · [Renunciar a tu mitad] [Pedir lo que te toca] []
+SUCESO x1 [boxeo] La pared del fondo · En Gimnasio Local (Tu Barrio) hay un hueco junto al reloj. Los chavales lo miran cada vez que les faltan diez segundos. / Tu cinturón de Cinturón de Plata cabría ahí. · [Colgarlo] [Dejarlo en casa] [Colgarlo solo la semana de los exámenes]
+SUCESO x1 [boxeo] La puerta no estaba forzada · Te han vaciado la casa. Faltan $8150, y quien entró sabía dónde estaba la llave. / Nacho tiene un primo que debe dinero. · [Denunciar al primo] [Hablarlo antes con Nacho] [Cambiar la cerradura y callarte]
+SUCESO x1 [boxeo] Las sillas de atrás · Cinturón de Plata no llega a fin de mes. En la última noche taparon las sillas de atrás con una lona. / El jefe te pide que lo que queda de contrato lo pelees a $1450, en vez de a $2900. · [Pelear por la mitad] [Irte ahora] [Quedarte con una parte de la casa]
+SUCESO x1 [boxeo] Llega tarde tres días · Julián Tejada nunca llega tarde. Hoy ha sido el tercer día. · [Preguntarle si está bien] [Decirle que no puede ser] []
+SUCESO x1 [boxeo] Lo has leído tú también · «Juan Prueba entrena a escondidas en Dojo Zen.» / Una cuenta sin foto. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 [boxeo] Lo has leído tú también · «Juan Prueba entrena a escondidas en Tiger Camp Phuket.» / Un foro. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 [boxeo] Lo que venía a buscar · Debe dinero. Te lo dice el tercer día, mirando la mesa. / No es mucho para ti. Para él es todo. · [Pagarlo y no verle más] [Levantarte de la mesa] []
+SUCESO x1 [boxeo] Lucía casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Lucía te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x1 [boxeo] OFERTA DE PATROCINIO · BossGear International /  / Un representante de BossGear International te espera en el hotel del evento. +$470/mes. /  / Equipación de combate de nivel medio-alto. Buena presencia en redes. · [FIRMAR (+$470/mes)] [DECLINAR] []
+SUCESO x1 [boxeo] OFERTA DE PATROCINIO · Clinica Capilar Renova /  / Su agente de marketing te llama directamente. 'Clinica Capilar Renova quiere tu cara en su campaña. +$200/mes.' /  / Injerto capilar gratis incluido en el contrato. Sin comentarios. /  / Letra pequeña: / Prima de $200 si acabas antes del límite. / 2 publicaciones al mes en tus redes. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [boxeo] OFERTA DE PATROCINIO · Clinica RendimientoMax /  / Tu mánager te avisa: 'Clinica RendimientoMax ha hecho una oferta formal. +$250/mes.' /  / Centro de medicina deportiva. Te cubren revisiones + imagen de marca. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. · [FIRMAR (+$250/mes)] [DECLINAR] []
+SUCESO x1 [boxeo] OFERTA DE PATROCINIO · Dario Tech Sports /  / Mensaje directo: 'Dario Tech Sports te ha enviado una propuesta de patrocinio. +$3730/mes.' /  / Wearables y tecnología deportiva. Tu cara en su campaña global. /  / Letra pequeña: / Te descuentan $1100 por cada derrota. / 1 evento al mes con la marca (cansan). · [FIRMAR (+$3730/mes)] [DECLINAR] []
+SUCESO x1 [boxeo] OFERTA DE PATROCINIO · ElSport.es /  / Su agente de marketing te llama directamente. 'ElSport.es quiere tu cara en su campaña. +$200/mes.' /  / Portal deportivo con millones de lectores. Colaboración editorial exclusiva. /  / Letra pequeña: / Prima de $150 si acabas antes del límite. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [boxeo] OFERTA DE PATROCINIO · Hinchas Fight Merch /  / Tu mánager te avisa: 'Hinchas Fight Merch ha hecho una oferta formal. +$3500/mes.' /  / Gigante del merchandising deportivo. Tu linea de camisetas. /  / Letra pequeña: / 2 publicaciones al mes en tus redes. · [FIRMAR (+$3500/mes)] [DECLINAR] []
+SUCESO x1 [boxeo] OFERTA DE PATROCINIO · Katana Premium /  / Mensaje directo: 'Katana Premium te ha enviado una propuesta de patrocinio. +$3050/mes.' /  / Los mejores guantes del mercado. Embajador de marca. /  / Letra pequeña: / Prima de $2850 si acabas antes del límite. / Te descuentan $1050 por cada derrota. / 1 evento al mes con la marca (cansan). / Cláusula moral: tras un escándalo rescinde y reclama $7150. · [FIRMAR (+$3050/mes)] [DECLINAR] []
+SUCESO x1 [boxeo] OFERTA DE PATROCINIO · Kraken Energy (regional) /  / 'Kraken Energy (regional) te ha seguido durante tus últimos combates. Queremos hablar. +$400/mes.' /  / Acuerdo regional. Tu cara en las latas locales. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. · [FIRMAR (+$400/mes)] [DECLINAR] []
+SUCESO x1 [boxeo] Perdéis el vuelo · Julián Tejada se ha equivocado de día con los billetes. Nueve horas en un aeropuerto. · [Tomártelo con humor] [Enfadarte] []
+SUCESO x1 [boxeo] Solo es una firma · Rosa necesita $44.7K y el banco le ha pedido un nombre que valga algo. / Nunca ha llevado nada. Tampoco ha roto nada. / «No tienes que poner nada. Solo firmar.» · [Firmar] [No firmar] [Prestárselo tú]
+SUCESO x1 [boxeo] Te invita a su casa · Julián Tejada quiere que cenes con los suyos el domingo. No invita a nadie. · [Ir] [Decir que tienes que descansar] []
+SUCESO x1 [boxeo] Turista · Diego Pachenko lleva toda la vida en boxeo. Le preguntan por ti y dice una palabra: «Turista». / Te lo mandan catorce personas. · [Presentarte en su gimnasio] [Contestarle en público] [Imprimirlo y pegarlo en tu taquilla]
+SUCESO x1 [boxeo] Un coche en la cuneta · Vas con Nacho y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [boxeo] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Julia ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [boxeo] Un tejado con goteras · Vuestro abuelo os ha dejado la casa del pueblo, a medias. / Rosa quiere venderla ya. Tú aprendiste a andar en ese corral. · [Venderla] [Decir que no se vende] [Comprar su mitad]
+SUCESO x1 [boxeo] Una foto de su portal · Lucía ha recibido doscientos mensajes por algo que dijiste tú. Tres llevan una foto de su portal. / Te lo enseña sin decir nada. · [Cerrar tus cuentas] [Contestar uno por uno] [Denunciar y buscarle otra casa]
+SUCESO x1 [boxeo] Una silla libre · Uno que fue alguien en boxeo abre hueco para un alumno. Cobra $1100 por cada tarde a la semana, todos los meses. / El de siempre te está esperando para cerrar, con la fregona en la mano. · [Irte con el que estuvo arriba] [Quedarte con el de siempre] [Aprender por tu cuenta]
+SUCESO x1 [boxeo] Uno ha llamado al timbre · Un chico de veinte años, con gorra. Lucía no abrió. Él se quedó una hora. / Sabes dónde vive. · [Ir tú] [Ir a la policía] []
+SUCESO x1 [boxeo] Veinte años tarde · Alguien ha dejado una nota para ti. La firma «papá». / Se fue cuando tenías seis años. Julia nunca ha dicho su nombre delante de ti. · [Quedar con él] [Romper la nota] [Enseñársela a Julia]
+SUCESO x1 [boxeo] Ya he avisado en el trabajo · Rosa ha dejado su empleo. Lo cuenta sonriendo, con la mochila todavía puesta: quiere trabajar contigo. / Nunca ha llevado nada. Tampoco ha roto nada. / No te lo ha preguntado antes. · [Hacerle un contrato] [Decirle que lo recupere] [Pagarle unos meses mientras busca]
+SUCESO x1 [boxeo] Ya no pregunta a qué hora vuelves · Elena ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [boxeo] «Contesta tú» · Elena lo ha leído todo y te cree. / Pero quiere ver qué le dices a esa persona. · [Escribirle que no vuelva a hacerlo] [Bloquearla sin contestar] []
+SUCESO x1 [boxeo] «¿Y tú quién eras?» · Felipe te ha explicado lo mismo tres veces en diez minutos. / A la cuarta te ha preguntado tu nombre. · [Ir a verle todas las semanas] [Pagar a alguien que le cuide] []
+SUCESO x1 [kickboxing] A las seis, en la puerta · El perro no perdona un día. Ni la lluvia ni los domingos. / Remedios se tapa la cabeza con la almohada. · [Salir a correr con él] [Hacer turnos] []
+SUCESO x1 [kickboxing] Archivado · La empresa está en un país que no contesta cartas. Hay un anuncio nuevo. / Esta vez vendes colchones. · [Grabar tu propio vídeo, sin guion] [Dejarlo] []
+SUCESO x1 [kickboxing] Beatriz ha vuelto a llamar · El puesto sigue libre. Esta vez no te pregunta. / «Me voy el lunes. Puedes venir o puedes no venir.» · [Irte también] [Quedarte] []
+SUCESO x1 [kickboxing] Cinco meses de «unos días» · Antonio ronca, canta y se acaba el café. / Has dormido mal toda la semana. · [Decirle que ya es hora] [Un mes más] []
+SUCESO x1 [kickboxing] Conoces a alguien · Se llama Beatriz. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [kickboxing] Cuatro noches en el sofá · Te duele la espalda y algo más. / Beatriz pasa por el salón sin encender la luz. · [Contarlo todo desde el principio] [Esperar a que se le pase] []
+SUCESO x1 [kickboxing] El capítulo cuatro · Una editorial quiere tu vida entera. Por el capítulo cuatro pagan el triple. / Ángel sale en él, y no sale bien. · [Contarlo todo] [Quitar ese capítulo] [Enseñárselo antes]
+SUCESO x1 [kickboxing] El domingo pide algo · Ángel lleva meses viniendo los domingos. Hoy no ha tocado el plato. / «Necesito trabajo. De lo que sea.» · [Que lleve tus cosas] [No mezclar las cosas] [Presentarle a alguien que contrata]
+SUCESO x1 [kickboxing] El negocio de Ángel funciona · Hay cola los sábados. / Ángel te enseña las cuentas y te ofrece devolvértelo todo, con tu parte. · [Cobrar y cerrar el trato] [Dejarle tu parte] []
+SUCESO x1 [kickboxing] El ojo morado · Se te escapa un codo y le das a Fermín Roldán en la cara. Se sienta en el suelo. · [Ir a por hielo] [Decir que fue sin querer] []
+SUCESO x1 [kickboxing] El reto de Fermín Roldán · Dice que si le tocas la cara tres veces en un asalto, limpia el gimnasio un mes. · [Aceptar el reto] [Decirle que no quieres hacerle daño] []
+SUCESO x1 [kickboxing] El teléfono boca abajo · Beatriz ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [kickboxing] El trabajo de su vida · A Beatriz le han dado el puesto que lleva años buscando. Está a cuatro horas de aquí. / Tiene que contestar el viernes. · [Mudaros] [Pedirle que diga que no] []
+SUCESO x1 [kickboxing] El último recibo · Vicente ha guardado todos los recibos en una caja de galletas. / El de hoy es el último. · [Quemarlos en el patio] [Guardar la caja] []
+SUCESO x1 [kickboxing] Eres tú, y no eres tú · Un anuncio usa tu cara y tu voz para vender un curso que no existe. / Remedios lo ha comprado. «Es que lo decías tan convencido…» · [Llevarles a juicio] [Reírte de ello en las redes] [Devolver el dinero a los que picaron]
+SUCESO x1 [kickboxing] Eso solo lo sabía una persona · Un programa cuenta algo tuyo con pelos y señales: las noches sin dormir, el miedo antes de salir. / Solo se lo habías contado a Antonio, tu amigo de siempre. · [Preguntárselo a la cara] [Dejar de hablarle] []
+SUCESO x1 [kickboxing] La mujer del coche · Te espera a la salida con un bizcocho y el perro. / Ángel quiere grabarlo. Ella no. · [Guardar el teléfono] [Pedirle permiso para contarlo] []
+SUCESO x1 [kickboxing] La pared del fondo · En Gimnasio Local (Tu Barrio) hay un hueco junto al reloj. Los chavales lo miran cada vez que les faltan diez segundos. / Tu cinturón de Liga de los Pabellones cabría ahí. · [Colgarlo] [Dejarlo en casa] [Colgarlo solo la semana de los exámenes]
+SUCESO x1 [kickboxing] La puerta no estaba forzada · Te han vaciado la casa. Faltan $25.0K, y quien entró sabía dónde estaba la llave. / Antonio tiene un primo que debe dinero. · [Denunciar al primo] [Hablarlo antes con Antonio] [Cambiar la cerradura y callarte]
+SUCESO x1 [kickboxing] La tarjeta del tercer juez · Has ganado a Pepe Soto por una tarjeta. En la repetición se ve clara: ese asalto era suyo. / El periodista te pone el micrófono y la imagen a la vez. · [Reconocer que ganó él] [Defender tu victoria] []
+SUCESO x1 [kickboxing] La verdad, tarde · Un cámara que ya no trabaja en aquel programa te lo cuenta sin darle importancia. / La grabación salió de un hotel. Antonio nunca dijo nada. · [Ir a su casa] [Dejarlo como está] []
+SUCESO x1 [kickboxing] Las sillas de atrás · K-2 World no llega a fin de mes. En la última noche taparon las sillas de atrás con una lona. / El jefe te pide que lo que queda de contrato lo pelees a $7500, en vez de a $15.0K. · [Pelear por la mitad] [Irte ahora] [Quedarte con una parte de la casa]
+SUCESO x1 [kickboxing] Llega antes que tú · Vicente abre, barre y discute el precio de las toallas. Ha ahorrado más de lo que cobra. / Ahora también opina de cómo trabajas. · [Dejarle opinar] [Pedirle que se quede en la oficina] []
+SUCESO x1 [kickboxing] No quiere que entrenes hoy · Fermín Roldán te ve la cara y te manda a casa. Tú te encuentras bien. · [Hacerle caso] [Entrenar igual] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · Alianza Gym Oficial /  / Tu mánager te avisa: 'Alianza Gym Oficial ha hecho una oferta formal. +$800/mes.' /  / Asociación con la cadena oficial. Presencia global garantizada. · [FIRMAR (+$800/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · Apex Hydration /  / Tu mánager te avisa: 'Apex Hydration ha hecho una oferta formal. +$2850/mes.' /  / La bebida de moda entre los atletas de élite. Muy seguidos en redes. /  / Letra pequeña: / Prima de $2700 si acabas antes del límite. / 4 publicaciones al mes en tus redes. /  / No te quedan huecos: firmar rescinde tu contrato con Hinchas Fight Merch ($850/mes). · [FIRMAR (+$2850/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · Clinica RendimientoMax /  / Mensaje directo: 'Clinica RendimientoMax te ha enviado una propuesta de patrocinio. +$250/mes.' /  / Centro de medicina deportiva. Te cubren revisiones + imagen de marca. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$250/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · Dario Tech Sports /  / Mensaje directo: 'Dario Tech Sports te ha enviado una propuesta de patrocinio. +$940/mes.' /  / Wearables y tecnología deportiva. Tu cara en su campaña global. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$940/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · EliteForm Gym Chain /  / Tu mánager te avisa: 'EliteForm Gym Chain ha hecho una oferta formal. +$780/mes.' /  / Cadena de gimnasios internacional que te quiere como imagen global. · [FIRMAR (+$780/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · Hinchas Fight Merch /  / Su agente de marketing te llama directamente. 'Hinchas Fight Merch quiere tu cara en su campaña. +$850/mes.' /  / Gigante del merchandising deportivo. Tu linea de camisetas. /  / Letra pequeña: / Prima de $800 si acabas antes del límite. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$850/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · Katana Premium /  / 'Katana Premium te ha seguido durante tus últimos combates. Queremos hablar. +$900/mes.' /  / Los mejores guantes del mercado. Embajador de marca. · [FIRMAR (+$900/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · Lince Apparel /  / Su agente de marketing te llama directamente. 'Lince Apparel quiere tu cara en su campaña. +$300/mes.' /  / Ropa técnica de alta visibilidad. Te hacen el kit completo. /  / Letra pequeña: / Prima de $200 por cada victoria. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$300/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · Nordic Whey Elite /  / 'Nordic Whey Elite te ha seguido durante tus últimos combates. Queremos hablar. +$1060/mes.' /  / Proteina escandinava de gama alta. Imagen limpia y cara. · [FIRMAR (+$1060/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · Omega Sports Lab /  / Mensaje directo: 'Omega Sports Lab te ha enviado una propuesta de patrocinio. +$390/mes.' /  / Laboratorio de nutrición de alto nivel. Contrato de embajador científico. · [FIRMAR (+$390/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · ProGuard Equipment /  / Su agente de marketing te llama directamente. 'ProGuard Equipment quiere tu cara en su campaña. +$250/mes.' /  / Fabricante de equipos de protección. Contrato de 2 años. · [FIRMAR (+$250/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · Rebel Combat /  / Su agente de marketing te llama directamente. 'Rebel Combat quiere tu cara en su campaña. +$200/mes.' /  / División de combate de Rebel. Imagen de marca internacional. /  / Letra pequeña: / Prima de $200 si acabas antes del límite. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · Ropa Urbana STREETFIGHT /  / Mensaje directo: 'Ropa Urbana STREETFIGHT te ha enviado una propuesta de patrocinio. +$210/mes.' /  / Marca de streetwear con estetica de combate. · [FIRMAR (+$210/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · Sansei Sports Tech /  / 'Sansei Sports Tech te ha seguido durante tus últimos combates. Queremos hablar. +$4740/mes.' /  / Wearables y moviles. Campana internacional con tu cara. /  / Letra pequeña: / Exclusividad: ninguna otra marca de tecnología. / 4 publicaciones al mes en tus redes. / Cláusula moral: tras un escándalo rescinde y reclama $9500. /  / No te quedan huecos: firmar rescinde tu contrato con Hinchas Fight Merch ($850/mes). · [FIRMAR (+$4740/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · Scientia Nutrition Elite /  / Un representante de Scientia Nutrition Elite te espera en el hotel del evento. +$3530/mes. /  / Marca europea de suplementos de élite. Patrocinio top. /  / Letra pequeña: / Te descuentan $1050 por cada derrota. / 3 publicaciones al mes en tus redes. /  / No te quedan huecos: firmar rescinde tu contrato con Hinchas Fight Merch ($850/mes). · [FIRMAR (+$3530/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · Vipera Global /  / Mensaje directo: 'Vipera Global te ha enviado una propuesta de patrocinio. +$4100/mes.' /  / La mayor marca de artes marciales del mundo. Quieren tu imagen. /  / Letra pequeña: / Prima de $2450 por cada victoria. / Exclusividad: ninguna otra marca de otros. / 2 publicaciones al mes en tus redes. / Rendimiento: con 2 derrotas seguidas puede irse. · [FIRMAR (+$4100/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] OFERTA DE PATROCINIO · Vizor Combat /  / 'Vizor Combat te ha seguido durante tus últimos combates. Queremos hablar. +$1150/mes.' /  / Gafas, accesorios y ropa técnica de alta gama. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. · [FIRMAR (+$1150/mes)] [DECLINAR] []
+SUCESO x1 [kickboxing] Por veinte dólares · En la puerta del pabellón venden tu cinturón. En plástico, con tu nombre mal escrito. / El puesto tiene cola. · [Ponerles un abogado] [Comprar uno y seguir andando] [Hacerlas tú, bien hechas]
+SUCESO x1 [kickboxing] Quique no da señales · El plazo ya pasó y los $5500 no han vuelto. / Quique ha dejado de contestar a tus mensajes. · [Reclamárselo] [Darlo por perdido] []
+SUCESO x1 [kickboxing] Quique te pide dinero · Quique pasa por un mal momento y le cuesta decírtelo. / Necesita $5500 y promete devolvértelos en unos meses. · [Dejárselo] [Decirle que no] []
+SUCESO x1 [kickboxing] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Remedios, tu madre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Remedios] [Decirle que se equivoca]
+SUCESO x1 [kickboxing] Treinta años y una caja · Han cerrado donde trabajaba Vicente, tu padre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [kickboxing] Turista · Dengue Silvano lleva toda la vida en kickboxing. Le preguntan por ti y dice una palabra: «Turista». / Te lo mandan catorce personas. · [Presentarte en su gimnasio] [Contestarle en público] [Imprimirlo y pegarlo en tu taquilla]
+SUCESO x1 [kickboxing] Un cajón lleno de cartas · Buscas un bolígrafo en casa de Vicente y encuentras un año de cartas del banco. / Debe $27.0K. No se lo ha dicho a nadie. · [Hacerte cargo de la deuda] [Decirle que venda la casa] []
+SUCESO x1 [kickboxing] Un coche en la cuneta · Vas con Ángel y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [kickboxing] Un local en la esquina · Antonio ha visto un local. Ha medido las mesas con pasos y ha dibujado la barra en una servilleta. / Nunca ha llevado nada. Tampoco ha roto nada. / Hacen falta $30.0K, y nadie ha dicho todavía de dónde van a salir. · [Entrar a medias] [Decirle que no] [Darle algo y no querer saber más]
+SUCESO x1 [kickboxing] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Remedios ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [kickboxing] Un sobre con ventanita · Hacienda ha mirado tu año pasado. Faltan $11.4K. / Buscas los recibos en la caja de zapatos. Hay dos de una pizzería. · [Pagarlo y cerrar la carpeta] [Pagarlo a plazos] [Recurrir]
+SUCESO x1 [kickboxing] Un sobre debajo de la puerta · Dentro está casi todo. Antonio no dice de dónde lo ha sacado. / Ha vendido la moto. · [Cogerlo] [Devolverle la mitad] []
+SUCESO x1 [kickboxing] Una silla libre · Uno que fue alguien en kickboxing abre hueco para un alumno. Cobra $1100 por cada tarde a la semana, todos los meses. / El de siempre te está esperando para cerrar, con la fregona en la mano. · [Irte con el que estuvo arriba] [Quedarte con el de siempre] [Aprender por tu cuenta]
+SUCESO x1 [kickboxing] Ya he avisado en el trabajo · Ángel ha dejado su empleo. Lo cuenta sonriendo, con la mochila todavía puesta: quiere trabajar contigo. / Lleva una libreta con lo que ha gastado en gasolina desde 2009. / No te lo ha preguntado antes. · [Hacerle un contrato] [Decirle que lo recupere] [Pagarle unos meses mientras busca]
+SUCESO x1 [kickboxing] «¿Y tú quién eras?» · Quique te ha explicado lo mismo tres veces en diez minutos. / A la cuarta te ha preguntado tu nombre. · [Ir a verle todas las semanas] [Pagar a alguien que le cuide] []
+SUCESO x1 [sinGuantes] Alguien tenía una foto · Un aficionado se hizo una foto contigo esa misma noche, en otro barrio. / La publica sin mala intención. El dueño del coche la ve. · [Reconocerlo en público] [Decir que te equivocaste de día] []
+SUCESO x1 [sinGuantes] Conoces a alguien · Se llama Laura. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x1 [sinGuantes] Cuatro noches en el sofá · Te duele la espalda y algo más. / Laura pasa por el salón sin encender la luz. · [Contarlo todo desde el principio] [Esperar a que se le pase] []
+SUCESO x1 [sinGuantes] Dos maletas en la entrada · Laura no grita. Eso es lo que da miedo. / «Llevo un año viviendo a solas contigo.» · [Pedir otra oportunidad] [Dejar que se vaya] []
+SUCESO x1 [sinGuantes] Duerme en un sofá · Os mandan una foto. Le han puesto un jersey. / Pilar la amplía para ver si está contento. · [Ir a verle] [Pedir una foto al mes] []
+SUCESO x1 [sinGuantes] El capítulo cuatro · Una editorial quiere tu vida entera. Por el capítulo cuatro pagan el triple. / Chema sale en él, y no sale bien. · [Contarlo todo] [Quitar ese capítulo] [Enseñárselo antes]
+SUCESO x1 [sinGuantes] El cuarto de arriba · Manuel te ha preparado una habitación, con tus medallas del colegio. / La cama se te ha quedado corta. · [Quedarte a dormir] [Llevarte las medallas] []
+SUCESO x1 [sinGuantes] El domingo pide algo · Manuel lleva meses viniendo los domingos. Hoy no ha tocado el plato. / «Necesito trabajo. De lo que sea.» · [Que lleve tus cosas] [No mezclar las cosas] [Presentarle a alguien que contrata]
+SUCESO x1 [sinGuantes] El teléfono boca abajo · Laura ha visto tres mensajes de la misma persona, a la una de la mañana. / No es lo que parece. Pero lo parece. · [Enseñarle el teléfono] [Decir que eso no se mira] []
+SUCESO x1 [sinGuantes] El último recibo · Pilar ha guardado todos los recibos en una caja de galletas. / El de hoy es el último. · [Quemarlos en el patio] [Guardar la caja] []
+SUCESO x1 [sinGuantes] Emilio cumple su palabra · Te espera a la salida del gimnasio con un sobre. / Dentro están los $3000 que le dejaste. · [Coger el sobre] [Decirle que se lo quede] []
+SUCESO x1 [sinGuantes] Emilio levanta cabeza · Piso nuevo, trabajo nuevo. / «Aquella noche necesitaba hablar, no una cama.» · [Pedirle perdón] [Llevarle una planta] []
+SUCESO x1 [sinGuantes] Emilio te pide dinero · Emilio pasa por un mal momento y le cuesta decírtelo. / Necesita $3000 y promete devolvértelos en unos meses. · [Dejárselo] [Decirle que no] []
+SUCESO x1 [sinGuantes] Eres tú, y no eres tú · Un anuncio usa tu cara y tu voz para vender un curso que no existe. / Pilar lo ha comprado. «Es que lo decías tan convencido…» · [Llevarles a juicio] [Reírte de ello en las redes] [Devolver el dinero a los que picaron]
+SUCESO x1 [sinGuantes] Eso solo lo sabía una persona · Un programa cuenta algo tuyo con pelos y señales: las noches sin dormir, el miedo antes de salir. / Solo se lo habías contado a Manuel, tu hermano. / Hace tiempo que casi no os veis. · [Preguntárselo a la cara] [Dejar de hablarle] []
+SUCESO x1 [sinGuantes] La libreta · Nelson Quiroga se ha dejado la libreta abierta. Hay una página con tu nombre. · [Cerrarla sin leer] [Leerla] []
+SUCESO x1 [sinGuantes] La mitad de una casa · La familia quiere dejar la casa repartida, para no discutir luego. / Manuel vive en ella y no tiene otra. Tu mitad son $8000. · [Renunciar a tu mitad] [Pedir lo que te toca] []
+SUCESO x1 [sinGuantes] La mujer del coche · Te espera a la salida con un bizcocho y el perro. / Emilio quiere grabarlo. Ella no. · [Guardar el teléfono] [Pedirle permiso para contarlo] []
+SUCESO x1 [sinGuantes] La pared del fondo · En Gimnasio Local (Tu Barrio) hay un hueco junto al reloj. Los chavales lo miran cada vez que les faltan diez segundos. / Tu cinturón de Título Nacional sin Guantes cabría ahí. · [Colgarlo] [Dejarlo en casa] [Colgarlo solo la semana de los exámenes]
+SUCESO x1 [sinGuantes] Las cinco de la mañana · Nelson Quiroga está en tu puerta, con dos cafés y el cronómetro. · [Salir a correr] [Volver a la cama] []
+SUCESO x1 [sinGuantes] Las manoplas viejas · Nelson Quiroga te regala las manoplas con las que empezó. Están rotas por tres sitios. · [Colgarlas en la pared] [Usarlas hoy mismo] []
+SUCESO x1 [sinGuantes] Lo ha leído en el autobús · Chema se bajó cuatro paradas antes. Una señora le reconoció por el libro. / Van a imprimir más. · [Quitarlo de la segunda edición] [Dejarlo como está] []
+SUCESO x1 [sinGuantes] No fue Manuel · Manuel te mira como si no te conociera. «¿De verdad has pensado que fui yo?» / Luego te enseña un mensaje: quien preguntaba por ti en ese programa era Ángel. · [Pedir perdón por dudar] [Ir a buscar a Ángel] []
+SUCESO x1 [sinGuantes] OFERTA DE PATROCINIO · Banco Digital Neo /  / 'Banco Digital Neo te ha seguido durante tus últimos combates. Queremos hablar. +$200/mes.' /  / Banco online que quiere imagen joven y agresiva. /  / Letra pequeña: / Prima de $200 si acabas antes del límite. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [sinGuantes] OFERTA DE PATROCINIO · BossGear International /  / Mensaje directo: 'BossGear International te ha enviado una propuesta de patrocinio. +$250/mes.' /  / Equipación de combate de nivel medio-alto. Buena presencia en redes. /  / Letra pequeña: / Prima de $200 si acabas antes del límite. · [FIRMAR (+$250/mes)] [DECLINAR] []
+SUCESO x1 [sinGuantes] OFERTA DE PATROCINIO · Clinica RendimientoMax /  / 'Clinica RendimientoMax te ha seguido durante tus últimos combates. Queremos hablar. +$370/mes.' /  / Centro de medicina deportiva. Te cubren revisiones + imagen de marca. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$370/mes)] [DECLINAR] []
+SUCESO x1 [sinGuantes] OFERTA DE PATROCINIO · Dario Tech Sports /  / 'Dario Tech Sports te ha seguido durante tus últimos combates. Queremos hablar. +$1030/mes.' /  / Wearables y tecnología deportiva. Tu cara en su campaña global. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. · [FIRMAR (+$1030/mes)] [DECLINAR] []
+SUCESO x1 [sinGuantes] OFERTA DE PATROCINIO · IronBody Nutrition /  / Su agente de marketing te llama directamente. 'IronBody Nutrition quiere tu cara en su campaña. +$100/mes.' /  / Empresa de nutrición deportiva regional con buena imagen. /  / Letra pequeña: / Prima de $100 si acabas antes del límite. · [FIRMAR (+$100/mes)] [DECLINAR] []
+SUCESO x1 [sinGuantes] OFERTA DE PATROCINIO · Kraken Energy (regional) /  / 'Kraken Energy (regional) te ha seguido durante tus últimos combates. Queremos hablar. +$200/mes.' /  / Acuerdo regional. Tu cara en las latas locales. /  / Letra pequeña: / Prima de $200 si acabas antes del límite. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [sinGuantes] OFERTA DE PATROCINIO · Lince Apparel /  / Mensaje directo: 'Lince Apparel te ha enviado una propuesta de patrocinio. +$200/mes.' /  / Ropa técnica de alta visibilidad. Te hacen el kit completo. /  / Letra pequeña: / Prima de $100 por cada victoria. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [sinGuantes] OFERTA DE PATROCINIO · Maximum Nutrition Pro /  / Mensaje directo: 'Maximum Nutrition Pro te ha enviado una propuesta de patrocinio. +$950/mes.' /  / La marca de proteina mas vendida del mundo. /  / Letra pequeña: / Prima de $550 por cada victoria. · [FIRMAR (+$950/mes)] [DECLINAR] []
+SUCESO x1 [sinGuantes] OFERTA DE PATROCINIO · ProGuard Equipment /  / Tu mánager te avisa: 'ProGuard Equipment ha hecho una oferta formal. +$200/mes.' /  / Fabricante de equipos de protección. Contrato de 2 años. /  / Letra pequeña: / Prima de $150 por cada victoria. / 3 publicaciones al mes en tus redes. · [FIRMAR (+$200/mes)] [DECLINAR] []
+SUCESO x1 [sinGuantes] OFERTA DE PATROCINIO · Scientia Nutrition Elite /  / Su agente de marketing te llama directamente. 'Scientia Nutrition Elite quiere tu cara en su campaña. +$460/mes.' /  / Marca europea de suplementos de élite. Patrocinio top. /  / Letra pequeña: / 2 publicaciones al mes en tus redes. · [FIRMAR (+$460/mes)] [DECLINAR] []
+SUCESO x1 [sinGuantes] OFERTA DE PATROCINIO · Titan Fight Wear /  / Mensaje directo: 'Titan Fight Wear te ha enviado una propuesta de patrocinio. +$410/mes.' /  / Ropa de competicion de alto rendimiento. Kit completo a medida. /  / Letra pequeña: / 2 publicaciones al mes en tus redes. · [FIRMAR (+$410/mes)] [DECLINAR] []
+SUCESO x1 [sinGuantes] OFERTA DE PATROCINIO · Vipera Global /  / Tu mánager te avisa: 'Vipera Global ha hecho una oferta formal. +$950/mes.' /  / La mayor marca de artes marciales del mundo. Quieren tu imagen. /  / Letra pequeña: / Prima de $900 si acabas antes del límite. · [FIRMAR (+$950/mes)] [DECLINAR] []
+SUCESO x1 [sinGuantes] Tiene tu nariz · Un hombre te espera a la salida con una foto vieja. En la foto está Chema, tu padre, mucho antes de ti. / «Creo que soy tu hermano.» · [Llevarle a casa a cenar] [Preguntar antes a Chema] [Decirle que se equivoca]
+SUCESO x1 [sinGuantes] Treinta años y una caja · Han cerrado donde trabajaba Chema, tu padre. Volvió a casa con una caja y la taza de siempre. / A ti te dice que está de vacaciones. · [Pagarle un sueldo sin que lo sepa] [Ofrecerle trabajo contigo] [Seguirle la mentira]
+SUCESO x1 [sinGuantes] Turista · Ricardo Calvo lleva toda la vida en boxeo sin guantes. Le preguntan por ti y dice una palabra: «Turista». / Te lo mandan catorce personas. · [Presentarte en su gimnasio] [Contestarle en público] [Imprimirlo y pegarlo en tu taquilla]
+SUCESO x1 [sinGuantes] Un banco del parque · Son las once de un martes. Chema está en un banco, con la ropa de trabajar y la fiambrera cerrada. / No te ha visto. · [Sentarte a su lado] [Cambiar de acera] []
+SUCESO x1 [sinGuantes] Un cajón lleno de cartas · Buscas un bolígrafo en casa de Pilar y encuentras un año de cartas del banco. / Debe $18.0K. No se lo ha dicho a nadie. · [Hacerte cargo de la deuda] [Decirle que venda la casa] []
+SUCESO x1 [sinGuantes] Un campeón dice tu nombre · Mario Parra tiene el cinturón de Top Dogs. Le preguntan a quién quiere y dice el tuyo. / Te quieren contestando esta semana, con todo el mundo mirando. · [Decir que sí] [Pedir otro combate antes] []
+SUCESO x1 [sinGuantes] Un cartel de pisos · Pasas por el pueblo. Donde estaba la casa hay una valla y un cartel con piscina. / El limonero sigue en pie, por poco. · [Llevarte el limonero] [No volver a pasar por allí] []
+SUCESO x1 [sinGuantes] Un coche en la cuneta · Vas con Emilio y hay un coche volcado, con las luces encendidas. / Huele a gasolina. No hay nadie más. · [Sacar a quien esté dentro] [Llamar a emergencias y no tocar nada] []
+SUCESO x1 [sinGuantes] Un perro en el felpudo · Está mojado, le falta media oreja y no piensa moverse. / Pilar ya le ha puesto nombre. · [Dejarle entrar] [Buscarle una familia] []
+SUCESO x1 [sinGuantes] Un tejado con goteras · Vuestro abuelo os ha dejado la casa del pueblo, a medias. / Ángel quiere venderla ya. Tú aprendiste a andar en ese corral. · [Venderla] [Decir que no se vende] [Comprar su mitad]
+SUCESO x1 [sinGuantes] Una litera en el salón · Manuel se va un año a trabajar fuera. Tiene un hijo de nueve años y nadie con quien dejarlo. / «Solo me fío de ti.» · [Que se venga contigo] [Decirle que no puedes] [Pagarle un internado]
+SUCESO x1 [sinGuantes] Una silla libre · Uno que fue alguien en boxeo sin guantes abre hueco para un alumno. Cobra $1100 por cada tarde a la semana, todos los meses. / El de siempre te está esperando para cerrar, con la fregona en la mano. · [Irte con el que estuvo arriba] [Quedarte con el de siempre] [Aprender por tu cuenta]
+SUCESO x1 [sinGuantes] Veinte segundos · Tu final sale en la tele. Veinte segundos, entre el tiempo y un anuncio de colchones. / «Campeón de… de boxeo sin guantes», dice el presentador, y mira a su compañera. · [Invitarle a una clase] [Contestarle en un vídeo] [Apagar la tele]
+SUCESO x1 [sinGuantes] Ya he avisado en el trabajo · Manuel ha dejado su empleo. Lo cuenta sonriendo, con la mochila todavía puesta: quiere trabajar contigo. / Lleva una libreta con lo que ha gastado en gasolina desde 2009. / No te lo ha preguntado antes. · [Hacerle un contrato] [Decirle que lo recupere] [Pagarle unos meses mientras busca]
+SUCESO x1 [sinGuantes] Ya no pregunta a qué hora vuelves · Laura ha cenado sin ti. Otra vez. / Hay un plato tapado y una nota: «Tenemos que hablar». / La pelea contra James Lilei es en 42 días. · [Dejar de entrenar por las tardes] [Después de la próxima pelea] []
+SUCESO x1 [sinGuantes] «Di que estaba contigo» · Ángel, tu hermano, dio un golpe a un coche aparcado y se fue sin dejar una nota. / El dueño tiene un testigo. Ángel se juega el trabajo y te pide que digas que esa noche estabais juntos. · [Decir que estabais juntos] [No mentir por nadie] []
+SUCESO x1 ¡MMA! ¡JAULA! [sinGuantes] Lo has leído tú también · «Juan Prueba entrena a escondidas en Lemaire Boxe & MMA.» / El taxista que los llevó. Tienes cuarenta llamadas perdidas y son las nueve de la mañana. · [Negarlo con tu nombre] [No decir nada] [Subir una foto de una maleta]
+SUCESO x1 ¡Plataforma! [boxeo] OFERTA DE PATROCINIO · ZONA Fight Club /  / Un representante de ZONA Fight Club te espera en el hotel del evento. +$3890/mes. /  / Plataforma global de deportes de combate. Contrato de imagen. /  / Letra pequeña: / 2 publicaciones al mes en tus redes. · [FIRMAR (+$3890/mes)] [DECLINAR] []
+SUCESO x11 [boxeo] Carta de Hacienda · Hacienda revisa tu declaración del año pasado y te reclama $3400. Tu gestor cree que un recurso tiene opciones. · [Pagar ($3400)] [Recurrir] []
+SUCESO x11 [boxeo] Semana de Fisio · Vas cargado. El fisio del gimnasio te ofrece una semana de masajes y recuperación por $1500. · [Pagarla ($1500)] [Aguantar] []
+SUCESO x14 [boxeo] Clase para los Chavales · El club del barrio te pide que des una clase a los niños el sábado. Ni un euro, pero media escuela te tiene de fondo de pantalla. · [Dar la clase] [Necesito descansar] []
+SUCESO x14 [boxeo] Coche Averiado · El coche se para camino del gimnasio. El taller pide $250. · [Arreglarlo ($250)] [Ir en autobús un tiempo] []
+SUCESO x14 [boxeo] Tu Familia Viene a Verte · Tu familia se planta en el gimnasio para verte entrenar y llevarte a comer. · [Pasar el día con ellos] [Entrenar igual] []
+SUCESO x14 [boxeo] Una Nutricionista Nueva · Una nutricionista que trabaja con peleadores te ofrece un plan de un mes: comidas pesadas, sin azúcar y a horas fijas. $700. · [Contratar el plan] [Sigo como voy] []
+SUCESO x15 [boxeo] Boda de un Amigo · Se casa uno de tus mejores amigos. Banquete, barra libre y hasta las tantas. · [Ir a la boda] [Excusarte] []
+SUCESO x15 [boxeo] Charla en un Colegio · El colegio de tu barrio te pide una charla sobre deporte y disciplina. · [Dar la charla] [No tengo tiempo] []
+SUCESO x15 [boxeo] Sesión de Fotos · Una tienda de deportes de tu ciudad quiere fotos tuyas para su escaparate y sus redes. Paga $1650 por una mañana. · [Hacer las fotos (+$1650)] [No me interesa] []
+SUCESO x15 [boxeo] Visita al Hospital · Un niño ingresado en el hospital de tu ciudad es fan tuyo, y su familia pregunta si podrías ir a verle. · [Ir a verle] [Mandarle una camiseta firmada] []
+SUCESO x16 [boxeo] Un Día con la Cámara · La televisión local quiere seguirte un día entero para un reportaje: entrenamiento, comida y casa. Da visibilidad, pero es un día perdido para el gimnasio. · [Que graben] [Prefiero entrenar] []
+SUCESO x2 [boxeo] Conoces a alguien · Se llama Lucía. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x2 [boxeo] Línea 14, asiento de atrás · Alguien te ha hecho una foto dormido en el autobús, con la bolsa entre las piernas y un ojo morado. / La ha visto medio país. Una marca de coches pregunta si te apetece dejar de ir en autobús. · [Que manden el coche] [Decir que vas bien así] []
+SUCESO x2 [boxeo] Un jueves bueno · Hoy Felipe se acuerda de todo. / Te corrige el pie de atrás, como hace quince años. Y tiene razón. · [Trabajarlo hasta que salga] [Grabarle mientras habla] []
+SUCESO x2 [kickboxing] Iros a vivir juntos · Beatriz te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x2 [sinGuantes] Conoces a alguien · Se llama Sara. Os presentaron unos amigos y no habéis parado de hablar desde entonces. · [Darle una oportunidad] [Ahora solo entrenar] []
+SUCESO x2 [sinGuantes] La matrícula · La carta de la universidad lleva tres días en la mesa de la cocina. Las prácticas caen a la misma hora que el entrenamiento. / Nadie saca el tema. Todos la miran al pasar. · [Matricularte] [Solo competir] [Hacerlo a distancia]
+SUCESO x2 [sinGuantes] Laura casi no te ve · Entre entrenamientos, viajes y cansancio, en casa se nota tu ausencia. Laura te lo dice claro. · [Una semana para vosotros] [Cuando acabe de competir] []
+SUCESO x2 [sinGuantes] Ángel tiene una idea · Ángel, tu hermano, quiere abrir una tienda de material deportivo y te pide $23.0K. / Se le ilumina la cara al contarlo. De los números habláis poco. · [Poner el dinero] [Decir que no] []
+SUCESO x3 [boxeo] Alguien llama a las dos de la mañana · Es Nacho, con una maleta y los ojos hinchados. / Le han dejado. No tiene adónde ir. · [Preparar el sofá] [Pagarle un hotel] []
+SUCESO x3 [boxeo] Gotea en mitad de la sala · Guantes de Barrio: ahí te colgaste tu primera medalla. Ahora entra agua por el techo y este año no hay torneo. / El conserje, que sigue siendo el mismo, te ha buscado el teléfono. · [Pagar el arreglo ($9000)] [Dar un seminario para recaudar] [Decirle que ahora no puedes]
+SUCESO x3 [boxeo] Iros a vivir juntos · Elena te propone buscar piso juntos. Tú pasas más tiempo en su casa que en la tuya. · [Buscar piso] [Mejor más adelante] []
+SUCESO x3 [boxeo] Otra vez Michael Zerga · 3 veces os habéis cruzado: 1 para ti, 2 para él. Ya os sabéis hasta la manera de atar el cinturón. / Escribe un mensaje corto: «¿Y si este verano entrenamos juntos?» · [Ir a su casa] [Contestar que os veis en la siguiente] [Colgar el mensaje]
+SUCESO x3 [boxeo] Otro escudo en el pecho · Una academia grande te paga $500 al mes si compites con su escudo. El que llevas te lo cosió tu maestro a mano, el primer año. / Se ve desde aquí que está torcido. · [Coserte el nuevo] [Seguir con el torcido] [Llevar los dos]
+SUCESO x3 [boxeo] Tres asaltos y sin ganador · Submission Undertown te ofrece $4000 por una exhibición: sin jueces, sin récord y con un rapero cantando en medio. / «O peleas de verdad, por lo que diga el público». · [Hacer la exhibición] [Pelear de verdad] [Ni una cosa ni la otra]
+SUCESO x3 [boxeo] Un papel doblado en cuatro · Francesco Morita pelea en tres semanas y no va a poder: le faltan $1400 para las pruebas médicas. / No te lo ha pedido. Lo has visto contando billetes en el banco del vestuario. · [Pagárselas sin que se entere] [Pagárselas en persona] [No decir que lo has visto]
+SUCESO x4 [boxeo] Carta de Hacienda · Hacienda revisa tu declaración del año pasado y te reclama $12.0K. Tu gestor cree que un recurso tiene opciones. · [Pagar ($12.0K)] [Recurrir] []
+SUCESO x7 [boxeo] TURRÓN EN LA MESA · Nochebuena en casa. Hay turrón duro, blando y del de chocolate con arroz inflado, y toda la familia mirando a ver qué haces. · [Una tableta, que es Navidad] [Ni lo pruebo] []
+SUCESO x8 [boxeo] TURRÓN EN LA MESA · Nochebuena en casa. Hay turrón duro, blando y del de chocolate con arroz inflado, y toda la familia mirando a ver qué haces. Tú estás a dieta. · [Un trocito, que es Navidad] [Ni lo pruebo] []
+SUCESO x9 [boxeo] Clases Particulares · Un empresario quiere clases de defensa personal dos tardes por semana este mes. Paga $1500. · [Dar las clases (+$1500)] [Descansar esas tardes] []

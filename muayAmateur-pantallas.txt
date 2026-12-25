@@ -1,0 +1,820 @@
+[muayAmateur/pestaña 0] MUAY THAI
+[muayAmateur/pestaña 0] Día #, Mes # / #
+[muayAmateur/pestaña 0] $#
+[muayAmateur/pestaña 0] JUAN PRUEBA
+[muayAmateur/pestaña 0] Muay thai amateur  ·  # kg
+[muayAmateur/pestaña 0] #-#
+[muayAmateur/pestaña 0] FATIGA
+[muayAmateur/pestaña 0] #%
+[muayAmateur/pestaña 0] MORAL
+[muayAmateur/pestaña 0] #
+[muayAmateur/pestaña 0] CONTINENTAL IFMO
+[muayAmateur/pestaña 0] PREPELEA
+[muayAmateur/pestaña 0] JUAN
+[muayAmateur/pestaña 0] PRUEBA
+[muayAmateur/pestaña 0] ESP  #-#-#
+[muayAmateur/pestaña 0] SORTEO
+[muayAmateur/pestaña 0] Sin rival aún
+[muayAmateur/pestaña 0] Faltan # meses y # días  ·  Día #, Mes # / #
+[muayAmateur/pestaña 0] Muay thai amateur, # kg
+[muayAmateur/pestaña 0] El último oro, Goran Nikolić.
+[muayAmateur/pestaña 0] CAMPAMENTO PARA LA PELEA
+[muayAmateur/pestaña 0] Patadas + Clinch
+[muayAmateur/pestaña 0] El torneo
+[muayAmateur/pestaña 0] llegarías a punto (#%)
+[muayAmateur/pestaña 0] AVANZAR # DÍAS
+[muayAmateur/pestaña 0] JUGAR LA SESIÓN
+[muayAmateur/pestaña 0] SALTAR AL DÍA
+[muayAmateur/pestaña 0] DESCANSAR
+[muayAmateur/pestaña 0] Objetivos de # · #/#
+[muayAmateur/pestaña 0] Gana # veces con el título en juego
+[muayAmateur/pestaña 0] #/#
+[muayAmateur/pestaña 0] INICIO
+[muayAmateur/pestaña 0] PELEADOR
+[muayAmateur/pestaña 0] GIMNASIO
+[muayAmateur/pestaña 0] RANKING
+[muayAmateur/pestaña 1] Muay thai amateur
+[muayAmateur/pestaña 1] # kg
+[muayAmateur/pestaña 1] España
+[muayAmateur/pestaña 1] # años
+[muayAmateur/pestaña 1] # cm
+[muayAmateur/pestaña 1] Alcance # cm
+[muayAmateur/pestaña 1] Diestro
+[muayAmateur/pestaña 1] # de diciembre
+[muayAmateur/pestaña 1] PATADAS
+[muayAmateur/pestaña 1] CLINCH
+[muayAmateur/pestaña 1] CARDIO
+[muayAmateur/pestaña 1] DEF. CLINCH
+[muayAmateur/pestaña 1] CRUZADO
+[muayAmateur/pestaña 1] Cabeza: Tranquilo
+[muayAmateur/pestaña 1] Sin nada en la cabeza que le frene.
+[muayAmateur/pestaña 1] Te conocen los tuyos
+[muayAmateur/pestaña 1] Hay cosas que no se enseñan. Tú ya las traías.
+[muayAmateur/pestaña 1] VICTORIAS
+[muayAmateur/pestaña 1] DERROTAS
+[muayAmateur/pestaña 1] EMPATES
+[muayAmateur/pestaña 1] TÉCNICA
+[muayAmateur/pestaña 1] TÍTULOS
+[muayAmateur/pestaña 1] Bronce  ·  Nacional de Muay Thai  ·  feb #
+[muayAmateur/pestaña 1] Oro  ·  Nacional de Muay Thai  ·  oct #
+[muayAmateur/pestaña 1] LA VITRINA
+[muayAmateur/pestaña 1] TU HISTORIA
+[muayAmateur/pestaña 1] # momentos
+[muayAmateur/pestaña 1] Temporada redonda
+[muayAmateur/pestaña 1] Los # objetivos de #, cumplidos.
+[muayAmateur/pestaña 1] Oro: Nacional de Muay Thai
+[muayAmateur/pestaña 1] TU VIDA
+[muayAmateur/pestaña 1] Sin pareja. Toda tu vida es competir.
+[muayAmateur/pestaña 1] HISTORIAL
+[muayAmateur/pestaña 1] Abel Blanco
+[muayAmateur/pestaña 1] Nacional de Muay Thai  ·  #/#
+[muayAmateur/pestaña 1] Descalificación
+[muayAmateur/pestaña 1] Semifinal
+[muayAmateur/pestaña 1] Lalo Ruiz
+[muayAmateur/pestaña 1] #-#, #-#
+[muayAmateur/pestaña 1] Cuartos
+[muayAmateur/pestaña 1] Tino Pascual
+[muayAmateur/pestaña 1] Final
+[muayAmateur/pestaña 1] Yeray Suárez
+[muayAmateur/pestaña 1] #-#, #-#, #-#
+[muayAmateur/pestaña 1] Nahuel Rodriganez
+¡JAULA! [muayAmateur/pestaña 1] CAMBIAR DE DEPORTE O IR A LA JAULA
+[muayAmateur/pestaña 1] Muay thai amateur #-#
+[muayAmateur/pestaña 1] MEDIA
+[muayAmateur/pestaña 1] CENTRO DE DESARROLLO
+[muayAmateur/pestaña 1] Atributos, evolución y potencial
+[muayAmateur/pestaña 2] Quedan # días para el torneo
+[muayAmateur/pestaña 2] CAMPAMENTO
+[muayAmateur/pestaña 2] Entrenar
+[muayAmateur/pestaña 2] Sparring
+[muayAmateur/pestaña 2] Descansar
+[muayAmateur/pestaña 2] MUAY THAI AMATEUR
+[muayAmateur/pestaña 2] Uno más
+[muayAmateur/pestaña 2] Lo que más cuenta aquí: patadas, clinch, def. clinch. Va marcado abajo.
+[muayAmateur/pestaña 2] QUIÉN TE ENSEÑA
+[muayAmateur/pestaña 2] Con lo que hay en tu gimnasio
+[muayAmateur/pestaña 2] Gratis
+[muayAmateur/pestaña 2] QUÉ ENTRENAR
+[muayAmateur/pestaña 2] STRIKING — GOLPEO
+[muayAmateur/pestaña 2] Jab
+[muayAmateur/pestaña 2] AMATEUR
+[muayAmateur/pestaña 2] Cruzado
+[muayAmateur/pestaña 2] REGIONAL
+[muayAmateur/pestaña 2] Ganchos
+[muayAmateur/pestaña 2] NOVATO
+[muayAmateur/pestaña 2] Patadas
+[muayAmateur/pestaña 2] NACIONAL
+[muayAmateur/pestaña 2] MÁX
+[muayAmateur/pestaña 2] Movimiento
+[muayAmateur/pestaña 2] GRAPPLING — LUCHA
+[muayAmateur/pestaña 2] Clinch
+¡DERRIBO! [muayAmateur/pestaña 2] DEFENSA — DERRIBO
+[muayAmateur/pestaña 2] Def. Clinch
+[muayAmateur/pestaña 2] EQUIPO
+[muayAmateur/pestaña 2] Gimnasio Local (Tu Barrio)
+[muayAmateur/pestaña 2] Lo básico para empezar. Sacos viejos, hierros oxidados y muchas ganas.
+[muayAmateur/pestaña 2] $#/mes
+[muayAmateur/pestaña 2] LOS GIMNASIOS DEL MUNDO
+[muayAmateur/pestaña 2] El tuyo: estable
+[muayAmateur/pestaña 2] Tus compañeros
+[muayAmateur/pestaña 2] No olvida una
+[muayAmateur/pestaña 2] #-#-#  ·  AFL  ·  ##
+[muayAmateur/pestaña 2] Alexandre Williams Souto
+[muayAmateur/pestaña 2] El dinero le da igual · Quiere un cinturón
+[muayAmateur/pestaña 2] #-#-#  ·  AFL
+[muayAmateur/pestaña 2] Jesus Ela Mba
+[muayAmateur/pestaña 2] Da lo que no tiene · Quiere un cinturón
+[muayAmateur/pestaña 2] Son tus sparrings gratis en el campamento. Si te ofrecen pelear con uno, puedes decir que no sin castigo.
+[muayAmateur/pestaña 2] STAFF
+[muayAmateur/pestaña 2] Sin Staff Adicional
+[muayAmateur/pestaña 2] Entrenas solo con el gimnasio afiliado.
+[muayAmateur/pestaña 2] TU GENTE
+[muayAmateur/pestaña 2] Ramón Cabezas
+[muayAmateur/pestaña 2] Entrenador principal
+[muayAmateur/pestaña 2] Lo paga su gimnasio
+[muayAmateur/pestaña 2] PESO Y CATEGORÍA
+[muayAmateur/pestaña 2] #,# KG
+[muayAmateur/pestaña 2] GRASA
+[muayAmateur/pestaña 2] #,# kg
+[muayAmateur/pestaña 2] MÚSCULO
+[muayAmateur/pestaña 2] LÍMITE
+[muayAmateur/pestaña 2] Tu peso, los últimos # días.
+[muayAmateur/pestaña 2] Dieta del campamento
+[muayAmateur/pestaña 2] Suave
+[muayAmateur/pestaña 2] Normal
+[muayAmateur/pestaña 2] Duro
+[muayAmateur/pestaña 2] Hasta un #% a la semana: lo que planifica cualquier nutricionista.
+[muayAmateur/pestaña 2] Llegarás a la semana de pelea con #,# kg, lo planeado: #,#% de agua que sacar, corte normal.
+[muayAmateur/pestaña 2] En peso ligero
+[muayAmateur/pestaña 2] El día de competir subirías con unos #,# kg; los de esta categoría suben con # a # kg.
+[muayAmateur/pestaña 2] BAJAR
+[muayAmateur/pestaña 2] SUBIR
+[muayAmateur/pestaña 2] PLAN DE DIETA
+[muayAmateur/pestaña 2] En el campamento manda la dieta del corte; esta vuelve al acabar la pelea.
+[muayAmateur/pestaña 2] Comes bien y sin pasarte: fuera del campamento te quedas en un #% de grasa. Entrenando ganas algo de músculo.
+[muayAmateur/pestaña 2] Volumen
+[muayAmateur/pestaña 2] Comes de más: con pesas ganas músculo (unos #,# kg al mes si eres joven), y también grasa, hasta un #%. Para subir de categoría.
+[muayAmateur/pestaña 2] Definición
+[muayAmateur/pestaña 2] Déficit fuera del campamento: bajas al #% de grasa y llegas al campamento con menos que quitar. No ganas músculo.
+[muayAmateur/pestaña 2] Keto
+[muayAmateur/pestaña 2] Sin hidratos: bajas al #% de grasa. Ganas menos músculo que con la normal.
+[muayAmateur/pestaña 2] ESTILO DE VIDA
+[muayAmateur/pestaña 2] Equilibrado
+[muayAmateur/pestaña 2] Vida normal. Sin efectos especiales.
+[muayAmateur/pestaña 2] Recuperación Activa
+[muayAmateur/pestaña 2] Prioridad a descanso: yoga, saunas, crioterapia. Recuperación de fatiga +#% más rápida. Riesgo de lesión -#%.
+[muayAmateur/pestaña 2] Vida Social
+[muayAmateur/pestaña 2] Sales, conoces gente, medios. +Carisma/mes, +Seguidores. Moral alta pero fatiga acumula más rápido.
+[muayAmateur/pestaña 2] Modo Monje
+[muayAmateur/pestaña 2] Sin distracciones. Solo gym y cama. Disciplina +, Crecimiento de stats +#%. Moral baja lentamente.
+[muayAmateur/pestaña 2] DÓNDE VIVES
+[muayAmateur/pestaña 2] Madrid  ·  España
+[muayAmateur/pestaña 2] Buenos gimnasios y la familia cerca; Hacienda, también.
+[muayAmateur/pestaña 2] Impuestos de casa  ·  Vivir: $#/mes
+[muayAmateur/pestaña 2] MUDARSE
+[muayAmateur/pestaña 2] EJECUTAR DÍA DE CAMP
+[muayAmateur/pestaña 3] Mundial IFMO
+[muayAmateur/pestaña 3] Copa del Mundo IFMO
+[muayAmateur/pestaña 3] MUNDIAL IFMO
+[muayAmateur/pestaña 3] Muay thai amateur  ·  # kg  ·  Mundial
+[muayAmateur/pestaña 3] Entre todos los de tu categoría, el #.
+[muayAmateur/pestaña 3] Último oro
+[muayAmateur/pestaña 3] WEI LI
+[muayAmateur/pestaña 3] Desde #/#
+[muayAmateur/pestaña 3] Mahmoud Khalil
+[muayAmateur/pestaña 3] Kazajistán  ·  # años
+[muayAmateur/pestaña 3] Dalian Dawson
+[muayAmateur/pestaña 3] Suecia  ·  # años
+[muayAmateur/pestaña 3] Gianluca Franco
+[muayAmateur/pestaña 3] Italia  ·  # años
+[muayAmateur/pestaña 3] Jakub Svoboda
+[muayAmateur/pestaña 3] Ucrania  ·  # años
+[muayAmateur/pestaña 3] Mert Erdoğan
+[muayAmateur/pestaña 3] Turquía  ·  # años
+[muayAmateur/pestaña 3] Attila Norbert Sperto
+[muayAmateur/pestaña 3] Hungría  ·  # años
+[muayAmateur/pestaña 3] Humoyun Pulatiev
+[muayAmateur/pestaña 3] Uzbekistán  ·  # años
+[muayAmateur/pestaña 3] Juan Prueba
+[muayAmateur/pestaña 3] España  ·  # años
+[muayAmateur/pestaña 3] TÍTULOS Y MEDALLAS
+[muayAmateur/pestaña 3] # KG
+[muayAmateur/pestaña 3] Mundial
+[muayAmateur/pestaña 3] Wei Li
+[muayAmateur/pestaña 3] Goran Nikolić
+[muayAmateur/pestaña 3] Continental
+[muayAmateur/pestaña 3] Continental IFMO
+[muayAmateur/pestaña 3] Nacional
+[muayAmateur/pestaña 3] Nacional de Muay Thai
+[muayAmateur/pestaña 3] Joan Ortega
+[muayAmateur/pestaña 3] Local
+[muayAmateur/pestaña 3] Interclubes de Muay Thai
+[muayAmateur/pestaña 3] Raúl Fernández
+[muayAmateur/pestaña 3] Open Comarcal de Muay Thai
+[muayAmateur/pestaña 3] Veladas de Clubes de Muay Thai
+[muayAmateur/pestaña 3] LOS DE ANTES Y LO QUE HA PASADO
+[muayAmateur/móvil] Juan Prueba  ·  #,#K seguidores
+[muayAmateur/móvil] SEGUIDORES
+[muayAmateur/móvil] #,#K
+[muayAmateur/móvil] Prensa #/#
+[muayAmateur/móvil] MARCAS
+[muayAmateur/móvil] # de # contratos
+[muayAmateur/móvil] PRÓXIMO TORNEO
+[muayAmateur/móvil] Día #, Mes # / #  ·  en # días
+[muayAmateur/móvil] MMARC
+[muayAmateur/móvil] La lección de Charles Oliveiro que la UFA no debería olvidar
+[muayAmateur/móvil] # abr #
+[muayAmateur/móvil] Cada día
+[muayAmateur/móvil] Mensajes
+[muayAmateur/móvil] Buzón
+[muayAmateur/móvil] Agenda
+[muayAmateur/móvil] Mi vida
+[muayAmateur/móvil] Agente
+[muayAmateur/móvil] Esquina
+[muayAmateur/móvil] Clínica
+[muayAmateur/móvil] # abr
+[muayAmateur/móvil] NOTIFICACIONES
+[muayAmateur/móvil] Sin notificaciones.
+[muayAmateur/app-mensajes] Buscar
+[muayAmateur/app-mensajes] Todos
+[muayAmateur/app-mensajes] Sin leer
+[muayAmateur/app-mensajes] Grupos
+[muayAmateur/app-mensajes] Rafa
+[muayAmateur/app-mensajes] Nos vamos de casa rural el finde. Dime que esta vez sí.
+[muayAmateur/app-mensajes] Dani el Toro
+[muayAmateur/app-mensajes] El que me ha tocado se mueve igual que tú. ¿Me echarías una mano el jueves?
+[muayAmateur/app-mensajes] Primo Luis
+[muayAmateur/app-mensajes] Primo, ¿a qué hora compites? Que quiero ir a verte y luego me lío.
+[muayAmateur/app-mensajes] Papá
+[muayAmateur/app-mensajes] ¿Me explicas otra vez cómo se ven las peleas en el móvil? Tu madre no se acuerda.
+[muayAmateur/app-mensajes] Mamá
+[muayAmateur/app-mensajes] ¿Duermes bien? Te noto cansado en las fotos.
+[muayAmateur/app-mensajes] El vestuario
+[muayAmateur/app-mensajes] Dani el Toro: Ha venido un chaval nuevo que pega como un camión. Mañana lo veis.
+[muayAmateur/app-mensajes] Lucas (sparring)
+[muayAmateur/app-mensajes] Oye, tengo pelea en un mes y me vendría genial hacer unos asaltos contigo. ¿Puedes?
+[muayAmateur/app-mensajes] Tu entrenador
+[muayAmateur/app-mensajes] Pesaje en unos días. Controla la báscula y no hagas tonterías.
+[muayAmateur/app-mensajes] +# # # #
+[muayAmateur/app-mensajes] Hola, perdona que te escriba. Mi hijo de nueve años es fan tuyo. ¿Le firmarías una camiseta?
+[muayAmateur/app-mensajes] Familia
+[muayAmateur/app-mensajes] Papá: Hoy no hay sparring para el cumpleañero. Mañana, doble.
+[muayAmateur/app-mensajes] MENSAJES
+[muayAmateur/app-buzon] # sin leer
+[muayAmateur/app-buzon] LEER TODO
+[muayAmateur/app-buzon] A SOBRE LIMPIO
+[muayAmateur/app-buzon] Esta semana hay directo de cartas. Tienes un sobre guardado.
+[muayAmateur/app-buzon] # mar #
+[muayAmateur/app-buzon] Tienes sitio en el cuadro. Contesta antes de que se lo demos a otro.
+[muayAmateur/app-buzon] TU ENTRENADOR
+[muayAmateur/app-buzon] # feb #
+[muayAmateur/app-buzon] Deberes hechos (lo que falló): la lección se queda. Def. Clinch y Cruzado +#.
+[muayAmateur/app-buzon] # dic #
+[muayAmateur/app-buzon] # nov #
+[muayAmateur/app-buzon] No han contestado.
+[muayAmateur/app-buzon] BUZÓN
+[muayAmateur/app-agenda] Abril #
+[muayAmateur/app-agenda] Día # abr
+[muayAmateur/app-agenda] Nada este día.
+[muayAmateur/app-agenda] Lo que viene
+[muayAmateur/app-agenda] OCT
+[muayAmateur/app-agenda] Torneo: Continental IFMO
+[muayAmateur/app-agenda] Belgrado, Serbia
+[muayAmateur/app-agenda] DIC
+[muayAmateur/app-agenda] Cierre de la temporada
+[muayAmateur/app-agenda] Se cuentan los objetivos
+[muayAmateur/app-agenda] ENE
+[muayAmateur/app-agenda] Último pago
+[muayAmateur/app-agenda] Un sueldo para tus padres
+[muayAmateur/app-agenda] FEB
+[muayAmateur/app-agenda] Acaba el contrato con BossGear International
+[muayAmateur/app-agenda] AGENDA
+[muayAmateur/app-mi-vida] Tu gente
+[muayAmateur/app-mi-vida] Tu tiempo
+[muayAmateur/app-mi-vida] Tu imagen
+[muayAmateur/app-mi-vida] Te quedan # tardes sueltas este mes. Una visita se lleva #.
+[muayAmateur/app-mi-vida] Remedios
+[muayAmateur/app-mi-vida] Tu madre
+[muayAmateur/app-mi-vida] # años · Tiene las manos de un taller
+[muayAmateur/app-mi-vida] Os veis menos de lo que deberíais
+[muayAmateur/app-mi-vida] El dinero le da igual
+[muayAmateur/app-mi-vida] Te dejó de lado · #
+[muayAmateur/app-mi-vida] PASAR UNA TARDE
+[muayAmateur/app-mi-vida] Emilio
+[muayAmateur/app-mi-vida] Tu padre
+[muayAmateur/app-mi-vida] # años · Lleva un gimnasio de barrio
+[muayAmateur/app-mi-vida] Te mostró respeto · #
+[muayAmateur/app-mi-vida] Domingo
+[muayAmateur/app-mi-vida] Tu hermano
+[muayAmateur/app-mi-vida] # años · Reparte paquetes
+[muayAmateur/app-mi-vida] Estáis bien
+[muayAmateur/app-mi-vida] Habla antes de pensar
+[muayAmateur/app-mi-vida] MI VIDA
+[muayAmateur/app-agente] REPRESENTANTE
+[muayAmateur/app-agente] Sin representante: llevas tu carrera tú solo. Los agentes llaman cuando tu nombre tira: ganando y con público.
+[muayAmateur/app-agente] AGENTE
+[muayAmateur/app-esquina] EQUIPO DE ESQUINA
+[muayAmateur/app-esquina] Tu Hermano (Amateur)
+[muayAmateur/app-esquina] Grita mucho, ayuda poco. Gratis.
+[muayAmateur/app-esquina] Cutman Local
+[muayAmateur/app-esquina] Sabe cerrar cortes y poner hielo.
+[muayAmateur/app-esquina] $#/pelea
+[muayAmateur/app-esquina] Coach de Élite
+[muayAmateur/app-esquina] Lectura táctica perfecta y masajes recuperadores.
+[muayAmateur/app-esquina] Esquina Legendaria
+[muayAmateur/app-esquina] El mejor equipo del mundo. Te curan como por arte de magia.
+[muayAmateur/app-esquina] $#K/pelea
+[muayAmateur/app-esquina] Tu esquina curará vida y estamina entre rounds durante la pelea.
+[muayAmateur/app-esquina] ESQUINA
+[muayAmateur/app-clinica] LA CABEZA
+[muayAmateur/app-clinica] Tranquilo. Sin nada en la cabeza que le frene.
+[muayAmateur/app-clinica] SESIÓN CON EL PSICÓLOGO ($#)
+[muayAmateur/app-clinica] LA COMISIÓN
+[muayAmateur/app-clinica] Sin suspensiones: puedes pelear.
+[muayAmateur/app-clinica] TU SERVICIO MÉDICO
+[muayAmateur/app-clinica] Sin servicio médico: la edad y los golpes hacen su trabajo enteros.
+[muayAmateur/app-clinica] Necesita # meses contigo para rendir entero. Cambiar de servicio pierde la mitad de lo hecho.
+[muayAmateur/app-clinica] Fisio de confianza
+[muayAmateur/app-clinica] Un fisioterapeuta que te conoce: descargas después de cada sesión y revisiones.
+[muayAmateur/app-clinica] $#/MES
+[muayAmateur/app-clinica] Equipo médico propio
+[muayAmateur/app-clinica] Médico deportivo, fisio y preparador de prevención: cuello, articulaciones y pruebas cada mes.
+[muayAmateur/app-clinica] Centro de alto rendimiento
+[muayAmateur/app-clinica] Lo de las estrellas: tu propio centro, con médicos, fisios, nutrición y seguimiento diario.
+[muayAmateur/app-clinica] $#.#K/MES
+[muayAmateur/app-clinica] CLÍNICA
+[muayAmateur/app-prensa] Portada
+[muayAmateur/app-prensa] Tu carrera
+[muayAmateur/app-prensa] El mundo
+[muayAmateur/app-prensa] A fondo
+[muayAmateur/app-prensa] Tu reputación en prensa
+[muayAmateur/app-prensa] Desconocido: los medios no te han descubierto aún.
+[muayAmateur/app-prensa] OPINIÓN
+¡MMA! [muayAmateur/app-prensa] Llevo años haciendo vídeos de MMA y pocas veces me he quedado tan pegado a la pantalla como con Charles Oliveiro.
+[muayAmateur/app-prensa] ·  Hoy
+[muayAmateur/app-prensa] Lo último
+[muayAmateur/app-prensa] EN CASA
+[muayAmateur/app-prensa] Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz # de abril)
+[muayAmateur/app-prensa] Las felicitaciones llevan horas llegando.
+¡MMA! [muayAmateur/app-prensa] SPANISH MMA
+[muayAmateur/app-prensa] PRENSA
+[muayAmateur/app-redes] seguidores
+[muayAmateur/app-redes] @juanprueba
+[muayAmateur/app-redes] LA AFICIÓN
+[muayAmateur/app-redes] Quién te sigue, las peñas y lo que se dice
+[muayAmateur/app-redes] vs Goran Nikolić
+[muayAmateur/app-redes] TRASH TALK
+[muayAmateur/app-redes] RESPETAR
+[muayAmateur/app-redes] HABLAN DE TI
+[muayAmateur/app-redes] El_doberdan
+[muayAmateur/app-redes] @eldoberdanMMA
+[muayAmateur/app-redes] · ahora
+[muayAmateur/app-redes] 🃏 Juan Prueba lo deja todo para dedicarse al boxeo de canguros. Su equipo lo niega entre risas. (Feliz # de abril)
+[muayAmateur/app-redes] #.#K
+[muayAmateur/app-redes] 🃏 Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz # de abril)
+[muayAmateur/app-redes] REDES
+[muayAmateur/app-marcas] PATROCINADORES
+[muayAmateur/app-marcas] Tu valor para las marcas
+[muayAmateur/app-marcas] tirón
+[muayAmateur/app-marcas] prensa
+[muayAmateur/app-marcas] INGRESOS AL MES
+[muayAmateur/app-marcas] HUECOS
+[muayAmateur/app-marcas] BossGear International
+[muayAmateur/app-marcas] Quedan # mes(es)  ·  # año(s)
+[muayAmateur/app-marcas] AL MES
+[muayAmateur/app-marcas] Prima de $# por cada victoria
+[muayAmateur/app-marcas] # publicaciones al mes en tus redes
+[muayAmateur/app-marcas] RESCINDIR
+[muayAmateur/app-marcas] Hueco #
+[muayAmateur/app-marcas] Las marcas llegan con victorias, seguidores y tirón.
+[muayAmateur/app-banco] Cuenta Pro
+[muayAmateur/app-banco] Saldo disponible
+[muayAmateur/app-banco] •••• #
+[muayAmateur/app-banco] Entra
+[muayAmateur/app-banco] +$#
+[muayAmateur/app-banco] Sale
+[muayAmateur/app-banco] -$#
+[muayAmateur/app-banco] Balance
+[muayAmateur/app-banco] TU BOLSILLO
+[muayAmateur/app-banco] Cómo vives, lo que debes y en qué estás metido
+[muayAmateur/app-banco] Cada mes
+[muayAmateur/app-banco] Patrocinios
+[muayAmateur/app-banco] Gimnasio
+[muayAmateur/app-banco] Coste de vida
+[muayAmateur/app-banco] Balance mensual
+[muayAmateur/app-banco] Movimientos de #
+[muayAmateur/app-banco] Entra $#
+[muayAmateur/app-banco] Sale $#
+[muayAmateur/app-banco] Clases en el gimnasio
+[muayAmateur/app-banco] Objetivos
+[muayAmateur/app-banco] Bolsas
+[muayAmateur/app-banco] Eventos
+[muayAmateur/app-banco] BANCO
+[muayAmateur/app-imagen] TU CANCIÓN DE ENTRADA
+[muayAmateur/app-imagen] ÉPICA
+[muayAmateur/app-imagen] Banda sonora de película: el público se viene arriba.
+[muayAmateur/app-imagen] RAP
+[muayAmateur/app-imagen] Con carisma, conecta con la gente joven.
+[muayAmateur/app-imagen] FLAMENCO
+[muayAmateur/app-imagen] En casa (España), el pabellón se cae.
+[muayAmateur/app-imagen] ROCK · AHORA
+[muayAmateur/app-imagen] Clásica: suma algo, siempre.
+[muayAmateur/app-imagen] SIN MÚSICA
+[muayAmateur/app-imagen] Sale concentrado, sin teatro: menos nervios, menos tirón.
+[muayAmateur/app-imagen] FUERA DEL GIMNASIO
+[muayAmateur/app-imagen] Encuentro con aficionados
+[muayAmateur/app-imagen] Una tarde de fotos y firmas: seguidores y tirón. Cansa un poco.
+[muayAmateur/app-imagen] HACERLO
+[muayAmateur/app-imagen] Aparición pagada
+[muayAmateur/app-imagen] Una firma o un evento de marca: $#.
+[muayAmateur/app-imagen] En las dos últimas semanas antes de una pelea, el campamento es sagrado.
+[muayAmateur/app-imagen] IMAGEN
+[muayAmateur/app-negocios] ACADEMIA
+[muayAmateur/app-negocios] Sin academia. Abre una y cobra cada mes dando clases.
+[muayAmateur/app-negocios] Nivel #
+[muayAmateur/app-negocios] al mes
+[muayAmateur/app-negocios] $#.#K
+[muayAmateur/app-negocios] Cuesta $#.#K
+[muayAmateur/app-negocios] Te faltan $#.#K
+[muayAmateur/app-negocios] ABRIR ACADEMIA
+[muayAmateur/app-negocios] MARCA PERSONAL
+[muayAmateur/app-negocios] Registra tu marca personal. Aumenta carisma y atrae mejores patrocinadores.
+[muayAmateur/app-negocios] Te faltan $#
+[muayAmateur/app-negocios] REGISTRAR MARCA
+[muayAmateur/app-negocios] NEGOCIOS
+[muayAmateur/app-patrimonio] LO QUE VALES
+[muayAmateur/app-patrimonio] Dinero, tu casa a precio de venta y lo invertido.
+[muayAmateur/app-patrimonio] TU CASA
+[muayAmateur/app-patrimonio] Piso de alquiler
+[muayAmateur/app-patrimonio] Pagas alquiler: el coste de vida, entero.
+[muayAmateur/app-patrimonio] Piso en propiedad
+[muayAmateur/app-patrimonio] Sin alquiler: el coste de vida baja un #%. Descansas algo mejor. $# al mes.
+[muayAmateur/app-patrimonio] Casa con jardín
+[muayAmateur/app-patrimonio] Descansas mejor y en casa se respira: la carrera pesa menos. $# al mes.
+[muayAmateur/app-patrimonio] Casa con gimnasio
+[muayAmateur/app-patrimonio] Recuperas mucho mejor y tu familia te tiene más cerca. $# al mes.
+[muayAmateur/app-patrimonio] Mansión
+[muayAmateur/app-patrimonio] La mejor recuperación, y la casa que sale en las revistas: seguidores cada mes. $# al mes.
+[muayAmateur/app-patrimonio] $#.#M
+[muayAmateur/app-patrimonio] PATRIMONIO
+¡jaula! [muayAmateur/app-deportes] Fuera de la jaula también se pelea
+[muayAmateur/app-deportes] OTROS DEPORTES
+[muayAmateur/app-deportes] Lo tuyo
+[muayAmateur/app-deportes] Dónde competir
+[muayAmateur/app-deportes] LO PRÓXIMO
+[muayAmateur/app-deportes] Faltan # días.
+[muayAmateur/app-deportes] VIVES DE ESTO
+[muayAmateur/app-deportes] Clases en el gimnasio: $# al mes.
+[muayAmateur/app-deportes] El siguiente paso
+[muayAmateur/app-deportes] Ya puedes hablar con ellos.
+[muayAmateur/app-deportes] EN TU MISMA ACADEMIA
+[muayAmateur/app-deportes] Se entrena con la misma gente y a la misma hora. Puedes competir en todas a la vez.
+[muayAmateur/app-deportes] Profesional
+[muayAmateur/app-deportes] Veladas y cinturones, con todas las armas.
+[muayAmateur/app-deportes] COMPETIR
+[muayAmateur/app-deportes] QUE SEA LO TUYO
+[muayAmateur/app-deportes] Primero, lo que tienes firmado.
+[muayAmateur/app-deportes] Lethwei
+[muayAmateur/app-deportes] La versión birmana: sin guantes, y la cabeza también pega.
+[muayAmateur/app-deportes] DEPORTES
+[muayAmateur/app-tubo] Tubo
+[muayAmateur/app-tubo] Todo
+[muayAmateur/app-tubo] Sobre ti
+[muayAmateur/app-tubo] Tendencias
+[muayAmateur/app-tubo] LAS CLAVES
+[muayAmateur/app-tubo] #:#
+[muayAmateur/app-tubo] ¿QUIÉN GANA? Charles Oliveiro VS Arman Tsaturyan | PREVIA #UFA 🥋
+[muayAmateur/app-tubo] UFACombis · # visualizaciones · hace un momento
+[muayAmateur/app-tubo] PARA
+[muayAmateur/app-tubo] TANTO
+[muayAmateur/app-tubo] Hikaru Yoshida vs Fathy Mahmudov: Análisis y Opinión #GWR
+¡MMA! [muayAmateur/app-tubo] MMA SIN LÍMITES · # visualizaciones · hace un momento
+[muayAmateur/app-tubo] SHOSUKE KINOMOTO
+[muayAmateur/app-tubo] NUMERADA
+[muayAmateur/app-tubo] ¿Qué carta merece Shosuke Kinomoto después de esto? Opening de la ONI 🔥
+[muayAmateur/app-tubo] A Sobre Limpio · # visualizaciones · hace # día
+[muayAmateur/app-cartas] Mis cartas
+[muayAmateur/app-cartas] Directo
+[muayAmateur/app-cartas] Completar
+[muayAmateur/app-cartas] Todas
+[muayAmateur/app-cartas] Tuyas
+[muayAmateur/app-cartas] Rivales
+[muayAmateur/app-cartas] Series
+[muayAmateur/app-cartas] Campeón en otro deporte
+[muayAmateur/app-cartas] #-#-#  ·  #
+[muayAmateur/app-cartas] NUEVA
+[muayAmateur/app-cartas] CARTAS
+[muayAmateur/app-guia] Has leído # de # capítulos
+[muayAmateur/app-guia] LA GUÍA
+¡reja! [muayAmateur/app-guia] Buscar: ippon, permiso, reja
+[muayAmateur/app-guia] Capítulos
+[muayAmateur/app-guia] Deportes
+[muayAmateur/app-guia] Manual
+[muayAmateur/app-guia] NUEVO PARA TI
+[muayAmateur/app-guia] Tres asaltos con protecciones. Todas las armas del muay thai, varios combates en una semana y la bandera en la espalda.
+[muayAmateur/app-guia] EL DEBUT PROFESIONAL
+[muayAmateur/app-guia] La primera pelea en la que se cobra y que se queda para siempre en tu récord.
+[muayAmateur/app-guia] HACER DOS COSAS A LA VEZ
+[muayAmateur/app-guia] Vivir de un deporte y dedicarle horas a otro.
+[muayAmateur/app-guia] MODALIDADES DEL MISMO DEPORTE
+¡kimono! [muayAmateur/app-guia] Hay deportes que son varios: jiu-jitsu con kimono o sin él, lucha libre o grecorromana, boxeo profesional o amateur.
+[muayAmateur/app-logros] TUS LOGROS
+[muayAmateur/app-logros] # / # desbloqueados
+[muayAmateur/app-logros] # / # secretos
+[muayAmateur/app-logros] El estreno
+[muayAmateur/app-logros] Tu primera victoria en este deporte.
+[muayAmateur/app-logros] Al podio
+[muayAmateur/app-logros] Tu primera medalla o título.
+[muayAmateur/app-logros] El primer oro
+[muayAmateur/app-logros] Queda campeón por primera vez.
+[muayAmateur/app-logros] Campeón nacional
+[muayAmateur/app-logros] Gana un título nacional.
+[muayAmateur/app-logros] Sin jueces
+[muayAmateur/app-logros] Gana un combate antes del último gong.
+[muayAmateur/app-logros] En racha
+[muayAmateur/app-logros] # victorias seguidas en este deporte.
+[muayAmateur/app-logros] Imparable
+[muayAmateur/app-logros] Veterano
+[muayAmateur/app-logros] # combates en este deporte.
+[muayAmateur/app-logros] LOGROS
+[muayAmateur/app-vitrina] Lo que ya no te quita nadie
+[muayAmateur/app-vitrina] La pared
+[muayAmateur/app-vitrina] Honores
+[muayAmateur/app-vitrina] Lo que eres
+[muayAmateur/app-vitrina] # piezas en la pared.
+[muayAmateur/app-vitrina] VITRINA
+[muayAmateur/app-archivo] PALMARÉS
+[muayAmateur/app-archivo] Los premios de la gala de fin de año aparecerán aquí.
+[muayAmateur/app-archivo] CARA A CARA
+[muayAmateur/app-archivo] Aquí estarán los nombres con los que tienes historia.
+[muayAmateur/app-archivo] RETIRADOS
+[muayAmateur/app-archivo] Paulo Ricardo Rodriguez
+[muayAmateur/app-archivo] Shoto Brasil  ·  # años  ·  #
+[muayAmateur/app-archivo] #-#-#
+[muayAmateur/app-archivo] Anthony Birchan
+[muayAmateur/app-archivo] Combate Continental  ·  # años  ·  #
+[muayAmateur/app-archivo] Koshi Matsuto
+[muayAmateur/app-archivo] Pankration Pro  ·  # años  ·  #
+[muayAmateur/app-archivo] Shinya Aokira
+[muayAmateur/app-archivo] Rizen FF  ·  # años  ·  #
+[muayAmateur/app-archivo] Toshihiro Shimizani
+[muayAmateur/app-archivo] Shoto Pro  ·  # años  ·  #
+[muayAmateur/app-archivo] Shinichi Tairov
+[muayAmateur/app-archivo] Miguel Martinez
+[muayAmateur/app-archivo] Rus Cage Championship  ·  # años  ·  #
+[muayAmateur/app-archivo] ARCHIVO
+ APPS muayAmateur: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}
+[muayAmateur/retirada] Ver y consultar
+[muayAmateur/retirada] Cartas
+[muayAmateur/retirada] Guía
+[muayAmateur/retirada] Logros
+[muayAmateur/retirada] Vitrina
+[muayAmateur/retirada] Archivo
+[fullContact/pestaña 0] FULL CONTACT
+[fullContact/pestaña 0] ##
+[fullContact/pestaña 0] Full contact  ·  # kg
+[fullContact/pestaña 0] NACIONAL DE FULL CONTACT
+[fullContact/pestaña 0] Faltan # días  ·  Día #, Mes # / #
+[fullContact/pestaña 0] Full contact, # kg
+[fullContact/pestaña 0] El último oro, Samuel Rodríguez.
+[fullContact/pestaña 0] Patadas + Movimiento
+[fullContact/pestaña 0] Compite un escalón más arriba
+[fullContact/pestaña 0] pendiente
+[fullContact/pestaña 1] Full contact
+[fullContact/pestaña 1] MOVIMIENTO
+[fullContact/pestaña 1] JAB
+[fullContact/pestaña 1] Aprendes a buen ritmo.
+[fullContact/pestaña 1] Plata  ·  Nacional de Full Contact  ·  dic #
+[fullContact/pestaña 1] Samuel Ortega
+[fullContact/pestaña 1] Nacional de Full Contact  ·  #/#
+[fullContact/pestaña 1] Ismael Giménez
+[fullContact/pestaña 1] Full contact #-#
+[fullContact/pestaña 2] Lo que más cuenta aquí: patadas, movimiento, cruzado. Va marcado abajo.
+[fullContact/pestaña 2] Yanis Marouani
+[fullContact/pestaña 2] Da lo que no tiene
+[fullContact/pestaña 2] Adrian Prisceahu
+[fullContact/pestaña 2] Se piensa mucho las cosas · Quiere un sueldo todos los meses
+[fullContact/pestaña 2] #-#-#  ·  AFL  ·  C
+[fullContact/pestaña 2] LA PARED DEL GIMNASIO
+[fullContact/pestaña 2] Campeón de AFL. Entrena aquí.
+[fullContact/pestaña 2] Con una pelea firmada no es momento de mudarse.
+[fullContact/pestaña 3] Mundial WAKU
+[fullContact/pestaña 3] Copa del Mundo WAKU
+[fullContact/pestaña 3] MUNDIAL WAKU
+[fullContact/pestaña 3] Full contact  ·  # kg  ·  Mundial
+[fullContact/pestaña 3] BATYRKHAN KUANDYNOV
+[fullContact/pestaña 3] Jaime Lizawa
+[fullContact/pestaña 3] Maxat Ussipo
+[fullContact/pestaña 3] Fahriddin Emini
+[fullContact/pestaña 3] Cetin Karapinger
+[fullContact/pestaña 3] Eugen Illa
+[fullContact/pestaña 3] Alemania  ·  # años
+[fullContact/pestaña 3] Saleh Subba
+[fullContact/pestaña 3] Jordania  ·  # años
+[fullContact/pestaña 3] Niko Bilandic
+[fullContact/pestaña 3] Croacia  ·  # años
+[fullContact/pestaña 3] Batyrkhan Kuandynov
+[fullContact/pestaña 3] Internacional
+[fullContact/pestaña 3] Copa WAKU
+[fullContact/pestaña 3] Andreas Jorgenson
+[fullContact/pestaña 3] Continental WAKU
+[fullContact/pestaña 3] Nacional de Full Contact
+[fullContact/pestaña 3] Samuel Rodríguez
+[fullContact/pestaña 3] Copa de los Botines
+[fullContact/pestaña 3] Julen Cano
+[fullContact/pestaña 3] Open Comarcal de Full Contact
+[fullContact/pestaña 3] Veladas de Clubes de Full Contact
+[fullContact/pestaña 3] Jesús Moreno
+[fullContact/móvil] Por qué la pelea de Max Holliway importa más de lo que parece
+[fullContact/app-mensajes] Oye, mi jefe es superfan tuyo. ¿Se le podría colar en la grada de los equipos?
+[fullContact/app-mensajes] Boda de mi prima en dos semanas. Me han dicho que te invite, que quieren conocer al famoso.
+[fullContact/app-mensajes] Han sacado tu foto en el periódico del pueblo. La he comprado tres veces.
+[fullContact/app-mensajes] Sara
+[fullContact/app-mensajes] Sé que estás liado, pero un par de sesiones contigo me salvarían el campamento.
+[fullContact/app-mensajes] Dani el Toro: El saco grande se ha descolgado. Yo no he sido. Bueno, un poco.
+[fullContact/app-mensajes] Mario Serrano
+[fullContact/app-mensajes] Ganaste tú. El año que viene te la quito.
+[fullContact/app-mensajes] He visto en la tele que hace frío donde entrenas. ¿Llevas chaqueta?
+[fullContact/app-mensajes] Papá: ¡Felicidades, máquina!
+[fullContact/app-mensajes] Te sigo desde que empezaste. Solo quería darte las gracias por motivarme a entrenar.
+[fullContact/app-buzon] TU MAESTRO
+[fullContact/app-buzon] Se te nota lo que has trabajado: Patadas +#.
+[fullContact/app-buzon] Se te nota lo que has trabajado: Cruzado +#.
+[fullContact/app-buzon] Deberes hechos (lo que falló): la lección se queda. Movimiento y Patadas +#.
+[fullContact/app-buzon] # oct #
+[fullContact/app-buzon] # ago #
+[fullContact/app-buzon] Se te nota lo que has trabajado: Movimiento +#.
+[fullContact/app-agenda] ABR
+[fullContact/app-agenda] Torneo: Nacional de Full Contact
+[fullContact/app-agenda] Acaba el contrato con ElSport.es
+[fullContact/app-prensa] Ilia Topurava contra Benoit St. Denisov: lo que de verdad nos dejó la pelea
+[fullContact/app-prensa] Hay peleas que se olvidan al día siguiente y peleas que te obligan a escribir. La de Ilia Topurava es de las segundas.
+[fullContact/app-prensa] ·  # mar #
+[fullContact/app-prensa] Un estudio concluye que quien come turrón fuera de temporada rinde un #% más. (Feliz # de abril)
+[fullContact/app-prensa] Un buen día también es noticia.
+¡MMA! [fullContact/app-prensa] MMA con Diego Ortiz
+[fullContact/app-redes] vs Samuel Ortega
+[fullContact/app-redes] Pregunta de un oyente: ¿cuánto entrena Juan Prueba al día? Se lo preguntamos. Se rio.
+[fullContact/app-redes] Alexandre Zurawski
+[fullContact/app-redes] @eldiammante
+[fullContact/app-redes] Este año voy a ver a Juan Prueba en Nacional de Full Contact. Ya tengo el billete.
+[fullContact/app-marcas] ElSport.es
+[fullContact/app-banco] Médico
+¡jaula! [fullContact/app-deportes] Un historial en full contact, o un nombre en la jaula
+[fullContact/app-deportes] Con bolsa y cinturones. Vale la patada a la pierna y la rodilla.
+[fullContact/app-deportes] Sanda
+¡plataforma! [fullContact/app-deportes] La versión china: además se proyecta y se tira de la plataforma.
+[fullContact/app-tubo] UNA PENA
+[fullContact/app-tubo] EN DIRECTO
+[fullContact/app-tubo] EVENTAZO EN DIRECTO ✅ #M# Raul Tutaravi VS Darrius Fowlers
+[fullContact/app-tubo] UFACombis · EN DIRECTO · hace un momento
+[fullContact/app-tubo] LOS
+[fullContact/app-tubo] PUNTOS
+[fullContact/app-tubo] 🥊 Rasul Mahmoude vs Nurkhan Zhumagaz: el dato que casi nadie ha comentado
+¡Jaula! [fullContact/app-tubo] Desde La Jaula MMA · # visualizaciones · hace un momento
+[fullContact/app-tubo] MAKKASHARIP ZAYNULOV
+[fullContact/app-tubo] REPETIDA
+[fullContact/app-tubo] BRUTAL Makkasharip Zaynulov 🙌 Abro un sobre de la PFC para celebrarlo
+[fullContact/app-tubo] A Sobre Limpio · # visualizaciones · hace un momento
+[fullContact/app-cartas] Aún no hay ninguna. Se ganan peleando: el debut, el primer nocaut, los rivales grandes.
+[fullContact/app-guia] Puños y patadas por encima de la cintura, a pleno contacto. Hay que tirar seis patadas por asalto como poco, o te quitan puntos.
+[fullContact/app-logros] Sin esperar a la campana
+[fullContact/app-logros] Rematador
+[fullContact/app-logros] # victorias antes del final.
+[fullContact/app-vitrina] Una pieza en la pared.
+[fullContact/app-archivo] Fabiano Silvas
+[fullContact/app-archivo] Fight Nations Tour  ·  # años  ·  #
+[fullContact/app-archivo] Satoru Kitaoki
+[fullContact/app-archivo] DEPTH FC  ·  # años  ·  #
+[fullContact/app-archivo] Dan Hooke
+[fullContact/app-archivo] Ultimate Fighting Association  ·  # años  ·  #
+[fullContact/app-archivo] Adriano Martinelli
+[fullContact/app-archivo] AMK Fight Nights  ·  # años  ·  #
+[fullContact/app-archivo] Vener Galilov
+[fullContact/app-archivo] Absolute Championship League  ·  # años  ·  #
+ APPS fullContact: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}
+[lethwei/pestaña 0] LETHWEI
+[lethwei/pestaña 0] Lethwei  ·  # kg
+[lethwei/pestaña 0] NUEVE ARMAS  ·  LETHWEI, A # ASALTOS
+[lethwei/pestaña 0] JESÚS
+[lethwei/pestaña 0] NIETO
+[lethwei/pestaña 0] Clinch + Patadas
+[lethwei/pestaña 0] Pesas #,# kg. Llegarás a la semana de pelea con #,# kg: #,#% de agua que sacar.
+[lethwei/pestaña 0] Centro de prepelea
+[lethwei/pestaña 0] Métete entre los # primeros de tu categoría
+[lethwei/pestaña 0] sin clasificar
+[lethwei/pestaña 1] BARBILLA
+[lethwei/pestaña 1] GANCHOS
+[lethwei/pestaña 1] POTENCIA
+[lethwei/pestaña 1] Suspensión médica por KO: te quedan # días sin pelear.
+[lethwei/pestaña 1] No es lo tuyo. Se puede llegar igual, pero más tarde.
+[lethwei/pestaña 1] Conociéndoos con Irene
+[lethwei/pestaña 1] Tensión en casa
+[lethwei/pestaña 1] Confianza
+[lethwei/pestaña 1] La tensión sube con los campamentos y el cansancio; baja con los meses tranquilos. Con la casa en calma, la moral se sostiene sola.
+[lethwei/pestaña 1] La confianza se gana despacio y se pierde de golpe.
+[lethwei/pestaña 1] Jesús Nieto
+[lethwei/pestaña 1] Nueve Armas  ·  #/#
+[lethwei/pestaña 1] Asalto #
+[lethwei/pestaña 1] Abel Gómez
+[lethwei/pestaña 1] Empate
+[lethwei/pestaña 1] Jesús Pérez
+[lethwei/pestaña 1] Marcos Navarro
+[lethwei/pestaña 1] Lethwei #-#-#
+[lethwei/pestaña 2] Quedan # días para la pelea
+[lethwei/pestaña 2] Pareces de aquí de toda la vida
+[lethwei/pestaña 2] Lo que más cuenta aquí: clinch, patadas, cruzado. Va marcado abajo.
+[lethwei/pestaña 2] Gia Podoshvili
+[lethwei/pestaña 2] Deja las cosas a medias · Quiere pelear fuera
+[lethwei/pestaña 2] Jean Pierre Ramon
+[lethwei/pestaña 2] No falla nunca · Quiere un sueldo todos los meses
+[lethwei/pestaña 3] World Lethwei Kings
+[lethwei/pestaña 3] Mundial WLB de Lethwei
+[lethwei/pestaña 3] WORLD LETHWEI KINGS
+[lethwei/pestaña 3] Lethwei  ·  # kg  ·  Mundial
+[lethwei/pestaña 3] Campeón
+[lethwei/pestaña 3] DAVE LEDIC
+[lethwei/pestaña 3] # defensas  ·  Desde #/#
+[lethwei/pestaña 3] Tun Tun Minus
+[lethwei/pestaña 3] Birmania  ·  # años
+[lethwei/pestaña 3] Soe Lin Oa
+[lethwei/pestaña 3] Nakrob Saelim
+[lethwei/pestaña 3] Tailandia  ·  # años
+[lethwei/pestaña 3] Genki Fujita
+[lethwei/pestaña 3] Japón  ·  # años
+[lethwei/pestaña 3] Sasha Moises
+[lethwei/pestaña 3] Zaw Myint
+[lethwei/pestaña 3] Naimjon Tuhtaboev
+[lethwei/pestaña 3] LOS CINTURONES
+[lethwei/pestaña 3] Dave Ledic
+[lethwei/pestaña 3] Estadio Thein Phyo
+[lethwei/pestaña 3] Michał Jabłoński
+[lethwei/pestaña 3] Cinturón Dorado
+[lethwei/pestaña 3] Título Nacional de Lethwei
+[lethwei/pestaña 3] Regional
+[lethwei/pestaña 3] Nueve Armas
+[lethwei/móvil] PRÓXIMA PELEA
+[lethwei/móvil] vs Jesús Nieto
+[lethwei/móvil] La lección de Quillan Salkeld que la UFA no debería olvidar
+[lethwei/app-mensajes] ayer
+[lethwei/app-mensajes] Chema
+[lethwei/app-mensajes] Cena de antiguos alumnos del instituto. Van todos. Hasta el de la moto.
+[lethwei/app-mensajes] Marcos
+[lethwei/app-mensajes] ¿Has comido?
+[lethwei/app-mensajes] Ayer vi a tu antiguo profe de judo. Dice que sigue todas tus peleas.
+[lethwei/app-mensajes] Nada de leer lo que dicen en las redes esta semana. Nada.
+[lethwei/app-mensajes] Toni: Vamos todos a verte. Ya tenemos las entradas.
+[lethwei/app-mensajes] Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo.
+[lethwei/app-mensajes] Primo, ¿me puedes conseguir dos entradas para tu próxima pelea? Te las pago, eh.
+[lethwei/app-mensajes] Papá: Un año más viejo y todavía pegas como un crío. Felicidades.
+[lethwei/app-buzon] ESTADIO THEIN PHYO
+[lethwei/app-buzon] Dicen que aún no sabes competir a sus reglas.
+[lethwei/app-buzon] Deberes hechos (lo que falló): la lección se queda. Ganchos y Cruzado +#.
+[lethwei/app-buzon] Queremos verte antes de hablar de nada. Un día, a puerta cerrada.
+[lethwei/app-buzon] Se te nota lo que has trabajado: Clinch +#.
+[lethwei/app-buzon] NUEVE ARMAS
+[lethwei/app-buzon] Tenemos algo para ti. Lo tienes en Inicio.
+[lethwei/app-agenda] Pesaje
+[lethwei/app-agenda] Fin de la suspensión
+[lethwei/app-agenda] Pelea vs Jesús Nieto
+[lethwei/app-agenda] El perro
+[lethwei/app-mi-vida] Irene
+[lethwei/app-mi-vida] Tu pareja
+[lethwei/app-mi-vida] # años · Trabaja en una oficina
+[lethwei/app-mi-vida] Os habéis distanciado
+[lethwei/app-mi-vida] Uña y carne
+[lethwei/app-mi-vida] Lleva la cuenta de todo
+[lethwei/app-mi-vida] Te echó una mano · #
+[lethwei/app-mi-vida] # años · Busca trabajo
+[lethwei/app-prensa] FUERA DE FOCO
+[lethwei/app-prensa] La federación prohíbe sudar en la báscula: «enturbia el pesaje». (Feliz # de abril)
+[lethwei/app-prensa] Juan Prueba pide que su próximo combate se decida a piedra, papel o tijera. (Feliz # de abril)
+[lethwei/app-prensa] CAMPEONATO
+[lethwei/app-prensa] Decha Boonmee, campeón en Mundial WBK de Muay Thai (muay thai).
+[lethwei/app-prensa] Una noche que entra directa en el libro de récords de la promotora.
+¡MMA! [lethwei/app-prensa] Luis Rodríguez MMA
+¡MMA! [lethwei/app-redes] Gonzalo Campos MMA
+[lethwei/app-redes] @campos_gon
+[lethwei/app-redes] Mañana publico la entrevista con Juan Prueba. Habla de Jesús Nieto y no se deja nada dentro.
+[lethwei/app-deportes] Lethwei, a # asaltos / Contra Jesús Nieto
+[lethwei/app-deportes] # victorias, o haber tenido un cinturón del escalón de abajo
+[lethwei/app-deportes] Amateur
+[lethwei/app-deportes] Torneos con protecciones y con la bandera de tu país.
+[lethwei/app-tubo] Niko Aikonin podría lograr lo que no logró Alexandre Khalil | ANÁLISIS
+[lethwei/app-tubo] eldoberdanMMA · # visualizaciones · hace un momento
+[lethwei/app-tubo] LISTA
+[lethwei/app-tubo] Mis rankings de la UFA, hechos con ceras y con cariño
+[lethwei/app-tubo] Plátano · # visualizaciones · hace # días
+[lethwei/app-tubo] SORPRESA
+[lethwei/app-tubo] UNA PENA LO DE Artur Arutyunian... PERO QUÉ NOCHE DE Magomed-Emin Dadagov 😄
+[lethwei/app-tubo] UFACombis · # visualizaciones · hace # días
+[lethwei/app-guia] Boxeo birmano: puños, codos, rodillas, patadas y también la cabeza, sin guantes. Cinco asaltos de tres minutos. En la tradición no hay jueces: si nadie cae, es empate.
+[lethwei/app-guia] CONTRATOS
+[lethwei/app-guia] Cuántas peleas debes, lo que cobras por cada una y lo que no puedes hacer mientras tanto.
+[lethwei/app-guia] NEGOCIAR
+[lethwei/app-guia] La mesa donde se decide todo lo anterior.
+[lethwei/app-logros] El primer cinturón
+[lethwei/app-vitrina] La pared está vacía. El primer clavo se pone solo, el día que toque.
+[lethwei/app-archivo] Roberto Satoshi de Sousa
+[lethwei/app-archivo] Bruno Cannetali
+ APPS lethwei: {app-mensajes, app-buzon, app-agenda, app-mi-vida, app-agente, app-esquina, app-clinica, app-prensa, app-redes, app-marcas, app-banco, app-imagen, app-negocios, app-patrimonio, app-deportes, app-tubo, app-cartas, app-guia, app-logros, app-vitrina, app-archivo}
