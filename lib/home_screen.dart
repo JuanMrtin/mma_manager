@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderSliverFixedExtentBoxAdaptor;
 import 'de_sparring.dart';
+import 'widgets/extras_de_la_noche.dart';
+import 'widgets/noche_de_deporte.dart';
 import 'mi_vida_screen.dart';
 import 'realismo_de_la_partida.dart';
 import 'arbitros.dart';
@@ -913,6 +915,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       _haySegunda = await SaveGame.cerrarLaPelea(perdida: jugado.caiste);
       if (!mounted) return;
     }
+    // El día que se ha contado, para saber al cerrarlo si se ganó.
+    CuadroDeTorneo? contado = jugado;
     await _irALaPelea(MaterialPageRoute<void>(
       builder: (_) => TatamiScreen(
         manager: widget.manager,
@@ -922,7 +926,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           SaveGame.tomarLaFotoYa();
           SaveGame.marcarPelea(true);
         },
+        guardar: _autoSave,
+        momentosEnVideo: true,
         alCerrar: (c) async {
+          contado = c;
+          widget.manager.pausasVividas++;
           _haySegunda = await SaveGame.cerrarLaPelea(perdida: c.caiste);
           await SaveGame.marcarPelea(false);
           await _autoSave();
@@ -931,11 +939,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     ), desdeElVestuario: salida != null);
     _enPelea = false;
     if (jugado != null) {
+      widget.manager.pausasVividas++;
       await SaveGame.marcarPelea(false);
       await _autoSave();
     }
     if (!mounted) return;
     _recarga(() {});
+    // Oro, o la superpelea ganada.
+    if (pideAnuncioTrasPelear(gano: contado?.puesto == 1, pausas: widget.manager.pausasVividas)) {
+      await AdService.showInterstitialIfNeeded(context);
+      if (!mounted) return;
+    }
     _postActionChecks();
   }
 
@@ -957,7 +971,23 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     late String aviso;
     _haySegunda = await SaveGame.cerrarLaPelea(perdida: !r.gano && !r.empate);
     if (!mounted) return;
+    final Deporte delRing = otro ?? (kick ? Deporte.kickboxing : Deporte.boxeo);
+    final bool titulo = m.scheduledFight?.tituloDeporte ?? false;
+    final bool eraSuyo = titulo && (m.orgDeLaNoche == null ? false : m.tusCinturonesEn(delRing).any((y) => y.clave == m.orgDeLaNoche!.clave));
+    final int dinero = m.money, seguidores = m.currentFighter.socialMediaFollowers;
+    final cartasDeAntes = NocheDeDeporte.foto(m);
     setState(() => aviso = m.resolverBoxeo(r));
+    m.cartasDeLaNocheDeDeporte(delRing, rival.name,
+        gano: r.gano, titulo: titulo, defendio: eraSuyo && r.gano, antesDelFinal: r.antesDelLimite);
+    final extras = NocheDeDeporte(m,
+        gano: r.gano,
+        cobrado: m.money - dinero,
+        seguidores: m.currentFighter.socialMediaFollowers - seguidores,
+        antesDelFinal: r.antesDelLimite,
+        cartas: NocheDeDeporte.nuevas(m, cartasDeAntes),
+        enElRing: true,
+        guardar: _autoSave);
+    m.pausasVividas++;
     await SaveGame.marcarPelea(false);
     await _autoSave();
     if (!mounted) return;
@@ -969,6 +999,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       fullscreenDialog: true,
       builder: (_) => PantallaBoxeo(
           resultado: r,
+          extras: extras,
           pelea: pelea,
           rival: rival,
           yo: m.currentFighter,
@@ -978,7 +1009,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           deporte: otro == null ? '' : disciplina(otro).nombre,
           pie: otro == null ? '' : [reglas, if (donde.isNotEmpty) donde].join('  ·  ')),
     ));
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    // Como en la jaula: al cerrar el resultado, no encima.
+    if (pideAnuncioTrasPelear(gano: r.gano, pausas: m.pausasVividas)) {
+      await AdService.showInterstitialIfNeeded(context);
+    }
   }
 
   /// La app se cerró con una pelea en marcha. El combate no se repite: se
@@ -1381,7 +1417,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
 
       // Uno a pantalla completa tras ganar; tras perder no, y en las primeras
       // peleas de la carrera tampoco.
-      if (resultEngine.wonBy(player) && m.pausasVividas > kPausasSinAnuncios) {
+      if (pideAnuncioTrasPelear(gano: resultEngine.wonBy(player), pausas: m.pausasVividas)) {
         await AdService.showInterstitialIfNeeded(context);
       }
       if (mounted) await _abrirGala();
@@ -4237,8 +4273,12 @@ class PantallaBoxeo extends StatefulWidget {
   /// El combate, si se ha visto en esta partida: de él salen los datos.
   final FightEngine? pelea;
 
+  /// La bolsa con anuncio, las cartas y la entrevista, como en la jaula.
+  final NocheDeDeporte? extras;
+
   const PantallaBoxeo(
       {this.pelea,
+      this.extras,
       required this.resultado,
       required this.rival,
       required this.yo,
@@ -4414,6 +4454,7 @@ class _PantallaBoxeoState extends State<PantallaBoxeo> {
                     AppTheme.sectionHeader('Lo que dejó la pelea'),
                     TarjetaDePuntos(_analisis(pelea), key: const Key('positivosNegativos')),
                   ],
+                  if (widget.extras case final NocheDeDeporte x) ...x.extras(),
                   const SizedBox(height: 10),
                   Tx(cartel, textAlign: TextAlign.center, style: AppTheme.label(size: 10, color: AppColors.muted)),
                 ] else if (_p == 1 && pelea != null)

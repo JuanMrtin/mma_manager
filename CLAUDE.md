@@ -274,7 +274,7 @@ Reglas:
 - `imprescindible: true` concede la recompensa aunque no haya anuncio. Solo para
   lo que bloquearía la partida (rescate por deuda).
 - El intersticial tras una pelea se enseña al cerrar el resultado, no encima, y solo
-  si se ha ganado y no es de las dos primeras. También al cerrar tu evento y al pasar el mes.
+  si se ha ganado y no es de las dos primeras (`pideAnuncioTrasPelear`; ring y tapiz igual, con oro en un torneo). También al cerrar tu evento y al pasar el mes.
 - El ritmo y las cantidades están en `lib/anuncios.dart` (sin interfaz). Una recompensa
   que no se ha pedido va con `BotonDeAnuncio`; sus límites, en `Manager.recompensasDelMes`.
 

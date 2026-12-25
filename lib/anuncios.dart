@@ -18,6 +18,10 @@ const int kAnuncioTrasGanar = 45;
 const int kAnuncioTrasTuEvento = 45;
 const int kAnuncioAlPasarElMes = 35;
 
+/// Tras pelear, en la jaula, en el ring y en el tapiz: solo al ganar y nunca en
+/// las primeras pausas de la carrera.
+bool pideAnuncioTrasPelear({required bool gano, required int pausas}) => gano && pausas > kPausasSinAnuncios;
+
 bool tocaIntersticial({required DateTime ahora, DateTime? ultimo, required int tirada, required int probabilidad}) =>
     (ultimo == null || ahora.difference(ultimo) >= kDescansoEntreAnuncios) && tirada < probabilidad;
 

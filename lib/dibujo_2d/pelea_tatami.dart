@@ -18,6 +18,7 @@ class Combate2D extends StatefulWidget {
     required this.rival,
     required this.alVer,
     this.velocidad = 1,
+    this.saludo = true,
   });
 
   final Deporte deporte;
@@ -29,6 +30,9 @@ class Combate2D extends StatefulWidget {
   /// Cuántas líneas del relato se pueden enseñar ya.
   final ValueChanged<int> alVer;
   final double velocidad;
+
+  /// Empezar saludándose. Sin él, para repetir una jugada suelta.
+  final bool saludo;
 
   @override
   State<Combate2D> createState() => _Combate2DState();
@@ -43,8 +47,20 @@ class _Seguimos {
 
 const int _kMsDeSalida = 250, _kMsEntre = 160, _kMsDeCola = 500;
 
+/// Deja hechas, con la pantalla quieta, las imágenes del pabellón y del tapiz
+/// de una escena de este tamaño: sin esto, el primer combate abre con un tirón.
+Future<void> prepararEscenaDeTapiz(Deporte d, Size s) async {
+  await _Texturas.cargar();
+  _lugarDelOnline = Estilo2D.lugarDe(d);
+  _Escena.prepararLoQuieto(s);
+}
+
 class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMixin implements SaltaElTramo {
   static const int _msPorFotograma = 32;
+
+  /// Cuántos dibujos hay a la vez (el del combate y el del vídeo encima): las
+  /// cabezas ya hechas se sueltan cuando se va el último.
+  static int _vivos = 0;
 
   late final Ticker _reloj = createTicker(_tic);
   final ValueNotifier<int> _ms = ValueNotifier(0);
@@ -59,6 +75,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   @override
   void initState() {
     super.initState();
+    _vivos++;
     _lugarDelOnline = Estilo2D.lugarDe(widget.deporte);
     _a = _Aspecto.de(widget.yo, _esquinaRoja);
     _b = _Aspecto.de(widget.rival, _esquinaAzul, distintoDe: _a);
@@ -88,7 +105,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     }
 
     // El combate empieza saludándose.
-    if (desde == 0 && widget.lances.isNotEmpty) pon(Suceso(ms, 0, Accion.saludo, lance: 0));
+    if (desde == 0 && widget.saludo && widget.lances.isNotEmpty) pon(Suceso(ms, 0, Accion.saludo, lance: 0));
 
     for (int i = desde; i < widget.lances.length; i++) {
       final Lance x = widget.lances[i];
@@ -320,7 +337,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   void dispose() {
     _reloj.dispose();
     _ms.dispose();
-    _Escena._soltarCabezas();
+    if (--_vivos == 0) _Escena._soltarCabezas();
     super.dispose();
   }
 

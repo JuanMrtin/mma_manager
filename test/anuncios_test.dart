@@ -161,6 +161,12 @@ Future<void> _captura(WidgetTester t, String nombre) async {
 }
 
 void main() {
+  test('tras pelear: solo al ganar y nunca en las primeras pausas', () {
+    expect(pideAnuncioTrasPelear(gano: true, pausas: kPausasSinAnuncios), isFalse);
+    expect(pideAnuncioTrasPelear(gano: true, pausas: kPausasSinAnuncios + 1), isTrue);
+    expect(pideAnuncioTrasPelear(gano: false, pausas: 50), isFalse);
+  });
+
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await _fuentes();

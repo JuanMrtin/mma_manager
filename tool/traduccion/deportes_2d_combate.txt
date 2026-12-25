@@ -67,3 +67,31 @@ PT: Sem rival ainda
 ES: El combate es hoy.
 EN: The bout is today.
 PT: A luta é hoje.
+
+ES: {0}, en el ring: "Esta se la dedico {1}."
+EN: {0}, in the ring: "This one's dedicated {1}."
+PT: {0}, no ringue: "Esta eu dedico {1}."
+
+ES: {0}, a pie de tapiz: "Esta se la dedico {1}."
+EN: {0}, at the side of the mat: "This one's dedicated {1}."
+PT: {0}, na beira do tatame: "Esta eu dedico {1}."
+
+ES: {0} incendia el ring con el micrófono: "Que se apunten todos."
+EN: {0} sets the ring on fire with the mic: "Bring them all."
+PT: {0} incendeia o ringue com o microfone: "Que venham todos."
+
+ES: {0} incendia el pabellón con el micrófono: "Que se apunten todos."
+EN: {0} sets the arena on fire with the mic: "Bring them all."
+PT: {0} incendeia o ginásio com o microfone: "Que venham todos."
+
+ES: LA ENTREVISTA EN EL RING
+EN: THE RING INTERVIEW
+PT: A ENTREVISTA NO RINGUE
+
+ES: LA ENTREVISTA A PIE DE TAPIZ
+EN: THE MATSIDE INTERVIEW
+PT: A ENTREVISTA NA BEIRA DO TATAME
+
+ES: EL MOMENTO
+EN: THE MOMENT
+PT: O MOMENTO

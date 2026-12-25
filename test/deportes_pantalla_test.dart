@@ -17,6 +17,7 @@ import 'package:mma_manager/deportes_de_la_partida.dart';
 import 'package:mma_manager/deportes_screen.dart';
 import 'package:mma_manager/disciplinas.dart';
 import 'package:mma_manager/historias_de_deportes.dart';
+import 'package:mma_manager/main.dart' show FightScreen;
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/mi_vida_screen.dart' show ensenarDecision;
 import 'package:mma_manager/save_game.dart';
@@ -216,6 +217,50 @@ void main() {
       expect((empezado, cerrado), (1, 1));
       expect(m.scheduledFight, isNull);
     }
+  });
+
+  testWidgets('las jugadas grandes se ven en vídeo antes de contarse, y se pueden repetir', (tester) async {
+    FightScreen.videosDeMomentos = true;
+    addTearDown(() => FightScreen.videosDeMomentos = false);
+    final m = (await tester.runAsync(_abrir))!;
+    setLang('es');
+    m.firmarPropuesta(m.queTeLlamen(orgDeDeporte('jd.nacional')!));
+    m.scheduledFight!
+      ..targetWeek = m.week
+      ..targetMonth = m.month
+      ..targetYear = m.year;
+    await _pon(tester, TatamiScreen(manager: m, momentosEnVideo: true, alCerrar: (_) async {}), alto: 740);
+    int vistos = 0;
+    Future<void> cerrar() async {
+      if (find.byKey(const Key('cerrarElMomento')).evaluate().isEmpty) return;
+      vistos++;
+      // Un toque salta la jugada y otro vuelve al combate.
+      await _ir(tester, 'cerrarElMomento');
+      await tester.pump(const Duration(milliseconds: 200));
+      if (vistos == 1) await _foto(tester, 'momento');
+      await _ir(tester, 'cerrarElMomento');
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+
+    for (int ronda = 0; ronda < 4; ronda++) {
+      if (find.byKey(const Key('salirAlTapiz')).evaluate().isEmpty) break;
+      await _ir(tester, 'salirAlTapiz');
+      for (int i = 0; i < 200 && find.byKey(const Key('seguirElTorneo')).evaluate().isEmpty; i++) {
+        await cerrar();
+        if (find.byKey(const Key('seguirElTorneo')).evaluate().isNotEmpty) break;
+        // El plan solo se elige; el que juega es «Siguiente».
+        if (i < 3 && find.byKey(const Key('plan_atacar')).evaluate().isNotEmpty) await _ir(tester, 'plan_atacar');
+        await _ir(tester, 'siguienteTramo');
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await cerrar();
+      await _ir(tester, 'seguirElTorneo');
+      expect(tester.takeException(), isNull);
+    }
+    expect(vistos, greaterThan(0));
+    expect(find.byKey(const Key('comoQueda')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pump(const Duration(seconds: 6));
   });
 
   testWidgets('los dieciséis de tapiz, por texto y con sus palabras, a 360', (tester) async {

@@ -12,8 +12,12 @@ import 'package:flutter/material.dart';
 import 'fight_engine.dart' show Tactic;
 import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
-import 'dibujo_2d/escena.dart' show Combate2D, SaltaElTramo;
+import 'dibujo_2d/escena.dart' show Combate2D, SaltaElTramo, prepararEscenaDeTapiz;
 import 'azar.dart';
+import 'cartas.dart';
+import 'main.dart' show FightScreen;
+import 'widgets/momento_tapiz.dart';
+import 'widgets/noche_de_deporte.dart';
 import 'disciplinas.dart';
 import 'esquina.dart';
 import 'fighter.dart';
@@ -47,7 +51,13 @@ class TatamiScreen extends StatefulWidget {
   /// El torneo está apuntado en la partida.
   final Future<void> Function(CuadroDeTorneo c)? alCerrar;
 
-  const TatamiScreen({super.key, required this.manager, this.jugado, this.salida, this.alEmpezar, this.alCerrar});
+  /// Los mejores momentos a pantalla completa antes de contarlos.
+  final bool momentosEnVideo;
+
+  /// Guardar tras cobrar o contestar algo en la pospelea.
+  final VoidCallback? guardar;
+
+  const TatamiScreen({super.key, required this.manager, this.jugado, this.salida, this.alEmpezar, this.alCerrar, this.guardar, this.momentosEnVideo = false});
 
   @override
   State<TatamiScreen> createState() => _TatamiScreenState();
@@ -121,13 +131,32 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     super.initState();
     _c;
     _categoria;
-    if (widget.jugado != null) _cierre = m.cerrarElTorneo(_c);
+    if (widget.jugado != null) {
+      _cierre = m.cerrarElTorneo(_c);
+    } else {
+      // Con el cara a cara ya quieto, se prepara el dibujo del combate.
+      _calor = Timer(const Duration(milliseconds: 500), () {
+        if (mounted) prepararEscenaDeTapiz(_x.deporte, _escena(context));
+      });
+    }
+  }
+
+  Timer? _calor;
+
+  /// Lo que mide el dibujo: cede sitio en las pantallas bajas para que los
+  /// botones quepan siempre enteros.
+  static double _altoDelDibujo(double hueco) => (hueco - 540).clamp(90.0, 260.0);
+
+  Size _escena(BuildContext context) {
+    final Size s = MediaQuery.sizeOf(context);
+    return Size(s.width, _altoDelDibujo(s.height - MediaQuery.paddingOf(context).vertical));
   }
 
   @override
   void dispose() {
     _autoTimer?.cancel();
     _rotuloTimer?.cancel();
+    _calor?.cancel();
     _temblor.dispose();
     _fogonazo.dispose();
     _lista.dispose();
@@ -153,6 +182,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     setState(() {
       _vistas = 0;
       _antes = null;
+      _asaltosConMomento.clear();
       _charla.clear();
       _dibujo = GlobalKey();
       _ahora = c;
@@ -210,6 +240,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     if (c.acabado) return;
     if (_consejoPendiente) _darConsejo(_sugerido(c));
     final int periodo = c.periodo;
+    final int contados = c.relato.length;
     setState(() {
       _antes = _Foto(c);
       if (_plan == PlanDeTapiz.guardar && !_puedeGuardar(c)) _plan = PlanDeTapiz.atacar;
@@ -219,7 +250,23 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
         _hablaElRival(c);
       }
     });
+    _verSiHayMomento(c, contados);
   }
+
+  /// Como en la jaula: la jugada grande se ve primero y se cuenta al cerrarla.
+  Future<void> _verSiHayMomento(CombateDeTapiz c, int desde) async {
+    if (!widget.momentosEnVideo || !FightScreen.videosDeMomentos || MediaQuery.disableAnimationsOf(context)) return;
+    final Lance? l = momentoDe(c.relato.skip(desde), _asaltosConMomento);
+    if (l == null) return;
+    _asaltosConMomento.add(l.periodo);
+    _enVideo = true;
+    await verElMomento(context, deporte: _x.deporte, lance: l, yo: c.a.nombre, rival: c.b.nombre, escena: _escena(context));
+    _enVideo = false;
+    if (mounted) (_dibujo.currentState as SaltaElTramo?)?.saltar();
+  }
+
+  final Set<int> _asaltosConMomento = {};
+  bool _enVideo = false;
 
   bool _puedeGuardar(CombateDeTapiz c) => c.r.jueces || identical(c.delante, c.a);
 
@@ -229,7 +276,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     if (_autoModo == 0) return;
     _autoTimer = Timer.periodic(Duration(milliseconds: _autoMs[_autoModo]), (_) {
       // El automático espera a que el dibujo acabe.
-      if (mounted && _ahora != null && !_ahora!.acabado && !_enMarcha) _siguiente();
+      if (mounted && !_enVideo && _ahora != null && !_ahora!.acabado && !_enMarcha) _siguiente();
     });
   }
 
@@ -329,6 +376,8 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     });
   }
 
+  NocheDeDeporte? _extras;
+
   Future<void> _seguir() async {
     final c = _ahora!;
     _c.hechos.add(c);
@@ -336,8 +385,23 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
       setState(() => _ahora = null);
       return;
     }
+    final int dinero = m.money, seguidores = m.currentFighter.socialMediaFollowers;
+    final cartasDeAntes = NocheDeDeporte.foto(m);
+    final bool titulo = m.scheduledFight?.tituloDeporte ?? false;
+    final bool eraSuyo = titulo && m.tusCinturonesEn(_x.deporte).any((y) => y.clave == m.orgDeLaNoche?.clave);
     final r = m.cerrarElTorneo(_c);
     if (r.bien) sfx(Sfx.success);
+    final bool gano = _c.suelta ? identical(c.ganador, c.a) : _c.puesto == 1;
+    final bool antes = c.forma == FormaDeGanar.final_;
+    m.cartasDeLaNocheDeDeporte(_x.deporte, c.b.nombre, gano: gano, titulo: titulo, defendio: eraSuyo && gano, antesDelFinal: antes);
+    _extras = NocheDeDeporte(m,
+        gano: gano,
+        cobrado: m.money - dinero,
+        seguidores: m.currentFighter.socialMediaFollowers - seguidores,
+        antesDelFinal: antes,
+        cartas: NocheDeDeporte.nuevas(m, cartasDeAntes),
+        enElRing: false,
+        guardar: widget.guardar);
     setState(() {
       _ahora = null;
       _cierre = r;
@@ -746,8 +810,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     return Stack(children: [
       SafeArea(
         child: LayoutBuilder(builder: (context, hueco) {
-          // El dibujo cede sitio en las pantallas bajas: los botones, siempre enteros.
-          final double alto = (hueco.maxHeight - 540).clamp(90.0, 260.0);
+          final double alto = _altoDelDibujo(hueco.maxHeight);
           return Column(children: [
             RepaintBoundary(
               child: Column(children: [
@@ -787,6 +850,19 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
 
   // ── CÓMO HA QUEDADO ───────────────────────────────────────────────────────
 
+  /// Volver a ver las jugadas grandes del día.
+  List<Widget> _momentos() => [
+        for (final (i, c) in _c.hechos.indexed)
+          for (final (n, l) in momentosDe(c).indexed)
+            FilaLinea(
+              key: Key('momento_${i}_$n'),
+              titulo: l.tecnica,
+              detalle: '${traducir(_c.ronda(i))}  ·  ${l.lado < 0 ? c.b.nombre : c.a.nombre}',
+              icono: Icons.play_circle_outline,
+              onTap: () => verElMomento(context, deporte: _x.deporte, lance: l, yo: c.a.nombre, rival: c.b.nombre, escena: _escena(context)),
+            ),
+      ];
+
   Widget _final(CierreDeDeporte r) => _conBoton([
         _cabecera('${_x.nombre}  ·  $_categoria'),
         const SizedBox(height: 14),
@@ -803,6 +879,8 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
               Tx(_c.suelta ? 'Cerraste la app a mitad del combate: se decidió sin ti.' : 'Cerraste la app con el torneo en marcha: se decidió sin ti.', textAlign: TextAlign.center, style: AppTheme.body(size: 12.5, color: AppColors.warning)),
             OctaCard(child: Tx(r.texto, style: AppTheme.body(size: 14, height: 1.4))),
             const SizedBox(height: 10),
+            if (_extras case final NocheDeDeporte x) ...x.extras(),
+            ..._momentos(),
             _cuadro(),
           ],
         ),
