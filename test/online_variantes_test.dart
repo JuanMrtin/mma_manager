@@ -57,9 +57,12 @@ final List<_Caso> _suelo = [
 ];
 
 void main() {
-  for (final (grupo, lista) in [('golpes', _golpes), ('suelo', _suelo)]) {
-    testWidgets('las variantes de la jaula: $grupo', (tester) async => _probar(tester, lista));
-  }
+  // Las dos tandas en la misma prueba: las texturas se cargan una vez y, desde
+  // otra prueba, esa carga ya no llega a terminar.
+  testWidgets('las variantes de la jaula', (tester) async {
+    await _probar(tester, _golpes);
+    await _probar(tester, _suelo);
+  });
 }
 
 Future<void> _probar(WidgetTester tester, List<_Caso> lista) async {
