@@ -1,0 +1,114 @@
+// Las pantallas del online de punta a punta contra la práctica, a 360 dp y con
+// las fuentes de verdad. Cualquier desborde falla. Con CAPTURAS=1 guarda PNG
+// en test/online_capturas/ para verlas.
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/online/dibujo/escena.dart' show AsaltoEnJaula;
+import 'package:mma_manager/online/main_online.dart';
+import 'package:mma_manager/online/red.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+final GlobalKey _marco = GlobalKey();
+
+Future<void> _fuentes() async {
+  for (final (familia, archivos) in [
+    ('Oswald', ['Oswald-Regular', 'Oswald-Medium', 'Oswald-SemiBold', 'Oswald-Bold']),
+    ('Roboto', ['Roboto-Regular', 'Roboto-Medium', 'Roboto-Bold', 'Roboto-Black']),
+  ]) {
+    final loader = FontLoader(familia);
+    for (final a in archivos) {
+      loader.addFont(Future.value(ByteData.sublistView(File('assets/fonts/$a.ttf').readAsBytesSync())));
+    }
+    await loader.load();
+  }
+  final String ruta =
+      '${Platform.environment['FLUTTER_ROOT'] ?? ''}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
+  if (File(ruta).existsSync()) {
+    await (FontLoader('MaterialIcons')
+          ..addFont(Future.value(ByteData.sublistView(File(ruta).readAsBytesSync()))))
+        .load();
+  }
+}
+
+Future<void> _foto(WidgetTester tester, String nombre) async {
+  if (Platform.environment['CAPTURAS'] != '1') return;
+  await tester.runAsync(() async {
+    final RenderRepaintBoundary b = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final ui.Image img = await b.toImage(pixelRatio: 2);
+    final ByteData? png = await img.toByteData(format: ui.ImageByteFormat.png);
+    Directory('test/online_capturas').createSync();
+    File('test/online_capturas/$nombre.png').writeAsBytesSync(png!.buffer.asUint8List());
+  });
+}
+
+/// Deja correr lo pendiente (imágenes, otro hilo) y avanza el reloj.
+Future<void> _corre(WidgetTester tester, [int veces = 6]) async {
+  for (int i = 0; i < veces; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+    await tester.pump(const Duration(seconds: 1));
+  }
+}
+
+void main() {
+  testWidgets('de crear el peleador al resultado y el gimnasio', (tester) async {
+    await tester.runAsync(_fuentes);
+    SharedPreferences.setMockInitialValues({});
+    tester.view
+      ..physicalSize = const Size(720, 1480)
+      ..devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    DateTime ahora = DateTime(2026, 3, 1);
+    // Cada consulta avanza el reloj de la práctica: así llega el rival.
+    final ServicioPractica servicio =
+        ServicioPractica(reloj: () => ahora = ahora.add(const Duration(seconds: 1)));
+
+    await tester.pumpWidget(RepaintBoundary(key: _marco, child: AppOnline(servicio: servicio)));
+    await _corre(tester, 2);
+    await _foto(tester, '1_crear');
+    await tester.enterText(find.byType(TextField), 'Ana Ruiz');
+    await tester.pump();
+    await tester.tap(find.text('Crear peleador'.toUpperCase()).evaluate().isEmpty
+        ? find.text('Crear peleador')
+        : find.text('Crear peleador'.toUpperCase()));
+    await _corre(tester, 2);
+    await _foto(tester, '2_inicio');
+
+    await tester.tap(find.byKey(const Key('buscarPelea')));
+    await _corre(tester, 1);
+    await _foto(tester, '3_buscando');
+    await _corre(tester, 8);
+    expect(find.byKey(const Key('listoParaElAsalto')), findsOneWidget);
+    await _foto(tester, '4_rincon');
+    await tester.tap(find.byKey(const Key('listoParaElAsalto')));
+    await _corre(tester, 6);
+    expect(find.byType(AsaltoEnJaula), findsOneWidget);
+    // El asalto dura un minuto: se miran varios momentos.
+    for (int i = 0; i < 80 && find.byType(AsaltoEnJaula).evaluate().isNotEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
+      await tester.pump(const Duration(milliseconds: 900));
+      if (i % 6 == 1) await _foto(tester, '5_jaula_${i.toString().padLeft(2, '0')}');
+    }
+    expect(find.byType(AsaltoEnJaula), findsNothing);
+    // El resto de la pelea, sin mirar.
+    for (int i = 0; i < 400; i++) {
+      if (find.text('Continuar').evaluate().isNotEmpty || find.text('CONTINUAR').evaluate().isNotEmpty) break;
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
+      await tester.pump(const Duration(seconds: 1));
+    }
+    await _foto(tester, '6_resultado');
+    final Finder sigue = find.text('CONTINUAR').evaluate().isNotEmpty ? find.text('CONTINUAR') : find.text('Continuar');
+    await tester.tap(sigue);
+    await _corre(tester, 3);
+    await tester.ensureVisible(find.byKey(const Key('irAlGimnasio')));
+    await tester.tap(find.byKey(const Key('irAlGimnasio')));
+    await _corre(tester, 3);
+    await _foto(tester, '7_gimnasio');
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
+  }, timeout: const Timeout(Duration(minutes: 6)));
+}

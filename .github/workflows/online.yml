@@ -5,6 +5,10 @@ on:
   push:
     branches: [online]
 
+# Para dejar las capturas de las pantallas en la rama online-capturas.
+permissions:
+  contents: write
+
 jobs:
   online:
     runs-on: ubuntu-latest
@@ -16,5 +20,20 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter analyze --no-fatal-infos lib/online test/online_test.dart
-      - run: flutter test test/online_test.dart
+      - run: flutter analyze --no-fatal-infos lib/online test/online_test.dart test/online_practica_test.dart test/online_pantallas_test.dart
+      - run: flutter test test/online_test.dart test/online_practica_test.dart test/traduccion_test.dart
+      - run: flutter test test/online_pantallas_test.dart
+        env:
+          CAPTURAS: '1'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: cd supabase/tests && npm ci && npm test
+      - name: Guardar las capturas
+        if: always()
+        run: |
+          ls test/online_capturas/*.png >/dev/null 2>&1 || exit 0
+          mkdir /tmp/c && cp test/online_capturas/*.png /tmp/c/
+          cd /tmp/c && git init -q && git add . 
+          git -c user.name=CI -c user.email=ci@users.noreply.github.com commit -qm capturas
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:online-capturas

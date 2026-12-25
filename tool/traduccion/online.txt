@@ -1,0 +1,307 @@
+ES: BeStar MMA Online
+EN: =
+PT: =
+
+ES: ErrorOnline({0})
+EN: =
+PT: =
+
+ES: Authorization
+EN: =
+PT: =
+
+ES: Bearer {0}
+EN: =
+PT: =
+
+ES: Content-Type
+EN: =
+PT: =
+
+ES: message
+EN: =
+PT: =
+
+ES: error
+EN: =
+PT: =
+
+ES: msg
+EN: =
+PT: =
+
+ES: Toro Vega
+EN: =
+PT: =
+
+ES: Iván Roca
+EN: =
+PT: =
+
+ES: Nico Salas
+EN: =
+PT: =
+
+ES: Bruno Faria
+EN: =
+PT: =
+
+ES: Rafa Lince
+EN: =
+PT: =
+
+ES: Dani Coloso
+EN: =
+PT: =
+
+ES: Leo Bastos
+EN: =
+PT: =
+
+ES: Marco Trueno
+EN: =
+PT: =
+
+ES: Saúl Yunque
+EN: =
+PT: =
+
+ES: Pablo Ceniza
+EN: =
+PT: =
+
+ES: Hugo Marea
+EN: =
+PT: =
+
+ES: Teo Barros
+EN: =
+PT: =
+
+ES: Gael Fierro
+EN: =
+PT: =
+
+ES: Adri Roble
+EN: =
+PT: =
+
+ES: Cambiar de estilo
+EN: Change style
+PT: Mudar de estilo
+
+ES: Solo se puede una vez por temporada.
+EN: Only once per season.
+PT: Só uma vez por temporada.
+
+ES: Puntos de entrenamiento
+EN: Training points
+PT: Pontos de treino
+
+ES: Los ganas peleando. La siguiente mejora cuesta {0}.
+EN: You earn them by fighting. The next upgrade costs {0}.
+PT: Você ganha lutando. A próxima melhoria custa {0}.
+
+ES: Te caben {0} mejoras en esta división.
+EN: You have room for {0} upgrades in this division.
+PT: Cabem {0} melhorias nesta divisão.
+
+ES: Has llegado al tope de tu división. Sube para seguir mejorando.
+EN: You've hit your division's cap. Move up to keep improving.
+PT: Você chegou ao limite da divisão. Suba para continuar melhorando.
+
+ES: Ya has cambiado de estilo esta temporada.
+EN: You've already changed style this season.
+PT: Você já mudou de estilo nesta temporada.
+
+ES: Defensa de derribo
+EN: Takedown defense
+PT: Defesa de queda
+
+ES: Mandíbula
+EN: Chin
+PT: Queixo
+
+ES: Inteligencia
+EN: Fight IQ
+PT: Inteligência
+
+ES: Boxeador
+EN: Boxer
+PT: Boxeador
+
+ES: Buscar el KO
+EN: Go for the KO
+PT: Buscar o KO
+
+ES: Derribar
+EN: Take down
+PT: Derrubar
+
+ES: Mantener la distancia
+EN: Keep distance
+PT: Manter a distância
+
+ES: Sin conexión. Revisa internet y vuelve a probar.
+EN: No connection. Check your internet and try again.
+PT: Sem conexão. Verifique a internet e tente de novo.
+
+ES: Ese nombre ya está cogido.
+EN: That name is taken.
+PT: Esse nome já está em uso.
+
+ES: Ese nombre no vale. Usa de 3 a 20 letras o números.
+EN: That name isn't valid. Use 3 to 20 letters or numbers.
+PT: Esse nome não vale. Use de 3 a 20 letras ou números.
+
+ES: El reparto de puntos no vale.
+EN: That point spread isn't valid.
+PT: A distribuição de pontos não vale.
+
+ES: No te llegan los puntos de entrenamiento.
+EN: Not enough training points.
+PT: Pontos de treino insuficientes.
+
+ES: Ese atributo ya está al máximo.
+EN: That attribute is already maxed.
+PT: Esse atributo já está no máximo.
+
+ES: Se ha acabado el tiempo para elegir.
+EN: Time to choose has run out.
+PT: O tempo para escolher acabou.
+
+ES: La pelea ya ha terminado.
+EN: The fight is already over.
+PT: A luta já terminou.
+
+ES: No hay temporada abierta ahora mismo.
+EN: There's no open season right now.
+PT: Não há temporada aberta agora.
+
+ES: Algo ha fallado. Vuelve a probar.
+EN: Something went wrong. Try again.
+PT: Algo deu errado. Tente de novo.
+
+ES: Tu peleador online
+EN: Your online fighter
+PT: Seu lutador online
+
+ES: Crear peleador
+EN: Create fighter
+PT: Criar lutador
+
+ES: Quedan {0}
+EN: {0} left
+PT: Restam {0}
+
+ES: Salir de la pelea
+EN: Leave the fight
+PT: Sair da luta
+
+ES: La pelea sigue sin ti: la máquina decide por ti y el resultado cuenta.
+EN: The fight goes on without you: the computer decides for you and the result counts.
+PT: A luta continua sem você: a máquina decide por você e o resultado conta.
+
+ES: Salir
+EN: Leave
+PT: Sair
+
+ES: Me quedo
+EN: I'll stay
+PT: Vou ficar
+
+ES: Buscando rival
+EN: Finding an opponent
+PT: Procurando adversário
+
+ES: Práctica: rival controlado por la máquina.
+EN: Practice: the computer controls your opponent.
+PT: Treino: o adversário é controlado pela máquina.
+
+ES: Si en 30 segundos no hay nadie buscando, pelearás contra un peleador guardado.
+EN: If nobody else is searching within 30 seconds, you'll fight a stored fighter.
+PT: Se em 30 segundos ninguém estiver procurando, você lutará contra um lutador salvo.
+
+ES: Esperando al rival
+EN: Waiting for your opponent
+PT: Esperando o adversário
+
+ES: Táctica
+EN: Tactic
+PT: Tática
+
+ES: Sin peleas que estudiar.
+EN: No fights to study.
+PT: Sem lutas para estudar.
+
+ES: Ganó
+EN: Won
+PT: Venceu
+
+ES: Perdió
+EN: Lost
+PT: Perdeu
+
+ES: +{0} puntos de entrenamiento
+EN: +{0} training points
+PT: +{0} pontos de treino
+
+ES: ¡Subes a {0}!
+EN: You move up to {0}!
+PT: Você sobe para {0}!
+
+ES: Bajas a {0}.
+EN: You drop to {0}.
+PT: Você cai para {0}.
+
+ES: Puntos de división: {0} → {1}
+EN: Division points: {0} → {1}
+PT: Pontos de divisão: {0} → {1}
+
+ES: Borrar mi cuenta online
+EN: Delete my online account
+PT: Excluir minha conta online
+
+ES: Se borran tu peleador, sus peleas y sus puntos. No se puede deshacer.
+EN: Your fighter, fights and points will be deleted. This can't be undone.
+PT: Seu lutador, lutas e pontos serão excluídos. Não dá para desfazer.
+
+ES: Online
+EN: =
+PT: =
+
+ES: Reintentar
+EN: Retry
+PT: Tentar de novo
+
+ES: Online · práctica
+EN: Online · practice
+PT: Online · treino
+
+ES: Buscar pelea
+EN: Find a fight
+PT: Procurar luta
+
+ES: Quedan {0} días
+EN: {0} days left
+PT: Restam {0} dias
+
+ES: Último día
+EN: Last day
+PT: Último dia
+
+ES: {0} de 100 puntos para subir
+EN: {0} of 100 points to move up
+PT: {0} de 100 pontos para subir
+
+ES: {0} victorias · {1} derrotas · {2} empates
+EN: {0} wins · {1} losses · {2} draws
+PT: {0} vitórias · {1} derrotas · {2} empates
+
+ES: {0} puntos de entrenamiento
+EN: {0} training points
+PT: {0} pontos de treino
+
+ES: Clasificación
+EN: Standings
+PT: Classificação
