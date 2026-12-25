@@ -1608,7 +1608,7 @@ Manager({
     // coste de vida y los patrocinios de un peleador que ya no compite.
     if (isRetired) return;
     apuntarTuSitio();
-    revisarLogrosDeDeporte();
+    revisarLogrosDeDeporte(anunciar: false);
     // Si los días se van en otra cosa, ya no estás allí.
     if (!_enSesionDeSparring) _sparring = null;
     mirarTuGente();
@@ -23649,13 +23649,15 @@ Manager({
   }
 
   /// Los de los otros deportes (logros_de_deporte.dart): salen de tu ficha en
-  /// cada uno, así que una partida empezada los recibe sin repetir nada.
-  void revisarLogrosDeDeporte() {
+  /// cada uno, así que una partida empezada los recibe sin repetir nada. Al
+  /// pasar los días van callados: lo que salga ahí ya estaba hecho, y no se
+  /// anuncian de golpe los de toda una carrera.
+  void revisarLogrosDeDeporte({bool anunciar = true}) {
     for (final f in deportesTocados) {
       for (final l in logrosDeDeporte(f.deporte)) {
         if (unlockedAchievements.contains(l.id) || !l.hecho(f)) continue;
         unlockedAchievements.add(l.id);
-        _addSocialNews('🏅 LOGRO: 🏅 ${l.nombre} — ${l.desc}');
+        if (anunciar) _addSocialNews('🏅 LOGRO: 🏅 ${l.nombre} — ${l.desc}');
       }
     }
   }
