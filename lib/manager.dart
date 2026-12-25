@@ -5443,10 +5443,13 @@ Manager({
     if (gana && titulo) {
       currentFighter.morale = (currentFighter.morale + 4).clamp(0, 100);
       if (entrenador != null) entrenador!.campeones.add(suyo.name);
+      if (viveDeOtroDeporte) return;
       _addSocialNews('${suyo.name}, compañero de gimnasio de ${currentFighter.name}, es campeón de ${liga.name}. '
           'Fiesta en $gimnasioDeLosCompaneros.');
       return;
     }
+    // Lo que hagan en la jaula ya no es cosa de tu día a día.
+    if (viveDeOtroDeporte) return;
     _addMoment(gana
         ? 'Tu compañero ${suyo.name} gana a ${otro.name} en ${liga.siglas}. En el gimnasio se nota.'
         : 'Tu compañero ${suyo.name} pierde con ${otro.name} en ${liga.siglas}. Mañana le toca a él escuchar.');

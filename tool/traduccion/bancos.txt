@@ -656,9 +656,9 @@ ES: Suerte en lo que venga. Llegarás lejos.
 EN: Good luck with what's next. You'll go far.
 PT: Boa sorte no que vier. Você vai longe.
 
-ES: Nos vemos en la jaula. Que gane el mejor.
-EN: See you in the cage. May the best man win.
-PT: Nos vemos no cage. Que vença o melhor.
+ES: Nos vemos esa noche. Que gane el mejor.
+EN: See you on the night. May the best man win.
+PT: Nos vemos nessa noite. Que vença o melhor.
 
 ES: He visto tus peleas. Va a ser una buena noche.
 EN: I've watched your fights. It's going to be a good night.
@@ -14040,9 +14040,9 @@ ES: Bloquear
 EN: Block
 PT: Bloquear
 
-ES: Nos vemos en la jaula, valiente.
-EN: See you in the cage, tough guy.
-PT: Nos vemos no cage, valentão.
+ES: Ya nos veremos, valiente.
+EN: We will see each other, tough guy.
+PT: A gente se vê, valentão.
 
 ES: Ven al gimnasio y me lo dices a la cara.
 EN: Come to the gym and say it to my face.

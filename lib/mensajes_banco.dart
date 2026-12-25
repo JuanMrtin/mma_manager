@@ -250,7 +250,7 @@ const Map<String, List<String>> kBancoMensajes = {
     'Suerte en lo que venga. Llegarás lejos.',
   ],
   'rival.firma': [
-    'Nos vemos en la jaula. Que gane el mejor.',
+    'Nos vemos esa noche. Que gane el mejor.',
     'He visto tus peleas. Va a ser una buena noche.',
     'Respeto, pero voy a ir a por ti desde la campana.',
     'Buena suerte en el campamento. La vas a necesitar.',
@@ -763,7 +763,7 @@ const Map<String, List<OpcionDeBanco>> kOpcionesMensajes = {
   ],
   'hater': [
     OpcionDeBanco('!bloquear', '', ['Bloquear']),
-    OpcionDeBanco('tiron:1,rep:-1', 'hater.resp', ['Nos vemos en la jaula, valiente.', 'Ven al gimnasio y me lo dices a la cara.']),
+    OpcionDeBanco('tiron:1,rep:-1', 'hater.resp', ['Ya nos veremos, valiente.', 'Ven al gimnasio y me lo dices a la cara.']),
     OpcionDeBanco('!visto', '', ['Ignorarlo']),
   ],
   'primo.entradas@torneo': [
