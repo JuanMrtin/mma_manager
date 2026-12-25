@@ -4297,7 +4297,8 @@ class _PantallaBoxeoState extends State<PantallaBoxeo> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
           child: Column(children: [
-            Tx(t('officialResult'), textAlign: TextAlign.center, style: AppTheme.label(size: 10, color: AppColors.silver)),
+            Tx(widget.deporte.isNotEmpty ? widget.deporte.toUpperCase() : widget.kick ? 'NOCHE DE KICKBOXING' : 'NOCHE DE BOXEO',
+                textAlign: TextAlign.center, style: AppTheme.label(size: 10, color: AppColors.silver)),
             const SizedBox(height: 2),
             FittedBox(
               fit: BoxFit.scaleDown,

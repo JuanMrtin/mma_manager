@@ -13,6 +13,7 @@ import 'fight_engine.dart' show Tactic;
 import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
 import 'dibujo_2d/escena.dart' show Combate2D, SaltaElTramo;
+import 'azar.dart';
 import 'disciplinas.dart';
 import 'esquina.dart';
 import 'fighter.dart';
@@ -100,7 +101,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
 
   /// Lo que se dice en las esquinas, detrás de la línea del relato que toque.
   final List<(int, String, Color)> _charla = [];
-  final Random _rng = Random();
+  final Random _rng = nuevoAzar();
   final ScrollController _lista = ScrollController();
   GlobalKey _dibujo = GlobalKey();
 
