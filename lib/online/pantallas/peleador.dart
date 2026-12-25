@@ -81,6 +81,8 @@ class PeleadorOnline extends StatelessWidget {
           ),
         ]),
         PanelCard(etiqueta: 'Estilo', children: [
+          AjustesDeEstilo(e.estilo),
+          const SizedBox(height: 10),
           Tx(
             e.puedeCambiarEstilo ? 'Solo se puede una vez por temporada.' : 'Ya has cambiado de estilo esta temporada.',
             style: AppTheme.body(size: 13, color: AppColors.muted),

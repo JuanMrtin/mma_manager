@@ -84,6 +84,8 @@ class _GimnasioOnlineState extends State<GimnasioOnline> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 5),
               child: Row(children: [
+                Icon(kIconoDeAtributo[i], size: 22, color: AppTheme.skin.ink),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Tx(kNombreDeAtributo[i], style: AppTheme.body(size: 13)),

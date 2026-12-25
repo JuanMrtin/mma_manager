@@ -20,8 +20,8 @@ Todavía no lo usa ninguna pantalla.
   se puede cambiar una vez por temporada) y se reparten 480 puntos (48 a 80 cada uno).
 - **Temporadas** de 14 días. Siete divisiones (Amateur, Regional, Nacional, Continental, Mundial, Élite y Leyenda) con tope de total: 484, 487, 490, 493, 496, 500 y 504.
   Al cerrar la temporada el peleador se conserva.
-- **Puntos**: metas por división de 300, 400, 500, 600, 700 y 800. Ganar suma 30
-  (35 antes del límite) y perder resta 15, 18, 21, 24, 27, 30 y 30 según la división.
+- **Puntos**: metas por división de 800, 1200, 1600, 2000, 2500 y 3000. Ganar suma 30
+  (35 antes del límite) y perder resta 15, 17, 19, 20, 22, 24 y 24 según la división.
   Al llegar a la meta, **combate de ascenso**: ganar sube (empiezas con el 10 % de la
   meta nueva), perder deja en el 70 %. Dos veces por debajo de 0 se baja. En Leyenda
   no hay meta: el 10 % mejor de cada temporada se lleva una corona.

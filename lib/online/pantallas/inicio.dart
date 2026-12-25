@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/marca.dart';
 import '../../traduccion/traducir.dart';
-import '../../widgets/glow_bar.dart';
 import '../../widgets/imagenes_apps.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
@@ -170,14 +169,16 @@ class _InicioOnlineState extends State<InicioOnline> {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Tx(kNombreDeDivision[e.division - 1].toUpperCase(), style: AppTheme.display(size: 22)),
-                      const SizedBox(height: 6),
-                      GlowBar(value: e.meta == null ? 1 : e.puntos / e.meta!, color: kColorDeDivision[e.division - 1].$1, height: 12),
-                      const SizedBox(height: 5),
-                      Tx(arriba ? '${e.puntos} puntos en lo más alto' : '${e.puntos} de ${e.meta} puntos para subir',
-                          style: AppTheme.body(size: 12, color: AppColors.silver)),
+                      if (arriba)
+                        Tx('${e.puntos} puntos en lo más alto',
+                            style: AppTheme.body(size: 13, color: AppColors.silver)),
                     ]),
                   ),
                 ]),
+                if (!arriba) ...[
+                  const SizedBox(height: 10),
+                  Camino(division: e.division, puntos: e.puntos),
+                ],
                 if (e.peleaPorElAscenso) ...[
                   const SizedBox(height: 10),
                   const Center(child: CintaMarca('COMBATE DE ASCENSO', size: 15)),
@@ -208,7 +209,7 @@ class _InicioOnlineState extends State<InicioOnline> {
               _linea(Icons.psychology, 'Antes de cada asalto eliges táctica y esquina en 15 segundos.'),
               _linea(Icons.wifi_off, 'Si te vas a mitad, la máquina sigue por ti y el resultado cuenta.'),
               _linea(Icons.bolt, 'Puntos de entrenamiento: 60 si ganas, 50 si empatas y 40 si pierdes.'),
-              _linea(Icons.trending_up, 'Puntos de división: ganar suma 30 (35 antes del límite) y perder resta entre 15 y 30.'),
+              _linea(Icons.trending_up, 'Puntos de división: ganar suma 30 (35 antes del límite) y perder resta entre 15 y 24.'),
               _linea(Icons.stairs, 'Al llegar a la meta peleas por el ascenso: ganas y subes, pierdes y te quedas en el 70 %.'),
               _linea(Icons.hourglass_bottom, 'Desde la novena pelea de la semana, los puntos de entrenamiento bajan.'),
             ]),

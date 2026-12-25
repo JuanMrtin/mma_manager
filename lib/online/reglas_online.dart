@@ -17,10 +17,10 @@ const int kTopeDeAtributo = 88;
 const List<int> kTopeDeDivision = [484, 487, 490, 493, 496, 500, 504];
 
 /// Puntos para pelear por el ascenso en cada división; Leyenda no tiene meta.
-const List<int> kMetaDeDivision = [300, 400, 500, 600, 700, 800];
+const List<int> kMetaDeDivision = [800, 1200, 1600, 2000, 2500, 3000];
 
 /// Lo que resta una derrota en cada división.
-const List<int> kPuntosQuePierde = [15, 18, 21, 24, 27, 30, 30];
+const List<int> kPuntosQuePierde = [15, 17, 19, 20, 22, 24, 24];
 
 /// Lo que suma ganar, y el extra si es antes del límite.
 const int kPuntosPorGanar = 30, kPuntosExtra = 5;

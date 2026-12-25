@@ -15,9 +15,9 @@ create table divisiones (
   pierde int not null     -- puntos que resta una derrota
 );
 insert into divisiones values
-  (1,'Amateur',484,300,15),(2,'Regional',487,400,18),(3,'Nacional',490,500,21),
-  (4,'Continental',493,600,24),(5,'Mundial',496,700,27),(6,'Élite',500,800,30),
-  (7,'Leyenda',504,null,30);
+  (1,'Amateur',484,800,15),(2,'Regional',487,1200,17),(3,'Nacional',490,1600,19),
+  (4,'Continental',493,2000,20),(5,'Mundial',496,2500,22),(6,'Élite',500,3000,24),
+  (7,'Leyenda',504,null,24);
 
 -- Orden de atributos en los arrays: golpeo, lucha, sumision, def_derribo,
 -- pegada, cardio, mandibula, iq

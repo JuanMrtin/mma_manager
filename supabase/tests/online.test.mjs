@@ -68,10 +68,10 @@ const q = (await srv('select id from peleadores limit 1'))[0].id;
 const ver = async () => (await srv('select division, puntos, coronas from peleadores where id=$1',[q]))[0];
 const pon = (d, p) => srv('update peleadores set division=$2, puntos=$3, descensos=0 where id=$1',[q,d,p]);
 const tras = async res => { await srv('select aplicar_resultado($1,$2,false,1000)',[q,res]); const v = await ver(); return [v.division, v.puntos]; };
-await pon(1, 290); assert.deepEqual(await tras(1), [1, 300]);   // llegar no sube
-assert.deepEqual(await tras(0), [1, 300]);                      // el empate lo repite
-assert.deepEqual(await tras(-1), [1, 210]);
-await pon(1, 300); assert.deepEqual(await tras(1), [2, 40]);
+await pon(1, 790); assert.deepEqual(await tras(1), [1, 800]);   // llegar no sube
+assert.deepEqual(await tras(0), [1, 800]);                      // el empate lo repite
+assert.deepEqual(await tras(-1), [1, 560]);
+await pon(1, 800); assert.deepEqual(await tras(1), [2, 120]);
 await pon(7, 900); assert.deepEqual(await tras(1), [7, 930]);   // en Leyenda no hay techo
 await srv('select cerrar_temporada()');
 assert.deepEqual(await ver(), { division: 6, puntos: 0, coronas: 1 });

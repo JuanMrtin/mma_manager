@@ -233,14 +233,21 @@ class _AsaltoEnJaulaState extends State<AsaltoEnJaula> with SingleTickerProvider
   Widget build(BuildContext context) {
     final bool listo = _mov != null;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(AppSpace.md, AppSpace.sm, AppSpace.md, AppSpace.sm),
+      Container(
+        padding: const EdgeInsets.fromLTRB(AppSpace.sm, AppSpace.sm, AppSpace.sm, AppSpace.sm),
+        decoration: const BoxDecoration(
+          color: AppColors.surface,
+          border: Border(bottom: BorderSide(color: Marca.oro, width: 2)),
+        ),
         child: ValueListenableBuilder<int>(
           valueListenable: _ms,
           builder: (context, ms, _) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(child: _Marcador(widget.yo, AppTheme.skin.ink, _barrasDe(ms, 0), derecha: false)),
-            SizedBox(
+            Container(
               width: 74,
+              margin: const EdgeInsets.symmetric(horizontal: 4),
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              decoration: const ShapeDecoration(color: Marca.tinta, shape: CorteBorder(cut: 9)),
               child: Column(children: [
                 Text(relojDeCombate(min(ms, _msDeParar)), style: AppTheme.display(size: 24, color: Marca.oro)),
                 Tx('ASALTO ${widget.asalto}', style: AppTheme.label(size: 10, color: AppColors.muted)),
@@ -303,8 +310,21 @@ class _Marcador extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: derecha ? CrossAxisAlignment.end : CrossAxisAlignment.start, children: [
-      Text(nombre.toUpperCase(),
-          maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 15, color: color)),
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.2),
+          border: derecha
+              ? Border(right: BorderSide(color: color, width: 4))
+              : Border(left: BorderSide(color: color, width: 4)),
+        ),
+        child: Text(nombre.toUpperCase(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: derecha ? TextAlign.right : TextAlign.left,
+            style: AppTheme.display(size: 15, color: Colors.white)),
+      ),
       _barra('CABEZA', barras.cabeza, color),
       _barra('CUERPO', barras.cuerpo, color),
       _barra('PIERNAS', barras.piernas, color),

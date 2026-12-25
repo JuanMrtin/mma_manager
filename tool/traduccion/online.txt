@@ -394,9 +394,9 @@ ES: Tu próxima pelea es por subir. Si ganas, subes; si pierdes, te quedas en {0
 EN: Your next fight is for promotion. Win and you go up; lose and you drop to {0}.
 PT: Sua próxima luta vale o acesso. Se vencer, sobe; se perder, fica com {0}.
 
-ES: Puntos de división: ganar suma 30 (35 antes del límite) y perder resta entre 15 y 30.
-EN: Division points: a win adds 30 (35 for a finish) and a loss takes 15 to 30.
-PT: Pontos de divisão: vencer soma 30 (35 antes do limite) e perder tira de 15 a 30.
+ES: Puntos de división: ganar suma 30 (35 antes del límite) y perder resta entre 15 y 24.
+EN: Division points: a win adds 30 (35 for a finish) and a loss takes 15 to 24.
+PT: Pontos de divisão: vencer soma 30 (35 antes do limite) e perder tira de 15 a 24.
 
 ES: Al llegar a la meta peleas por el ascenso: ganas y subes, pierdes y te quedas en el 70 %.
 EN: Reach the goal and you fight for promotion: win and go up, lose and keep 70%.
@@ -441,3 +441,7 @@ PT: Coroas de Lenda
 ES: No has subido: te quedas en {0}.
 EN: Not promoted: you drop to {0}.
 PT: Você não subiu: fica com {0}.
+
+ES: Te faltan unas {0} victorias para pelear por el ascenso.
+EN: About {0} more wins to fight for promotion.
+PT: Faltam cerca de {0} vitórias para lutar pelo acesso.

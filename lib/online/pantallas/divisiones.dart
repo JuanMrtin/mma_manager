@@ -4,6 +4,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
+import '../../widgets/glow_bar.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
 import '../red.dart';
@@ -45,6 +46,10 @@ class _DivisionesOnlineState extends State<DivisionesOnline> {
                 d <= kMetaDeDivision.length
                     ? 'Tope ${kTopeDeDivision[d - 1]} · ${kMetaDeDivision[d - 1]} puntos para subir'
                     : 'Tope ${kTopeDeDivision[d - 1]}', style: AppTheme.label(size: 11, color: AppColors.muted)),
+            if (aqui && d <= kMetaDeDivision.length) ...[
+              const SizedBox(height: 6),
+              GlowBar(value: widget.estado.puntos / kMetaDeDivision[d - 1], color: color, height: 8),
+            ],
           ]),
         ),
         Icon(aqui ? Icons.person_pin : (cerrada ? Icons.lock : Icons.check_circle),

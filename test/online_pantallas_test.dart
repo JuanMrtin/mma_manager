@@ -145,7 +145,7 @@ void main() {
     await antes.crear('Ana Ruiz', EstiloOnline.striker, List.filled(8, 60));
     final SharedPreferences p = await SharedPreferences.getInstance();
 
-    for (final (division, puntos, nombre) in const [(3, 500, '8_ascenso'), (7, 930, '9_leyenda')]) {
+    for (final (division, puntos, nombre) in const [(3, 1600, '8_ascenso'), (7, 930, '9_leyenda')]) {
       final Map<String, dynamic> j = jsonDecode(p.getString('mma_online_practica')!) as Map<String, dynamic>;
       (j['yo'] as Map<String, dynamic>)
         ..['division'] = division

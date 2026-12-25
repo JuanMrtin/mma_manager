@@ -86,6 +86,8 @@ class _CrearOnlineState extends State<CrearOnline> {
             for (final e in EstiloOnline.values)
               ChipCinta(nombreDelEstilo(e), elegida: e == _estilo, onTap: () => setState(() => _estilo = e)),
           ]),
+          const SizedBox(height: 10),
+          AjustesDeEstilo(_estilo),
         ]),
         PanelCard(etiqueta: 'Atributos', trailing: Tx('Quedan $_libres', style: AppTheme.label(size: 12)), children: [
           for (int i = 0; i < _base.length; i++)
