@@ -284,10 +284,11 @@ void main() {
     await _foto(tester, '15_peleador');
     await toca(const Key('tuEstilo'));
     await tester.enterText(find.byType(TextField), 'La Loba');
+    // Se suelta el campo del apodo: mientras la lista se mueve para enseñarlo,
+    // los toques no llegan a lo de dentro.
+    FocusManager.instance.primaryFocus?.unfocus();
+    await _corre(tester, 2);
     await toca(const Key('calzon_2'));
-    // ignore: avoid_print
-    print('CALZON ${tester.getRect(find.byKey(const Key('calzon_2')))} '
-        'tocable=${find.byKey(const Key('calzon_2')).hitTestable().evaluate().length}');
     expect(find.descendant(of: find.byKey(const Key('calzon_2')), matching: find.byIcon(Icons.check)), findsOneWidget);
     await _foto(tester, '15_estilo');
     await toca(const Key('guardarEstilo'));
