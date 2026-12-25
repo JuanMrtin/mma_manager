@@ -41,8 +41,8 @@ void main() {
     expect(marcaDe(1, 199), 0);
     expect(marcaDe(1, 200), 1);
     expect(marcaDe(1, 800), kMarcas);
-    expect(costeDeLaMejora(0), 100);
-    expect([for (int i = 0; i < 24; i++) costeDeLaMejora(i)].fold(0, (s, v) => s + v), 7920);
+    expect(costeDeLaMejora(0), 400);
+    expect([for (int i = 0; i < 24; i++) costeDeLaMejora(i)].fold(0, (s, v) => s + v), 42720);
   });
 
   test('con los mismos datos sale la misma pelea', () {

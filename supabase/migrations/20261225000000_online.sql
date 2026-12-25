@@ -169,7 +169,7 @@ begin
   if p.base[p_atributo] + (select count(*) from mejoras
        where peleador = p.id and atributo = p_atributo) >= 88
   then raise exception 'tope_de_atributo'; end if;
-  coste := 100 + 20 * hechos;
+  coste := 400 + 120 * hechos;
   if p.monedas < coste then raise exception 'sin_monedas'; end if;
   update peleadores set monedas = monedas - coste where id = p.id;
   insert into mejoras values (p.id, hechos + 1, p_atributo);

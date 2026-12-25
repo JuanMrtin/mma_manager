@@ -29,7 +29,7 @@ Todavía no lo usa ninguna pantalla.
   pierde nada.
 - **Marcas**: tres en cada camino (25, 50 y 75 % de la meta; en Leyenda, cada 300 puntos).
   Cada una desbloquea una mejora y no se pierde aunque bajen los puntos.
-- **Mejoras**: la n cuesta 100 + 20(n−1) monedas; 24 en total; ningún atributo pasa de 88.
+- **Mejoras**: la n cuesta 400 + 120(n−1) monedas (42.720 las 24: jugando 3 peleas al día vas una por detrás del tope); 24 en total; ningún atributo pasa de 88.
   Victoria 60, empate 50, derrota 40; desde la novena pelea de la semana, una cuarta parte.
 - **Pagar** solo adelanta hasta el tope de la división. Las compras de la carrera no valen online.
 - **Emparejamiento**: en vivo; a los 30 s, contra la copia de un ausente. Al ausente no le cuenta

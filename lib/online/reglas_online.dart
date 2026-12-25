@@ -78,7 +78,7 @@ bool repartoValido(List<int> base) =>
     base.fold(0, (s, v) => s + v) == kPuntosDeSalida;
 
 /// Monedas que cuesta la siguiente mejora cuando ya llevas [hechas].
-int costeDeLaMejora(int hechas) => 100 + 20 * hechas;
+int costeDeLaMejora(int hechas) => 400 + 120 * hechas;
 
 /// Los atributos con los que se pelea: el reparto de salida más las mejoras
 /// que caben en la división. [mejoras] son índices de [kAtributosOnline] en el

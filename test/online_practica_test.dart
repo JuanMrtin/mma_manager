@@ -14,7 +14,7 @@ void main() {
     await s.crear('Ana Ruiz', EstiloOnline.striker, List.filled(8, 60));
 
     int peleas = 0;
-    while ((await s.estado())!.monedas < 100) {
+    while ((await s.estado())!.monedas < costeDeLaMejora(0)) {
       expect(await s.buscar(), isNull);
       ahora = ahora.add(const Duration(seconds: 3));
       final String id = (await s.buscar())!;
