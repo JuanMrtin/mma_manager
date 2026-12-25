@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 
 import 'arbitros.dart';
+import 'deportes_de_la_partida.dart';
 import 'esquina.dart';
 import 'fight_engine.dart' show Tactic;
 import 'informe.dart';
