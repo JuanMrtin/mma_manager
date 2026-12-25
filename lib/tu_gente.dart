@@ -344,7 +344,8 @@ extension LosTuyosEnLaPartida on Manager {
   /// Cómo te recuerdan al retirarte: por lo que hiciste con la gente, no solo
   /// por lo que ganaste.
   String get loQueQuedaDeTi {
-    return comoTeRecuerdan(campeon: currentFighter.titleWins > 0, carino: carinoQueDejas);
+    return comoTeRecuerdan(
+        campeon: viveDeOtroDeporte ? fichaDe(deportePrincipal!).titulos.any((t) => t.puesto1) : currentFighter.titleWins > 0, carino: carinoQueDejas);
   }
 
   /// De 0 a 100: lo que hiciste por otros y lo que les hiciste, en toda la

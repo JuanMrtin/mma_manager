@@ -346,7 +346,10 @@ class CarreraDelSalonScreen extends StatelessWidget {
           RecordGrande(
             record: c.record,
             acento: acento,
-            linea: c.victorias + c.derrotas > 0
+            etiqueta: c.deporte.isEmpty ? 'RÉCORD PROFESIONAL' : 'RÉCORD EN COMPETICIÓN',
+            linea: c.deporte.isNotEmpty
+                ? '${c.kos} antes del final, ${c.victorias == 0 ? 0 : (c.kos * 100 / c.victorias).round()} % de finalización'
+                : c.victorias + c.derrotas > 0
                 ? '${c.kos} KO/TKO, ${c.subs} sumisiones, '
                     '${c.victorias == 0 ? 0 : ((c.kos + c.subs) * 100 / c.victorias).round()} % de finalización'
                 : '',
@@ -356,7 +359,7 @@ class CarreraDelSalonScreen extends StatelessWidget {
           LegadoDeCarrera(rango: c.legacyRank, puntos: c.legacyScore, veredicto: c.veredicto, acento: acento),
           if (d != null)
             SeccionesDeCarrera(d, id: 'salon-${c.nombre}-${c.record}')
-          else
+          else if (c.deporte.isEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Tx(
@@ -439,7 +442,9 @@ class CabeceraDeCarrera extends StatelessWidget {
 class RecordGrande extends StatelessWidget {
   final String record, linea, amateur;
   final Color acento;
-  const RecordGrande({super.key, required this.record, required this.acento, this.linea = '', this.amateur = ''});
+  final String etiqueta;
+  const RecordGrande(
+      {super.key, required this.record, required this.acento, this.linea = '', this.amateur = '', this.etiqueta = 'RÉCORD PROFESIONAL'});
 
   @override
   Widget build(BuildContext context) {
@@ -447,7 +452,7 @@ class RecordGrande extends StatelessWidget {
       cut: AppCut.hero,
       padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 14),
       child: Column(children: [
-        Tx('RÉCORD PROFESIONAL', style: AppTheme.label(size: 10)),
+        Tx(etiqueta, style: AppTheme.label(size: 10)),
         const SizedBox(height: 8),
         Tx(record, style: AppTheme.stat(size: 68, color: acento)),
         if (linea.isNotEmpty) ...[

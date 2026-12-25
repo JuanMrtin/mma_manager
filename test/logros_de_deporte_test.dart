@@ -1,6 +1,9 @@
 // Cada deporte tiene sus logros, y salen de lo que has hecho en él.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/azar.dart';
+import 'package:mma_manager/career_legacy.dart';
+import 'package:mma_manager/deportes_de_la_partida.dart';
+import 'package:mma_manager/vivir_del_deporte.dart';
 import 'package:mma_manager/disciplinas.dart';
 import 'package:mma_manager/logros_de_deporte.dart';
 import 'package:mma_manager/manager.dart';
@@ -41,5 +44,20 @@ void main() {
       expect(m.unlockedAchievements.length, logros);
       expect(m.socialNewsFeed.where((x) => x.contains('El estreno')).length, noticias);
     }
+  });
+
+  test('quien se retira boxeando se despide con su récord de boxeo', () {
+    sembrarAzar(7);
+    final m = vidaEn(Deporte.boxeo, edad: 21, base: 75);
+    JuegaSolo(m, 3).anos(4);
+    final ficha = m.fichaDe(Deporte.boxeo);
+    m.retire('Se acabó.', voluntaria: true);
+    final r = m.buildCareerSummary();
+    expect(r.deporte, Deporte.boxeo);
+    expect(r.record, ficha.record);
+    expect(r.peleasTotales, ficha.total);
+    expect(r.ligaFinal, 'Boxeo');
+    expect(r.detalle, isNull);
+    expect(CareerRecord.fromJson(CareerRecord.deResumen(r).toJson()).deporte, 'boxeo');
   });
 }
