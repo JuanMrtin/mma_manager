@@ -13,7 +13,8 @@ await db.exec(`create role anon; create role authenticated; create role service_
    $$ select nullif(current_setting('app.uid', true),'')::uuid $$;
  grant usage on schema auth, public to anon, authenticated, service_role;
  grant execute on function auth.uid() to public;`);
-for (const f of ['20261225000000_online.sql', '20261225010000_online_pelea.sql']) {
+for (const f of ['20261225000000_online.sql', '20261225010000_online_pelea.sql',
+  '20261226000000_online_social.sql', '20261226010000_online_gimnasios.sql']) {
   await db.exec(readFileSync(new URL(`../migrations/${f}`, import.meta.url), 'utf8'));
 }
 const U = (n) => `00000000-0000-0000-0000-00000000000${n}`;

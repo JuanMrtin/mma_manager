@@ -1,6 +1,6 @@
 {
   "private": true,
   "type": "module",
-  "scripts": { "test": "node online.test.mjs && node pelea.test.mjs" },
+  "scripts": { "test": "node online.test.mjs && node pelea.test.mjs && node social.test.mjs" },
   "devDependencies": { "@electric-sql/pglite": "^0.6.4" }
 }

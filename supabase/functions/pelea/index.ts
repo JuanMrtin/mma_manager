@@ -22,6 +22,12 @@ const json = (cuerpo: unknown, status = 200) =>
     headers: { ...cors, 'Content-Type': 'application/json' },
   });
 
+/// Lo que se puede saber de alguien por su ficha: nunca sus números.
+function cartel(f: Record<string, unknown>) {
+  const { atributos: _, ...resto } = f;
+  return resto;
+}
+
 async function mover(id: string) {
   const { data: pelea } = await db.from('peleas').select('*').eq('id', id).maybeSingle();
   if (!pelea || pelea.estado !== 'pendiente') return;
@@ -93,8 +99,10 @@ Deno.serve(async (req) => {
     asaltoActual: p.asalto_actual,
     quedanMs: Math.max(0, Date.parse(p.plazo) - Date.now()),
     elegido: (elegido?.length ?? 0) > 0,
-    yo: { nombre: mia.nombre, estilo: mia.estilo },
-    rival: { nombre: suya.nombre, estilo: suya.estilo, ultimas: (ultimas ?? []).slice(0, 3) },
+    tipo: p.tipo,
+    revancha: lado === 'a' ? p.revancha_a : p.revancha_b,
+    yo: cartel(mia),
+    rival: { ...cartel(suya), ultimas: (ultimas ?? []).slice(0, 3) },
     relato: p.relato,
     ganador: p.ganador,
     metodo: p.metodo,
