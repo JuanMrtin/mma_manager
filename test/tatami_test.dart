@@ -23,7 +23,11 @@ void main() {
       for (final y in o) {
         if (y.criterio == Acceso.seleccion) expect(escalonDeAbajo(y), isNotNull, reason: y.nombre);
         // Las veladas sueltas (con un solo combate) no tienen mes fijo.
-        expect(y.meses.isEmpty, y.porVeladas, reason: y.nombre);
+        if (y.meses.isEmpty) {
+          expect(y.porVeladas, isTrue, reason: y.nombre);
+        } else {
+          expect(x.formato == Formato.velada, isFalse, reason: y.nombre);
+        }
       }
     }
     expect({for (final o in kOrgsDeDeporte) o.clave}, hasLength(kOrgsDeDeporte.length));
