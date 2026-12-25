@@ -10,6 +10,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/azar.dart';
+import 'package:mma_manager/esquina.dart';
+import 'package:mma_manager/fight_engine.dart';
 import 'package:mma_manager/online/dibujo/escena.dart' show AsaltoEnJaula;
 import 'package:mma_manager/online/main_online.dart';
 import 'package:mma_manager/online/pantallas/juego.dart';
@@ -285,6 +287,44 @@ void main() {
     await toca(const Key('calzon_2'));
     await _foto(tester, '15_estilo');
     await toca(const Key('guardarEstilo'));
+    // Se acaba la pelea de guerra que quedó a medias y se comparte.
+    late final String codigo;
+    await tester.runAsync(() async {
+      final String id = (await servicio.buscar())!;
+      while (!(await servicio.ver(id)).resuelta) {
+        await servicio.elegir(id, (tactica: Tactic.seekKnockout, consejo: ConsejoDeEsquina.presion));
+      }
+      codigo = await servicio.compartir(id);
+    });
+    // La repetición, por su código.
+    await toca(const Key('pestana_0'));
+    await toca(const Key('conAmigos'));
+    await tester.scrollUntilVisible(find.byKey(const Key('codigoPelea')), 300,
+        scrollable: find.byType(Scrollable).first);
+    await tester.enterText(find.byKey(const Key('codigoPelea')), codigo);
+    await tester.pump();
+    final Finder verla = find.text('VER LA PELEA').evaluate().isNotEmpty
+        ? find.text('VER LA PELEA')
+        : find.text('Ver la pelea');
+    await tester.ensureVisible(verla);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(verla);
+    await _corre(tester, 3);
+    expect(find.byType(AsaltoEnJaula), findsOneWidget);
+    for (int i = 0; i < 300 && find.byType(CircularProgressIndicator).evaluate().isNotEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    for (int i = 0; i < 12; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
+      await tester.pump(const Duration(milliseconds: 900));
+    }
+    await _foto(tester, '17_repeticion_con_tu_pantalon');
+    await tester.binding.handlePopRoute();
+    await _corre(tester, 2);
+    await atras();
+    await toca(const Key('pestana_1'));
+
     ahora = ahora.add(const Duration(days: 15));
     await toca(const Key('salon'));
     await _foto(tester, '16_salon');

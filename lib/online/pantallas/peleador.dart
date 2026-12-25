@@ -59,7 +59,9 @@ class PeleadorOnline extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(AppSpace.lg),
       children: [
-        Presentacion(nombre: e.nombre, apodo: e.apodo, titulo: e.titulo, entrada: e.entrada, calzon: e.calzon),
+        // Solo si le has dado tu toque: si no, repetiría la ficha.
+        if (e.apodo.isNotEmpty || e.entrada != 0 || e.titulo != 'novato')
+          Presentacion(nombre: e.nombre, apodo: e.apodo, titulo: e.titulo, entrada: e.entrada, calzon: e.calzon),
         FichaTarjeta(estado: e),
         const SizedBox(height: 12),
         FilaLinea(

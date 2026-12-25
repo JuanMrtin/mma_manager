@@ -19134,7 +19134,7 @@ const Map<String, String> kEsPt = {
   'Tienes una marca.': 'Você tem uma marca.',
   'Tienes una mejora por usar': 'Você tem uma melhoria para usar',
   'Tienes una mesa junto a la fotocopiadora y una tarjeta con el apellido de otro.': 'Tens uma mesa ao lado da fotocopiadora e um cartão com o apelido de outro.',
-  'Tienes una pelea a medias. Acábala antes.': 'Você tem uma luta pela metade. Termine-a antes.',
+  'Tienes una pelea a medias. Pulsa «Buscar pelea» para acabarla.': 'Você tem uma luta pela metade. Toque em “Buscar luta” para terminá-la.',
   'Tienes una pelea firmada con ellos.': 'Você tem uma luta assinada com eles.',
   'Tienes una pelea firmada: primero hay que pelearla.': 'Você tem uma luta assinada: primeiro é preciso lutá-la.',
   'Tienes una pelea por medio con ellos. Después se habla.': 'Você tem uma luta com eles no meio. Depois se conversa.',

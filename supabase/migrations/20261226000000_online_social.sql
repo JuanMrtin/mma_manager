@@ -442,3 +442,9 @@ grant execute on function personalizar(text,text,int,int), misiones(), cobrar_mi
 grant execute on all functions in schema public to service_role;
 -- El nombre del peleador pasa por la misma vara (lo llama el disparador).
 grant execute on function texto_limpio(text) to authenticated;
+
+-- Para la llamada diaria que evita que el plan gratis se pause por no usarse.
+create or replace function latido() returns timestamptz
+language sql stable security definer set search_path = public as $$ select now() $$;
+revoke all on function latido() from public;
+grant execute on function latido() to anon, authenticated;

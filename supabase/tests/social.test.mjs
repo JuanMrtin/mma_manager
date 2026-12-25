@@ -191,4 +191,7 @@ assert.equal(salon[0].gimnasios[0].nombre, 'Lobos del Sur');
 // Borrar la cuenta del líder no deja el gimnasio sin mando.
 await como(1, 'select borrar_cuenta()');
 assert.equal((await x(2, 'mi_gimnasio()')).miembros.filter((m) => m.lider).length, 1);
+await db.exec('set role anon');
+assert.ok((await db.query('select latido() x')).rows[0].x);
+await db.exec('reset role');
 console.log('SOCIAL OK');

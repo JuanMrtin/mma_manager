@@ -1,0 +1,23 @@
+# El plan gratis de Supabase pausa un proyecto tras una semana sin actividad.
+# Esta llamada diaria lo evita. GitHub solo lanza los horarios desde la rama
+# principal: no hace nada hasta que este archivo esté en main y existan los
+# secretos SUPABASE_URL y SUPABASE_ANON_KEY. Ojo: GitHub apaga los horarios de
+# un repositorio tras 60 días sin cambios (avisa por correo y se reactiva a mano).
+name: Supabase despierto
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+jobs:
+  latido:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Una consulta a la base de datos
+        env:
+          URL: ${{ secrets.SUPABASE_URL }}
+          CLAVE: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          test -n "$URL" || { echo "Sin servidor configurado todavía."; exit 0; }
+          curl -fsS -X POST "$URL/rest/v1/rpc/latido" \
+            -H "apikey: $CLAVE" -H "Authorization: Bearer $CLAVE" \
+            -H "Content-Type: application/json" -d '{}'

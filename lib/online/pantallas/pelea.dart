@@ -107,8 +107,10 @@ class _PeleaOnlineState extends State<PeleaOnline> {
   void _latido() {
     _segundos++;
     final VistaPelea? v = _v;
-    // Cada 2 s basta; buscando, cada 3 como pide el servidor.
-    if (_segundos % (_id == null ? 3 : 2) == 0) _preguntar();
+    // Buscando, cada 3 s; ya mandada la elección, cada 2. Mientras piensas no
+    // puede pasar nada que corra prisa: cada 10, y se ahorran llamadas.
+    final bool pensando = v != null && !v.resuelta && !v.elegido && _enviado != v.asaltoActual;
+    if (_segundos % (_id == null ? 3 : (pensando ? 10 : 2)) == 0) _preguntar();
     // Si se acaba el tiempo y no has confirmado, va lo que tengas marcado.
     if (v != null &&
         !v.resuelta &&

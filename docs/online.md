@@ -12,8 +12,6 @@ El modo carrera (offline) no se toca. Todo lo del online son archivos nuevos:
 | `supabase/tests/` | `npm i && npm test` (Postgres en memoria, sin cuenta de Supabase) |
 | `supabase/motor/preparar.sh` | Copia `lib/` sin las piezas de Flutter para compilar el motor en el servidor |
 
-Todavía no lo usa ninguna pantalla.
-
 ## Reglas acordadas
 
 - **Peleador**: nuevo, solo del online, un peso al principio. Se elige estilo (todos suman +5;
@@ -38,6 +36,29 @@ Todavía no lo usa ninguna pantalla.
   consejo. Sin elegir, se sigue igual. La esquina es la misma para los dos.
 - **Vista**: luchadores 2D, sin narración; vida, aire, asalto y reloj.
 
+## Con otros
+
+- **Racha**: desde la tercera victoria seguida, +5 puntos de división. El empate no la corta.
+- **Revancha**: si te toca quien te ganó la última vez y le ganas, +10.
+- **Misiones**: tres a la semana, rotando entre ocho.
+- **Retar**: con un código de 6 letras. En directo si el otro está esperando; si no, contra su
+  peleador guardado. No da ni quita nada.
+- **Repeticiones**: cada pelea se comparte con un código. No enseña los atributos de nadie.
+- **Salón**: al cerrar la temporada quedan los diez primeros y los mejores gimnasios.
+- **Estilo**: apodo, color del pantalón (se abre por división), entrada y título ganado.
+  Nada de esto cambia la pelea.
+
+## Gimnasios y guerras
+
+- Hasta 30 peleadores. El líder declara la guerra: 10, 20 o 30 contra los mismos.
+- Se empareja con otro gimnasio del mismo tamaño y fuerza parecida; a los 30 s sin nadie, un
+  gimnasio bot. Los huecos se llenan con sparrings.
+- 24 horas, dos ataques cada uno a rivales distintos, contra su copia guardada.
+- Estrellas: ganar antes del límite 3, a los puntos 2, empatar 1. Cuenta el mejor ataque sobre
+  cada rival.
+- Trofeos: +30 ganar, −15 perder, +5 empatar (la mitad contra un bot). Puntos de entrenamiento:
+  150, 100 o 60 a quien haya peleado, además de 40 o 25 por ataque.
+
 ## Medido (diciembre de 2026, 3.000 peleas por cruce)
 
 - Entre iguales, cada estilo gana de media entre el 48 % y el 51 %.
@@ -51,7 +72,7 @@ Todavía no lo usa ninguna pantalla.
 
 - `lib/online/`: reglas, pelea, guion, dibujo (copia del resumen animado de la carrera: las mejoras
   de allí no llegan solas), pantallas y `red.dart` (servidor o práctica). No lo usa el juego offline.
-- `supabase/`: dos migraciones, la función `pelea` y sus pruebas (`cd supabase/tests && npm test`).
+- `supabase/`: cuatro migraciones, la función `pelea` y sus pruebas (`cd supabase/tests && npm test`).
   `functions/pelea/motor.js` es el motor compilado: tras tocar el motor o las reglas,
   `supabase/motor/construir.sh`.
 - `.github/workflows/online.yml` analiza, prueba y deja capturas en la rama `online-capturas`.
@@ -67,6 +88,11 @@ Sin más, es la práctica contra la máquina, sin servidor.
 1. Crear un proyecto y activar «Anonymous sign-ins» en Authentication.
 2. `supabase link`, `supabase db push` y `supabase functions deploy pelea`.
 3. `flutter run -t lib/online/main_online.dart --dart-define=SUPABASE_URL=… --dart-define=SUPABASE_ANON_KEY=…`
+4. Para que el plan gratis no se pause: llevar `.github/workflows/supabase-vivo.yml` a `main` y
+   crear los secretos `SUPABASE_URL` y `SUPABASE_ANON_KEY` en GitHub.
+
+Capacidad del plan gratis: 500.000 llamadas a funciones al mes. Cada pelea gasta unas pocas
+decenas por jugador, así que da para varios miles de peleas al mes; medirlo con jugadores de verdad.
 
 ## Falta
 

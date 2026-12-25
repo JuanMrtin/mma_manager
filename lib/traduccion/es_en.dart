@@ -19134,7 +19134,7 @@ const Map<String, String> kEsEn = {
   'Tienes una marca.': 'You have one mark.',
   'Tienes una mejora por usar': 'You have an upgrade to use',
   'Tienes una mesa junto a la fotocopiadora y una tarjeta con el apellido de otro.': 'You have a desk by the photocopier and a card with someone else\'s surname.',
-  'Tienes una pelea a medias. Acábala antes.': 'You have an unfinished fight. Finish it first.',
+  'Tienes una pelea a medias. Pulsa «Buscar pelea» para acabarla.': 'You have an unfinished fight. Tap “Find a fight” to finish it.',
   'Tienes una pelea firmada con ellos.': 'You have a fight signed with them.',
   'Tienes una pelea firmada: primero hay que pelearla.': 'You have a fight signed: you have to fight it first.',
   'Tienes una pelea por medio con ellos. Después se habla.': 'You have a fight with them in between. After that, you can talk.',

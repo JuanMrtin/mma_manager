@@ -906,9 +906,9 @@ ES: Ese código no existe.
 EN: That code doesn't exist.
 PT: Esse código não existe.
 
-ES: Tienes una pelea a medias. Acábala antes.
-EN: You have an unfinished fight. Finish it first.
-PT: Você tem uma luta pela metade. Termine-a antes.
+ES: Tienes una pelea a medias. Pulsa «Buscar pelea» para acabarla.
+EN: You have an unfinished fight. Tap “Find a fight” to finish it.
+PT: Você tem uma luta pela metade. Toque em “Buscar luta” para terminá-la.
 
 ES: Todavía no has acabado esa misión.
 EN: You haven't finished that mission yet.
