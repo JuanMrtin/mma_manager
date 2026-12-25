@@ -12,44 +12,57 @@ import '../red.dart';
 import '../reglas_online.dart';
 
 const List<String> kNombreDeDivision = [
-  'Amateur', 'Regional', 'Nacional', 'Continental', 'Mundial', 'Élite', 'Leyenda',
+  'Amateur',
+  'Regional',
+  'Nacional',
+  'Continental',
+  'Mundial',
+  'Élite',
+  'Leyenda',
 ];
 
 const List<String> kNombreDeAtributo = [
-  'Golpeo', 'Lucha', 'Sumisión', 'Defensa de derribo', 'Pegada', 'Cardio', 'Mandíbula', 'Inteligencia',
+  'Golpeo',
+  'Lucha',
+  'Sumisión',
+  'Defensa de derribo',
+  'Pegada',
+  'Cardio',
+  'Mandíbula',
+  'Inteligencia',
 ];
 
 String nombreDelEstilo(EstiloOnline e) => switch (e) {
-      EstiloOnline.completo => 'Completo',
-      EstiloOnline.striker => 'Boxeador',
-      EstiloOnline.kickboxer => 'Kickboxer',
-      EstiloOnline.wrestler => 'Luchador',
-      EstiloOnline.grappler => 'Grappler',
-      EstiloOnline.bjj => 'Jiu-jitsu',
-    };
+  EstiloOnline.completo => 'Completo',
+  EstiloOnline.striker => 'Boxeador',
+  EstiloOnline.kickboxer => 'Kickboxer',
+  EstiloOnline.wrestler => 'Luchador',
+  EstiloOnline.grappler => 'Grappler',
+  EstiloOnline.bjj => 'Jiu-jitsu',
+};
 
 String nombreDeTactica(Tactic t) => switch (t) {
-      Tactic.balanced => 'Equilibrado',
-      Tactic.seekKnockout => 'Buscar el KO',
-      Tactic.takedownHeavy => 'Derribar',
-      Tactic.keepDistance => 'Mantener la distancia',
-    };
+  Tactic.balanced => 'Equilibrado',
+  Tactic.seekKnockout => 'Buscar el KO',
+  Tactic.takedownHeavy => 'Derribar',
+  Tactic.keepDistance => 'Mantener la distancia',
+};
 
 /// Lo que se le dice al jugador ante cada código de error.
 String textoDelError(Object e) => switch (e is ErrorOnline ? e.codigo : '') {
-      'sin_conexion' => 'Sin conexión. Revisa internet y vuelve a probar.',
-      'nombre_repetido' => 'Ese nombre ya está cogido.',
-      'nombre_no_valido' => 'Ese nombre no vale. Usa de 3 a 20 letras o números.',
-      'reparto_invalido' => 'El reparto de puntos no vale.',
-      'sin_monedas' => 'No te llegan los puntos de entrenamiento.',
-      'tope_de_division' => 'No tienes ninguna mejora desbloqueada ahora mismo.',
-      'tope_de_atributo' => 'Ese atributo ya está al máximo.',
-      'ya_cambiado' => 'Ya has cambiado de estilo esta temporada.',
-      'fuera_de_plazo' => 'Se ha acabado el tiempo para elegir.',
-      'pelea_acabada' => 'La pelea ya ha terminado.',
-      'sin_temporada' => 'No hay temporada abierta ahora mismo.',
-      _ => 'Algo ha fallado. Vuelve a probar.',
-    };
+  'sin_conexion' => 'Sin conexión. Revisa internet y vuelve a probar.',
+  'nombre_repetido' => 'Ese nombre ya está cogido.',
+  'nombre_no_valido' => 'Ese nombre no vale. Usa de 3 a 20 letras o números.',
+  'reparto_invalido' => 'El reparto de puntos no vale.',
+  'sin_monedas' => 'No te llegan los puntos de entrenamiento.',
+  'tope_de_division' => 'No tienes ninguna mejora desbloqueada ahora mismo.',
+  'tope_de_atributo' => 'Ese atributo ya está al máximo.',
+  'ya_cambiado' => 'Ya has cambiado de estilo esta temporada.',
+  'fuera_de_plazo' => 'Se ha acabado el tiempo para elegir.',
+  'pelea_acabada' => 'La pelea ya ha terminado.',
+  'sin_temporada' => 'No hay temporada abierta ahora mismo.',
+  _ => 'Algo ha fallado. Vuelve a probar.',
+};
 
 /// El aviso de un fallo, abajo y breve.
 void avisarError(BuildContext context, Object e) {
@@ -59,8 +72,14 @@ void avisarError(BuildContext context, Object e) {
 }
 
 /// Un diálogo de sí o no.
-Future<bool> preguntar(BuildContext context, String titulo, String detalle,
-    {required String si, String no = 'Cancelar', bool peligro = false}) async {
+Future<bool> preguntar(
+  BuildContext context,
+  String titulo,
+  String detalle, {
+  required String si,
+  String no = 'Cancelar',
+  bool peligro = false,
+}) async {
   final bool? r = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
@@ -83,14 +102,15 @@ Future<bool> preguntar(BuildContext context, String titulo, String detalle,
 /// El marco de una pantalla del online: barra con título y el contenido en una
 /// lista, con la acción principal fija abajo.
 class MarcoOnline extends StatelessWidget {
-  const MarcoOnline(
-      {super.key,
-      required this.titulo,
-      required this.hijos,
-      this.abajo,
-      this.atras = true,
-      this.noche = false,
-      this.piel});
+  const MarcoOnline({
+    super.key,
+    required this.titulo,
+    required this.hijos,
+    this.abajo,
+    this.atras = true,
+    this.noche = false,
+    this.piel,
+  });
 
   final String titulo;
   final List<Widget> hijos;

@@ -28,6 +28,7 @@ create table peleadores (
   estilo text not null default 'completo'
     check (estilo in ('completo','striker','kickboxer','wrestler','grappler','bjj')),
   estilo_cambiado_en int,            -- temporada del último cambio
+  retrato int not null default 0 check (retrato between 0 and 6),
   base int[] not null,
   monedas int not null default 0 check (monedas >= 0),
   division int not null default 1 references divisiones(id),
@@ -109,7 +110,7 @@ end $$;
 
 create function ficha(p_id uuid) returns jsonb
 language sql stable security definer set search_path = public as $$
-  select jsonb_build_object('nombre', p.nombre, 'estilo', p.estilo, 'atributos',
+  select jsonb_build_object('nombre', p.nombre, 'estilo', p.estilo, 'retrato', p.retrato, 'atributos',
     (select jsonb_agg(p.base[i] + (
        select count(*) from mejoras m
        where m.peleador = p.id and m.atributo = i and m.n <= d.tope - 483 + p.marca) order by i)
@@ -118,7 +119,8 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- ── Lo que llama el móvil ──────────────────────────────────────────
-create function crear_peleador(p_nombre text, p_estilo text, p_base int[]) returns uuid
+create function crear_peleador(p_nombre text, p_estilo text, p_base int[], p_retrato int default 0)
+returns uuid
 language plpgsql security definer set search_path = public as $$
 declare v uuid;
 begin
@@ -127,8 +129,8 @@ begin
      or (select sum(x) from unnest(p_base) x) <> 480
      or exists (select 1 from unnest(p_base) x where x < 48 or x > 80)
   then raise exception 'reparto_invalido'; end if;
-  insert into peleadores (usuario, nombre, estilo, base)
-    values (auth.uid(), btrim(p_nombre), p_estilo, p_base) returning id into v;
+  insert into peleadores (usuario, nombre, estilo, base, retrato)
+    values (auth.uid(), btrim(p_nombre), p_estilo, p_base, p_retrato) returning id into v;
   return v;
 end $$;
 
@@ -370,6 +372,6 @@ create policy mias on decisiones for select to authenticated using (
     and ((lado = 'a' and es_mio(f.a)) or (lado = 'b' and es_mio(f.b)))));
 
 revoke execute on all functions in schema public from public, anon, authenticated;
-grant execute on function crear_peleador(text,text,int[]), cambiar_estilo(text),
+grant execute on function crear_peleador(text,text,int[],int), cambiar_estilo(text),
   elegir(uuid,text,text), mejorar(int), buscar_pelea(), es_mio(uuid) to authenticated;
 grant execute on all functions in schema public to service_role;

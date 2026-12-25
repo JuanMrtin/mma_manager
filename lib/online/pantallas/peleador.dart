@@ -4,10 +4,10 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
-import '../../widgets/imagenes_apps.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/mma_fighter_card.dart';
 import '../../widgets/tx.dart';
+import '../aspecto_online.dart';
 import '../red.dart';
 import '../reglas_online.dart';
 import 'comun.dart';
@@ -24,8 +24,12 @@ class PeleadorOnline extends StatelessWidget {
   final Future<void> Function() alCambiar;
 
   Future<void> _cambiarEstilo(BuildContext context, EstiloOnline nuevo) async {
-    final bool si =
-        await preguntar(context, 'Cambiar de estilo', 'Solo se puede una vez por temporada.', si: 'Cambiar');
+    final bool si = await preguntar(
+      context,
+      'Cambiar de estilo',
+      'Solo se puede una vez por temporada.',
+      si: 'Cambiar',
+    );
     if (!si) return;
     try {
       await servicio.cambiarEstilo(nuevo);
@@ -36,8 +40,13 @@ class PeleadorOnline extends StatelessWidget {
   }
 
   Future<void> _borrar(BuildContext context) async {
-    final bool si = await preguntar(context, 'Borrar mi cuenta online',
-        'Se borran tu peleador, sus peleas y sus puntos. No se puede deshacer.', si: 'Borrar', peligro: true);
+    final bool si = await preguntar(
+      context,
+      'Borrar mi cuenta online',
+      'Se borran tu peleador, sus peleas y sus puntos. No se puede deshacer.',
+      si: 'Borrar',
+      peligro: true,
+    );
     if (!si) return;
     try {
       await servicio.borrarCuenta();
@@ -54,47 +63,60 @@ class PeleadorOnline extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(AppSpace.lg),
       children: [
-        Escenario(foto: Escena.pabellon, alto: 250, hijos: [
-          Align(alignment: const Alignment(0, -0.2), child: Figura(e.nombre, color: AppTheme.skin.ink, alto: 200)),
-          Positioned(top: 10, right: 10, child: EscudoDivision(e.division, lado: 54)),
-          Positioned(
-            left: 14,
-            right: 14,
-            bottom: 10,
-            child: FittedBox(fit: BoxFit.scaleDown, child: Text(e.nombre, style: AppTheme.display(size: 30))),
-          ),
-        ]),
-        const SizedBox(height: 12),
-        FilaRecord(victorias: e.victorias, derrotas: e.derrotas, empates: e.empates),
+        CartelPeleador(
+          retrato: retratoDe(e.nombre),
+          nombre: e.nombre,
+          estilo: e.estilo,
+          media: mediaDe(atributos),
+          division: e.division,
+          record: (e.victorias, e.derrotas, e.empates),
+          alto: 360,
+        ),
         const SizedBox(height: 12),
         if (e.coronas > 0)
-          PanelCard(etiqueta: 'Coronas de Leyenda', icono: Icons.workspace_premium, children: [
-            Text('${e.coronas}', style: AppTheme.stat(size: 30, color: AppColors.gold)),
-          ]),
-        PanelCard(etiqueta: 'Atributos', children: [
-          SizedBox(
-            height: 230,
-            child: MmaRadarChartWidget(
-              accentColor: AppColors.gold,
-              stats: {for (int i = 0; i < atributos.length; i++) _cortos[i]: atributos[i].toDouble()},
+          PanelCard(
+            etiqueta: 'Coronas de Leyenda',
+            icono: Icons.workspace_premium,
+            children: [Text('${e.coronas}', style: AppTheme.stat(size: 30, color: AppColors.gold))],
+          ),
+        PanelCard(
+          etiqueta: 'Atributos',
+          children: [
+            SizedBox(
+              height: 230,
+              child: MmaRadarChartWidget(
+                accentColor: AppColors.gold,
+                stats: {for (int i = 0; i < atributos.length; i++) _cortos[i]: atributos[i].toDouble()},
+              ),
             ),
-          ),
-        ]),
-        PanelCard(etiqueta: 'Estilo', children: [
-          AjustesDeEstilo(e.estilo),
-          const SizedBox(height: 10),
-          Tx(
-            e.puedeCambiarEstilo ? 'Solo se puede una vez por temporada.' : 'Ya has cambiado de estilo esta temporada.',
-            style: AppTheme.body(size: 13, color: AppColors.muted),
-          ),
-          const SizedBox(height: 8),
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final s in EstiloOnline.values)
-              ChipCinta(nombreDelEstilo(s),
-                  elegida: s == e.estilo,
-                  onTap: e.puedeCambiarEstilo && s != e.estilo ? () => _cambiarEstilo(context, s) : null),
-          ]),
-        ]),
+          ],
+        ),
+        PanelCard(
+          etiqueta: 'Estilo',
+          children: [
+            AjustesDeEstilo(e.estilo),
+            const SizedBox(height: 10),
+            Tx(
+              e.puedeCambiarEstilo
+                  ? 'Solo se puede una vez por temporada.'
+                  : 'Ya has cambiado de estilo esta temporada.',
+              style: AppTheme.body(size: 13, color: AppColors.muted),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final s in EstiloOnline.values)
+                  ChipCinta(
+                    nombreDelEstilo(s),
+                    elegida: s == e.estilo,
+                    onTap: e.puedeCambiarEstilo && s != e.estilo ? () => _cambiarEstilo(context, s) : null,
+                  ),
+              ],
+            ),
+          ],
+        ),
         const SizedBox(height: 16),
         GhostButton(label: 'Borrar mi cuenta online', color: AppColors.muted, onPressed: () => _borrar(context)),
       ],
