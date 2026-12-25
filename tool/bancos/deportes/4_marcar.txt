@@ -68,6 +68,20 @@ Ura-mawashi de {0}. El pie se para a un dedo de la oreja. Ippon. | Ura-mawashi b
 # un barrido con remate
 {0} barre, {1} cae y el puño llega antes de que se dé cuenta. Ippon. | {0} sweeps, {1} falls and the punch arrives before he knows it. Ippon. | {0} varre, {1} cai e o soco chega antes de ele perceber. Ippon.
 Ashi-barai de {0} y remate en el suelo. Ippon. | Ashi-barai by {0} and the finish on the floor. Ippon. | Ashi-barai de {0} e finalização no chão. Ippon.
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+Siempre entra igual. Espérale y marca primero. | He comes in the same way every time. Wait and score first. | Ele entra sempre igual. Espera e marca primeiro.
+Al salir baja la guardia. Ahí está. | He drops his guard on the way out. There it is. | Na saída ele baixa a guarda. Está ali.
 
 ## taekwondo
 # salir
@@ -156,7 +170,6 @@ Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está
 # esq.ajuste
 Siempre entra igual. Espérale y marca primero. | He comes in the same way every time. Wait and score first. | Ele entra sempre igual. Espera e marca primeiro.
 Al salir baja la guardia. Ahí está. | He drops his guard on the way out. There it is. | Na saída ele baixa a guarda. Está ali.
-
 ## sanda
 # salir
 Subir a la plataforma | Step up to the platform | Subir à plataforma

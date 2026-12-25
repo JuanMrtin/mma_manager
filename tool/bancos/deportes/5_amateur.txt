@@ -69,6 +69,20 @@ Cuenta de protección. {1} dice que está bien. {0} espera en la esquina neutral
 # un golpe del que no se levanta
 {1} se levanta a los nueve y el árbitro le mira los ojos. No sigue. Gana {0}. | {1} is up at nine and the referee looks in his eyes. No more. {0} wins. | {1} levanta no nove e o árbitro olha os olhos dele. Não segue. Vence {0}.
 Gancho corto de {0}. {1} cae de rodillas y ahí se queda. | Short hook by {0}. {1} drops to his knees and stays there. | Gancho curto de {0}. {1} cai de joelhos e ali fica.
+# esq.respira
+Respira. Por la nariz. Vuelve a lo tuyo. | Breathe. Through the nose. Get back to your game. | Respira. Pelo nariz. Volta para o seu jogo.
+Tranquilo, recupera. Ahora, con cabeza. | Easy, recover. Now use your head. | Calma, recupera. Agora, com a cabeça.
+# esq.presion
+¡Ahora! ¡No le dejes respirar! | Now! Don't let him breathe! | Agora! Não deixa ele respirar!
+¡Vas por detrás! ¡Ve a buscarlo! | You're behind! Go and get it! | Você está atrás! Vai buscar!
+¡No esperes más! ¡Todo lo que tengas! | Stop waiting! Everything you've got! | Não espera mais! Tudo o que você tem!
+# esq.cuidado
+Sin regalar nada. Que arriesgue él. | Give him nothing. Let him take the risks. | Não entrega nada. Que ele se arrisque.
+Cabeza fría. Ni un error. | Cool head. Not one mistake. | Cabeça fria. Nenhum erro.
+Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está na frente. Não complica.
+# esq.ajuste
+Baja las manos cuando sale. Ahí está. | He drops his hands on the way out. There it is. | Ele baixa as mãos na saída. Está ali.
+Tira siempre lo mismo para entrar. Cuéntalo y responde. | He opens the same way every time. Count it and answer. | Ele entra sempre com o mesmo. Conta e responde.
 
 ## muayAmateur
 # salir
@@ -158,7 +172,6 @@ Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está
 # esq.ajuste
 Baja las manos cuando sale. Ahí está. | He drops his hands on the way out. There it is. | Ele baixa as mãos na saída. Está ali.
 Tira siempre lo mismo para entrar. Cuéntalo y responde. | He opens the same way every time. Count it and answer. | Ele entra sempre com o mesmo. Conta e responde.
-
 ## fullContact
 # salir
 Salir al ring | Step into the ring | Entrar no ringue
