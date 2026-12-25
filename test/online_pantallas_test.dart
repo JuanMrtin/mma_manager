@@ -80,6 +80,11 @@ void main() {
     await _corre(tester, 2);
     await _foto(tester, '2_inicio');
 
+    for (final (i, nombre) in const [(1, 'peleador'), (4, 'divisiones'), (2, 'pelear')]) {
+      await tester.tap(find.byKey(Key('pestana_$i')));
+      await _corre(tester, 3);
+      await _foto(tester, '2_$nombre');
+    }
     await tester.tap(find.byKey(const Key('buscarPelea')));
     await _corre(tester, 1);
     await _foto(tester, '3_buscando');
@@ -118,8 +123,7 @@ void main() {
     final Finder sigue = find.text('CONTINUAR').evaluate().isNotEmpty ? find.text('CONTINUAR') : find.text('Continuar');
     await tester.tap(sigue);
     await _corre(tester, 3);
-    await tester.ensureVisible(find.byKey(const Key('irAlGimnasio')));
-    await tester.tap(find.byKey(const Key('irAlGimnasio')));
+    await tester.tap(find.byKey(const Key('pestana_3')));
     await _corre(tester, 3);
     await _foto(tester, '7_gimnasio');
     await tester.pumpWidget(const SizedBox());

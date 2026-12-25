@@ -1,4 +1,5 @@
-/// La portada del online: tu división, la temporada y a dónde ir.
+/// El online por pestañas, como el juego: Inicio, Peleador, Pelear, Gimnasio y
+/// Divisiones.
 library;
 
 import 'package:flutter/material.dart';
@@ -7,11 +8,20 @@ import '../../theme/app_theme.dart';
 import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
 import '../red.dart';
-import 'clasificacion.dart';
 import 'comun.dart';
 import 'crear.dart';
+import 'divisiones.dart';
 import 'gimnasio.dart';
-import 'pelea.dart';
+import 'peleador.dart';
+import 'pelear.dart';
+
+const List<(IconData, String)> _pestanas = [
+  (Icons.home, 'Inicio'),
+  (Icons.person, 'Peleador'),
+  (Icons.sports_mma, 'Pelear'),
+  (Icons.fitness_center, 'Gimnasio'),
+  (Icons.leaderboard, 'Divisiones'),
+];
 
 class InicioOnline extends StatefulWidget {
   const InicioOnline({super.key, required this.servicio});
@@ -26,6 +36,7 @@ class _InicioOnlineState extends State<InicioOnline> {
   EstadoOnline? _e;
   bool _cargando = true;
   Object? _fallo;
+  int _pestana = 0;
 
   @override
   void initState() {
@@ -40,28 +51,15 @@ class _InicioOnlineState extends State<InicioOnline> {
     });
     try {
       _e = await widget.servicio.estado();
+      // Sin peleador (recién borrado), se vuelve a la primera pestaña.
+      if (_e == null) _pestana = 0;
     } catch (e) {
       _fallo = e;
     }
     if (mounted) setState(() => _cargando = false);
   }
 
-  Future<void> _ir(Widget pantalla) async {
-    await Navigator.push<void>(context, MaterialPageRoute<void>(builder: (_) => pantalla));
-    if (mounted) await _cargar();
-  }
-
-  Future<void> _borrar() async {
-    final bool si = await preguntar(context, 'Borrar mi cuenta online',
-        'Se borran tu peleador, sus peleas y sus puntos. No se puede deshacer.', si: 'Borrar', peligro: true);
-    if (!si) return;
-    try {
-      await widget.servicio.borrarCuenta();
-      await _cargar();
-    } catch (e) {
-      if (mounted) avisarError(context, e);
-    }
-  }
+  void _ir(int i) => setState(() => _pestana = i);
 
   @override
   Widget build(BuildContext context) {
@@ -78,16 +76,51 @@ class _InicioOnlineState extends State<InicioOnline> {
     }
     if (e == null) return CrearOnline(servicio: widget.servicio, alCrear: _cargar);
 
-    final int dias = e.acabaEn.inDays;
-    return MarcoOnline(
-      titulo: widget.servicio.practica ? 'Online · práctica' : 'Online',
-      abajo: CtaButton(
-        key: const Key('buscarPelea'),
-        label: 'Buscar pelea',
-        icon: Icons.sports_mma,
-        onPressed: () => _ir(PeleaOnline(servicio: widget.servicio, antes: e)),
+    final ServicioOnline s = widget.servicio;
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      appBar: AppBar(
+        title: Tx(
+          _pestana == 0 ? (s.practica ? 'Online · práctica' : 'Online') : _pestanas[_pestana].$2,
+          style: AppTheme.display(size: 20),
+        ),
       ),
-      hijos: [
+      // Solo se construye la pestaña abierta: la ficha y su dibujo no gastan
+      // nada mientras no se miran.
+      body: switch (_pestana) {
+        0 => _portada(e),
+        1 => PeleadorOnline(servicio: s, estado: e, alCambiar: _cargar),
+        2 => PelearOnline(servicio: s, estado: e, alCambiar: _cargar),
+        3 => GimnasioOnline(servicio: s, estado: e, alCambiar: _cargar),
+        _ => DivisionesOnline(servicio: s, estado: e),
+      },
+      bottomNavigationBar: SafeArea(
+        child: SizedBox(
+          height: 58,
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            for (int i = 0; i < _pestanas.length; i++)
+              Expanded(
+                child: CeldaNav(
+                  key: Key('pestana_$i'),
+                  icono: _pestanas[i].$1,
+                  texto: _pestanas[i].$2,
+                  activa: i == _pestana,
+                  // Aviso de que hay puntos por gastar.
+                  punto: i == 3 && e.huecos > 0 && e.monedas >= e.coste,
+                  onTap: () => _ir(i),
+                ),
+              ),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _portada(EstadoOnline e) {
+    final int dias = e.acabaEn.inDays;
+    return ListView(
+      padding: const EdgeInsets.all(AppSpace.lg),
+      children: [
         // El nombre lo escribe el jugador: no se traduce.
         Text(e.nombre, style: AppTheme.display(size: 30)),
         Tx(nombreDelEstilo(e.estilo), style: AppTheme.body(size: 14, color: AppColors.muted)),
@@ -100,25 +133,20 @@ class _InicioOnlineState extends State<InicioOnline> {
             LinearProgressIndicator(value: e.puntos / 100, minHeight: 10, color: AppColors.gold),
             const SizedBox(height: 6),
             Tx('${e.puntos} de 100 puntos para subir', style: AppTheme.body(size: 13)),
-            const SizedBox(height: 6),
-            Tx('${e.victorias} victorias · ${e.derrotas} derrotas · ${e.empates} empates',
-                style: AppTheme.body(size: 13, color: AppColors.muted)),
           ],
         ),
         FilaLinea(
-          key: const Key('irAlGimnasio'),
+          titulo: 'Buscar pelea',
+          detalle: '${e.victorias} victorias · ${e.derrotas} derrotas · ${e.empates} empates',
+          icono: Icons.sports_mma,
+          onTap: () => _ir(2),
+        ),
+        FilaLinea(
           titulo: 'Gimnasio',
           detalle: '${e.monedas} puntos de entrenamiento',
           icono: Icons.fitness_center,
-          onTap: () => _ir(GimnasioOnline(servicio: widget.servicio, estado: e)),
+          onTap: () => _ir(3),
         ),
-        FilaLinea(
-          titulo: 'Clasificación',
-          icono: Icons.leaderboard,
-          onTap: () => _ir(ClasificacionOnline(servicio: widget.servicio, division: e.division)),
-        ),
-        const SizedBox(height: 30),
-        GhostButton(label: 'Borrar mi cuenta online', color: AppColors.muted, onPressed: _borrar),
       ],
     );
   }

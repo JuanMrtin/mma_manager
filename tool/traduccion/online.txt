@@ -305,3 +305,43 @@ PT: {0} pontos de treino
 ES: Clasificación
 EN: Standings
 PT: Classificação
+
+ES: La pelea
+EN: The fight
+PT: A luta
+
+ES: Tres asaltos de un minuto.
+EN: Three one-minute rounds.
+PT: Três rounds de um minuto.
+
+ES: Antes de cada asalto eliges táctica y esquina en 15 segundos.
+EN: Before each round you pick tactic and corner advice in 15 seconds.
+PT: Antes de cada round você escolhe tática e córner em 15 segundos.
+
+ES: Si te vas a mitad, la máquina sigue por ti y el resultado cuenta.
+EN: If you leave halfway, the computer takes over and the result counts.
+PT: Se você sair no meio, a máquina continua por você e o resultado conta.
+
+ES: Puntos de entrenamiento: 60 si ganas, 50 si empatas y 40 si pierdes.
+EN: Training points: 60 for a win, 50 for a draw and 40 for a loss.
+PT: Pontos de treino: 60 se vencer, 50 se empatar e 40 se perder.
+
+ES: Puntos de división: ganar suma 20 y perder resta 16.
+EN: Division points: a win adds 20 and a loss takes 16.
+PT: Pontos de divisão: vencer soma 20 e perder tira 16.
+
+ES: Desde la novena pelea de la semana, los puntos de entrenamiento bajan.
+EN: From the ninth fight of the week, training points are reduced.
+PT: A partir da nona luta da semana, os pontos de treino diminuem.
+
+ES: Divisiones
+EN: Divisions
+PT: Divisões
+
+ES: Tope {0}
+EN: Cap {0}
+PT: Limite {0}
+
+ES: Al acabar la temporada bajas una división.
+EN: When the season ends you drop one division.
+PT: Ao fim da temporada você cai uma divisão.
