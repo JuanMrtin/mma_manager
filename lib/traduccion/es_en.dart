@@ -292,6 +292,7 @@ const Map<String, String> kEsEn = {
   'A los {0} años y campeón{1}. Casi nadie se va así: a los demás los retira una derrota. Tú dejas los guantes en el centro de la jaula, con el cinturón al lado, y te vas sin mirar atrás.': 'At {0} and champion{1}. Almost nobody goes out like this: everyone else is retired by a loss. You leave your gloves in the centre of the cage, with the belt beside them, and walk away without looking back.',
   'A los {0} años ya no entrenas a nadie: toca colgar la pizarra.': 'At {0} you no longer coach anyone: time to hang up the whiteboard.',
   'A los {0} años, con {1}-{2}-{3}.': 'At {0}, at {1}-{2}-{3}.',
+  'A los {0} años, con {1}.': 'At {0}, with {1}.',
   'A medianoche te manda una foto del primer billete. Enmarcado.': 'At midnight you get a photo of the first banknote. Framed.',
   'A medias': 'Shared',
   'A menos de dos semanas de la pelea, el campamento es sagrado.': 'Less than two weeks out from the fight, camp is sacred.',

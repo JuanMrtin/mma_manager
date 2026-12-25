@@ -292,6 +292,7 @@ const Map<String, String> kEsPt = {
   'A los {0} años y campeón{1}. Casi nadie se va así: a los demás los retira una derrota. Tú dejas los guantes en el centro de la jaula, con el cinturón al lado, y te vas sin mirar atrás.': 'Aos {0} anos e campeão{1}. Quase ninguém sai assim: os outros são aposentados por uma derrota. Você deixa as luvas no centro do octógono, com o cinturão ao lado, e vai embora sem olhar para trás.',
   'A los {0} años ya no entrenas a nadie: toca colgar la pizarra.': 'Aos {0} anos você já não treina ninguém: hora de pendurar a prancheta.',
   'A los {0} años, con {1}-{2}-{3}.': 'Aos {0} anos, com {1}-{2}-{3}.',
+  'A los {0} años, con {1}.': 'Aos {0} anos, com {1}.',
   'A medianoche te manda una foto del primer billete. Enmarcado.': 'À meia-noite te manda uma foto da primeira nota. Emoldurada.',
   'A medias': 'A meias',
   'A menos de dos semanas de la pelea, el campamento es sagrado.': 'A menos de duas semanas da luta, o camp é sagrado.',

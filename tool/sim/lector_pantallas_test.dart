@@ -9,6 +9,7 @@ import 'package:mma_manager/app_prefs.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/disciplinas.dart';
 import 'package:mma_manager/home_screen.dart';
+import 'package:mma_manager/retirement_screen.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/voz_de_deporte.dart';
 import 'package:mma_manager/widgets/kit.dart';
@@ -99,6 +100,16 @@ void main() {
         await espera(8);
       }
       vistas['APPS ${d.name}: $hechas'] = '';
+      // Y la despedida.
+      m.retire('Se acabó.', voluntaria: true);
+      await t.pumpWidget(MaterialApp(theme: AppTheme.theme, home: RetirementScreen(resumen: m.buildCareerSummary(), manager: m)));
+      await espera(10);
+      for (int v = 0; v < 8; v++) {
+        if (v >= find.byType(SeccionPlegable).evaluate().length) break;
+        await t.tap(find.byType(SeccionPlegable).at(v), warnIfMissed: false);
+        await espera(6);
+      }
+      lee('retirada');
     });
   }
 }

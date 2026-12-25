@@ -20,6 +20,7 @@ import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
 import 'disciplinas.dart';
 import 'familias.dart';
+import 'deberes.dart';
 import 'fighter.dart';
 import 'manager.dart';
 import 'medios.dart';
@@ -180,6 +181,11 @@ extension VivirDelDeporte on Manager {
     // Lo marcado para entrenar que aquí no se hace, se desmarca.
     selectedTrainSkills.removeWhere((k) => !seEntrena(k));
     campTrainSkills.removeWhere((k) => !seEntrena(k));
+    // Ni los deberes que dejó la última pelea de otra cosa.
+    if (deberes case final x? when !x.claves.every(seEntrena)) {
+      final List<String> c = [for (final k in x.claves) if (seEntrena(k)) k];
+      deberes = c.isEmpty ? null : Deberes(foco: x.foco, motivo: x.motivo, claves: c, quedan: x.quedan, sesiones: x.sesiones);
+    }
     // Otro deporte, otras metas: las de antes ni se cobran ni pesan.
     objetivos = [];
     if (d != null) {

@@ -13,3 +13,7 @@ PT: O TEU PALMARÉS
 ES: Es duro. No todo el mundo llega.
 EN: It's tough. Not everyone makes it.
 PT: É duro. Nem todos chegam lá.
+
+ES: A los {0} años, con {1}.
+EN: At {0}, with {1}.
+PT: Aos {0} anos, com {1}.
