@@ -37,6 +37,15 @@ class EstadoOnline {
   List<int> get mejoras => [for (final v in j['mejoras'] as List) (v as num).toInt() - 1];
   int get monedas => (j['monedas'] as num).toInt();
   int get division => (j['division'] as num).toInt();
+
+  /// Temporadas acabadas en el 10 % mejor de Leyenda.
+  int get coronas => (j['coronas'] as num?)?.toInt() ?? 0;
+
+  /// La siguiente pelea es por subir de división.
+  bool get peleaPorElAscenso => meta != null && puntos >= meta!;
+
+  /// Los puntos para pelear por el ascenso; en Leyenda, ninguno.
+  int? get meta => division <= kMetaDeDivision.length ? kMetaDeDivision[division - 1] : null;
   int get puntos => (j['puntos'] as num).toInt();
   int get victorias => (j['victorias'] as num).toInt();
   int get derrotas => (j['derrotas'] as num).toInt();
@@ -274,9 +283,11 @@ class ServicioPractica implements ServicioOnline {
     if (y == null) return null;
     DateTime acaba = DateTime.parse(y['acaba'] as String);
     if (!_ahora().isBefore(acaba)) {
-      y['division'] = max(1, (y['division'] as int) - 1);
-      y['puntos'] = 0;
-      y['descensos'] = 0;
+      if ((y['division'] as int) >= kBajaDesde) {
+        y['division'] = (y['division'] as int) - 1;
+        y['puntos'] = 0;
+        y['descensos'] = 0;
+      }
       y['puedeCambiarEstilo'] = true;
       acaba = _ahora().add(const Duration(days: 14));
       y['acaba'] = acaba.toIso8601String();
@@ -429,24 +440,33 @@ class ServicioPractica implements ServicioOnline {
     int premio = res == 1 ? 60 : (res == 0 ? 50 : 40);
     if ((y['peleasDeLaSemana'] as int) > 8) premio ~/= 4;
     y['monedas'] = (y['monedas'] as int) + premio;
-    int puntos = (y['puntos'] as int) +
-        (res == 1 ? 20 + (metodo != 'DEC' ? 4 : 0) : (res == -1 ? -16 : 0));
+    int puntos = y['puntos'] as int;
     int division = y['division'] as int, descensos = y['descensos'] as int;
-    if (puntos >= 100) {
-      if (division < kTopeDeDivision.length) {
+    final int? meta = division <= kMetaDeDivision.length ? kMetaDeDivision[division - 1] : null;
+    if (meta != null && puntos >= meta) {
+      // Combate de ascenso.
+      if (res == 1) {
         division++;
-        puntos = 20;
+        puntos = puntosAlSubir(division);
         descensos = 0;
-      } else {
-        puntos = 100;
+      } else if (res == -1) {
+        puntos = meta * 7 ~/ 10;
       }
-    } else if (puntos < 0) {
-      puntos = 0;
-      descensos++;
-      if (descensos >= 2 && division > 1) {
-        division--;
-        puntos = 60;
-        descensos = 0;
+    } else {
+      puntos += res == 1
+          ? kPuntosPorGanar + (metodo != 'DEC' ? kPuntosExtra : 0)
+          : (res == -1 ? -kPuntosQuePierde[division - 1] : 0);
+      if (res == 1) descensos = 0;
+      if (meta != null && puntos >= meta) {
+        puntos = meta;
+      } else if (puntos < 0) {
+        puntos = 0;
+        descensos++;
+        if (descensos >= 2 && division > 1) {
+          division--;
+          puntos = kMetaDeDivision[division - 1] * 6 ~/ 10;
+          descensos = 0;
+        }
       }
     }
     y['puntos'] = puntos;

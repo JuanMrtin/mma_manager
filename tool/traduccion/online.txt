@@ -385,3 +385,59 @@ PT: Próxima: {0}, com limite de {1}
 ES: Asaltos, puntos y temporada
 EN: Rounds, points and season
 PT: Rounds, pontos e temporada
+
+ES: {0} de {1} puntos para subir
+EN: {0} of {1} points to move up
+PT: {0} de {1} pontos para subir
+
+ES: Tu próxima pelea es por subir. Si ganas, subes; si pierdes, te quedas en {0}.
+EN: Your next fight is for promotion. Win and you go up; lose and you drop to {0}.
+PT: Sua próxima luta vale o acesso. Se vencer, sobe; se perder, fica com {0}.
+
+ES: Puntos de división: ganar suma 30 (35 antes del límite) y perder resta entre 15 y 30.
+EN: Division points: a win adds 30 (35 for a finish) and a loss takes 15 to 30.
+PT: Pontos de divisão: vencer soma 30 (35 antes do limite) e perder tira de 15 a 30.
+
+ES: Al llegar a la meta peleas por el ascenso: ganas y subes, pierdes y te quedas en el 70 %.
+EN: Reach the goal and you fight for promotion: win and go up, lose and keep 70%.
+PT: Ao chegar à meta você luta pelo acesso: vence e sobe, perde e fica com 70%.
+
+ES: Al acabar la temporada solo se baja desde Mundial hacia arriba.
+EN: When the season ends, only World and above drop a division.
+PT: No fim da temporada, só quem está no Mundial ou acima desce.
+
+ES: Tope {0} · {1} puntos para subir
+EN: Cap {0} · {1} points to move up
+PT: Limite {0} · {1} pontos para subir
+
+ES: COMBATE DE ASCENSO
+EN: PROMOTION FIGHT
+PT: LUTA DE ACESSO
+
+ES: Combate de ascenso
+EN: Promotion fight
+PT: Luta de acesso
+
+ES: Tu próxima pelea es por subir. Si ganas, subes; si pierdes, te quedas en 70.
+EN: Your next fight is for promotion. Win and you go up; lose and you drop to 70.
+PT: Sua próxima luta vale o acesso. Se vencer, sobe; se perder, fica com 70.
+
+ES: Pelear por el ascenso
+EN: Fight for promotion
+PT: Lutar pelo acesso
+
+ES: Con 100 puntos peleas por el ascenso: ganas y subes, pierdes y te quedas en 70.
+EN: At 100 points you fight for promotion: win and go up, lose and drop to 70.
+PT: Com 100 pontos você luta pelo acesso: vence e sobe, perde e fica com 70.
+
+ES: En Leyenda, el 10 % mejor de cada temporada se lleva una corona.
+EN: In Legend, the top 10% of each season get a crown.
+PT: Em Lenda, os 10% melhores de cada temporada ganham uma coroa.
+
+ES: Coronas de Leyenda
+EN: Legend crowns
+PT: Coroas de Lenda
+
+ES: No has subido: te quedas en {0}.
+EN: Not promoted: you drop to {0}.
+PT: Você não subiu: fica com {0}.

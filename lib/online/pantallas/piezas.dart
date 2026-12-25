@@ -8,7 +8,6 @@ import '../../theme/app_theme.dart';
 import '../../theme/marca.dart';
 import '../../widgets/foto_fundida.dart';
 import '../../widgets/imagenes_apps.dart';
-import '../../widgets/kit.dart';
 import '../../widgets/tx.dart';
 import '../aspecto_online.dart';
 import '../dibujo/escena.dart' show FiguraDeLuchador;

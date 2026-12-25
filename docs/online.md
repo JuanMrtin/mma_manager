@@ -19,9 +19,14 @@ Todavía no lo usa ninguna pantalla.
 - **Peleador**: nuevo, solo del online, un peso al principio. Se elige estilo (todos suman +5;
   se puede cambiar una vez por temporada) y se reparten 480 puntos (48 a 80 cada uno).
 - **Temporadas** de 14 días. Siete divisiones (Amateur, Regional, Nacional, Continental, Mundial, Élite y Leyenda) con tope de total: 484, 487, 490, 493, 496, 500 y 504.
-  Al cerrar la temporada se baja una división y el peleador se conserva.
-- **Puntos** (0 a 100): +20 ganar, +4 si es antes del límite, −16 perder. Con 100 se sube;
-  dos veces bajo cero, se baja.
+  Al cerrar la temporada el peleador se conserva.
+- **Puntos**: metas por división de 300, 400, 500, 600, 700 y 800. Ganar suma 30
+  (35 antes del límite) y perder resta 15, 18, 21, 24, 27, 30 y 30 según la división.
+  Al llegar a la meta, **combate de ascenso**: ganar sube (empiezas con el 10 % de la
+  meta nueva), perder deja en el 70 %. Dos veces por debajo de 0 se baja. En Leyenda
+  no hay meta: el 10 % mejor de cada temporada se lleva una corona.
+- **Fin de temporada**: de Mundial hacia arriba se baja una división; por debajo no se
+  pierde nada.
 - **Mejoras**: la n cuesta 100 + 20(n−1) monedas; 24 en total; ningún atributo pasa de 88.
   Victoria 60, empate 50, derrota 40; desde la novena pelea de la semana, una cuarta parte.
 - **Pagar** solo adelanta hasta el tope de la división. Las compras de la carrera no valen online.

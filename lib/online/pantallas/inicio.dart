@@ -171,13 +171,20 @@ class _InicioOnlineState extends State<InicioOnline> {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Tx(kNombreDeDivision[e.division - 1].toUpperCase(), style: AppTheme.display(size: 22)),
                       const SizedBox(height: 6),
-                      GlowBar(value: e.puntos / 100, color: kColorDeDivision[e.division - 1].$1, height: 12),
+                      GlowBar(value: e.meta == null ? 1 : e.puntos / e.meta!, color: kColorDeDivision[e.division - 1].$1, height: 12),
                       const SizedBox(height: 5),
-                      Tx(arriba ? '${e.puntos} puntos en lo más alto' : '${e.puntos} de 100 puntos para subir',
+                      Tx(arriba ? '${e.puntos} puntos en lo más alto' : '${e.puntos} de ${e.meta} puntos para subir',
                           style: AppTheme.body(size: 12, color: AppColors.silver)),
                     ]),
                   ),
                 ]),
+                if (e.peleaPorElAscenso) ...[
+                  const SizedBox(height: 10),
+                  const Center(child: CintaMarca('COMBATE DE ASCENSO', size: 15)),
+                  const SizedBox(height: 8),
+                  Tx('Tu próxima pelea es por subir. Si ganas, subes; si pierdes, te quedas en ${e.meta! * 7 ~/ 10}.',
+                      textAlign: TextAlign.center, style: AppTheme.body(size: 13)),
+                ],
                 if (!arriba) ...[
                   const SizedBox(height: 10),
                   Row(children: [
@@ -196,11 +203,13 @@ class _InicioOnlineState extends State<InicioOnline> {
             const SizedBox(height: 12),
             SeccionPlegable(id: 'online_reglas', titulo: 'Cómo funciona', icono: Icons.help_outline,
                 resumen: 'Asaltos, puntos y temporada', children: [
+              _linea(Icons.event_repeat, 'Al acabar la temporada solo se baja desde Mundial hacia arriba.'),
               _linea(Icons.timer, 'Tres asaltos de un minuto.'),
               _linea(Icons.psychology, 'Antes de cada asalto eliges táctica y esquina en 15 segundos.'),
               _linea(Icons.wifi_off, 'Si te vas a mitad, la máquina sigue por ti y el resultado cuenta.'),
               _linea(Icons.bolt, 'Puntos de entrenamiento: 60 si ganas, 50 si empatas y 40 si pierdes.'),
-              _linea(Icons.trending_up, 'Puntos de división: ganar suma 20 y perder resta 16.'),
+              _linea(Icons.trending_up, 'Puntos de división: ganar suma 30 (35 antes del límite) y perder resta entre 15 y 30.'),
+              _linea(Icons.stairs, 'Al llegar a la meta peleas por el ascenso: ganas y subes, pierdes y te quedas en el 70 %.'),
               _linea(Icons.hourglass_bottom, 'Desde la novena pelea de la semana, los puntos de entrenamiento bajan.'),
             ]),
           ],
@@ -210,7 +219,7 @@ class _InicioOnlineState extends State<InicioOnline> {
         padding: const EdgeInsets.fromLTRB(AppSpace.lg, 8, AppSpace.lg, AppSpace.md),
         child: CtaButton(
           key: const Key('buscarPelea'),
-          label: 'Buscar pelea',
+          label: e.peleaPorElAscenso ? 'Pelear por el ascenso' : 'Buscar pelea',
           icon: Icons.sports_mma,
           onPressed: () => _buscar(e),
         ),

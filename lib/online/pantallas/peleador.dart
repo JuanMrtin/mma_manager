@@ -67,6 +67,10 @@ class PeleadorOnline extends StatelessWidget {
         const SizedBox(height: 12),
         FilaRecord(victorias: e.victorias, derrotas: e.derrotas, empates: e.empates),
         const SizedBox(height: 12),
+        if (e.coronas > 0)
+          PanelCard(etiqueta: 'Coronas de Leyenda', icono: Icons.workspace_premium, children: [
+            Text('${e.coronas}', style: AppTheme.stat(size: 30, color: AppColors.gold)),
+          ]),
         PanelCard(etiqueta: 'Atributos', children: [
           SizedBox(
             height: 230,

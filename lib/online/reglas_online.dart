@@ -16,6 +16,22 @@ const int kTopeDeAtributo = 88;
 /// El total de atributos que se puede tener en cada división (1 a 7).
 const List<int> kTopeDeDivision = [484, 487, 490, 493, 496, 500, 504];
 
+/// Puntos para pelear por el ascenso en cada división; Leyenda no tiene meta.
+const List<int> kMetaDeDivision = [300, 400, 500, 600, 700, 800];
+
+/// Lo que resta una derrota en cada división.
+const List<int> kPuntosQuePierde = [15, 18, 21, 24, 27, 30, 30];
+
+/// Lo que suma ganar, y el extra si es antes del límite.
+const int kPuntosPorGanar = 30, kPuntosExtra = 5;
+
+/// Desde esta división, al acabar la temporada se baja una.
+const int kBajaDesde = 5;
+
+/// Con cuántos puntos se llega a [division] al subir.
+int puntosAlSubir(int division) =>
+    division <= kMetaDeDivision.length ? kMetaDeDivision[division - 1] ~/ 10 : 50;
+
 /// Los estilos del online. Todos suman lo mismo (+5): cambia dónde eres bueno,
 /// no cuánto. Medido con el motor: entre iguales, cada uno gana entre el 48 %
 /// y el 51 % contra los demás. Los nombres son los que guarda la base de datos.

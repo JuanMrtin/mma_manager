@@ -41,7 +41,10 @@ class _DivisionesOnlineState extends State<DivisionesOnline> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Tx(kNombreDeDivision[d - 1].toUpperCase(),
                 style: AppTheme.display(size: aqui ? 19 : 16, color: cerrada ? AppColors.muted : Colors.white)),
-            Tx('Tope ${kTopeDeDivision[d - 1]}', style: AppTheme.label(size: 11, color: AppColors.muted)),
+            Tx(
+                d <= kMetaDeDivision.length
+                    ? 'Tope ${kTopeDeDivision[d - 1]} · ${kMetaDeDivision[d - 1]} puntos para subir'
+                    : 'Tope ${kTopeDeDivision[d - 1]}', style: AppTheme.label(size: 11, color: AppColors.muted)),
           ]),
         ),
         Icon(aqui ? Icons.person_pin : (cerrada ? Icons.lock : Icons.check_circle),
@@ -59,7 +62,11 @@ class _DivisionesOnlineState extends State<DivisionesOnline> {
         PanelCard(etiqueta: 'Divisiones', icono: Icons.stairs, children: [
           for (int d = kNombreDeDivision.length; d >= 1; d--) _peldano(d, mia),
           const SizedBox(height: 4),
-          Tx('Al acabar la temporada bajas una división.',
+          Tx('Al llegar a la meta peleas por el ascenso: ganas y subes, pierdes y te quedas en el 70 %.',
+              style: AppTheme.body(size: 13)),
+          Tx('En Leyenda, el 10 % mejor de cada temporada se lleva una corona.',
+              style: AppTheme.body(size: 13)),
+          Tx('Al acabar la temporada solo se baja desde Mundial hacia arriba.',
               style: AppTheme.body(size: 13, color: AppColors.muted)),
         ]),
         PanelCard(etiqueta: 'Clasificación', icono: Icons.leaderboard, children: [

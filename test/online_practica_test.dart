@@ -43,10 +43,11 @@ void main() {
     ahora = ahora.add(const Duration(seconds: 16));
     expect((await s.ver(id)).asaltosCalculados, greaterThanOrEqualTo(1));
 
-    // La temporada vence: una división menos (nunca bajo la primera).
+    // La temporada vence: abajo no se pierde nada.
+    final EstadoOnline antesDeCerrar = (await s.estado())!;
     ahora = ahora.add(const Duration(days: 15));
     e = (await s.estado())!;
-    expect(e.puntos, 0);
-    expect(e.division, greaterThanOrEqualTo(1));
+    expect(e.division, antesDeCerrar.division);
+    expect(e.puntos, antesDeCerrar.puntos);
   });
 }

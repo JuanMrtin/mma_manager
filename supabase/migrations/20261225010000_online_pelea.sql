@@ -50,7 +50,7 @@ language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
     'id', p.id, 'nombre', p.nombre, 'estilo', p.estilo, 'base', p.base,
     'mejoras', coalesce((select jsonb_agg(atributo order by n) from mejoras where peleador = p.id), '[]'),
-    'monedas', p.monedas, 'division', p.division, 'puntos', p.puntos, 'rating', p.rating,
+    'monedas', p.monedas, 'division', p.division, 'coronas', p.coronas, 'puntos', p.puntos, 'rating', p.rating,
     'victorias', p.victorias, 'derrotas', p.derrotas, 'empates', p.empates,
     'puedeCambiarEstilo', p.estilo_cambiado_en is distinct from t.id,
     'acabaEnSegundos', greatest(0, extract(epoch from t.acaba - now()))::int)

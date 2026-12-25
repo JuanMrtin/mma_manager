@@ -10,11 +10,14 @@ create table temporadas (
 create unique index una_temporada_activa on temporadas (activa) where activa;
 
 create table divisiones (
-  id int primary key, nombre text not null, tope int not null
+  id int primary key, nombre text not null, tope int not null,
+  meta int,               -- puntos para pelear por el ascenso (Leyenda no tiene)
+  pierde int not null     -- puntos que resta una derrota
 );
 insert into divisiones values
-  (1,'Amateur',484),(2,'Regional',487),(3,'Nacional',490),(4,'Continental',493),(5,'Mundial',496),
-  (6,'Élite',500),(7,'Leyenda',504);
+  (1,'Amateur',484,300,15),(2,'Regional',487,400,18),(3,'Nacional',490,500,21),
+  (4,'Continental',493,600,24),(5,'Mundial',496,700,27),(6,'Élite',500,800,30),
+  (7,'Leyenda',504,null,30);
 
 -- Orden de atributos en los arrays: golpeo, lucha, sumision, def_derribo,
 -- pegada, cardio, mandibula, iq
@@ -28,6 +31,7 @@ create table peleadores (
   base int[] not null,
   monedas int not null default 0 check (monedas >= 0),
   division int not null default 1 references divisiones(id),
+  coronas int not null default 0,
   puntos int not null default 0,
   descensos int not null default 0,
   rating int not null default 1000,
@@ -228,7 +232,7 @@ end $$;
 -- ── Solo el servidor (service_role) ────────────────────────────────
 create function aplicar_resultado(p uuid, res int, extra boolean, rival_rating int)
 returns void language plpgsql security definer set search_path = public as $$
-declare q peleadores; esperado numeric; premio int; hoy int;
+declare q peleadores; d divisiones; esperado numeric; premio int; hoy int;
 begin
   select * into q from peleadores where id = p for update;
   if q.id is null then return; end if;
@@ -239,15 +243,26 @@ begin
   premio := case res when 1 then 60 when 0 then 40 else 50 end;
   if hoy > 8 then premio := premio / 4; end if;
   q.rating := q.rating + round(32 * ((res + 1) / 2.0 - esperado));
-  q.puntos := q.puntos + case res when 1 then 20 + case when extra then 4 else 0 end
-                                  when -1 then -16 else 0 end;
-  if q.puntos >= 100 then
-    if q.division < 7 then q.division := q.division + 1; q.puntos := 20; q.descensos := 0;
-    else q.puntos := 100; end if;
-  elsif q.puntos < 0 then
-    q.puntos := 0; q.descensos := q.descensos + 1;
-    if q.descensos >= 2 and q.division > 1 then
-      q.division := q.division - 1; q.puntos := 60; q.descensos := 0;
+  select * into d from divisiones where id = q.division;
+  if q.puntos >= d.meta then
+    -- Combate de ascenso: ganar sube (y empiezas con un 10 % de la meta nueva),
+    -- perder te deja en el 70 % y el empate lo repite. En Leyenda meta es nula.
+    if res = 1 then
+      q.division := q.division + 1; q.descensos := 0;
+      select coalesce(meta / 10, 50) into q.puntos from divisiones where id = q.division;
+    elsif res = -1 then q.puntos := d.meta * 7 / 10; end if;
+  else
+    q.puntos := q.puntos + case res when 1 then 30 + case when extra then 5 else 0 end
+                                    when -1 then -d.pierde else 0 end;
+    if res = 1 then q.descensos := 0; end if;
+    -- En Leyenda no hay techo: los puntos ordenan la tabla.
+    if q.puntos >= d.meta then q.puntos := d.meta;
+    elsif q.puntos < 0 then
+      q.puntos := 0; q.descensos := q.descensos + 1;
+      if q.descensos >= 2 and q.division > 1 then
+        q.division := q.division - 1; q.descensos := 0;
+        select meta * 6 / 10 into q.puntos from divisiones where id = q.division;
+      end if;
     end if;
   end if;
   update peleadores set rating = q.rating, puntos = q.puntos, division = q.division,
@@ -293,7 +308,16 @@ create function cerrar_temporada() returns void
 language plpgsql security definer set search_path = public as $$
 begin
   update temporadas set activa = false where activa;
-  update peleadores set division = greatest(division - 1, 1), puntos = 0, descensos = 0,
+  -- La corona: el 10 % mejor de Leyenda (por puntos y, a igualdad, por nivel).
+  update peleadores set coronas = coronas + 1 where id in (
+    select id from peleadores where division = 7
+    order by puntos desc, rating desc
+    limit (select ceil(count(*) / 10.0)::int from peleadores where division = 7));
+  -- Hasta Continental no se pierde nada; de Mundial hacia arriba se baja una.
+  update peleadores set
+    puntos = case when division >= 5 then 0 else puntos end,
+    descensos = case when division >= 5 then 0 else descensos end,
+    division = case when division >= 5 then division - 1 else division end,
     rating = 1000 + round((rating - 1000) * 0.75);
   delete from cola;
   insert into temporadas default values;

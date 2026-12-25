@@ -180,7 +180,7 @@ class _PeleaOnlineState extends State<PeleaOnline> {
 
   Widget _buscando() {
     return MarcoOnline(
-      titulo: 'Buscando rival',
+      titulo: widget.antes.peleaPorElAscenso ? 'Combate de ascenso' : 'Buscando rival',
       atras: false,
       noche: true,
       abajo: GhostButton(label: 'Cancelar', onPressed: () => Navigator.pop(context)),
@@ -364,6 +364,8 @@ class _PeleaOnlineState extends State<PeleaOnline> {
                           ? '¡Subes a ${traducir(kNombreDeDivision[d.division - 1])}!'
                           : d.division < a.division
                               ? 'Bajas a ${traducir(kNombreDeDivision[d.division - 1])}.'
+                              : a.peleaPorElAscenso && d.puntos < a.puntos
+                              ? 'No has subido: te quedas en ${d.puntos}.'
                               : 'Puntos de división: de ${a.puntos} a ${d.puntos}',
                       style: d.division == a.division
                           ? AppTheme.body(size: 14)
@@ -372,7 +374,8 @@ class _PeleaOnlineState extends State<PeleaOnline> {
                     const SizedBox(height: 6),
                     // La barra se llena o se vacía delante de ti.
                     TweenAnimationBuilder<double>(
-                      tween: Tween(begin: d.division == a.division ? a.puntos / 100 : 0, end: d.puntos / 100),
+                      tween: Tween(begin: d.division == a.division && d.meta != null ? a.puntos / d.meta! : 0,
+                          end: d.meta == null ? 1 : d.puntos / d.meta!),
                       duration: AppMotion.of(context, AppMotion.lectura),
                       curve: AppMotion.enter,
                       builder: (context, p, _) =>
