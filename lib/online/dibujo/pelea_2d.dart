@@ -45,6 +45,12 @@ class _AsaltoEnJaulaState extends State<AsaltoEnJaula> with SingleTickerProvider
   double _tAntes = 0;
   bool _acabado = false;
 
+  /// El reloj de la jaula se para cuando se acaba la pelea.
+  int get _msDeParar => _delAsalto
+      .firstWhere((s) => s.accion == Accion.finDeLaPelea,
+          orElse: () => const Suceso(0, kMsPorAsalto, 0, Accion.finDeLaPelea))
+      .ms;
+
   List<Suceso> get _delAsalto => [for (final s in widget.guion) if (s.asalto == widget.asalto) s];
 
   /// Lo que ve cada lado, ya reflejado si eres B.
@@ -236,7 +242,7 @@ class _AsaltoEnJaulaState extends State<AsaltoEnJaula> with SingleTickerProvider
             SizedBox(
               width: 74,
               child: Column(children: [
-                Text(relojDeCombate(ms), style: AppTheme.display(size: 24, color: Marca.oro)),
+                Text(relojDeCombate(min(ms, _msDeParar)), style: AppTheme.display(size: 24, color: Marca.oro)),
                 Tx('ASALTO ${widget.asalto}', style: AppTheme.label(size: 10, color: AppColors.muted)),
               ]),
             ),

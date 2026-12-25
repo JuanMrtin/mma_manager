@@ -357,11 +357,12 @@ class _Montador {
 /// El guion del dibujo de un asalto. [sucesos] son solo los de ese asalto.
 _Coreografia _coreografiaDe(List<Suceso> sucesos, ResultadoOnline r) {
   final bool acabaAqui = sucesos.any((s) => s.accion == Accion.finDeLaPelea);
-  int total = kMsPorAsalto;
+  // Si se acaba antes de tiempo, el dibujo acaba con él; si no, con la campana.
+  int total = acabaAqui ? 0 : kMsPorAsalto;
   for (final s in sucesos) {
     total = max(total, s.fin);
   }
-  total = acabaAqui ? max(total, sucesos.last.fin) : total + _kColaMs;
+  total += acabaAqui ? 800 : _kColaMs;
   final _Montador m = _Montador(total);
   if (acabaAqui) m.arbitro = _arbitroFuera;
   m.clave(0, m.neutro());

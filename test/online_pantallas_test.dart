@@ -87,6 +87,13 @@ void main() {
     await tester.tap(find.byKey(const Key('listoParaElAsalto')));
     await _corre(tester, 6);
     expect(find.byType(AsaltoEnJaula), findsOneWidget);
+    final Stopwatch carga = Stopwatch()..start();
+    while (find.byType(CircularProgressIndicator).evaluate().isNotEmpty && carga.elapsed.inSeconds < 30) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    // ignore: avoid_print
+    print('PREPARAR EL ASALTO: ${carga.elapsedMilliseconds} ms');
     // El asalto dura un minuto: se miran varios momentos.
     for (int i = 0; i < 80 && find.byType(AsaltoEnJaula).evaluate().isNotEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
