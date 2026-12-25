@@ -55,3 +55,15 @@ PT: {0} não continua. Acabou.
 ES: Al tapiz
 EN: To the mat
 PT: Para o tatame
+
+ES: Sorteo
+EN: Draw
+PT: Sorteio
+
+ES: Sin rival aún
+EN: No opponent yet
+PT: Sem rival ainda
+
+ES: El combate es hoy.
+EN: The bout is today.
+PT: A luta é hoje.

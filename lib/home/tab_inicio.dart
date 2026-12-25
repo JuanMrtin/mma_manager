@@ -653,24 +653,31 @@ extension _TabInicio on _HomeScreenState {
     final o = m.orgDeLaNoche!;
     final int cat = disciplina(o.deporte).categoriaPara(m.currentFighter.weightClass);
     final int manda = m.mundoDeDeportes.trono(o.clave, cat)?.id ?? 0;
-    return Pressable(
-      scale: 0.985,
-      onTap: tocable ? _abrirPrepelea : null,
-      child: PanelCard(
-        key: const Key('cartelDelTorneo'),
-        etiqueta: 'Torneo de un día',
-        icono: iconoDeDeporte(o.deporte),
-        acento: AppColors.gold,
-        foto: Escena.pabellon,
-        fotoClave: o.clave,
-        children: [
-          Tx(m.nombreDeLaNoche, style: AppTheme.display(size: 22)),
-          const SizedBox(height: 2),
-          Tx(m.reglasDeLaNoche, style: AppTheme.body(size: 13, color: AppColors.silver)),
-          if (manda > 0) Tx(manda == m.idDe(m.currentFighter) ? 'El último oro es tuyo.' : 'El último oro, ${m.nombreDeId(manda)}.', style: AppTheme.body(size: 13, color: AppColors.silver)),
+    // El mismo cartel que en la jaula; al otro lado, lo que diga el sorteo.
+    return Padding(
+      key: const Key('cartelDelTorneo'),
+      padding: EdgeInsets.only(bottom: tocable ? AppSpace.md : 0),
+      child: Pressable(
+        scale: 0.985,
+        onTap: tocable ? _abrirPrepelea : null,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+          FightPoster(
+            tu: m.comoTePresentas(o.deporte),
+            rival: Fighter(
+                name: 'Sorteo', nickname: '', age: 25, weightClass: m.currentFighter.weightClass, striking: 0, grappling: 0, submissions: 0,
+                takedownDefense: 0, power: 0, cardio: 0, chin: 0, discipline: 0, injuryProneness: 0, fightIq: 0, charisma: 0),
+            chapaDelRival: 'Sin rival aún',
+            grande: tocable ? 21 : 19,
+            cabecera: m.nombreDeLaNoche,
+            pie: cuenta,
+            trailing: tocable ? const TagChip('PREPELEA', color: AppColors.chalk, icono: Icons.insights) : null,
+          ),
           const SizedBox(height: 6),
-          Tx(cuenta, style: AppTheme.label(size: 13, color: AppColors.gold)),
-        ],
+          Tx(m.reglasDeLaNoche, textAlign: TextAlign.center, style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+          if (manda > 0)
+            Tx(manda == m.idDe(m.currentFighter) ? 'El último oro es tuyo.' : 'El último oro, ${m.nombreDeId(manda)}.',
+                textAlign: TextAlign.center, style: AppTheme.body(size: 12.5, color: AppColors.silver)),
+        ]),
       ),
     );
   }
@@ -770,16 +777,18 @@ extension _TabInicio on _HomeScreenState {
     final bool enCamp = m.scheduledFight != null && semanas > 0;
 
     if (diaDePelea && m.esDiaDeTorneo) {
+      // Con rival firmado es un día de pelea como otro cualquiera.
+      final bool suelta = (m.scheduledFight?.atleta ?? 0) > 0;
       return PanelCard(
-        etiqueta: 'Día de torneo',
+        etiqueta: suelta ? 'Día de pelea' : 'Día de torneo',
         foto: Escena.guardia,
         fotoClave: 7,
         icono: Icons.sports_kabaddi,
         acento: AppColors.danger,
         children: [
-          Tx('Es hoy. Todos los combates en el mismo día, y quien pierde se va a casa.', style: AppTheme.body(size: 13)),
+          Tx(suelta ? 'El combate es hoy.' : 'Es hoy. Todos los combates en el mismo día, y quien pierde se va a casa.', style: AppTheme.body(size: 13)),
           const SizedBox(height: 12),
-          CtaButton(key: const Key('irAlTorneo'), label: 'Ir al torneo', icon: Icons.sports_kabaddi, sonido: Sfx.bell, onPressed: _launchFight),
+          CtaButton(key: const Key('irAlTorneo'), label: suelta ? '¡A pelear!' : 'Ir al torneo', icon: Icons.sports_kabaddi, sonido: Sfx.bell, onPressed: _launchFight),
         ],
       );
     }

@@ -131,7 +131,7 @@ extension _Prepelea on _HomeScreenState {
 
   List<Widget> _paginaRival(ScheduledFight s) {
     final m = widget.manager;
-    if (m.esDiaDeTorneo) return _paginaDeFavoritos();
+    if (m.esDiaDeTorneo && s.atleta <= 0) return _paginaDeFavoritos();
     final Fighter rival = s.opponent;
     // La copia firmada se queda en el día de la firma; sus peleas de después
     // están en el mundo.
