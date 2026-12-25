@@ -10,7 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mma_manager/dibujo_2d/escena.dart' show Combate2D;
 import 'package:mma_manager/app_lang.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/carrera_deportes.dart';
