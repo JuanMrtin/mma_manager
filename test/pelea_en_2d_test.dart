@@ -187,31 +187,31 @@ void main() {
     testWidgets('$nombre se ve entera en 2D, de la campana al resultado', (tester) async {
       sembrarAzar(4);
       await _pon(tester, pantalla());
-      await tester.tap(find.text('Que suene la campana'));
+      await tester.tap(find.text('QUE SUENE LA CAMPANA'));
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.byType(Combate2D), findsOneWidget);
       int minutos = 0;
-      for (int i = 0; i < 200 && find.text('Ver el resultado').evaluate().isEmpty; i++) {
+      for (int i = 0; i < 200 && find.text('VER EL RESULTADO').evaluate().isEmpty; i++) {
         // Si el rival se rompe algo, se decide antes de seguir.
         if (find.byKey(const Key('irAPorLaLesion')).evaluate().isNotEmpty) {
           await tester.tap(find.byKey(const Key('irAPorLaLesion')));
           await tester.pump(const Duration(milliseconds: 500));
           continue;
         }
-        await tester.tap(find.text('Siguiente minuto'));
+        await tester.tap(find.text('SIGUIENTE MINUTO'));
         // Un rato de dibujo, y el resto se salta.
         for (int k = 0; k < 8; k++) {
           await tester.pump(const Duration(milliseconds: 250));
           expect(tester.takeException(), isNull, reason: '$nombre, minuto $minutos');
           if (minutos < 4 && (k == 2 || k == 6)) await _foto(tester, '${nombre}_${minutos}_$k');
         }
-        if (find.text('Siguiente minuto').evaluate().isNotEmpty) await tester.tap(find.text('Siguiente minuto'));
+        if (find.text('SIGUIENTE MINUTO').evaluate().isNotEmpty) await tester.tap(find.text('SIGUIENTE MINUTO'));
         await tester.pump(const Duration(milliseconds: 100));
         await tester.pump(const Duration(milliseconds: 100));
         minutos++;
         expect(tester.takeException(), isNull, reason: '$nombre, minuto $minutos');
       }
-      expect(find.text('Ver el resultado'), findsWidgets);
+      expect(find.text('VER EL RESULTADO'), findsWidgets);
       await tester.pump(const Duration(seconds: 3));
       await _foto(tester, '${nombre}_final');
       await tester.pumpWidget(const SizedBox());

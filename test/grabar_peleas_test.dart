@@ -128,12 +128,12 @@ void main() {
       await _pon(tester, FightScreen(key: ValueKey(semilla), playerFighter: tu, opponentFighter: rival, momentosEnVideo: true));
       await camara.asentar();
       await camara.rueda(_fps * 2);
-      await tester.tap(find.text('Que suene la campana'));
+      await tester.tap(find.text('QUE SUENE LA CAMPANA'));
       await camara.rueda(_fps);
       // El automático: de normal en adelante.
       await tester.tap(find.byType(BotonDeAuto).first);
       int i = 0;
-      while (find.text('Ver el resultado').evaluate().isEmpty && i < 5000) {
+      while (find.text('VER EL RESULTADO').evaluate().isEmpty && i < 5000) {
         await camara.rueda();
         expect(tester.takeException(), isNull);
         i++;
@@ -144,7 +144,7 @@ void main() {
           await tester.tap(find.byType(BotonDeAuto).first);
         }
       }
-      expect(find.text('Ver el resultado'), findsWidgets);
+      expect(find.text('VER EL RESULTADO'), findsWidgets);
       if (camara.n > _fps * 60) break;
     }
     await camara.rueda(_fps * 4);
