@@ -2,7 +2,8 @@
 // con GRABAR=1 (.github/workflows/grabar.yml); sin él no hace nada. Se graba
 // al cambiar este archivo (cada grabación, desde cero; la última, con los derribos
 // y el suelo nuevos, los escenarios por promotora -la de MMA, en la UFA- y las
-// manos que ya no se quedan en el aire).
+// manos que ya no se quedan en el aire). Después: golpes limpios que se ven
+// entrar, derribo con forcejeo, defensa del derribo y clinch con agarres.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;

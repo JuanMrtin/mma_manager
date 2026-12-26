@@ -72,6 +72,13 @@ List<_Agarre> _delOtro(List<_Agarre> l) => [
 /// En el clinch se pelea por los brazos: la nuca, por debajo del brazo y el
 /// bíceps. Con A como actor.
 List<_Agarre> _agarresDelClinch(int v) => switch (v) {
+      // El amarre del boxeo.
+      3 => const [
+          _Agarre(_Parte.manoD, _Blanco.brazoD),
+          _Agarre(_Parte.manoT, _Blanco.higado, encima: false),
+          _Agarre(_Parte.manoD, _Blanco.brazoD, delActor: false),
+          _Agarre(_Parte.manoT, _Blanco.higado, delActor: false, encima: false),
+        ],
       // A tiene las dos manos en la nuca; B le pelea los brazos.
       0 => const [
           _Agarre(_Parte.manoD, _Blanco.nuca),
@@ -355,7 +362,8 @@ class _Montador {
   void apoyar(double desde, double hasta) {
     if (sitio == _Sitio.pie) return;
     final FightState pos = sitio == _Sitio.clinch ? FightState.clinch : posSuelo;
-    final int quien = sitio == _Sitio.clinch ? _collera % 3 : arriba;
+    // En el boxeo no se coge la nuca: se atan los brazos.
+    final int quien = sitio == _Sitio.clinch ? (estilo == Estilo2D.boxeo ? 3 : _collera % 3) : arriba;
     final a = _apoyo;
     if (a != null && a.pos == pos && a.arriba == quien && desde - a.hasta < 250) {
       _apoyo = (desde: a.desde, hasta: hasta, pos: a.pos, arriba: a.arriba);
