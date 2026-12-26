@@ -128,6 +128,29 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       ms = s.fin + _kMsEntre;
     }
 
+    // El dibujo va donde diga el combate: nadie se levanta ni se cae porque sí.
+    void cuadra(Lance x, int i) {
+      final int? s = x.suelo;
+      if (s == null) return;
+      final int arriba = s > 0 ? 0 : 1;
+      if (s == 0) {
+        if (_estado.sitio != _Sitio.suelo) return;
+        pon(Suceso(ms, 0, Accion.levantarse, lance: i));
+        _estado.sitio = _Sitio.pie;
+      } else if (_estado.sitio != _Sitio.suelo) {
+        pon(Suceso(ms, arriba, Accion.alSuelo, posicion: FightState.groundGuard, lance: i));
+        _estado
+          ..sitio = _Sitio.suelo
+          ..arriba = arriba
+          ..posSuelo = FightState.groundGuard;
+      } else if (_estado.arriba != arriba) {
+        pon(Suceso(ms, arriba, Accion.raspado, posicion: FightState.groundGuard, lance: i));
+        _estado
+          ..arriba = arriba
+          ..posSuelo = FightState.groundGuard;
+      }
+    }
+
     // El combate empieza saludándose.
     if (desde == 0 && widget.saludo && widget.lances.isNotEmpty) pon(Suceso(ms, 0, Accion.saludo, lance: 0));
 
@@ -199,9 +222,12 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         if (fin) {
           pon(Suceso(ms, q, Accion.celebracion, lance: i));
           finDibujado = true;
+        } else {
+          cuadra(x, i);
         }
         continue;
       }
+      if (x.tipo != TipoDeLance.final_) cuadra(x, i);
       switch (x.tipo) {
         case TipoDeLance.final_:
           if (finDibujado) {
@@ -221,7 +247,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         case TipoDeLance.tanteo || TipoDeLance.marca || TipoDeLance.ambiente:
           final int quien = x.lado == 0 ? azar.nextInt(2) : q;
           if (_estado.sitio == _Sitio.suelo) {
-            if (x.tipo == TipoDeLance.tanteo && azar.nextInt(3) == 0) {
+            if (x.suelo == null && x.tipo == TipoDeLance.tanteo && azar.nextInt(3) == 0) {
               pon(Suceso(ms, quien, Accion.levantarse, lance: i));
               _estado.sitio = _Sitio.pie;
             } else {
