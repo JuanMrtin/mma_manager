@@ -1028,9 +1028,7 @@ class _Movimiento {
 
   _Movimiento._(this.n, this.a, this.r, this.arb);
 
-  /// Lo que falta por calcular de cada uno (solo [_Movimiento.alPaso]).
-  List<Iterator<void>>? _porHacer;
-  final List<int> _pasos = [0, 0, 0];
+  late final List<_Simulador> _quienes;
 
   /// Sin calcular nada todavía: cada instante se calcula la primera vez que se
   /// pide, y lo de antes queda hecho. De golpe, un minuto entero son miles de
@@ -1039,65 +1037,7 @@ class _Movimiento {
     final double dur = g.ms / 1000;
     final int n = max(2, (dur / _paso).ceil());
     final List<List<_Postura?>> l = [for (int q = 0; q < 3; q++) List<_Postura?>.filled(n + 1, null)];
-    return _Movimiento._(n, l[0], l[1], l[2])
-      .._porHacer = [for (int q = 0; q < 3; q++) _simula(g, q, n, dur, vivo, l[q]).iterator];
-  }
-
-  /// Deja calculado hasta el paso [i].
-  void _hasta(int i) {
-    final List<Iterator<void>>? falta = _porHacer;
-    if (falta == null) return;
-    if (i + 2 - _pasos[0] > 40) {
-      // ignore: avoid_print
-      print('LENTO hasta $i de $n (iba por ${_pasos[0]}) ${StackTrace.current.toString().split('\n').take(7).join(' | ')}');
-    }
-    final Stopwatch cr = Stopwatch()..start();
-    final int antes = _pasos[0];
-    for (int q = 0; q < 3; q++) {
-      // La primera parada es antes de calcular nada: el paso i pide i + 2.
-      while (_pasos[q] < i + 2) {
-        final int t0 = cr.elapsedMicroseconds;
-        if (!falta[q].moveNext()) break;
-        final int tarda = cr.elapsedMicroseconds - t0;
-        if (tarda > 2000) _Movimiento.saltos.add('q$q p${_pasos[q]}: ${tarda / 1000}ms');
-        _pasos[q]++;
-      }
-    }
-    _Movimiento.msHasta += cr.elapsedMicroseconds;
-    _Movimiento.pasosHasta += _pasos[0] - antes;
-    if (_pasos[0] > antes + 8) _Movimiento.saltos.add('$antes>${_pasos[0]}');
-  }
-
-  static int msHasta = 0, pasosHasta = 0;
-  static final List<String> saltos = [];
-
-  factory _Movimiento(_Guion g, {bool vivo = true}) {
-    final double dur = g.ms / 1000;
-    final int n = max(2, (dur / _paso).ceil());
-    final List<List<_Postura?>> l = [for (int q = 0; q < 3; q++) List<_Postura?>.filled(n + 1, null)];
-    for (int q = 0; q < 3; q++) {
-      for (final _ in _simula(g, q, n, dur, vivo, l[q])) {}
-    }
-    return _Movimiento._(n, l[0], l[1], l[2]);
-  }
-
-  /// Lo mismo, a trozos de [trozo] y dejando pasar los fotogramas entre uno y
-  /// otro. Es para la web, donde no hay otro hilo (`compute` corre en el de la
-  /// pantalla): calculado de una vez, congelaba la pantalla al abrir el vídeo.
-  static Future<_Movimiento> porPartes(_Guion g,
-      {bool vivo = true, Duration trozo = const Duration(milliseconds: 3)}) async {
-    final double dur = g.ms / 1000;
-    final int n = max(2, (dur / _paso).ceil());
-    final List<List<_Postura?>> l = [for (int q = 0; q < 3; q++) List<_Postura?>.filled(n + 1, null)];
-    final Stopwatch reloj = Stopwatch()..start();
-    for (int q = 0; q < 3; q++) {
-      for (final _ in _simula(g, q, n, dur, vivo, l[q])) {
-        if (reloj.elapsed < trozo) continue;
-        await Future<void>.delayed(Duration.zero);
-        reloj.reset();
-      }
-    }
-    return _Movimiento._(n, l[0], l[1], l[2]);
+    return _Movimiento._(n, l[0], l[1], l[2]).._quienes = [for (int q = 0; q < 3; q++) _Simulador(g, q, n, dur, vivo, l[q])];
   }
 
   static _Postura? _de((_Postura, _Postura, _Postura?) e, int quien) => switch (quien) {
@@ -1105,145 +1045,6 @@ class _Movimiento {
         1 => e.$2,
         _ => e.$3,
       };
-
-  /// Simula a [quien] paso a paso y deja cada postura en [out]; da un paso
-  /// por cada instante calculado (así se puede repartir en trozos).
-  static Iterable<void> _simula(_Guion g, int quien, int n, double dur, bool vivo, List<_Postura?> out) sync* {
-    List<double>? x, v;
-    // Lo que se adelanta cada muelle (en tiempo del guion) para llegar a tiempo.
-    final List<double> adelanto = [for (final m in _muelles) m.retraso / dur];
-    final List<double> distintos = adelanto.toSet().toList();
-    // Los pies: dónde pisa cada uno y, si está dando un paso, desde dónde y cuándo.
-    final List<Offset?> pisa = [null, null];
-    final List<Offset> desde = [Offset.zero, Offset.zero];
-    final List<double> pasoDesde = [-1, -1];
-    double? xAntes;
-    final double fase = quien * 2.1;
-    for (int i = 0; i <= n; i++) {
-      yield null;
-      final double t = i / n, seg = t * dur;
-      final _Postura? k = _de(g.en(t), quien);
-      if (k == null) {
-        out[i] = null;
-        x = null;
-        continue;
-      }
-      // Lo que pide cada muelle, mirando un poco por delante.
-      final Map<double, List<double>> delante = {
-        for (final d in distintos) d: _angulos(_de(g.en(min(1, t + d)), quien) ?? k),
-      };
-      final List<double> objetivo = [for (int c = 0; c < 10; c++) delante[adelanto[c]]![c]];
-      final bool enredados = g.capasEn(t) != _Capas.normal;
-      final double dePie = ((k.alto - 0.38) / 0.06).clamp(0.0, 1.0) * (enredados ? 0 : 1);
-      double y = k.alto;
-      if (vivo && dePie > 0) {
-        // Respira: rebota sobre las rodillas y mueve la guardia.
-        y -= dePie * 0.008 * (0.5 + 0.5 * sin(seg * 2 * pi * 1.55 + fase));
-        objetivo[0] += dePie * 1.6 * sin(seg * 2 * pi * 0.8 + fase);
-        objetivo[1] += dePie * 2.4 * sin(seg * 2 * pi * 0.65 + fase + 1);
-        objetivo[2] += dePie * 4.0 * sin(seg * 2 * pi * 1.1 + fase + 2);
-        objetivo[3] += dePie * 5.0 * sin(seg * 2 * pi * 1.1 + fase + 2.6);
-        objetivo[4] += dePie * 3.0 * sin(seg * 2 * pi * 0.9 + fase + 4);
-        objetivo[5] += dePie * 4.0 * sin(seg * 2 * pi * 0.9 + fase + 4.5);
-      }
-      if (x == null || v == null) {
-        x = [...objetivo];
-        v = List.filled(10, 0);
-      } else {
-        // Los golpes que le llegan en este paso.
-        final double t0 = (i - 1) / n;
-        for (final golpe in g.golpes) {
-          if (!(golpe.t > t0 && golpe.t <= t) || golpe.fuerza < 0.3) continue;
-          final int recibe = golpe.suelo ? (golpe.delActor ? 0 : 1) : (golpe.delActor ? 1 : 0);
-          if (recibe != quien) continue;
-          final double f = golpe.fuerza;
-          if (golpe.suelo) {
-            // Contra la lona: la cabeza rebota y los brazos y piernas se sueltan.
-            v[1] += 420 * f;
-            v[2] += 260 * f;
-            v[4] -= 200 * f;
-            v[6] -= 160 * f;
-            v[8] += 130 * f;
-          } else if (golpe.parte == _Parte.cabeza || golpe.parte == _Parte.cadera) {
-            // Le entra al cuerpo (el derribo): se dobla.
-            v[0] += 240 * f;
-            v[1] += 200 * f;
-          } else {
-            // A la cara: la cabeza atrás, el tronco detrás y los brazos se abren.
-            v[1] -= 640 * f;
-            v[0] -= 230 * f;
-            v[2] -= 320 * f;
-            v[3] += 260 * f;
-            v[4] += 220 * f;
-          }
-        }
-        // Un paso de los muelles (Euler semiimplícito, estable a 4 ms).
-        final double dt = dur / n;
-        for (int c = 0; c < 10; c++) {
-          final _Muelle m = _muelles[c];
-          // Enredados en una llave, los brazos y la cabeza van más firmes: el
-          // agarre no se suelta por el rebote.
-          final double w = m.w * (enredados && c < 6 ? 1.8 : 1);
-          v[c] += (w * w * (objetivo[c] - x[c]) - 2 * m.amorti * w * v[c]) * dt;
-          x[c] += v[c] * dt;
-        }
-      }
-      _Postura p = _conAngulos(k, x, y);
-      // Los pies: de pie y sin ir corriendo, pisan.
-      final double velocidad = xAntes == null ? 0 : (k.x - xAntes).abs() / (dur / n);
-      xAntes = k.x;
-      if (k.alto > 0.40 && velocidad < 0.9) {
-        final _Huesos h = _Huesos.de(p);
-        final List<double> nuevo = [...x];
-        for (int pie = 0; pie < 2; pie++) {
-          final Offset quiere = pie == 0 ? h.pieD : h.pieT;
-          final Offset rodilla = pie == 0 ? h.rodillaD : h.rodillaT;
-          if (quiere.dy < -0.045) {
-            pisa[pie] = null;
-            pasoDesde[pie] = -1;
-            continue;
-          }
-          final Offset suelo = Offset(quiere.dx, 0);
-          Offset donde;
-          final Offset? clavado = pisa[pie];
-          if (clavado == null) {
-            pisa[pie] = suelo;
-            donde = suelo;
-          } else if (pasoDesde[pie] >= 0) {
-            const double duraPaso = 0.12;
-            final double s = (seg - pasoDesde[pie]) / duraPaso;
-            if (s >= 1) {
-              pisa[pie] = suelo;
-              pasoDesde[pie] = -1;
-              donde = suelo;
-            } else {
-              final double e = Curves.easeInOut.transform(s);
-              donde = Offset(desde[pie].dx + (suelo.dx - desde[pie].dx) * e, -0.032 * sin(pi * s));
-            }
-          } else {
-            final double lejos = (suelo.dx - clavado.dx).abs();
-            final bool elOtroAnda = pasoDesde[1 - pie] >= 0;
-            if (lejos > 0.05 && (!elOtroAnda || lejos > 0.12)) {
-              desde[pie] = clavado;
-              pasoDesde[pie] = seg;
-            }
-            donde = clavado;
-          }
-          if ((donde - quiere).distance < 1e-4) continue;
-          final Offset c0 = h.cadera, d0 = quiere - c0;
-          final double lado = (rodilla.dx - c0.dx) * d0.dy - (rodilla.dy - c0.dy) * d0.dx;
-          final (double m, double r) = _piernaHasta(c0, donde, p.mira, lado.abs() < 1e-4 ? 0 : lado.sign);
-          nuevo[pie == 0 ? 6 : 8] = m;
-          nuevo[pie == 0 ? 7 : 9] = r;
-        }
-        p = _conAngulos(k, nuevo, y);
-      } else {
-        pisa[0] = pisa[1] = null;
-        pasoDesde[0] = pasoDesde[1] = -1;
-      }
-      out[i] = p;
-    }
-  }
 
   static _Postura? _lee(List<_Postura?> l, int n, double t) {
     final double f = t.clamp(0.0, 1.0) * n;
@@ -1256,8 +1057,175 @@ class _Movimiento {
 
   /// Cómo están los tres en el instante [t] del guion.
   (_Postura, _Postura, _Postura?) en(double t) {
-    _hasta(min(n, (t.clamp(0.0, 1.0) * n).floor() + 1));
+    final int hasta = min(n, (t.clamp(0.0, 1.0) * n).floor() + 1);
+    for (final q in _quienes) {
+      q.hasta(hasta);
+    }
     return (_lee(a, n, t)!, _lee(r, n, t)!, _lee(arb, n, t));
+  }
+}
+
+/// Simula a uno paso a paso y deja cada postura en [out]. Recuerda dónde se
+/// quedó, así que se puede ir calculando según se va viendo.
+class _Simulador {
+  _Simulador(this.g, this.quien, this.n, this.dur, this.vivo, this.out)
+      : adelanto = [for (final m in _muelles) m.retraso / dur],
+        fase = quien * 2.1 {
+    distintos = adelanto.toSet().toList();
+  }
+
+  final _Guion g;
+  final int quien, n;
+  final double dur, fase;
+  final bool vivo;
+  final List<_Postura?> out;
+
+  /// Lo que se adelanta cada muelle (en tiempo del guion) para llegar a tiempo.
+  final List<double> adelanto;
+  late final List<double> distintos;
+
+  /// Los ángulos y lo deprisa que van.
+  List<double>? _x, _v;
+
+  /// Los pies: dónde pisa cada uno y, si está dando un paso, desde dónde y cuándo.
+  final List<Offset?> pisa = [null, null];
+  final List<Offset> desde = [Offset.zero, Offset.zero];
+  final List<double> pasoDesde = [-1, -1];
+  double? xAntes;
+  int _hechos = 0;
+
+  /// Deja calculado hasta el paso [i].
+  void hasta(int i) {
+    while (_hechos <= i) {
+      _dar(_hechos++);
+    }
+  }
+
+  void _dar(int i) {
+    List<double>? x = _x, v = _v;
+    final double t = i / n, seg = t * dur;
+    final _Postura? k = _Movimiento._de(g.en(t), quien);
+    if (k == null) {
+      out[i] = null;
+      _x = x = null;
+      return;
+    }
+    // Lo que pide cada muelle, mirando un poco por delante.
+    final Map<double, List<double>> delante = {
+      for (final d in distintos) d: _angulos(_Movimiento._de(g.en(min(1, t + d)), quien) ?? k),
+    };
+    final List<double> objetivo = [for (int c = 0; c < 10; c++) delante[adelanto[c]]![c]];
+    final bool enredados = g.capasEn(t) != _Capas.normal;
+    final double dePie = ((k.alto - 0.38) / 0.06).clamp(0.0, 1.0) * (enredados ? 0 : 1);
+    double y = k.alto;
+    if (vivo && dePie > 0) {
+      // Respira: rebota sobre las rodillas y mueve la guardia.
+      y -= dePie * 0.008 * (0.5 + 0.5 * sin(seg * 2 * pi * 1.55 + fase));
+      objetivo[0] += dePie * 1.6 * sin(seg * 2 * pi * 0.8 + fase);
+      objetivo[1] += dePie * 2.4 * sin(seg * 2 * pi * 0.65 + fase + 1);
+      objetivo[2] += dePie * 4.0 * sin(seg * 2 * pi * 1.1 + fase + 2);
+      objetivo[3] += dePie * 5.0 * sin(seg * 2 * pi * 1.1 + fase + 2.6);
+      objetivo[4] += dePie * 3.0 * sin(seg * 2 * pi * 0.9 + fase + 4);
+      objetivo[5] += dePie * 4.0 * sin(seg * 2 * pi * 0.9 + fase + 4.5);
+    }
+    if (x == null || v == null) {
+      x = [...objetivo];
+      v = List.filled(10, 0);
+    } else {
+      // Los golpes que le llegan en este paso.
+      final double t0 = (i - 1) / n;
+      for (final golpe in g.golpes) {
+        if (!(golpe.t > t0 && golpe.t <= t) || golpe.fuerza < 0.3) continue;
+        final int recibe = golpe.suelo ? (golpe.delActor ? 0 : 1) : (golpe.delActor ? 1 : 0);
+        if (recibe != quien) continue;
+        final double f = golpe.fuerza;
+        if (golpe.suelo) {
+          // Contra la lona: la cabeza rebota y los brazos y piernas se sueltan.
+          v[1] += 420 * f;
+          v[2] += 260 * f;
+          v[4] -= 200 * f;
+          v[6] -= 160 * f;
+          v[8] += 130 * f;
+        } else if (golpe.parte == _Parte.cabeza || golpe.parte == _Parte.cadera) {
+          // Le entra al cuerpo (el derribo): se dobla.
+          v[0] += 240 * f;
+          v[1] += 200 * f;
+        } else {
+          // A la cara: la cabeza atrás, el tronco detrás y los brazos se abren.
+          v[1] -= 640 * f;
+          v[0] -= 230 * f;
+          v[2] -= 320 * f;
+          v[3] += 260 * f;
+          v[4] += 220 * f;
+        }
+      }
+      // Un paso de los muelles (Euler semiimplícito, estable a 4 ms).
+      final double dt = dur / n;
+      for (int c = 0; c < 10; c++) {
+        final _Muelle m = _muelles[c];
+        // Enredados en una llave, los brazos y la cabeza van más firmes: el
+        // agarre no se suelta por el rebote.
+        final double w = m.w * (enredados && c < 6 ? 1.8 : 1);
+        v[c] += (w * w * (objetivo[c] - x[c]) - 2 * m.amorti * w * v[c]) * dt;
+        x[c] += v[c] * dt;
+      }
+    }
+    _Postura p = _conAngulos(k, x, y);
+    // Los pies: de pie y sin ir corriendo, pisan.
+    final double velocidad = xAntes == null ? 0 : (k.x - xAntes).abs() / (dur / n);
+    xAntes = k.x;
+    if (k.alto > 0.40 && velocidad < 0.9) {
+      final _Huesos h = _Huesos.de(p);
+      final List<double> nuevo = [...x];
+      for (int pie = 0; pie < 2; pie++) {
+        final Offset quiere = pie == 0 ? h.pieD : h.pieT;
+        final Offset rodilla = pie == 0 ? h.rodillaD : h.rodillaT;
+        if (quiere.dy < -0.045) {
+          pisa[pie] = null;
+          pasoDesde[pie] = -1;
+          continue;
+        }
+        final Offset suelo = Offset(quiere.dx, 0);
+        Offset donde;
+        final Offset? clavado = pisa[pie];
+        if (clavado == null) {
+          pisa[pie] = suelo;
+          donde = suelo;
+        } else if (pasoDesde[pie] >= 0) {
+          const double duraPaso = 0.12;
+          final double s = (seg - pasoDesde[pie]) / duraPaso;
+          if (s >= 1) {
+            pisa[pie] = suelo;
+            pasoDesde[pie] = -1;
+            donde = suelo;
+          } else {
+            final double e = Curves.easeInOut.transform(s);
+            donde = Offset(desde[pie].dx + (suelo.dx - desde[pie].dx) * e, -0.032 * sin(pi * s));
+          }
+        } else {
+          final double lejos = (suelo.dx - clavado.dx).abs();
+          final bool elOtroAnda = pasoDesde[1 - pie] >= 0;
+          if (lejos > 0.05 && (!elOtroAnda || lejos > 0.12)) {
+            desde[pie] = clavado;
+            pasoDesde[pie] = seg;
+          }
+          donde = clavado;
+        }
+        if ((donde - quiere).distance < 1e-4) continue;
+        final Offset c0 = h.cadera, d0 = quiere - c0;
+        final double lado = (rodilla.dx - c0.dx) * d0.dy - (rodilla.dy - c0.dy) * d0.dx;
+        final (double m, double r) = _piernaHasta(c0, donde, p.mira, lado.abs() < 1e-4 ? 0 : lado.sign);
+        nuevo[pie == 0 ? 6 : 8] = m;
+        nuevo[pie == 0 ? 7 : 9] = r;
+      }
+      p = _conAngulos(k, nuevo, y);
+    } else {
+      pisa[0] = pisa[1] = null;
+      pasoDesde[0] = pasoDesde[1] = -1;
+    }
+    out[i] = p;
+    _x = x;
+    _v = v;
   }
 }
 
