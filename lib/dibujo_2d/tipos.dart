@@ -41,13 +41,51 @@ enum Accion {
 
   /// Lo que dura su animación.
   final int ms;
+
+  /// En qué parte de la animación pasa lo que cuenta: el impacto, la caída.
+  /// Ahí es cuando sube el marcador.
+  double get momento => switch (this) {
+        jab || directo || gancho || uppercut || codo || rodilla => 0.52,
+        patadaBaja || patadaCuerpo || patadaAlta || golpeEnElSuelo => 0.52,
+        derribo => 0.72,
+        caida => 0.14,
+        derriboParado => 0.6,
+        alSuelo || raspado => 0.65,
+        pase || volteo => 0.6,
+        empujonFuera => 0.8,
+        intentoDeSumision => 0.45,
+        inmovilizacion => 0.25,
+        _ => 0.0,
+      };
+}
+
+/// Lo que sube en el marcador, para quien lo hace, cuando se ve.
+class Suma {
+  const Suma({this.golpes = 0, this.limpios = 0, this.derribos = 0, this.caidas = 0, this.delOtro = false});
+  final int golpes, limpios, derribos, caidas;
+
+  /// Del que lo recibe (la rodilla al que entra a las piernas).
+  final bool delOtro;
+
+  Suma operator +(Suma o) => Suma(
+      golpes: golpes + o.golpes,
+      limpios: limpios + o.limpios,
+      derribos: derribos + o.derribos,
+      caidas: caidas + o.caidas);
 }
 
 enum Zona { cabeza, cuerpo, piernas }
 
 class Suceso {
   const Suceso(this.ms, this.quien, this.accion,
-      {this.zona = Zona.cabeza, this.acierta = true, this.posicion = FightState.standing, this.variante, this.lance = -1});
+      {this.zona = Zona.cabeza,
+      this.acierta = true,
+      this.posicion = FightState.standing,
+      this.variante,
+      this.lance = -1,
+      this.ritmo = 1,
+      this.flojo = false,
+      this.suma});
 
   /// Desde que empieza el tramo.
   final int ms;
@@ -67,7 +105,16 @@ class Suceso {
   /// La línea del relato que cuenta esto.
   final int lance;
 
-  int get fin => ms + accion.ms;
+  /// Más deprisa dentro de una combinación (menos de 1).
+  final double ritmo;
+
+  /// Un golpe corto, que puntúa poco: sin apenas reacción.
+  final bool flojo;
+
+  final Suma? suma;
+
+  int get dura => (accion.ms * ritmo).round();
+  int get fin => ms + dura;
   int get asalto => 1;
 }
 

@@ -191,6 +191,49 @@ void main() {
       expect(acciones, isNot(contains(Accion.finDeLaPelea)));
     });
 
+    test('lo que sube en el marcador es exactamente lo que se ve', () {
+      CuentasDePelea minuto(FightState estado, {List<int> caidas = const [0, 0]}) => CuentasDePelea(
+          golpes: const [14, 4],
+          conectados: const [27, 8],
+          lanzados: const [40, 16],
+          zonas: const [
+            [8, 4, 2],
+            [3, 1, 0]
+          ],
+          intentos: const [1, 2],
+          derribos: const [0, 1],
+          caidas: caidas,
+          estado: estado,
+          mandaA: false,
+          minuto: 2);
+      for (int semilla = 0; semilla < 60; semilla++) {
+        for (final (estado, caidas, fin) in [
+          (FightState.standing, const [1, 0], null),
+          (FightState.groundGuard, const [0, 0], null),
+          (FightState.standing, const [1, 0], FinDeLaPelea2D.del('KO', true, null)),
+          (FightState.groundMount, const [0, 0], FinDeLaPelea2D.del('TKO', false, null)),
+        ]) {
+          final t = guionDelMinuto(
+              n: 1, antes: CuentasDePelea(), despues: minuto(estado, caidas: caidas), fin: fin, semilla: semilla);
+          final List<Suma> s = [const Suma(), const Suma()];
+          for (final x in t.sucesos) {
+            if (x.suma case final v?) {
+              final int q = v.delOtro ? 1 - x.quien : x.quien;
+              s[q] = s[q] + v;
+            }
+          }
+          final r = 'semilla $semilla ${estado.name} ${fin?.porGolpe}';
+          expect([s[0].golpes, s[1].golpes], [27, 8], reason: r);
+          expect([s[0].limpios, s[1].limpios], [14, 4], reason: r);
+          expect([s[0].derribos, s[1].derribos], [0, 1], reason: r);
+          expect([s[0].caidas, s[1].caidas], caidas, reason: r);
+          for (int i = 1; i < t.sucesos.length; i++) {
+            expect(t.sucesos[i].ms, greaterThanOrEqualTo(t.sucesos[i - 1].fin), reason: r);
+          }
+        }
+      }
+    });
+
     test('cómo acaba: el KO tira, el TKO y el suelo se celebran, las tarjetas no', () {
       List<Suceso> con(FinDeLaPelea2D fin, {FightState estado = FightState.standing}) => guionDelMinuto(
           n: 1,

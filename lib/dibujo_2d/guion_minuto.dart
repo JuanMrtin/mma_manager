@@ -20,6 +20,7 @@ class Tramo {
 class CuentasDePelea {
   CuentasDePelea.de(FightEngine e)
       : golpes = [e.sigStrikesA, e.sigStrikesB],
+        conectados = [e.strikesA, e.strikesB],
         lanzados = [e.sigLanzadosA, e.sigLanzadosB],
         zonas = [List<int>.of(e.zonasA), List<int>.of(e.zonasB)],
         intentos = [e.derribosIntentadosA, e.derribosIntentadosB],
@@ -34,6 +35,7 @@ class CuentasDePelea {
 
   CuentasDePelea({
     this.golpes = const [0, 0],
+    List<int>? conectados,
     this.lanzados = const [0, 0],
     this.zonas = const [
       [0, 0, 0],
@@ -48,8 +50,10 @@ class CuentasDePelea {
     this.mandaA = true,
     this.asalto = 1,
     this.minuto = 1,
-  });
+  }) : conectados = conectados ?? golpes;
 
+  /// Todos los que han entrado; [golpes], los limpios.
+  final List<int> conectados;
   final List<int> golpes, lanzados, intentos, derribos, llaves, caidas;
   final List<List<int>> zonas;
   final int faltas, asalto, minuto;
@@ -102,9 +106,9 @@ class _Armas {
       };
 }
 
-/// Cuántos golpes se enseñan como mucho en un minuto: si hay más, los que
-/// quepan, repartidos como fueron.
-const int kGolpesDibujadosPorMinuto = 14;
+/// Todos los golpes que entran se dibujan, para que lo que suma en el marcador
+/// sea lo que se ha visto. De los fallados, unos pocos.
+const int kFalladosDibujadosPorMinuto = 4;
 
 /// Un minuto nunca dura en pantalla menos que esto: entre golpe y golpe se
 /// miden, se amagan y se mueven.
@@ -138,7 +142,33 @@ bool _enElSueloDe(FightState s) => s != FightState.standing && s != FightState.c
   }
 }
 
-typedef _Paso2D = ({int quien, Accion accion, Zona zona, bool acierta, FightState posicion, int? variante});
+typedef _Paso2D = ({
+  int quien,
+  Accion accion,
+  Zona zona,
+  bool acierta,
+  FightState posicion,
+  int? variante,
+  double ritmo,
+  bool flojo,
+  bool sigue,
+  Suma? suma,
+});
+
+/// Un golpe de los del minuto, antes de decidir con qué se da.
+typedef _Tiro = ({Zona zona, bool acierta, bool limpio});
+
+/// Los golpes cortos: los que entran sin hacer daño.
+(Accion, int?) _golpeFlojo(Zona zona, FightState posicion, _Armas armas, Random r) {
+  if (_enElSueloDe(posicion)) return (Accion.golpeEnElSuelo, null);
+  if (posicion == FightState.clinch && armas.clinch) {
+    if (zona != Zona.cabeza && armas.rodillas) return (Accion.rodilla, null);
+    return (r.nextBool() ? Accion.uppercut : Accion.gancho, null);
+  }
+  if (zona == Zona.piernas && armas.bajas) return (Accion.patadaBaja, null);
+  if (zona == Zona.cuerpo) return (Accion.gancho, null);
+  return (r.nextInt(3) == 0 ? Accion.directo : Accion.jab, null);
+}
 
 int? _llaveDelArma(ArmaDeFinal? a) => switch (a) {
       ArmaDeFinal.mataleon => 0,
@@ -182,8 +212,13 @@ Tramo guionDelMinuto({
   int dif(List<int> a, List<int> b, int q) => max(0, b[q] - a[q]);
 
   final List<int> golpes = [for (int q = 0; q < 2; q++) dif(antes.golpes, despues.golpes, q)];
+  // Los que entran sin ser limpios.
+  final List<int> flojos = [
+    for (int q = 0; q < 2; q++) max(0, dif(antes.conectados, despues.conectados, q) - golpes[q]),
+  ];
   final List<int> fallados = [
-    for (int q = 0; q < 2; q++) max(0, dif(antes.lanzados, despues.lanzados, q) - golpes[q]),
+    for (int q = 0; q < 2; q++)
+      min(kFalladosDibujadosPorMinuto, max(0, dif(antes.lanzados, despues.lanzados, q) - golpes[q])),
   ];
   final List<int> derribos = [for (int q = 0; q < 2; q++) armas.suelo ? dif(antes.derribos, despues.derribos, q) : 0];
   final List<int> parados = [
@@ -193,60 +228,145 @@ Tramo guionDelMinuto({
   final List<int> caidas = [for (int q = 0; q < 2; q++) dif(antes.caidas, despues.caidas, q)];
   // La caída (o la llave) con la que se acaba se ve en el remate.
   final int? gana = fin?.gana;
-  if (gana != null && fin!.porGolpe && caidas[gana] > 0) caidas[gana]--;
+  bool caeAlFinal = false;
+  if (gana != null && fin!.porGolpe && caidas[gana] > 0) {
+    caidas[gana]--;
+    caeAlFinal = true;
+  }
   if (gana != null && fin!.porLlave && llaves[gana] > 0) llaves[gana]--;
 
-  _Paso2D paso(int q, Accion a, FightState p, {bool acierta = true, Zona zona = Zona.cabeza, int? variante}) =>
-      (quien: q, accion: a, zona: zona, acierta: acierta, posicion: p, variante: variante);
+  _Paso2D paso(int q, Accion a, FightState p,
+          {bool acierta = true,
+          Zona zona = Zona.cabeza,
+          int? variante,
+          double ritmo = 1,
+          bool flojo = false,
+          bool sigue = false,
+          Suma? suma}) =>
+      (
+        quien: q,
+        accion: a,
+        zona: zona,
+        acierta: acierta,
+        posicion: p,
+        variante: variante,
+        ritmo: ritmo,
+        flojo: flojo,
+        sigue: sigue,
+        suma: suma,
+      );
+  const Suma unLimpio = Suma(golpes: 1, limpios: 1);
 
-  final int total = golpes[0] + golpes[1] + fallados[0] + fallados[1];
-  final List<int> cupo = [
+  // Los golpes de cada uno, con su zona.
+  final List<List<_Tiro>> tiros = [
     for (int q = 0; q < 2; q++)
-      total <= kGolpesDibujadosPorMinuto
-          ? golpes[q] + fallados[q]
-          : ((golpes[q] + fallados[q]) * kGolpesDibujadosPorMinuto / total).round(),
+      () {
+        final List<Zona> zonas = [
+          for (final z in Zona.values) ...List<Zona>.filled(max(0, despues.zonas[q][z.index] - antes.zonas[q][z.index]), z),
+        ]..shuffle(r);
+        Zona cabe(Zona z) => z == Zona.piernas && !armas.bajas ? Zona.cuerpo : z;
+        return <_Tiro>[
+          for (int i = 0; i < golpes[q]; i++)
+            (zona: cabe(i < zonas.length ? zonas[i] : Zona.cabeza), acierta: true, limpio: true),
+          for (int i = 0; i < flojos[q]; i++)
+            (zona: r.nextInt(4) == 0 ? Zona.cuerpo : Zona.cabeza, acierta: true, limpio: false),
+          for (int i = 0; i < fallados[q]; i++)
+            (zona: r.nextInt(3) == 0 ? Zona.cuerpo : Zona.cabeza, acierta: false, limpio: false),
+        ];
+      }(),
   ];
-
-  List<_Paso2D> golpesDe(int q, FightState en, int n) {
-    final int suyos = golpes[q] + fallados[q];
-    if (suyos == 0 || n <= 0) return const [];
-    final int enseno = min(suyos, n);
-    final int entran = golpes[q] == 0 ? 0 : max(1, (golpes[q] * enseno / suyos).round());
-    final List<Zona> zonas = [
-      for (final z in Zona.values) ...List<Zona>.filled(max(0, despues.zonas[q][z.index] - antes.zonas[q][z.index]), z),
-    ]..shuffle(r);
-    return [
-      for (int i = 0; i < enseno; i++)
-        () {
-          final bool acierta = i < entran;
-          Zona zona = acierta && i < zonas.length ? zonas[i] : Zona.cabeza;
-          if (zona == Zona.piernas && !armas.bajas) zona = Zona.cuerpo;
-          final (Accion a, int? v) = _golpeDe(zona, en, armas, r);
-          return paso(q, a, en, acierta: acierta, zona: zona, variante: v);
-        }(),
-    ];
+  // Algunos limpios se guardan para lo que se ve aparte (la caída, la rodilla
+  // al que entra a las piernas y el remate): no se pintan dos veces.
+  int reserva(int q, int cuantos) {
+    int hechos = 0;
+    while (hechos < cuantos) {
+      final int i = tiros[q].indexWhere((t) => t.limpio);
+      if (i < 0) break;
+      tiros[q].removeAt(i);
+      hechos++;
+    }
+    return hechos;
   }
 
-  final bool cambia = empieza != acaba || derribos[0] + derribos[1] > 0;
-  List<_Paso2D> tanda(FightState en, int parte) => [
-        for (int q = 0; q < 2; q++) ...golpesDe(q, en, cambia ? (cupo[q] + parte) ~/ 2 : cupo[q]),
-      ]..shuffle(r);
+  final bool acabaEnElSuelo = gana != null && fin!.porGolpe && _enElSueloDe(acaba);
+  final int golpesDeRemate = gana == null || !fin!.porGolpe ? 0 : (acabaEnElSuelo ? 4 : (fin.cae ? 1 : 3));
+  final int delRemate = golpesDeRemate == 0 ? 0 : reserva(gana!, golpesDeRemate);
+  final List<bool> conGolpeLaCaida = [for (int q = 0; q < 2; q++) caidas[q] > 0 && reserva(q, 1) == 1];
+  final List<bool> conRodilla = [
+    for (int q = 0; q < 2; q++) parados[q] > 0 && r.nextBool() && reserva(1 - q, 1) == 1,
+  ];
 
   FightState p = empieza;
   final int empiezaArriba = antes.mandaA ? 0 : 1;
   int arriba = empiezaArriba;
-  final List<_Paso2D> pasos = [...tanda(p, 1)];
-  for (int q = 0; q < 2; q++) {
-    for (int i = 0; i < min(2, parados[q]); i++) {
-      pasos.add(paso(q, Accion.derriboParado, p, acierta: false));
+  final int manda = despues.mandaA ? 0 : 1;
+  final List<_Paso2D> pasos = [];
+  // Si ha cambiado quién manda sin salir del suelo, primero lo raspa: lo que
+  // pega desde arriba es del nuevo.
+  if (_enElSueloDe(p) && _enElSueloDe(acaba) && arriba != manda) {
+    pasos.add(paso(manda, Accion.raspado, p));
+    arriba = manda;
+  }
+
+  // En combinaciones de dos a cuatro, turnándose.
+  final List<List<List<_Tiro>>> combos = [
+    for (int q = 0; q < 2; q++)
+      () {
+        tiros[q].shuffle(r);
+        final List<List<_Tiro>> l = [];
+        int i = 0;
+        while (i < tiros[q].length) {
+          final int n = min(tiros[q].length - i, 2 + r.nextInt(3));
+          l.add(tiros[q].sublist(i, i + n));
+          i += n;
+        }
+        return l;
+      }(),
+  ];
+  while (combos[0].isNotEmpty || combos[1].isNotEmpty) {
+    final int a = combos[0].length, b = combos[1].length;
+    final int q = r.nextInt(a + b) < a ? 0 : 1;
+    final List<(_Tiro, Accion, int?)> combo = [
+      for (final t in combos[q].removeAt(0))
+        () {
+          final (Accion x, int? v) = t.limpio || !t.acierta ? _golpeDe(t.zona, p, armas, r) : _golpeFlojo(t.zona, p, armas, r);
+          return (t, x, v);
+        }(),
+    ]
+      // Como se encadenan de verdad: las rectas delante y lo gordo al final.
+      ..sort((x, y) => x.$2.index.compareTo(y.$2.index));
+    for (int i = 0; i < combo.length; i++) {
+      final (_Tiro t, Accion x, int? v) = combo[i];
+      final bool patada = x == Accion.patadaBaja || x == Accion.patadaCuerpo || x == Accion.patadaAlta;
+      final bool flojo = t.acierta && !t.limpio;
+      final double ritmo = patada ? 0.82 : (i == 0 ? 0.8 : 0.64) * (flojo ? 0.9 : 1);
+      pasos.add(paso(q, x, p,
+          acierta: t.acierta,
+          zona: t.zona,
+          variante: v,
+          ritmo: ritmo,
+          flojo: flojo,
+          sigue: i > 0,
+          suma: !t.acierta ? null : (t.limpio ? unLimpio : const Suma(golpes: 1))));
     }
   }
-  final int manda = despues.mandaA ? 0 : 1;
+
+  for (int q = 0; q < 2; q++) {
+    for (int i = 0; i < min(2, parados[q]); i++) {
+      final bool rodilla = i == 0 && conRodilla[q];
+      // La rodilla es del que se defiende: se apunta aparte, sin moverse.
+      pasos.add(paso(q, Accion.derriboParado, p,
+          acierta: false, variante: rodilla ? 1 : null, suma: rodilla ? const Suma(golpes: 1, limpios: 1, delOtro: true) : null));
+    }
+  }
   // Las caídas son de pie: antes de que nadie lleve a nadie al suelo.
   for (int q = 0; q < 2; q++) {
     for (int i = 0; i < min(2, caidas[q]); i++) {
       if (_enElSueloDe(p)) pasos.add(paso(1 - q, Accion.levantarse, p = FightState.standing));
-      pasos.add(paso(q, Accion.caida, p));
+      pasos.add(paso(q, Accion.caida, p,
+          suma: i == 0 && conGolpeLaCaida[q]
+              ? Suma(golpes: 1, limpios: 1, caidas: min(2, caidas[q]) == 1 ? caidas[q] : 1)
+              : Suma(caidas: i == 0 ? 1 : caidas[q] - 1)));
       // En la MMA se le puede ir encima; en el ring se levanta solo.
       p = FightState.standing;
     }
@@ -254,7 +374,7 @@ Tramo guionDelMinuto({
   for (int q = 0; q < 2; q++) {
     if (derribos[q] > 0) {
       if (_enElSueloDe(p)) pasos.add(paso(1 - q, Accion.levantarse, p = FightState.standing));
-      pasos.add(paso(q, Accion.derribo, p = FightState.groundGuard));
+      pasos.add(paso(q, Accion.derribo, p = FightState.groundGuard, suma: Suma(derribos: derribos[q])));
       arriba = q;
     }
   }
@@ -282,7 +402,6 @@ Tramo guionDelMinuto({
       pasos.add(paso(q, Accion.intentoDeSumision, p));
     }
   }
-  if (cambia) pasos.addAll(tanda(p, 0));
   if (amonestado != null) pasos.add(paso(amonestado, Accion.amonestacion, p));
 
   // Cómo acaba.
@@ -295,14 +414,25 @@ Tramo guionDelMinuto({
       final (Accion a, Zona z, int? v) = _remate(fin.arma, p, armas);
       // No es un golpe suelto. En el suelo, los que hacen falta; de pie, si no
       // lo tumba, la ráfaga que obliga al árbitro a meterse.
-      if (!_enElSueloDe(p) && !fin.cae) {
-        final (Accion a1, int? v1) = _golpeDe(Zona.cuerpo, p, armas, r);
-        final (Accion a2, int? v2) = _golpeDe(Zona.cabeza, p, armas, r);
-        pasos.add(paso(gana, a1, p, zona: Zona.cuerpo, variante: v1));
-        pasos.add(paso(gana, a2, p, variante: v2));
-      }
-      for (int i = 0; i < (_enElSueloDe(p) ? 4 : 1); i++) {
-        pasos.add(paso(gana, a, p, zona: z, variante: v));
+      final List<(Accion, Zona, int?)> remate = [
+        if (!_enElSueloDe(p) && !fin.cae) ...[
+          (_golpeDe(Zona.cuerpo, p, armas, r).$1, Zona.cuerpo, null),
+          (_golpeDe(Zona.cabeza, p, armas, r).$1, Zona.cabeza, null),
+        ],
+        for (int i = 0; i < (_enElSueloDe(p) ? 4 : 1); i++) (a, z, v),
+      ];
+      // Cuentan los guardados; si sobran, van en los primeros.
+      final int extra = max(0, delRemate - remate.length);
+      for (int i = 0; i < remate.length; i++) {
+        final (Accion x, Zona zx, int? vx) = remate[i];
+        final int cuenta = (i < delRemate ? 1 : 0) + (i == 0 ? extra : 0);
+        final bool ultimo = i == remate.length - 1;
+        pasos.add(paso(gana, x, p,
+            zona: zx,
+            variante: vx,
+            sigue: i > 0,
+            ritmo: i > 0 ? 0.8 : 1,
+            suma: Suma(golpes: cuenta, limpios: cuenta, caidas: ultimo && caeAlFinal ? 1 : 0)));
       }
     } else {
       // Lo paran el médico, la esquina o las reglas: sin golpe final, el árbitro
@@ -311,9 +441,12 @@ Tramo guionDelMinuto({
     }
   }
 
-  final int ocupado = pasos.fold(0, (s, x) => s + x.accion.ms + _msDeRespiro2D);
+  // Dentro de una combinación van pegados; el respiro, entre una y otra.
+  int dura(_Paso2D x) => (x.accion.ms * x.ritmo).round();
+  final int sueltos = pasos.where((x) => !x.sigue).length;
+  final int ocupado = pasos.fold(0, (s, x) => s + dura(x) + (x.sigue ? 0 : _msDeRespiro2D));
   final int sobra = max(0, kMsMinimoDelMinuto - ocupado);
-  final int hueco = pasos.isEmpty ? 0 : sobra ~/ pasos.length;
+  final int hueco = sueltos == 0 ? 0 : max(180, sobra ~/ sueltos);
   final List<Suceso> guion = [];
   int ms = 0;
   if (antes.asalto == 1 && antes.minuto == 1) {
@@ -325,9 +458,16 @@ Tramo guionDelMinuto({
     ms += kMsMinimoDelMinuto;
   }
   for (final x in pasos) {
-    ms += hueco;
-    guion.add(Suceso(ms, x.quien, x.accion, zona: x.zona, acierta: x.acierta, posicion: x.posicion, variante: x.variante));
-    ms += x.accion.ms + _msDeRespiro2D;
+    if (!x.sigue) ms += hueco;
+    guion.add(Suceso(ms, x.quien, x.accion,
+        zona: x.zona,
+        acierta: x.acierta,
+        posicion: x.posicion,
+        variante: x.variante,
+        ritmo: x.ritmo,
+        flojo: x.flojo,
+        suma: x.suma));
+    ms += dura(x) + (x.sigue ? 0 : _msDeRespiro2D);
   }
   if (fin != null) {
     if (gana != null) {

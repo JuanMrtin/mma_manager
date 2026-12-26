@@ -354,7 +354,9 @@ class _Agarre {
 class _Agarres {
   final double desde, hasta;
   final List<_Agarre> lista;
-  const _Agarres(this.desde, this.hasta, this.lista);
+  /// Las del suelo: la mano que va a pegar se suelta antes.
+  final bool cede;
+  const _Agarres(this.desde, this.hasta, this.lista, {this.cede = false});
 
   double peso(double t) {
     const double borde = 0.035;
@@ -426,8 +428,8 @@ double _radioDe(_Parte p) => switch (p) {
 
 /// Cuánto toca un golpe en [t]: entra antes del impacto, se queda un instante
 /// y se suelta (el guion ya lleva el puño de vuelta).
-double _pesoDelGolpe(double t, double t0) {
-  const double antes = 0.05, queda = 0.012, despues = 0.045;
+double _pesoDelGolpe(double t, double t0, [double k = 1]) {
+  final double antes = 0.05 * k, queda = 0.012 * k, despues = 0.045 * k;
   if (t <= t0 - antes || t >= t0 + queda + despues) return 0;
   if (t < t0) return Curves.easeIn.transform((t - (t0 - antes)) / antes);
   if (t <= t0 + queda) return 1;
@@ -489,6 +491,9 @@ const _Postura _alzadoP =
 const _Postura _alzadoAltoP =
     _Postura(y: 0.98, tronco: -112, cabeza: -20, hD: 170, cD: 190, hT: 140, cT: 160, mD: 100, rD: 60, mT: 120, rT: 80);
 const _Postura _estampaP = _Postura(tronco: 55, cabeza: 35, hD: 60, cD: 60, hT: 50, cT: 50, mD: 50, rD: -10, mT: -30, rT: -50);
+/// Cayendo encima al derribar: rodillas en la lona y el pecho sobre el otro.
+const _Postura _caeEncimaP =
+    _Postura(y: 0.23, tronco: 62, cabeza: 30, hD: 36, cD: 48, hT: 56, cT: 66, mD: 46, rD: -88, mT: -18, rT: -82);
 const _Postura _montadoP =
     _Postura(y: 0.22, tronco: 22, cabeza: 18, hD: 60, cD: 120, hT: 160, cT: 100, mD: 30, rD: -88, mT: 24, rT: -88);
 const _Postura _golpeAbajoP =
@@ -686,7 +691,13 @@ class _Guion {
   /// los demás, los suyos son gestos (tapear, empujar) y se quedan donde van.
   final bool losDosPegan;
 
+  /// Una pelea entera: un tramo largo, con golpes muy seguidos. El contacto
+  /// se mide en tiempo, no en parte del tramo.
+  final bool enPelea;
+  double get _corto => enPelea ? min(1.0, 3000 / ms) : 1;
+
   _Guion({
+    this.enPelea = false,
     required this.ms,
     required this.claves,
     this.golpes = const [],
@@ -711,7 +722,7 @@ class _Guion {
     for (final _Golpe g in golpes) {
       if (g.suelo || !_pegan.contains(g.parte)) continue;
       if (!g.delActor && !losDosPegan) continue;
-      final double w = _pesoDelGolpe(t, g.t);
+      final double w = _pesoDelGolpe(t, g.t, _corto);
       if (w <= 0) continue;
       // El sitio se elige con cómo estaban al pegar, para que no salte.
       final (_Huesos a0, _Huesos r0) = crudo(g.t);
@@ -732,7 +743,8 @@ class _Guion {
       if (w > 0) {
         for (final _Agarre x in ag.lista) {
           final double? suelta = x.suelta;
-          final double wx = suelta == null ? w : min(w, ((suelta - t) / 0.035).clamp(0.0, 1.0));
+          double wx = suelta == null ? w : min(w, ((suelta - t) / 0.035).clamp(0.0, 1.0));
+          if (ag.cede) wx *= _libre(x, t);
           if (wx <= 0) continue;
           final _Huesos quien = x.delActor ? actor : receptor;
           final _Huesos otro = x.enSiMismo ? quien : (x.delActor ? receptor : actor);
@@ -753,6 +765,17 @@ class _Guion {
     return (actor, receptor);
   }
 
+  /// 0 si esa mano está pegando (o cargando el golpe), 1 si puede agarrar.
+  double _libre(_Agarre x, double t) {
+    double v = 1;
+    for (final _Golpe g in golpes) {
+      if (g.suelo || g.delActor != x.delActor) continue;
+      if (g.parte != x.parte && !(g.parte == _Parte.codoT && x.parte == _Parte.manoT)) continue;
+      v = min(v, (((t - g.t).abs() / (_corto * 0.1)) - 1).clamp(0.0, 1.0));
+    }
+    return v;
+  }
+
   /// Los guantes que se pintan encima en [t] (del que actúa o no, y cuál).
   List<(bool, _Parte)> guantesEncima(double t) {
     final _Agarres? ag = agarresEn(t);
@@ -767,7 +790,7 @@ class _Guion {
   /// que se vea el golpe (0 ninguno, 1 el brazo, 2 la pierna).
   int atrasDelante(double t) {
     for (final _Golpe g in golpes) {
-      if (!g.delActor || g.suelo || t < g.t - 0.1 || t > g.t + 0.08) continue;
+      if (!g.delActor || g.suelo || t < g.t - 0.1 * _corto || t > g.t + 0.08 * _corto) continue;
       if (g.parte == _Parte.manoT || g.parte == _Parte.codoT) return 1;
       if (g.parte == _Parte.pieT || g.parte == _Parte.rodillaT) return 2;
     }

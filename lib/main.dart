@@ -64,7 +64,7 @@ import 'widgets/kit.dart';
 import 'widgets/retransmision.dart';
 import 'aspecto.dart';
 import 'widgets/resumen_animado.dart';
-import 'dibujo_2d/escena.dart' show Combate2D, CuentasDePelea, FinDeLaPelea2D, SaltaElTramo, Tramo, guionDelMinuto;
+import 'dibujo_2d/escena.dart' show Combate2D, CuentasDePelea, FinDeLaPelea2D, SaltaElTramo, Suma, Tramo, guionDelMinuto;
 import 'widgets/sfx_hooks.dart';
 import 'anuncios.dart';
 import 'arranque.dart';
@@ -3185,6 +3185,10 @@ class _FightScreenState extends State<FightScreen>
   late final bool _en2D = AppPrefs.peleaEn2D;
   final GlobalKey _dibujo2D = GlobalKey();
   Tramo _tramo = const Tramo(0, []);
+
+  /// Lo que se ha visto conectar del minuto que se está dibujando: el marcador
+  /// sube con cada golpe.
+  final ValueNotifier<List<Suma>> _vivo = ValueNotifier(const [Suma(), Suma()]);
   VoidCallback? _porContar2D;
 
   /// Lo que enseña el marcador ahora. Se toma una vez en cada `build`.
@@ -3421,6 +3425,7 @@ class _FightScreenState extends State<FightScreen>
     _gradaTimer?.cancel();
     _goteo?.cancel();
     _calor?.cancel();
+    _vivo.dispose();
     _temblor.dispose();
     _fogonazo.dispose();
     _scrollCtrl.dispose();
@@ -3805,6 +3810,7 @@ class _FightScreenState extends State<FightScreen>
       contar();
       return;
     }
+    _vivo.value = const [Suma(), Suma()];
     setState(() {
       _porContar2D = contar;
       _tramo = tramo;
@@ -4217,12 +4223,19 @@ class _FightScreenState extends State<FightScreen>
       );
     }
 
-    return Row(children: [
-      celda('GOLPES', _mk.strikesA, _mk.strikesB),
-      celda('LIMPIOS', _mk.sigStrikesA, _mk.sigStrikesB),
-      if (!widget.boxeo) celda('DERRIBOS', _mk.takedownsA, _mk.takedownsB),
-      celda('CAÍDAS', _mk.knockdownsA, _mk.knockdownsB),
-    ]);
+    return ValueListenableBuilder<List<Suma>>(
+      valueListenable: _vivo,
+      builder: (context, vivo, _) {
+        // Mientras se dibuja el minuto, lo de antes más lo que se ha visto.
+        final List<Suma> v = _porContar2D != null ? vivo : const [Suma(), Suma()];
+        return Row(children: [
+          celda('GOLPES', _mk.strikesA + v[0].golpes, _mk.strikesB + v[1].golpes),
+          celda('LIMPIOS', _mk.sigStrikesA + v[0].limpios, _mk.sigStrikesB + v[1].limpios),
+          if (!widget.boxeo) celda('DERRIBOS', _mk.takedownsA + v[0].derribos, _mk.takedownsB + v[1].derribos),
+          celda('CAÍDAS', _mk.knockdownsA + v[0].caidas, _mk.knockdownsB + v[1].caidas),
+        ]);
+      },
+    );
   }
 
   Widget _franjaSuperior(String estado, Color estadoColor) => FranjaDeRetransmision(
@@ -4543,6 +4556,7 @@ class _FightScreenState extends State<FightScreen>
             rival: widget.opponentFighter.name,
             velocidad: _autoModo == 2 ? 2.2 : 1,
             alVer: _tramoVisto,
+            alSumar: (l) => _vivo.value = l,
           ),
           if (_rotulo case final r?) _vistaRotulo(r, arriba: true),
         ]),

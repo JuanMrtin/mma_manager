@@ -18,6 +18,7 @@ class Combate2D extends StatefulWidget {
     required this.yo,
     required this.rival,
     required this.alVer,
+    this.alSumar,
     this.velocidad = 1,
     this.saludo = true,
   });
@@ -35,6 +36,10 @@ class Combate2D extends StatefulWidget {
 
   /// Cuántas líneas del relato se pueden enseñar ya.
   final ValueChanged<int> alVer;
+
+  /// Lo que se lleva visto del minuto, de cada lado (0 eres tú): sube con cada
+  /// golpe que conecta.
+  final ValueChanged<List<Suma>>? alSumar;
   final double velocidad;
 
   /// Empezar saludándose. Sin él, para repetir una jugada suelta.
@@ -87,6 +92,14 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   _Movimiento? _mov;
   late _Aspecto _a, _b;
   List<Suceso> _sucesos = const [];
+
+  /// Los sucesos que suman, por el instante en que pasa, y por cuál va.
+  List<(double, int, Suma)> _sumas = const [];
+  int _sumado = 0;
+  List<Suma> _llevan = const [Suma(), Suma()];
+
+  /// Cuándo se da por vista cada línea: al conectar lo último que cuenta.
+  Map<int, double> _lanceVisto = const {};
   int _animados = 0, _contados = 0;
   double _tAntes = 0;
 
@@ -330,6 +343,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         m.accion(s, cierra, i);
       }
     }
+    m.soltar();
     // Acabada la pelea se quedan como han quedado: el que ha caído no se
     // levanta a ponerse en guardia.
     final bool acabada = sucesos.isNotEmpty &&
@@ -362,10 +376,26 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         apuro: m.apuro,
         masAgarres: m.agarres,
         losDosPegan: true,
+        enPelea: true,
       ),
       m.apretones,
     );
     _sucesos = sucesos;
+    _sumas = [
+      for (final s in sucesos)
+        if (s.suma case final x?) (s.ms + s.dura * s.accion.momento, x.delOtro ? 1 - s.quien : s.quien, x),
+    ]..sort((a, b) => a.$1.compareTo(b.$1));
+    _sumado = 0;
+    _llevan = const [Suma(), Suma()];
+    _lanceVisto = {
+      for (final s in sucesos)
+        if (s.lance >= 0 && s.accion != Accion.celebracion && s.accion != Accion.finDeLaPelea)
+          s.lance: s.ms + s.dura * s.accion.momento,
+    };
+    // Las líneas sin movimiento propio (o solo la celebración), al empezarlo.
+    for (final s in sucesos) {
+      if (s.lance >= 0) _lanceVisto.putIfAbsent(s.lance, () => s.ms.toDouble());
+    }
     _coreo = c;
     _mov = _Movimiento(c.guion);
     _tAntes = 0;
@@ -410,9 +440,16 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     // El final no se cuenta hasta haberlo visto entero: si no, el cartel del
     // ganador tapa la llave o el golpe que lo decide.
     final int ultima = widget.lances.indexWhere((x) => x.tipo == TipoDeLance.final_);
-    for (final s in _sucesos) {
-      if (s.lance >= 0 && (ultima < 0 || s.lance < ultima) && s.ms <= delGuion) _contar(s.lance + 1);
+    for (final MapEntry(key: lance, value: cuando) in _lanceVisto.entries) {
+      if ((ultima < 0 || lance < ultima) && cuando <= delGuion) _contar(lance + 1);
     }
+    bool suma = false;
+    while (_sumado < _sumas.length && _sumas[_sumado].$1 <= delGuion) {
+      final (_, int q, Suma x) = _sumas[_sumado++];
+      _llevan = [q == 0 ? _llevan[0] + x : _llevan[0], q == 1 ? _llevan[1] + x : _llevan[1]];
+      suma = true;
+    }
+    if (suma) widget.alSumar?.call(_llevan);
     if (ms >= c.guion.ms) {
       _reloj.stop();
       _contar(_animados);
