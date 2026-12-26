@@ -296,7 +296,9 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
           m.accion(Suceso(s.ms, s.quien, Accion.celebracion), false, i);
         }
       } else {
-        m.accion(s, false, i);
+        // La llave que acaba el combate se aprieta hasta el final.
+        final bool cierra = s.accion == Accion.intentoDeSumision && s.lance >= 0 && s.lance < widget.lances.length && widget.lances[s.lance].tipo == TipoDeLance.final_;
+        m.accion(s, cierra, i);
       }
     }
     // Acabada la pelea se quedan como han quedado: el que ha caído no se
@@ -374,8 +376,11 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     _ms.value = ms;
     _sonar(c.guion, ms / c.guion.ms);
     final int delGuion = (c.guion.tDe(ms / c.guion.ms) * c.guion.ms).round();
+    // El final no se cuenta hasta haberlo visto entero: si no, el cartel del
+    // ganador tapa la llave o el golpe que lo decide.
+    final int ultima = widget.lances.indexWhere((x) => x.tipo == TipoDeLance.final_);
     for (final s in _sucesos) {
-      if (s.lance >= 0 && s.ms <= delGuion) _contar(s.lance + 1);
+      if (s.lance >= 0 && (ultima < 0 || s.lance < ultima) && s.ms <= delGuion) _contar(s.lance + 1);
     }
     if (ms >= c.guion.ms) {
       _reloj.stop();

@@ -106,6 +106,28 @@ void main() {
     }
   });
 
+  // El cartel del ganador sale al contarse la última línea: no puede contarse
+  // antes de haber visto la llave que la decide.
+  testWidgets('el final no se cuenta hasta haberlo visto', (tester) async {
+    const String llave = 'una llave de brazo';
+    final List<Lance> lances = [
+      const Lance('Saludo', TipoDeLance.ambiente, 0, 1, 0, ''),
+      const Lance(llave, TipoDeLance.final_, 1, 1, 90, '', tecnica: llave),
+    ];
+    int vistas = 0;
+    await tester.pumpWidget(MaterialApp(
+      home: Combate2D(deporte: Deporte.jiujitsu, lances: lances, yo: 'Juan Prueba', rival: 'Otro Rival', alVer: (n) => vistas = n),
+    ));
+    int ms = 0;
+    while (vistas < lances.length && ms < 60000) {
+      await tester.pump(const Duration(milliseconds: 100));
+      ms += 100;
+    }
+    expect(vistas, lances.length);
+    expect(ms, greaterThan(Accion.saludo.ms + Accion.intentoDeSumision.ms + Accion.celebracion.ms));
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('cada deporte se ve de principio a fin', (tester) async {
     final bool capturas = Platform.environment['CAPTURAS'] == '1';
     tester.view
