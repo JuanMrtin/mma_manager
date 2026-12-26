@@ -1,7 +1,7 @@
 // Graba peleas enteras en 2D, fotograma a fotograma, para verlas en vídeo. Solo
 // con GRABAR=1 (.github/workflows/grabar.yml); sin él no hace nada. Se graba
 // al cambiar este archivo (cada grabación, desde cero; la última, con los derribos
-// y el suelo nuevos).
+// y el suelo nuevos y los escenarios por promotora: la de MMA, en la UFA).
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -17,6 +17,7 @@ import 'package:mma_manager/disciplinas.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/main.dart' show FightScreen;
 import 'package:mma_manager/manager.dart';
+import 'package:mma_manager/recintos.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/tatami_screen.dart';
 import 'package:mma_manager/theme/app_theme.dart';
@@ -127,7 +128,8 @@ void main() {
       camara = _Camara(tester, 'build/grabacion/mma');
       final Fighter tu = _f('Juan Martín', 74, poder: 62), rival = _f('Rubén Ortega', 73, poder: 62);
       await tester.pumpWidget(const SizedBox());
-      await _pon(tester, FightScreen(key: ValueKey(semilla), playerFighter: tu, opponentFighter: rival, momentosEnVideo: true));
+      await _pon(tester, FightScreen(key: ValueKey(semilla), playerFighter: tu, opponentFighter: rival,
+          momentosEnVideo: true, recinto: Recinto.de('UFA', 100, 'UFA')));
       await camara.asentar();
       await camara.rueda(_fps * 2);
       await tester.tap(find.text('QUE SUENE LA CAMPANA'));
