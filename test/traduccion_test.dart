@@ -19,8 +19,8 @@ const Set<String> _excluir = {
   'fighter_database.dart', 'atletas_banco.dart', 'app_lang.dart', 'eventos_texto.dart', 'narrativa.dart', 'name_pools.dart',
   'es_en.dart', 'es_pt.dart', 'traducir.dart', 'tx.dart', 'nombres_abril.dart', 'prensa_claves.dart',
   'prospectos.dart', 'cercanos_nombres.dart', 'continentes.dart',
-  // Trozos de las técnicas para elegir su dibujo: no se pintan.
-  'tipos.dart',
+  // Trozos de las técnicas y de las frases para elegir su dibujo: no se pintan.
+  'tipos.dart', 'gestos.dart',
   // Las palabras de cada deporte: patrones para vigilar, no texto.
   'voz_de_deporte.dart',
   // Los luchadores en 3D: solo nombres de clips y avisos de depuración.
