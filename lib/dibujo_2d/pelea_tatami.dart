@@ -91,7 +91,6 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   _Coreografia? _coreo;
   _Movimiento? _mov;
   late _Aspecto _a, _b;
-  List<Suceso> _sucesos = const [];
 
   /// Los sucesos que suman, por el instante en que pasa, y por cuál va.
   List<(double, int, Suma)> _sumas = const [];
@@ -380,7 +379,6 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       ),
       m.apretones,
     );
-    _sucesos = sucesos;
     _sumas = [
       for (final s in sucesos)
         if (s.suma case final x?) (s.ms + s.dura * s.accion.momento, x.delOtro ? 1 - s.quien : s.quien, x),
