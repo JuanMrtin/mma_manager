@@ -2743,11 +2743,19 @@ class _Escena extends CustomPainter {
   double _zoom(Size s) {
     if (!deCerca) return f.zoom;
     final double u = _unidad(s);
-    // Sin que los pies se salgan por abajo ni ninguno de los dos por un lado.
+    // Sin que los pies se salgan por abajo, ni ninguno de los dos por un lado,
+    // ni por arriba cuando a uno lo levantan.
+    double arriba = 0;
+    for (final _Huesos h in [f.actor, f.receptor]) {
+      for (final double y in [h.cabeza.dy - 0.12, h.punoD.dy, h.punoT.dy, h.pieD.dy, h.pieT.dy, h.cadera.dy]) {
+        arriba = min(arriba, y);
+      }
+    }
+    final double porArriba = 0.58 * s.height / (u * max(0.2, f.foco.dy - arriba));
     final double separados = (f.actor.cadera.dx - f.receptor.cadera.dx).abs();
     final double porAbajo = 0.37 * s.height / (u * max(0.2, -f.foco.dy));
     final double porLosLados = s.width / (u * max(1.9, separados + 0.9));
-    return max(f.zoom, min(f.zoom * 1.4, min(1.8, min(porAbajo, porLosLados))));
+    return max(f.zoom, min(f.zoom * 1.55, min(1.85, min(porArriba, min(porAbajo, porLosLados)))));
   }
 
   static const double _radioLona = 1.7, _aplaste = 0.22, _altoReja = 0.95;
@@ -3353,7 +3361,7 @@ class _Escena extends CustomPainter {
 
   /// El zoom más cerrado de los planos (con el empujón de los golpes): la
   /// imagen de la jaula se hace para que ahí tampoco se vea borrosa.
-  static const double _zoomMaximo = 1.75;
+  static const double _zoomMaximo = 1.85;
 
   /// De dónde es la imagen que hay hecha: una jaula o un ring.
   static LugarDelVideo _lugarDeLaImagen = LugarDelVideo.jaula;
