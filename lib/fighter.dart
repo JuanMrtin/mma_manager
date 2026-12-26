@@ -245,7 +245,7 @@ const Map<String, List<String>> kSubSkillsByCategory = {
 /// lo que se llama como alguien («Gimnasio Rosales», nunca «Gimnasio Jr.»).
 String apellidoDe(String nombre) {
   final List<String> l = nombre.trim().split(RegExp(r'\s+'));
-  while (l.length > 1 && const {'Jr', 'Jr.', 'Sr', 'Sr.', 'II', 'III', 'IV'}.contains(l.last)) {
+  while (l.length > 1 && const {'jr', 'jr.', 'sr', 'sr.', 'ii', 'iii', 'iv'}.contains(l.last.toLowerCase())) {
     l.removeLast();
   }
   return l.last;

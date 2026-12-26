@@ -594,7 +594,7 @@ class Historias {
 
 /// Una agencia, un rol de esquina o un puesto del personal no son nadie con
 /// quien reencontrarse: no escriben ni se toman algo contigo.
-bool esDePersonas(Hecho h) => !const {'agente', 'esquina', 'personal'}.contains(h.datos['que']);
+bool esDePersonas(Hecho h) => !const {'agente', 'esquina'}.contains(h.datos['que']);
 
 /// Lo último que os hicisteis: una pelea o un gesto. Un título o un contrato
 /// que llegue después no lo tapa.

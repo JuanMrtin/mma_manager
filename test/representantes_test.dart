@@ -302,7 +302,7 @@ void main() {
       m.pendingEvent = null;
       m.mesDeLosRepresentantes();
       final RandomEvent? ev = m.pendingEvent;
-      expect(ev?.title, 'Cobra de los dos lados de la jaula');
+      expect(ev?.title, 'Cobra de los dos lados');
       m.pendingEvent = null;
       [ev!.onOptionA, ev.onOptionB, ev.onOptionC!][op](m);
       if (op == 0) expect(o.clientes.containsKey(m.idDe(rival)), isFalse, reason: 'con esa confianza te elige a ti');
