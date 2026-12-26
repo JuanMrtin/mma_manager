@@ -11,7 +11,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/app_prefs.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/dibujo_2d/escena.dart';
-import 'package:mma_manager/carrera_deportes.dart';
 import 'package:mma_manager/deportes_de_la_partida.dart';
 import 'package:mma_manager/disciplinas.dart' hide Accion;
 import 'package:mma_manager/fight_engine.dart' show FightState;
