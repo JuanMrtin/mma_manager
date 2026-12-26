@@ -79,6 +79,12 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   /// Como mucho 60 dibujos por segundo, también en pantallas de 120. Se mide
   /// en tiempo de verdad: a otra velocidad sigue yendo igual de fino.
   static const Duration _entreDibujos = Duration(milliseconds: 15);
+
+  /// Acabado el tramo, mientras llega el siguiente, siguen respirando (a menos
+  /// dibujos, y un rato como mucho).
+  static const Duration _entreReposo = Duration(milliseconds: 32);
+  static const int _msDeReposo = 20000;
+  bool _quieta = false;
   Duration _ultimoDibujo = Duration.zero;
 
   /// Cuántos dibujos hay a la vez (el del combate y el del vídeo encima): las
@@ -401,6 +407,9 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     _ultimoTic = Duration.zero;
     _ultimoDibujo = Duration.zero;
     _ms.value = 0;
+    // Acabada la pelea, se quedan como han quedado.
+    _quieta = sucesos.isNotEmpty &&
+        (sucesos.last.accion == Accion.finDeLaPelea || sucesos.last.accion == Accion.celebracion);
     _reloj.start();
   }
 
@@ -429,12 +438,16 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     final double deprisa = MediaQuery.disableAnimationsOf(context) ? 1000 : widget.velocidad;
     _msVistos += (pasado - _ultimoTic).inMicroseconds * deprisa / 1000;
     _ultimoTic = pasado;
-    final int ms = min(c.guion.ms, _msVistos.round());
-    if (pasado - _ultimoDibujo < _entreDibujos && ms < c.guion.ms) return;
+    final int dur = c.guion.ms;
+    final int hasta = _quieta || MediaQuery.disableAnimationsOf(context) ? dur : dur + _msDeReposo;
+    final int ms = min(hasta, _msVistos.round());
+    final bool cruza = _ms.value < dur && ms >= dur;
+    if (!cruza && ms < hasta && pasado - _ultimoDibujo < (ms > dur ? _entreReposo : _entreDibujos)) return;
     _ultimoDibujo = pasado;
     _ms.value = ms;
-    _sonar(c.guion, ms / c.guion.ms);
-    final int delGuion = (c.guion.tDe(ms / c.guion.ms) * c.guion.ms).round();
+    final int visto = min(ms, dur);
+    _sonar(c.guion, visto / dur);
+    final int delGuion = (c.guion.tDe(visto / dur) * dur).round();
     // El final no se cuenta hasta haberlo visto entero: si no, el cartel del
     // ganador tapa la llave o el golpe que lo decide.
     final int ultima = widget.lances.indexWhere((x) => x.tipo == TipoDeLance.final_);
@@ -448,10 +461,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       suma = true;
     }
     if (suma) widget.alSumar?.call(_llevan);
-    if (ms >= c.guion.ms) {
-      _reloj.stop();
-      _contar(_animados);
-    }
+    if (ms >= dur) _contar(_animados);
+    if (ms >= hasta) _reloj.stop();
   }
 
   void _sonar(_Guion g, double real) {
@@ -473,15 +484,33 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     super.dispose();
   }
 
+  /// Respirando y midiéndose: el pecho, las manos y, de pie, las rodillas.
+  _Postura _respira(_Postura p, double ms, double fase) {
+    final double k = min(1.0, ms / 300);
+    final double s = sin(ms / 260 + fase) * k, s2 = sin(ms / 410 + fase * 1.7) * k;
+    final double pierna = p.y == null ? 3.2 * s : 0;
+    return p.con(
+        tronco: p.tronco + 1.8 * s2,
+        cabeza: p.cabeza - 1.5 * s2,
+        hD: p.hD + 4 * s,
+        hT: p.hT - 3 * s2,
+        mD: p.mD + pierna,
+        rD: p.rD - pierna,
+        mT: p.mT + pierna,
+        rT: p.rT - pierna);
+  }
+
   _Fotograma _fotograma(double real) {
     final _Guion g = _coreo!.guion;
     final _Movimiento mov = _mov!;
-    final double t = g.tDe(real);
+    final double t = g.tDe(min(real, 1.0));
     final double seg = real * g.ms / 1000;
+    final double reposo = max(0.0, real * g.ms - g.ms);
 
     (_Huesos, _Huesos) crudo(double tt) {
       final (_Postura a, _Postura r, _) = mov.en(tt.clamp(0.0, 1.0));
-      return (_Huesos.de(a), _Huesos.de(r));
+      if (reposo <= 0) return (_Huesos.de(a), _Huesos.de(r));
+      return (_Huesos.de(_respira(a, reposo, 0)), _Huesos.de(_respira(r, reposo, pi)));
     }
 
     (_Huesos, _Huesos) pareja(double tt) {
