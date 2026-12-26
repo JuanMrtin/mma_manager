@@ -1090,7 +1090,7 @@ class _Montador {
     arbitro = _esperaP.en(q == 0 ? 0.95 : -0.95, q == 0 ? -1 : 1);
     // Entre los dos, sin taparle: se ve bien cómo ha quedado el que pierde. Si
     // el que pierde se ha levantado, el árbitro le mira a él.
-    final double px = q == 0 ? 0.12 + x : -0.12 - x;
+    final double px = q == 0 ? 0.17 + x : -0.17 - x;
     final _Postura para = _paraP.en(px, (q == 0) == (s.gesto == Gesto.finNoSigue) ? 1 : -1);
     if (porSumision) {
       // El tapeo y a celebrarlo.

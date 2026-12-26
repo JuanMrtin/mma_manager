@@ -65,7 +65,8 @@ import 'widgets/kit.dart';
 import 'widgets/retransmision.dart';
 import 'aspecto.dart';
 import 'widgets/resumen_animado.dart';
-import 'dibujo_2d/escena.dart' show Accion, Combate2D, CuentasDePelea, FinDeLaPelea2D, SaltaElTramo, Suceso, Suma, Tramo, guionDelMinuto, sinAireDe;
+import 'dibujo_2d/escena.dart'
+    show Accion, Combate2D, CuentasDePelea, FinDeLaPelea2D, SaltaElTramo, Suceso, Suma, Tramo, guionDelMinuto, prepararEscenaDeTapiz, sinAireDe;
 import 'widgets/sfx_hooks.dart';
 import 'anuncios.dart';
 import 'arranque.dart';
@@ -3366,9 +3367,16 @@ class _FightScreenState extends State<FightScreen>
     // ya, con el cartel en pantalla: sin esto, el primer momento en vídeo de
     // la pelea abría con un tirón de un cuarto de segundo (medido en el
     // emulador, diciembre de 2026).
-    if (widget.momentosEnVideo && FightScreen.videosDeMomentos) {
+    // En 2D, lo mismo con su escenario: se deja hecho con el cartel delante,
+    // para que la campana no abra con un tirón.
+    if (_en2D) {
+      _calor = Timer(const Duration(milliseconds: 500), () {
+        if (mounted) prepararEscenaDeTapiz(_deporte, _escenaEn2D(context), widget.recinto);
+      });
+    }
+    if (!_en2D && widget.momentosEnVideo && FightScreen.videosDeMomentos) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && !_en2D) ResumenAnimado.prepararElFondo(MediaQuery.sizeOf(context));
+        if (mounted) ResumenAnimado.prepararElFondo(MediaQuery.sizeOf(context));
         _precalentarVideos(1);
       });
       // Con el cartel ya quieto, se calienta el vídeo debajo de él.
@@ -4638,6 +4646,13 @@ class _FightScreenState extends State<FightScreen>
   }
 
   /// La pelea en 2D y, debajo, lo último que se ha contado.
+  /// Lo que medirá el dibujo en 2D, antes de que exista: la última vez que se
+  /// pintó, o lo que deja la pantalla de la pelea.
+  Size _escenaEn2D(BuildContext context) {
+    final Size pantalla = MediaQuery.sizeOf(context);
+    return Combate2D.tamanoDe(pantalla) ?? Size(pantalla.width, (pantalla.height - 420).clamp(120.0, 620.0));
+  }
+
   Widget _vista2D() {
     String texto = '';
     Color color = AppColors.silver;

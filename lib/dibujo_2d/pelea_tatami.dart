@@ -10,6 +10,9 @@ abstract interface class SaltaElTramo {
 
 /// El nombre de la marca no se toca; esto es lo que se ve de cada combate.
 class Combate2D extends StatefulWidget {
+  /// Lo que midió el dibujo la última vez en una pantalla de este ancho.
+  static Size? tamanoDe(Size pantalla) => _Escena.escenaDe(pantalla);
+
   const Combate2D({
     super.key,
     required this.deporte,
