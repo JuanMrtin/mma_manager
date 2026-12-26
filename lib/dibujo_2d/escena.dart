@@ -29,6 +29,7 @@ import '../theme/app_theme.dart';
 import '../theme/marca.dart';
 
 part 'coreografia.dart';
+part 'gestos.dart';
 part 'guion_minuto.dart';
 part 'variantes.dart';
 part 'tipos.dart';

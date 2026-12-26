@@ -280,6 +280,8 @@ class _Montador {
     // La estocada larga del kárate, y la rodilla que lo dobla.
     if (s.variante == 3) maneras = [_m(_estocadaP, _Parte.manoD)];
     if (s.variante == 4) maneras = [_m(_directoP, _Parte.manoT)];
+    // Si la frase no habla de giro, no se da la espalda.
+    if (s.variante == 0) maneras = [for (final m in maneras) if (!m.giro) m];
     final _Manera como = maneras[turno(s.accion, s.asalto - 1) % maneras.length];
     if (como.parte == _Parte.manoT || como.parte == _Parte.codoT) suelta = q;
     double fuerza = switch (s.accion) {
@@ -508,6 +510,13 @@ class _Montador {
       arbitro = antes;
       clave(ini + d, neutro());
       apoyar(ini, s.fin.toDouble());
+      return;
+    }
+    if (s.gesto != null && s.accion != Accion.finDeLaPelea) {
+      soltar();
+      plano(ini);
+      gesto(s, porSumision);
+      suelta = null;
       return;
     }
     if (s.accion.index <= Accion.golpeEnElSuelo.index) {
@@ -1090,13 +1099,29 @@ class _Montador {
       sitio = _Sitio.pie;
       clave(ini + d * 0.12, _lados(q, _guardia(-0.12 + x), _cayendoP.en(0.40 + x, -1)), curva: Curves.easeIn, capas: _Capas.normal);
       // Cae de espaldas, de bruces o se queda sentado.
-      final _Postura quedaAsi = switch ((s.ms ~/ 100 + s.asalto) % 3) {
+      _Postura quedaAsi = switch ((s.ms ~/ 100 + s.asalto) % 3) {
         0 => _lonaP,
         1 => _bocaAbajoP,
         _ => _sentadoP.con(tronco: -20, cabeza: 34),
       };
+      // Lo que cuente la frase: de rodillas, o que intenta levantarse.
+      if (s.gesto == Gesto.finGancho) quedaAsi = _arrodilladoP.con(tronco: 30, cabeza: 40);
+      if (s.gesto == Gesto.finSeSienta || s.gesto == Gesto.finNoSigue) quedaAsi = _sentadoP.con(tronco: -20, cabeza: 34);
       clave(ini + d * 0.26, _lados(q, _guardia(-0.10 + x), quedaAsi.en(0.46 + x, -1)), curva: Curves.easeIn, capas: _Capas.normal);
       porrazo(ini + d * 0.26, 0.8, o);
+      if (s.gesto == Gesto.finSeSienta) {
+        // Se levanta a medias, las piernas no le aguantan y vuelve a sentarse.
+        clave(ini + d * 0.34, _lados(q, _guardia(-0.50 + x), _rodillaP.en(0.46 + x, -1)), capas: _Capas.normal);
+        clave(ini + d * 0.40, _lados(q, _guardia(-0.50 + x), _cojeaP.en(0.46 + x, -1)), capas: _Capas.normal);
+        clave(ini + d * 0.46, _lados(q, _guardia(-0.40 + x), quedaAsi.en(0.46 + x, -1)), curva: Curves.easeIn, capas: _Capas.normal);
+        porrazo(ini + d * 0.46, 0.4, o);
+      } else if (s.gesto == Gesto.finNoSigue) {
+        // Se pone de pie, pero el árbitro le mira y lo para.
+        clave(ini + d * 0.34, _lados(q, _guardia(-0.50 + x), _rodillaP.en(0.46 + x, -1)), capas: _Capas.normal);
+        clave(ini + d * 0.42, _lados(q, _guardia(-0.50 + x), _guardia(0.46 + x, -1).con(tronco: -6, hD: 20, cD: 80, hT: 10, cT: 60)),
+            capas: _Capas.normal);
+        quedaAsi = _tambaleoP;
+      }
       arbitro = para;
       clave(ini + d * 0.50, _lados(q, _victoriaP.en(-0.20 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
     }

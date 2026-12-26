@@ -7,8 +7,10 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/deportes_banco.dart';
 import 'package:mma_manager/dibujo_2d/escena.dart';
 import 'package:mma_manager/disciplinas.dart' hide Accion;
+import 'package:mma_manager/fight_engine.dart' show FightState;
 import 'package:mma_manager/tatami.dart';
 
 final GlobalKey _marco = GlobalKey();
@@ -41,6 +43,47 @@ void main() {
         final Object clave = (x.accion, x.zona, x.variante, x.acabaEn);
         expect(vistas[clave], isNull, reason: '$d: "$t" se ve igual que "${vistas[clave]}"');
         vistas[clave] = t;
+      }
+    }
+  });
+
+  test('cada gesto propio sale de una frase que sigue en el banco', () {
+    for (final (String t, String trozo, Gesto g) in kGestos) {
+      final bool sale = kBancoDeportes.entries.any((e) =>
+          (e.key.endsWith('|$t') || e.key.endsWith('|ver.$t')) && e.value.any((f) => f.contains(trozo)));
+      expect(sale, isTrue, reason: '${g.name}: «$trozo» de «$t» no está en el banco');
+      // Y la primera regla que encaja es la suya, no otra.
+      expect(gestoDe(t, '... $trozo ...'), g, reason: '${g.name}: «$trozo» la tapa otra regla');
+    }
+    final Set<Gesto> usados = {for (final x in kGestos) x.$3};
+    expect(Gesto.values.where((g) => !usados.contains(g)), isEmpty, reason: 'gestos que ninguna frase pide');
+  });
+
+  testWidgets('cada gesto propio se anima entero, lo haga uno u otro', (tester) async {
+    for (final g in Gesto.values) {
+      for (final int q in [0, 1]) {
+        final List<Suceso> l = [
+          Suceso(250, q, g.accion,
+              zona: g.zona,
+              posicion: g.en ?? (g.enSuelo ? FightState.groundGuard : FightState.standing),
+              gesto: g),
+          if (g.acaba) Suceso(250 + g.ms + 40, q, Accion.finDeLaPelea, gesto: g),
+        ];
+        await tester.pumpWidget(MaterialApp(
+          home: Combate2D(
+            key: ValueKey('${g.name} $q'),
+            deporte: Deporte.jiujitsu,
+            tramo: Tramo(1, l,
+                posicion: g.enSuelo ? FightState.groundGuard : FightState.standing, arriba: g.desdeAbajo ? 1 - q : q),
+            yo: 'Juan Prueba',
+            rival: 'Otro Rival',
+            alVer: (_) {},
+          ),
+        ));
+        for (int t = 0; t < l.last.fin + 300; t += 110) {
+          await tester.pump(const Duration(milliseconds: 110));
+          expect(tester.takeException(), isNull, reason: '${g.name} $q en $t');
+        }
       }
     }
   });

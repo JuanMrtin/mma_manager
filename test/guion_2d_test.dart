@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/deportes_banco.dart';
 import 'package:mma_manager/dibujo_2d/escena.dart';
 import 'package:mma_manager/disciplinas.dart' show Deporte;
 import 'package:mma_manager/fight_engine.dart' show FightState;
@@ -16,7 +17,7 @@ final GlobalKey _marco = GlobalKey();
 const int _momentos = 12;
 const Size _cuadro = Size(330, 250);
 
-typedef _Caso = ({String nombre, Deporte? deporte, FightState empieza, List<Suceso> sucesos});
+typedef _Caso = ({String nombre, Deporte? deporte, FightState empieza, int arriba, List<Suceso> sucesos});
 
 _Caso _c(String nombre, List<(int, Accion)> que,
     {Deporte? d, FightState empieza = FightState.standing, FightState? acaba, int? variante, bool acierta = true, Zona zona = Zona.cabeza}) {
@@ -26,10 +27,46 @@ _Caso _c(String nombre, List<(int, Accion)> que,
     l.add(Suceso(ms, q, a, posicion: acaba ?? empieza, variante: variante, acierta: acierta, zona: zona));
     ms += a.ms + 40;
   }
-  return (nombre: nombre, deporte: d, empieza: empieza, sucesos: l);
+  return (nombre: nombre, deporte: d, empieza: empieza, arriba: 0, sucesos: l);
+}
+
+/// El deporte en cuyo relato sale el gesto, para pintar su ropa y su tapiz.
+Deporte _deporteDe(Gesto g) {
+  for (final (String t, String trozo, Gesto x) in kGestos) {
+    if (x != g) continue;
+    for (final MapEntry(key: clave, value: frases) in kBancoDeportes.entries) {
+      final int raya = clave.indexOf('|');
+      final String de = clave.substring(raya + 1);
+      if (raya > 0 && (de == t || de == 'ver.$t') && frases.any((f) => f.contains(trozo))) {
+        return Deporte.de(clave.substring(0, raya)) ?? Deporte.jiujitsu;
+      }
+    }
+  }
+  return Deporte.jiujitsu;
+}
+
+/// Un movimiento propio de una frase, desde donde empieza.
+_Caso _g(Gesto g, Deporte d) {
+  final FightState empieza = !g.enSuelo
+      ? FightState.standing
+      : g.accion == Accion.pase
+          ? FightState.groundGuard
+          : g.accion == Accion.raspado
+              ? (g == Gesto.cambiaLaCadera || g == Gesto.saleBajoElBrazo ? FightState.groundBack : FightState.groundGuard)
+              : g.en ?? FightState.groundBack;
+  final int arriba = g.desdeAbajo ? 1 : 0;
+  final List<Suceso> l = [
+    Suceso(0, 0, g.accion, zona: g.zona, posicion: g.en ?? (g.enSuelo ? FightState.groundGuard : FightState.standing), gesto: g),
+    if (g.acaba) Suceso(g.ms + 40, 0, Accion.finDeLaPelea, gesto: g),
+  ];
+  return (nombre: g.name, deporte: d, empieza: empieza, arriba: arriba, sucesos: l);
 }
 
 final Map<String, List<_Caso>> _laminas = {
+  for (int i = 0; i * 7 < Gesto.values.length; i++)
+    'gestos_${(i + 1).toString().padLeft(2, '0')}': [
+      for (final g in Gesto.values.skip(i * 7).take(7)) _g(g, _deporteDe(g)),
+    ],
   'derribos_1': [
     for (int v = 0; v <= 6; v++) _c('derribo $v', [(0, Accion.derribo)], variante: v, acaba: FightState.groundGuard),
   ],
@@ -376,7 +413,8 @@ void main() {
         }
         final List<Suceso> l = [
           for (final s in caso.sucesos)
-            Suceso(s.ms + 250, s.quien, s.accion, zona: s.zona, acierta: s.acierta, posicion: s.posicion, variante: s.variante),
+            Suceso(s.ms + 250, s.quien, s.accion,
+                zona: s.zona, acierta: s.acierta, posicion: s.posicion, variante: s.variante, gesto: s.gesto),
         ];
         await tester.pumpWidget(MaterialApp(
           debugShowCheckedModeBanner: false,
@@ -385,7 +423,7 @@ void main() {
             child: Combate2D(
               key: ValueKey('$lamina ${caso.nombre}'),
               deporte: caso.deporte,
-              tramo: Tramo(1, l, posicion: caso.empieza),
+              tramo: Tramo(1, l, posicion: caso.empieza, arriba: caso.arriba),
               yo: 'Juan Prueba',
               rival: 'Otro Rival',
               alVer: (_) {},

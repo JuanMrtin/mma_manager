@@ -85,7 +85,8 @@ class Suceso {
       this.lance = -1,
       this.ritmo = 1,
       this.flojo = false,
-      this.suma});
+      this.suma,
+      this.gesto});
 
   /// Desde que empieza el tramo.
   final int ms;
@@ -113,7 +114,17 @@ class Suceso {
 
   final Suma? suma;
 
-  int get dura => (accion.ms * ritmo).round();
+  /// El movimiento propio de la frase que lo cuenta, si lo tiene.
+  final Gesto? gesto;
+
+  /// El gesto, si es el de este suceso: el final de la pelea lo lleva solo
+  /// para saber cómo acaba el que pierde.
+  Gesto? get _propio => gesto?.accion == accion ? gesto : null;
+
+  int get dura => ((_propio?.ms ?? accion.ms) * ritmo).round();
+
+  /// En qué parte de la animación pasa lo que cuenta.
+  double get momento => _propio?.momento ?? accion.momento;
   int get fin => ms + dura;
   int get asalto => 1;
 }

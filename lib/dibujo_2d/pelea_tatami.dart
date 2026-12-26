@@ -232,17 +232,63 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
           x.tipo != TipoDeLance.final_) {
         for (final p in l.reversed) {
           if (p.lance != i - 1) continue;
-          ms = max(ms, (p.ms + p.dura * p.accion.momento).ceil() + _kMsDeLectura);
+          ms = max(ms, (p.ms + p.dura * p.momento).ceil() + _kMsDeLectura);
           break;
         }
       }
       if (x.tecnica.isNotEmpty) {
         final d = dibujoDe(x.tecnica);
+        // Si la frase cuenta un gesto concreto, se dibuja ese.
+        final Gesto? g = gestoDe(x.tecnica, x.texto);
         final bool fin = x.tipo == TipoDeLance.final_;
         if (d.accion == Accion.finDeLaPelea) {
-          pon(Suceso(ms, q, Accion.directo, lance: i));
-          pon(Suceso(ms, q, Accion.finDeLaPelea, lance: i));
+          if (g != null && _estado.sitio == _Sitio.suelo) {
+            pon(Suceso(ms, q, Accion.levantarse, lance: i));
+            _estado.sitio = _Sitio.pie;
+          }
+          pon(Suceso(ms, q, g?.accion ?? Accion.directo, gesto: g, lance: i));
+          pon(Suceso(ms, q, Accion.finDeLaPelea, gesto: g, lance: i));
           finDibujado = true;
+          continue;
+        }
+        if (g != null) {
+          if (g.enSuelo) {
+            final int encima = g.desdeAbajo ? 1 - q : q;
+            if (_estado.sitio != _Sitio.suelo) {
+              pon(Suceso(ms, encima, Accion.alSuelo, posicion: FightState.groundGuard, lance: i));
+              _estado
+                ..sitio = _Sitio.suelo
+                ..arriba = encima
+                ..posSuelo = FightState.groundGuard;
+            } else if (g.desdeAbajo && _estado.arriba == q) {
+              pon(Suceso(ms, 1 - q, Accion.raspado, posicion: FightState.groundGuard, lance: i));
+              _estado
+                ..arriba = 1 - q
+                ..posSuelo = FightState.groundGuard;
+            }
+          } else if (_estado.sitio == _Sitio.suelo) {
+            pon(Suceso(ms, q, Accion.levantarse, lance: i));
+            _estado.sitio = _Sitio.pie;
+          }
+          pon(Suceso(ms, q, g.accion,
+              zona: g.zona,
+              posicion: g.en ?? (_estado.sitio == _Sitio.suelo ? _estado.posSuelo : FightState.standing),
+              gesto: g,
+              lance: i));
+          if (g.en != null) {
+            _estado
+              ..sitio = _Sitio.suelo
+              ..arriba = g.quedaDebajo ? 1 - q : q
+              ..posSuelo = g.en!;
+          } else {
+            _estado.sitio = _Sitio.pie;
+          }
+          if (fin) {
+            pon(Suceso(ms, q, Accion.celebracion, lance: i));
+            finDibujado = true;
+          } else {
+            cuadra(x, i);
+          }
           continue;
         }
         // Una llave, un golpe desde arriba o un pase, ya en el suelo.
@@ -283,9 +329,12 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
                 ? const [Accion.golpeEnElSuelo, Accion.golpeEnElSuelo, Accion.golpeEnElSuelo]
                 : const [];
         for (final a in antes) {
-          pon(Suceso(ms, q, a, posicion: en, lance: i));
+          pon(Suceso(ms, q, a, posicion: en, variante: 0, lance: i));
         }
-        pon(Suceso(ms, q, d.accion, zona: d.zona, variante: antes.isEmpty ? d.variante : null, posicion: en, lance: i));
+        final int? v = antes.isEmpty ? d.variante : null;
+        // Un golpe cuya frase no habla de giro, sin giro.
+        final bool golpea = d.accion.index < Accion.golpeEnElSuelo.index;
+        pon(Suceso(ms, q, d.accion, zona: d.zona, variante: golpea ? v ?? 0 : v, posicion: en, lance: i));
         if (d.accion == Accion.raspado && d.variante == 2) {
           _estado.sitio = _Sitio.pie;
         }
@@ -470,7 +519,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     );
     _sumas = [
       for (final s in sucesos)
-        if (s.suma case final x?) (s.ms + s.dura * s.accion.momento, x.delOtro ? 1 - s.quien : s.quien, x),
+        if (s.suma case final x?) (s.ms + s.dura * s.momento, x.delOtro ? 1 - s.quien : s.quien, x),
     ]..sort((a, b) => a.$1.compareTo(b.$1));
     _sumado = 0;
     _porAnunciar = [...sucesos]..sort((a, b) => a.ms.compareTo(b.ms));
@@ -478,14 +527,14 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     _porResolver = [
       for (final s in sucesos)
         if (const {Accion.derribo, Accion.derriboParado, Accion.pase, Accion.raspado}.contains(s.accion))
-          (s.ms + s.dura * s.accion.momento, s),
+          (s.ms + s.dura * s.momento, s),
     ]..sort((a, b) => a.$1.compareTo(b.$1));
     _resuelto = 0;
     _danos = [
       for (final s in sucesos)
         if (_zonaDe(s) case final zona? when s.acierta)
           (
-            s.ms + s.dura * s.accion.momento,
+            s.ms + s.dura * s.momento,
             1 - s.quien,
             zona,
             (s.flojo || s.suma?.limpios == 0 ? 0.4 : 1) + 2.0 * (s.suma?.caidas ?? 0),
@@ -496,7 +545,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     _lanceVisto = {
       for (final s in sucesos)
         if (s.lance >= 0 && s.accion != Accion.celebracion && s.accion != Accion.finDeLaPelea)
-          s.lance: s.ms + s.dura * s.accion.momento,
+          s.lance: s.ms + s.dura * s.momento,
     };
     // Lo que no puntúa no destripa nada: se lee al empezar, para que el texto
     // cuente lo que se está viendo y no lo de antes. Si lo primero es caer,
@@ -507,7 +556,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       final TipoDeLance t = widget.lances[s.lance].tipo;
       if (t != TipoDeLance.tanteo && t != TipoDeLance.ambiente && t != TipoDeLance.reloj) continue;
       final bool cambia = s.accion == Accion.alSuelo || s.accion == Accion.raspado || s.accion == Accion.levantarse;
-      final double suya = cambia ? s.ms + s.dura * s.accion.momento : s.ms.toDouble();
+      final double suya = cambia ? s.ms + s.dura * s.momento : s.ms.toDouble();
       // Lo que puntúa se queda un rato a la vista antes de que lo tape esto.
       final double? previa = _lanceVisto[s.lance - 1];
       final TipoDeLance? de = s.lance > 0 ? widget.lances[s.lance - 1].tipo : null;
