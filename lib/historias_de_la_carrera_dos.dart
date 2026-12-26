@@ -78,7 +78,7 @@ extension EscenasDeLaCarreraDos on Manager {
               return 'Catorce horas. Al despertar, el vídeo ya no te da miedo.\n${_deja(this, fatiga: -30, moral: 10, iq: 1)}';
             },
           ),
-        1 => RandomEvent(
+        1 => viveDeOtroDeporte ? _espera(h, 10) : RandomEvent(
             'El primer golpe al volver',
             'Vuelves a subir a la jaula y $el lanza un cruzado flojo.\nCierras los ojos antes de que llegue.',
             'Pedir otro. Y otro',

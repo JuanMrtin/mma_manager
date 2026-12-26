@@ -165,6 +165,8 @@ extension RealismoDeLaPartida on Manager {
   /// El correo de cada mes de quien lo quiere saber todo: lo más gordo que ha
   /// pasado por el mundo, sin ti.
   void elResumenDelMes() {
+    // Quien vive de otro deporte no quiere el parte de la jaula.
+    if (viveDeOtroDeporte) return;
     if (!activo(Sistema.acontecimientos) || realismo.ajuste(Sistema.acontecimientos).avisos != Avisos.todo) return;
     final int yo = tuId, mes = mesDeHoy;
     final List<Hecho> l = [];

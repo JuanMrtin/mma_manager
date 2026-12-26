@@ -3396,64 +3396,64 @@ Manager({
     Sponsor("Pizzeria Da Vinci", "Cena gratis los domingos y su logo en la camiseta de calentamiento.", 175, 0),
     Sponsor("Autoescuela Rapida", "Patrocinio modesto de un negocio familiar del barrio.", 210, 0),
     Sponsor("Ferreteria Central", "El de toda la vida. Poco dinero, cero exigencias.", 165, 0),
-    Sponsor("Copisteria Rapid", "Te imprimen carteles gratis y ponen su logo pequenito.", 130, 0),
+    Sponsor("Copisteria Rapid", "Te imprimen carteles gratis y ponen su logo pequeñito.", 130, 0),
     Sponsor("Herbolario Vida Sana", "Infusiones y vitaminas. Cree de verdad en lo que vende.", 260, 2),
-    Sponsor("Panaderia La Espiga", "Pan y bolleria integral. Patrocinio simpatico de barrio.", 195, 0),
+    Sponsor("Panaderia La Espiga", "Pan y bollería integral. Patrocinio simpático de barrio.", 195, 0),
     Sponsor("Lavanderia Express", "Te lavan el equipo del gym gratis. Suena poco, se agradece mucho.", 145, 0),
 
     // Nivel 1 - te empiezan a conocer
-    Sponsor("Cafeteria Errante Coffee", "Cadena de cafeterias de especialidad con clientela joven.", 640, 9),
+    Sponsor("Cafeteria Errante Coffee", "Cadena de cafeterías de especialidad con clientela joven.", 640, 9),
     Sponsor("Barberia Kings Cut", "La barberia de moda de la ciudad. Muy fuerte en redes.", 720, 11),
     Sponsor("Tattoo Studio Ronin", "Estudio de tatuajes que patrocina peleadores. Tinta incluida.", 580, 8),
-    Sponsor("Zumos Naturales BioFruit", "Marca de zumos prensados en frio con imagen saludable.", 690, 10),
+    Sponsor("Zumos Naturales BioFruit", "Marca de zumos prensados en frío con imagen saludable.", 690, 10),
     Sponsor("Padel Indoor Center", "Club deportivo que quiere asociarse a un deporte mas duro.", 760, 12),
-    Sponsor("Seguros Aguila", "Correduria de seguros local. Aburrido pero paga puntual.", 880, 14),
-    Sponsor("Ortopedia Movimiento", "Plantillas y material de recuperacion a medida.", 610, 9),
-    Sponsor("Academia Idiomas Fluent", "Te pagan por aparecer en su campana de matriculacion.", 560, 7),
+    Sponsor("Seguros Aguila", "Correduría de seguros local. Aburrido pero paga puntual.", 880, 14),
+    Sponsor("Ortopedia Movimiento", "Plantillas y material de recuperación a medida.", 610, 9),
+    Sponsor("Academia Idiomas Fluent", "Te pagan por aparecer en su campaña de matriculación.", 560, 7),
     Sponsor("Inmobiliaria TuCasa", "Agencia local que patrocina deportistas del barrio.", 920, 15),
     Sponsor("Restaurante Brasa Negra", "Asador que te alimenta y te paga. Buen trato.", 780, 12),
     Sponsor("Optica Vision Plus", "Gafas de sol de marca y un fijo mensual decente.", 670, 10),
     Sponsor("Videojuegos RetroBox", "Tienda de videojuegos con comunidad enorme en directo.", 730, 11),
 
     // Nivel 2 - ya suenas
-    Sponsor("Telefonia MoviGo", "Operadora movil que patrocina deporte regional.", 1550, 24),
+    Sponsor("Telefonia MoviGo", "Operadora móvil que patrocina deporte regional.", 1550, 24),
     Sponsor("Cadena Hotelera Nordic", "Alojamiento gratis en desplazamientos + fijo mensual.", 1850, 27),
-    Sponsor("Rent a Car Velox", "Coche de empresa a tu disposicion y su logo en el pecho.", 1400, 21),
+    Sponsor("Rent a Car Velox", "Coche de empresa a tu disposición y su logo en el pecho.", 1400, 21),
     Sponsor("Banco Digital Neo", "Banco online que quiere imagen joven y agresiva.", 2200, 34),
-    Sponsor("Ropa Urbana STREETFIGHT", "Marca de streetwear con estetica de combate.", 1750, 26),
-    Sponsor("App Entrenamiento FitLoop", "Aplicacion de entrenamiento que te quiere como entrenador virtual.", 1600, 25),
+    Sponsor("Ropa Urbana STREETFIGHT", "Marca de streetwear con estética de combate.", 1750, 26),
+    Sponsor("App Entrenamiento FitLoop", "Aplicación de entrenamiento que te quiere como entrenador virtual.", 1600, 25),
     Sponsor("Bebida Isotonica AQUAFIGHT", "Isotonica nacional que patrocina varios gimnasios.", 1500, 23),
     Sponsor("Colchones DescansoPro", "Suena a broma, pero el descanso es media carrera. Pagan bien.", 1300, 20),
     Sponsor("Clinica Capilar Renova", "Injerto capilar gratis incluido en el contrato. Sin comentarios.", 1900, 29),
-    Sponsor("Snacks ProteinBite", "Barritas de proteina con distribucion en supermercados.", 1450, 22),
-    Sponsor("Gafas Deportivas Kobra", "Marca tecnica emergente, muy agresiva en marketing.", 1250, 19),
+    Sponsor("Snacks ProteinBite", "Barritas de proteína con distribución en supermercados.", 1450, 22),
+    Sponsor("Gafas Deportivas Kobra", "Marca técnica emergente, muy agresiva en marketing.", 1250, 19),
     Sponsor("Plataforma CombatePlus Iberia", "Servicio de streaming de MMA regional. Te quieren de imagen.", 2100, 32),
-    Sponsor("Suplementos Titan Labs", "Laboratorio con distribucion en toda la peninsula.", 1700, 26),
-    Sponsor("Motos ScooterOne", "Marca de motos electricas urbanas. Te dan una y la publicitas.", 1350, 21),
+    Sponsor("Suplementos Titan Labs", "Laboratorio con distribución en toda la península.", 1700, 26),
+    Sponsor("Motos ScooterOne", "Marca de motos eléctricas urbanas. Te dan una y la publicitas.", 1350, 21),
 
     // Nivel 3 - primera fila
-    Sponsor("Eterna Combat", "La marca clasica del boxeo entra en el MMA y te quiere.", 3400, 53),
+    Sponsor("Eterna Combat", "La marca clásica del boxeo entra en el MMA y te quiere.", 3400, 53),
     Sponsor("Rhino Sports", "Equipamiento de combate con presencia mundial.", 3100, 49),
-    Sponsor("Maximum Nutrition Pro", "La marca de proteina mas vendida del mundo.", 4300, 59),
-    Sponsor("Navix Athletes", "Relojes y sensores. Te miden hasta el sueno.", 3700, 54),
-    Sponsor("Hinchas Fight Merch", "Gigante del merchandising deportivo. Tu linea de camisetas.", 4400, 61),
+    Sponsor("Maximum Nutrition Pro", "La marca de proteína mas vendida del mundo.", 4300, 59),
+    Sponsor("Navix Athletes", "Relojes y sensores. Te miden hasta el sueño.", 3700, 54),
+    Sponsor("Hinchas Fight Merch", "Gigante del merchandising deportivo. Tu línea de camisetas.", 4400, 61),
     Sponsor("ZONA Fight Club", "Plataforma global de deportes de combate. Contrato de imagen.", 4900, 64),
-    Sponsor("Boom Energy Athletes", "Bebida energetica con marketing brutal en redes.", 3300, 51),
+    Sponsor("Boom Energy Athletes", "Bebida energética con marketing brutal en redes.", 3300, 51),
     Sponsor("Kumo Sports", "Kimonos y equipamiento de grappling de referencia mundial.", 3050, 48),
-    Sponsor("Nordic Whey Elite", "Proteina escandinava de gama alta. Imagen limpia y cara.", 4600, 62),
-    Sponsor("Sansei Sports Tech", "Wearables y moviles. Campana internacional con tu cara.", 5100, 65),
+    Sponsor("Nordic Whey Elite", "Proteína escandinava de gama alta. Imagen limpia y cara.", 4600, 62),
+    Sponsor("Sansei Sports Tech", "Wearables y móviles. Campaña internacional con tu cara.", 5100, 65),
     Sponsor("Titan Fight Wear", "Ropa de competicion de alto rendimiento. Kit completo a medida.", 3450, 52),
     Sponsor("Sanabria Global", "Marca de equipamiento con crecimiento explosivo.", 3250, 50),
 
     // Nivel 4 - los que solo llaman a los mejores
-    Sponsor("Golfo Airways Athletes", "La aerolinea patrocina a los mejores del mundo. Vuelos incluidos.", 13000, 102),
+    Sponsor("Golfo Airways Athletes", "La aerolínea patrocina a los mejores del mundo. Vuelos incluidos.", 13000, 102),
     Sponsor("Estrella-GT Combat", "El programa de embajadores de la estrella. Coche incluido.", 12500, 100),
-    Sponsor("Helvetia Fight Legends", "Relojeria suiza de altisima gama. Solo campeones.", 17000, 113),
-    Sponsor("Orbe Athletes Program", "El programa de creadores de elite. Alcance planetario.", 13500, 104),
+    Sponsor("Helvetia Fight Legends", "Relojería suiza de altísima gama. Solo campeones.", 17000, 113),
+    Sponsor("Orbe Athletes Program", "El programa de creadores de élite. Alcance planetario.", 13500, 104),
     Sponsor("Pantera Combat Elite", "La respuesta de Pantera a los contratos de combate de la competencia.", 12000, 99),
     Sponsor("Golfo Sports Investment", "Fondo deportivo que patrocina a las estrellas mundiales.", 19000, 116),
     Sponsor("Streamflix Sports Docs", "Serie documental sobre tu carrera. Contrato de imagen global.", 15500, 110),
-    Sponsor("Tokai Global Athletes", "El mayor fabricante del mundo te quiere en su equipo olimpico.", 11500, 98),
+    Sponsor("Tokai Global Athletes", "El mayor fabricante del mundo te quiere en su equipo olímpico.", 11500, 98),
   ];
 
   /// La reputación que ven las marcas.
@@ -17977,6 +17977,12 @@ Manager({
     // Quien no te quiere ver, ni te llama; quien no paga la luz, tampoco.
     if (candidates.any(teLlamarian)) candidates.removeWhere((l) => !teLlamarian(l));
     if (candidates.isEmpty) return;
+    // A quien viene ganando no le llama la liga de entrada habiendo quien le
+    // llame desde su altura: un 14-0 sin contrato no vuelve a la AFL.
+    if (netWins >= 5) {
+      final int suelo = min(myTier, candidates.map(_leagueTier).reduce(max));
+      candidates.removeWhere((l) => _leagueTier(l) < suelo);
+    }
 
     final Map<String, double> ganas = {for (final l in candidates) l.acronym: l.prestige + loQueTeQuiere(l)};
     candidates.sort((a, b) => ganas[b.acronym]!.compareTo(ganas[a.acronym]!));
@@ -18137,7 +18143,7 @@ Manager({
       // Si ya está hablada, se le espera: la fecha sale para cuando pueda.
       final bool hablada = peleaHablada(pedido);
       final Fighter? x = (hablada ? todos : leagueRoster).where((f) => f.name == pedido && (hablada || puedePelear(f, year, month))).firstOrNull;
-      if (x != null && (hablada || rng.nextInt(100) < kProbRivalPedido)) {
+      if (x != null && (hablada || ((x.rank != 0 || player.rank <= 5) && rng.nextInt(100) < kProbRivalPedido))) {
         opponent = x;
         if (hablada) palabra = consecuencias.prometida;
         consecuencias.prometida = null;
@@ -18495,6 +18501,10 @@ Manager({
       }
     }
     if (allUnrank) {
+      // Sin puesto no se pelea por el cinturón: el campeón entraba en la mitad
+      // de arriba y le tocaba a quien llevaba dos victorias.
+      final List<Fighter> sinCampeon = roster.where((f) => f.rank != 0).toList();
+      if (player.rank > 3 && sinCampeon.isNotEmpty) roster = sinCampeon;
       roster.sort((a, b) {
         final sA = a.striking + a.grappling + a.cardio + a.power + a.chin;
         final sB = b.striking + b.grappling + b.cardio + b.power + b.chin;

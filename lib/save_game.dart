@@ -1172,7 +1172,7 @@ class SaveGame {
     if (m.primerosPasos case final p?) 'primerosPasos': [...p],
     'consecuencias': m.consecuencias.toJson(),
     if (!m.cartas.vacia) 'cartas': m.cartas.toJson(),
-    if (m.assignedReferee != null) 'arbitro': m.assignedReferee!.name,
+    if (m.assignedReferee != null && m.scheduledFight != null) 'arbitro': m.assignedReferee!.name,
     if (m.arbitros.isNotEmpty) 'arbitros': {for (final e in m.arbitros.entries) e.key: e.value.toRow()},
     if (m.ultimaPelea != null) 'ultimaPelea': m.ultimaPelea!.toRow(),
     'rivalPedido': m.rivalPedido,
@@ -2096,7 +2096,7 @@ class SaveGame {
     // Un contrato firmado antes de la mesa recibe lo que pone su liga: su
     // bolsa, repartida, y sus cláusulas.
     final League? ligaActual = m.currentLeague;
-    if (m.contrato == null && ligaActual != null && m.fightsLeftOnContract > 0 && !m.entrenando) {
+    if (m.contrato == null && ligaActual != null && m.fightsLeftOnContract > 0 && !m.entrenando && !m.isRetired) {
       m.contrato = aperturaDeContrato(
         liga: ligaActual.acronym,
         prestigio: ligaActual.prestige,

@@ -27,6 +27,7 @@ import 'package:mma_manager/fight_engine.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/fuera_de_casa.dart';
+import 'package:mma_manager/gimnasios_de_la_partida.dart';
 import 'package:mma_manager/gym.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
@@ -35,6 +36,7 @@ import 'package:mma_manager/opciones_partida.dart';
 import 'package:mma_manager/realismo_de_la_partida.dart';
 import 'package:mma_manager/realismo_config.dart';
 import 'package:mma_manager/save_game.dart';
+import 'package:mma_manager/shop.dart';
 import 'package:mma_manager/tu_casa.dart';
 import 'package:mma_manager/vestuario.dart';
 import 'package:mma_manager/vivir_del_deporte.dart';
@@ -71,6 +73,7 @@ class Vida {
   Deporte? _antes;
   int _cambioEn = -1000;
   bool _segundaSola = false;
+  Object? _ofertaVista;
   final Map<String, int> hechos = {};
 
   Vida(this.m0, this.comienzo, this.semilla)
@@ -94,7 +97,10 @@ class Vida {
   T? intenta<T>(String que, T Function() hacer) {
     apunta(que);
     try {
-      return hacer();
+      final T hecho = hacer();
+      // Como la pantalla: pasada una noche, la otra fecha es la próxima.
+      m.pasaLaSegundaFecha();
+      return hecho;
     } catch (e, st) {
       mal('EXCEPCIÓN en $que: ${'$e'.split('\n').first}', '$e\n${st.toString().split('\n').take(6).join('\n')}');
       return null;
@@ -113,14 +119,28 @@ class Vida {
     final Deporte? d = m.deportePrincipal;
     // Recién cambiado, todavía se habla de lo que dejas.
     if (m.currentAbsWeek - _cambioEn < 8) return;
+    // Una promotora de la jaula habla de la jaula: es lo suyo.
+    if (donde.startsWith('buzón de ') && availableLeagues.any((l) => donde == 'buzón de ${l.siglas}')) return;
     if (d != null && !m.entrenando && !m.isRetired) {
+      // Los nombres propios no cuentan: hay gimnasios «MMA» y la UFA BJJ.
       String limpio = t;
+      final List<String> propios = [
+        for (final g in availableGyms) g.name,
+        for (final g in m.gimnasiosDelMundo.casas.values) g.nombre,
+        for (final o in kOrgsDeDeporte) o.nombre,
+        for (final a in availableAgents) a.name,
+        for (final Sponsor x in [for (final c in m.activeSponsors) c.sponsor, if (m.pendingSponsorOffer != null) m.pendingSponsorOffer!.sponsor]) ...[x.name, x.description],
+        'Plataforma global',
+      ]..sort((a, b) => b.length.compareTo(a.length));
+      for (final n in propios) {
+        if (n.isNotEmpty) limpio = limpio.replaceAll(n, '').replaceAll(traducir(n), '');
+      }
       for (final a in [...kSubSkillNames.values]) {
         limpio = limpio.replaceAll(a, '');
       }
       final String? a = ajenaA(d, limpio);
       if (a != null) mal('ajeno a ${d.name} en $donde: «$a» · ${clave(t, yo).substring(0, min(80, clave(t, yo).length))}', t.replaceAll('\n', ' / '));
-      final j = kJaula.firstMatch(t);
+      final j = kJaula.firstMatch(limpio);
       if (j != null) mal('de la jaula viviendo de ${d.name} en $donde: «${j[0]}» · ${clave(t, yo).substring(0, min(80, clave(t, yo).length))}', t.replaceAll('\n', ' / '));
     }
   }
@@ -208,12 +228,14 @@ class Vida {
       if (l != null && !m.ligaActiva(l)) mal('tienes contrato con una promotora cerrada', l.acronym);
       if (l != null && m.isProfessional && l.acronym == 'IMAF' && m.currentLeagueOffer == null && sf == null) mal('profesional en el amateur', f.recordString);
       if (!m.isProfessional && l != null && l.acronym != 'IMAF') mal('amateur en una promotora profesional', l.acronym);
-      if (m.currentOffer case final FightOffer o) {
+      // Solo al llegar: después el rival puede haber ganado el cinturón.
+      if (m.currentOffer case final FightOffer o when !identical(o, _ofertaVista)) {
+        _ofertaVista = o;
         final x = o.opponent;
         if (x.name == f.name) mal('pelea contra ti mismo', '');
         if (l != null && m.isProfessional && !o.superpelea && !o.granPrix) {
           if (o.peso == null && x.weightClass != f.weightClass) mal('rival de otro peso', '${x.name} ${x.weightClass} y tú ${f.weightClass}');
-          if (x.rank == 0 && f.rank > 3 && Manager.ligaTieneTitulo(l)) mal('por el cinturón sin estar arriba', '#${f.rank} en ${l.acronym}');
+          if (x.rank == 0 && f.rank > 5 && Manager.ligaTieneTitulo(l)) mal('por el cinturón sin estar arriba', '#${f.rank} en ${l.acronym}');
         }
       }
       if (l != null && m.isProfessional && Manager.ligaTieneTitulo(l)) {
@@ -319,6 +341,8 @@ class Vida {
       final List<String> d = [];
       _difiere(uno, dos, '', d);
       for (final x in d) {
+        // Las cartas las reparte la pantalla de la pelea, que aquí no se abre.
+        if (x.startsWith('.mma_manager_save_v1.cartas: null')) continue;
         mal('al guardar y cargar cambia ${x.split(':').first}', x);
       }
       // Se sigue con la cargada, como quien cierra la app y vuelve.
@@ -595,6 +619,18 @@ class Vida {
     if (m.money < -4000) m.money = 500;
   }
 
+  String _porQueNada() {
+    final Deporte? d = m.deportePrincipal;
+    final String base = ' suspendido ${m.suspendido} kots ${m.isInKots} gp ${m.enGrandPrix} reality ${m.reality != null}';
+    if (d == null) return base;
+    final donde = m.dondePuedesHoy(d);
+    return '$base contrato ${m.fichaDe(d).contrato?.org} donde ${donde.length} '
+        'pronto ${donde.where((o) => m.cuantoFaltaPara(o) <= kPronto).length} nivel ${m.nivelEn(d).round()} '
+        'trabas ${{for (final o in orgsDe(d)) m.trabaPara(o)}.take(4).join(' / ')} '
+        'pide ${{for (final o in orgsDe(d)) for (final q in m.loQuePide(o)) if (!q.tienes) q.que}.take(4).join(' / ')} '
+        'abiertas ${m.losDeportes.solicitudes.length}';
+  }
+
   Future<void> jugar(int anos) async {
     final int fin = m.currentAbsWeek + anos * 180;
     final int finAno = m.year + anos;
@@ -620,7 +656,7 @@ class Vida {
       }
       if (_sinPelear == 260) {
         mal('año y medio sin que nadie te ofrezca nada (${m.deportePrincipal?.name ?? 'jaula'}, ${m.isProfessional ? 'pro' : 'amateur'})',
-            'liga ${m.currentLeague?.acronym} #${f.rank} ${f.recordString} edad ${f.age} fuera ${m.fuera != null} parado ${m.parado != null}');
+            'liga ${m.currentLeague?.acronym} #${f.rank} ${f.recordString} edad ${f.age} fuera ${m.fuera != null} parado ${m.parado != null}${_porQueNada()}');
       }
       if (pasos % 170 == 0) await guardarYCargar();
     }

@@ -5294,3 +5294,106 @@ ES: El MMA es duro. No todo el mundo llega.
 EN: MMA is hard. Not everyone makes it.
 PT: O MMA é duro. Nem todo mundo chega.
 
+ES: Te imprimen carteles gratis y ponen su logo pequeñito.
+EN: They print posters for free and put their tiny logo on them.
+PT: Imprimem cartazes de graça e colocam o logo deles bem pequenininho.
+
+ES: Pan y bollería integral. Patrocinio simpático de barrio.
+EN: Wholemeal bread and pastries. A friendly neighbourhood sponsorship.
+PT: Pão e doces integrais. Patrocínio simpático de bairro.
+
+ES: Cadena de cafeterías de especialidad con clientela joven.
+EN: A speciality coffee chain with young customers.
+PT: Rede de cafeterias especiais com clientela jovem.
+
+ES: Marca de zumos prensados en frío con imagen saludable.
+EN: A cold-pressed juice brand with a healthy image.
+PT: Marca de sucos prensados a frio com imagem saudável.
+
+ES: Correduría de seguros local. Aburrido pero paga puntual.
+EN: A local insurance broker. Boring but pays on time.
+PT: Corretora de seguros local. Chata, mas paga em dia.
+
+ES: Plantillas y material de recuperación a medida.
+EN: Insoles and made-to-measure recovery gear.
+PT: Palmilhas e material de recuperação sob medida.
+
+ES: Te pagan por aparecer en su campaña de matriculación.
+EN: They pay you to appear in their enrolment campaign.
+PT: Te pagam para aparecer na campanha de matrículas.
+
+ES: Operadora móvil que patrocina deporte regional.
+EN: A mobile operator that sponsors regional sport.
+PT: Operadora de celular que patrocina o esporte regional.
+
+ES: Coche de empresa a tu disposición y su logo en el pecho.
+EN: A company car at your disposal and their logo on your chest.
+PT: Carro da empresa à disposição e o logo deles no peito.
+
+ES: Marca de streetwear con estética de combate.
+EN: A streetwear brand with a fight aesthetic.
+PT: Marca de streetwear com estética de luta.
+
+ES: Aplicación de entrenamiento que te quiere como entrenador virtual.
+EN: A training app that wants you as its virtual coach.
+PT: Aplicativo de treino que te quer como treinador virtual.
+
+ES: Barritas de proteína con distribución en supermercados.
+EN: Protein bars with supermarket distribution.
+PT: Barras de proteína com distribuição em supermercados.
+
+ES: Marca técnica emergente, muy agresiva en marketing.
+EN: An emerging technical brand, very aggressive in marketing.
+PT: Marca técnica emergente, muito agressiva no marketing.
+
+ES: Laboratorio con distribución en toda la península.
+EN: A lab with distribution across the whole peninsula.
+PT: Laboratório com distribuição em toda a península.
+
+ES: Marca de motos eléctricas urbanas. Te dan una y la publicitas.
+EN: An urban electric motorbike brand. They give you one and you advertise it.
+PT: Marca de motos elétricas urbanas. Te dão uma e você faz a propaganda.
+
+ES: La marca clásica del boxeo entra en el MMA y te quiere.
+EN: The classic boxing brand enters MMA and wants you.
+PT: A marca clássica do boxe entra no MMA e te quer.
+
+ES: La marca de proteína mas vendida del mundo.
+EN: The best-selling protein brand in the world.
+PT: A marca de proteína mais vendida do mundo.
+
+ES: Relojes y sensores. Te miden hasta el sueño.
+EN: Watches and sensors. They even measure your sleep.
+PT: Relógios e sensores. Medem até o seu sono.
+
+ES: Gigante del merchandising deportivo. Tu línea de camisetas.
+EN: A sports merchandising giant. Your own T-shirt line.
+PT: Gigante do merchandising esportivo. Sua linha de camisetas.
+
+ES: Bebida energética con marketing brutal en redes.
+EN: An energy drink with brutal social media marketing.
+PT: Bebida energética com marketing brutal nas redes.
+
+ES: Proteína escandinava de gama alta. Imagen limpia y cara.
+EN: High-end Scandinavian protein. A clean, expensive image.
+PT: Proteína escandinava de alta gama. Imagem limpa e cara.
+
+ES: Wearables y móviles. Campaña internacional con tu cara.
+EN: Wearables and phones. An international campaign with your face.
+PT: Wearables e celulares. Campanha internacional com seu rosto.
+
+ES: La aerolínea patrocina a los mejores del mundo. Vuelos incluidos.
+EN: The airline sponsors the best in the world. Flights included.
+PT: A companhia aérea patrocina os melhores do mundo. Voos incluídos.
+
+ES: Relojería suiza de altísima gama. Solo campeones.
+EN: Ultra-high-end Swiss watchmaking. Champions only.
+PT: Relojoaria suíça de altíssima gama. Só campeões.
+
+ES: El programa de creadores de élite. Alcance planetario.
+EN: The elite creators programme. Planetary reach.
+PT: O programa de criadores de elite. Alcance planetário.
+
+ES: El mayor fabricante del mundo te quiere en su equipo olímpico.
+EN: The world's biggest manufacturer wants you on its Olympic team.
+PT: O maior fabricante do mundo te quer na equipe olímpica.

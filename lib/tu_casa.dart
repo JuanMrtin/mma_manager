@@ -460,7 +460,8 @@ extension TuCasa on Manager {
   /// La fecha que mejor cae: entera, justa o, si no hay otra, la primera.
   int fechaQueCabe(OrgDeporte o, int primera) {
     if (scheduledFight == null || !cabeOtraFecha(o)) return primera;
-    final l = o.meses.isEmpty ? [for (int i = 0; i < 6; i++) primera + i * 12] : proximasFechas(o, 4);
+    // Ni al año que viene: un campeonato de cada dos años no es «un hueco».
+    final l = o.meses.isEmpty ? [for (int i = 0; i < 6; i++) primera + i * 12] : [for (final d in proximasFechas(o, 4)) if (d - primera <= kAlOtroAno) d];
     return l.where((d) => comoCae(o, d).encaje == Encaje.bien).firstOrNull ?? l.where((d) => comoCae(o, d).encaje == Encaje.justo).firstOrNull ?? primera;
   }
 

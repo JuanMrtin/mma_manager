@@ -211,7 +211,7 @@ extension EscenasDeLaCarrera on Manager {
 
   bool get _sinNadaFirmado =>
       isProfessional && scheduledFight == null && currentOffer == null && currentLeagueOffer == null && injuredWeeks == 0 &&
-      parado == null && !suspendido && reality == null && !enGrandPrix;
+      parado == null && !suspendido && reality == null && !enGrandPrix && !viveDeOtroDeporte;
 
   /// Con contrato y sin pelea: se te puede poner una delante.
   bool get _puedesPelear =>
