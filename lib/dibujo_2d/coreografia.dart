@@ -217,7 +217,7 @@ class _Montador {
     if (claves.isNotEmpty && t <= claves.last.t) t = min(1.0, claves.last.t + 1e-6);
     final bool juntos = abrazando || sitio != _Sitio.pie;
     // En una llave se esconde el brazo de quien la hace, si rodea algo.
-    final bool rodeaAlgo = llave != null && llave.junta != _Junta.codo;
+    final bool rodeaAlgo = llave != null && (llave.junta == _Junta.cuello || llave.junta == _Junta.hombro);
     final bool cuello = llave != null && llave.junta == _Junta.cuello && llave.capas == _Capas.receptorDelante;
     claves.add(_Clave(t, p.$1, p.$2,
         arbitro: arbitro,
@@ -1172,7 +1172,7 @@ final _Llave _llaveTalon = _Llave(
     (_sentadoP.con(tronco: -78, cabeza: 40, hD: 40, cD: 150, hT: 20, cT: 170, mD: 122, rD: 60).en(-0.18),
         _sentadoP.con(tronco: -66, cabeza: -24, hD: -60, cD: -40, mD: 100, rD: 100, mT: 82, rT: 36).en(0.34, -1)),
     _Capas.normal,
-    _Junta.codo,
+    _Junta.tobillo,
     const []);
 
 /// La llave de pierna: sentado, con el pie del otro bajo el brazo.
@@ -1180,5 +1180,5 @@ final _Llave _llaveDePierna = _Llave(
     (_sentadoP.con(tronco: -30, hD: 70, cD: 130).en(-0.24), _lonaP.con(mD: 62, rD: 40).en(0.34, -1)),
     (_sentadoP.con(tronco: -54, cabeza: 30, hD: 60, cD: 140).en(-0.24), _lonaP.con(mD: 78, rD: 66, cabeza: -20).en(0.34, -1)),
     _Capas.normal,
-    _Junta.codo,
+    _Junta.tobillo,
     const []);

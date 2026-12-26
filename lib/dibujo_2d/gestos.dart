@@ -1615,7 +1615,7 @@ extension _Gestos on _Montador {
         k(0.88, _llaveTalon.agarrado.$1, _llaveTalon.agarrado.$2);
         k(0.98, _llaveTalon.apretando.$1, _llaveTalon.apretando.$2);
         apuro.addAll([(_t(ini + d * 0.6), 0), (_t(ini + d * 0.78), 0.7), (_t(ini + d * 0.98), 0.9)]);
-        apretones.add((desde: _t(ini + d * 0.6), hasta: _t(ini + d), junta: _Junta.codo, quien: q));
+        apretones.add((desde: _t(ini + d * 0.6), hasta: _t(ini + d), junta: _Junta.tobillo, quien: q));
         sitio = _Sitio.suelo;
         posSuelo = FightState.groundGuard;
         arriba = o;
@@ -2813,14 +2813,20 @@ extension _Gestos on _Montador {
         coge(0.16, 0.96, const [_Agarre(_Parte.manoD, _Blanco.nuca, encima: false), _Agarre(_Parte.manoT, _Blanco.muslo)]);
         k(0.20, cruz, debajo);
         // Pecho con pecho, cruzado: el de abajo empuja y no lo mueve.
-        k(0.36, cruz.con(y: 0.22), debajo.con(hD: 110, cD: 120, hT: 100, cT: 110, mD: 140, rD: 60), curva: Curves.easeOut);
-        k(0.48, cruz.con(y: 0.14, tronco: 96), debajo.con(cabeza: 30), curva: Curves.easeIn);
-        k(0.62, cruz.con(y: 0.21), debajo.con(y: 0.13, tronco: -100, mD: 96, rD: 30), curva: Curves.easeOut);
-        k(0.76, cruz.con(y: 0.13, tronco: 96), debajo, curva: Curves.easeIn);
+        k(0.34, cruz.con(y: 0.25, tronco: 82), debajo.con(y: 0.17, tronco: -106, hD: 120, cD: 130, hT: 110, cT: 120, mD: 160, rD: 30, mT: 50, rT: -40),
+            curva: Curves.easeOut);
+        k(0.48, cruz.con(y: 0.14, tronco: 96), debajo.con(cabeza: 30, mD: 110, rD: 80), curva: Curves.easeIn);
+        k(0.62, cruz.con(y: 0.24, tronco: 86), debajo.con(y: 0.16, tronco: -104, mD: 70, rD: -20, mT: 164, rT: 120, hD: 96, cD: 110),
+            curva: Curves.easeOut);
+        k(0.76, cruz.con(y: 0.13, tronco: 96), debajo.con(mD: 140, rD: 90), curva: Curves.easeIn);
         k(0.93, cruz, debajo);
         ruido(0.48, Sfx.whoosh);
         ruido(0.76, Sfx.crowd);
       case Gesto.seEscapaDelPin:
+        // Empieza ya de costado: desde boca abajo el cuerpo giraba por el aire.
+        posSuelo = FightState.groundSideControl;
+        arriba = q;
+        clave(ini, neutro());
         final _Postura aplasta = _pechoAPechoP.con(tronco: 80, y: 0.17).en(0.22);
         final _Postura pegado = _abajo2P.en(0.30, -1);
         coge(0.10, 0.52, const [_Agarre(_Parte.manoD, _Blanco.pecho), _Agarre(_Parte.manoT, _Blanco.brazoD)]);
@@ -3119,6 +3125,9 @@ extension _Gestos on _Montador {
         k(0.24, abajo.con(y: 0.16, tronco: -70, mD: 160, rD: 120, mT: 110, rT: 40), sobre.con(tronco: sobre.tronco + 16), curva: Curves.easeIn);
         k(0.38, abajo.con(y: 0.22, tronco: -100, mD: 196, rD: 160, mT: 130, rT: 60), sobre.con(tronco: sobre.tronco + 30, cabeza: 40),
             curva: Curves.easeInOut);
+        // Gira bajo él y le echa la cabeza al suelo con la pierna.
+        k(0.47, _lonaP.con(y: 0.14, mD: 164, rD: 120, mT: 140, rT: 70).en(0.62, -1), _tortugaP.con(y: 0.20, hD: 110, cD: 100).en(0.22, -1),
+            curva: Curves.easeIn);
         ruido(0.34, Sfx.whoosh);
         puesta(_llaveDe(ArmaDeFinal.armbar), 0.55);
         cae(0.55, 0.5);
@@ -3176,8 +3185,8 @@ extension _Gestos on _Montador {
         k(0.94, sobre, abajo);
       case Gesto.solapaYGolpea:
         coge(0.12, 0.90, const [_Agarre(_Parte.manoD, _Blanco.garganta)]);
-        final _Postura tira = sobre.con(tronco: sobre.tronco - 8, hD: 72, cD: 70, hT: 30, cT: 170);
-        final _Postura pega_ = sobre.con(tronco: sobre.tronco + 16, hD: 56, cD: 60, hT: 56, cT: 40);
+        final _Postura tira = sobre.con(tronco: sobre.tronco - 20, hD: 72, cD: 70, hT: 166, cT: 214);
+        final _Postura pega_ = sobre.con(tronco: sobre.tronco + 16, hD: 56, cD: 60, hT: 46, cT: 32);
         final _Postura tapado = abajo.con(hD: 130, cD: 190, hT: 120, cT: 196, cabeza: 30);
         k(0.20, tira, tapado);
         for (final double f in const [0.36, 0.64]) {
@@ -3521,5 +3530,5 @@ final _Llave _llaveRodilla = _Llave(
     (_lonaP.con(y: 0.09, tronco: -88, cabeza: 30, hD: 96, cD: 150, hT: 84, cT: 160, mD: 118, rD: 50, mT: 96, rT: 30).en(-0.14),
         _lonaP.con(tronco: -96, cabeza: 34, hD: 130, cD: 100, mD: 126, rD: 124, mT: 70, rT: 0).en(0.36, -1)),
     _Capas.normal,
-    _Junta.codo,
+    _Junta.rodilla,
     const [_Agarre(_Parte.manoD, _Blanco.muslo), _Agarre(_Parte.manoT, _Blanco.muslo, encima: false)]);

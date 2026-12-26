@@ -631,7 +631,7 @@ class _Clave {
 enum _Parte { manoD, manoT, pieD, pieT, rodillaT, codoT, cabeza, cadera }
 
 /// Lo que sufre en una llave: el cuello, el codo o el hombro del que recibe.
-enum _Junta { cuello, codo, hombro }
+enum _Junta { cuello, codo, hombro, rodilla, tobillo }
 
 /// Un impacto: dónde (la parte del que pega, o la cadera del que cae a la
 /// lona), con qué fuerza (0-1) y si levanta polvo.

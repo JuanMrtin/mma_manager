@@ -747,6 +747,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         _Junta.cuello => Offset.lerp(recibe.cuello, recibe.cabeza, 0.3)!,
         _Junta.codo => recibe.codoD,
         _Junta.hombro => recibe.hombro,
+        _Junta.rodilla => recibe.rodillaD,
+        _Junta.tobillo => recibe.pieD,
       };
       if (x.quien == 0) {
         dueleB = apuro;
