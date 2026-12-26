@@ -128,6 +128,32 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  // Lo que no puntúa se lee mientras se ve; lo que puntúa, cuando conecta.
+  testWidgets('el texto va con lo que se ve', (tester) async {
+    final List<Lance> lances = [
+      const Lance('Saludo', TipoDeLance.ambiente, 0, 1, 0, ''),
+      const Lance('Se buscan', TipoDeLance.tanteo, 1, 1, 5, ''),
+      const Lance('Fin', TipoDeLance.marca, 1, 1, 90, ''),
+    ];
+    int vistas = 0;
+    await tester.pumpWidget(MaterialApp(
+      home: Combate2D(deporte: Deporte.jiujitsu, lances: lances, yo: 'Juan Prueba', rival: 'Otro Rival', saludo: false, alVer: (n) => vistas = n),
+    ));
+    for (int i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(vistas, 1, reason: 'la primera línea, nada más empezar');
+    final Map<int, int> cuando = {};
+    for (int ms = 500; ms < 60000 && vistas < lances.length; ms += 100) {
+      await tester.pump(const Duration(milliseconds: 100));
+      cuando.putIfAbsent(vistas, () => ms);
+    }
+    expect(vistas, lances.length);
+    // La segunda sale al empezar lo suyo, antes de que acabe de verse.
+    expect(cuando[2]!, lessThan(cuando[3]! - 500));
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('cada deporte se ve de principio a fin', (tester) async {
     final bool capturas = Platform.environment['CAPTURAS'] == '1';
     tester.view

@@ -427,6 +427,17 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         if (s.lance >= 0 && s.accion != Accion.celebracion && s.accion != Accion.finDeLaPelea)
           s.lance: s.ms + s.dura * s.accion.momento,
     };
+    // Lo que no puntúa no destripa nada: se lee al empezar, para que el texto
+    // cuente lo que se está viendo y no lo de antes. Si lo primero es caer,
+    // levantarse o darle la vuelta, cuando eso se decide.
+    final Set<int> puestas = {};
+    for (final s in sucesos) {
+      if (s.lance < 0 || s.lance >= widget.lances.length || !puestas.add(s.lance)) continue;
+      final TipoDeLance t = widget.lances[s.lance].tipo;
+      if (t != TipoDeLance.tanteo && t != TipoDeLance.ambiente && t != TipoDeLance.reloj) continue;
+      final bool cambia = s.accion == Accion.alSuelo || s.accion == Accion.raspado || s.accion == Accion.levantarse;
+      _lanceVisto[s.lance] = cambia ? s.ms + s.dura * s.accion.momento : s.ms.toDouble();
+    }
     // Las líneas sin movimiento propio (o solo la celebración), al empezarlo.
     for (final s in sucesos) {
       if (s.lance >= 0) _lanceVisto.putIfAbsent(s.lance, () => s.ms.toDouble());
