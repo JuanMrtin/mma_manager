@@ -6,6 +6,7 @@
 // no sirve para nada y lo tienes ahí acumulando" y "algunas bolsas de algunas
 // promotoras pequeñas pagan demasiado".
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/campamento_de_elite.dart';
 import 'package:mma_manager/cuerpo.dart';
 import 'package:mma_manager/fighter.dart';
@@ -113,7 +114,10 @@ void main() {
     });
 
     test('sin dinero para pagarlo, se va', () {
-      final m = _mgr(dinero: 0);
+      // Con el azar suelto, algún mes entraba dinero suficiente para pagarlo.
+      sembrarAzar(3);
+      addTearDown(() => sembrarAzar(null));
+      final m = _mgr(dinero: -4000);
       m.servicioMedico = ServicioMedico.equipoMedico;
       m.mesesConElServicio = 4;
       _unMes(m);
