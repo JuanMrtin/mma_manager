@@ -250,10 +250,10 @@ void main() {
         final ui.PictureRecorder rec = ui.PictureRecorder();
         final Canvas c = Canvas(rec);
         // Recorte: la franja en la que se pelea.
-        const Rect franja = Rect.fromLTWH(45, 55, 240, 170);
+        const Rect franja = Rect.fromLTWH(0, 0, 330, 250);
         for (int f = 0; f < filas.length; f++) {
           for (int i = 0; i < filas[f].length; i++) {
-            c.drawImageRect(filas[f][i], franja, Rect.fromLTWH(i * 240.0, f * 170.0, 240, 170), Paint());
+            c.drawImageRect(filas[f][i], franja, Rect.fromLTWH(i * 264.0, f * 200.0, 264, 200), Paint());
           }
           final TextPainter t = TextPainter(
             text: TextSpan(
@@ -261,10 +261,10 @@ void main() {
                 style: const TextStyle(fontFamily: 'Roboto', fontSize: 15, color: Colors.white, backgroundColor: Colors.black)),
             textDirection: TextDirection.ltr,
           )..layout();
-          t.paint(c, Offset(4, f * 170.0 + 3));
-          c.drawRect(Rect.fromLTWH(0, f * 170.0 - 1, 240.0 * _momentos, 2), Paint()..color = Colors.white);
+          t.paint(c, Offset(4, f * 200.0 + 3));
+          c.drawRect(Rect.fromLTWH(0, f * 200.0 - 1, 264.0 * _momentos, 2), Paint()..color = Colors.white);
         }
-        final ui.Image hoja = await rec.endRecording().toImage(240 * _momentos, 170 * filas.length);
+        final ui.Image hoja = await rec.endRecording().toImage(264 * _momentos, 200 * filas.length);
         final data = await hoja.toByteData(format: ui.ImageByteFormat.png);
         Directory('build/laminas').createSync(recursive: true);
         File('build/laminas/$lamina.png').writeAsBytesSync(data!.buffer.asUint8List());

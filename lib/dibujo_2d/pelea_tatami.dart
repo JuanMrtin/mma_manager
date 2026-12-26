@@ -474,7 +474,9 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       if ((ultima < 0 || lance < ultima) && cuando <= delGuion) _contar(lance + 1);
     }
     while (_anunciado < _porAnunciar.length && _porAnunciar[_anunciado].ms <= delGuion) {
-      widget.alEmpezar?.call(_porAnunciar[_anunciado++]);
+      // El índice avanza aparte: con `?.`, si nadie escucha, ni se evaluaría.
+      final Suceso empieza = _porAnunciar[_anunciado++];
+      widget.alEmpezar?.call(empieza);
     }
     bool suma = false;
     while (_sumado < _sumas.length && _sumas[_sumado].$1 <= delGuion) {
