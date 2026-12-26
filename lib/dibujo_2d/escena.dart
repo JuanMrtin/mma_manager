@@ -1051,13 +1051,21 @@ class _Movimiento {
       // ignore: avoid_print
       print('LENTO hasta $i de $n (iba por ${_pasos[0]}) ${StackTrace.current.toString().split('\n').take(7).join(' | ')}');
     }
+    final Stopwatch cr = Stopwatch()..start();
+    final int antes = _pasos[0];
     for (int q = 0; q < 3; q++) {
       // La primera parada es antes de calcular nada: el paso i pide i + 2.
       while (_pasos[q] < i + 2 && falta[q].moveNext()) {
         _pasos[q]++;
       }
     }
+    _Movimiento.msHasta += cr.elapsedMicroseconds;
+    _Movimiento.pasosHasta += _pasos[0] - antes;
+    if (_pasos[0] > antes + 8) _Movimiento.saltos.add('$antes>${_pasos[0]}(t=$i)');
   }
+
+  static int msHasta = 0, pasosHasta = 0;
+  static final List<String> saltos = [];
 
   factory _Movimiento(_Guion g, {bool vivo = true}) {
     final double dur = g.ms / 1000;

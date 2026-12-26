@@ -791,9 +791,12 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
             valueListenable: _ms,
             builder: (context, ms, _) {
               final Stopwatch cr = Stopwatch()..start();
+              _Movimiento.msHasta = 0;
+              _Movimiento.pasosHasta = 0;
+              _Movimiento.saltos.clear();
               final _Fotograma f = _fotograma(ms / _coreo!.guion.ms);
               // ignore: avoid_print
-              if (cr.elapsedMicroseconds > 6000) print('LENTO fotograma ${cr.elapsedMicroseconds / 1000} ms en $ms');
+              if (cr.elapsedMicroseconds > 6000) print('LENTO fotograma ${cr.elapsedMicroseconds / 1000} ms en $ms; mover ${_Movimiento.msHasta / 1000} ms ${_Movimiento.pasosHasta} pasos ${_Movimiento.saltos} golpes ${_coreo!.guion.golpes.take(4).map((g) => (g.t * _coreo!.guion.ms).round()).toList()}');
               return CustomPaint(size: Size.infinite, painter: _Escena(f, deCerca: true));
             },
           ),
