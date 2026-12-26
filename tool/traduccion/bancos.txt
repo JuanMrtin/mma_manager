@@ -2865,7 +2865,7 @@ EN: We'll keep you updated.
 PT: Seguiremos informando.
 
 ES: Una noticia que no ha pasado desapercibida en el mundillo.
-EN: News that hasn't gone unnoticed in the MMA world.
+EN: News that hasn't gone unnoticed in the fight world.
 PT: Uma notícia que não passou despercebida no meio.
 
 ES: El tema ya circula por los foros y las redes.

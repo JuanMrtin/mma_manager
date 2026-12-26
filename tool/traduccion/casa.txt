@@ -2568,3 +2568,7 @@ PT: Está por escrever
 ES: Tu imagen
 EN: Your image
 PT: Sua imagem
+
+ES: Se habla de ti más de lo que has demostrado compitiendo.
+EN: People talk about you more than what you have shown competing.
+PT: Fala-se de você mais do que você provou competindo.

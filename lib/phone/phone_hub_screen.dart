@@ -167,7 +167,9 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
   final PageController _paginas = PageController();
   int _pagina = 0;
 
-  PhoneApp _app(String id) => widget.apps.firstWhere((a) => a.id == id);
+  /// La app [id], o null si ahora no está: un aviso o un paso pueden señalar
+  /// una que ya no tienes (la del entrenador, la de los deportes apagados).
+  PhoneApp? _app(String id) => widget.apps.where((a) => a.id == id).firstOrNull;
 
   @override
   void dispose() {
@@ -276,13 +278,14 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
 
   void _abrir(String id) {
     final nav = _nav.currentState;
-    if (nav == null) return;
+    final app = _app(id);
+    if (nav == null || app == null) return;
     final desde = _origen(id);
     sfx(Sfx.select);
     Haptics.seleccion();
     nav.popUntil((r) => r.isFirst);
     widget.alAbrirApp?.call(id);
-    nav.push(_rutaApp(_app(id), desde: desde));
+    nav.push(_rutaApp(app, desde: desde));
   }
 
   /// Inicio: cierra la app abierta y, si ya estabas en el inicio, vuelve a la
@@ -442,8 +445,8 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
                       transitionDuration: Duration.zero,
                       pageBuilder: (_, _, _) => _Inicio(estado: this),
                     ),
-                    if (widget.appInicial != null)
-                      _rutaApp(_app(widget.appInicial!), instantanea: true),
+                    if (widget.appInicial != null && _app(widget.appInicial!) != null)
+                      _rutaApp(_app(widget.appInicial!)!, instantanea: true),
                   ],
                   onGenerateRoute: (s) =>
                       MaterialPageRoute<void>(builder: (_) => const SizedBox()),
@@ -848,7 +851,7 @@ class _Inicio extends StatelessWidget {
               ),
               child: Row(children: [
                 for (final id in w.dock)
-                  Expanded(child: Center(child: icono(estado._app(id), etiqueta: false))),
+                  if (estado._app(id) case final app?) Expanded(child: Center(child: icono(app, etiqueta: false))),
               ]),
             ),
           ]),

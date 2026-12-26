@@ -373,7 +373,9 @@ class _MiVidaState extends State<MiVida> {
             _linea(
                 Icons.campaign,
                 switch (m.famaDeHoy) {
-                  Fama.inflado => 'Se habla de ti más de lo que has demostrado en la jaula.',
+                  Fama.inflado => m.viveDeOtroDeporte
+                      ? 'Se habla de ti más de lo que has demostrado compitiendo.'
+                      : 'Se habla de ti más de lo que has demostrado en la jaula.',
                   Fama.infravalorado => 'Eres mejor de lo que se dice de ti.',
                   Fama.justo => 'Lo que se dice de ti se parece a lo que eres.',
                 }),

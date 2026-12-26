@@ -375,7 +375,7 @@ b('breve.cuerpo.entrenador',
   ('Los gimnasios se juegan su nombre en cada cartel.', 'Gyms put their name on the line on every card.', 'As academias colocam seu nome em jogo em cada evento.'))
 b('breve.cuerpo.general',
   ('Seguiremos informando.', 'We\'ll keep you updated.', 'Seguiremos informando.'),
-  ('Una noticia que no ha pasado desapercibida en el mundillo.', 'News that hasn\'t gone unnoticed in the MMA world.', 'Uma notícia que não passou despercebida no meio.'),
+  ('Una noticia que no ha pasado desapercibida en el mundillo.', 'News that hasn\'t gone unnoticed in the fight world.', 'Uma notícia que não passou despercebida no meio.'),
   ('El tema ya circula por los foros y las redes.', 'The story is already doing the rounds on forums and social media.', 'O assunto já circula pelos fóruns e pelas redes.'))
 
 # Las breves de otro deporte (Variador.claveEn): nada de jaulas.

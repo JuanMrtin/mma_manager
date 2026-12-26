@@ -16983,6 +16983,7 @@ const Map<String, String> kEsPt = {
   'Se ha roto otra vez la ducha de la izquierda. Aviso.': 'O chuveiro da esquerda quebrou de novo. Aviso.',
   'Se ha sentado en el centro': 'Sentou-se no centro',
   'Se ha soltado': 'Soltou',
+  'Se habla de ti más de lo que has demostrado compitiendo.': 'Fala-se de você mais do que você provou competindo.',
   'Se habla de ti más de lo que has demostrado en la jaula.': 'Fala-se de você mais do que você provou no octógono.',
   'Se hace pasar por tu rival': 'Faz o papel do seu adversário',
   'Se hace un silencio raro. Seguís entrenando.': 'Faz-se um silêncio estranho. Vocês continuam treinando.',

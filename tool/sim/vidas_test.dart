@@ -237,7 +237,7 @@ class Vida {
           if (o.peso == null && x.weightClass != f.weightClass) mal('rival de otro peso', '${x.name} ${x.weightClass} y tú ${f.weightClass}');
           if (x.rank == 0 && f.rank > 5 && Manager.ligaTieneTitulo(l)) {
               mal('por el cinturón sin estar arriba',
-                  '#${f.rank} en ${l.acronym}, revancha ${m.revanchaPorElTitulo}, poco aviso ${o.pocoAviso}, ${o.etiqueta}, veces ${[for (final h in f.history) if (h.opponentName == x.name) h.result]}, ${m.socialNewsFeed.take(2).join(' | ')}');
+                  '#${f.rank} en ${l.acronym}, campeón apuntado ${m.leagueChampions['${l.acronym}_${f.weightClass}']?.fighterName}, él #${x.rank} ${x.leagueTag}, revancha ${m.revanchaPorElTitulo}, poco aviso ${o.pocoAviso}, ${o.etiqueta}, veces ${[for (final h in f.history) if (h.opponentName == x.name) h.result]}, ${m.socialNewsFeed.take(2).join(' | ')}');
             }
         }
       }
@@ -517,7 +517,8 @@ class Vida {
       texto('resumen de la carrera', '${m.retirementReason}', mio: false);
       intenta('resumen', () => m.buildCareerSummary());
     }
-    if (!m.isRetired || m.entrenando) return false;
+    // Con carrera de entrenador, la pantalla no deja volver a la jaula.
+    if (!m.isRetired || m.entrenador != null) return false;
     if (m.segundaVida?.agencia?.activa != true && m.segundaVida?.promotora?.activa != true && m.segundaVida?.mesa?.activa != true) {
       final int que = r.nextInt(6);
       if (que == 0 && m.motivoParaNoVolver == null) {

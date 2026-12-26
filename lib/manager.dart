@@ -799,6 +799,16 @@ class Manager {
     return f.id = personas.nuevo();
   }
 
+  /// El pupilo al que dejas de entrenar vuelve al mundo siendo el mismo que
+  /// tu última ficha. Al cargar salen dos: el del mundo recibía otro número y
+  /// la memoria, las relaciones y el historial con él dejaban de ser suyos.
+  void _elMismoQueTuFicha() {
+    final Fighter f = currentFighter;
+    if (f.id <= 0) return;
+    final int i = _globalFighters.indexWhere((x) => x.id == f.id && x.name == f.name);
+    if (i >= 0) _globalFighters[i] = f;
+  }
+
   /// Todos con su número: al montar el mundo y después de cada alta.
   void repartirIds() {
     if (personas.repartir([currentFighter, ..._globalFighters]) > 0) _mundoForzado = true;
@@ -1158,6 +1168,7 @@ Manager({
   void initGlobalFighters(List<Fighter> fighters) {
     _globalFighters = fighters;
     _leagueRosters.clear();
+    _elMismoQueTuFicha();
     repartirIds();
     final bool mundoNuevo = objetivosMundo.isEmpty;
     if (mundoNuevo) {
@@ -8148,6 +8159,11 @@ Manager({
   void _devolverAlMundo(Fighter f) {
     final League? liga = currentLeague;
     if (liga != null) f.leagueTag = etiquetaPrincipal(liga.acronym);
+    // La Contender no tiene plantilla: se va a una liga de su nivel ya, y no
+    // al reabrir la partida.
+    if (ligaDeEtiqueta(f.leagueTag) == 'DWC') {
+      sacarDeLaContender([f], objetivos: {...objetivosMundo}, niveles: {...nivelesMundo}, activa: ligaActiva);
+    }
     if (f.rank == 0 && liga != null) {
       // El cinturón no se va con él a otro sitio: queda en su liga y la liga
       // sigue reconociéndole como campeón desde el mundo.
@@ -18149,6 +18165,9 @@ Manager({
     Fighter player = currentFighter;
     Random rng = nuevoAzar();
 
+    // Antes de elegir, el ranking de acuerdo con el registro: un campeón sin su
+    // corona puesta salía de rival de un #8 y luego la pelea era por el título.
+    getChampion(currentLeague!.acronym, player.weightClass);
     List<Fighter> leagueRoster = _getFightersForLeague(currentLeague!);
     // Con quien prometiste no pelear, no.
     if (consecuencias.nuncaContra.isNotEmpty) {
