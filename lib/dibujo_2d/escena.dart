@@ -2734,7 +2734,21 @@ void _franjaSuave(Canvas c, Rect r, Color color, double sigma) {
 
 class _Escena extends CustomPainter {
   final _Fotograma f;
-  _Escena(this.f);
+
+  /// En la pelea entera, más cerca que en los planos: en un móvil, de lejos no
+  /// se distingue qué está haciendo cada uno.
+  final bool deCerca;
+  _Escena(this.f, {this.deCerca = false});
+
+  double _zoom(Size s) {
+    if (!deCerca) return f.zoom;
+    final double u = _unidad(s);
+    // Sin que los pies se salgan por abajo ni ninguno de los dos por un lado.
+    final double separados = (f.actor.cadera.dx - f.receptor.cadera.dx).abs();
+    final double porAbajo = 0.37 * s.height / (u * max(0.2, -f.foco.dy));
+    final double porLosLados = s.width / (u * max(1.9, separados + 0.9));
+    return max(f.zoom, min(f.zoom * 1.4, min(1.8, min(porAbajo, porLosLados))));
+  }
 
   static const double _radioLona = 1.7, _aplaste = 0.22, _altoReja = 0.95;
   static final _Aspecto _ref = _Aspecto.arbitroDeLaJaula;
@@ -2746,14 +2760,15 @@ class _Escena extends CustomPainter {
     // En una tableta, algo menos que lo justo: son sesenta y no se nota.
     _pixelesDeCabeza = min(900, u * _densidad() * _zoomMaximo);
     final double sueloEnPantalla = _sueloDe(s);
+    final double zoom = _zoom(s);
     // Paralaje: el pabellón se mueve menos que la jaula cuando la cámara se
     // desplaza, y el público de delante, más.
-    final Offset par = Offset(-f.foco.dx * u * f.zoom * 0.18, -(f.foco.dy + 0.45) * u * 0.12) + f.temblor * 0.35;
+    final Offset par = Offset(-f.foco.dx * u * zoom * 0.18, -(f.foco.dy + 0.45) * u * 0.12) + f.temblor * 0.35;
     _fondo(canvas, s, sueloEnPantalla, par);
 
     canvas.save();
     canvas.translate(s.width / 2 + f.temblor.dx, s.height * 0.60 + f.temblor.dy);
-    canvas.scale(f.zoom * u);
+    canvas.scale(zoom * u);
     canvas.translate(-f.foco.dx, -f.foco.dy);
     _laJaulaEn(canvas, s);
     _losDibujados(canvas);
@@ -2821,9 +2836,10 @@ class _Escena extends CustomPainter {
   void _loDeEncima(Canvas canvas, Size s) {
     final double u = _unidad(s);
     // El público de las primeras filas, a contraluz, por debajo del canto.
-    final double bordeLona = s.height * 0.60 + f.temblor.dy + (0.4455 - f.foco.dy) * f.zoom * u;
+    final double zoom = _zoom(s);
+    final double bordeLona = s.height * 0.60 + f.temblor.dy + (0.4455 - f.foco.dy) * zoom * u;
     // (El escenario renderizado no lo lleva: sería dibujo sobre foto.)
-    _publicoDelante(canvas, s, bordeLona, Offset(-f.foco.dx * u * f.zoom * 0.45, 0) + f.temblor);
+    _publicoDelante(canvas, s, bordeLona, Offset(-f.foco.dx * u * zoom * 0.45, 0) + f.temblor);
 
     // Encima de todo: la viñeta, los rayos del rótulo, el fogonazo y el confeti.
     final Rect r = Offset.zero & s;
@@ -3320,7 +3336,7 @@ class _Escena extends CustomPainter {
 
   /// El zoom más cerrado de los planos (con el empujón de los golpes): la
   /// imagen de la jaula se hace para que ahí tampoco se vea borrosa.
-  static const double _zoomMaximo = 1.45;
+  static const double _zoomMaximo = 1.75;
 
   /// De dónde es la imagen que hay hecha: una jaula o un ring.
   static LugarDelVideo _lugarDeLaImagen = LugarDelVideo.jaula;

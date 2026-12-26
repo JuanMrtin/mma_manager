@@ -581,7 +581,9 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       if (edad < 0.35) temblor += golpe.fuerza * golpe.fuerza * 6 * (1 - edad / 0.35);
       if (golpe.fuerza >= 1 && !golpe.suelo && edad < 0.12) fogonazo = max(fogonazo, 0.32 * (1 - edad / 0.12));
     }
-    final (double zoom, Offset foco) = g.camara(t);
+    final (double zoom, Offset previsto) = g.camara(t);
+    // De cerca, la cámara va con ellos: el centro, donde estén de verdad.
+    final Offset foco = Offset(previsto.dx * 0.3 + (a.cadera.dx + b.cadera.dx) * 0.35, previsto.dy);
     final _Clave k = g.cercanaEn(t);
     return _Fotograma(
       seg: seg,
@@ -634,7 +636,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
           child: ValueListenableBuilder<int>(
             valueListenable: _ms,
             builder: (context, ms, _) =>
-                CustomPaint(size: Size.infinite, painter: _Escena(_fotograma(ms / _coreo!.guion.ms))),
+                CustomPaint(size: Size.infinite, painter: _Escena(_fotograma(ms / _coreo!.guion.ms), deCerca: true)),
           ),
         ),
       ),

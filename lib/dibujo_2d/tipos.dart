@@ -2,32 +2,32 @@
 part of 'escena.dart';
 
 enum Accion {
-  jab(380),
-  directo(420),
-  gancho(460),
-  uppercut(480),
-  codo(460),
-  rodilla(560),
-  patadaBaja(520),
-  patadaCuerpo(640),
-  patadaAlta(720),
-  golpeEnElSuelo(400),
+  jab(440),
+  directo(480),
+  gancho(520),
+  uppercut(540),
+  codo(520),
+  rodilla(640),
+  patadaBaja(600),
+  patadaCuerpo(720),
+  patadaAlta(800),
+  golpeEnElSuelo(450),
   derribo(2200),
   derriboParado(2400),
   intentoDeSumision(1800),
   caida(1500),
   clinch(1000),
-  separacion(700),
-  levantarse(800),
-  pase(700),
+  separacion(800),
+  levantarse(1000),
+  pase(950),
   finDeLaPelea(2500),
   alSuelo(900),
   /// Aguantarlo contra el tapiz.
   inmovilizacion(1800),
   /// Hacerlo rodar desde arriba.
-  volteo(1300),
+  volteo(1500),
   /// El de abajo lo da la vuelta y queda encima.
-  raspado(1100),
+  raspado(1300),
   /// Sacarlo del círculo o de la plataforma.
   empujonFuera(1100),
   /// El árbitro llama la atención.
