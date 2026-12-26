@@ -1,0 +1,31 @@
+ES: Seguirlas por texto, con sus mejores momentos, o verlas enteras dibujadas en 2D.
+EN: Follow them in text, with their best moments, or watch them fully drawn in 2D.
+PT: Acompanhar por texto, com os melhores momentos, ou ver a luta inteira desenhada em 2D.
+
+ES: Con texto y momentos, lo gordo se ve en vídeo y el resto se cuenta.
+EN: With text and moments, the big moments play as video and the rest is narrated.
+PT: Com texto e momentos, o que importa aparece em vídeo e o resto é narrado.
+
+ES: En 2D se ve todo, de la campana al final, en todos los deportes.
+EN: In 2D you see everything, from the bell to the end, in every sport.
+PT: Em 2D vê-se tudo, do gongo ao fim, em todos os esportes.
+
+ES: En automático la pelea va sola; el botón de siguiente salta lo que se esté dibujando.
+EN: On auto the fight runs by itself; the next button skips whatever is being drawn.
+PT: No automático a luta segue sozinha; o botão de seguir pula o que estiver sendo desenhado.
+
+ES: Cambiarlo no toca el resultado: se pelea igual.
+EN: Changing it does not affect the result: the fight is the same.
+PT: Mudar isso não altera o resultado: a luta é a mesma.
+
+ES: Ver cada golpe o ir más deprisa.
+EN: Watch every strike or move faster.
+PT: Ver cada golpe ou ir mais rápido.
+
+ES: En 2D las peleas duran más.
+EN: Fights take longer in 2D.
+PT: Em 2D as lutas demoram mais.
+
+ES: Ajustes, Cómo ver las peleas
+EN: Settings, How to watch fights
+PT: Ajustes, Como ver as lutas

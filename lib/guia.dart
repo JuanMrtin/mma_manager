@@ -261,6 +261,18 @@ final List<Capitulo> kCapitulos = [
       trae: ['Con un equipo flojo, el consejo puede estar equivocado.'],
       toca: ['preparacion', 'estrategia', 'entrenadores'],
       donde: 'Justo antes de pelear. Se quita en Ajustes, Vestuario'),
+  Capitulo('ver_peleas', 'Cómo ver las peleas', ParteDeGuia.pelear,
+      que: 'Seguirlas por texto, con sus mejores momentos, o verlas enteras dibujadas en 2D.',
+      como: [
+        'Con texto y momentos, lo gordo se ve en vídeo y el resto se cuenta.',
+        'En 2D se ve todo, de la campana al final, en todos los deportes.',
+        'En automático la pelea va sola; el botón de siguiente salta lo que se esté dibujando.',
+        'Cambiarlo no toca el resultado: se pelea igual.',
+      ],
+      decides: ['Ver cada golpe o ir más deprisa.'],
+      trae: ['En 2D las peleas duran más.'],
+      toca: ['estrategia', 'puntuar'],
+      donde: 'Ajustes, Cómo ver las peleas'),
   Capitulo('estrategia', 'Estrategia', ParteDeGuia.pelear,
       que: 'El plan antes, las órdenes durante y el minuto entre asaltos.',
       como: [
