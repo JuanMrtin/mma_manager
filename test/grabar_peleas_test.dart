@@ -5,7 +5,8 @@
 // manos que ya no se quedan en el aire). Después: golpes limpios que se ven
 // entrar, derribo con forcejeo, defensa del derribo y clinch con agarres. Luego:
 // la cámara más cerca, la luz detrás y el rótulo de lo que se ve, sin adelantarse
-// ni quedarse atrás.
+// ni quedarse atrás. Ahora, con las marcas del castigo,
+// el cansancio, las estelas y los flashes.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
