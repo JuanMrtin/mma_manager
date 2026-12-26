@@ -210,6 +210,11 @@ void main() {
         final l = con(FinDeLaPelea2D.del(m, true, null));
         expect(l.map((s) => s.accion), isNot(anyOf(contains(Accion.celebracion), contains(Accion.finDeLaPelea))), reason: m);
       }
+      // Sin golpe final (cortes, lesión, toalla), el árbitro va a por el que pierde.
+      for (final m in ['TKO (Cortes)', 'TKO (Lesión)', 'TKO (Toalla)']) {
+        final l = con(FinDeLaPelea2D.del(m, true, null));
+        expect(l.where((s) => s.accion == Accion.amonestacion).single.quien, 1, reason: m);
+      }
     });
   });
 

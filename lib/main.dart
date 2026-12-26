@@ -4813,7 +4813,13 @@ class _FightScreenState extends State<FightScreen>
         ? 'Lo deciden los jueces'
         : ganador == null
             ? 'Ningún peleador se lleva el combate'
-            : (tuya ? 'Ganas el combate' : 'Gana el combate');
+            : switch (engine.winMethod) {
+                // Sin golpe final hay que decir por qué se ha parado.
+                'TKO (Cortes)' => tuya ? 'Ganas tú: el médico lo para por los cortes' : 'El médico lo para por los cortes',
+                'TKO (Lesión)' => tuya ? 'Ganas tú: parada por lesión' : 'Parada por lesión',
+                'TKO (Toalla)' => tuya ? 'Ganas tú: tiran la toalla' : 'Se tira la toalla',
+                _ => tuya ? 'Ganas el combate' : 'Gana el combate',
+              };
     return TelonDeFinal(
       texto: _telonTexto,
       color: _telonColor,

@@ -1,0 +1,23 @@
+ES: Ganas tú: el médico lo para por los cortes
+EN: You win: the doctor stops it due to cuts
+PT: Você vence: o médico para por causa dos cortes
+
+ES: El médico lo para por los cortes
+EN: The doctor stops it due to cuts
+PT: O médico para por causa dos cortes
+
+ES: Ganas tú: parada por lesión
+EN: You win: injury stoppage
+PT: Você vence: parada por lesão
+
+ES: Parada por lesión
+EN: Injury stoppage
+PT: Parada por lesão
+
+ES: Ganas tú: tiran la toalla
+EN: You win: they throw in the towel
+PT: Você vence: jogam a toalha
+
+ES: Se tira la toalla
+EN: The towel is thrown in
+PT: A toalha é jogada

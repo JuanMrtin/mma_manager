@@ -305,8 +305,9 @@ Tramo guionDelMinuto({
         pasos.add(paso(gana, a, p, zona: z, variante: v));
       }
     } else {
-      // Lo paran el médico, la esquina o las reglas: sin golpe final.
-      pasos.add(paso(gana, Accion.separacion, p));
+      // Lo paran el médico, la esquina o las reglas: sin golpe final, el árbitro
+      // se mete con quien no sigue.
+      pasos.add(paso(1 - gana, Accion.amonestacion, p));
     }
   }
 
