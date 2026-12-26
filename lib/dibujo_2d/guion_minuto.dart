@@ -293,8 +293,15 @@ Tramo guionDelMinuto({
       // Para acabarlo desde el suelo hay que estar encima.
       if (_enElSueloDe(p) && arriba != gana) pasos.add(paso(gana, Accion.raspado, p));
       final (Accion a, Zona z, int? v) = _remate(fin.arma, p, armas);
-      // En el suelo no es un golpe suelto: son los que hacen falta.
-      for (int i = 0; i < (_enElSueloDe(p) ? 3 : 1); i++) {
+      // No es un golpe suelto. En el suelo, los que hacen falta; de pie, si no
+      // lo tumba, la ráfaga que obliga al árbitro a meterse.
+      if (!_enElSueloDe(p) && !fin.cae) {
+        final (Accion a1, int? v1) = _golpeDe(Zona.cuerpo, p, armas, r);
+        final (Accion a2, int? v2) = _golpeDe(Zona.cabeza, p, armas, r);
+        pasos.add(paso(gana, a1, p, zona: Zona.cuerpo, variante: v1));
+        pasos.add(paso(gana, a2, p, variante: v2));
+      }
+      for (int i = 0; i < (_enElSueloDe(p) ? 4 : 1); i++) {
         pasos.add(paso(gana, a, p, zona: z, variante: v));
       }
     } else {

@@ -201,6 +201,9 @@ void main() {
           semilla: 1).sucesos;
       expect(con(FinDeLaPelea2D.del('KO', true, null)).last.accion, Accion.finDeLaPelea);
       expect(con(FinDeLaPelea2D.del('TKO', true, null)).last.accion, Accion.celebracion);
+      // Parada de pie: antes, una ráfaga, no un golpe suelto.
+      final ko = con(FinDeLaPelea2D.del('TKO', true, null));
+      expect(ko.sublist(ko.length - 4, ko.length - 1).map((s) => (s.quien, s.acierta)), everyElement((0, true)));
       expect(con(FinDeLaPelea2D.del('KO', false, null), estado: FightState.groundMount).last.accion, Accion.celebracion);
       expect(con(FinDeLaPelea2D.del('SUB', false, null), estado: FightState.groundBack).last.accion, Accion.finDeLaPelea);
       expect(con(FinDeLaPelea2D.del('SUB', false, null), estado: FightState.groundBack).last.quien, 1);

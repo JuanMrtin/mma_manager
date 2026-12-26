@@ -173,7 +173,11 @@ void main() {
         ..desde = m.mesDeHoy - 30
         ..dedicas = 1
         ..maestro = 1;
-      m.firmarPropuesta(m.queTeLlamen(orgDeDeporte('bj.velada')!));
+      // Contra el mejor de su peso: un combate disputado.
+      final int cat = disciplina(Deporte.jiujitsu).categoriaPara(m.currentFighter.weightClass);
+      final gente = [for (final a in m.mundoDeDeportes.gente[Deporte.jiujitsu]!) if (a.cat == cat) a]
+        ..sort((a, b) => b.nivel.compareTo(a.nivel));
+      m.firmarPropuesta(m.queTeLlamen(orgDeDeporte('bj.velada')!, contra: gente[semilla % 3].id));
       m.scheduledFight!
         ..targetWeek = m.week
         ..targetMonth = m.month
