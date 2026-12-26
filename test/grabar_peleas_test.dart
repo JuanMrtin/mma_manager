@@ -153,42 +153,49 @@ void main() {
   }, skip: !_grabar, timeout: const Timeout(Duration(minutes: 40)));
 
   testWidgets('graba una superpelea de jiu-jitsu entera', (tester) async {
-    sembrarAzar(5);
-    final bytes = File('test/partidas/v8/campeon.json.gz').readAsBytesSync();
-    SharedPreferences.setMockInitialValues((jsonDecode(utf8.decode(gzip.decode(bytes))) as Map).cast<String, Object>());
-    final Manager m = (await tester.runAsync(() async => (await SaveGame.load())!))!
-      ..pendingEvent = null
-      ..currentOffer = null
-      ..scheduledFight = null
-      ..injuredWeeks = 0
-      ..fatigue = 10;
-    m.asegurarLosTuyos();
-    m.abrirLosDeportes();
-    m.fichaDe(Deporte.jiujitsu)
-      ..hecho = 55
-      ..cima = 55
-      ..desde = m.mesDeHoy - 30
-      ..dedicas = 1
-      ..maestro = 1;
-    m.firmarPropuesta(m.queTeLlamen(orgDeDeporte('bj.velada')!));
-    m.scheduledFight!
-      ..targetWeek = m.week
-      ..targetMonth = m.month
-      ..targetYear = m.year;
-    final camara = _Camara(tester, 'build/grabacion/bjj');
-    await _pon(tester, TatamiScreen(manager: m, momentosEnVideo: true, alCerrar: (_) async {}));
-    await camara.asentar();
-    await camara.rueda(_fps * 2);
-    await tester.tap(find.byKey(const Key('salirAlTapiz')));
-    await camara.rueda(_fps);
-    await tester.tap(find.byType(BotonDeAuto).first);
-    int i = 0;
-    while (find.byKey(const Key('seguirElTorneo')).evaluate().isEmpty && i < 5000) {
-      await camara.rueda();
-      expect(tester.takeException(), isNull);
-      i++;
+    late _Camara camara;
+    // Con un rival a su altura, y si aun así acaba enseguida, otra.
+    for (int semilla = 5; semilla <= 16; semilla++) {
+      sembrarAzar(semilla);
+      final bytes = File('test/partidas/v8/campeon.json.gz').readAsBytesSync();
+      SharedPreferences.setMockInitialValues((jsonDecode(utf8.decode(gzip.decode(bytes))) as Map).cast<String, Object>());
+      final Manager m = (await tester.runAsync(() async => (await SaveGame.load())!))!
+        ..pendingEvent = null
+        ..currentOffer = null
+        ..scheduledFight = null
+        ..injuredWeeks = 0
+        ..fatigue = 10;
+      m.asegurarLosTuyos();
+      m.abrirLosDeportes();
+      m.fichaDe(Deporte.jiujitsu)
+        ..hecho = 28
+        ..cima = 28
+        ..desde = m.mesDeHoy - 30
+        ..dedicas = 1
+        ..maestro = 1;
+      m.firmarPropuesta(m.queTeLlamen(orgDeDeporte('bj.velada')!));
+      m.scheduledFight!
+        ..targetWeek = m.week
+        ..targetMonth = m.month
+        ..targetYear = m.year;
+      camara = _Camara(tester, 'build/grabacion/bjj');
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 3));
+      await _pon(tester, TatamiScreen(key: ValueKey(semilla), manager: m, momentosEnVideo: true, alCerrar: (_) async {}));
+      await camara.asentar();
+      await camara.rueda(_fps * 2);
+      await tester.tap(find.byKey(const Key('salirAlTapiz')));
+      await camara.rueda(_fps);
+      await tester.tap(find.byType(BotonDeAuto).first);
+      int i = 0;
+      while (find.byKey(const Key('seguirElTorneo')).evaluate().isEmpty && i < 5000) {
+        await camara.rueda();
+        expect(tester.takeException(), isNull);
+        i++;
+      }
+      expect(find.byKey(const Key('seguirElTorneo')), findsOneWidget);
+      if (camara.n > _fps * 45) break;
     }
-    expect(find.byKey(const Key('seguirElTorneo')), findsOneWidget);
     await camara.rueda(_fps * 4);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 3));
