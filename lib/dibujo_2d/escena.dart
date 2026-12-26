@@ -1055,13 +1055,17 @@ class _Movimiento {
     final int antes = _pasos[0];
     for (int q = 0; q < 3; q++) {
       // La primera parada es antes de calcular nada: el paso i pide i + 2.
-      while (_pasos[q] < i + 2 && falta[q].moveNext()) {
+      while (_pasos[q] < i + 2) {
+        final int t0 = cr.elapsedMicroseconds;
+        if (!falta[q].moveNext()) break;
+        final int tarda = cr.elapsedMicroseconds - t0;
+        if (tarda > 2000) _Movimiento.saltos.add('q$q p${_pasos[q]}: ${tarda / 1000}ms');
         _pasos[q]++;
       }
     }
     _Movimiento.msHasta += cr.elapsedMicroseconds;
     _Movimiento.pasosHasta += _pasos[0] - antes;
-    if (_pasos[0] > antes + 8) _Movimiento.saltos.add('$antes>${_pasos[0]}(t=$i)');
+    if (_pasos[0] > antes + 8) _Movimiento.saltos.add('$antes>${_pasos[0]}');
   }
 
   static int msHasta = 0, pasosHasta = 0;

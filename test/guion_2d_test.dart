@@ -251,7 +251,7 @@ void main() {
           ..start();
         await tester.pump(const Duration(milliseconds: 17));
         dibujar.add(reloj.elapsedMicroseconds);
-        if (i % 25 == 0) {
+        if (i % 25 == 0 && i > 0) {
           await tester.runAsync(() async {
             final ro = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
             reloj
