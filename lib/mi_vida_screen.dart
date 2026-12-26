@@ -22,6 +22,7 @@ import 'tu_gente.dart';
 import 'tu_tiempo.dart';
 import 'widgets/anim.dart';
 import 'vida.dart' show Vida;
+import 'vivir_del_deporte.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/imagenes_apps.dart';
