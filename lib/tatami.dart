@@ -71,7 +71,11 @@ class Lance {
   /// en el suelo y el otro encima. Null, no se sabe.
   final int? suelo;
 
-  const Lance(this.texto, this.tipo, this.lado, this.periodo, this.segundo, this.nota, {this.oro = false, this.tecnica = '', this.suelo, this.cuentas});
+  /// De quién habla la frase primero: 1, tú; -1, el otro; 0, de nadie en
+  /// particular. Para que el dibujo lo haga quien se lee que lo hace.
+  final int quien;
+
+  const Lance(this.texto, this.tipo, this.lado, this.periodo, this.segundo, this.nota, {this.oro = false, this.tecnica = '', this.suelo, this.cuentas, this.quien = 0});
 }
 
 class EnElTapiz {
@@ -154,7 +158,7 @@ class CombateDeTapiz {
   void _cuenta(String? texto, TipoDeLance tipo, {EnElTapiz? de, String nota = '', String tecnica = ''}) {
     if (texto != null && texto.isNotEmpty) {
       relato.add(Lance(texto, tipo, _lado(de), periodo, reloj, nota,
-          oro: oro, tecnica: tecnica, suelo: arriba == null ? 0 : (identical(arriba, a) ? 1 : -1), cuentas: (
+          quien: _dicho?.$1 == texto ? _lado(_dicho?.$2) : 0, oro: oro, tecnica: tecnica, suelo: arriba == null ? 0 : (identical(arriba, a) ? 1 : -1), cuentas: (
             puntosA: a.puntos,
             puntosB: b.puntos,
             totalA: a.total,
@@ -171,8 +175,13 @@ class CombateDeTapiz {
   /// Con jueces, sin cantar puntos.
   String? _dice(String clave, EnElTapiz x) {
     final args = [x.nombre, _otro(x).nombre];
-    return (r.jueces ? voz.di('ver.$clave', args) : null) ?? voz.di(clave, args);
+    final String? frase = (r.jueces ? voz.di('ver.$clave', args) : null) ?? voz.di(clave, args);
+    _dicho = (frase, x);
+    return frase;
   }
+
+  /// La última frase sacada del banco y con quién de protagonista.
+  (String?, EnElTapiz)? _dicho;
 
   /// Lo que se le dice en el descanso, con los mismos cuatro mensajes que en
   /// la jaula (lib/esquina.dart). Vale hasta que acaba el asalto.

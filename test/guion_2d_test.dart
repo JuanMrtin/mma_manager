@@ -37,7 +37,7 @@ Deporte _deporteDe(Gesto g) {
     for (final MapEntry(key: clave, value: frases) in kBancoDeportes.entries) {
       final int raya = clave.indexOf('|');
       final String de = clave.substring(raya + 1);
-      if (raya > 0 && (de == t || de == 'ver.$t') && frases.any((f) => f.contains(trozo))) {
+      if (raya > 0 && (t.isEmpty || de == t || de == 'ver.$t') && frases.any((f) => f.contains(trozo))) {
         return Deporte.de(clave.substring(0, raya)) ?? Deporte.jiujitsu;
       }
     }
@@ -53,7 +53,7 @@ _Caso _g(Gesto g, Deporte d) {
           ? FightState.groundGuard
           : g.accion == Accion.raspado
               ? (g == Gesto.cambiaLaCadera || g == Gesto.saleBajoElBrazo ? FightState.groundBack : FightState.groundGuard)
-              : g.en ?? FightState.groundBack;
+              : g.en ?? (g.accion == Accion.separacion ? FightState.groundGuard : FightState.groundBack);
   final int arriba = g.desdeAbajo ? 1 : 0;
   final List<Suceso> l = [
     Suceso(0, 0, g.accion, zona: g.zona, posicion: g.en ?? (g.enSuelo ? FightState.groundGuard : FightState.standing), gesto: g),

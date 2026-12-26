@@ -372,8 +372,16 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
             pon(Suceso(ms, q, Accion.separacion, lance: i));
           }
         case TipoDeLance.tanteo || TipoDeLance.marca || TipoDeLance.ambiente:
-          final int quien = x.lado == 0 ? azar.nextInt(2) : q;
-          if (_estado.sitio == _Sitio.suelo) {
+          final int quien = x.quien != 0 ? (x.quien > 0 ? 0 : 1) : (x.lado == 0 ? azar.nextInt(2) : q);
+          // Si la frase cuenta algo que tiene su movimiento, se ve ese; en el
+          // suelo, solo si quien lo hace es quien está donde toca.
+          final Gesto? suyo = gestoDe('', x.texto);
+          final bool enSuelo = _estado.sitio == _Sitio.suelo;
+          if (suyo != null && suyo.enSuelo == enSuelo && (!enSuelo || x.quien == 0 || _estado.arriba == quien)) {
+            final int hace = enSuelo ? _estado.arriba : quien;
+            pon(Suceso(ms, hace, suyo.accion, posicion: enSuelo ? _estado.posSuelo : FightState.standing, gesto: suyo, lance: i));
+            if (!enSuelo) _estado.sitio = _Sitio.pie;
+          } else if (_estado.sitio == _Sitio.suelo) {
             if (x.suelo == null && x.tipo == TipoDeLance.tanteo && azar.nextInt(3) == 0) {
               pon(Suceso(ms, quien, Accion.levantarse, lance: i));
               _estado.sitio = _Sitio.pie;

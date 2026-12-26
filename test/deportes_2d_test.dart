@@ -49,8 +49,9 @@ void main() {
 
   test('cada gesto propio sale de una frase que sigue en el banco', () {
     for (final (String t, String trozo, Gesto g) in kGestos) {
+      // Sin técnica: una frase de tanteo, del suelo o de cansancio.
       final bool sale = kBancoDeportes.entries.any((e) =>
-          (e.key.endsWith('|$t') || e.key.endsWith('|ver.$t')) && e.value.any((f) => f.contains(trozo)));
+          (t.isEmpty || e.key.endsWith('|$t') || e.key.endsWith('|ver.$t')) && e.value.any((f) => f.contains(trozo)));
       expect(sale, isTrue, reason: '${g.name}: «$trozo» de «$t» no está en el banco');
       // Y la primera regla que encaja es la suya, no otra.
       expect(gestoDe(t, '... $trozo ...'), g, reason: '${g.name}: «$trozo» la tapa otra regla');
