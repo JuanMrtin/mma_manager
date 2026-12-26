@@ -84,7 +84,7 @@ void main() {
   final bool hacer = Platform.environment['LAMINAS'] == '1';
 
   // Cada escenario entero, de pie y en el suelo (calle, pabellón, pista,
-  // jaula de diez y gran gala).
+  // jaula de diez y gran gala), con la cámara como sale en la pelea.
   testWidgets('los escenarios', skip: !hacer, (tester) async {
     final String solo = Platform.environment['SOLO'] ?? '';
     if (solo.isNotEmpty && !solo.split(',').contains('recintos')) return;

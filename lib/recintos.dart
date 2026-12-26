@@ -141,7 +141,8 @@ void pintarPolideportivo(Canvas canvas, Size s, double suelo, double margen, Rec
     canvas.drawLine(Offset(x + w * 0.1, h * 0.035), Offset(x + w * 0.2, -margen), viga);
   }
   // Las ventanas, ya de noche.
-  for (double x = w * 0.04; x < w; x += w * 0.19) {
+  for (final double k in const [0.02, 0.18, 0.84]) {
+    final double x = w * k;
     final Rect v = Rect.fromLTWH(x, h * 0.07, w * 0.13, h * 0.085);
     canvas.drawRect(v, _vertical(const [Color(0xFF101828), Color(0xFF22324C)], v.top, v.bottom));
     final Paint marco = Paint()
@@ -167,7 +168,8 @@ void pintarPolideportivo(Canvas canvas, Size s, double suelo, double margen, Rec
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2.4);
   // La pancarta de la velada.
-  final Rect pancarta = Rect.fromCenter(center: Offset(w * 0.58, h * 0.235), width: w * 0.46, height: h * 0.085);
+  // Alta, por encima del larguero de la jaula.
+  final Rect pancarta = Rect.fromCenter(center: Offset(w * 0.58, h * 0.14), width: w * 0.46, height: h * 0.085);
   canvas.drawRect(pancarta, Paint()..color = const Color(0xFFDDD9CF));
   canvas.drawRect(Rect.fromLTWH(pancarta.left, pancarta.bottom - h * 0.014, pancarta.width, h * 0.014),
       Paint()..color = const Color(0xFFB2242F));
@@ -231,14 +233,15 @@ void pintarCalleDeFondo(Canvas canvas, Size s, double suelo, double margen, Reci
   final Rect todo = (Offset.zero & s).inflate(margen);
   final double pie = h * 0.56;
   // El cielo y los bloques de detrás.
-  canvas.drawRect(todo, _vertical(const [Color(0xFF05070F), Color(0xFF121A2E), Color(0xFF1F2438)], -margen, h * 0.2));
+  final double muro = h * 0.08;
+  canvas.drawRect(todo, _vertical(const [Color(0xFF05070F), Color(0xFF121A2E), Color(0xFF1F2438)], -margen, muro));
   final Random rnd = Random(17);
   for (double x = -margen; x < w + margen;) {
-    final double ancho = w * (0.14 + rnd.nextDouble() * 0.1), alto = h * (0.08 + rnd.nextDouble() * 0.1);
-    final double techo = h * 0.2 - alto;
+    final double ancho = w * (0.14 + rnd.nextDouble() * 0.1), alto = h * (0.03 + rnd.nextDouble() * 0.07);
+    final double techo = muro - alto;
     canvas.drawRect(Rect.fromLTWH(x, techo, ancho - 3, alto), Paint()..color = const Color(0xFF0B0D16));
     for (double vx = x + 6; vx < x + ancho - 10; vx += 11) {
-      for (double vy = techo + 5; vy < h * 0.18; vy += 11) {
+      for (double vy = techo + 5; vy < muro - 6; vy += 11) {
         if (rnd.nextDouble() < 0.14) {
           canvas.drawRect(Rect.fromLTWH(vx, vy, 4, 5), Paint()..color = const Color(0xFFE0B45C).withValues(alpha: 0.75));
         }
@@ -247,7 +250,6 @@ void pintarCalleDeFondo(Canvas canvas, Size s, double suelo, double margen, Reci
     x += ancho;
   }
   // El muro de ladrillo.
-  final double muro = h * 0.18;
   canvas.drawRect(Rect.fromLTRB(-margen, muro, w + margen, pie), Paint()..color = const Color(0xFF241712));
   final double alto = h * 0.022, ancho = w * 0.07;
   int fila = 0;
@@ -278,11 +280,11 @@ void pintarCalleDeFondo(Canvas canvas, Size s, double suelo, double margen, Reci
     canvas.drawPath(p..close(), Paint()..color = color.withValues(alpha: 0.7));
   }
 
-  espray(Offset(w * 0.2, h * 0.28), w * 0.13, const Color(0xFF1FA7A0));
-  espray(Offset(w * 0.3, h * 0.31), w * 0.09, const Color(0xFFC2367E));
-  espray(Offset(w * 0.8, h * 0.34), w * 0.09, const Color(0xFFD9A21B));
+  espray(Offset(w * 0.2, h * 0.14), w * 0.13, const Color(0xFF1FA7A0));
+  espray(Offset(w * 0.3, h * 0.17), w * 0.09, const Color(0xFFC2367E));
+  espray(Offset(w * 0.8, h * 0.19), w * 0.09, const Color(0xFFD9A21B));
   canvas.save();
-  canvas.translate(w * 0.25, h * 0.29);
+  canvas.translate(w * 0.25, h * 0.145);
   canvas.rotate(-0.08);
   _texto(canvas, r.siglas, const Offset(2, 2), w * 0.24, const Color(0xFF0A0A0C), espaciado: 1);
   _texto(canvas, r.siglas, Offset.zero, w * 0.24, const Color(0xFFF2F2F2), espaciado: 1);
@@ -613,6 +615,39 @@ void pintarJaula(Canvas canvas, Recinto r,
       linea(e.borde.withValues(alpha: 0.3), 0.012));
 }
 
+/// Uno del corro, de cuerpo entero, con el borde de la farola en la cabeza.
+void _mironDeLaCalle(Canvas c, Offset pies, double talla, double r, Color ropa, Color piel,
+    {required bool capucha, required bool movil}) {
+  final Offset cabeza = pies - Offset(0, talla);
+  final Paint pantalon = Paint()
+    ..color = Color.lerp(ropa, Colors.black, 0.45)!
+    ..strokeWidth = r * 1.15
+    ..strokeCap = StrokeCap.round;
+  for (final double lado in const [-1.0, 1.0]) {
+    c.drawLine(pies + Offset(lado * r * 1.05, 0), pies + Offset(lado * r * 0.6, -talla * 0.46), pantalon);
+  }
+  final RRect tronco = RRect.fromRectAndRadius(
+      Rect.fromLTRB(cabeza.dx - r * 1.75, cabeza.dy + r * 1.05, cabeza.dx + r * 1.75, pies.dy - talla * 0.4),
+      Radius.circular(r * 1.2));
+  final Paint borde = Paint()
+    ..color = const Color(0xFFFFC56B).withValues(alpha: 0.3)
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 0.008;
+  c.drawRRect(tronco, Paint()..color = ropa);
+  c.drawRRect(tronco, borde);
+  if (capucha) c.drawCircle(cabeza + Offset(0, -r * 0.08), r * 1.3, Paint()..color = ropa);
+  c.drawCircle(cabeza + Offset(0, capucha ? r * 0.2 : 0), capucha ? r * 0.8 : r, Paint()..color = piel);
+  c.drawArc(Rect.fromCircle(center: cabeza, radius: capucha ? r * 1.28 : r), pi * 1.1, pi * 0.8, false, borde);
+  if (movil) {
+    final Offset m = cabeza + Offset(r * 1.9, -r * 0.3);
+    c.drawLine(cabeza + Offset(r * 1.4, r * 2.4), m + Offset(0, r * 0.6), Paint()
+      ..color = ropa
+      ..strokeWidth = r * 0.65
+      ..strokeCap = StrokeCap.round);
+    c.drawRect(Rect.fromCenter(center: m, width: r * 0.85, height: r * 1.4), Paint()..color = const Color(0xFFCFE0FF));
+  }
+}
+
 /// La pelea de la calle: sin jaula. Unas vallas naranjas y la gente haciendo
 /// corro detrás, con la capucha puesta y el móvil en alto.
 void pintarCorro(Canvas canvas, {required double radio, required double aplaste}) {
@@ -631,18 +666,19 @@ void pintarCorro(Canvas canvas, {required double radio, required double aplaste}
     _ovalo(canvas, Rect.fromCenter(center: p, width: 0.1 + rnd.nextDouble() * 0.2, height: 0.04),
         Colors.black.withValues(alpha: 0.4));
   }
-  // La gente: dos filas detrás de las vallas.
-  for (final (double dy, double r, double paso) in const [(-0.93, 0.052, 0.2), (-0.83, 0.06, 0.23)]) {
-    for (double x = -1.66 + rnd.nextDouble() * 0.1; x < 1.68; x += paso * (0.8 + rnd.nextDouble() * 0.4)) {
+  // La gente, de pie detrás de las vallas: dos filas, con huecos para que se
+  // vea el muro.
+  for (final (double talla, double r, double paso, double sombra) in const [
+    (0.8, 0.048, 0.27, 0.3),
+    (0.7, 0.056, 0.33, 0.1),
+  ]) {
+    for (double x = -1.66 + rnd.nextDouble() * 0.2; x < 1.68; x += paso * (0.75 + rnd.nextDouble() * 0.55)) {
       final int ropa = rnd.nextInt(_ropas.length), piel = rnd.nextInt(_carnes.length);
-      _persona(canvas, Offset(x, fondo + dy + (rnd.nextDouble() - 0.5) * 0.09), r, _ropas[ropa],
-          Color.lerp(_carnes[piel], Colors.black, 0.15)!,
-          capucha: rnd.nextDouble() < 0.55, movil: rnd.nextDouble() < 0.2);
+      _mironDeLaCalle(canvas, Offset(x, fondo), talla * (0.9 + rnd.nextDouble() * 0.18), r,
+          Color.lerp(_ropas[ropa], Colors.black, sombra)!, Color.lerp(_carnes[piel], Colors.black, sombra)!,
+          capucha: rnd.nextDouble() < 0.55, movil: rnd.nextDouble() < 0.22);
     }
   }
-  // Las piernas, hasta el suelo.
-  canvas.drawRect(Rect.fromLTRB(-1.68, fondo - 0.66, 1.68, fondo),
-      _vertical(const [Color(0xFF17181C), Color(0xFF0C0C0F)], fondo - 0.66, fondo));
   // Las vallas: al fondo y, a los lados, viniendo hacia delante.
   void valla(Offset a, Offset b, double alto) {
     final Paint tubo = Paint()
