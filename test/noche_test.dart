@@ -332,8 +332,11 @@ void main() {
     await t.tap(find.byKey(const Key('queEmpiece')));
     await _esperar(t, 14);
     await _foto(t, 'promotor_4_peleando');
-    await t.tap(find.byKey(const Key('simularElResto')));
-    await _esperar(t, 4);
+    // Con un cartel corto, con esas dos ya está la noche entera.
+    if (find.byKey(const Key('simularElResto')).evaluate().isNotEmpty) {
+      await t.tap(find.byKey(const Key('simularElResto')));
+      await _esperar(t, 4);
+    }
     await t.tap(find.byKey(const Key('verLasCuentas')));
     await _esperar(t, 6);
     expect(m.ultimaNoche, isNotNull);
