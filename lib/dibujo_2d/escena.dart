@@ -2915,7 +2915,9 @@ class _Escena extends CustomPainter {
   /// octógono en el pelo y algún móvil grabando.
   void _publicoDelante(Canvas canvas, Size s, double borde, Offset par) {
     final double arriba = max(borde + s.height * 0.012, s.height * 0.7);
-    if (arriba >= s.height) return;
+    // Sin sitio para las cabezas solo asomarían los móviles, como cuadros
+    // blancos sueltos.
+    if (s.height - arriba < s.width * 0.14) return;
     final Rect zona = Rect.fromLTRB(0, arriba - 40, s.width, s.height);
     canvas.drawRect(
       zona,
