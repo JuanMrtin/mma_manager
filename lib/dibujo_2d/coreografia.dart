@@ -173,9 +173,10 @@ class _Montador {
   double rumbo = 0;
   _Postura? arbitro;
 
-  /// Las veces que se ha visto cada cosa, para no repetirla seguida.
-  final Map<Object, int> _veces = {};
-  int turno(Object de, [int salto = 0]) => salto + (_veces[de] = (_veces[de] ?? -1) + 1);
+  /// Las veces que se ha visto cada cosa, para no repetirla seguida. Es la
+  /// misma de un minuto al siguiente: si no, cada uno empezaba por los mismos.
+  Map<Object, int> veces = {};
+  int turno(Object de, [int salto = 0]) => salto + (veces[de] = (veces[de] ?? -1) + 1);
 
   /// La manera de estar en la posición, y si el clinch es contra la reja
   /// (-1 la de la izquierda, 1 la de la derecha).
@@ -238,8 +239,8 @@ class _Montador {
     planos.add(_Plano(_t(ms), zoom ?? z, x, y));
   }
 
-  void golpe(num ms, _Parte parte, double fuerza, int quien) =>
-      golpes.add(_Golpe(_t(ms), parte, fuerza, delActor: quien == 0));
+  void golpe(num ms, _Parte parte, double fuerza, int quien, {bool apunta = false}) =>
+      golpes.add(_Golpe(_t(ms), parte, fuerza, delActor: quien == 0, apunta: apunta));
 
   /// Alguien cae a la lona.
   void porrazo(num ms, double fuerza, int quienCae) =>
@@ -345,7 +346,7 @@ class _Montador {
       clave(ini + d * 0.66, _lados(q, actua, recibe), curva: Curves.easeOut);
       clave(ini + d * 0.90,
           _lados(q, _Postura.lerp(actua, parado(-cerca + rumbo * dir, 1), 0.6), _Postura.lerp(recibe, parado(xr), 0.2)));
-      golpe(ini + d * 0.52, como.parte, fuerza, q);
+      golpe(ini + d * 0.52, como.parte, fuerza, q, apunta: como.parte == _Parte.pieD);
       if (fuerza >= 0.8) plano(ini + d * 0.52, zoom: 1.24);
       _tocadoDe = (quien: q, pose: _Postura.lerp(recibe, parado(xr), 0.45), fin: s.fin.toDouble());
     } else {

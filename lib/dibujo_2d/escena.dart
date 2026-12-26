@@ -641,7 +641,10 @@ class _Golpe {
   final double fuerza;
   final bool delActor;
   final bool suelo;
-  const _Golpe(this.t, this.parte, this.fuerza, {this.delActor = true, this.suelo = false});
+  /// Se lleva a tocar aunque sea con el pie delantero (una patada; los
+  /// barridos, que van al tobillo, no lo llevan).
+  final bool apunta;
+  const _Golpe(this.t, this.parte, this.fuerza, {this.delActor = true, this.suelo = false, this.apunta = false});
 }
 
 /// La cámara: el acercamiento y a qué mira, en alturas de luchador.
@@ -729,7 +732,7 @@ class _Guion {
   /// cara o del cuerpo, y las manos de la llave en lo que agarran.
   (_Huesos, _Huesos) tocar(double t, _Huesos actor, _Huesos receptor, (_Huesos, _Huesos) Function(double) crudo) {
     for (final _Golpe g in golpes) {
-      if (g.suelo || !_pegan.contains(g.parte)) continue;
+      if (g.suelo || !(g.apunta || _pegan.contains(g.parte))) continue;
       if (!g.delActor && !losDosPegan) continue;
       final double w = _pesoDelGolpe(t, g.t, _corto);
       if (w <= 0) continue;

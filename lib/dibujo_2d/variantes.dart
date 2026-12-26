@@ -58,6 +58,33 @@ const _Postura _gacelaP = _Postura(y: 0.55, tronco: 20, cabeza: -10, hD: 40, cD:
 const _Postura _upperSaltoP =
     _Postura(y: 0.60, tronco: -6, cabeza: -14, hD: 36, cD: 165, hT: 168, cT: 140, mD: 24, rD: -30, mT: -20, rT: -50);
 const _Postura _martilloP = _Postura(tronco: 14, cabeza: -10, hD: 40, cD: 165, hT: 126, cT: 100, mD: 28, rD: 0, mT: -28, rT: -10);
+const _Postura _jabPasoP =
+    _Postura(y: 0.44, tronco: 30, cabeza: -12, hD: 96, cD: 96, hT: 28, cT: 168, mD: 64, rD: 4, mT: -50, rT: -34);
+const _Postura _directoPasoP =
+    _Postura(y: 0.43, tronco: 36, cabeza: -16, hD: 40, cD: 160, hT: 94, cT: 96, mD: 66, rD: -2, mT: -54, rT: -44);
+// El gancho saliéndose: pivota hacia atrás mientras pega.
+const _Postura _checkP = _Postura(tronco: -10, cabeza: -6, hD: 84, cD: 172, hT: 40, cT: 162, mD: 12, rD: 0, mT: -48, rT: -22);
+// El de pala, a medio camino entre gancho y uppercut, al costado.
+const _Postura _palaP =
+    _Postura(y: 0.42, tronco: 24, cabeza: -10, hD: 40, cD: 164, hT: 62, cT: 118, mD: 36, rD: -6, mT: -28, rT: -32);
+const _Postura _upperLargoP =
+    _Postura(y: 0.46, tronco: -2, cabeza: -12, hD: 118, cD: 112, hT: 32, cT: 166, mD: 36, rD: 0, mT: -30, rT: -18);
+const _Postura _codoEmpujaP = _Postura(tronco: 30, cabeza: 4, hD: 44, cD: 168, hT: 92, cT: 262, mD: 40, rD: -2, mT: -38, rT: -24);
+const _Postura _rodillaCurvaP =
+    _Postura(y: 0.47, tronco: -22, cabeza: 8, hD: 56, cD: 140, hT: -20, cT: 40, mD: 2, rD: -4, mT: 88, rT: -56);
+// El barrido girando, agachado.
+const _Postura _barridoP =
+    _Postura(y: 0.30, tronco: 42, cabeza: -10, hD: 30, cD: 60, hT: 10, cT: 30, mD: 66, rD: -60, mT: 58, rT: 62);
+// La patada cambiando el pie: sale la de delante.
+const _Postura _cambioPieP =
+    _Postura(y: 0.47, tronco: -28, cabeza: 12, hD: -30, cD: 10, hT: 66, cT: 145, mD: 98, rD: 94, mT: -8, rT: -4);
+const _Postura _empujeSaltoP =
+    _Postura(y: 0.60, tronco: -20, cabeza: 10, hD: 70, cD: 130, hT: -10, cT: 40, mD: 10, rD: -56, mT: 100, rT: 92);
+// Amaga al cuerpo y sube: la rodilla alta y el pie que cae desde arriba.
+const _Postura _preguntaP =
+    _Postura(y: 0.50, tronco: -40, cabeza: 22, hD: 56, cD: 130, hT: -30, cT: 10, mD: -6, rD: 0, mT: 142, rT: 98);
+const _Postura _altaSaltoP =
+    _Postura(y: 0.66, tronco: -26, cabeza: 14, hD: 90, cD: 140, hT: -40, cT: -10, mD: 24, rD: -68, mT: 134, rT: 126);
 const _Postura _codoSubeP = _Postura(tronco: 2, cabeza: -10, hD: 40, cD: 164, hT: 140, cT: 270, mD: 30, rD: -6, mT: -24, rT: -18);
 
 // ── Cómo encaja ──
@@ -109,6 +136,7 @@ List<_Manera> _manerasDe(Accion a, Zona zona, {required bool dePie}) => switch (
           _m(_jabP, _Parte.manoD),
           if (dePie && zona == Zona.cabeza) _m(_supermanP, _Parte.manoT),
           if (dePie) _m(_jabP.con(tronco: 4, y: 0.44, mD: 40, rD: -8), _Parte.manoD),
+          if (dePie) _m(_jabPasoP, _Parte.manoD),
         ],
       Accion.directo => [
           _m(_directoP, _Parte.manoT),
@@ -117,6 +145,7 @@ List<_Manera> _manerasDe(Accion a, Zona zona, {required bool dePie}) => switch (
           _m(_jabLargoP, _Parte.manoD),
           if (dePie) _m(_martilloP, _Parte.manoT, true),
           _m(_directoP.con(tronco: 14, mD: 20, mT: -44, rT: -20), _Parte.manoT),
+          if (dePie) _m(_directoPasoP, _Parte.manoT),
         ],
       Accion.gancho => [
           _m(_ganchoP, _Parte.manoT),
@@ -126,24 +155,29 @@ List<_Manera> _manerasDe(Accion a, Zona zona, {required bool dePie}) => switch (
           if (zona == Zona.cuerpo) _m(_higadoP, _Parte.manoT),
           if (dePie) _m(_gacelaP, _Parte.manoD),
           if (dePie) _m(_martilloP.con(hT: 140, cT: 130), _Parte.manoT, true),
+          if (dePie && zona == Zona.cabeza) _m(_checkP, _Parte.manoD),
+          if (zona == Zona.cuerpo) _m(_palaP, _Parte.manoT),
         ],
       Accion.uppercut => [
           _m(_uppercutP, _Parte.manoT),
           _m(_upperDelanteP, _Parte.manoD),
           if (dePie) _m(_upperSaltoP, _Parte.manoT),
           _m(_uppercutP.con(tronco: 34, y: 0.40), _Parte.manoT),
+          if (dePie) _m(_upperLargoP, _Parte.manoD),
         ],
       Accion.codo => [
           _m(_codoP, _Parte.codoT),
           _m(_codoCaeP, _Parte.codoT),
           _m(_codoP, _Parte.codoT, true),
           _m(_codoSubeP, _Parte.codoT),
+          _m(_codoEmpujaP, _Parte.codoT),
         ],
       Accion.rodilla => [
           _m(_rodillazoP, _Parte.rodillaT),
           if (dePie) _m(_voladoraP, _Parte.rodillaT),
           _m(zona == Zona.cabeza ? _rodillaAltaP : _rodillazoP.con(tronco: -14, mT: 84, rT: -40), _Parte.rodillaT),
           if (dePie) _m(_rodillaSaltoP, _Parte.rodillaT),
+          if (dePie) _m(_rodillaCurvaP, _Parte.rodillaT),
         ],
       Accion.patadaBaja => [
           _m(_patadaBajaP, _Parte.pieT),
@@ -151,6 +185,7 @@ List<_Manera> _manerasDe(Accion a, Zona zona, {required bool dePie}) => switch (
           _m(_bajaHondaP, _Parte.pieT),
           _m(_oblicuaP, _Parte.pieD),
           _m(_pantorrillaP, _Parte.pieT),
+          if (dePie) _m(_barridoP, _Parte.pieT, true),
         ],
       Accion.patadaCuerpo => [
           _m(_patadaP, _Parte.pieT),
@@ -159,6 +194,8 @@ List<_Manera> _manerasDe(Accion a, Zona zona, {required bool dePie}) => switch (
           _m(_patadaP, _Parte.pieT, true),
           _m(_ladoP, _Parte.pieT),
           _m(_ladoP, _Parte.pieT, true),
+          _m(_cambioPieP, _Parte.pieD),
+          if (dePie) _m(_empujeSaltoP, _Parte.pieT),
         ],
       Accion.patadaAlta => [
           _m(_patadaAltaP, _Parte.pieT),
@@ -167,6 +204,8 @@ List<_Manera> _manerasDe(Accion a, Zona zona, {required bool dePie}) => switch (
           _m(_patadaAltaP, _Parte.pieT, true),
           _m(_tornadoP, _Parte.pieT, true),
           _m(_talonP, _Parte.pieT, true),
+          _m(_preguntaP, _Parte.pieT),
+          if (dePie) _m(_altaSaltoP, _Parte.pieT),
         ],
       _ => [_m(_golpeAbajoP, _Parte.manoT)],
     };

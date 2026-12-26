@@ -29,7 +29,12 @@ class Combate2D extends StatefulWidget {
     this.recinto = Recinto.deSiempre,
     this.cansancio = const [0, 0],
     this.sangra = const [false, false],
+    this.empiezaPor = 0,
   });
+
+  /// Cuántos golpes de cada clase se dan por vistos al empezar (las láminas,
+  /// para enseñar cada manera).
+  final int empiezaPor;
 
   /// Lo cansado que está cada uno (0 fresco, 1 sin aire; 0 eres tú) y si le
   /// han abierto un corte: se le ve en cómo se mueve y en la cara.
@@ -80,6 +85,9 @@ class _Seguimos {
   /// Lo que se han ido por el tapiz o la jaula.
   double rumbo = 0;
   FightState posSuelo = FightState.groundGuard;
+
+  /// Qué golpes y qué llaves se llevan vistos, para seguir el turno.
+  final Map<Object, int> veces = {};
 }
 
 /// Cuánto se le nota el cansancio con este cardio (0-100): nada hasta que
@@ -125,7 +133,11 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
 
   late final Ticker _reloj = createTicker(_tic);
   final ValueNotifier<int> _ms = ValueNotifier(0);
-  final _Seguimos _estado = _Seguimos();
+  late final _Seguimos _estado = _Seguimos()
+    ..veces.addAll({
+      if (widget.empiezaPor > 0)
+        for (final Accion a in Accion.values) a: widget.empiezaPor - 1,
+    });
   _Coreografia? _coreo;
   _Movimiento? _mov;
   late _Aspecto _a, _b;
@@ -467,7 +479,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       ..arriba = arriba
       ..posSuelo = pos
       ..rumbo = _estado.rumbo
-      ..arbitro = _arbitroFuera;
+      ..arbitro = _arbitroFuera
+      ..veces = _estado.veces;
     m.clave(0, m.neutro());
     m.plano(0);
     double libre = 0;

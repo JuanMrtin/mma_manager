@@ -17,7 +17,7 @@ final GlobalKey _marco = GlobalKey();
 const int _momentos = 12;
 const Size _cuadro = Size(330, 250);
 
-typedef _Caso = ({String nombre, Deporte? deporte, FightState empieza, int arriba, List<Suceso> sucesos});
+typedef _Caso = ({String nombre, Deporte? deporte, FightState empieza, int arriba, List<Suceso> sucesos, int asalto});
 
 _Caso _c(String nombre, List<(int, Accion)> que,
     {Deporte? d, FightState empieza = FightState.standing, FightState? acaba, int? variante, bool acierta = true, Zona zona = Zona.cabeza}) {
@@ -27,7 +27,7 @@ _Caso _c(String nombre, List<(int, Accion)> que,
     l.add(Suceso(ms, q, a, posicion: acaba ?? empieza, variante: variante, acierta: acierta, zona: zona));
     ms += a.ms + 40;
   }
-  return (nombre: nombre, deporte: d, empieza: empieza, arriba: 0, sucesos: l);
+  return (nombre: nombre, deporte: d, empieza: empieza, arriba: 0, sucesos: l, asalto: 1);
 }
 
 /// El deporte en cuyo relato sale el gesto, para pintar su ropa y su tapiz.
@@ -59,10 +59,34 @@ _Caso _g(Gesto g, Deporte d) {
     Suceso(0, 0, g.accion, zona: g.zona, posicion: g.en ?? (g.enSuelo ? FightState.groundGuard : FightState.standing), gesto: g),
     if (g.acaba) Suceso(g.ms + 40, 0, Accion.finDeLaPelea, gesto: g),
   ];
-  return (nombre: g.name, deporte: d, empieza: empieza, arriba: arriba, sucesos: l);
+  return (nombre: g.name, deporte: d, empieza: empieza, arriba: arriba, sucesos: l, asalto: 1);
 }
 
+/// Cada manera de dar cada golpe de pie: se turnan, así que cada fila empieza
+/// por una (`asalto` es por cuál).
+final List<_Caso> _maneras = [
+  for (final (String n, Accion a, int cuantas, Zona zona) in const [
+    ('jab', Accion.jab, 6, Zona.cabeza),
+    ('directo', Accion.directo, 7, Zona.cabeza),
+    ('gancho', Accion.gancho, 7, Zona.cabeza),
+    ('gancho cuerpo', Accion.gancho, 7, Zona.cuerpo),
+    ('uppercut', Accion.uppercut, 5, Zona.cabeza),
+    ('codo', Accion.codo, 5, Zona.cabeza),
+    ('rodilla', Accion.rodilla, 5, Zona.cuerpo),
+    ('patada baja', Accion.patadaBaja, 6, Zona.piernas),
+    ('patada cuerpo', Accion.patadaCuerpo, 8, Zona.cuerpo),
+    ('patada alta', Accion.patadaAlta, 8, Zona.cabeza),
+  ])
+    for (int i = 0; i < cuantas; i++)
+      () {
+        final _Caso c = _c('$n $i', [(0, a)], d: Deporte.muayThai, zona: zona);
+        return (nombre: c.nombre, deporte: c.deporte, empieza: c.empieza, arriba: 0, sucesos: c.sucesos, asalto: i + 1);
+      }(),
+];
+
 final Map<String, List<_Caso>> _laminas = {
+  for (int i = 0; i * 7 < _maneras.length; i++)
+    'maneras_${(i + 1).toString().padLeft(2, '0')}': _maneras.sublist(i * 7, i * 7 + 7 > _maneras.length ? _maneras.length : i * 7 + 7),
   for (int i = 0; i * 7 < Gesto.values.length; i++)
     'gestos_${(i + 1).toString().padLeft(2, '0')}': [
       for (final g in Gesto.values.skip(i * 7).take(7)) _g(g, _deporteDe(g)),
@@ -424,6 +448,7 @@ void main() {
               key: ValueKey('$lamina ${caso.nombre}'),
               deporte: caso.deporte,
               tramo: Tramo(1, l, posicion: caso.empieza, arriba: caso.arriba),
+              empiezaPor: caso.asalto - 1,
               yo: 'Juan Prueba',
               rival: 'Otro Rival',
               alVer: (_) {},
