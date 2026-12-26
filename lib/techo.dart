@@ -34,7 +34,9 @@ const int kAnchoSinConocer = 26;
 TechoEstimado estimarTecho(Fighter f, int conocimiento) {
   final int k = conocimiento.clamp(0, 100);
   final int ancho = ((100 - k) * kAnchoSinConocer / 100).round();
-  final int real = f.potentialCap;
+  // Quien ya ha pasado de su techo (un suceso, una mejora) tiene el techo en
+  // lo que es: con el de antes, el rango se cruzaba y la ficha reventaba.
+  final int real = f.potentialCap < f.mediaGeneral ? f.mediaGeneral.clamp(0, 99) : f.potentialCap;
   if (ancho <= 1) return TechoEstimado(real, real);
   // El sesgo de cada uno: qué parte del rango queda por debajo de su techo.
   final int h = f.name.codeUnits.fold(17, (a, c) => (a * 37 + c) & 0x7fffffff);

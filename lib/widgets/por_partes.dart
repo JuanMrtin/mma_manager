@@ -102,6 +102,21 @@ class _AlcancePorPartesState extends State<AlcancePorPartes> {
     _sigue();
   }
 
+  /// Fuera del árbol (cambiando de sitio o a punto de irse): no se mira.
+  bool _fuera = false;
+
+  @override
+  void deactivate() {
+    _fuera = true;
+    super.deactivate();
+  }
+
+  @override
+  void activate() {
+    super.activate();
+    _fuera = false;
+  }
+
   @override
   void dispose() {
     _entra?.removeStatusListener(_alEntrar);
@@ -117,7 +132,7 @@ class _AlcancePorPartesState extends State<AlcancePorPartes> {
       _pedido = false;
       // En su primer fotograma, una ruta que entra dice que ya ha entrado (así
       // la mide Flutter): se vuelve a mirar. Al entrar de verdad, avisa.
-      if (!mounted || !(_entra?.isCompleted ?? true)) return;
+      if (!mounted || _fuera || !(_entra?.isCompleted ?? true)) return;
       _hay = (_hay + _paso).clamp(0, widget.hasta);
       // Al propio visor: rehacer la lista por esto costaría más que lo que ahorra.
       final RenderViewportBase? v = _visor(context.findRenderObject());
