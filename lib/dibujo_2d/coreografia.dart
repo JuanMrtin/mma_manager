@@ -313,7 +313,9 @@ class _Montador {
       final _Par base = _enElSuelo(posSuelo, ver);
       parte = v.isEven ? _Parte.manoT : _Parte.codoT;
       final _Postura a = v.isEven ? base.$2.con(hD: 100, cD: 100) : base.$2.con(hT: 110, cT: 240, cabeza: 34);
-      final _Par pega = _lados(q, a, s.acierta ? base.$1.con(tronco: base.$1.tronco - 16) : base.$1.con(tronco: base.$1.tronco - 4, cabeza: -20));
+      // Las posturas del suelo van con el de arriba a la izquierda: hay que
+      // repartirlas según quién está arriba, o la escena entera se da la vuelta.
+      final _Par pega = _lados(arriba, s.acierta ? base.$1.con(tronco: base.$1.tronco - 16) : base.$1.con(tronco: base.$1.tronco - 4, cabeza: -20), a);
       clave(ini + d * 0.52, pega, curva: Curves.easeIn);
       clave(ini + d * 0.70, pega, curva: Curves.easeOut);
     }
@@ -745,8 +747,12 @@ class _Montador {
       case Accion.raspado:
         sitio = _Sitio.suelo;
         clave(ini, neutro());
-        clave(ini + d * 0.35, _lados(q, _sentadoP.en(-0.10), _cayendoP.en(0.28, -1)), capas: _Capas.normal);
-        clave(ini + d * 0.65, _lados(q, _shootP.con(y: 0.22).en(0.06), _lonaP.en(0.30, -1)), capas: _Capas.normal);
+        // Se sienta, le coge, se levanta sobre una rodilla volcándolo y cae encima.
+        clave(ini + d * 0.25, _lados(q, _sentadoP.con(tronco: 40, hD: 80, cD: 70).en(-0.10), _enGuardiaP.con(tronco: 40).en(0.22, -1)),
+            capas: _Capas.normal);
+        clave(ini + d * 0.46, _lados(q, _rodillaP.con(tronco: 30, hD: 90, cD: 80).en(0.02), _cayendoP.con(y: 0.24, tronco: -72).en(0.30, -1)),
+            capas: _Capas.normal);
+        clave(ini + d * 0.65, _lados(q, _caeEncimaP.en(0.10), _lonaP.en(0.30, -1)), curva: Curves.easeIn, capas: _Capas.normal);
         porrazo(ini + d * 0.65, 0.5, o);
         posSuelo = s.posicion == FightState.standing ? FightState.groundGuard : s.posicion;
         arriba = q;
