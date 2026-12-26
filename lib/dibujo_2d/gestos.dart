@@ -1688,13 +1688,15 @@ extension _Gestos on _Montador {
         ruido(0.64, Sfx.whoosh);
         k(0.84, va.en(-0.18), otro.con(hD: 90, cD: 96).en(0.19, -1));
       case Gesto.frenteAFrente:
-        // Las cabezas juntas, las manos en la nuca, empujando.
-        final _Postura empuja = ya.con(tronco: 50, cabeza: -16, hD: 98, cD: 112, hT: 78, cT: 120);
-        coge(0.16, 0.82, const [_Agarre(_Parte.manoD, _Blanco.nuca)]);
-        k(0.18, empuja.en(-0.17), empuja.en(0.17, -1));
-        k(0.38, empuja.con(mD: 40, rD: -20).en(-0.08), empuja.con(tronco: 40).en(0.25, -1));
-        k(0.60, empuja.con(tronco: 40).en(-0.25), empuja.con(mD: 40, rD: -20).en(0.08, -1));
-        k(0.80, empuja.en(-0.17), empuja.en(0.17, -1));
+        // Las cabezas juntas, cada uno con la mano en la nuca del otro, empujando.
+        final _Postura empuja = ya.con(tronco: 38, cabeza: -12, hD: 92, cD: 124, hT: 66, cT: 100);
+        const List<_Agarre> nucas = [_Agarre(_Parte.manoD, _Blanco.nuca)];
+        coge(0.16, 0.82, nucas);
+        coge(0.16, 0.82, _delOtro(nucas));
+        k(0.18, empuja.en(-0.24), empuja.en(0.24, -1));
+        k(0.38, empuja.con(mD: 40, rD: -20).en(-0.14), empuja.con(tronco: 30).en(0.32, -1));
+        k(0.60, empuja.con(tronco: 30).en(-0.32), empuja.con(mD: 40, rD: -20).en(0.14, -1));
+        k(0.80, empuja.en(-0.24), empuja.en(0.24, -1));
       case Gesto.amagoDePie:
         k(0.28, ya.con(mD: 58, rD: 40, tronco: 0).en(-0.18), otro.en(0.26, -1), curva: Curves.easeOut);
         k(0.46, ya.en(-0.22), otro.en(0.26, -1));
@@ -1775,12 +1777,16 @@ extension _Gestos on _Montador {
         k(0.80, _sentadoP.con(tronco: 14, cabeza: 4, hD: 80, cD: 100).en(-0.01), otro.con(cabeza: 10).en(0.34, -1));
         k(0.92, ya.con(y: 0.26).en(-0.14), otro.en(0.30, -1));
       case Gesto.saltaALaGuardia:
-        k(0.18, ya.con(y: 0.34).en(-0.20), otro.en(0.14, -1));
-        k(0.42, _alzadoP.con(y: 0.66, tronco: -22, hD: 100, cD: 110, mD: 112, rD: 66, mT: 98, rT: 54).en(-0.06), otro.en(0.34, -1),
-            curva: Curves.easeOut);
-        k(0.64, _sentadoP.con(tronco: -24, mD: 108, rD: 70).en(-0.08), otro.con(cabeza: 14).en(0.38, -1), curva: Curves.easeIn);
-        cae(0.64, 0.6, q);
-        k(0.84, ya.con(y: 0.28).en(-0.20), otro.en(0.34, -1));
+        // Salta y le rodea la cintura con las piernas, colgado de las solapas.
+        final _Postura colgado =
+            _sentadoP.con(y: 0.50, tronco: -12, cabeza: 18, hD: 104, cD: 112, hT: 92, cT: 104, mD: 100, rD: 46, mT: 88, rT: 34);
+        coge(0.34, 0.70, const [_Agarre(_Parte.manoD, _Blanco.nuca), _Agarre(_Parte.manoT, _Blanco.pecho)]);
+        k(0.18, ya.con(y: 0.34).en(-0.16), otro.en(0.16, -1));
+        k(0.40, colgado.en(-0.02), otro.con(tronco: 4, hD: 70, cD: 80, hT: 60, cT: 70).en(0.17, -1), curva: Curves.easeOut);
+        k(0.58, colgado.con(y: 0.44, tronco: -20).en(-0.02), otro.con(tronco: 22, cabeza: 12).en(0.17, -1));
+        k(0.74, _sentadoP.con(tronco: -24, mD: 108, rD: 70).en(-0.08), otro.con(cabeza: 14).en(0.34, -1), curva: Curves.easeIn);
+        cae(0.74, 0.6, q);
+        k(0.88, ya.con(y: 0.28).en(-0.20), otro.en(0.34, -1));
         ruido(0.2, Sfx.whoosh);
       case Gesto.deRodillas:
         final _Postura aDos = _rodillaP.con(y: 0.26, mD: 4, rD: -90, mT: -4, rT: -90, tronco: 20, hD: 62, cD: 108, hT: 48, cT: 100);
@@ -1906,17 +1912,27 @@ extension _Gestos on _Montador {
           k(i * 0.125, _base(-0.34 + cerca, 1, i.isOdd ? 1 : 0), _base(0.34 - cerca, -1, i.isOdd ? 0 : 1));
         }
       case Gesto.amagoDeMano:
-        k(0.24, ya.con(hD: 90, cD: 104, tronco: 20).en(-0.22), otro, curva: Curves.easeOut);
-        k(0.42, ya.en(-0.28), otro);
-        k(0.62, ya.con(hD: 84, cD: 108, tronco: 24, mD: 40).en(-0.20), otro.con(cabeza: -4), curva: Curves.easeOut);
-        k(0.84, ya.en(-0.28), otro);
-        ruido(0.24, Sfx.whoosh);
+        // Dos veces arriba, el otro se tapa, y entonces baja a la cintura.
+        final _Postura alto1 = _jabP.con(hD: 100, cD: 126);
+        final _Postura seTapa = _bloqueoP.con(tronco: -8);
+        k(0.16, alto1.en(-0.20), seTapa.en(0.30, -1), curva: Curves.easeOut);
+        k(0.30, ya.en(-0.30), rival(0.30));
+        k(0.46, alto1.con(tronco: 18).en(-0.17), seTapa.en(0.31, -1), curva: Curves.easeOut);
+        k(0.68, _agacheP.con(y: 0.30, tronco: 48, hD: 86, cD: 92, hT: 72, cT: 84).en(-0.08), seTapa.en(0.29, -1),
+            curva: Curves.easeIn);
+        k(0.86, ya.en(-0.28), rival(0.30));
+        ruido(0.16, Sfx.whoosh);
+        ruido(0.46, Sfx.whoosh);
       case Gesto.cambianDeSitio:
-        // Uno avanza, el otro se va del sitio y vuelve a medir.
-        k(0.22, ya.con(mD: 40, mT: -36).en(-0.18), otro.en(0.38, -1));
-        k(0.44, ya.en(-0.12), otro.con(mD: -10, rD: -26, mT: 26, rT: 0).en(0.48, -1));
-        k(0.66, ya.con(mD: -10, rD: -26, mT: 26, rT: 0).en(-0.34), otro.en(0.32, -1));
-        k(0.86, ya.en(-0.34), otro.en(0.28, -1));
+        // Le lleva hacia el borde, el otro sale por el lado y quedan cambiados.
+        final _Postura paso = ya.con(mD: 46, rD: -6, mT: -40, rT: -52);
+        final _Postura cruza = ya.con(y: 0.38, mD: -14, rD: -34, mT: 34, rT: 6, tronco: 30);
+        k(0.20, paso.en(-0.06), otro.en(0.50, -1));
+        k(0.42, ya.en(0.10), cruza.en(0.06, -1), delante: true);
+        k(0.60, ya.en(0.34, -1), otro.en(-0.34), curva: Curves.easeOut);
+        k(0.76, ya.con(tronco: 22).en(0.30, -1), otro.con(tronco: 22).en(-0.30));
+        k(0.90, ya.en(-0.30), otro.en(0.30, -1));
+        ruido(0.42, Sfx.whoosh);
       case Gesto.seCruzan:
         k(0.24, guardia(-0.34), rival(0.34));
         k(0.50, _directoP.en(-0.02), _directoP.con(tronco: 40, cabeza: 6).en(0.04, -1), curva: Curves.easeIn);
@@ -2004,14 +2020,18 @@ extension _Gestos on _Montador {
         cae(0.62, 0.45);
         k(0.80, _porLaEspaldaP.con(y: 0.26, tronco: 72).en(-0.04), _bocaAbajoP.en(0.14));
       case Gesto.levantaUnPalmo:
-        // Desde abajo le levanta con las piernas, y no llega.
+        // Desde abajo le levanta con las piernas, dos veces, y no llega.
         final double alto = sobre.y ?? sobre.alto;
         final _Postura piernas = abajo.con(mD: 156, rD: 74, mT: 142, rT: 66, hD: 112, cD: 130);
-        k(0.20, sobre, piernas);
-        k(0.40, sobre.con(y: alto + 0.13, tronco: 34), piernas.con(mD: 170, rD: 92, mT: 158, rT: 84), curva: Curves.easeOut);
-        k(0.58, sobre.con(y: alto + 0.09, tronco: 30), piernas);
-        k(0.74, sobre, piernas.con(mD: 140, rD: 64), curva: Curves.easeIn);
-        cae(0.74, 0.3, q);
+        final _Postura estira = piernas.con(mD: 176, rD: 128, mT: 166, rT: 118);
+        final _Postura vuela = sobre.con(y: alto + 0.24, tronco: 46, hD: 128, cD: 108, hT: 116, cT: 96);
+        k(0.16, sobre, piernas);
+        k(0.34, vuela, estira, curva: Curves.easeOut);
+        k(0.48, sobre, piernas, curva: Curves.easeIn);
+        cae(0.48, 0.3, q);
+        k(0.66, vuela.con(y: alto + 0.18), estira, curva: Curves.easeOut);
+        k(0.82, sobre, piernas.con(mD: 140, rD: 64), curva: Curves.easeIn);
+        cae(0.82, 0.3, q);
       case Gesto.levantaLaCadera:
         // Lo abraza por la cintura, lo despega un palmo y se le vuelve a caer.
         final double base0 = sobre.y ?? sobre.alto;
@@ -2024,13 +2044,17 @@ extension _Gestos on _Montador {
         k(0.76, tira, bola, curva: Curves.easeIn);
         cae(0.76, 0.5);
       case Gesto.tiraDeLaPierna:
-        coge(0.18, 0.82, const [_Agarre(_Parte.manoD, _Blanco.muslo), _Agarre(_Parte.manoT, _Blanco.muslo, encima: false)]);
-        final _Postura echado = sobre.con(tronco: -8, cabeza: 24, hD: 44, cD: 56, hT: 36, cT: 48);
+        // Se echa atrás tirando con las dos manos de la pierna, que sale y vuelve.
+        final double base1 = sobre.y ?? sobre.alto;
+        coge(0.16, 0.84, const [_Agarre(_Parte.manoD, _Blanco.muslo), _Agarre(_Parte.manoT, _Blanco.muslo, encima: false)]);
+        final _Postura agarra = sobre.con(tronco: 40, cabeza: 24, hD: 44, cD: 56, hT: 36, cT: 48);
+        final _Postura tiraAtras = agarra.con(y: base1 + 0.14, tronco: -20);
         final _Postura cerrado = abajo.con(mD: 112, rD: 30, mT: 96, rT: 18, hD: 110, cD: 140);
-        k(0.22, echado.con(tronco: 30), cerrado);
-        k(0.40, echado, cerrado.con(mD: 96, rD: 12), curva: Curves.easeOut);
-        k(0.56, echado.con(tronco: 26), cerrado.con(mD: 118, rD: 34));
-        k(0.74, echado.con(tronco: -14), cerrado.con(mD: 94, rD: 8), curva: Curves.easeOut);
+        final _Postura estirada = cerrado.con(mD: 150, rD: 122, mT: 130, rT: 90);
+        k(0.20, agarra, cerrado);
+        k(0.40, tiraAtras, estirada, curva: Curves.easeOut);
+        k(0.56, agarra, cerrado.con(mD: 100, rD: 8), curva: Curves.easeIn);
+        k(0.74, tiraAtras.con(tronco: -28), estirada, curva: Curves.easeOut);
         ruido(0.4, Sfx.whoosh);
         ruido(0.74, Sfx.whoosh);
       case Gesto.aprietaElCuello:
