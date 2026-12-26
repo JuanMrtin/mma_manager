@@ -4,7 +4,8 @@
 // y el suelo nuevos, los escenarios por promotora -la de MMA, en la UFA- y las
 // manos que ya no se quedan en el aire). Después: golpes limpios que se ven
 // entrar, derribo con forcejeo, defensa del derribo y clinch con agarres. Luego:
-// la cámara más cerca, la luz detrás y el rótulo de lo que se ve, sin adelantarse.
+// la cámara más cerca, la luz detrás y el rótulo de lo que se ve, sin adelantarse
+// ni quedarse atrás.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
