@@ -1,0 +1,19 @@
+ES: Cómo ver las peleas
+EN: How to watch fights
+PT: Como ver as lutas
+
+ES: La pelea entera animada en 2D, de principio a fin.
+EN: The whole fight animated in 2D, from start to finish.
+PT: A luta inteira animada em 2D, do começo ao fim.
+
+ES: La pelea contada en texto, con los mejores momentos en vídeo.
+EN: The fight told in text, with the best moments on video.
+PT: A luta contada em texto, com os melhores momentos em vídeo.
+
+ES: Texto y momentos
+EN: Text and highlights
+PT: Texto e momentos
+
+ES: Todo en 2D
+EN: All in 2D
+PT: Tudo em 2D

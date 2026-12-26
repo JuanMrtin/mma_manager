@@ -19,7 +19,7 @@ import 'package:flutter/services.dart';
 import '../aspecto.dart';
 import '../cicatrices.dart';
 import '../disciplinas.dart' hide Accion;
-import '../fight_engine.dart' show FightState;
+import '../fight_engine.dart' show FightEngine, FightState;
 import '../firma.dart';
 import '../momentos.dart';
 import '../sfx_service.dart';
@@ -28,6 +28,7 @@ import '../theme/app_theme.dart';
 import '../theme/marca.dart';
 
 part 'coreografia.dart';
+part 'guion_minuto.dart';
 part 'variantes.dart';
 part 'tipos.dart';
 part 'pelea_tatami.dart';

@@ -20,7 +20,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
-      - run: timeout 900 flutter test --reporter expanded test/deportes_2d_test.dart test/deportes_pantalla_test.dart test/tu_deporte_pestanas_test.dart
+      - run: timeout 900 flutter test --reporter expanded test/deportes_2d_test.dart test/deportes_pantalla_test.dart test/tu_deporte_pestanas_test.dart test/pelea_en_2d_test.dart
         env:
           CAPTURAS: '1'
       - name: Guardar las capturas

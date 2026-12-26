@@ -1,0 +1,37 @@
+# Graba en vídeo peleas enteras en 2D y las deja en la rama deportes-2d-videos.
+name: Grabar peleas
+
+on:
+  push:
+    branches: [deportes-2d]
+    paths: ['test/grabar_peleas_test.dart']
+
+permissions:
+  contents: write
+
+jobs:
+  grabar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: timeout 3600 flutter test --reporter expanded test/grabar_peleas_test.dart
+        env:
+          GRABAR: '1'
+      - name: Montar y guardar los vídeos
+        if: always()
+        run: |
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          mkdir /tmp/v
+          for p in mma bjj; do
+            ls build/grabacion/$p/*.png >/dev/null 2>&1 || continue
+            ffmpeg -loglevel error -y -framerate 12 -i build/grabacion/$p/%05d.png -vf scale=540:-2 -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart /tmp/v/pelea_$p.mp4
+          done
+          cd /tmp/v && ls -l && git init -q && git add .
+          git -c user.name=CI -c user.email=ci@users.noreply.github.com commit -qm videos
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:deportes-2d-videos

@@ -64,6 +64,7 @@ import 'widgets/kit.dart';
 import 'widgets/retransmision.dart';
 import 'aspecto.dart';
 import 'widgets/resumen_animado.dart';
+import 'dibujo_2d/escena.dart' show Combate2D, CuentasDePelea, FinDeLaPelea2D, SaltaElTramo, Tramo, guionDelMinuto;
 import 'widgets/sfx_hooks.dart';
 import 'anuncios.dart';
 import 'arranque.dart';
@@ -3179,10 +3180,17 @@ class _FightScreenState extends State<FightScreen>
   /// El marcador de antes del minuto que está saliendo (ver [_Marcador]).
   _Marcador? _marcadorAntes;
 
+  /// La pelea entera en 2D (Ajustes), sin relato ni vídeos aparte: el tramo
+  /// que se está dibujando y lo que lo cuenta al acabar de verse.
+  late final bool _en2D = AppPrefs.peleaEn2D;
+  final GlobalKey _dibujo2D = GlobalKey();
+  Tramo _tramo = const Tramo(0, []);
+  VoidCallback? _porContar2D;
+
   /// Lo que enseña el marcador ahora. Se toma una vez en cada `build`.
   /// También mientras se prepara y se ve el vídeo: si no, el marcador decía
   /// «COMBATE TERMINADO» antes de que se abriera.
-  _Marcador _marcadorAhora() => (_goteandoId != null || _viendoMomento) && _marcadorAntes != null
+  _Marcador _marcadorAhora() => (_goteandoId != null || _viendoMomento || _porContar2D != null) && _marcadorAntes != null
       ? _marcadorAntes!
       : _Marcador.de(engine, widget.playerFighter, widget.opponentFighter);
   late _Marcador _mk;
@@ -3336,7 +3344,7 @@ class _FightScreenState extends State<FightScreen>
     // emulador, diciembre de 2026).
     if (widget.momentosEnVideo && FightScreen.videosDeMomentos) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) ResumenAnimado.prepararElFondo(MediaQuery.sizeOf(context));
+        if (mounted && !_en2D) ResumenAnimado.prepararElFondo(MediaQuery.sizeOf(context));
         _precalentarVideos(1);
       });
       // Con el cartel ya quieto, se calienta el vídeo debajo de él.
@@ -3353,7 +3361,7 @@ class _FightScreenState extends State<FightScreen>
   Timer? _calor;
 
   Future<void> _calentar() async {
-    if (!mounted || !_presentacion) return;
+    if (!mounted || !_presentacion || _en2D) return;
     await ResumenAnimado.tenerListo(ResumenAnimado.momentosDeCalor,
         vivo: AppMotion.of(context, AppMotion.slow) != Duration.zero);
     if (!mounted || !_presentacion) return;
@@ -3371,7 +3379,7 @@ class _FightScreenState extends State<FightScreen>
   /// esperar a calcularlo. En la web, que no tiene otro hilo, a trozos entre
   /// fotograma y fotograma (`ResumenAnimado.prepararElMovimiento`).
   Future<void> _precalentarVideos(int asalto) async {
-    if (_asaltoPrecalentado >= asalto || !mounted) return;
+    if (_asaltoPrecalentado >= asalto || !mounted || _en2D) return;
     _asaltoPrecalentado = asalto;
     final bool vivo = AppMotion.of(context, AppMotion.slow) != Duration.zero;
     for (final TipoDeMomento tipo in _textoDelVideo.keys) {
@@ -3491,7 +3499,7 @@ class _FightScreenState extends State<FightScreen>
     if (_autoModo == 0 || engine.isFinished) return;
     _autoTimer = Timer.periodic(Duration(milliseconds: _autoMs[_autoModo]), (_) {
       // Mientras sale el minuto, el automático espera a que acabe.
-      if (!mounted || _viendoMomento || _rematarGoteo != null) return;
+      if (!mounted || _viendoMomento || _rematarGoteo != null || _porContar2D != null) return;
       if (engine.isFinished) {
         _autoTimer?.cancel();
         setState(() => _autoModo = 0);
@@ -3608,6 +3616,11 @@ class _FightScreenState extends State<FightScreen>
       rematar();
       return;
     }
+    // En 2D, el botón salta lo que queda de dibujar.
+    if (_porContar2D != null) {
+      (_dibujo2D.currentState as SaltaElTramo?)?.saltar();
+      return;
+    }
     // Con un vídeo en camino, este minuto aún no se ha contado.
     if (engine.isFinished || _viendoMomento) return;
     _marcadorAntes = _Marcador.de(engine, widget.playerFighter, widget.opponentFighter);
@@ -3646,6 +3659,7 @@ class _FightScreenState extends State<FightScreen>
     final int limpiosTuyosAntes = engine.sigStrikesA;
     final int limpiosSuyosAntes = engine.sigStrikesB;
     final FotoDelMinuto foto = FotoDelMinuto.de(engine);
+    final CuentasDePelea? cuentas = _en2D ? CuentasDePelea.de(engine) : null;
 
     final String result0 = engine.playNextMinute(
         widget.playerFighter,  tacticaDelMinuto,
@@ -3699,6 +3713,25 @@ class _FightScreenState extends State<FightScreen>
     final newRound = engine.currentRound;
     final roundChanged = newRound > _lastKnownRound && !engine.isFinished;
 
+    if (cuentas != null) {
+      if (isFinish) widget.alTerminar?.call(engine);
+      _dibujarElMinuto(
+          cuentas,
+          faltasAntes,
+          () => _contarElMinuto(result, minuto,
+              isFinish: isFinish,
+              isKnock: isKnock,
+              isSubAttempt: isSubAttempt,
+              isCut: isCut,
+              isDanger: isDanger,
+              hayGolpe: hayGolpe,
+              falta: falta,
+              subName: subName,
+              roundChanged: roundChanged,
+              newRound: newRound));
+      return;
+    }
+
     // El momento que se ve antes de contarlo, si lo hay.
     final MomentoClave? video = !widget.momentosEnVideo || !FightScreen.videosDeMomentos
         ? null
@@ -3749,6 +3782,40 @@ class _FightScreenState extends State<FightScreen>
           roundChanged: roundChanged,
           newRound: newRound);
     });
+  }
+
+  /// El minuto, primero se ve y al acabar se cuenta.
+  void _dibujarElMinuto(CuentasDePelea antes, int faltasAntes, VoidCallback contar) {
+    final Tramo tramo;
+    try {
+      tramo = guionDelMinuto(
+        n: _tramo.n + 1,
+        antes: antes,
+        despues: CuentasDePelea.de(engine),
+        deporte: _deporte,
+        fin: engine.isFinished
+            ? FinDeLaPelea2D.del(engine.winMethod, engine.fightWinner == null ? null : engine.wonBy(widget.playerFighter), engine.armaDelFinal)
+            : null,
+        amonestado: engine.faltas.length > faltasAntes ? (engine.faltas.last.deA ? 0 : 1) : null,
+        semilla: Object.hash(_tramo.n, widget.opponentFighter.name),
+      );
+    } catch (e, s) {
+      // Antes que dejar la pelea parada, se cuenta sin verse.
+      FlutterError.reportError(FlutterErrorDetails(exception: e, stack: s, library: 'mma_manager'));
+      contar();
+      return;
+    }
+    setState(() {
+      _porContar2D = contar;
+      _tramo = tramo;
+    });
+  }
+
+  void _tramoVisto(int n) {
+    final VoidCallback? contar = _porContar2D;
+    if (!mounted || n != _tramo.n || contar == null) return;
+    _porContar2D = null;
+    contar();
   }
 
   void _abrirElVideo(MomentoClave video, ArmaDeFinal? arma, String result, _Minuto minuto,
@@ -3992,7 +4059,7 @@ class _FightScreenState extends State<FightScreen>
         sfx(Sfx.impact);
         Haptics.exito();
         _temblar();
-      } else if (hayGolpe && !roundChanged) {
+      } else if (hayGolpe && !roundChanged && !_en2D) {
         sfx(Sfx.punch, volumen: 0.6);
       }
     }
@@ -4039,7 +4106,7 @@ class _FightScreenState extends State<FightScreen>
     }
 
     final int n = minuto.lineas.length;
-    if (!FightScreen.sucesoASuceso || n <= 1) {
+    if (_en2D || !FightScreen.sucesoASuceso || n <= 1) {
       _goteandoId = null;
       suceso();
       cierre();
@@ -4201,10 +4268,13 @@ class _FightScreenState extends State<FightScreen>
             const SizedBox(width: 16),
             Expanded(child: _lado(widget.opponentFighter, false)),
           ]),
-          const SizedBox(height: 8),
-          _tiraMomento(),
-          const SizedBox(height: 7),
-          _cifras(),
+          // En 2D, en los móviles bajos el sitio es para el dibujo.
+          if (!_en2D || MediaQuery.sizeOf(context).height >= 780) ...[
+            const SizedBox(height: 8),
+            _tiraMomento(),
+            const SizedBox(height: 7),
+            _cifras(),
+          ],
         ]),
       ),
     ]);
@@ -4444,6 +4514,55 @@ class _FightScreenState extends State<FightScreen>
         );
       },
     );
+  }
+
+  /// La pelea en 2D y, debajo, lo último que se ha contado.
+  Widget _vista2D() {
+    String texto = '';
+    Color color = AppColors.silver;
+    for (final Map<String, dynamic> item in playByPlay) {
+      if (item['isRound'] as bool? ?? false) continue;
+      final Object? m = item['minuto'];
+      if (m is _Minuto) {
+        final LineaDelMinuto? l = m.lineas.where((l) => l.tipo == TipoDeLinea.motor).lastOrNull ?? m.lineas.lastOrNull;
+        texto = l?.texto ?? item['text'] as String;
+        color = item['fuerte'] as Color? ?? AppColors.silver;
+      } else {
+        texto = item['text'] as String;
+      }
+      break;
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Expanded(
+        child: Combate2D(
+          key: _dibujo2D,
+          deporte: _deporte,
+          tramo: _tramo,
+          yo: widget.playerFighter.name,
+          rival: widget.opponentFighter.name,
+          velocidad: _autoModo == 2 ? 2.2 : 1,
+          alVer: _tramoVisto,
+        ),
+      ),
+      SizedBox(
+        height: 44,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+          child: Center(
+            child: Tx(texto,
+                key: const Key('pieDel2D'),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: AppTheme.body(
+                    size: 12.5,
+                    color: color == AppColors.silver ? AppColors.silver : color,
+                    weight: color == AppColors.silver ? FontWeight.w400 : FontWeight.w700,
+                    height: 1.3)),
+          ),
+        ),
+      ),
+    ]);
   }
 
   /// Lo que de verdad hace cada táctica en el motor, en una línea.
@@ -4774,7 +4893,7 @@ class _FightScreenState extends State<FightScreen>
                     if (_mk.asaltos > 0) _tiraEsquina(),
                   ]),
                 ),
-                Expanded(child: TutorialAncla(AnclaTutorial.relato, child: RepaintBoundary(child: _narracion()))),
+                Expanded(child: TutorialAncla(AnclaTutorial.relato, child: RepaintBoundary(child: _en2D ? _vista2D() : _narracion()))),
                 RepaintBoundary(child: _mandos()),
               ]),
             ),
@@ -4897,6 +5016,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ]),
         ),
         Interruptor(value: valor, onChanged: alCambiar),
+      ]),
+    );
+  }
+
+  /// El texto con los mejores momentos en vídeo, o la pelea entera en 2D.
+  Widget _comoVerLasPeleas() {
+    Future<void> elegir(bool en2d) async {
+      if (AppPrefs.peleaEn2D == en2d) return;
+      await AppPrefs.setPeleaEn2D(en2d);
+      if (mounted) setState(() {});
+    }
+
+    return OctaCard(
+      key: const Key('comoVerLasPeleas'),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Tx('Cómo ver las peleas', style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w500)),
+        Tx(
+            AppPrefs.peleaEn2D
+                ? 'La pelea entera animada en 2D, de principio a fin.'
+                : 'La pelea contada en texto, con los mejores momentos en vídeo.',
+            style: AppTheme.body(size: 12, color: AppColors.muted)),
+        const SizedBox(height: 10),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          ChipCinta('Texto y momentos', key: const Key('peleasEnTexto'), icono: Icons.notes, elegida: !AppPrefs.peleaEn2D, onTap: () => elegir(false)),
+          ChipCinta('Todo en 2D', key: const Key('peleasEn2D'), icono: Icons.movie_outlined, elegida: AppPrefs.peleaEn2D, onTap: () => elegir(true)),
+        ]),
       ]),
     );
   }
@@ -5106,6 +5253,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               await AppPrefs.setVestuario(v);
               if (mounted) setState(() {});
             }),
+            _comoVerLasPeleas(),
             if (AppPrefs.hay3d) _comoVerLosMomentos(),
             if (widget.alRepetirTutorial != null) ...[
               const SizedBox(height: 4),

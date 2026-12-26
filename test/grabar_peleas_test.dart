@@ -1,0 +1,195 @@
+// Graba peleas enteras en 2D, fotograma a fotograma, para verlas en vídeo. Solo
+// con GRABAR=1 (.github/workflows/grabar.yml); sin él no hace nada.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/app_prefs.dart';
+import 'package:mma_manager/azar.dart';
+import 'package:mma_manager/deportes_de_la_partida.dart';
+import 'package:mma_manager/disciplinas.dart';
+import 'package:mma_manager/fighter.dart';
+import 'package:mma_manager/main.dart' show FightScreen;
+import 'package:mma_manager/manager.dart';
+import 'package:mma_manager/save_game.dart';
+import 'package:mma_manager/tatami_screen.dart';
+import 'package:mma_manager/theme/app_theme.dart';
+import 'package:mma_manager/widgets/retransmision.dart' show BotonDeAuto;
+import 'package:shared_preferences/shared_preferences.dart';
+
+final bool _grabar = Platform.environment['GRABAR'] == '1';
+final GlobalKey _marco = GlobalKey();
+
+/// Fotogramas por segundo del vídeo.
+const int _fps = 12;
+
+Future<void> _fuentes() async {
+  for (final (familia, archivos) in [
+    ('Oswald', ['Oswald-Regular', 'Oswald-Medium', 'Oswald-SemiBold', 'Oswald-Bold']),
+    ('Roboto', ['Roboto-Regular', 'Roboto-Medium', 'Roboto-Bold', 'Roboto-Black']),
+  ]) {
+    final loader = FontLoader(familia);
+    for (final a in archivos) {
+      loader.addFont(Future.value(ByteData.sublistView(File('assets/fonts/$a.ttf').readAsBytesSync())));
+    }
+    await loader.load();
+  }
+  final String ruta = '${Platform.environment['FLUTTER_ROOT'] ?? ''}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
+  if (File(ruta).existsSync()) {
+    await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(File(ruta).readAsBytesSync())))).load();
+  }
+}
+
+/// La cámara: cada vez que se avanza, un fotograma más.
+class _Camara {
+  _Camara(this.tester, this.carpeta) {
+    final d = Directory(carpeta);
+    if (d.existsSync()) d.deleteSync(recursive: true);
+    d.createSync(recursive: true);
+  }
+  final WidgetTester tester;
+  final String carpeta;
+  int n = 0;
+
+  Future<void> rueda([int fotogramas = 1]) async {
+    for (int i = 0; i < fotogramas; i++) {
+      await tester.pump(const Duration(microseconds: 1000000 ~/ _fps));
+      await tester.runAsync(() async {
+        final b = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        final img = await b.toImage(pixelRatio: 1.5);
+        final data = await img.toByteData(format: ui.ImageByteFormat.png);
+        File('$carpeta/${(n++).toString().padLeft(5, '0')}.png').writeAsBytesSync(data!.buffer.asUint8List());
+        img.dispose();
+      });
+    }
+  }
+
+  /// Deja que lleguen las imágenes y texturas.
+  Future<void> asentar() async {
+    for (int i = 0; i < 10; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+}
+
+Future<void> _pon(WidgetTester tester, Widget w) async {
+  tester.view
+    ..physicalSize = const Size(720, 1600)
+    ..devicePixelRatio = 2;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(MaterialApp(
+    theme: AppTheme.theme,
+    debugShowCheckedModeBanner: false,
+    builder: (_, child) => RepaintBoundary(key: _marco, child: child),
+    home: w,
+  ));
+  await tester.pump(const Duration(milliseconds: 400));
+}
+
+Fighter _f(String n, int nivel, {required int poder}) => Fighter(
+    name: n,
+    nickname: '',
+    age: 27,
+    weightClass: 'Lightweight (155 lbs)',
+    striking: nivel,
+    grappling: nivel,
+    submissions: nivel - 8,
+    takedownDefense: nivel,
+    power: poder,
+    cardio: 82,
+    chin: 92,
+    discipline: 70,
+    injuryProneness: 80,
+    fightIq: nivel,
+    charisma: 60);
+
+void main() {
+  setUpAll(_fuentes);
+  setUp(() => AppPrefs.peleaEn2D = true);
+  tearDown(() {
+    AppPrefs.peleaEn2D = false;
+    sembrarAzar(null);
+  });
+
+  testWidgets('graba una pelea de MMA entera', (tester) async {
+    late _Camara camara;
+    // Se busca una que dure: si acaba antes del segundo asalto, otra.
+    for (int semilla = 1; semilla <= 6; semilla++) {
+      sembrarAzar(semilla);
+      camara = _Camara(tester, 'build/grabacion/mma');
+      final Fighter tu = _f('Juan Martín', 74, poder: 62), rival = _f('Rubén Ortega', 73, poder: 62);
+      await tester.pumpWidget(const SizedBox());
+      await _pon(tester, FightScreen(key: ValueKey(semilla), playerFighter: tu, opponentFighter: rival, momentosEnVideo: true));
+      await camara.asentar();
+      await camara.rueda(_fps * 2);
+      await tester.tap(find.text('Que suene la campana'));
+      await camara.rueda(_fps);
+      // El automático: de normal en adelante.
+      await tester.tap(find.byType(BotonDeAuto).first);
+      int i = 0;
+      while (find.text('Ver el resultado').evaluate().isEmpty && i < 5000) {
+        await camara.rueda();
+        expect(tester.takeException(), isNull);
+        i++;
+        // Si el rival se rompe algo, hay que decidir qué hacer.
+        if (find.byKey(const Key('irAPorLaLesion')).evaluate().isNotEmpty) {
+          await tester.tap(find.byKey(const Key('irAPorLaLesion')));
+          await camara.rueda(_fps);
+          await tester.tap(find.byType(BotonDeAuto).first);
+        }
+      }
+      expect(find.text('Ver el resultado'), findsWidgets);
+      if (camara.n > _fps * 60) break;
+    }
+    await camara.rueda(_fps * 4);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 3));
+  }, skip: !_grabar, timeout: const Timeout(Duration(minutes: 40)));
+
+  testWidgets('graba una superpelea de jiu-jitsu entera', (tester) async {
+    sembrarAzar(5);
+    final bytes = File('test/partidas/v8/campeon.json.gz').readAsBytesSync();
+    SharedPreferences.setMockInitialValues((jsonDecode(utf8.decode(gzip.decode(bytes))) as Map).cast<String, Object>());
+    final Manager m = (await tester.runAsync(() async => (await SaveGame.load())!))!
+      ..pendingEvent = null
+      ..currentOffer = null
+      ..scheduledFight = null
+      ..injuredWeeks = 0
+      ..fatigue = 10;
+    m.asegurarLosTuyos();
+    m.abrirLosDeportes();
+    m.fichaDe(Deporte.jiujitsu)
+      ..hecho = 55
+      ..cima = 55
+      ..desde = m.mesDeHoy - 30
+      ..dedicas = 1
+      ..maestro = 1;
+    m.firmarPropuesta(m.queTeLlamen(orgDeDeporte('bj.velada')!));
+    m.scheduledFight!
+      ..targetWeek = m.week
+      ..targetMonth = m.month
+      ..targetYear = m.year;
+    final camara = _Camara(tester, 'build/grabacion/bjj');
+    await _pon(tester, TatamiScreen(manager: m, momentosEnVideo: true, alCerrar: (_) async {}));
+    await camara.asentar();
+    await camara.rueda(_fps * 2);
+    await tester.tap(find.byKey(const Key('salirAlTapiz')));
+    await camara.rueda(_fps);
+    await tester.tap(find.byType(BotonDeAuto).first);
+    int i = 0;
+    while (find.byKey(const Key('seguirElTorneo')).evaluate().isEmpty && i < 5000) {
+      await camara.rueda();
+      expect(tester.takeException(), isNull);
+      i++;
+    }
+    expect(find.byKey(const Key('seguirElTorneo')), findsOneWidget);
+    await camara.rueda(_fps * 4);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 3));
+  }, skip: !_grabar, timeout: const Timeout(Duration(minutes: 40)));
+}

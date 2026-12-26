@@ -13,7 +13,8 @@ class Combate2D extends StatefulWidget {
   const Combate2D({
     super.key,
     required this.deporte,
-    required this.lances,
+    this.lances = const [],
+    this.tramo,
     required this.yo,
     required this.rival,
     required this.alVer,
@@ -21,10 +22,15 @@ class Combate2D extends StatefulWidget {
     this.saludo = true,
   });
 
-  final Deporte deporte;
+  /// Null es MMA: la jaula y los guantillas.
+  final Deporte? deporte;
 
   /// Todo el relato hasta ahora; se anima lo que aún no se ha visto.
   final List<Lance> lances;
+
+  /// En MMA y en el ring, en vez del relato: el minuto que toca dibujar. Al
+  /// verse entero, [alVer] recibe su número.
+  final Tramo? tramo;
   final String yo, rival;
 
   /// Cuántas líneas del relato se pueden enseñar ya.
@@ -42,6 +48,9 @@ class Combate2D extends StatefulWidget {
 class _Seguimos {
   _Sitio sitio = _Sitio.pie;
   int arriba = 0;
+
+  /// Lo que se han ido por el tapiz o la jaula.
+  double rumbo = 0;
   FightState posSuelo = FightState.groundGuard;
 }
 
@@ -49,11 +58,17 @@ const int _kMsDeSalida = 250, _kMsEntre = 160, _kMsDeCola = 500;
 
 /// Deja hechas, con la pantalla quieta, las imágenes del pabellón y del tapiz
 /// de una escena de este tamaño: sin esto, el primer combate abre con un tirón.
-Future<void> prepararEscenaDeTapiz(Deporte d, Size s) async {
+Future<void> prepararEscenaDeTapiz(Deporte? d, Size s) async {
   await _Texturas.cargar();
-  _lugarDelOnline = Estilo2D.lugarDe(d);
+  _lugarDelOnline = _lugarDe2D(d);
   _Escena.prepararLoQuieto(s);
 }
+
+LugarDelVideo _lugarDe2D(Deporte? d) => d == null ? LugarDelVideo.jaula : Estilo2D.lugarDe(d);
+
+/// En MMA se está y se mueve como en el kickboxing; lo del suelo lo pone el
+/// guion.
+Estilo2D _estiloDe2D(Deporte? d) => d == null ? Estilo2D.kick : Estilo2D.de(d);
 
 class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMixin implements SaltaElTramo {
   static const int _msPorFotograma = 32;
@@ -72,15 +87,23 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   int _animados = 0, _contados = 0;
   double _tAntes = 0;
 
+  /// Por dónde va el tramo, en milisegundos suyos: así cambiar la velocidad a
+  /// mitad no salta adelante ni atrás.
+  double _msVistos = 0;
+  Duration _ultimoTic = Duration.zero;
+
   @override
   void initState() {
     super.initState();
     _vivos++;
-    _lugarDelOnline = Estilo2D.lugarDe(widget.deporte);
+    _lugarDelOnline = _lugarDe2D(widget.deporte);
     _a = _Aspecto.de(widget.yo, _esquinaRoja);
     _b = _Aspecto.de(widget.rival, _esquinaAzul, distintoDe: _a);
-    _vestir(_a, widget.deporte, _esquinaRoja, azul: false);
-    _vestir(_b, widget.deporte, _esquinaAzul, azul: true);
+    final Deporte? d = widget.deporte;
+    if (d != null) {
+      _vestir(_a, d, _esquinaRoja, azul: false);
+      _vestir(_b, d, _esquinaAzul, azul: true);
+    }
     _preparar();
     _Texturas.cargar().then((_) {
       if (mounted) setState(() {});
@@ -90,12 +113,13 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   @override
   void didUpdateWidget(Combate2D antes) {
     super.didUpdateWidget(antes);
-    if (widget.lances.length != _animados) _preparar();
+    final Tramo? t = widget.tramo;
+    if (t != null ? t.n != _animados : widget.lances.length != _animados) _preparar();
   }
 
   /// Los movimientos de las líneas que faltan.
   List<Suceso> _deLosLances(int desde) {
-    final Estilo2D estilo = Estilo2D.de(widget.deporte);
+    final Estilo2D estilo = _estiloDe2D(widget.deporte);
     final List<Suceso> l = [];
     int ms = _kMsDeSalida;
     bool finDibujado = false;
@@ -228,21 +252,33 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
 
   void _preparar() {
     _reloj.stop();
+    final Tramo? tramo = widget.tramo;
+    if (tramo != null) {
+      _estado
+        ..sitio = tramo.posicion == FightState.standing
+            ? _Sitio.pie
+            : tramo.posicion == FightState.clinch
+                ? _Sitio.clinch
+                : _Sitio.suelo
+        ..arriba = tramo.arriba
+        ..posSuelo = tramo.posicion == FightState.standing || tramo.posicion == FightState.clinch ? _estado.posSuelo : tramo.posicion;
+    }
     final int desde = min(_animados, widget.lances.length);
     final _Sitio sitio = _estado.sitio;
     final int arriba = _estado.arriba;
     final FightState pos = _estado.posSuelo;
-    final List<Suceso> sucesos = _deLosLances(desde);
-    _animados = widget.lances.length;
+    final List<Suceso> sucesos = tramo != null ? tramo.sucesos : _deLosLances(desde);
+    _animados = tramo?.n ?? widget.lances.length;
     int total = _kMsDeSalida;
     for (final s in sucesos) {
       total = max(total, s.fin);
     }
     total += _kMsDeCola;
-    final _Montador m = _Montador(total, Estilo2D.de(widget.deporte))
+    final _Montador m = _Montador(total, _estiloDe2D(widget.deporte))
       ..sitio = sitio
       ..arriba = arriba
       ..posSuelo = pos
+      ..rumbo = _estado.rumbo
       ..arbitro = _arbitroFuera;
     m.clave(0, m.neutro());
     m.plano(0);
@@ -253,12 +289,33 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       libre = s.fin.toDouble();
       final bool porSumision = i > 0 && sucesos[i - 1].accion == Accion.intentoDeSumision;
       if (s.accion == Accion.finDeLaPelea && porSumision) {
-        m.accion(Suceso(s.ms, s.quien, Accion.celebracion), false, i);
+        // En la jaula, el tapeo y a celebrarlo.
+        if (tramo != null) {
+          m.accion(s, true, i);
+        } else {
+          m.accion(Suceso(s.ms, s.quien, Accion.celebracion), false, i);
+        }
       } else {
         m.accion(s, false, i);
       }
     }
-    m.clave(total, m.neutro());
+    // Acabada la pelea se quedan como han quedado: el que ha caído no se
+    // levanta a ponerse en guardia.
+    final bool acabada = sucesos.isNotEmpty &&
+        (sucesos.last.accion == Accion.finDeLaPelea || sucesos.last.accion == Accion.celebracion);
+    if (acabada) {
+      final _Clave u = m.claves.last;
+      m.clave(total, (u.a, u.r), capas: u.capas);
+    } else {
+      m.clave(total, m.neutro());
+    }
+    if (tramo != null) {
+      _estado
+        ..sitio = m.sitio
+        ..arriba = m.arriba
+        ..posSuelo = m.posSuelo
+        ..rumbo = m.rumbo;
+    }
     m.planos.sort((a, b) => a.t.compareTo(b.t));
     m.apuro.sort((a, b) => a.$1.compareTo(b.$1));
     final _Coreografia c = _Coreografia(
@@ -281,6 +338,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     _coreo = c;
     _mov = _Movimiento(c.guion);
     _tAntes = 0;
+    _msVistos = 0;
+    _ultimoTic = Duration.zero;
     _ms.value = 0;
     _reloj.start();
   }
@@ -308,7 +367,9 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   void _tic(Duration pasado) {
     final _Coreografia c = _coreo!;
     final double deprisa = MediaQuery.disableAnimationsOf(context) ? 1000 : widget.velocidad;
-    final int ms = min(c.guion.ms, (pasado.inMicroseconds * deprisa / 1000).round());
+    _msVistos += (pasado - _ultimoTic).inMicroseconds * deprisa / 1000;
+    _ultimoTic = pasado;
+    final int ms = min(c.guion.ms, _msVistos.round());
     if (ms - _ms.value < _msPorFotograma && ms < c.guion.ms) return;
     _ms.value = ms;
     _sonar(c.guion, ms / c.guion.ms);
@@ -441,7 +502,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   @override
   Widget build(BuildContext context) {
     // Otra pantalla (el resumen de MMA) puede haber dejado otro sitio.
-    _lugarDelOnline = Estilo2D.lugarDe(widget.deporte);
+    _lugarDelOnline = _lugarDe2D(widget.deporte);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: saltar,

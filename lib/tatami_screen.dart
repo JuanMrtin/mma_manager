@@ -13,6 +13,7 @@ import 'fight_engine.dart' show Tactic;
 import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
 import 'dibujo_2d/escena.dart' show Combate2D, SaltaElTramo, prepararEscenaDeTapiz;
+import 'app_prefs.dart';
 import 'azar.dart';
 import 'cartas.dart';
 import 'main.dart' show FightScreen;
@@ -143,13 +144,18 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
 
   Timer? _calor;
 
+  /// La pelea entera en 2D (Ajustes): el dibujo grande, sin relato ni vídeos
+  /// aparte.
+  late final bool _en2D = AppPrefs.peleaEn2D;
+
   /// Lo que mide el dibujo: cede sitio en las pantallas bajas para que los
   /// botones quepan siempre enteros.
   static double _altoDelDibujo(double hueco) => (hueco - 540).clamp(90.0, 260.0);
 
   Size _escena(BuildContext context) {
     final Size s = MediaQuery.sizeOf(context);
-    return Size(s.width, _altoDelDibujo(s.height - MediaQuery.paddingOf(context).vertical));
+    final double hueco = s.height - MediaQuery.paddingOf(context).vertical;
+    return Size(s.width, _en2D ? (hueco - 420).clamp(120.0, 520.0) : _altoDelDibujo(hueco));
   }
 
   @override
@@ -255,7 +261,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
 
   /// Como en la jaula: la jugada grande se ve primero y se cuenta al cerrarla.
   Future<void> _verSiHayMomento(CombateDeTapiz c, int desde) async {
-    if (!widget.momentosEnVideo || !FightScreen.videosDeMomentos || MediaQuery.disableAnimationsOf(context)) return;
+    if (_en2D || !widget.momentosEnVideo || !FightScreen.videosDeMomentos || MediaQuery.disableAnimationsOf(context)) return;
     final Lance? l = momentoDe(c.relato.skip(desde), _asaltosConMomento);
     if (l == null) return;
     _asaltosConMomento.add(l.periodo);
@@ -825,19 +831,13 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
                 if (f.cerrados > 0 && !c.r.jueces) _tiraEsquina(c, f.cerrados),
               ]),
             ),
-            SizedBox(
-              height: alto,
-              width: double.infinity,
-              child: Combate2D(
-                key: _dibujo,
-                deporte: _x.deporte,
-                lances: List.of(c.relato),
-                yo: c.a.nombre,
-                rival: c.b.nombre,
-                alVer: _alVer,
-              ),
-            ),
-            Expanded(child: RepaintBoundary(child: _narracion(c))),
+            if (_en2D) ...[
+              Expanded(child: SizedBox(width: double.infinity, child: _dibujoDelCombate(c))),
+              _pieDel2D(c),
+            ] else ...[
+              SizedBox(height: alto, width: double.infinity, child: _dibujoDelCombate(c)),
+              Expanded(child: RepaintBoundary(child: _narracion(c))),
+            ],
             RepaintBoundary(child: _mandos(c)),
           ]);
         }),
@@ -846,6 +846,46 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
       if (_rotulo case final r?) RotuloDeRetransmision(icono: r.$1, titulo: r.$2, detalle: r.$3, color: r.$4, clave: _rotulos),
       if (c.acabado && !_enMarcha) _telon(c),
     ]);
+  }
+
+  Widget _dibujoDelCombate(CombateDeTapiz c) => Combate2D(
+        key: _dibujo,
+        deporte: _x.deporte,
+        lances: List.of(c.relato),
+        yo: c.a.nombre,
+        rival: c.b.nombre,
+        velocidad: _autoModo == 2 ? 2.2 : 1,
+        alVer: _alVer,
+      );
+
+  /// Debajo del dibujo, en 2D, lo último que se ha visto o dicho.
+  Widget _pieDel2D(CombateDeTapiz c) {
+    String texto = '';
+    Color color = AppColors.silver;
+    bool gordo = false;
+    final int n = min(_vistas, c.relato.length);
+    if (_charla.isNotEmpty && _charla.last.$1 >= n) {
+      texto = _charla.last.$2;
+    } else if (n > 0) {
+      final Lance l = c.relato[n - 1];
+      gordo = l.tipo == TipoDeLance.marca || l.tipo == TipoDeLance.final_ || l.tipo == TipoDeLance.falta;
+      texto = l.nota.isEmpty ? traducir(l.texto) : '${traducir(l.texto)}  ${traducir(l.nota)}';
+      if (gordo) color = l.lado > 0 ? AppTheme.skin.ink : (l.lado < 0 ? AppTheme.rival : AppColors.gold);
+    }
+    return SizedBox(
+      height: 46,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+        child: Center(
+          child: Text(texto,
+              key: const Key('pieDel2D'),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: AppTheme.body(size: 12.5, color: color, weight: gordo ? FontWeight.w700 : FontWeight.w400, height: 1.3)),
+        ),
+      ),
+    );
   }
 
   // ── CÓMO HA QUEDADO ───────────────────────────────────────────────────────
