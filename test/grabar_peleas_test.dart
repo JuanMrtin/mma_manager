@@ -18,6 +18,7 @@ import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/tatami_screen.dart';
 import 'package:mma_manager/theme/app_theme.dart';
+import 'package:mma_manager/tu_gente.dart';
 import 'package:mma_manager/widgets/retransmision.dart' show BotonDeAuto;
 import 'package:shared_preferences/shared_preferences.dart';
 
