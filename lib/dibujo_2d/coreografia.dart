@@ -706,7 +706,7 @@ class _Montador {
           k(0.40, _shootP.con(tronco: 50, y: 0.34).en(0.02), _atrasP.con(tronco: 22, mT: -52).en(0.24, -1));
           k(0.52, _clinchP.con(y: 0.38, tronco: 40, hD: 90, cD: 70).en(0.04), _clinchP.con(tronco: 32).en(0.22, -1));
           k(0.64, _clinchP.con(tronco: 22).en(0.00), _clinchP.con(y: 0.42, tronco: 36).en(0.19, -1));
-          k(0.78, _atrasP.en(-0.34), _voleaP.con(hD: 90, cD: 92, hT: 92, cT: 94).en(0.22, -1), curva: Curves.easeIn);
+          k(0.78, _atrasP.en(-0.34), _empujaP.en(0.22, -1), curva: Curves.easeIn);
           k(0.92, _guardia(-0.34), _guardia(0.34, -1));
         }
         sonido(ini + d * 0.14, Sfx.whoosh);
@@ -778,7 +778,7 @@ class _Montador {
           // Da el paso con la mano por delante y el otro le sale al encuentro.
           final double x = rumbo * (q == 0 ? 1 : -1);
           clave(ini + d * 0.45,
-              _lados(q, _voleaP.con(tronco: 24, hD: 96, cD: 80, hT: 60, cT: 90).en(-0.19 + x),
+              _lados(q, _empujaP.con(hD: 96, cD: 80, hT: 60, cT: 90).en(-0.19 + x),
                   _guardia(0.24 + x, -1).con(hD: 70, cD: 110)),
               curva: Curves.easeIn, capas: _Capas.normal);
         }
@@ -791,7 +791,7 @@ class _Montador {
           // Le empuja para soltarse y los dos vuelven a su distancia.
           final double x = rumbo * (q == 0 ? 1 : -1);
           clave(ini + d * 0.40,
-              _lados(q, _voleaP.con(hD: 90, cD: 92, hT: 92, cT: 94).en(-0.20 + x), _atrasP.en(0.30 + x, -1)),
+              _lados(q, _empujaP.en(-0.20 + x), _atrasP.con(tronco: -8).en(0.30 + x, -1)),
               curva: Curves.easeOut, capas: _Capas.normal);
           sitio = _Sitio.pie;
           clave(ini + d * 0.90, neutro());

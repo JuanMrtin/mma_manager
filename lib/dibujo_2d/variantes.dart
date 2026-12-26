@@ -6,6 +6,8 @@ part of 'escena.dart';
 // ── Defensas ──
 const _Postura _bloqueoP = _Postura(tronco: 16, cabeza: 14, hD: 55, cD: 178, hT: 46, cT: 180, mD: 24, rD: 0, mT: -24, rT: -12);
 const _Postura _atrasP = _Postura(tronco: -18, cabeza: -6, hD: 46, cD: 150, hT: 26, cT: 162, mD: 36, rD: 18, mT: -22, rT: -26);
+/// Empujar con los dos brazos, sin doblarse.
+const _Postura _empujaP = _Postura(tronco: 10, cabeza: 4, hD: 84, cD: 96, hT: 78, cT: 102, mD: 34, rD: -4, mT: -30, rT: -8);
 const _Postura _agacheP =
     _Postura(y: 0.38, tronco: 46, cabeza: 4, hD: 52, cD: 168, hT: 36, cT: 168, mD: 56, rD: -16, mT: -10, rT: -46);
 const _Postura _frenaPataP = _Postura(tronco: 8, cabeza: -4, hD: 44, cD: 168, hT: 30, cT: 170, mD: 82, rD: -8, mT: -8, rT: -8);
