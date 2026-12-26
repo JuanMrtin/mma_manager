@@ -189,8 +189,14 @@ void main() {
       for (int ronda = 0; ronda < 4; ronda++) {
         if (find.byKey(const Key('salirAlTapiz')).evaluate().isEmpty) break;
         await _ir(tester, 'salirAlTapiz');
-        for (int i = 0; i < 3 && find.byKey(const Key('plan_atacar')).evaluate().isNotEmpty; i++) {
-          await _ir(tester, i.isEven ? 'plan_atacar' : 'plan_esperar');
+        for (int i = 0; i < 3; i++) {
+          // Con el final dibujándose, los mandos se van al acabar de verse.
+          await tester.pump(const Duration(milliseconds: 300));
+          final Finder plan = find.byKey(Key(i.isEven ? 'plan_atacar' : 'plan_esperar'));
+          if (plan.evaluate().isEmpty) break;
+          await tester.tap(plan);
+          await tester.pump(const Duration(milliseconds: 100));
+          if (find.byKey(const Key('seguirElTorneo')).evaluate().isNotEmpty) break;
           await _ir(tester, 'siguienteTramo');
           expect(tester.takeException(), isNull, reason: lang);
         }
