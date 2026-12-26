@@ -373,17 +373,23 @@ class RotuloDeRetransmision extends StatelessWidget {
   /// Cambia con cada rótulo, para que cada uno entre de nuevo.
   final Object clave;
 
+  /// En 2D va arriba del dibujo (dentro de su Stack): abajo taparía la frase y
+  /// los botones.
+  final bool arriba;
+
   const RotuloDeRetransmision(
-      {super.key, required this.icono, required this.titulo, this.detalle, required this.color, required this.clave});
+      {super.key, required this.icono, required this.titulo, this.detalle, required this.color, required this.clave, this.arriba = false});
 
   @override
   Widget build(BuildContext context) => Positioned(
         left: 12,
         right: 12,
-        bottom: 148,
+        top: arriba ? 8 : null,
+        bottom: arriba ? null : 148,
         child: IgnorePointer(
           child: SafeArea(
             top: false,
+            bottom: !arriba,
             child: RepaintBoundary(
               child: TweenAnimationBuilder<double>(
                 key: ValueKey(clave),

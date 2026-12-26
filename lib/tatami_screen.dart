@@ -581,6 +581,9 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
   }
 
   Widget _marcador(CombateDeTapiz c, _Foto f) {
+    // Mientras se ve el tramo, los puntos son los de la última jugada vista.
+    final (int, int)? visto = _enMarcha && _vistas > 0 ? c.relato[_vistas - 1].puntos : null;
+    final int puntosA = visto?.$1 ?? f.puntosA, puntosB = visto?.$2 ?? f.puntosB;
     final int queda = c.r.segundos - f.reloj;
     final double transcurrido = (((f.periodo - 1) * c.r.segundos + f.reloj) / (c.r.periodos * c.r.segundos)).clamp(0.0, 1.0);
     final int total = f.marcadosA + f.marcadosB;
@@ -590,7 +593,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
         child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Expanded(child: BloqueDeNombre(c.a.nombre, AppTheme.skin.primary, tuyo: true)),
           TanteoCentral(
-            marcador: c.r.cincoJueces ? '${f.periodosA} - ${f.periodosB}' : c.r.jueces ? 'VS' : '${f.puntosA} - ${f.puntosB}',
+            marcador: c.r.cincoJueces ? '${f.periodosA} - ${f.periodosB}' : c.r.jueces ? 'VS' : '${puntosA} - ${puntosB}',
             reloj: f.acabado ? 'FINAL' : f.oro ? '--:--' : '${queda ~/ 60}:${(queda % 60).toString().padLeft(2, '0')}',
             acabada: f.acabado,
           ),
@@ -832,7 +835,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
               ]),
             ),
             if (_en2D) ...[
-              Expanded(child: SizedBox(width: double.infinity, child: _dibujoDelCombate(c))),
+              Expanded(child: Stack(fit: StackFit.expand, children: [_dibujoDelCombate(c), if (_rotulo case final r?) _vistaRotulo(r, arriba: true)])),
               _pieDel2D(c),
             ] else ...[
               SizedBox(height: alto, width: double.infinity, child: _dibujoDelCombate(c)),
@@ -843,10 +846,13 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
         }),
       ),
       FogonazoDeRetransmision(animacion: _fogonazo, color: () => _colorFogonazo),
-      if (_rotulo case final r?) RotuloDeRetransmision(icono: r.$1, titulo: r.$2, detalle: r.$3, color: r.$4, clave: _rotulos),
+      if (_rotulo case final r? when !_en2D) _vistaRotulo(r),
       if (c.acabado && !_enMarcha) _telon(c),
     ]);
   }
+
+  Widget _vistaRotulo((IconData, String, String?, Color) r, {bool arriba = false}) =>
+      RotuloDeRetransmision(icono: r.$1, titulo: r.$2, detalle: r.$3, color: r.$4, clave: _rotulos, arriba: arriba);
 
   Widget _dibujoDelCombate(CombateDeTapiz c) => Combate2D(
         key: _dibujo,

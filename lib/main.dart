@@ -4534,15 +4534,18 @@ class _FightScreenState extends State<FightScreen>
     }
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Expanded(
-        child: Combate2D(
-          key: _dibujo2D,
-          deporte: _deporte,
-          tramo: _tramo,
-          yo: widget.playerFighter.name,
-          rival: widget.opponentFighter.name,
-          velocidad: _autoModo == 2 ? 2.2 : 1,
-          alVer: _tramoVisto,
-        ),
+        child: Stack(fit: StackFit.expand, children: [
+          Combate2D(
+            key: _dibujo2D,
+            deporte: _deporte,
+            tramo: _tramo,
+            yo: widget.playerFighter.name,
+            rival: widget.opponentFighter.name,
+            velocidad: _autoModo == 2 ? 2.2 : 1,
+            alVer: _tramoVisto,
+          ),
+          if (_rotulo case final r?) _vistaRotulo(r, arriba: true),
+        ]),
       ),
       SizedBox(
         height: 44,
@@ -4797,8 +4800,8 @@ class _FightScreenState extends State<FightScreen>
     );
   }
 
-  Widget _vistaRotulo(_Rotulo r) =>
-      RotuloDeRetransmision(icono: r.icono, titulo: r.titulo, detalle: r.detalle, color: r.color, clave: r);
+  Widget _vistaRotulo(_Rotulo r, {bool arriba = false}) =>
+      RotuloDeRetransmision(icono: r.icono, titulo: r.titulo, detalle: r.detalle, color: r.color, clave: r, arriba: arriba);
 
   /// El final: método enorme y ganador.
   Widget _vistaTelon() {
@@ -4898,7 +4901,7 @@ class _FightScreenState extends State<FightScreen>
               ]),
             ),
             _vistaFogonazo(),
-            if (_rotulo != null) _vistaRotulo(_rotulo!),
+            if (_rotulo != null && !_en2D) _vistaRotulo(_rotulo!),
             if (_telon) _vistaTelon(),
             if (_presentacion) _cartelPresentacion(),
           ]),

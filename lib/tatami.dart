@@ -62,11 +62,14 @@ class Lance {
   /// La técnica del reglamento de la que habla, si habla de una (para dibujarla).
   final String tecnica;
 
+  /// El marcador (tuyo, del otro) al contar la línea.
+  final (int, int)? puntos;
+
   /// Cómo están al acabar la línea: 0, de pie; 1, en el suelo y tú encima; -1,
   /// en el suelo y el otro encima. Null, no se sabe.
   final int? suelo;
 
-  const Lance(this.texto, this.tipo, this.lado, this.periodo, this.segundo, this.nota, {this.oro = false, this.tecnica = '', this.suelo});
+  const Lance(this.texto, this.tipo, this.lado, this.periodo, this.segundo, this.nota, {this.oro = false, this.tecnica = '', this.suelo, this.puntos});
 }
 
 class EnElTapiz {
@@ -149,7 +152,7 @@ class CombateDeTapiz {
   void _cuenta(String? texto, TipoDeLance tipo, {EnElTapiz? de, String nota = '', String tecnica = ''}) {
     if (texto != null && texto.isNotEmpty) {
       relato.add(Lance(texto, tipo, _lado(de), periodo, reloj, nota,
-          oro: oro, tecnica: tecnica, suelo: arriba == null ? 0 : (identical(arriba, a) ? 1 : -1)));
+          oro: oro, tecnica: tecnica, suelo: arriba == null ? 0 : (identical(arriba, a) ? 1 : -1), puntos: (a.puntos, b.puntos)));
     }
   }
 
