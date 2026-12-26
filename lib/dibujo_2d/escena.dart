@@ -2771,6 +2771,7 @@ class _Escena extends CustomPainter {
     canvas.scale(zoom * u);
     canvas.translate(-f.foco.dx, -f.foco.dy);
     _laJaulaEn(canvas, s);
+    if (deCerca) _luzSobreEllos(canvas);
     _losDibujados(canvas);
     final Offset? aprieta = f.dondeAprieta;
     if (aprieta != null) _apuro(canvas, aprieta, f.apuro);
@@ -2779,6 +2780,22 @@ class _Escena extends CustomPainter {
     }
     canvas.restore();
     _loDeEncima(canvas, s);
+  }
+
+  /// Un cañón de luz detrás de los dos: en los sitios oscuros, sin él se
+  /// confundían con la grada.
+  static final Paint _canon = Paint()
+    ..shader = ui.Gradient.radial(Offset.zero, 1.15,
+        const [Color(0x40FFF1D0), Color(0x1EFFF1D0), Color(0x00FFF1D0)], const [0, 0.55, 1]);
+
+  void _luzSobreEllos(Canvas canvas) {
+    final _Huesos a = f.actor, b = f.receptor;
+    canvas.save();
+    canvas.translate((a.cadera.dx + b.cadera.dx + a.cuello.dx + b.cuello.dx) / 4,
+        (a.cadera.dy + b.cadera.dy + a.cuello.dy + b.cuello.dy) / 4);
+    canvas.scale(1, 0.8);
+    canvas.drawCircle(Offset.zero, 1.15, _canon);
+    canvas.restore();
   }
 
   /// Los luchadores dibujados, con sus sombras y estelas.
