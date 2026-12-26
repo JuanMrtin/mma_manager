@@ -698,7 +698,7 @@ void main() {
     await t.pump(const Duration(milliseconds: 400));
     await t.tap(find.text('QUE SUENE LA CAMPANA'));
     await t.pump(const Duration(milliseconds: 300));
-    final boton = find.text('SIGUIENTE MINUTO');
+    final boton = find.text('AVANZAR');
     if (boton.evaluate().isNotEmpty) {
       await t.tap(boton, warnIfMissed: false);
       await t.pump(const Duration(seconds: 2));
@@ -736,7 +736,7 @@ void main() {
       await t.tap(find.text('QUE SUENE LA CAMPANA'));
       await t.pump(const Duration(milliseconds: 300));
       for (int i = 0; i < 5; i++) {
-        final boton = find.text('SIGUIENTE MINUTO');
+        final boton = find.text('AVANZAR');
         if (boton.evaluate().isEmpty) break;
         await t.tap(boton, warnIfMissed: false);
         await t.pump(const Duration(seconds: 2));
@@ -948,8 +948,8 @@ void main() {
     await toca('A PELEAR!');
     await t.pump(const Duration(seconds: 1));
     await toca('CAMPANA');
-    for (int i = 0; i < 40 && find.text('SIGUIENTE MINUTO').evaluate().isNotEmpty; i++) {
-      await t.tap(find.text('SIGUIENTE MINUTO'), warnIfMissed: false);
+    for (int i = 0; i < 40 && find.text('AVANZAR').evaluate().isNotEmpty; i++) {
+      await t.tap(find.text('AVANZAR'), warnIfMissed: false);
       await t.pump(const Duration(milliseconds: 250));
       await t.pump(const Duration(seconds: 2));
     }

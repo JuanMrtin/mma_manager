@@ -330,17 +330,19 @@ class BotonDeConsejo extends StatelessWidget {
       );
 }
 
-/// Automático: apagado, normal o rápido.
-class BotonDeAuto extends StatelessWidget {
-  final int modo;
+/// Los mandos de la pelea: un solo botón para que corra (y pararla) y, al
+/// lado, lo rápido que va.
+class BotonDeVelocidad extends StatelessWidget {
+  /// 1 normal, 2 el doble.
+  final int velocidad;
   final VoidCallback onTap;
-  const BotonDeAuto({super.key, required this.modo, required this.onTap});
+  const BotonDeVelocidad({super.key, required this.velocidad, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final skin = AppTheme.skin;
-    final bool activo = modo > 0;
-    final Color color = activo ? skin.onPrimary : AppColors.muted;
+    final bool rapida = velocidad > 1;
+    final Color color = rapida ? skin.onPrimary : AppColors.muted;
     return Pressable(
       sonido: Sfx.select,
       onTap: onTap,
@@ -348,15 +350,15 @@ class BotonDeAuto extends StatelessWidget {
         width: 60,
         height: 58,
         decoration: ShapeDecoration(
-          color: activo ? skin.primary : AppColors.card,
+          color: rapida ? skin.primary : AppColors.card,
           shape: CorteBorder(
             cut: AppCut.button,
-            side: activo ? BorderSide.none : const BorderSide(color: AppColors.border),
+            side: rapida ? BorderSide.none : const BorderSide(color: AppColors.border),
           ),
         ),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Icon(modo == 2 ? Icons.fast_forward : Icons.play_arrow, color: color, size: 18),
-          Tx(activo ? 'AUTO x$modo' : 'AUTO', style: AppTheme.display(size: 10, color: color)),
+          Icon(rapida ? Icons.fast_forward : Icons.play_arrow, color: color, size: 18),
+          Tx('x$velocidad', style: AppTheme.display(size: 13, color: color)),
         ]),
       ),
     );

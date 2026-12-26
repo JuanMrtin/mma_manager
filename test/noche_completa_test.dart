@@ -148,9 +148,9 @@ void main() {
 
     // Si el rival se lesiona, la pelea se para a preguntar qué haces.
     final medico = find.text('PEDIR QUE LO MIRE EL MÉDICO');
-    bool sigue() => find.text('SIGUIENTE MINUTO').evaluate().isNotEmpty || medico.evaluate().isNotEmpty;
+    bool sigue() => find.text('AVANZAR').evaluate().isNotEmpty || medico.evaluate().isNotEmpty;
     for (int i = 0; i < 44 && sigue(); i++) {
-      await t.tap(medico.evaluate().isNotEmpty ? medico : find.text('SIGUIENTE MINUTO'), warnIfMissed: false);
+      await t.tap(medico.evaluate().isNotEmpty ? medico : find.text('AVANZAR'), warnIfMissed: false);
       await t.pump(const Duration(milliseconds: 250));
       await t.pump(const Duration(seconds: 2));
     }

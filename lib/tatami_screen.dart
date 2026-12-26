@@ -318,12 +318,39 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     if (_autoModo == 0) return;
     _autoTimer = Timer.periodic(Duration(milliseconds: _autoMs[_autoModo]), (_) {
       // El automático espera a que el dibujo acabe.
-      if (mounted && !_enVideo && _ahora != null && !_ahora!.acabado && !_enMarcha) _siguiente();
+      if (!mounted || _enVideo || _ahora == null || _enMarcha) return;
+      // Se para al acabar y en cada descanso: ahí decides qué hacer.
+      if (_ahora!.acabado || _consejoPendiente) {
+        _pararAuto();
+      } else {
+        _siguiente();
+      }
     });
   }
 
-  void _cambiarAuto() {
-    setState(() => _autoModo = (_autoModo + 1) % _autoMs.length);
+  int get _velocidad => FightScreen.velocidadElegida;
+
+  /// El botón: el combate corre hasta el descanso, o se para.
+  void _avanzar() {
+    if (!FightScreen.correSola) {
+      _siguiente();
+      return;
+    }
+    if (_autoModo != 0) {
+      _pararAuto();
+      return;
+    }
+    setState(() => _autoModo = _velocidad);
+    _programarAuto();
+    // Sin esperar al primer tic: se ve salir nada más tocar.
+    if (!_enVideo && !_enMarcha) _siguiente();
+  }
+
+  void _cambiarVelocidad() {
+    setState(() {
+      FightScreen.velocidadElegida = _velocidad == 1 ? 2 : 1;
+      if (_autoModo != 0) _autoModo = _velocidad;
+    });
     _programarAuto();
   }
 
@@ -816,16 +843,16 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
           const SizedBox(height: 8),
         ],
         Row(children: [
-          if (!acabada) ...[BotonDeAuto(modo: _autoModo, onTap: _cambiarAuto), const SizedBox(width: 8)],
           Expanded(
             child: CtaButton(
               key: const Key('siguienteTramo'),
-              label: 'Siguiente',
-              icon: Icons.skip_next,
+              label: _autoModo != 0 ? 'Pausa' : 'Avanzar',
+              icon: _autoModo != 0 ? Icons.pause : Icons.play_arrow,
               sonido: Sfx.tick,
-              onPressed: acabada ? null : _siguiente,
+              onPressed: acabada ? null : _avanzar,
             ),
           ),
+          if (!acabada) ...[const SizedBox(width: 8), BotonDeVelocidad(velocidad: _velocidad, onTap: _cambiarVelocidad)],
         ]),
       ]),
     );
@@ -894,7 +921,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
         lances: List.of(c.relato),
         yo: c.a.nombre,
         rival: c.b.nombre,
-        velocidad: _autoModo == 2 ? 2.2 : 1,
+        velocidad: _velocidad == 2 ? 2.2 : 1,
         alVer: _alVer,
         recinto: _donde,
       );

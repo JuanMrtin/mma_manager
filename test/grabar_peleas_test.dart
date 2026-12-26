@@ -23,7 +23,6 @@ import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/tatami_screen.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/tu_gente.dart';
-import 'package:mma_manager/widgets/retransmision.dart' show BotonDeAuto;
 import 'package:shared_preferences/shared_preferences.dart';
 
 final bool _grabar = Platform.environment['GRABAR'] == '1';
@@ -115,9 +114,13 @@ Fighter _f(String n, int nivel, {required int poder}) => Fighter(
 
 void main() {
   setUpAll(_fuentes);
-  setUp(() => AppPrefs.peleaEn2D = true);
+  setUp(() {
+    AppPrefs.peleaEn2D = true;
+    FightScreen.correSola = true;
+  });
   tearDown(() {
     AppPrefs.peleaEn2D = false;
+    FightScreen.correSola = false;
     sembrarAzar(null);
   });
 
@@ -135,9 +138,9 @@ void main() {
       await camara.rueda(_fps * 2);
       await tester.tap(find.text('QUE SUENE LA CAMPANA'));
       await camara.rueda(_fps);
-      // El automático: de normal en adelante.
-      await tester.tap(find.byType(BotonDeAuto).first);
-      int i = 0;
+      // A x1: en cada descanso se para y se vuelve a tocar.
+      await tester.tap(find.byKey(const Key('avanzar')));
+      int i = 0, parada = 0;
       while (find.text('VER EL RESULTADO').evaluate().isEmpty && i < 5000) {
         await camara.rueda();
         expect(tester.takeException(), isNull);
@@ -146,7 +149,12 @@ void main() {
         if (find.byKey(const Key('irAPorLaLesion')).evaluate().isNotEmpty) {
           await tester.tap(find.byKey(const Key('irAPorLaLesion')));
           await camara.rueda(_fps);
-          await tester.tap(find.byType(BotonDeAuto).first);
+        }
+        // Parada (el descanso): se deja ver un momento y sigue.
+        parada = find.text('AVANZAR').evaluate().isNotEmpty ? parada + 1 : 0;
+        if (parada > _fps * 2 && find.text('VER EL RESULTADO').evaluate().isEmpty) {
+          await tester.tap(find.byKey(const Key('avanzar')), warnIfMissed: false);
+          parada = 0;
         }
       }
       expect(find.text('VER EL RESULTADO'), findsWidgets);
@@ -198,12 +206,17 @@ void main() {
       await camara.rueda(_fps * 2);
       await tester.tap(find.byKey(const Key('salirAlTapiz')));
       await camara.rueda(_fps);
-      await tester.tap(find.byType(BotonDeAuto).first);
-      int i = 0;
+      await tester.tap(find.byKey(const Key('siguienteTramo')));
+      int i = 0, parada = 0;
       while (find.byKey(const Key('seguirElTorneo')).evaluate().isEmpty && i < 5000) {
         await camara.rueda();
         expect(tester.takeException(), isNull);
         i++;
+        parada = find.text('AVANZAR').evaluate().isNotEmpty ? parada + 1 : 0;
+        if (parada > _fps * 2 && find.byKey(const Key('siguienteTramo')).evaluate().isNotEmpty) {
+          await tester.tap(find.byKey(const Key('siguienteTramo')), warnIfMissed: false);
+          parada = 0;
+        }
       }
       expect(find.byKey(const Key('seguirElTorneo')), findsOneWidget);
       await camara.rueda(_fps * 4);

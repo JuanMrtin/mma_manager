@@ -131,7 +131,7 @@ void main() {
           await _captura(t, 'momento_contado_$videos');
           continue;
         }
-        final boton = find.text('SIGUIENTE MINUTO');
+        final boton = find.text('AVANZAR');
         if (boton.evaluate().isEmpty) break;
         await t.tap(boton, warnIfMissed: false);
         await t.pump();
@@ -158,6 +158,8 @@ void main() {
   testWidgets('en automático los vídeos se cierran solos y la pelea llega al final (${semilla ?? 'al azar'})', (t) async {
     FightScreen.videosDeMomentos = true;
     addTearDown(() => FightScreen.videosDeMomentos = false);
+    FightScreen.correSola = true;
+    addTearDown(() => FightScreen.correSola = false);
     t.view.physicalSize = const Size(360 * 3, 720 * 3);
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
@@ -192,10 +194,10 @@ void main() {
     await t.pump(const Duration(milliseconds: 400));
     await t.tap(find.text('QUE SUENE LA CAMPANA'));
     await t.pump(const Duration(milliseconds: 200));
-    await t.tap(find.text('AUTO'));
+    await t.tap(find.text('AVANZAR'));
     await t.pump();
 
-    // Nadie toca nada más: ni los vídeos ni la pelea.
+    // Solo se vuelve a tocar en cada descanso: ni vídeos ni minutos.
     for (int i = 0; i < 600 && acabada == null; i++) {
       await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
       await t.pump(const Duration(milliseconds: 250));
@@ -205,7 +207,11 @@ void main() {
         await t.tap(find.byKey(const Key('irAPorLaLesion')));
         await t.pump();
         await t.pump(const Duration(milliseconds: 400));
-        await t.tap(find.text('AUTO'));
+      }
+      // En el descanso la pelea espera: se sale al siguiente asalto.
+      final sigue = find.text('AVANZAR');
+      if (acabada == null && sigue.evaluate().isNotEmpty && find.byKey(const Key('momentoEnVideo')).evaluate().isEmpty) {
+        await t.tap(sigue, warnIfMissed: false);
         await t.pump();
       }
     }
@@ -251,8 +257,8 @@ void main() {
         if (sigue.evaluate().isNotEmpty) {
           await t.pump(const Duration(seconds: 5));
           await t.tap(sigue);
-        } else if (find.text('SIGUIENTE MINUTO').evaluate().isNotEmpty) {
-          await t.tap(find.text('SIGUIENTE MINUTO'), warnIfMissed: false);
+        } else if (find.text('AVANZAR').evaluate().isNotEmpty) {
+          await t.tap(find.text('AVANZAR'), warnIfMissed: false);
         }
         await t.pump();
         await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
@@ -268,8 +274,8 @@ void main() {
       expect(clave, findsNothing);
       await _captura(t, 'rival_roto_${avisar ? 'medico' : 'a_por_ello'}');
       // No vuelve a preguntar.
-      if (!motor.isFinished && find.text('SIGUIENTE MINUTO').evaluate().isNotEmpty) {
-        await t.tap(find.text('SIGUIENTE MINUTO'), warnIfMissed: false);
+      if (!motor.isFinished && find.text('AVANZAR').evaluate().isNotEmpty) {
+        await t.tap(find.text('AVANZAR'), warnIfMissed: false);
         await t.pump(const Duration(milliseconds: 700));
         expect(clave, findsNothing);
       }

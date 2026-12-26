@@ -62,7 +62,7 @@ Future<void> _campana(WidgetTester t) async {
 
 Future<void> _acabarPelea(WidgetTester t) async {
   for (int i = 0; i < 40; i++) {
-    final boton = find.text('SIGUIENTE MINUTO');
+    final boton = find.text('AVANZAR');
     if (boton.evaluate().isEmpty) break;
     await t.tap(boton, warnIfMissed: false);
     await t.pump(const Duration(seconds: 2));
@@ -112,13 +112,13 @@ void main() {
     await _abrirPelea(t, tu: 70, rival: 70);
     await _campana(t);
     for (int i = 0; i < 3; i++) {
-      final boton = find.text('SIGUIENTE MINUTO');
+      final boton = find.text('AVANZAR');
       if (boton.evaluate().isEmpty) break;
       await t.tap(boton, warnIfMissed: false);
       await t.pump(const Duration(seconds: 1));
     }
     // La pelea es al azar: si acabó antes del tercer minuto, no hay más que mirar.
-    if (find.text('SIGUIENTE MINUTO').evaluate().isEmpty) return;
+    if (find.text('AVANZAR').evaluate().isEmpty) return;
     // El más nuevo, arriba.
     expect(find.text('MINUTO 3'), findsOneWidget);
     expect(find.text('MINUTO 2', skipOffstage: false), findsOneWidget);
@@ -139,7 +139,7 @@ void main() {
     await _campana(t);
     // Lo que tiene m:ss: el reloj del asalto y el segundo de cada línea.
     final relojes = find.textContaining(RegExp(r'^\d:\d\d$'));
-    final boton = find.text('SIGUIENTE MINUTO');
+    final boton = find.text('AVANZAR');
     final int antes = relojes.evaluate().length;
     await t.tap(boton);
     await t.pump();

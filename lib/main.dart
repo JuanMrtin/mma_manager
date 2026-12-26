@@ -3022,6 +3022,13 @@ class FightScreen extends StatefulWidget {
   /// apagan (test/flutter_test_config.dart), y el de los momentos lo enciende.
   static bool videosDeMomentos = true;
 
+  /// «Avanzar» deja correr la pelea hasta el descanso. Los tests que la juegan
+  /// minuto a minuto lo apagan (test/flutter_test_config.dart).
+  static bool correSola = true;
+
+  /// La velocidad elegida (x1 o x2): se queda para la siguiente pelea.
+  static int velocidadElegida = 1;
+
   /// Las líneas de cada minuto salen una a una, como van pasando, y el minuto
   /// siguiente no empieza hasta que se ha contado entero (el jugador, diciembre
   /// de 2026: "evento a evento, y cuando salgan todos, el minuto 2"). Los tests
@@ -3178,7 +3185,7 @@ class _FightScreenState extends State<FightScreen>
 
   /// El minuto que está saliendo línea a línea ([FightScreen.sucesoASuceso]):
   /// su bloque, cuántas líneas se ven ya, el reloj que saca la siguiente y lo
-  /// que lo cuenta entero de golpe (tocar «Siguiente minuto» mientras sale).
+  /// que lo cuenta entero de golpe (tocar «Avanzar» mientras sale).
   int? _goteandoId;
   int _lineasVistas = 0;
 
@@ -3207,10 +3214,11 @@ class _FightScreenState extends State<FightScreen>
   VoidCallback? _rematarGoteo;
 
   /// Lo que tarda en salir cada línea del minuto: en automático rápido, menos.
-  Duration get _pasoDelGoteo => Duration(milliseconds: _autoModo == 2 ? 280 : 850);
+  Duration get _pasoDelGoteo => Duration(milliseconds: _velocidad == 2 ? 280 : 850);
 
-  /// 0 apagado, 1 normal, 2 rápido: cada toque pasa al siguiente.
+  /// 0 parada, 1 corriendo, 2 corriendo al doble.
   int _autoModo = 0;
+  int get _velocidad => FightScreen.velocidadElegida;
   Timer? _autoTimer;
   static const List<int> _autoMs = [0, 650, 220];
 
@@ -3512,7 +3520,8 @@ class _FightScreenState extends State<FightScreen>
     _autoTimer = Timer.periodic(Duration(milliseconds: _autoMs[_autoModo]), (_) {
       // Mientras sale el minuto, el automático espera a que acabe.
       if (!mounted || _viendoMomento || _rematarGoteo != null || _porContar2D != null) return;
-      if (engine.isFinished) {
+      // Se para al acabar y en cada descanso: ahí decides qué hacer.
+      if (engine.isFinished || _consejoPendiente) {
         _autoTimer?.cancel();
         setState(() => _autoModo = 0);
       } else {
@@ -3521,8 +3530,27 @@ class _FightScreenState extends State<FightScreen>
     });
   }
 
-  void _cambiarAuto() {
-    setState(() => _autoModo = (_autoModo + 1) % _autoMs.length);
+  /// El botón: la pelea corre hasta el descanso, o se para.
+  void _avanzar() {
+    if (!FightScreen.correSola) {
+      _nextMinute();
+      return;
+    }
+    if (_autoModo != 0) {
+      _pararAuto();
+      return;
+    }
+    setState(() => _autoModo = _velocidad);
+    _programarAuto();
+    // Sin esperar al primer tic: se ve salir nada más tocar.
+    if (!_viendoMomento && _rematarGoteo == null && _porContar2D == null) _nextMinute();
+  }
+
+  void _cambiarVelocidad() {
+    setState(() {
+      FightScreen.velocidadElegida = _velocidad == 1 ? 2 : 1;
+      if (_autoModo != 0) _autoModo = _velocidad;
+    });
     _programarAuto();
   }
 
@@ -3916,7 +3944,7 @@ class _FightScreenState extends State<FightScreen>
       _asaltoDeLosVideos = asalto;
       _videosDelAsalto = 0;
     }
-    final int tope = _autoModo > 0 ? 1 : 2;
+    final int tope = _velocidad == 2 ? 1 : 2;
     if (_videosDelAsalto >= tope || _minutosJugados - _minutoDelUltimoVideo < 2) return null;
     final int dif = golpesTuyos - golpesSuyos;
     final bool mma = !widget.boxeo;
@@ -4369,7 +4397,7 @@ class _FightScreenState extends State<FightScreen>
   Widget _bloqueDelMinuto(_Minuto m,
       {required Color color, required bool destacado, required bool reciente, int? visibles, Color? fuerte}) {
     // En automático rápido no da tiempo a verlo entrar: se pinta ya.
-    final bool vivo = reciente && _autoModo < 2 && AppMotion.of(context, AppMotion.quick) != Duration.zero;
+    final bool vivo = reciente && _velocidad < 2 && AppMotion.of(context, AppMotion.quick) != Duration.zero;
     // Saliendo línea a línea, cada una entra sola (sin escalonar).
     final bool goteo = visibles != null;
     final int cuantas = min(m.lineas.length, visibles ?? m.lineas.length);
@@ -4561,7 +4589,7 @@ class _FightScreenState extends State<FightScreen>
             tramo: _tramo,
             yo: widget.playerFighter.name,
             rival: widget.opponentFighter.name,
-            velocidad: _autoModo == 2 ? 2.2 : 1,
+            velocidad: _velocidad == 2 ? 2.2 : 1,
             alVer: _tramoVisto,
             recinto: widget.recinto,
             alSumar: (l) => _vivo.value = l,
@@ -4682,8 +4710,6 @@ class _FightScreenState extends State<FightScreen>
   Widget _botonConsejo(ConsejoDeEsquina c, IconData icono, ConsejoDeEsquina sugerido) =>
       BotonDeConsejo(c, icono: icono, sugerido: c == sugerido, onTap: () => _darConsejo(c));
 
-  Widget _botonAuto() => BotonDeAuto(modo: _autoModo, onTap: _cambiarAuto);
-
   Widget _mandos() {
     // Saliendo el último minuto, aún no se sabe que se ha acabado.
     final bool acabada = _mk.isFinished;
@@ -4724,16 +4750,17 @@ class _FightScreenState extends State<FightScreen>
         TutorialAncla(
           AnclaTutorial.mandos,
           child: Row(children: [
-            if (!acabada) ...[_botonAuto(), const SizedBox(width: 8)],
             Expanded(
               child: CtaButton(
-                label: acabada ? 'Ver el resultado' : 'Siguiente minuto',
-                icon: acabada ? null : Icons.skip_next,
+                key: const Key('avanzar'),
+                label: acabada ? 'Ver el resultado' : (_autoModo != 0 ? 'Pausa' : 'Avanzar'),
+                icon: acabada ? null : (_autoModo != 0 ? Icons.pause : Icons.play_arrow),
                 siguiente: acabada,
                 sonido: Sfx.tick,
-                onPressed: acabada ? () => Navigator.pop(context, engine) : _nextMinute,
+                onPressed: acabada ? () => Navigator.pop(context, engine) : _avanzar,
               ),
             ),
+            if (!acabada) ...[const SizedBox(width: 8), BotonDeVelocidad(velocidad: _velocidad, onTap: _cambiarVelocidad)],
           ]),
         ),
       ]),

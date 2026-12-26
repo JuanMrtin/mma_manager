@@ -446,8 +446,8 @@ void _pruebas() {
     await t.tap(find.byKey(const Key('seguirPeleando')));
     await t.pump(const Duration(milliseconds: 400));
     for (int i = 0; i < 5; i++) {
-      if (find.text(_t('SIGUIENTE MINUTO')).evaluate().isEmpty) break;
-      await t.tap(find.text(_t('SIGUIENTE MINUTO')), warnIfMissed: false);
+      if (find.text(_t('AVANZAR')).evaluate().isEmpty) break;
+      await t.tap(find.text(_t('AVANZAR')), warnIfMissed: false);
       await t.pump(const Duration(seconds: 2));
     }
     await _sinDesbordes(t, 'combate');
@@ -488,12 +488,12 @@ void _pruebas() {
     // minuto, solo las cuenta de golpe y no pasa al siguiente.
     for (int i = 0; i < 12; i++) {
       if (find.byKey(const Key('cutmanDeElite')).evaluate().isNotEmpty) break;
-      if (find.text(_t('SIGUIENTE MINUTO')).evaluate().isEmpty) break;
-      await t.tap(find.text(_t('SIGUIENTE MINUTO')), warnIfMissed: false);
+      if (find.text(_t('AVANZAR')).evaluate().isEmpty) break;
+      await t.tap(find.text(_t('AVANZAR')), warnIfMissed: false);
       await t.pump(const Duration(seconds: 2));
     }
     expect(find.byKey(const Key('cutmanDeElite')), findsOneWidget, reason: '$_idioma: tras el primer asalto, sin aire (aire ${yo.currentStamina.round()}, cabeza ${yo.currentHeadHealth.round()}, '
-            'botón ${find.text(_t('SIGUIENTE MINUTO')).evaluate().length}, descanso ${find.textContaining('DESCANSO').evaluate().length})');
+            'botón ${find.text(_t('AVANZAR')).evaluate().length}, descanso ${find.textContaining('DESCANSO').evaluate().length})');
     await _sinDesbordes(t, 'cutman');
   });
 

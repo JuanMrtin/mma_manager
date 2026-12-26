@@ -26,6 +26,9 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   // Y las líneas de cada minuto salen todas a la vez: el suyo, en
   // test/fight_screen_test.dart, las ve salir una a una.
   FightScreen.sucesoASuceso = false;
+  // «Avanzar» juega un solo minuto: así cada prueba sabe cuál va. La pelea
+  // que corre sola se prueba en test/mandos_de_pelea_test.dart.
+  FightScreen.correSola = false;
   // El vestuario va delante de cada pelea: el suyo lo enciende
   // (test/vestuario_test.dart).
   AppPrefs.vestuario = false;

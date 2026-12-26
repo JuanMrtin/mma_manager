@@ -226,9 +226,9 @@ void main() {
           await t.tap(_cta('Que suene la campana'));
           await _esperar(t);
           for (int i = 0; i < 6; i++) {
-            if (_cta('Siguiente minuto').evaluate().isEmpty) break;
+            if (_cta('Avanzar').evaluate().isEmpty) break;
             if (i > 0 && find.byIcon(Icons.air).evaluate().isNotEmpty) break;
-            await t.tap(_cta('Siguiente minuto'), warnIfMissed: false);
+            await t.tap(_cta('Avanzar'), warnIfMissed: false);
             await _esperar(t, 14);
           }
           final bool bien = find.byIcon(Icons.air).evaluate().isNotEmpty && find.text('10 - 9').evaluate().isNotEmpty &&

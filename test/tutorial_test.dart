@@ -487,7 +487,7 @@ void main() {
       await _siguiente(t);
     }
     await _paso(t, 'minuto');
-    await _tocar(t, _boton('Siguiente minuto'));
+    await _tocar(t, _boton('Avanzar'));
     // Se juega hasta el final, por donde vaya.
     bool fotoDescanso = false;
     for (int i = 0; i < 40 && !_tu.peleaAcabada; i++) {
@@ -495,7 +495,7 @@ void main() {
         fotoDescanso = true;
         await _foto(t, 'descanso');
       }
-      await t.tap(_boton('Siguiente minuto'));
+      await t.tap(_boton('Avanzar'));
       await _esperar(t, 14);
     }
     expect(_tu.peleaAcabada, isTrue);

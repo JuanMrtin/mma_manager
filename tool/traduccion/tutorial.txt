@@ -339,13 +339,13 @@ ES: Los mandos
 EN: The controls
 PT: Os controles
 
-ES: La pelea te espera: avanza minuto a minuto, o pon AUTO para que corra sola.
-EN: The fight waits for you: move minute by minute, or set AUTO to let it run on its own.
-PT: A luta espera por você: avance minuto a minuto, ou ligue o AUTO para ela correr sozinha.
+ES: Pulsa AVANZAR y la pelea corre hasta el descanso; vuelve a pulsar para pararla. Con x2 va más rápida.
+EN: Press ADVANCE and the fight runs until the break; press again to pause it. With x2 it goes faster.
+PT: Toque em AVANÇAR e a luta corre até o intervalo; toque de novo para pausar. Com x2 fica mais rápida.
 
-ES: Pulsa SIGUIENTE MINUTO
-EN: Press NEXT MINUTE
-PT: Toque em PRÓXIMO MINUTO
+ES: Pulsa AVANZAR
+EN: Press ADVANCE
+PT: Toque em AVANÇAR
 
 ES: El descanso
 EN: The break

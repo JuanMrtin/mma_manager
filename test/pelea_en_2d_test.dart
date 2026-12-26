@@ -21,7 +21,6 @@ import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/tatami_screen.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/tu_gente.dart';
-import 'package:mma_manager/widgets/retransmision.dart' show BotonDeAuto;
 import 'package:shared_preferences/shared_preferences.dart';
 
 final bool _capturas = Platform.environment['CAPTURAS'] != null;
@@ -289,14 +288,14 @@ void main() {
           await tester.pump(const Duration(milliseconds: 500));
           continue;
         }
-        await tester.tap(find.text('SIGUIENTE MINUTO'));
+        await tester.tap(find.text('AVANZAR'));
         // Un rato de dibujo, y el resto se salta.
         for (int k = 0; k < 8; k++) {
           await tester.pump(const Duration(milliseconds: 250));
           expect(tester.takeException(), isNull, reason: '$nombre, minuto $minutos');
           if (minutos < 4 && (k == 2 || k == 6)) await _foto(tester, '${nombre}_${minutos}_$k');
         }
-        if (find.text('SIGUIENTE MINUTO').evaluate().isNotEmpty) await tester.tap(find.text('SIGUIENTE MINUTO'));
+        if (find.text('AVANZAR').evaluate().isNotEmpty) await tester.tap(find.text('AVANZAR'));
         await tester.pump(const Duration(milliseconds: 100));
         await tester.pump(const Duration(milliseconds: 100));
         minutos++;
@@ -333,7 +332,7 @@ void main() {
         await tester.tap(find.text('QUE SUENE LA CAMPANA'));
         await tester.pump(const Duration(milliseconds: 500));
         expect(find.byType(Combate2D), findsOneWidget);
-        await tester.tap(find.text('SIGUIENTE MINUTO'));
+        await tester.tap(find.text('AVANZAR'));
         for (int k = 0; k < 16; k++) {
           await tester.pump(const Duration(milliseconds: 250));
           expect(tester.takeException(), isNull, reason: d.name);
@@ -346,7 +345,10 @@ void main() {
         await tester.tap(find.byKey(const Key('salirAlTapiz')));
         await tester.pump(const Duration(milliseconds: 600));
         expect(find.byType(Combate2D), findsOneWidget);
-        await tester.tap(find.byType(BotonDeAuto).first);
+        // Con la pelea corriendo sola, como en el juego.
+        FightScreen.correSola = true;
+        addTearDown(() => FightScreen.correSola = false);
+        await tester.tap(find.byKey(const Key('siguienteTramo')));
         for (int k = 0; k < 40; k++) {
           await tester.pump(const Duration(milliseconds: 250));
           expect(tester.takeException(), isNull, reason: d.name);

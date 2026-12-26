@@ -8794,7 +8794,15 @@ ES: Tu esquina sugiere {0}: {1}
 EN: Your corner suggests {0}: {1}
 PT: Seu córner sugere {0}: {1}
 
-ES: AUTO x{0}
+ES: Avanzar
+EN: Advance
+PT: Avançar
+
+ES: Pausa
+EN: Pause
+PT: Pausa
+
+ES: x{0}
 EN: =
 PT: =
 
@@ -8813,10 +8821,6 @@ PT: DISTÂNCIA
 ES: Ver el resultado
 EN: See the result
 PT: Ver o resultado
-
-ES: Siguiente minuto
-EN: Next minute
-PT: Próximo minuto
 
 ES: Esquina: {0}
 EN: Corner: {0}
