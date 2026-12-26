@@ -71,7 +71,10 @@ LugarDelVideo _lugarDe2D(Deporte? d) => d == null ? LugarDelVideo.jaula : Estilo
 Estilo2D _estiloDe2D(Deporte? d) => d == null ? Estilo2D.kick : Estilo2D.de(d);
 
 class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMixin implements SaltaElTramo {
-  static const int _msPorFotograma = 32;
+  /// Como mucho 60 dibujos por segundo, también en pantallas de 120. Se mide
+  /// en tiempo de verdad: a otra velocidad sigue yendo igual de fino.
+  static const Duration _entreDibujos = Duration(milliseconds: 15);
+  Duration _ultimoDibujo = Duration.zero;
 
   /// Cuántos dibujos hay a la vez (el del combate y el del vídeo encima): las
   /// cabezas ya hechas se sueltan cuando se va el último.
@@ -368,6 +371,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     _tAntes = 0;
     _msVistos = 0;
     _ultimoTic = Duration.zero;
+    _ultimoDibujo = Duration.zero;
     _ms.value = 0;
     _reloj.start();
   }
@@ -398,7 +402,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     _msVistos += (pasado - _ultimoTic).inMicroseconds * deprisa / 1000;
     _ultimoTic = pasado;
     final int ms = min(c.guion.ms, _msVistos.round());
-    if (ms - _ms.value < _msPorFotograma && ms < c.guion.ms) return;
+    if (pasado - _ultimoDibujo < _entreDibujos && ms < c.guion.ms) return;
+    _ultimoDibujo = pasado;
     _ms.value = ms;
     _sonar(c.guion, ms / c.guion.ms);
     final int delGuion = (c.guion.tDe(ms / c.guion.ms) * c.guion.ms).round();
