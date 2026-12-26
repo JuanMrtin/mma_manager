@@ -235,7 +235,9 @@ class Vida {
         if (x.name == f.name) mal('pelea contra ti mismo', '');
         if (l != null && m.isProfessional && !o.superpelea && !o.granPrix) {
           if (o.peso == null && x.weightClass != f.weightClass) mal('rival de otro peso', '${x.name} ${x.weightClass} y tú ${f.weightClass}');
-          if (x.rank == 0 && f.rank > 5 && Manager.ligaTieneTitulo(l)) {
+          // La revancha que pides tú vale hasta el #10.
+          final bool revancha = f.rank <= 10 && f.history.any((h) => h.opponentName == x.name);
+          if (x.rank == 0 && f.rank > 5 && !revancha && Manager.ligaTieneTitulo(l)) {
               mal('por el cinturón sin estar arriba',
                   '#${f.rank} en ${l.acronym}, campeón apuntado ${m.leagueChampions['${l.acronym}_${f.weightClass}']?.fighterName}, él #${x.rank} ${x.leagueTag}, revancha ${m.revanchaPorElTitulo}, poco aviso ${o.pocoAviso}, ${o.etiqueta}, veces ${[for (final h in f.history) if (h.opponentName == x.name) h.result]}, ${m.socialNewsFeed.take(2).join(' | ')}');
             }

@@ -21962,7 +21962,7 @@ Manager({
         .firstOrNull;
     if (rival == null) return '$nombre ya no pelea en ${liga.name}.';
     // Que haya una cuenta pendiente no salta la cola hasta el cinturón.
-    if (rival.rank == 0 && currentFighter.rank > 5 && ligaTieneTitulo(liga)) {
+    if (rival.rank == 0 && currentFighter.rank > 10 && ligaTieneTitulo(liga)) {
       return '$nombre es el campeón. La revancha llegará cuando estés arriba.';
     }
 
