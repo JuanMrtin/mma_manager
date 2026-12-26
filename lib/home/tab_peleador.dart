@@ -47,12 +47,14 @@ extension _TabPeleador on _HomeScreenState {
               onTap: _abrirDeportes,
             ),
           ),
-        if (m.victoriasBoxeo + m.derrotasBoxeo + m.empatesBoxeo > 0)
+        // Los cruces desde la jaula. Quien vive de otro deporte tiene su récord
+        // en su historial, y «no cuenta en el de MMA» no le dice nada.
+        if (_miDeporte == null && m.victoriasBoxeo + m.derrotasBoxeo + m.empatesBoxeo > 0)
           Padding(
             padding: const EdgeInsets.only(top: AppSpace.sm),
             child: _notaEstado(Icons.sports_mma, 'Récord de boxeo: ${m.recordBoxeo}. No cuenta en el de MMA.'),
           ),
-        if (m.victoriasKick + m.derrotasKick + m.empatesKick > 0)
+        if (_miDeporte == null && m.victoriasKick + m.derrotasKick + m.empatesKick > 0)
           Padding(
             padding: const EdgeInsets.only(top: AppSpace.sm),
             child: _notaEstado(Icons.sports_martial_arts, 'Récord de kickboxing: ${m.recordKick}. No cuenta en el de MMA.'),
