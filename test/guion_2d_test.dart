@@ -1,0 +1,161 @@
+// Láminas de los movimientos en 2D: cada fila, un movimiento en doce momentos.
+// Solo con LAMINAS=1 (.github/workflows/laminas.yml); sin él no hace nada.
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/dibujo_2d/escena.dart';
+import 'package:mma_manager/disciplinas.dart' show Deporte;
+import 'package:mma_manager/fight_engine.dart' show FightState;
+
+final GlobalKey _marco = GlobalKey();
+const int _momentos = 12;
+const Size _cuadro = Size(330, 250);
+
+typedef _Caso = ({String nombre, Deporte? deporte, FightState empieza, List<Suceso> sucesos});
+
+_Caso _c(String nombre, List<(int, Accion)> que,
+    {Deporte? d, FightState empieza = FightState.standing, FightState? acaba, int? variante, bool acierta = true, Zona zona = Zona.cabeza}) {
+  int ms = 0;
+  final List<Suceso> l = [];
+  for (final (q, a) in que) {
+    l.add(Suceso(ms, q, a, posicion: acaba ?? empieza, variante: variante, acierta: acierta, zona: zona));
+    ms += a.ms + 40;
+  }
+  return (nombre: nombre, deporte: d, empieza: empieza, sucesos: l);
+}
+
+final Map<String, List<_Caso>> _laminas = {
+  'derribos_1': [
+    for (int v = 0; v <= 6; v++) _c('derribo $v', [(0, Accion.derribo)], variante: v, acaba: FightState.groundGuard),
+  ],
+  'derribos_2': [
+    for (final v in [7, 8, 10, 11, 12, 13]) _c('derribo $v', [(0, Accion.derribo)], d: Deporte.judo, variante: v, acaba: FightState.groundSideControl),
+    _c('al suelo', [(0, Accion.alSuelo)], acaba: FightState.groundGuard),
+  ],
+  'parados_y_suelo': [
+    for (int k = 0; k < 1; k++) _c('derribo parado x3', [(0, Accion.derriboParado), (0, Accion.derriboParado), (0, Accion.derriboParado)]),
+    _c('pase', [(0, Accion.pase)], empieza: FightState.groundGuard, acaba: FightState.groundSideControl),
+    _c('pase a montada', [(0, Accion.pase)], empieza: FightState.groundSideControl, acaba: FightState.groundMount),
+    _c('raspado', [(1, Accion.raspado)], empieza: FightState.groundGuard),
+    _c('inversion', [(1, Accion.raspado)], empieza: FightState.groundBack, variante: 1, acaba: FightState.groundBack),
+    _c('escapada', [(1, Accion.raspado)], empieza: FightState.groundBack, variante: 2),
+    _c('tiron a guardia', [(1, Accion.raspado)], d: Deporte.jiujitsu, variante: 3),
+    _c('levantarse x2', [(0, Accion.levantarse), (0, Accion.alSuelo), (0, Accion.levantarse)], empieza: FightState.groundGuard),
+  ],
+  'golpes_en_el_suelo': [
+    for (final (n, p) in [
+      ('guardia', FightState.groundGuard),
+      ('lateral', FightState.groundSideControl),
+      ('montada', FightState.groundMount),
+      ('espalda', FightState.groundBack),
+    ]) ...[
+      _c('$n arriba', [(0, Accion.golpeEnElSuelo), (0, Accion.golpeEnElSuelo), (0, Accion.golpeEnElSuelo)], empieza: p),
+      _c('$n abajo', [(1, Accion.golpeEnElSuelo), (0, Accion.golpeEnElSuelo)], empieza: p),
+    ],
+  ],
+  'llaves': [
+    for (final v in [0, 1, 2, 3, 4, 6, 7, 9])
+      _c('llave $v', [(0, Accion.intentoDeSumision)], empieza: FightState.groundGuard, variante: v),
+  ],
+  'de_pie': [
+    _c('jab directo gancho', [(0, Accion.jab), (0, Accion.directo), (0, Accion.gancho)]),
+    _c('intercambio', [(0, Accion.jab), (1, Accion.directo), (0, Accion.gancho), (1, Accion.uppercut)]),
+    _c('patadas', [(0, Accion.patadaBaja), (1, Accion.patadaCuerpo), (0, Accion.patadaAlta)], zona: Zona.cuerpo),
+    _c('clinch y rodillas', [(0, Accion.clinch), (0, Accion.rodilla), (1, Accion.codo), (0, Accion.separacion)], acaba: FightState.clinch),
+    _c('caida', [(0, Accion.caida)]),
+  ],
+};
+
+Future<void> _fuente() async {
+  final l = FontLoader('Roboto')
+    ..addFont(Future.value(ByteData.sublistView(File('assets/fonts/Roboto-Bold.ttf').readAsBytesSync())));
+  await l.load();
+}
+
+void main() {
+  final bool hacer = Platform.environment['LAMINAS'] == '1';
+
+  testWidgets('las láminas', skip: !hacer, (tester) async {
+    await tester.runAsync(_fuente);
+    tester.view
+      ..physicalSize = _cuadro * 2
+      ..devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    final String solo = Platform.environment['SOLO'] ?? '';
+    for (final MapEntry(key: lamina, value: casos) in _laminas.entries) {
+      if (solo.isNotEmpty && !solo.split(',').contains(lamina)) continue;
+      final List<List<ui.Image>> filas = [];
+      for (final caso in casos) {
+        int total = 750;
+        for (final s in caso.sucesos) {
+          total = total > s.fin + 750 ? total : s.fin + 750;
+        }
+        final List<Suceso> l = [
+          for (final s in caso.sucesos)
+            Suceso(s.ms + 250, s.quien, s.accion, zona: s.zona, acierta: s.acierta, posicion: s.posicion, variante: s.variante),
+        ];
+        await tester.pumpWidget(MaterialApp(
+          debugShowCheckedModeBanner: false,
+          home: RepaintBoundary(
+            key: _marco,
+            child: Combate2D(
+              key: ValueKey('$lamina ${caso.nombre}'),
+              deporte: caso.deporte,
+              tramo: Tramo(1, l, posicion: caso.empieza),
+              yo: 'Juan Prueba',
+              rival: 'Otro Rival',
+              alVer: (_) {},
+            ),
+          ),
+        ));
+        for (int i = 0; i < 4; i++) {
+          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+          await tester.pump();
+        }
+        final List<ui.Image> fila = [];
+        for (int i = 0; i < _momentos; i++) {
+          await tester.pump(Duration(milliseconds: (total - 500) ~/ _momentos));
+          expect(tester.takeException(), isNull, reason: '${caso.nombre} $i');
+          await tester.runAsync(() async {
+            final ro = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+            fila.add(await ro.toImage(pixelRatio: 1));
+          });
+        }
+        filas.add(fila);
+      }
+      await tester.runAsync(() async {
+        final ui.PictureRecorder rec = ui.PictureRecorder();
+        final Canvas c = Canvas(rec);
+        // Recorte: la franja en la que se pelea.
+        const Rect franja = Rect.fromLTWH(45, 55, 240, 170);
+        for (int f = 0; f < filas.length; f++) {
+          for (int i = 0; i < filas[f].length; i++) {
+            c.drawImageRect(filas[f][i], franja, Rect.fromLTWH(i * 240.0, f * 170.0, 240, 170), Paint());
+          }
+          final TextPainter t = TextPainter(
+            text: TextSpan(
+                text: casos[f].nombre,
+                style: const TextStyle(fontFamily: 'Roboto', fontSize: 15, color: Colors.white, backgroundColor: Colors.black)),
+            textDirection: TextDirection.ltr,
+          )..layout();
+          t.paint(c, Offset(4, f * 170.0 + 3));
+          c.drawRect(Rect.fromLTWH(0, f * 170.0 - 1, 240.0 * _momentos, 2), Paint()..color = Colors.white);
+        }
+        final ui.Image hoja = await rec.endRecording().toImage(240 * _momentos, 170 * filas.length);
+        final data = await hoja.toByteData(format: ui.ImageByteFormat.png);
+        Directory('build/laminas').createSync(recursive: true);
+        File('build/laminas/$lamina.png').writeAsBytesSync(data!.buffer.asUint8List());
+        hoja.dispose();
+        for (final fila in filas) {
+          for (final im in fila) {
+            im.dispose();
+          }
+        }
+      });
+    }
+  }, timeout: const Timeout(Duration(minutes: 30)));
+}

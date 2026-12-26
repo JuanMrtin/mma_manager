@@ -1,0 +1,35 @@
+# Láminas de los movimientos en 2D, para revisarlos: en la rama deportes-2d-laminas.
+name: Laminas 2D
+
+on:
+  push:
+    branches: [deportes-2d]
+    paths: ['lib/dibujo_2d/**', 'test/guion_2d_test.dart']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: laminas
+  cancel-in-progress: true
+
+jobs:
+  laminas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test --reporter expanded test/guion_2d_test.dart
+        env:
+          LAMINAS: '1'
+      - name: Guardar las láminas
+        run: |
+          mkdir /tmp/l && cp build/laminas/*.png /tmp/l/
+          cd /tmp/l && git init -q && git add .
+          git -c user.name=CI -c user.email=ci@users.noreply.github.com commit -qm laminas
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:deportes-2d-laminas
