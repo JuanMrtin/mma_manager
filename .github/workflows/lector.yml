@@ -35,8 +35,9 @@ jobs:
         run: |
           mkdir -p build/leido
           G='${{ matrix.grupo }}'; N=${G%%,*}
-          for DESDE in nuevo jaula contrato; do
-            DEPORTE=$G ANOS=5 CARRERAS=1 DESDE=$DESDE SALIDA=build/leido/$N-$DESDE.txt flutter test tool/sim/lector_test.dart || true
+          # Dos carreras largas de cada uno: con otra semilla salen otras cosas.
+          for DESDE in nuevo jaula; do
+            DEPORTE=$G ANOS=7 CARRERAS=2 DESDE=$DESDE SALIDA=build/leido/$N-$DESDE.txt flutter test tool/sim/lector_test.dart || true
           done
           DEPORTE=$G SALIDA=build/leido/$N-pantallas.txt flutter test tool/sim/lector_pantallas_test.dart || true
       - uses: actions/upload-artifact@v4
