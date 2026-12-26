@@ -1,5 +1,6 @@
 // La pelea entera en 2D (Ajustes): lo que se dibuja de cada minuto en MMA y en
 // los deportes de ring, y las pantallas a 360. Con CAPTURAS=1 deja PNG.
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -10,11 +11,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/app_prefs.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/dibujo_2d/escena.dart';
-import 'package:mma_manager/disciplinas.dart' show Deporte;
+import 'package:mma_manager/carrera_deportes.dart';
+import 'package:mma_manager/deportes_de_la_partida.dart';
+import 'package:mma_manager/disciplinas.dart';
 import 'package:mma_manager/fight_engine.dart' show FightState;
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/main.dart' show FightScreen, SettingsScreen;
+import 'package:mma_manager/manager.dart';
+import 'package:mma_manager/save_game.dart';
+import 'package:mma_manager/tatami_screen.dart';
 import 'package:mma_manager/theme/app_theme.dart';
+import 'package:mma_manager/tu_gente.dart';
+import 'package:mma_manager/widgets/retransmision.dart' show BotonDeAuto;
 import 'package:shared_preferences/shared_preferences.dart';
 
 final bool _capturas = Platform.environment['CAPTURAS'] != null;
@@ -66,6 +74,39 @@ Future<void> _foto(WidgetTester tester, String nombre) async {
       ..writeAsBytesSync(d!.buffer.asUint8List());
     img.dispose();
   });
+}
+
+/// Una carrera con [d] ya sabido y un combate firmado para hoy.
+Future<Manager> _carreraDe(Deporte d) async {
+  final bytes = File('test/partidas/v8/campeon.json.gz').readAsBytesSync();
+  SharedPreferences.setMockInitialValues((jsonDecode(utf8.decode(gzip.decode(bytes))) as Map).cast<String, Object>());
+  final Manager m = (await SaveGame.load())!
+    ..pendingEvent = null
+    ..currentOffer = null
+    ..scheduledFight = null
+    ..injuredWeeks = 0
+    ..money = 400000
+    ..fatigue = 10;
+  m.asegurarLosTuyos();
+  m.abrirLosDeportes();
+  m.fichaDe(d)
+    ..hecho = 55
+    ..cima = 55
+    ..desde = m.mesDeHoy - 30
+    ..dedicas = 1
+    ..maestro = 1;
+  for (final o in orgsDe(d)) {
+    m.losDeportes.sinPermiso = o.clave;
+    m.firmarPropuesta(m.queTeLlamen(o), aunqueSea: true);
+    if (m.scheduledFight != null) break;
+  }
+  expect(m.scheduledFight, isNotNull, reason: 'nadie firma en ${d.name}');
+  expect(m.esDiaDeTorneo, isTrue, reason: d.name);
+  m.scheduledFight!
+    ..targetWeek = m.week
+    ..targetMonth = m.month
+    ..targetYear = m.year;
+  return m;
 }
 
 Fighter _f(String n, int nivel) => Fighter(
@@ -214,6 +255,56 @@ void main() {
       expect(find.text('VER EL RESULTADO'), findsWidgets);
       await tester.pump(const Duration(seconds: 3));
       await _foto(tester, '${nombre}_final');
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 6));
+    });
+  }
+
+  // Los veintidós, dentro del juego: cada uno en su pantalla de verdad, con la
+  // pelea dibujada y de la primera acción al resultado.
+  for (final Deporte d in Deporte.values) {
+    testWidgets('dentro del juego, ${d.name} se ve en 2D', (tester) async {
+      sembrarAzar(4);
+      if (disciplina(d).formato == Formato.velada) {
+        final ReglasDeRing r = disciplina(d).ring!;
+        await _pon(
+            tester,
+            FightScreen(
+              playerFighter: _f('Juan Tester', 72),
+              opponentFighter: _f('Rival Tester', 72),
+              boxeo: true,
+              kick: d == Deporte.kickboxing,
+              deporte: d,
+              asaltos: r.asaltos,
+              minutosPorAsalto: r.minutos,
+              guantes: r.guantes,
+              momentosEnVideo: true,
+            ));
+        await tester.tap(find.text('QUE SUENE LA CAMPANA'));
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.byType(Combate2D), findsOneWidget);
+        await tester.tap(find.text('SIGUIENTE MINUTO'));
+        for (int k = 0; k < 16; k++) {
+          await tester.pump(const Duration(milliseconds: 250));
+          expect(tester.takeException(), isNull, reason: d.name);
+          if (k == 6) await _foto(tester, 'juego_${d.name}_a');
+          if (k == 14) await _foto(tester, 'juego_${d.name}_b');
+        }
+      } else {
+        final Manager m = (await tester.runAsync(() => _carreraDe(d)))!;
+        await _pon(tester, TatamiScreen(manager: m, momentosEnVideo: true, alCerrar: (_) async {}));
+        await tester.tap(find.byKey(const Key('salirAlTapiz')));
+        await tester.pump(const Duration(milliseconds: 600));
+        expect(find.byType(Combate2D), findsOneWidget);
+        await tester.tap(find.byType(BotonDeAuto).first);
+        for (int k = 0; k < 40; k++) {
+          await tester.pump(const Duration(milliseconds: 250));
+          expect(tester.takeException(), isNull, reason: d.name);
+          if (k == 16) await _foto(tester, 'juego_${d.name}_a');
+          if (k == 38) await _foto(tester, 'juego_${d.name}_b');
+        }
+      }
+      expect(find.byType(Combate2D), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 6));
     });
