@@ -224,6 +224,18 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       final Lance x = widget.lances[i];
       final int q = x.lado < 0 ? 1 : 0;
       final Random azar = Random(Object.hash(i, x.texto.length, widget.rival));
+      // Lo que acaba de puntuar se lee con ellos donde han quedado: hasta que
+      // su frase no deja sitio, nadie se levanta ni empieza otra cosa.
+      final TipoDeLance? antesDe = i > 0 ? widget.lances[i - 1].tipo : null;
+      if ((antesDe == TipoDeLance.marca || antesDe == TipoDeLance.falta) &&
+          x.tipo != TipoDeLance.marca &&
+          x.tipo != TipoDeLance.final_) {
+        for (final p in l.reversed) {
+          if (p.lance != i - 1) continue;
+          ms = max(ms, (p.ms + p.dura * p.accion.momento).ceil() + _kMsDeLectura);
+          break;
+        }
+      }
       if (x.tecnica.isNotEmpty) {
         final d = dibujoDe(x.tecnica);
         final bool fin = x.tipo == TipoDeLance.final_;

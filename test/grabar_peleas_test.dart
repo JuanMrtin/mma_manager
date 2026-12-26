@@ -6,7 +6,7 @@
 // entrar, derribo con forcejeo, defensa del derribo y clinch con agarres. Luego:
 // la cámara más cerca, la luz detrás y el rótulo de lo que se ve, sin adelantarse
 // ni quedarse atrás. Ahora, con las marcas del castigo,
-// el cansancio, las estelas y los flashes.
+// el cansancio, las estelas y los flashes. Y con la pausa tras cada punto.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -33,7 +33,7 @@ final bool _grabar = Platform.environment['GRABAR'] == '1';
 final GlobalKey _marco = GlobalKey();
 
 /// Fotogramas por segundo del vídeo.
-const int _fps = 12;
+int _fps = 12;
 
 Future<void> _fuentes() async {
   for (final (familia, archivos) in [
@@ -168,6 +168,26 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 3));
   }, skip: !_grabar, timeout: const Timeout(Duration(minutes: 40)));
+
+  // Un trozo a treinta por segundo: los vídeos enteros van a doce y no enseñan
+  // lo seguido que se mueve.
+  testWidgets('graba un trozo de MMA a 30 por segundo', (tester) async {
+    _fps = 30;
+    addTearDown(() => _fps = 12);
+    sembrarAzar(1);
+    final _Camara camara = _Camara(tester, 'build/grabacion/fluida');
+    final Fighter tu = _f('Juan Martín', 74, poder: 62), rival = _f('Rubén Ortega', 73, poder: 62);
+    await _pon(tester, FightScreen(playerFighter: tu, opponentFighter: rival,
+        momentosEnVideo: true, recinto: Recinto.de('UFA', 100, 'UFA')));
+    await camara.asentar();
+    await tester.tap(find.text('QUE SUENE LA CAMPANA'));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const Key('avanzar')));
+    await camara.rueda(_fps * 20);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 3));
+  }, skip: !_grabar, timeout: const Timeout(Duration(minutes: 20)));
 
   testWidgets('graba una superpelea de jiu-jitsu entera', (tester) async {
     late _Camara camara;

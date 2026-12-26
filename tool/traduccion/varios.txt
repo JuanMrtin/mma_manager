@@ -10945,6 +10945,18 @@ ES: {0} derriba a {1}.
 EN: {0} takes {1} down.
 PT: {0} derruba {1}.
 
+ES: {0} no puede seguir: el árbitro lo para.
+EN: {0} can't go on: the referee stops it.
+PT: {0} não pode continuar: o árbitro para a luta.
+
+ES: {0} no puede seguir: el médico lo para por los cortes.
+EN: {0} can't go on: the doctor stops it on cuts.
+PT: {0} não pode continuar: o médico para a luta pelos cortes.
+
+ES: La esquina de {0} tira la toalla.
+EN: {0}'s corner throws in the towel.
+PT: O córner de {0} joga a toalha.
+
 ES: {0} entra al derribo.
 EN: {0} shoots for the takedown.
 PT: {0} entra para a queda.

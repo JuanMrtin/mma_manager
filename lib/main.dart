@@ -3875,7 +3875,7 @@ class _FightScreenState extends State<FightScreen>
       Accion.alSuelo => 'La pelea se va al suelo.',
       Accion.clinch => '$x se agarra en el clinch.',
       Accion.separacion => 'Se separan y vuelven a la distancia.',
-      Accion.amonestacion => 'El árbitro interviene.',
+      Accion.amonestacion => _porQueLoParan(s, x) ?? 'El árbitro interviene.',
       _ => null,
     };
     if (gordo != null) {
@@ -3893,6 +3893,20 @@ class _FightScreenState extends State<FightScreen>
       _ => null,
     };
     if (golpe != null) _seVe.value = golpe;
+  }
+
+  /// Si es la parada que acaba la pelea, se dice por qué: sin golpe final, la
+  /// imagen sola no lo cuenta. [x] es quien no puede seguir.
+  String? _porQueLoParan(Suceso s, String x) {
+    if (!engine.isFinished || _tramo.sucesos.lastWhere((p) => p.accion == Accion.amonestacion, orElse: () => s) != s) {
+      return null;
+    }
+    return switch (engine.winMethod) {
+      'TKO (Lesión)' => '$x no puede seguir: el árbitro lo para.',
+      'TKO (Cortes)' => '$x no puede seguir: el médico lo para por los cortes.',
+      'TKO (Toalla)' => 'La esquina de $x tira la toalla.',
+      _ => null,
+    };
   }
 
   /// Cómo ha quedado el derribo, el pase o el raspado, cuando se ve.

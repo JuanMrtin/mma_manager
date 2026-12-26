@@ -32,6 +32,9 @@ jobs:
             ls build/grabacion/$p/*.png >/dev/null 2>&1 || continue
             ffmpeg -loglevel error -y -framerate 12 -i build/grabacion/$p/%05d.png -vf scale=540:-2 -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart /tmp/v/pelea_$p.mp4
           done
+          if ls build/grabacion/fluida/*.png >/dev/null 2>&1; then
+            ffmpeg -loglevel error -y -framerate 30 -i build/grabacion/fluida/%05d.png -vf scale=540:-2 -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart /tmp/v/trozo_fluido.mp4
+          fi
           cd /tmp/v && ls -l && git init -q && git add .
           git -c user.name=CI -c user.email=ci@users.noreply.github.com commit -qm videos
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:deportes-2d-videos
