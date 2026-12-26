@@ -5271,18 +5271,11 @@ class _Escena extends CustomPainter {
 
   /// El rastro de un puño o un pie rápido: una cinta que se afila hacia atrás.
   void _arco(Canvas c, List<Offset> p, Color color, double alfa) {
-    final Color claro = Color.lerp(color, Colors.white, 0.6)!;
-    for (int k = 0; k < p.length - 1; k++) {
-      final double v = 1 - k / (p.length - 1);
-      c.drawLine(
-        p[k],
-        p[k + 1],
-        Paint()
-          ..color = claro.withValues(alpha: 0.6 * alfa * v)
-          ..strokeWidth = 0.01 + 0.055 * v
-          ..strokeCap = StrokeCap.round,
-      );
-    }
+    // Fina y que se afila hacia atrás: con grosor parecía una mancha.
+    final Color claro = Color.lerp(color, Colors.white, 0.85)!;
+    // Una sola curva suave por los tres puntos, afilada en las puntas.
+    _Malla.lente(p.first, p[1] * 2 - (p.first + p.last) / 2, p.last, 0.024, claro.withValues(alpha: 0.5 * alfa), f: 0.01);
+    _Malla.volcar(c);
   }
 
   /// La llave apretando: un brillo rojo que late en lo que sufre, un aro que
