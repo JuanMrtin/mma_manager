@@ -315,8 +315,11 @@ extension _Gestos on _Montador {
 
     /// Una clave en el marco del que actúa: él a la izquierda, mirando a la
     /// derecha; [a] es él y [b] el otro.
-    void k(double f, _Postura a, _Postura b, {Curve curva = Curves.easeInOut}) =>
-        clave(ini + d * f, _lados(q, _mover(a, x), _mover(b, x)), curva: curva);
+    /// [delante]: el otro se pinta por delante (la pierna que le tienen cogida
+    /// se ve entera, con las manos por encima).
+    void k(double f, _Postura a, _Postura b, {Curve curva = Curves.easeInOut, bool delante = false}) =>
+        clave(ini + d * f, _lados(q, _mover(a, x), _mover(b, x)),
+            curva: curva, capas: delante ? (q == 0 ? _Capas.receptorDelante : _Capas.normal) : null);
     void pega(double f, _Parte parte, double fuerza, [int? quien]) {
       golpe(ini + d * f, parte, fuerza, quien ?? q);
       if (parte == _Parte.manoT || parte == _Parte.codoT) suelta = q;
@@ -414,9 +417,9 @@ extension _Gestos on _Montador {
         pega(0.12, _Parte.manoT, 0.9);
         k(0.22, guardia(-0.30), _tambaleoP.en(0.38, -1));
         // El árbitro se mete en medio y le cuenta de pie.
-        arbitroEn(_paraP, 0.04, 1);
+        arbitroEn(_paraP, -0.12, 1);
         k(0.34, guardia(-0.56), _tambaleoP.con(cabeza: 14).en(0.40, -1));
-        cuenta(0.42, 0.84, guardia(-0.72), _guardia(0.38, -1).con(hD: 70, cD: 170, hT: 60, cT: 172), px: 0.04, mira: 1);
+        cuenta(0.42, 0.84, guardia(-0.72), _guardia(0.38, -1).con(hD: 70, cD: 170, hT: 60, cT: 172), px: -0.12, mira: 1);
         k(0.93, guardia(-0.50), rival(0.34, 1));
         ruido(0.14, Sfx.crowd, vibra: true);
 
@@ -505,10 +508,10 @@ extension _Gestos on _Montador {
         pega(0.68, _Parte.manoT, 0.75);
         k(0.93, ya, otro);
       case Gesto.ganchoBajoElCodo:
-        k(0.30, _agacheP.con(y: 0.36, tronco: 34).en(-0.14), _guardia(0.28, -1).con(hD: 66, cD: 160));
-        k(0.56, _higadoP.en(-0.07), _dobladoP.con(tronco: 40, hD: 40, cD: 150).en(0.30, -1), curva: Curves.easeIn);
+        k(0.30, _agacheP.con(y: 0.36, tronco: 34).en(-0.22), _guardia(0.30, -1).con(hD: 66, cD: 160));
+        k(0.56, _higadoP.en(-0.13), _dobladoP.con(tronco: 40, hD: 40, cD: 150).en(0.32, -1), curva: Curves.easeIn);
         pega(0.56, _Parte.manoT, 0.8);
-        k(0.76, _higadoP.en(-0.08), _dolorP.en(0.32, -1));
+        k(0.76, _higadoP.en(-0.14), _dolorP.en(0.34, -1));
         k(0.93, ya, otro);
       case Gesto.punoGiratorio:
         // Da la espalda y sale el puño con la vuelta entera.
@@ -563,8 +566,9 @@ extension _Gestos on _Montador {
       case Gesto.patadaHacha:
         k(0.20, _cargaP.en(-0.18), rival(0.30));
         // Arriba del todo, por encima de la cabeza, y cae el talón.
-        k(0.46, _hachaP.en(-0.15), rival(0.30).con(cabeza: 0), curva: Curves.easeOut);
-        k(0.64, _hachaP.con(mT: 100, rT: 92, tronco: -10).en(-0.09), _tocadoP.con(tronco: 10, cabeza: 42).en(0.33, -1), curva: Curves.easeIn);
+        k(0.38, _hachaP.con(mT: 170, rT: 170).en(-0.14), rival(0.30), curva: Curves.easeOut);
+        k(0.52, _hachaP.con(mT: 172, rT: 172).en(-0.11), rival(0.30), curva: Curves.easeOut);
+        k(0.64, _hachaP.con(mT: 126, rT: 118, tronco: -16).en(-0.09), _tocadoP.con(tronco: 10, cabeza: 42).en(0.33, -1), curva: Curves.easeIn);
         pega(0.64, _Parte.pieT, 0.85);
         k(0.80, _patadaBajaP.con(mT: 40, rT: 30).en(-0.12), _tambaleoP.en(0.36, -1));
         k(0.94, ya, otro);
@@ -654,11 +658,11 @@ extension _Gestos on _Montador {
 
       // ── La patada atrapada ──
       case Gesto.atrapaYBarre:
-        k(0.20, _empujaP.con(hD: 62, cD: 96, hT: 50, cT: 108).en(-0.14), _patadaP.en(0.18, -1), curva: Curves.easeIn);
+        k(0.20, _empujaP.con(hD: 62, cD: 96, hT: 50, cT: 108).en(-0.14), _patadaP.en(0.18, -1), curva: Curves.easeIn, delante: true);
         coge(0.20, 0.62, const [_Agarre(_Parte.manoD, _Blanco.muslo), _Agarre(_Parte.manoT, _Blanco.muslo, encima: false)]);
-        k(0.40, _empujaP.con(hD: 62, cD: 96, hT: 50, cT: 108, tronco: 4).en(-0.14), _patadaP.con(tronco: -14, hD: 110, cD: 120).en(0.18, -1));
+        k(0.40, _empujaP.con(hD: 62, cD: 96, hT: 50, cT: 108, tronco: 4).en(-0.14), _patadaP.con(tronco: -14, hD: 110, cD: 120).en(0.18, -1), delante: true);
         k(0.54, _patadaBajaP.con(y: 0.45, mT: 52, rT: 58, hD: 70, cD: 96, hT: 56, cT: 108).en(-0.10),
-            _patadaP.con(tronco: -30, mD: 30, rD: 40).en(0.22, -1), curva: Curves.easeIn);
+            _patadaP.con(tronco: -30, mD: 30, rD: 40).en(0.22, -1), curva: Curves.easeIn, delante: true);
         k(0.66, _perfilP.en(-0.14), _cayendoP.con(y: 0.30, mT: 90, rT: 70).en(0.34, -1), curva: Curves.easeIn);
         k(0.76, _perfilP.en(-0.18), _lonaP.en(0.40, -1), curva: Curves.easeIn);
         cae(0.76, 0.8);
@@ -666,29 +670,29 @@ extension _Gestos on _Montador {
         ruido(0.2, Sfx.whoosh);
         ruido(0.76, Sfx.crowd);
       case Gesto.andaConElPie:
-        k(0.14, _empujaP.con(hD: 80, cD: 110).en(-0.14), _patadaAltaP.con(mT: 100, rT: 96).en(0.20, -1), curva: Curves.easeIn);
+        k(0.14, _empujaP.con(hD: 80, cD: 110).en(-0.14), _patadaAltaP.con(mT: 100, rT: 96).en(0.20, -1), curva: Curves.easeIn, delante: true);
         // La pierna al hombro y camina: el otro, a la pata coja.
         coge(0.16, 0.66, const [_Agarre(_Parte.manoD, _Blanco.muslo), _Agarre(_Parte.manoT, _Blanco.muslo, encima: false)]);
         k(0.30, _levantarP.con(tronco: 8, hD: 100, cD: 150, hT: 92, cT: 140).en(-0.12),
-            _patadaAltaP.con(mT: 124, rT: 118, tronco: -16, y: 0.47).en(0.24, -1));
+            _patadaAltaP.con(mT: 124, rT: 118, tronco: -16, y: 0.47).en(0.24, -1), delante: true);
         k(0.42, _levantarP.con(mD: 40, rD: 6, mT: -20, rT: -24).en(0.02),
-            _patadaAltaP.con(mT: 124, rT: 118, tronco: -20, y: 0.52).en(0.38, -1));
+            _patadaAltaP.con(mT: 124, rT: 118, tronco: -20, y: 0.52).en(0.38, -1), delante: true);
         k(0.54, _levantarP.con(mD: -14, rD: -20, mT: 36, rT: 4).en(0.16),
-            _patadaAltaP.con(mT: 124, rT: 118, tronco: -22, y: 0.47).en(0.52, -1));
+            _patadaAltaP.con(mT: 124, rT: 118, tronco: -22, y: 0.47).en(0.52, -1), delante: true);
         k(0.66, _levantarP.con(mD: 40, rD: 6, mT: -20, rT: -24).en(0.28),
-            _patadaAltaP.con(mT: 126, rT: 120, tronco: -28, y: 0.52).en(0.64, -1));
+            _patadaAltaP.con(mT: 126, rT: 120, tronco: -28, y: 0.52).en(0.64, -1), delante: true);
         k(0.78, _levantarP.con(tronco: 26).en(0.34), _cayendoP.con(y: 0.34, mT: 110, rT: 90).en(0.80, -1), curva: Curves.easeIn);
         k(0.86, _perfilP.en(0.28), _lonaP.en(0.86, -1), curva: Curves.easeIn);
         cae(0.86, 0.9);
         k(0.95, _perfilP.en(0.10), _sentadoP.en(0.80, -1));
         ruido(0.86, Sfx.crowd, vibra: true);
       case Gesto.levantaLaPierna:
-        k(0.18, _empujaP.con(hD: 50, cD: 90, hT: 40, cT: 100, y: 0.42).en(-0.14), _patadaP.en(0.18, -1), curva: Curves.easeIn);
+        k(0.18, _empujaP.con(hD: 50, cD: 90, hT: 40, cT: 100, y: 0.42).en(-0.14), _patadaP.en(0.18, -1), curva: Curves.easeIn, delante: true);
         coge(0.18, 0.62, const [_Agarre(_Parte.manoD, _Blanco.muslo), _Agarre(_Parte.manoT, _Blanco.muslo, encima: false)]);
         k(0.40, _levantarP.con(tronco: -6, hD: 112, cD: 160, hT: 100, cT: 150).en(-0.10),
-            _patadaAltaP.con(mT: 140, rT: 134, tronco: -40).en(0.22, -1));
+            _patadaAltaP.con(mT: 140, rT: 134, tronco: -40).en(0.22, -1), delante: true);
         k(0.56, _levantarP.con(tronco: -14, hD: 140, cD: 170, hT: 130, cT: 160).en(-0.06),
-            _cayendoP.con(y: 0.50, tronco: -70, mT: 130, rT: 110).en(0.30, -1));
+            _cayendoP.con(y: 0.50, tronco: -70, mT: 130, rT: 110).en(0.30, -1), delante: true);
         k(0.66, _perfilP.en(-0.10), _lonaP.en(0.40, -1), curva: Curves.easeIn);
         cae(0.66, 0.9);
         k(0.93, _perfilP.en(-0.30), _sentadoP.en(0.40, -1));
@@ -699,10 +703,10 @@ extension _Gestos on _Montador {
         abrazando = true;
         sitio = _Sitio.clinch;
         coge(0.16, 0.90, const [_Agarre(_Parte.manoD, _Blanco.nuca), _Agarre(_Parte.manoT, _Blanco.nuca, encima: false)]);
-        k(0.18, _clinchP.en(-0.14), _clinchP.en(0.16, -1), curva: Curves.easeIn);
-        final _Postura baja = _clinchP.con(y: 0.42, tronco: 50, cabeza: 34).en(0.17, -1);
-        final _Postura rod = _rodillazoP.con(tronco: -6, mT: 108).en(-0.12);
-        final _Postura golpeado = _dobladoP.con(tronco: 74, y: 0.45).en(0.17, -1);
+        k(0.18, _clinchP.en(-0.17), _clinchP.en(0.19, -1), curva: Curves.easeIn);
+        final _Postura baja = _clinchP.con(y: 0.42, tronco: 50, cabeza: 34).en(0.23, -1);
+        final _Postura rod = _rodillazoP.con(tronco: -6, mT: 108).en(-0.15);
+        final _Postura golpeado = _dobladoP.con(tronco: 68, y: 0.45).en(0.23, -1);
         if (g == Gesto.rodillaTirando) {
           k(0.40, _clinchP.con(tronco: 2, hD: 60, cD: 150, hT: 50, cT: 150).en(-0.14), baja);
           k(0.58, rod, golpeado, curva: Curves.easeIn);
@@ -931,14 +935,14 @@ extension _Gestos on _Montador {
         ruido(0.64, Sfx.crowd);
         encima(0.84, fuerza: 0.3);
       case Gesto.saltandoHastaSacarlo:
-        k(0.14, _shootP.con(y: 0.34, tronco: 44, hD: 100, cD: 90).en(-0.06), _guardia(0.24, -1), curva: Curves.easeIn);
+        k(0.14, _shootP.con(y: 0.34, tronco: 44, hD: 100, cD: 90).en(-0.06), _guardia(0.24, -1), curva: Curves.easeIn, delante: true);
         coge(0.14, 0.78, const [_Agarre(_Parte.manoD, _Blanco.muslo), _Agarre(_Parte.manoT, _Blanco.muslo, encima: false)]);
         final _Postura coge0 = _clinchP.con(y: 0.42, tronco: 20, hD: 72, cD: 84, hT: 62, cT: 74);
         final _Postura cojo = _guardia(0, -1).con(mD: 84, rD: 46, tronco: -12, hD: 100, cD: 130);
-        k(0.30, coge0.en(-0.02), cojo.en(0.30, -1));
-        k(0.44, coge0.con(mD: 40, rD: 0, mT: -30, rT: -30).en(0.16), cojo.con(y: 0.54).en(0.48, -1));
-        k(0.58, coge0.en(0.34), cojo.con(y: 0.47).en(0.66, -1));
-        k(0.70, coge0.con(mD: 40, rD: 0, mT: -30, rT: -30).en(0.50), cojo.con(y: 0.54).en(0.82, -1));
+        k(0.30, coge0.en(-0.02), cojo.en(0.30, -1), delante: true);
+        k(0.44, coge0.con(mD: 40, rD: 0, mT: -30, rT: -30).en(0.16), cojo.con(y: 0.54).en(0.48, -1), delante: true);
+        k(0.58, coge0.en(0.34), cojo.con(y: 0.47).en(0.66, -1), delante: true);
+        k(0.70, coge0.con(mD: 40, rD: 0, mT: -30, rT: -30).en(0.50), cojo.con(y: 0.54).en(0.82, -1), delante: true);
         k(0.84, _empujaP.en(0.58), _cayendoP.en(1.00, -1), curva: Curves.easeIn);
         k(0.94, _perfilP.en(0.50), _sentadoP.en(1.06, -1));
         cae(0.92, 0.5);
@@ -1139,12 +1143,12 @@ extension _Gestos on _Montador {
       case Gesto.toreo:
         // De pie, le coge los pantalones, le tira las piernas a un lado y rodea.
         final _Postura tumbado0 = _lonaP.con(mD: 130, rD: 60, mT: 116, rT: 50, hD: 110, cD: 90, hT: 100, cT: 90);
-        k(0.18, _agacheP.con(y: 0.38, tronco: 46, hD: 64, cD: 40, hT: 56, cT: 36).en(-0.02), tumbado0.en(0.34, -1));
+        k(0.18, _agacheP.con(y: 0.38, tronco: 46, hD: 64, cD: 40, hT: 56, cT: 36).en(-0.02), tumbado0.en(0.34, -1), delante: true);
         coge(0.20, 0.56, const [_Agarre(_Parte.manoD, _Blanco.muslo), _Agarre(_Parte.manoT, _Blanco.muslo, encima: false)]);
         k(0.36, _agacheP.con(y: 0.40, tronco: 30, hD: 100, cD: 90, hT: 90, cT: 90).en(-0.10), tumbado0.con(mD: 170, rD: 120, mT: 156, rT: 110).en(0.34, -1),
-            curva: Curves.easeIn);
+            curva: Curves.easeIn, delante: true);
         k(0.52, _agacheP.con(y: 0.38, tronco: 40, hD: 20, cD: 30, hT: 10, cT: 20).en(0.04), tumbado0.con(mD: 70, rD: 20, mT: 56, rT: 10).en(0.34, -1),
-            curva: Curves.easeIn);
+            curva: Curves.easeIn, delante: true);
         ruido(0.44, Sfx.whoosh);
         k(0.66, _caeEncimaP.en(0.28), _lateralAbajoP.en(0.28, -1), curva: Curves.easeIn);
         cae(0.66, 0.5);
@@ -1226,11 +1230,11 @@ extension _Gestos on _Montador {
         final _Postura aplasta = _pechoAPechoP.con(tronco: 84, y: 0.16, mD: -30, mT: -50).en(0.24);
         final _Postura pegado = _abajo2P.en(0.30, -1);
         // Arquea la espalda una y otra vez, y el de arriba cabalga sin despegarse.
-        final _Postura arqueado = _abajoP.con(y: 0.19, tronco: -112, cabeza: 34, mD: 116, rD: 10, mT: 100, rT: 0).en(0.30, -1);
+        final _Postura arqueado = _abajoP.con(y: 0.26, tronco: -120, cabeza: 34, mD: 116, rD: 10, mT: 100, rT: 0).en(0.30, -1);
         k(0.12, aplasta, pegado);
         for (int i = 0; i < 3; i++) {
           final double f = 0.26 + 0.24 * i;
-          k(f, aplasta.con(y: 0.26, tronco: 76, mD: -14, mT: -34), arqueado, curva: Curves.easeIn);
+          k(f, aplasta.con(y: 0.33, tronco: 72, mD: -14, mT: -34), arqueado, curva: Curves.easeIn);
           ruido(f, Sfx.whoosh);
           k(f + 0.12, aplasta, pegado, curva: Curves.easeIn);
           cae(f + 0.12, 0.35);
