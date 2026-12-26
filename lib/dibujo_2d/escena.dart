@@ -2808,6 +2808,17 @@ class _Escena extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size s) {
+    final Stopwatch crono = Stopwatch()..start();
+    final int cabezas = _hechas;
+    _pintarDeVerdad(canvas, s);
+    // ignore: avoid_print
+    if (crono.elapsedMicroseconds > 9000) print('LENTO pintar ${crono.elapsedMicroseconds / 1000} ms, cabezas ${_hechas - cabezas} (${_msCabezas / 1000} ms)');
+    _msCabezas = 0;
+  }
+
+  static int _hechas = 0, _msCabezas = 0;
+
+  void _pintarDeVerdad(Canvas canvas, Size s) {
     _ultimaEscena = s;
     final double u = _unidad(s);
     // En una tableta, algo menos que lo justo: son sesenta y no se nota.
@@ -4676,6 +4687,7 @@ class _Escena extends CustomPainter {
     final int lado = (2 * _radioDeCabeza * px).ceil();
     final ui.Image im = _cabezas.remove(clave) ??
         () {
+          final Stopwatch cr = Stopwatch()..start();
           final double g = k * _giroDeCabeza;
           final Offset arriba = Offset(sin(g), -cos(g)), centro = Offset(0, nivel * 0.12);
           final ui.PictureRecorder grabadora = ui.PictureRecorder();
@@ -4691,6 +4703,8 @@ class _Escena extends CustomPainter {
           final ui.Picture dibujo = grabadora.endRecording();
           final ui.Image hecha = dibujo.toImageSync(lado, lado);
           dibujo.dispose();
+          _Escena._hechas++;
+          _Escena._msCabezas += cr.elapsedMicroseconds;
           return hecha;
         }();
     _cabezas[clave] = im;

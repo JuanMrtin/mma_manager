@@ -541,6 +541,13 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   }
 
   void _tic(Duration pasado) {
+    final Stopwatch crono = Stopwatch()..start();
+    _ticDeVerdad(pasado);
+    // ignore: avoid_print
+    if (crono.elapsedMicroseconds > 6000) print('LENTO tic ${crono.elapsedMicroseconds / 1000} ms en ${_ms.value}');
+  }
+
+  void _ticDeVerdad(Duration pasado) {
     final _Coreografia c = _coreo!;
     final double deprisa = MediaQuery.disableAnimationsOf(context) ? 1000 : widget.velocidad;
     _msVistos += (pasado - _ultimoTic).inMicroseconds * deprisa / 1000;
@@ -778,8 +785,13 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         child: RepaintBoundary(
           child: ValueListenableBuilder<int>(
             valueListenable: _ms,
-            builder: (context, ms, _) =>
-                CustomPaint(size: Size.infinite, painter: _Escena(_fotograma(ms / _coreo!.guion.ms), deCerca: true)),
+            builder: (context, ms, _) {
+              final Stopwatch cr = Stopwatch()..start();
+              final _Fotograma f = _fotograma(ms / _coreo!.guion.ms);
+              // ignore: avoid_print
+              if (cr.elapsedMicroseconds > 6000) print('LENTO fotograma ${cr.elapsedMicroseconds / 1000} ms en $ms');
+              return CustomPaint(size: Size.infinite, painter: _Escena(f, deCerca: true));
+            },
           ),
         ),
       ),
