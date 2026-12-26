@@ -20,6 +20,7 @@ import 'main.dart' show FightScreen;
 import 'widgets/momento_tapiz.dart';
 import 'widgets/noche_de_deporte.dart';
 import 'disciplinas.dart';
+import 'recintos.dart';
 import 'esquina.dart';
 import 'fighter.dart';
 import 'manager.dart';
@@ -121,6 +122,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
   Manager get m => widget.manager;
   late final CuadroDeTorneo _c = widget.jugado ?? m.cuadroDeHoy();
   late final Disciplina _x = disciplina(_c.org.deporte);
+  late final Recinto _donde = Recinto.deOrg(_c.org);
 
   /// Lo que se llamaba la noche, antes de cerrarla.
   late final String _categoria = _x.nombreDeCategoria(_c.cat);
@@ -160,7 +162,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     } else {
       // Con el cara a cara ya quieto, se prepara el dibujo del combate.
       _calor = Timer(const Duration(milliseconds: 500), () {
-        if (mounted) prepararEscenaDeTapiz(_x.deporte, _escena(context));
+        if (mounted) prepararEscenaDeTapiz(_x.deporte, _escena(context), _donde);
       });
     }
   }
@@ -300,7 +302,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     if (l == null) return;
     _asaltosConMomento.add(l.periodo);
     _enVideo = true;
-    await verElMomento(context, deporte: _x.deporte, lance: l, yo: c.a.nombre, rival: c.b.nombre, escena: _escena(context));
+    await verElMomento(context, deporte: _x.deporte, lance: l, yo: c.a.nombre, rival: c.b.nombre, escena: _escena(context), recinto: _donde);
     _enVideo = false;
     if (mounted) (_dibujo.currentState as SaltaElTramo?)?.saltar();
   }
@@ -894,6 +896,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
         rival: c.b.nombre,
         velocidad: _autoModo == 2 ? 2.2 : 1,
         alVer: _alVer,
+        recinto: _donde,
       );
 
   /// Debajo del dibujo, en 2D, lo último que se ha visto o dicho.
@@ -937,7 +940,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
               titulo: l.tecnica,
               detalle: '${traducir(_c.ronda(i))}  ·  ${l.lado < 0 ? c.b.nombre : c.a.nombre}',
               icono: Icons.play_circle_outline,
-              onTap: () => verElMomento(context, deporte: _x.deporte, lance: l, yo: c.a.nombre, rival: c.b.nombre, escena: _escena(context)),
+              onTap: () => verElMomento(context, deporte: _x.deporte, lance: l, yo: c.a.nombre, rival: c.b.nombre, escena: _escena(context), recinto: _donde),
             ),
       ];
 

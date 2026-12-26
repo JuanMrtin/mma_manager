@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/dibujo_2d/escena.dart';
 import 'package:mma_manager/disciplinas.dart' show Deporte;
 import 'package:mma_manager/fight_engine.dart' show FightState;
+import 'package:mma_manager/recintos.dart';
 
 final GlobalKey _marco = GlobalKey();
 const int _momentos = 12;
@@ -74,10 +75,103 @@ Future<void> _fuente() async {
   final l = FontLoader('Roboto')
     ..addFont(Future.value(ByteData.sublistView(File('assets/fonts/Roboto-Bold.ttf').readAsBytesSync())));
   await l.load();
+  final o = FontLoader('Oswald')
+    ..addFont(Future.value(ByteData.sublistView(File('assets/fonts/Oswald-Bold.ttf').readAsBytesSync())));
+  await o.load();
 }
 
 void main() {
   final bool hacer = Platform.environment['LAMINAS'] == '1';
+
+  // Cada escenario entero, de pie y en el suelo.
+  testWidgets('los escenarios', skip: !hacer, (tester) async {
+    final String solo = Platform.environment['SOLO'] ?? '';
+    if (solo.isNotEmpty && !solo.split(',').contains('recintos')) return;
+    await tester.runAsync(_fuente);
+    tester.view
+      ..physicalSize = _cuadro * 2
+      ..devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    final List<(String, Deporte?, Recinto)> sitios = [
+      ('calle', null, Recinto.calle),
+      ('afl', null, Recinto.de('AFL', 8, 'AFL')),
+      ('media', null, Recinto.de('KSV', 68, 'KSV')),
+      ('pfc', null, Recinto.de('PFC', 88, 'PFC')),
+      ('ufa', null, Recinto.de('UFA', 100, 'UFA')),
+      ('ring modesto', Deporte.boxeo, const Recinto(TipoDeArena.pabellon, 'GUANTES DE BARRIO')),
+      ('ring grande', Deporte.boxeo, const Recinto(TipoDeArena.arena, 'MUNDIAL')),
+      ('tapiz modesto', Deporte.judo, const Recinto(TipoDeArena.pabellon, 'NACIONAL')),
+    ];
+    final List<List<ui.Image>> filas = [];
+    for (final (String nombre, Deporte? d, Recinto sitio) in sitios) {
+      final List<ui.Image> fila = [];
+      for (final (FightState postura, Accion que) in [
+        (FightState.standing, Accion.jab),
+        (FightState.groundGuard, Accion.golpeEnElSuelo),
+      ]) {
+        await tester.pumpWidget(MaterialApp(
+          debugShowCheckedModeBanner: false,
+          home: RepaintBoundary(
+            key: _marco,
+            child: Combate2D(
+              key: ValueKey('$nombre $postura'),
+              deporte: d,
+              recinto: sitio,
+              tramo: Tramo(1, [Suceso(250, 0, que, posicion: postura)], posicion: postura),
+              yo: 'Juan Prueba',
+              rival: 'Otro Rival',
+              alVer: (_) {},
+            ),
+          ),
+        ));
+        for (int i = 0; i < 4; i++) {
+          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+          await tester.pump();
+        }
+        await tester.pump(const Duration(milliseconds: 600));
+        expect(tester.takeException(), isNull, reason: nombre);
+        await tester.runAsync(() async {
+          final ro = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+          fila.add(await ro.toImage(pixelRatio: 2));
+        });
+      }
+      filas.add(fila);
+    }
+    await tester.runAsync(() async {
+      final double w = _cuadro.width * 2, h = _cuadro.height * 2;
+      final ui.PictureRecorder rec = ui.PictureRecorder();
+      final Canvas c = Canvas(rec);
+      for (int f = 0; f < filas.length; f++) {
+        // Dos escenarios por fila de la hoja.
+        for (int i = 0; i < 2; i++) {
+          final Offset o = Offset((f % 2) * 2 * w + i * w, (f ~/ 2) * h);
+          c.drawImage(filas[f][i], o, Paint());
+        }
+        TextPainter(
+          text: TextSpan(
+              text: sitios[f].$1,
+              style: const TextStyle(fontFamily: 'Roboto', fontSize: 26, color: Colors.white, backgroundColor: Colors.black)),
+          textDirection: TextDirection.ltr,
+        )
+          ..layout()
+          ..paint(c, Offset((f % 2) * 2 * w + 8, (f ~/ 2) * h + 8));
+        c.drawRect(Rect.fromLTWH((f % 2) * 2 * w, (f ~/ 2) * h, 2 * w, h), Paint()
+          ..color = Colors.white
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4);
+      }
+      final ui.Image hoja = await rec.endRecording().toImage((4 * w).round(), ((filas.length + 1) ~/ 2 * h).round());
+      final data = await hoja.toByteData(format: ui.ImageByteFormat.png);
+      Directory('build/laminas').createSync(recursive: true);
+      File('build/laminas/recintos.png').writeAsBytesSync(data!.buffer.asUint8List());
+      hoja.dispose();
+      for (final fila in filas) {
+        for (final im in fila) {
+          im.dispose();
+        }
+      }
+    });
+  }, timeout: const Timeout(Duration(minutes: 10)));
 
   testWidgets('las láminas', skip: !hacer, (tester) async {
     await tester.runAsync(_fuente);

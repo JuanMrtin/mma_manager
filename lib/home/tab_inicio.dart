@@ -248,6 +248,7 @@ extension _TabInicio on _HomeScreenState {
         momentosEnVideo: true,
         opponentFighter: rival,
         cornerman: m.esquinaDeLaPelea,
+        recinto: Recinto.deLiga(availableLeagues.where((l) => l.acronym == p.liga).firstOrNull),
         cartel: '${_siglasDeLiga(p.liga)}  ·  ${p.titulo ? traducir('Por el título') : '${traducir('Esquina de')} ${suyo.name}'}',
         asaltos: p.titulo ? 5 : 3,
         obediencia: m.obedienciaDelPupilo,

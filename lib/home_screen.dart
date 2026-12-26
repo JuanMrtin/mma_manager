@@ -182,6 +182,7 @@ import 'vivir_del_deporte.dart';
 import 'widgets/tu_deporte_ui.dart';
 import 'widgets/ofertas_de_deporte.dart';
 import 'disciplinas.dart';
+import 'recintos.dart';
 import 'logros_de_deporte.dart';
 import 'honores.dart';
 import 'tatami_screen.dart';
@@ -814,6 +815,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           },
           alTerminar: (e) => SaveGame.guardarDesenlace(e.desenlace(player)),
           lugar: m.scheduledFight!.isKotsFight ? null : m.scheduledFight!.sede?.ciudad,
+          recinto: m.scheduledFight!.isKotsFight
+              ? Recinto.calle
+              : m.scheduledFight!.nacional || m.scheduledFight!.reality || !m.isProfessional
+                  ? const Recinto(TipoDeArena.pabellon)
+                  : Recinto.deLiga(m.currentLeague),
           localia: m.localiaDeLaPelea,
           castigoFormaA: m.castigoFormaJugador,
           castigoFormaB: m.castigoFormaRival,
@@ -878,6 +884,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
               : m.scheduledFight!.kick ? '$noche  ·  Kickboxing, a 3 asaltos' : '$noche  ·  Boxeo, a 12 asaltos',
           asaltos: otro != null ? m.asaltosDeLaNoche : (m.scheduledFight!.kick ? 3 : 12),
           sinJueces: m.orgDeLaNoche?.sinJueces ?? false,
+          recinto: Recinto.deOrg(m.orgDeLaNoche),
           minutosPorAsalto: reglas?.minutos,
           guantes: reglas?.guantes,
           alSonarCampana: () {

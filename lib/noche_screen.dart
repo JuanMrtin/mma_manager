@@ -14,6 +14,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'despues.dart' show CuentasDelEvento;
+import 'recintos.dart';
 import 'fight_engine.dart';
 import 'fighter.dart';
 import 'main.dart' show FightScreen;
@@ -107,6 +108,10 @@ class _NocheScreenState extends State<NocheScreen> {
         momentosEnVideo: true,
         opponentFighter: rival,
         cornerman: m.esquinaDeLaPelea,
+        recinto: switch (m.segundaVida.promotora) {
+          final p? => Recinto.de(p.siglas, p.prestigio, p.siglas),
+          null => Recinto.deSiempre,
+        },
         cartel: '${n.evento.nombre}  ·  ${x.titulo ? traducir('Por el título') : '${traducir('Esquina de')} ${suyo.name}'}',
         asaltos: x.titulo ? 5 : 3,
         obediencia: m.obedienciaDelPupilo,

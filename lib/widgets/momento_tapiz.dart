@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../dibujo_2d/escena.dart' show Combate2D, SaltaElTramo;
 import '../disciplinas.dart';
+import '../recintos.dart';
 import '../sfx_service.dart';
 import '../tatami.dart';
 import '../theme/app_theme.dart';
@@ -40,10 +41,15 @@ List<Lance> momentosDe(CombateDeTapiz c) {
 /// [escena] es el tamaño del dibujo del combate: el vídeo lo repite, ampliado,
 /// para no volver a hacer el pabellón y el tapiz dos veces por momento.
 Future<void> verElMomento(BuildContext context,
-        {required Deporte deporte, required Lance lance, required String yo, required String rival, required Size escena}) =>
+        {required Deporte deporte,
+        required Lance lance,
+        required String yo,
+        required String rival,
+        required Size escena,
+        Recinto recinto = Recinto.deSiempre}) =>
     Navigator.of(context).push(MaterialPageRoute<void>(
       fullscreenDialog: true,
-      builder: (_) => MomentoDeTapiz(deporte: deporte, lance: lance, yo: yo, rival: rival, escena: escena),
+      builder: (_) => MomentoDeTapiz(deporte: deporte, lance: lance, yo: yo, rival: rival, escena: escena, recinto: recinto),
     ));
 
 class MomentoDeTapiz extends StatefulWidget {
@@ -52,7 +58,16 @@ class MomentoDeTapiz extends StatefulWidget {
   final String yo, rival;
   final Size escena;
 
-  const MomentoDeTapiz({super.key, required this.deporte, required this.lance, required this.yo, required this.rival, required this.escena});
+  final Recinto recinto;
+
+  const MomentoDeTapiz(
+      {super.key,
+      required this.deporte,
+      required this.lance,
+      required this.yo,
+      required this.rival,
+      required this.escena,
+      this.recinto = Recinto.deSiempre});
 
   @override
   State<MomentoDeTapiz> createState() => _MomentoDeTapizState();
@@ -114,6 +129,7 @@ class _MomentoDeTapizState extends State<MomentoDeTapiz> {
                             rival: widget.rival,
                             velocidad: 0.65,
                             saludo: false,
+                            recinto: widget.recinto,
                             alVer: (n) {
                               if (!mounted || _visto) return;
                               Haptics.hito();

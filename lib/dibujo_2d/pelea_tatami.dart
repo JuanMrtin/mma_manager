@@ -21,7 +21,11 @@ class Combate2D extends StatefulWidget {
     this.alSumar,
     this.velocidad = 1,
     this.saludo = true,
+    this.recinto = Recinto.deSiempre,
   });
+
+  /// Dónde se celebra (lib/recintos.dart).
+  final Recinto recinto;
 
   /// Null es MMA: la jaula y los guantillas.
   final Deporte? deporte;
@@ -63,9 +67,10 @@ const int _kMsDeSalida = 250, _kMsEntre = 160, _kMsDeCola = 500;
 
 /// Deja hechas, con la pantalla quieta, las imágenes del pabellón y del tapiz
 /// de una escena de este tamaño: sin esto, el primer combate abre con un tirón.
-Future<void> prepararEscenaDeTapiz(Deporte? d, Size s) async {
+Future<void> prepararEscenaDeTapiz(Deporte? d, Size s, [Recinto recinto = Recinto.deSiempre]) async {
   await _Texturas.cargar();
   _lugarDelOnline = _lugarDe2D(d);
+  _recinto = recinto;
   _Escena.prepararLoQuieto(s);
 }
 
@@ -118,6 +123,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     super.initState();
     _vivos++;
     _lugarDelOnline = _lugarDe2D(widget.deporte);
+    _recinto = widget.recinto;
     _a = _Aspecto.de(widget.yo, _esquinaRoja);
     _b = _Aspecto.de(widget.rival, _esquinaAzul, distintoDe: _a);
     final Deporte? d = widget.deporte;
@@ -603,6 +609,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   Widget build(BuildContext context) {
     // Otra pantalla (el resumen de MMA) puede haber dejado otro sitio.
     _lugarDelOnline = _lugarDe2D(widget.deporte);
+    _recinto = widget.recinto;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: saltar,

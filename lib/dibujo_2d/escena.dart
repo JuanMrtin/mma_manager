@@ -22,6 +22,7 @@ import '../disciplinas.dart' hide Accion;
 import '../fight_engine.dart' show FightEngine, FightState;
 import '../firma.dart';
 import '../momentos.dart';
+import '../recintos.dart';
 import '../sfx_service.dart';
 import '../tatami.dart';
 import '../theme/app_theme.dart';
@@ -38,6 +39,9 @@ part 'pelea_tatami.dart';
 /// otra (judo, lucha, jiu-jitsu, kárate...) no llevan vídeos: van por texto.
 /// Lo que se está viendo ahora. Lo pone la pantalla del combate.
 LugarDelVideo _lugarDelOnline = LugarDelVideo.tapiz;
+
+/// Y dónde se celebra, según la promotora. También lo pone la pantalla.
+Recinto _recinto = Recinto.deSiempre;
 
 enum LugarDelVideo {
   jaula,
@@ -3055,7 +3059,12 @@ class _Escena extends CustomPainter {
   /// Prepara las imágenes de lo que no se mueve para una escena de este tamaño.
   static void prepararLoQuieto(Size s) {
     _siluetas(s);
-    if (_elPabellonVale(s) && _lugarDeLaImagen == _lugarDelOnline && (_jaulaDe - _unidad(s)).abs() < 0.5) return;
+    if (_elPabellonVale(s) &&
+        _lugarDeLaImagen == _lugarDelOnline &&
+        _recintoDeLaJaula == _recinto &&
+        (_jaulaDe - _unidad(s)).abs() < 0.5) {
+      return;
+    }
     _lasGradas(s);
     _elPabellon(s);
     _laJaula(s);
@@ -3073,7 +3082,13 @@ class _Escena extends CustomPainter {
   static const double _paralajePabellon = 0.5;
 
   static bool _elPabellonVale(Size s) =>
-      _pabellon != null && (_pabellonDe.width - s.width).abs() < 1 && (_pabellonDe.height - s.height).abs() < 1;
+      _pabellon != null &&
+      _recintoDelPabellon == _recinto &&
+      (_pabellonDe.width - s.width).abs() < 1 &&
+      (_pabellonDe.height - s.height).abs() < 1;
+
+  /// El escenario de las imágenes guardadas.
+  static Recinto? _recintoDelPabellon, _recintoDeLaJaula;
 
   /// El tamaño de verdad de la escena la última vez que se pintó: con él se
   /// preparan las imágenes antes de abrir el resumen.
@@ -3100,6 +3115,7 @@ class _Escena extends CustomPainter {
     _pabellon?.dispose();
     _pabellon = imagen;
     _pabellonDe = s;
+    _recintoDelPabellon = _recinto;
     return imagen;
   }
 
@@ -3122,6 +3138,15 @@ class _Escena extends CustomPainter {
   /// El pabellón quieto: el fondo, el humo, las gradas, el anillo de
   /// pantallas, los haces de los focos y la parrilla del techo.
   static void _pabellonQuieto(Canvas canvas, Size s, double suelo) {
+    final Recinto sitio = _recinto;
+    if (sitio.tipo == TipoDeArena.calle) {
+      pintarCalleDeFondo(canvas, s, suelo, _margenPabellon, sitio);
+      return;
+    }
+    if (sitio.tipo == TipoDeArena.pabellon) {
+      pintarPolideportivo(canvas, s, suelo, _margenPabellon, sitio);
+      return;
+    }
     final double w = s.width, h = s.height;
     final Rect r = (Offset.zero & s).inflate(_margenPabellon);
     // El pabellón a oscuras, con el vino de la marca hacia la jaula.
@@ -3224,6 +3249,7 @@ class _Escena extends CustomPainter {
       canvas.drawCircle(l, 6.5, Paint()..color = Marca.tinta);
       canvas.drawCircle(l, 4.2, Paint()..color = const Color(0xFFFFFBE6));
     }
+    pintarGala(canvas, s, suelo, _margenPabellon, sitio);
   }
 
   /// Lo que se mueve en el pabellón: los flashes de los móviles, la marca que
@@ -3232,7 +3258,10 @@ class _Escena extends CustomPainter {
     final double w = s.width, h = s.height;
     // Los flashes de los móviles; en lo gordo, más.
     final Random flashes = Random(11);
-    for (int i = 0; i < 46; i++) {
+    // En el polideportivo, cuatro móviles; en la calle, ninguno (van con la gente).
+    final TipoDeArena tipo = _recinto.tipo;
+    final int cuantos = switch (tipo) { TipoDeArena.calle => 0, TipoDeArena.pabellon => 6, _ => 46 };
+    for (int i = 0; i < cuantos; i++) {
       final Offset p = Offset(flashes.nextDouble() * w, h * (0.13 + flashes.nextDouble() * 0.34));
       final double frecuencia = 0.35 + flashes.nextDouble() * 0.9, fase = flashes.nextDouble();
       final double ciclo = (f.seg * frecuencia * (1 + 3 * f.bullicio) + fase) % 1;
@@ -3258,7 +3287,10 @@ class _Escena extends CustomPainter {
         ..lineTo(x + alto * 0.5, yLed + alto / 2)
         ..close();
     }
-    canvas.drawPath(flechas, Paint()..color = Marca.oro.withValues(alpha: 0.5));
+    if (_recinto.conGradas) {
+      final Color flecha = tipo == TipoDeArena.decagono ? const Color(0xFF7FF0FF) : Marca.oro;
+      canvas.drawPath(flechas, Paint()..color = flecha.withValues(alpha: 0.5));
+    }
     // El polvo que flota en la luz.
     final double yFoco = h * 0.05;
     final Random motas = Random(5);
@@ -3293,7 +3325,9 @@ class _Escena extends CustomPainter {
     final double u = _unidad(s);
     final ui.Image? hecha = _jaula;
     final LugarDelVideo lugar = _lugarDelOnline;
-    if (hecha != null && _lugarDeLaImagen == lugar && (_jaulaDe - u).abs() < 0.5) return hecha;
+    if (hecha != null && _lugarDeLaImagen == lugar && _recintoDeLaJaula == _recinto && (_jaulaDe - u).abs() < 0.5) {
+      return hecha;
+    }
     final double k = min(u * _densidad() * _zoomMaximo, 4096 / _cajaJaula.width);
     final ui.PictureRecorder grabadora = ui.PictureRecorder();
     final Canvas c = Canvas(grabadora);
@@ -3305,8 +3339,7 @@ class _Escena extends CustomPainter {
     } else if (lugar == LugarDelVideo.tapiz) {
       _elTapiz(c);
     } else {
-      _lona(c);
-      _reja(c);
+      pintarJaula(c, _recinto, radio: _radioLona, aplaste: _aplaste, alto: _altoReja, emblema: jaulaDeOro);
     }
     c.restore();
     final ui.Picture dibujo = grabadora.endRecording();
@@ -3316,6 +3349,7 @@ class _Escena extends CustomPainter {
     _jaula = imagen;
     _jaulaDe = u;
     _lugarDeLaImagen = lugar;
+    _recintoDeLaJaula = _recinto;
     return imagen;
   }
 
@@ -3402,107 +3436,6 @@ class _Escena extends CustomPainter {
     _gradas = imagen;
     _gradasDe = s;
     return imagen;
-  }
-
-  /// El nombre de la lona, de la marca.
-  static TextPainter? _letreroLona;
-
-  static Offset _vertice(int i) {
-    final double a = (22.5 + 45 * i) * _rad;
-    return Offset(cos(a) * _radioLona, sin(a) * _radioLona * _aplaste);
-  }
-
-  static void _lona(Canvas canvas) {
-    final List<Offset> v = [for (int i = 0; i < 8; i++) _vertice(i)];
-    // El canto de la plataforma, delante.
-    final Path canto = Path()..moveTo(v[0].dx, v[0].dy);
-    for (final i in [1, 2, 3]) {
-      canto.lineTo(v[i].dx, v[i].dy);
-    }
-    for (final i in [3, 2, 1, 0]) {
-      canto.lineTo(v[i].dx, v[i].dy + 0.1);
-    }
-    canto.close();
-    canvas.drawPath(
-      canto,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF1A1014), Color(0xFF070305)],
-        ).createShader(Rect.fromLTRB(-_radioLona, 0.1, _radioLona, 0.46)),
-    );
-    final Path lona = Path()..addPolygon(v, true);
-    final Rect cajaLona = Rect.fromCenter(center: Offset.zero, width: _radioLona * 2, height: _radioLona * 2 * _aplaste);
-    canvas.drawPath(
-      lona,
-      Paint()
-        ..shader = RadialGradient(
-          colors: const [Color(0xFF4A3E42), Color(0xFF2B2126), Color(0xFF140C10)],
-          stops: const [0, 0.55, 1],
-        ).createShader(cajaLona),
-    );
-    // La luz de los focos en el centro.
-    _ovaloSuave(canvas, Rect.fromCenter(center: Offset.zero, width: 2.4, height: 0.56),
-        Marca.oroClaro.withValues(alpha: 0.13), 0.16);
-    // El logo de la lona: la jaula de oro y el nombre, tumbados en el suelo.
-    canvas.save();
-    canvas.scale(1, _aplaste);
-    canvas.drawPath(Marca.octogono(Offset.zero, 0.5), Paint()..color = Marca.tinta.withValues(alpha: 0.28));
-    for (final (double radio, double alfa, double grueso) in const [(0.5, 0.3, 0.035), (0.44, 0.16, 0.015), (1.42, 0.1, 0.02)]) {
-      canvas.drawPath(
-        Marca.octogono(Offset.zero, radio),
-        Paint()
-          ..color = Marca.oro.withValues(alpha: alfa)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = grueso,
-      );
-    }
-    final TextPainter letrero = _letreroLona ??= TextPainter(
-      text: TextSpan(text: 'BESTAR', style: AppTheme.display(size: 40, color: Marca.oro.withValues(alpha: 0.34), spacing: 4)),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    // Los emblemas de los lados.
-    for (final double x in const [-1.1, 1.1]) {
-      final Offset e = Offset(x, 0.12);
-      canvas.drawPath(Marca.octogono(e, 0.2), Paint()..color = Marca.tinta.withValues(alpha: 0.3));
-      canvas.drawPath(
-        Marca.octogono(e, 0.2),
-        Paint()
-          ..color = Marca.oro.withValues(alpha: 0.22)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.025,
-      );
-    }
-    final double k = 0.6 / letrero.width;
-    canvas.scale(k);
-    letrero.paint(canvas, Offset(-letrero.width / 2, -letrero.height / 2));
-    canvas.restore();
-    // La línea de dentro, a un palmo de la reja.
-    canvas.drawPath(
-      Path()..addPolygon([for (final p in v) p * 0.93], true),
-      Paint()
-        ..color = Marca.oro.withValues(alpha: 0.2)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.01,
-    );
-    // El borde acolchado de delante, con su tira de luz.
-    canvas.drawPoints(
-      ui.PointMode.polygon,
-      [v[0], v[1], v[2], v[3]],
-      Paint()
-        ..color = AppColors.borderStrong
-        ..strokeWidth = 0.035
-        ..strokeCap = StrokeCap.round,
-    );
-    canvas.drawPoints(
-      ui.PointMode.polygon,
-      [for (final i in [0, 1, 2, 3]) v[i] + const Offset(0, 0.05)],
-      Paint()
-        ..color = Marca.fuego.withValues(alpha: 0.75)
-        ..strokeWidth = 0.012
-        ..strokeCap = StrokeCap.round,
-    );
   }
 
   // ── El ring ──
@@ -3661,114 +3594,6 @@ class _Escena extends CustomPainter {
   static TextPainter? _letreroRing;
 
   /// Los alambres de la malla, en diagonal, de dos en dos puntos.
-  static final List<Offset> _alambres = [
-    for (double x = -3.2; x < 3.2; x += 0.07) ...[
-      Offset(x, -1.6), Offset(x + 1.8, 0.4),
-      Offset(x, -1.6), Offset(x - 1.8, 0.4),
-    ],
-  ];
-  static final List<Offset> _alambresSombra = [for (final p in _alambres) p + const Offset(0.004, 0.006)];
-
-  static void _reja(Canvas canvas) {
-    // De la esquina de delante a la izquierda, por detrás, a la de la derecha.
-    final List<Offset> abajo = [for (final i in [3, 4, 5, 6, 7, 0]) _vertice(i)];
-    final List<Offset> arriba = [for (final p in abajo) p - const Offset(0, _altoReja)];
-    final Path panel = Path()..addPolygon([...abajo, ...arriba.reversed], true);
-    canvas.drawPath(panel, Paint()..color = Colors.black.withValues(alpha: 0.26));
-    canvas.save();
-    canvas.clipPath(panel);
-    // La malla: el alambre en sombra y, encima, el brillo de los focos, más
-    // fuerte en el centro, donde da la luz.
-    final Paint sombraMalla = Paint()
-      ..color = Colors.black.withValues(alpha: 0.35)
-      ..strokeWidth = 0.009;
-    final Paint malla = Paint()
-      ..shader = ui.Gradient.linear(
-        const Offset(-_radioLona, 0),
-        const Offset(_radioLona, 0),
-        [
-          AppColors.silver.withValues(alpha: 0.04),
-          AppColors.silver.withValues(alpha: 0.17),
-          AppColors.silver.withValues(alpha: 0.04),
-        ],
-        const [0, 0.5, 1],
-      )
-      ..strokeWidth = 0.005;
-    // Todos los alambres de una pasada: eran casi 400 líneas sueltas por
-    // fotograma, lo segundo más caro de pintar del resumen.
-    canvas.drawPoints(ui.PointMode.lines, _alambresSombra, sombraMalla);
-    canvas.drawPoints(ui.PointMode.lines, _alambres, malla);
-    canvas.restore();
-    // Las almohadillas de abajo, con la jaula de oro en cada panel.
-    final List<Offset> tope = [for (final p in abajo) p - const Offset(0, 0.13)];
-    canvas.drawPath(
-      Path()..addPolygon([...abajo, ...tope.reversed], true),
-      Paint()
-        ..shader = ui.Gradient.linear(
-          const Offset(0, -0.9),
-          const Offset(0, 0.2),
-          [const Color(0xFF241419), const Color(0xFF0B0507)],
-        ),
-    );
-    canvas.drawPoints(
-      ui.PointMode.polygon,
-      tope,
-      Paint()
-        ..color = Marca.oro.withValues(alpha: 0.55)
-        ..strokeWidth = 0.008,
-    );
-    for (int i = 0; i < abajo.length - 1; i++) {
-      jaulaDeOro(canvas, (tope[i] + abajo[i + 1] + tope[i + 1] + abajo[i]) / 4, 0.05);
-    }
-    // Los postes, acolchados en negro con su banda de oro.
-    for (int i = 0; i < abajo.length; i++) {
-      final Offset b = abajo[i], t = arriba[i];
-      canvas.drawLine(b, t, Paint()
-        ..color = Marca.tinta
-        ..strokeWidth = 0.072
-        ..strokeCap = StrokeCap.round);
-      canvas.drawLine(b, t, Paint()
-        ..shader = ui.Gradient.linear(
-          b - const Offset(0.03, 0),
-          b + const Offset(0.03, 0),
-          [const Color(0xFF3A2A30), const Color(0xFF1A1014), const Color(0xFF0C0608)],
-          const [0, 0.45, 1],
-        )
-        ..strokeWidth = 0.056);
-      canvas.drawLine(t + const Offset(0, 0.09), t + const Offset(0, 0.15), Paint()
-        ..color = Marca.oro.withValues(alpha: 0.8)
-        ..strokeWidth = 0.056);
-    }
-    // El larguero de arriba, acolchado en rojo, con la luz encima.
-    canvas.drawPoints(
-      ui.PointMode.polygon,
-      arriba,
-      Paint()
-        ..color = Marca.tinta
-        ..strokeWidth = 0.078
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
-    canvas.drawPoints(
-      ui.PointMode.polygon,
-      arriba,
-      Paint()
-        ..color = AppColors.cageRed.withValues(alpha: 0.92)
-        ..strokeWidth = 0.058
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
-    canvas.drawPoints(
-      ui.PointMode.polygon,
-      [for (final p in arriba) p - const Offset(0, 0.014)],
-      Paint()
-        ..color = Colors.white.withValues(alpha: 0.24)
-        ..strokeWidth = 0.012
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
-  }
-
   // ── Los luchadores ──
 
   void _sombra(Canvas canvas, _Huesos h) {

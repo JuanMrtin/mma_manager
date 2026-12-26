@@ -23,6 +23,7 @@ import 'huevos.dart';
 import 'judges.dart';
 import 'manager.dart';
 import 'disciplinas.dart';
+import 'recintos.dart';
 import 'familias.dart';
 import 'deportes_screen.dart' show iconoDeDeporte;
 import 'vivir_del_deporte.dart';
@@ -2945,6 +2946,9 @@ class FightScreen extends StatefulWidget {
   /// Quién tiene al público: 1, tú; -1, tu rival (lib/sede.dart).
   final int localia;
 
+  /// El escenario, según quién organiza (lib/recintos.dart).
+  final Recinto recinto;
+
   /// Forma que pierde cada uno por llegar sin campamento entero.
   final double castigoFormaA;
   final double castigoFormaB;
@@ -2974,6 +2978,7 @@ class FightScreen extends StatefulWidget {
     this.alSonarCampana,
     this.alTerminar,
     this.lugar,
+    this.recinto = Recinto.deSiempre,
     this.localia = 0,
     this.castigoFormaA = 0,
     this.castigoFormaB = 0,
@@ -3294,6 +3299,8 @@ class _FightScreenState extends State<FightScreen>
   void initState() {
     super.initState();
     ResumenAnimado.lugar = _lugar = LugarDelVideo.de(_deporte);
+    // No se quita al salir: los vídeos del resultado son de la misma noche.
+    ResumenAnimado.recinto = widget.recinto;
     _temblor = AnimationController(vsync: this, duration: AppMotion.slow);
     _fogonazo = AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
 
@@ -4556,6 +4563,7 @@ class _FightScreenState extends State<FightScreen>
             rival: widget.opponentFighter.name,
             velocidad: _autoModo == 2 ? 2.2 : 1,
             alVer: _tramoVisto,
+            recinto: widget.recinto,
             alSumar: (l) => _vivo.value = l,
           ),
           if (_rotulo case final r?) _vistaRotulo(r, arriba: true),
