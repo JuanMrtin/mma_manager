@@ -1276,9 +1276,9 @@ ES: Te dice que sí antes de que acabes la frase.
 EN: You get a yes before you finish the sentence.
 PT: Você ouve um sim antes de terminar a frase.
 
-ES: Quedáis para mañana. Cuatro días los dos solos en la jaula, sin nadie mirando.
-EN: Tomorrow it is. Four days, just the two of you in the cage, nobody watching.
-PT: Marcado para amanhã. Quatro dias só vocês dois na jaula, sem ninguém olhando.
+ES: Quedáis para mañana. Cuatro días los dos solos entrenando, sin nadie mirando.
+EN: Tomorrow it is. Four days of training, just the two of you, nobody watching.
+PT: Marcado para amanhã. Quatro dias só vocês dois treinando, sem ninguém olhando.
 
 ES: LESIÓN DE SPARRING
 EN: SPARRING INJURY

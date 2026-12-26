@@ -535,7 +535,7 @@ extension _Prepelea on _HomeScreenState {
                     ? 'Partes como favorito: $conmigo de ${expertos.length} van contigo.'
                     : (conmigo * 2 == expertos.length
                         ? 'Los expertos, partidos por la mitad.'
-                        : 'Parte como favorito: ${expertos.length - conmigo} de ${expertos.length} van con ${rival.name.split(' ').last}.'),
+                        : 'Parte como favorito: ${expertos.length - conmigo} de ${expertos.length} van con ${apellidoDe(rival.name)}.'),
                 style: AppTheme.body(size: 12.5, color: AppColors.silver)),
             const SizedBox(height: 8),
             VotoDeExpertos(conmigo: conmigo, total: expertos.length, mio: AppTheme.skin.ink, suyo: AppTheme.rival),
@@ -555,7 +555,7 @@ extension _Prepelea on _HomeScreenState {
                   const SizedBox(width: 8),
                   Flexible(
                     child: Tx(
-                      (x.conmigo ? m.currentFighter.name : rival.name).split(' ').last.toUpperCase(),
+                      apellidoDe(x.conmigo ? m.currentFighter.name : rival.name).toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.display(size: 14, color: x.conmigo ? AppTheme.skin.ink : AppTheme.rival),

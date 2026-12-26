@@ -7,6 +7,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/app_prefs.dart';
 import 'package:mma_manager/azar.dart';
@@ -43,6 +44,22 @@ void main() {
     hallazgos[k] = ((hallazgos[k]?.$1 ?? 0) + 1, hallazgos[k]?.$2 ?? ej);
   }
 
+  // Con las letras de prueba, anchísimas, casi todo «desborda».
+  setUpAll(() async {
+    for (final (familia, archivos) in const [
+      ('Oswald', ['Oswald-Regular', 'Oswald-Medium', 'Oswald-SemiBold', 'Oswald-Bold']),
+      ('Roboto', ['Roboto-Regular', 'Roboto-Medium', 'Roboto-Bold', 'Roboto-Black']),
+      ('GameIcons', ['GameIcons']),
+    ]) {
+      final loader = FontLoader(familia);
+      for (final a in archivos) {
+        final String ext = familia == 'GameIcons' ? 'otf' : 'ttf';
+        loader.addFont(Future.value(ByteData.sublistView(File('assets/fonts/$a.$ext').readAsBytesSync())));
+      }
+      await loader.load();
+    }
+  });
+
   for (int s = semilla; s < semilla + cuantas; s++) {
     for (final c in comienzos) {
       testWidgets('dedos $c $s', (t) async {
@@ -57,6 +74,7 @@ void main() {
         addTearDown(t.view.reset);
 
         final List<String> camino = [];
+        final List<String> nuevos = [];
         String donde() => camino.length <= 8 ? camino.join(' > ') : camino.sublist(camino.length - 8).join(' > ');
 
         late Vida v;
@@ -72,8 +90,10 @@ void main() {
           final String pila = '${d.stack}'.split('\n').where((l) => l.contains('package:mma_manager')).take(5).join('\n');
           final String widget = d.informationCollector?.call().map((n) => n.toString()).join(' ') ?? '';
           final m = RegExp(r'mma_manager[^\s:]*\.dart:\d+').firstMatch('$pila $widget ${d.context}');
-          apunta('ERROR ${x.split('\n').first.replaceAll(RegExp(r'\d+(\.\d+)?'), '#')} @${m?[0] ?? ''}',
-              '[$c $s] $x\n$pila\n${widget.length > 900 ? widget.substring(0, 900) : widget}\n     camino: ${donde()}');
+          final String clase = 'ERROR ${x.split('\n').first.replaceAll(RegExp(r'\d+(\.\d+)?'), '#')} @${m?[0] ?? ''}';
+          if (!hallazgos.containsKey(clase)) nuevos.add(clase);
+          apunta(clase,
+              '[$c $s] $x\n$pila\n${widget.length > 3000 ? widget.substring(0, 3000) : widget}\n     camino: ${donde()}');
         };
 
         Future<void> espera([int n = 6, int ms = 120]) async {
@@ -98,6 +118,17 @@ void main() {
 
         void leer() {
           final m = v.m;
+          if (nuevos.isNotEmpty) {
+            final String pantalla = [
+              for (final w in t.widgetList<RichText>(find.byType(RichText)))
+                if (w.text.style?.fontFamily != 'MaterialIcons') w.text.toPlainText().replaceAll('\n', ' ')
+            ].join(' | ');
+            for (final k in nuevos) {
+              final (int n, String ej) = hallazgos[k]!;
+              hallazgos[k] = (n, '$ej\n     en pantalla: ${pantalla.length > 700 ? pantalla.substring(pantalla.length - 700) : pantalla}');
+            }
+            nuevos.clear();
+          }
           final d = m.deportePrincipal;
           final String yo = m.currentFighter.name;
           for (final w in t.widgetList<RichText>(find.byType(RichText))) {

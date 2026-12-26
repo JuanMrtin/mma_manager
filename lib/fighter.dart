@@ -241,6 +241,16 @@ const Map<String, List<String>> kSubSkillsByCategory = {
 };
 
 // Nombres legibles en pantalla
+/// El apellido de [nombre], sin el «Jr.» ni parecidos: para marcadores y para
+/// lo que se llama como alguien («Gimnasio Rosales», nunca «Gimnasio Jr.»).
+String apellidoDe(String nombre) {
+  final List<String> l = nombre.trim().split(RegExp(r'\s+'));
+  while (l.length > 1 && const {'Jr', 'Jr.', 'Sr', 'Sr.', 'II', 'III', 'IV'}.contains(l.last)) {
+    l.removeLast();
+  }
+  return l.last;
+}
+
 const Map<String, String> kSubSkillNames = {
   kJab:          'Jab',
   kCruzado:      'Cruzado',

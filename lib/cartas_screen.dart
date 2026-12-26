@@ -108,7 +108,7 @@ class CartaWidget extends StatelessWidget {
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       FittedBox(
                         fit: BoxFit.scaleDown,
-                        child: Text(nombre.split(' ').last.toUpperCase(), maxLines: 1, style: AppTheme.display(size: 14 * k, color: Colors.white)),
+                        child: Text(apellidoDe(nombre).toUpperCase(), maxLines: 1, style: AppTheme.display(size: 14 * k, color: Colors.white)),
                       ),
                       FittedBox(
                         fit: BoxFit.scaleDown,

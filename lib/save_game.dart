@@ -2096,7 +2096,7 @@ class SaveGame {
     // Un contrato firmado antes de la mesa recibe lo que pone su liga: su
     // bolsa, repartida, y sus cláusulas.
     final League? ligaActual = m.currentLeague;
-    if (m.contrato == null && ligaActual != null && m.fightsLeftOnContract > 0) {
+    if (m.contrato == null && ligaActual != null && m.fightsLeftOnContract > 0 && !m.entrenando) {
       m.contrato = aperturaDeContrato(
         liga: ligaActual.acronym,
         prestigio: ligaActual.prestige,

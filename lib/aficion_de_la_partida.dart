@@ -86,7 +86,7 @@ extension AficionDeLaPartida on Manager {
     if (p.tipo == TipoDePena.persona) {
       final int id = int.tryParse(p.clave) ?? 0;
       final String entero = nombreDeId(id);
-      final String n = entero.split(' ').lastWhere((x) => !const {'Jr', 'Jr.', 'Sr.', 'II', 'III'}.contains(x));
+      final String n = apellidoDe(entero);
       if (p.deAntes) return 'Los de antes, $n';
       if (p.nombre >= 100) {
         final String apodo = currentFighter.nickname.isEmpty ? n : currentFighter.nickname;
@@ -558,7 +558,7 @@ extension AficionDeLaPartida on Manager {
     final List<Publico> hablan = [...Publico.values]..sort((a, b) => loQueSiente(b, x).abs().compareTo(loQueSiente(a, x).abs()));
     final Random r = nuevoAzar();
     final Publico p = hablan[r.nextInt(3)];
-    final String frase = loQueGritan(p, loQueSiente(p, x) >= 0, currentFighter.name.split(' ').last, r);
+    final String frase = loQueGritan(p, loQueSiente(p, x) >= 0, apellidoDe(currentFighter.name), r);
     if (mia != null) _dice(mia, frase);
   }
 

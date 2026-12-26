@@ -3,6 +3,7 @@
 // con foto pequeña. Las noticias las escribe prensa.dart.
 import 'package:flutter/material.dart';
 
+import '../fighter.dart' show apellidoDe;
 import '../manager.dart';
 import '../prensa.dart';
 import '../sfx_service.dart';
@@ -48,7 +49,7 @@ class _AppPrensaState extends State<AppPrensa> {
 
   bool _esTuya(Noticia n) {
     final String yo = m.currentFighter.name;
-    return n.tipo != 'breve' || n.titular.contains(yo) || n.titular.contains(yo.split(' ').last);
+    return n.tipo != 'breve' || n.titular.contains(yo) || n.titular.contains(apellidoDe(yo));
   }
 
   void _abrir(Noticia n, List<Noticia> lista) {

@@ -830,7 +830,7 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
               padding: const EdgeInsets.only(top: 4),
               child: Tx(
                 '${f.castigo == CastigoFalta.punto ? 'Punto menos' : 'Aviso'} a '
-                '${(f.deA == _soyA ? yo.name : rival.name).trim().split(' ').last}: ${f.tipo.nombre}',
+                '${apellidoDe(f.deA == _soyA ? yo.name : rival.name)}: ${f.tipo.nombre}',
                 style: AppTheme.body(size: 12, color: AppColors.warning),
               ),
             ),
@@ -863,8 +863,8 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
     if (divididos) return 'Jueces divididos';
     if (g == null) return '';
     if (g == 0) return 'Tablas';
-    return 'Los tres con ${(g > 0 ? yo.name : rival.name).trim().split(' ').last}';
+    return 'Los tres con ${apellidoDe(g > 0 ? yo.name : rival.name)}';
   }
 
-  String _apellido(String nombre) => nombre.trim().split(RegExp(r'\s+')).last.toUpperCase();
+  String _apellido(String nombre) => apellidoDe(nombre).toUpperCase();
 }

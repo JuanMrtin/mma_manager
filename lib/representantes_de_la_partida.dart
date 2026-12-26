@@ -231,7 +231,7 @@ extension RepresentantesDeLaPartida on Manager {
     final String clave = 'agencia.n${++representantes.creadas}';
     final MercadoDeAgente m = MercadoDeAgente.values[r.nextInt(MercadoDeAgente.values.length)];
     final String lleva = f?.name ?? _nombreNuevo(m, r);
-    final String apellido = lleva.split(' ').last;
+    final String apellido = apellidoDe(lleva);
     String nombre = '$apellido ${const ['Management', 'Sports', 'Fight Agency', 'Partners'][r.nextInt(4)]}';
     if (representantes.oficinas.values.any((o) => o.nombre == nombre)) nombre = '$lleva Management';
     final Oficina o = oficinaNueva(clave, nombre, lleva, year - (f?.age ?? 32 + r.nextInt(14)), year, r,
@@ -679,7 +679,7 @@ extension RepresentantesDeLaPartida on Manager {
   }
 
   RandomEvent _losDosSonSuyos(ConTuAgente c, Oficina o, Fighter rival, Random r) => RandomEvent(
-        'Cobra de los dos lados de la jaula',
+        'Cobra de los dos lados',
         '${rival.name}, tu próximo rival, también es cliente de ${o.nombre}.\n'
             '${o.lleva} lo sabía al firmar la pelea. «Gane quien gane, gana la casa», dice. No le hace gracia ni a él.',
         'Que elija: él o tú',
@@ -819,7 +819,7 @@ extension RepresentantesDeLaPartida on Manager {
         final Oficina nueva = m._abreUnaNueva(r)
           ..lleva = quien
           ..caracter = CaracterDeAgente.leal
-          ..nombre = '${quien.split(' ').last} Management';
+          ..nombre = '${apellidoDe(quien)} Management';
         m.firmarRepresentante(nueva, TratoDeAgente(comision: max(4, nueva.comision - 2), meses: 24), confianza: 74);
         m.asi(Rasgo.lealtad, 5);
         m.gestoAnte(Mirada.representantes, -2);

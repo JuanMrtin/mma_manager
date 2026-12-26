@@ -1460,7 +1460,7 @@ extension EscenasDeLaCarreraDos on Manager {
       f.chin = min(f.maxChin, f.chin + 2);
       return RandomEvent(
         'Has encontrado las llaves',
-        'A la primera. Y te acuerdas del número de tu casa de cuando eras pequeño.\nEn la jaula, eso sí, los golpes te pillan más frío.',
+        'A la primera. Y te acuerdas del número de tu casa de cuando eras pequeño.\nEn las peleas, eso sí, los golpes te pillan más frío.',
         'Seguir cuidándote',
         'Recuperar algún asalto duro',
         (_) {
@@ -1576,7 +1576,7 @@ extension EscenasDeLaCarreraDos on Manager {
           )
         : RandomEvent(
             'Era solo un dibujo',
-            'Tres meses. En la jaula no funciona: cuando sale, ya te han dado.\n$el mira la servilleta por los dos lados.',
+            'Tres meses. Peleando no funciona: cuando sale, ya te han dado.\n$el mira la servilleta por los dos lados.',
             'Decirle que no pasa nada',
             'Decirle lo que te ha costado',
             (_) {
@@ -2301,7 +2301,7 @@ extension EscenasDeLaCarreraDos on Manager {
       },
       (_) {
         acabarHistoria(h, Desenlace.pasado);
-        if (monta) buildPlayerGym('Gimnasio ${currentFighter.name.split(' ').last}');
+        if (monta) buildPlayerGym('Gimnasio ${apellidoDe(currentFighter.name)}');
         retire(monta ? 'Colgó las guantillas en la pared de su propio gimnasio.' : 'Una mañana tardó diez minutos en cerrar las manos y supo que ya estaba.', voluntaria: true);
         return monta ? 'Clavas un clavo en la pared vacía y cuelgas las guantillas. El primer alumno llega a las cinco.' : 'Las abres. Las cierras. Ya no hace falta más.';
       },

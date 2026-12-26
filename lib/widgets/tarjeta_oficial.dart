@@ -17,7 +17,7 @@ import '../theme/app_theme.dart';
 import 'kit.dart';
 import 'tx.dart';
 
-String _corto(String nombre) => nombre.trim().split(RegExp(r'\s+')).last;
+String _corto(String nombre) => apellidoDe(nombre);
 String _apellido(String nombre) => _corto(nombre).toUpperCase();
 
 class LecturaDecision extends StatefulWidget {

@@ -37,11 +37,43 @@ const Map<String, Map<String, String>> kDiccionarios = {'en': kEsEn, 'pt': kEsPt
 
 /// Texto en el idioma activo. En español, tal cual.
 String traducir(String texto) {
-  if (appLang == 'es' || texto.isEmpty) return texto;
+  if (texto.isEmpty) return texto;
+  if (appLang == 'es') return pulir(texto, 'es');
   final _Idioma? i = _idioma(appLang);
   if (i == null) return texto;
-  return i.traducir(texto);
+  return pulir(i.traducir(texto), appLang);
 }
+
+/// Lo que solo se estropea al juntar trozos: el punto de «Jr.» y el de la frase
+/// («Jr..»), «de el Grand Prix» y «1 meses». Se arregla al pintar, así vale
+/// también para lo que ya estaba guardado.
+String pulir(String texto, String idioma) {
+  final RegExp? sobra = _sucio[idioma];
+  if (sobra == null || !sobra.hasMatch(texto)) return texto;
+  String t = texto.replaceAll(_dosPuntos, '.');
+  if (idioma == 'es') {
+    t = t
+        .replaceAllMapped(_contraccion, (m) => m[1] == 'de' ? 'del' : 'al')
+        .replaceAll('Han pasado 1 años', 'Ha pasado 1 año');
+  }
+  return t.replaceAllMapped(_plural[idioma]!, (m) => '1 ${_singular[idioma]![m[1]]}');
+}
+
+/// Dos puntos seguidos que no son puntos suspensivos.
+final RegExp _dosPuntos = RegExp(r'(?<!\.)\.\.(?!\.)');
+final RegExp _contraccion = RegExp(r'(?<![\p{L}])(de|a) el(?![\p{L}])', unicode: true);
+const Map<String, Map<String, String>> _singular = {
+  'es': {'meses': 'mes', 'años': 'año', 'combates': 'combate', 'peleas': 'pelea', 'semanas': 'semana', 'días': 'día', 'victorias': 'victoria', 'derrotas': 'derrota', 'defensas': 'defensa', 'puestos': 'puesto', 'seguidores': 'seguidor', 'cinturones': 'cinturón'},
+  'en': {'months': 'month', 'years': 'year', 'fights': 'fight', 'weeks': 'week', 'days': 'day', 'wins': 'win', 'losses': 'loss', 'defenses': 'defense', 'followers': 'follower', 'belts': 'belt'},
+  'pt': {'meses': 'mês', 'anos': 'ano', 'lutas': 'luta', 'semanas': 'semana', 'dias': 'dia', 'vitórias': 'vitória', 'derrotas': 'derrota', 'defesas': 'defesa', 'seguidores': 'seguidor', 'cinturões': 'cinturão'},
+};
+final Map<String, RegExp> _plural = {
+  for (final e in _singular.entries) e.key: RegExp('(?<![\\d.,/-])1 (${e.value.keys.join('|')})(?![\\p{L}])', unicode: true),
+};
+final Map<String, RegExp> _sucio = {
+  for (final e in _singular.entries)
+    e.key: RegExp('(?<!\\.)\\.\\.(?!\\.)|${e.key == 'es' ? '(?<![\\p{L}])(?:de|a) el(?![\\p{L}])|' : ''}(?<![\\d.,/-])1 (?:${e.value.keys.join('|')})(?![\\p{L}])', unicode: true),
+};
 
 /// Lo mismo para un idioma concreto (lo usan los tests).
 String traducirA(String idioma, String texto) {

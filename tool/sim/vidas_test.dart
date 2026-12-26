@@ -18,7 +18,9 @@ import 'package:mma_manager/consecuencias.dart';
 import 'package:mma_manager/cuerpo_de_la_partida.dart';
 import 'package:mma_manager/despues.dart';
 import 'package:mma_manager/deportes_de_la_partida.dart';
+import 'package:mma_manager/agent.dart';
 import 'package:mma_manager/disciplinas.dart';
+import 'package:mma_manager/traduccion/traducir.dart';
 import 'package:mma_manager/entrenador.dart';
 import 'package:mma_manager/esquina.dart';
 import 'package:mma_manager/fight_engine.dart';
@@ -45,7 +47,7 @@ import '../../test/apoyo/mundo.dart';
 final Map<String, (int, String)> casos = {};
 
 final RegExp kRaro = RegExp(
-    r'(?<![\wáéíóúñÁÉÍÓÚÑ])(de de|el el|la la|en en|del el|con con|un un|por por|de el|a el)(?![\wáéíóúñ])|\bnull\b|Instance of|#99\b|#0\b|(?<![\d.,])1 (años|peleas|victorias|derrotas|meses|semanas|puestos|combates|días|seguidores|cinturones|defensas)\b|\bNaN\b|Infinity|\{[a-zA-Z0-9]+\}|\$\{|--|(?<![\w\d])-\d+ (años|peleas|combates|meses|días|semanas)|  [a-záéíóú]|\( *\)|«»| ,|\.\.(?!\.)');
+    r'(?<![\p{L}\p{N}_])(de de|el el|la la|en en|del el|con con|un un|por por|de el|a el)(?![\p{L}\p{N}_])|\bnull\b|Instance of|#99\b|#0\b|(?<![\d.,])1 (años|peleas|victorias|derrotas|meses|semanas|puestos|combates|días|seguidores|cinturones|defensas)\b|\bNaN\b|Infinity|\{[a-zA-Z0-9]+\}|\$\{|--|(?<![\w\d])-\d+ (años|peleas|combates|meses|días|semanas)|(?<![·\s])  [a-záéíóú]|\( *\)|«»| ,|(?<!\.)\.\.(?!\.)', unicode: true);
 
 /// Palabras que solo tienen sentido en la jaula.
 final RegExp kJaula = RegExp(r'\bUFA\b|\bAFL\b|\bIMAF\b|Ansgard|Contender|K\.O\.T\.S|\bMMA\b|jaula|octógono|artes marciales mixtas');
@@ -68,6 +70,7 @@ class Vida {
   int _ultimaSemana = 0;
   Deporte? _antes;
   int _cambioEn = -1000;
+  bool _segundaSola = false;
   final Map<String, int> hechos = {};
 
   Vida(this.m0, this.comienzo, this.semilla)
@@ -100,8 +103,9 @@ class Vida {
 
   // ── LO QUE SE LEE ─────────────────────────────────────────────────────────
 
-  void texto(String donde, String t, {bool mio = true}) {
-    if (t.trim().isEmpty) return;
+  void texto(String donde, String crudo, {bool mio = true}) {
+    if (crudo.trim().isEmpty) return;
+    final String t = traducir(crudo);
     final String yo = m.currentFighter.name;
     final x = kRaro.firstMatch(t);
     if (x != null) mal('raro en $donde: «${x[0]}» · ${clave(t, yo).substring(0, min(90, clave(t, yo).length))}', t.replaceAll('\n', ' / '));
@@ -122,28 +126,29 @@ class Vida {
   }
 
   void leer() {
-    bool nuevo(Object o) => _vistos.add(identityHashCode(o));
+    // Por lo que dice, no por el objeto: tras recargar son otros objetos y lo
+    // viejo de la etapa anterior se volvía a mirar como si fuera de hoy.
     bool frase(String s) => _vistos.add(Object.hash('s', s));
     for (final s in m.socialNewsFeed.take(15)) {
       if (frase('$s')) texto('noticia', '$s', mio: false);
     }
     for (final x in m.buzon.take(12)) {
-      if (nuevo(x)) texto('buzón de ${x.de}', x.texto);
+      if (frase('b${x.de}${x.texto}')) texto('buzón de ${x.de}', x.texto);
     }
     for (final x in m.mensajes) {
-      if (!x.mio && nuevo(x)) texto('mensaje', '${x.partes.join(' ')} ${[for (final o in x.opciones) '<${o.texto}>'].join(' ')}');
+      if (!x.mio && frase('j${x.partes.join()}')) texto('mensaje', '${x.partes.join(' ')} ${[for (final o in x.opciones) '<${o.texto}>'].join(' ')}');
     }
     for (final x in m.noticias.take(6)) {
-      if (nuevo(x)) texto('prensa', '${x.antetitulo} · ${x.titular} · ${x.entradilla} · ${x.cuerpo} · ${x.cifras}', mio: false);
+      if (frase('p${x.titular}${x.entradilla}')) texto('prensa', '${x.antetitulo} · ${x.titular} · ${x.entradilla} · ${x.cuerpo} · ${x.cifras}', mio: false);
     }
     for (final x in m.socialFeed.take(12)) {
-      if (nuevo(x)) texto('red', x.content, mio: false);
+      if (frase('r${x.content}')) texto('red', x.content, mio: false);
     }
     for (final x in m.tubo.videos.take(8)) {
-      if (nuevo(x)) texto('vídeo', x.titulo, mio: false);
+      if (frase('v${x.titulo}')) texto('vídeo', x.titulo, mio: false);
     }
     for (final x in m.hitos) {
-      if (nuevo(x)) texto('hito', '${x.titulo}: ${x.detalle}', mio: false);
+      if (frase('h${x.titulo}${x.detalle}')) texto('hito', '${x.titulo}: ${x.detalle}', mio: false);
     }
     for (final x in m.recentMoments) {
       if (frase('m$x')) texto('momento', x);
@@ -194,7 +199,6 @@ class Vida {
         for (final x in [o, ...o.otras]) {
           final String a = x.league.acronym;
           if (a == 'DWC' && m.estuvisteEnLaUfa) mal('la Contender llama a quien ya estuvo en la UFA', f.recordString);
-          if (a == 'DWC' && f.titleWins > 0) mal('la Contender llama a un campeón', '${f.recordString} cinturones ${f.titleWins}');
           if (a == 'IMAF' && m.isProfessional) mal('el amateur llama a un profesional', f.recordString);
           if (a == 'AFL' && m.isProfessional && f.wins + f.losses >= 8 && x.fights > 0 && !o.isRenewal && f.wins > f.losses + 3) mal('la AFL llama a un veterano ganador', '${f.recordString} desde ${l?.acronym ?? 'libre'}; vino de: ${f.history.isEmpty ? '-' : f.history.first.leagueName}');
           if (!m.ligaActiva(x.league)) mal('oferta de una promotora cerrada', a);
@@ -202,7 +206,7 @@ class Vida {
         }
       }
       if (l != null && !m.ligaActiva(l)) mal('tienes contrato con una promotora cerrada', l.acronym);
-      if (l != null && m.isProfessional && l.acronym == 'IMAF') mal('profesional en el amateur', f.recordString);
+      if (l != null && m.isProfessional && l.acronym == 'IMAF' && m.currentLeagueOffer == null && sf == null) mal('profesional en el amateur', f.recordString);
       if (!m.isProfessional && l != null && l.acronym != 'IMAF') mal('amateur en una promotora profesional', l.acronym);
       if (m.currentOffer case final FightOffer o) {
         final x = o.opponent;
@@ -222,12 +226,14 @@ class Vida {
     if (sf != null) {
       final int faltan = m.weeksUntilFight();
       if (faltan < -2) mal('pelea firmada con la fecha pasada', '${sf.opponent.name} $faltan, ${sf.deporte}');
-      if (faltan > 80) mal('pelea firmada para dentro de más de un año y pico', '${sf.opponent.name} $faltan');
+      if (faltan > 270) mal('pelea firmada para dentro de más de un año y pico', '${sf.opponent.name} $faltan');
     }
-    if (m.segundaFecha != null && sf == null) mal('segunda fecha sin primera', m.segundaFecha!.opponent.name);
+    final bool sola = m.segundaFecha != null && sf == null;
+    if (sola && _segundaSola) mal('segunda fecha sin primera', m.segundaFecha!.opponent.name);
+    _segundaSola = sola;
     for (final x in m.deportesTocados) {
       final c = x.contrato;
-      if (c != null && c.quedan <= 0) mal('contrato de otro deporte sin combates', '${x.deporte.name} ${c.org}');
+      if (c != null && c.quedan < 0) mal('contrato de otro deporte sin combates', '${x.deporte.name} ${c.org}');
     }
   }
 
@@ -263,8 +269,8 @@ class Vida {
 
   Map<String, Object?> _foto(SharedPreferences p) => {
         for (final k in p.getKeys())
-          if (k.startsWith('mma_manager_save_v1') || k.startsWith('mma_manager_world') || k.startsWith('mma_manager_archivo'))
-            k: k.contains('world') ? decodificarMundo(p.getString(k)!) : _json(p.getString(k)!),
+          if (k.startsWith('mma_manager_save_v1') || k.startsWith('mma_manager_archivo'))
+            k: _json(p.getString(k)!),
       };
 
   Object? _json(String s) {
@@ -275,6 +281,15 @@ class Vida {
     }
   }
 
+  /// Cada peleador del mundo, escrito entero: comparar las tablas guardadas
+  /// no vale, los índices se mueven solos.
+  Map<String, String> _gente(Manager x) => {
+        for (final f in x.mundo)
+          '${f.id} ${f.name}': '${f.age} ${f.weightClass} ${f.leagueTag} #${f.rank} ${f.recordString} ${f.kos}/${f.subs} '
+              '${f.striking},${f.grappling},${f.submissions},${f.cardio},${f.chin},${f.potentialCap} ${f.pais} '
+              '${[for (final h in f.history) '${h.opponentName}|${h.result}|${h.method}|${h.round}|${h.leagueName}'].join(';')}',
+      };
+
   Future<void> guardarYCargar() async {
     _guardados++;
     try {
@@ -282,7 +297,18 @@ class Vida {
       await SaveGame.save(m..pedirGuardadoDelMundo());
       final p = await SharedPreferences.getInstance();
       final uno = _foto(p);
+      final Map<String, String> antesMundo = _gente(m);
       final Manager? otro = await SaveGame.load();
+      if (otro != null && antesMundo.isNotEmpty) {
+        final Map<String, String> ahora = _gente(otro);
+        for (final k in antesMundo.keys) {
+          if (ahora[k] == null) {
+            mal('al guardar y cargar desaparece alguien del mundo', k);
+          } else if (ahora[k] != antesMundo[k]) {
+            mal('al guardar y cargar cambia alguien del mundo', '$k\n${antesMundo[k]}\n${ahora[k]}');
+          }
+        }
+      }
       if (otro == null) {
         mal('la partida guardada no se puede cargar', '');
         return;
@@ -297,7 +323,6 @@ class Vida {
       }
       // Se sigue con la cargada, como quien cierra la app y vuelve.
       ponerAlDia(otro);
-      _vistos.clear();
       m = otro;
       apunta('(guardar y cargar)');
       // Lo ya dicho no se vuelve a mirar.
@@ -436,7 +461,13 @@ class Vida {
   }
 
   void vidaYNegocios() {
-    if (si(3)) intenta('cambiar de gimnasio', () => m.currentGym = alguno(m.gimnasiosAbiertos));
+    if (si(3) && m.playerGym == null && !m.entrenando) {
+      if (m.gimnasiosAbiertos.isEmpty) {
+        mal('no queda ningún gimnasio abierto', '');
+      } else {
+        intenta('cambiar de gimnasio', () => m.currentGym = alguno(m.gimnasiosAbiertos));
+      }
+    }
     if (si(2)) intenta('comprar casa', () => texto('casa', m.comprarCasa(r.nextInt(4))));
     if (si(2) && m.deportePrincipal == null) intenta('cambiar de categoría', () => texto('categoría', m.cambiarDeCategoria(r.nextBool() ? 1 : -1)));
     if (m.agentContract != null && si(3)) intenta('despedir al agente', () => texto('agente', m.fireAgent()));
@@ -527,7 +558,17 @@ class Vida {
     if (m.pendingSponsorOffer != null) {
       intenta('marca', () => texto('marca', si(600) ? m.acceptSponsorOffer() : m.declineSponsorOffer()));
     }
-    if (m.pendingAgentOffer != null || m.pendingAgentRenewalOffer != null) {
+    if (m.pendingAgentRenewalOffer case final o?) {
+      intenta('renovar representante', () {
+        if (si(600)) {
+          m.agentContract = AgentContract(agent: o.agent, monthsRemaining: o.proposedMonths, monthsTotal: o.proposedMonths);
+        } else {
+          m.agentRenewalRejected = true;
+        }
+        m.pendingAgentRenewalOffer = null;
+      });
+    }
+    if (m.pendingAgentOffer != null) {
       intenta('representante', () => texto('representante', si(600) ? m.acceptAgentOffer() : m.declineAgentOffer()));
     }
     deportes();

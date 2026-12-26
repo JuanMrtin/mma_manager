@@ -690,7 +690,7 @@ extension TecnicosDeLaPartida on Manager {
   }
 
   String _quienLlama(Destino d, Motivo m, Tecnico? t, Random r, String quien) {
-    if (d == Destino.suLocal) return 'Gimnasio ${quien.split(' ').last}';
+    if (d == Destino.suLocal) return 'Gimnasio ${apellidoDe(quien)}';
     if (d != Destino.otroGimnasio && d != Destino.conLosSuyos) return '';
     final GymTier hoy = currentGym?.tier ?? tierDeTuGimnasio(playerGym?.level ?? 1);
     final List<Gym> sitios = [

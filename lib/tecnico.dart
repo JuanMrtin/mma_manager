@@ -8,6 +8,7 @@
 // lib/tecnicos_de_la_partida.dart. Sin interfaz (test/oferta_al_tecnico_test.dart).
 import 'dart:math';
 
+import 'fighter.dart' show apellidoDe;
 import 'gym.dart';
 
 /// Lo que fue antes de entrenar.
@@ -52,7 +53,7 @@ class Tecnico {
   });
 
   /// El gimnasio que montaría.
-  String get suGimnasio => 'Gimnasio ${nombre.split(' ').last}';
+  String get suGimnasio => 'Gimnasio ${apellidoDe(nombre)}';
 
   List<Object> toRow() =>
       [clave, nombre, nacio, region, pasado.name, lleva.name, habla.name, ensena, fama, if (contado) 1];

@@ -1003,7 +1003,13 @@ class Manager {
 
   // ── PELEA EN CASA / FUERA (lib/sede.dart) ──
   /// El país del jugador: donde pelea en casa y desde donde viaja.
-  String paisDelJugador = 'España';
+  /// Tu país. Lo de los otros deportes se celebra en casa: si cambia, también.
+  String get paisDelJugador => _paisDelJugador;
+  String _paisDelJugador = 'España';
+  set paisDelJugador(String pais) {
+    _paisDelJugador = pais;
+    losDeportes.mundo.paisDeCasa = pais;
+  }
 
   /// La pelea que viene (la firmada o la que te ofrecen) es en tu país.
   bool get isNextFightHome {
@@ -1613,6 +1619,7 @@ Manager({
     if (!_enSesionDeSparring) _sparring = null;
     mirarTuGente();
     if (scheduledFight == null) pasaLaSegundaFecha();
+    soltarElAmateur();
 
     // El establo: lo que tocaba hoy y no se decidió lo lleva tu ayudante, y la
     // promotora busca rival a quien esté para pelear.
@@ -14869,7 +14876,8 @@ Manager({
   void _contarHistoria(Historia h) {
     final String el = nombreDeId(h.quien);
     final Hecho? origen = archivo.hecho(h.origen);
-    if (el.isEmpty || origen == null) {
+    // El de una partida de antes que saliera con quien no es nadie, se cierra.
+    if (el.isEmpty || origen == null || (h.tipo.reencuentro && !esDePersonas(origen))) {
       historias.abiertas.remove(h);
       return;
     }
@@ -14991,7 +14999,7 @@ Manager({
         f.morale = (f.morale + 8).clamp(0, 100);
         if (m.peleasTu) {
           m.irDeSparring(h.quien, sesiones: 2);
-          return 'Quedáis para mañana. Cuatro días los dos solos en la jaula, sin nadie mirando.';
+          return 'Quedáis para mañana. Cuatro días los dos solos entrenando, sin nadie mirando.';
         }
         if (!m.entrenando) return 'Unos días de los que no se olvidan.';
         return 'Unos días de los que no se olvidan.\n${Efecto(m).iq(1).fatiga(6).deHoy}';
@@ -16276,7 +16284,7 @@ Manager({
   Fighter? tuHijoSeHacePeleador({Random? rng, String? propio}) {
     final Random r = rng ?? _rng;
     final String padre = tuNombreDeSiempre;
-    final String apellido = padre.trim().split(' ').last;
+    final String apellido = apellidoDe(padre);
     final Set<String> usados = nombresOcupados;
     String nombre = '${propio ?? kNombresDeHijo[r.nextInt(kNombresDeHijo.length)]} $apellido';
     for (int i = 0; usados.contains(nombre) && i < 30; i++) {
@@ -17809,7 +17817,7 @@ Manager({
   /// cada vez que gano me ofrecen un nuevo contrato").
   void _quizaContratoAnticipado() {
     final League? liga = currentLeague;
-    if (liga == null || liga.acronym != 'UFA' || currentLeagueOffer != null) return;
+    if (liga == null || liga.acronym != 'UFA' || currentLeagueOffer != null || isRetired) return;
     final f = currentFighter;
     if (victoriasEnElContrato < 3 || f.rank > 15 || fightsLeftOnContract < 1) return;
     if (anticipadoOfrecido) return;
@@ -19315,6 +19323,19 @@ Manager({
   int _victoriasParaElegirRival() =>
       _leagueWins() + (creditoDeLlegada - 2 * _leagueLosses()).clamp(0, 9);
 
+  /// El torneo amateur no es sitio para un profesional: quien acaba el Mundial
+  /// y no firma lo que le ofrecen se quedaba peleando allí de profesional, y
+  /// hasta le renovaban. Se queda libre, como cualquiera.
+  void soltarElAmateur() {
+    if (!isProfessional || currentLeague?.acronym != 'IMAF' || scheduledFight != null || currentLeagueOffer != null) return;
+    currentLeague = null;
+    contrato = null;
+    fightsLeftOnContract = 0;
+    contractSize = 0;
+    currentContractPurse = 0;
+    currentOffer = null;
+  }
+
   void declineLeagueOffer() { 
     if (currentLeagueOffer != null) {
       final LeagueOffer o = currentLeagueOffer!;
@@ -19351,6 +19372,7 @@ Manager({
             'Ninguna otra promotora te llamará hasta entonces.');
       }
       currentLeagueOffer = null; 
+      soltarElAmateur();
     }
   }
 
@@ -20388,7 +20410,10 @@ Manager({
   /// menos la que lo ganó.
   void sincronizarDefensas() {
     for (final c in leagueChampions.values) {
-      if (c.fighterName != currentFighter.name) continue;
+      // Solo las que se quedaron a cero: repasar siempre sumaba de más. Y con
+      // dos cinturones en la misma liga no se sabe de cuál es cada victoria.
+      if (c.fighterName != currentFighter.name || c.defenses != 0) continue;
+      if (leagueChampions.values.where((x) => x.fighterName == c.fighterName && x.leagueAcronym == c.leagueAcronym).length > 1) continue;
       final liga = availableLeagues.where((l) => l.acronym == c.leagueAcronym);
       if (liga.isEmpty) continue;
       final int desde = c.yearWon * 12 + c.monthWon;
@@ -20487,6 +20512,8 @@ Manager({
         if (identical(f, currentFighter)) puesto = f.rank;
       }
     }
+    // Con el cinturón sin estar en juego se pierde y se sigue de campeón.
+    if (puesto == 0) return;
     _addSocialNews(puesto == 99
         ? 'Tras la derrota, ${currentFighter.name} sale del ranking.'
         : 'Tras la derrota, ${currentFighter.name} cae al puesto #$puesto.');
@@ -22146,7 +22173,9 @@ Manager({
   }
 
   void evaluateContractRenewal(int originalSize) {
-    if (currentLeague == null) return;
+    // El avance de la noche puede haberte retirado: a quien cuelga los guantes
+    // no se le renueva.
+    if (currentLeague == null || isRetired) return;
     if (!_saltarClausula) apuntarTuSitio();
 
     final String acronym    = currentLeague!.acronym;

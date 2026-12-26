@@ -4333,7 +4333,7 @@ class _PantallaBoxeoState extends State<PantallaBoxeo> {
   /// El titular sobre la noche, como en el resultado de la jaula.
   Widget _cabecera(String titular, bool gano, bool nulo, String comoAcabo) {
     Widget nombre(String n, TextAlign a) => Expanded(
-          child: Tx(n.trim().split(RegExp(r'\s+')).last.toUpperCase(),
+          child: Tx(apellidoDe(n).toUpperCase(),
               textAlign: a, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.display(size: 15, color: AppColors.text)),
         );
     return SizedBox(

@@ -143,7 +143,8 @@ extension HistoriaEscenas on Manager {
         return f == null ? null : _elQueTeImita(f);
       case EscenaDeLaHistoria.laManeraDeTuMaestro:
         final l = entrenando ? linajes.maestrosDe(tuId).firstOrNull : null;
-        return l == null ? null : _laManera(l.maestro);
+        // Sin nombre que ponerle no hay escena: la frase salía empezando en blanco.
+        return l == null || nombreDeId(l.maestro).isEmpty ? null : _laManera(l.maestro);
       case EscenaDeLaHistoria.elAlumnoDeEnfrente:
         final l = entrenando ? linajes.alumnosDe(tuId).where((l) => persona(l.alumno) == null && !companeros.contains(nombreDeId(l.alumno))).firstOrNull : null;
         return l == null || playerGym == null ? null : _elAlumnoDeEnfrente(l.alumno);

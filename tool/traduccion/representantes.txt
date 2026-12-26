@@ -550,9 +550,9 @@ ES: tres peleas en un año
 EN: three fights in a year
 PT: três lutas em um ano
 
-ES: Cobra de los dos lados de la jaula
-EN: Paid from both sides of the cage
-PT: Recebe dos dois lados da jaula
+ES: Cobra de los dos lados
+EN: Paid by both sides
+PT: Recebe dos dois lados
 
 ES: {0}, tu próximo rival, también es cliente de {1}.
 EN: {0}, your next opponent, is also a client of {1}.

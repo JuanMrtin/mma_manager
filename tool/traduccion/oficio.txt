@@ -10361,9 +10361,9 @@ ES: A la primera. Y te acuerdas del número de tu casa de cuando eras pequeño.
 EN: First try. And you remember the number of your childhood home.
 PT: De primeira. E se lembra do número da casa da sua infância.
 
-ES: En la jaula, eso sí, los golpes te pillan más frío.
-EN: In the cage, though, the punches catch you colder.
-PT: Na jaula, porém, os golpes te pegam mais frio.
+ES: En las peleas, eso sí, los golpes te pillan más frío.
+EN: In fights, though, the punches catch you colder.
+PT: Nas lutas, porém, os golpes te pegam mais frio.
 
 ES: Seguir cuidándote
 EN: Keep taking care of yourself
@@ -10541,9 +10541,9 @@ ES: Era solo un dibujo
 EN: It was just a drawing
 PT: Era só um desenho
 
-ES: Tres meses. En la jaula no funciona: cuando sale, ya te han dado.
-EN: Three months. In the cage it doesn't work: by the time it comes out, you've been hit.
-PT: Três meses. Na jaula não funciona: quando sai, já te acertaram.
+ES: Tres meses. Peleando no funciona: cuando sale, ya te han dado.
+EN: Three months. In a fight it doesn't work: by the time it comes out, you've been hit.
+PT: Três meses. Lutando não funciona: quando sai, já te acertaram.
 
 ES: {0} mira la servilleta por los dos lados.
 EN: {0} looks at both sides of the napkin.

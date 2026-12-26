@@ -136,7 +136,8 @@ extension VivirDelDeporte on Manager {
     }
     if (currentLeague != null) return;
     // Quien nunca ha pisado la jaula, ni la noticia de que le seleccionaron.
-    if (sinPelear) {
+    // Quien entró de profesional y se volvió antes de pelear, sigue siéndolo.
+    if (sinPelear && universo.etapas.every((e) => e.deporte != null)) {
       bool sobra(String s) => RegExp(r'IMAF|Ansgard|\bAFL\b').hasMatch(s) && s.contains(f.name);
       socialNewsFeed.removeWhere(sobra);
       socialFeed.removeWhere((p) => sobra(p.content));
@@ -194,6 +195,15 @@ extension VivirDelDeporte on Manager {
       _entrenarLoDe(d);
       currentLeagueOffer = null;
       currentOffer = null;
+      // El amateur que se va deja el torneo: volverán a invitarle si vuelve.
+      // Y el profesional que se quedó en él, también.
+      if (currentLeague?.acronym == 'IMAF') {
+        currentLeague = null;
+        contrato = null;
+        fightsLeftOnContract = 0;
+        contractSize = 0;
+        currentContractPurse = 0;
+      }
     } else {
       // Un profesional que vuelve ya debutó.
       if (isProfessional) firstLeagueOfferSent = true;

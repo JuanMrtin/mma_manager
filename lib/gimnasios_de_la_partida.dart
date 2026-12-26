@@ -743,7 +743,7 @@ extension GimnasiosDeLaPartida on Manager {
   GimnasioVivo abrirGimnasio(Tecnico t, {Hecho? causa, Random? r, String? ciudad, String? nombre}) {
     final Random x = r ?? _azarDelMes(5);
     final List<String> ciudades = kCiudadesDeRegion[t.region] ?? kCiudadesDeRegion['España']!;
-    final String apellido = t.nombre.split(' ').last;
+    final String apellido = apellidoDe(t.nombre);
     final Set<String> usados = {for (final g in gimnasios.casas.values) g.nombre};
     final String como = nombre ??
         ['Gimnasio $apellido', 'Escuela $apellido', 'Academia $apellido', 'Club $apellido'].firstWhere((n) => !usados.contains(n),

@@ -422,7 +422,7 @@ extension _Tarjetas on _HomeScreenState {
               Tx((todas[i].etiqueta ?? '').toUpperCase(),
                   maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.label(size: 9)),
               const SizedBox(height: 2),
-              Tx(todas[i].opponent.name.split(' ').last,
+              Tx(apellidoDe(todas[i].opponent.name),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),

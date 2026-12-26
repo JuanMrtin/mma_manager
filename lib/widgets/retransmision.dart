@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 
 import '../esquina.dart';
+import '../fighter.dart' show apellidoDe;
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/marca.dart';
@@ -103,7 +104,7 @@ class BloqueDeNombre extends StatelessWidget {
             const SizedBox(width: 5),
           ],
           Flexible(
-            child: Tx(nombre.trim().split(RegExp(r'\s+')).last,
+            child: Tx(apellidoDe(nombre),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 textAlign: tuyo ? TextAlign.left : TextAlign.right,
