@@ -20,6 +20,7 @@ class Combate2D extends StatefulWidget {
     required this.alVer,
     this.alSumar,
     this.alEmpezar,
+    this.alResolver,
     this.velocidad = 1,
     this.saludo = true,
     this.recinto = Recinto.deSiempre,
@@ -49,6 +50,9 @@ class Combate2D extends StatefulWidget {
   /// Cada movimiento del minuto, cuando empieza a verse: para el rótulo de
   /// debajo, que dice lo que está pasando.
   final ValueChanged<Suceso>? alEmpezar;
+
+  /// Cuando un derribo, un pase o un raspado se decide: antes no se sabe.
+  final ValueChanged<Suceso>? alResolver;
   final double velocidad;
 
   /// Empezar saludándose. Sin él, para repetir una jugada suelta.
@@ -115,6 +119,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   /// Los movimientos en orden y por cuál va anunciando.
   List<Suceso> _porAnunciar = const [];
   int _anunciado = 0;
+  List<(double, Suceso)> _porResolver = const [];
+  int _resuelto = 0;
   List<Suma> _llevan = const [Suma(), Suma()];
 
   /// Cuándo se da por vista cada línea: al conectar lo último que cuenta.
@@ -409,6 +415,12 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     _sumado = 0;
     _porAnunciar = [...sucesos]..sort((a, b) => a.ms.compareTo(b.ms));
     _anunciado = 0;
+    _porResolver = [
+      for (final s in sucesos)
+        if (const {Accion.derribo, Accion.derriboParado, Accion.pase, Accion.raspado}.contains(s.accion))
+          (s.ms + s.dura * s.accion.momento, s),
+    ]..sort((a, b) => a.$1.compareTo(b.$1));
+    _resuelto = 0;
     _llevan = const [Suma(), Suma()];
     _lanceVisto = {
       for (final s in sucesos)
@@ -477,6 +489,10 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       // El índice avanza aparte: con `?.`, si nadie escucha, ni se evaluaría.
       final Suceso empieza = _porAnunciar[_anunciado++];
       widget.alEmpezar?.call(empieza);
+    }
+    while (_resuelto < _porResolver.length && _porResolver[_resuelto].$1 <= delGuion) {
+      final Suceso hecho = _porResolver[_resuelto++].$2;
+      widget.alResolver?.call(hecho);
     }
     bool suma = false;
     while (_sumado < _sumas.length && _sumas[_sumado].$1 <= delGuion) {

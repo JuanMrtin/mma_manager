@@ -3866,12 +3866,11 @@ class _FightScreenState extends State<FightScreen>
     final String x = s.quien == 0 ? widget.playerFighter.name : widget.opponentFighter.name;
     final String y = s.quien == 0 ? widget.opponentFighter.name : widget.playerFighter.name;
     final String? gordo = switch (s.accion) {
-      Accion.derribo => '$x derriba a $y.',
-      Accion.derriboParado => '$x busca el derribo y $y lo defiende.',
+      Accion.derribo || Accion.derriboParado => '$x entra al derribo.',
       Accion.caida => '¡$x tumba a $y!',
       Accion.intentoDeSumision => '$x busca la sumisión.',
-      Accion.pase => '$x mejora su posición en el suelo.',
-      Accion.raspado => '$x le da la vuelta y se pone encima.',
+      Accion.pase => '$x busca mejorar la posición.',
+      Accion.raspado => '$x intenta darle la vuelta.',
       Accion.levantarse => 'Vuelven a estar de pie.',
       Accion.alSuelo => 'La pelea se va al suelo.',
       Accion.clinch => '$x se agarra en el clinch.',
@@ -3894,6 +3893,22 @@ class _FightScreenState extends State<FightScreen>
       _ => null,
     };
     if (golpe != null) _seVe.value = golpe;
+  }
+
+  /// Cómo ha quedado el derribo, el pase o el raspado, cuando se ve.
+  void _resolver(Suceso s) {
+    final String x = s.quien == 0 ? widget.playerFighter.name : widget.opponentFighter.name;
+    final String y = s.quien == 0 ? widget.opponentFighter.name : widget.playerFighter.name;
+    final String? como = switch (s.accion) {
+      Accion.derribo => '$x derriba a $y.',
+      Accion.derriboParado => '$y defiende el derribo.',
+      Accion.pase => '$x mejora su posición en el suelo.',
+      Accion.raspado => '$x le da la vuelta y se pone encima.',
+      _ => null,
+    };
+    if (como == null) return;
+    _seVe.value = como;
+    _rotuloHasta = s.ms + s.dura + 600;
   }
 
   void _tramoVisto(int n) {
@@ -4638,6 +4653,7 @@ class _FightScreenState extends State<FightScreen>
             recinto: widget.recinto,
             alSumar: (l) => _vivo.value = l,
             alEmpezar: _anunciar,
+            alResolver: _resolver,
           ),
           if (_rotulo case final r?) _vistaRotulo(r, arriba: true),
         ]),

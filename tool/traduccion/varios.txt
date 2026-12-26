@@ -10945,9 +10945,21 @@ ES: {0} derriba a {1}.
 EN: {0} takes {1} down.
 PT: {0} derruba {1}.
 
-ES: {0} busca el derribo y {1} lo defiende.
-EN: {0} shoots for the takedown and {1} stuffs it.
-PT: {0} busca a queda e {1} defende.
+ES: {0} entra al derribo.
+EN: {0} shoots for the takedown.
+PT: {0} entra para a queda.
+
+ES: {0} defiende el derribo.
+EN: {0} stuffs the takedown.
+PT: {0} defende a queda.
+
+ES: {0} busca mejorar la posición.
+EN: {0} looks to improve position.
+PT: {0} busca melhorar a posição.
+
+ES: {0} intenta darle la vuelta.
+EN: {0} goes for the sweep.
+PT: {0} tenta a raspagem.
 
 ES: ¡{0} tumba a {1}!
 EN: {0} drops {1}!
