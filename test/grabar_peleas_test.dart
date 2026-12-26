@@ -154,8 +154,11 @@ void main() {
 
   testWidgets('graba una superpelea de jiu-jitsu entera', (tester) async {
     late _Camara camara;
-    // Con un rival a su altura, y si aun así acaba enseguida, otra.
-    for (int semilla = 5; semilla <= 16; semilla++) {
+    // Con un rival a su altura. Una sumisión puede acabar en un minuto: se
+    // graban varios y se queda el más largo.
+    String mejor = '';
+    int largo = 0;
+    for (int semilla = 5; semilla <= 24; semilla++) {
       sembrarAzar(semilla);
       final bytes = File('test/partidas/v8/campeon.json.gz').readAsBytesSync();
       SharedPreferences.setMockInitialValues((jsonDecode(utf8.decode(gzip.decode(bytes))) as Map).cast<String, Object>());
@@ -176,13 +179,13 @@ void main() {
       // Contra el mejor de su peso: un combate disputado.
       final int cat = disciplina(Deporte.jiujitsu).categoriaPara(m.currentFighter.weightClass);
       final gente = [for (final a in m.mundoDeDeportes.gente[Deporte.jiujitsu]!) if (a.cat == cat) a]
-        ..sort((a, b) => b.nivel.compareTo(a.nivel));
+        ..sort((a, b) => (a.nivel - 76).abs().compareTo((b.nivel - 76).abs()));
       m.firmarPropuesta(m.queTeLlamen(orgDeDeporte('bj.velada')!, contra: gente[semilla % 3].id));
       m.scheduledFight!
         ..targetWeek = m.week
         ..targetMonth = m.month
         ..targetYear = m.year;
-      camara = _Camara(tester, 'build/grabacion/bjj');
+      camara = _Camara(tester, 'build/grabacion/bjj_$semilla');
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 3));
       await _pon(tester, TatamiScreen(key: ValueKey(semilla), manager: m, momentosEnVideo: true, alCerrar: (_) async {}));
@@ -198,9 +201,14 @@ void main() {
         i++;
       }
       expect(find.byKey(const Key('seguirElTorneo')), findsOneWidget);
-      if (camara.n > _fps * 45) break;
+      await camara.rueda(_fps * 4);
+      if (camara.n > largo) {
+        largo = camara.n;
+        mejor = camara.carpeta;
+      }
+      if (camara.n > _fps * 75) break;
     }
-    await camara.rueda(_fps * 4);
+    Directory(mejor).renameSync('build/grabacion/bjj');
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 3));
   }, skip: !_grabar, timeout: const Timeout(Duration(minutes: 40)));
