@@ -92,6 +92,29 @@ class _Foto {
         acabado = c.acabado,
         hayArriba = c.arriba != null,
         arribaTu = identical(c.arriba, c.a);
+
+  /// Lo de antes del tramo, con los contadores y la postura de la última línea
+  /// que ya se ha visto.
+  _Foto.vista(_Foto f, CuentasDelLance n, int? suelo)
+      : puntosA = n.puntosA,
+        puntosB = n.puntosB,
+        periodosA = f.periodosA,
+        periodosB = f.periodosB,
+        totalA = n.totalA,
+        totalB = n.totalB,
+        marcadosA = n.marcadosA,
+        marcadosB = n.marcadosB,
+        faltasA = n.faltasA,
+        faltasB = n.faltasB,
+        periodo = f.periodo,
+        reloj = f.reloj,
+        cerrados = f.cerrados,
+        gasA = f.gasA,
+        gasB = f.gasB,
+        oro = f.oro,
+        acabado = f.acabado,
+        hayArriba = suelo == null ? f.hayArriba : suelo != 0,
+        arribaTu = suelo == null ? f.arribaTu : suelo > 0;
 }
 
 class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMixin {
@@ -178,7 +201,17 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
   /// El dibujo aún está contando el último tramo.
   bool get _enMarcha => _ahora != null && _vistas < _ahora!.relato.length;
 
-  _Foto get _mk => _enMarcha && _antes != null ? _antes! : _Foto(_ahora!);
+  _Foto get _mk {
+    final CombateDeTapiz c = _ahora!;
+    final _Foto? antes = _antes;
+    if (!_enMarcha || antes == null) return _Foto(c);
+    if (_vistas <= _desdeElTramo) return antes;
+    final Lance visto = c.relato[_vistas - 1];
+    return visto.cuentas == null ? antes : _Foto.vista(antes, visto.cuentas!, visto.suelo);
+  }
+
+  /// Cuántas líneas había al empezar el tramo que se está viendo.
+  int _desdeElTramo = 0;
 
   void _salir() {
     if (_c.hechos.isEmpty) widget.alEmpezar?.call();
@@ -249,6 +282,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     final int contados = c.relato.length;
     setState(() {
       _antes = _Foto(c);
+      _desdeElTramo = c.relato.length;
       if (_plan == PlanDeTapiz.guardar && !_puedeGuardar(c)) _plan = PlanDeTapiz.atacar;
       c.tramo(_plan, c.planDe(c.b));
       if (!c.acabado && c.periodo != periodo) {
@@ -377,6 +411,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     if (dejarlo != true || !mounted || c.acabado) return;
     setState(() {
       _antes = _Foto(c);
+      _desdeElTramo = c.relato.length;
       _consejoPendiente = false;
       c.abandonar();
     });
@@ -581,9 +616,6 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
   }
 
   Widget _marcador(CombateDeTapiz c, _Foto f) {
-    // Mientras se ve el tramo, los puntos son los de la última jugada vista.
-    final (int, int)? visto = _enMarcha && _vistas > 0 ? c.relato[_vistas - 1].puntos : null;
-    final int puntosA = visto?.$1 ?? f.puntosA, puntosB = visto?.$2 ?? f.puntosB;
     final int queda = c.r.segundos - f.reloj;
     final double transcurrido = (((f.periodo - 1) * c.r.segundos + f.reloj) / (c.r.periodos * c.r.segundos)).clamp(0.0, 1.0);
     final int total = f.marcadosA + f.marcadosB;
@@ -593,7 +625,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
         child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Expanded(child: BloqueDeNombre(c.a.nombre, AppTheme.skin.primary, tuyo: true)),
           TanteoCentral(
-            marcador: c.r.cincoJueces ? '${f.periodosA} - ${f.periodosB}' : c.r.jueces ? 'VS' : '${puntosA} - ${puntosB}',
+            marcador: c.r.cincoJueces ? '${f.periodosA} - ${f.periodosB}' : c.r.jueces ? 'VS' : '${f.puntosA} - ${f.puntosB}',
             reloj: f.acabado ? 'FINAL' : f.oro ? '--:--' : '${queda ~/ 60}:${(queda % 60).toString().padLeft(2, '0')}',
             acabada: f.acabado,
           ),

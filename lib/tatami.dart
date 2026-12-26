@@ -42,7 +42,9 @@ enum FormaDeGanar {
 /// De qué va una línea del relato: la pantalla le pone icono y color.
 enum TipoDeLance { ambiente, tanteo, marca, falta, reloj, final_ }
 
-/// Una línea del relato. No hay vídeo de estos deportes: se cuentan.
+typedef CuentasDelLance = ({int puntosA, int puntosB, int totalA, int totalB, int marcadosA, int marcadosB, int faltasA, int faltasB});
+
+/// Una línea del relato.
 class Lance {
   final String texto;
   final TipoDeLance tipo;
@@ -62,14 +64,14 @@ class Lance {
   /// La técnica del reglamento de la que habla, si habla de una (para dibujarla).
   final String tecnica;
 
-  /// El marcador (tuyo, del otro) al contar la línea.
-  final (int, int)? puntos;
+  /// Los contadores al contar la línea, para enseñarlos a la vez que ella.
+  final CuentasDelLance? cuentas;
 
   /// Cómo están al acabar la línea: 0, de pie; 1, en el suelo y tú encima; -1,
   /// en el suelo y el otro encima. Null, no se sabe.
   final int? suelo;
 
-  const Lance(this.texto, this.tipo, this.lado, this.periodo, this.segundo, this.nota, {this.oro = false, this.tecnica = '', this.suelo, this.puntos});
+  const Lance(this.texto, this.tipo, this.lado, this.periodo, this.segundo, this.nota, {this.oro = false, this.tecnica = '', this.suelo, this.cuentas});
 }
 
 class EnElTapiz {
@@ -152,7 +154,16 @@ class CombateDeTapiz {
   void _cuenta(String? texto, TipoDeLance tipo, {EnElTapiz? de, String nota = '', String tecnica = ''}) {
     if (texto != null && texto.isNotEmpty) {
       relato.add(Lance(texto, tipo, _lado(de), periodo, reloj, nota,
-          oro: oro, tecnica: tecnica, suelo: arriba == null ? 0 : (identical(arriba, a) ? 1 : -1), puntos: (a.puntos, b.puntos)));
+          oro: oro, tecnica: tecnica, suelo: arriba == null ? 0 : (identical(arriba, a) ? 1 : -1), cuentas: (
+            puntosA: a.puntos,
+            puntosB: b.puntos,
+            totalA: a.total,
+            totalB: b.total,
+            marcadosA: a.marcados,
+            marcadosB: b.marcados,
+            faltasA: a.faltas,
+            faltasB: b.faltas,
+          )));
     }
   }
 
@@ -371,12 +382,30 @@ class CombateDeTapiz {
     }
   }
 
+  /// Lo que solo puede hacer quien está encima, y quien está debajo.
+  static const Set<String> _soloArriba = {
+    'un pase de guardia', 'la montada', 'la rodilla en el vientre', 'un volteo', 'una cadena de volteos',
+    'un volteo desde el suelo', 'la espalda pegada al tapiz', 'una inmovilización de veinte segundos',
+    'una inmovilización de diez segundos', 'una inmovilización de cinco segundos', 'una inmovilización corta',
+    'una inmovilización', 'golpes desde arriba', 'palmas desde arriba', 'palmas que obligan a parar',
+    'un control casi con la espalda en el tapiz', 'un minuto de más encima',
+  };
+  static const Set<String> _soloDebajo = {'un raspado', 'una escapada', 'una inversión'};
+  /// Sacarlo del círculo es cosa de dos que están de pie.
+  static const Set<String> _soloDePie = {'un paso atrás que lo saca del círculo', 'un empujón que lo saca del círculo'};
+
+  bool _cabe(String que, EnElTapiz x) {
+    if (arriba == null) return true;
+    if (_soloDePie.contains(que)) return false;
+    return identical(arriba, x) ? !_soloDebajo.contains(que) : !_soloArriba.contains(que);
+  }
+
   Accion? _elige(EnElTapiz x) {
     final bool suelo = arriba != null;
     final double mejor = (x.hoy - _otro(x).hoy) / 20;
     final l = <(Accion, double)>[
       for (final c in r.acciones)
-        if (c.enElSuelo == null || c.enElSuelo == suelo)
+        if ((c.enElSuelo == null || c.enElSuelo == suelo) && _cabe(c.que, x))
           // Acabarlo es cosa de quien es claramente mejor o de quien pilla al
           // otro sin aire.
           (c, c.veces * (c.acaba ? (0.30 + mejor * 0.7 + (100 - _otro(x).gas) / 200).clamp(0.10, 2.0) : 1)),
@@ -392,7 +421,10 @@ class CombateDeTapiz {
 
   void _marca(EnElTapiz x) {
     final Accion? c = _elige(x);
-    if (c == null) return;
+    if (c == null) {
+      if (arriba != null) _cuenta(_dice('suelo', arriba!), TipoDeLance.tanteo);
+      return;
+    }
     if (c.acaba) {
       if (r.porPeriodos) {
         x.puntos += c.puntos;
