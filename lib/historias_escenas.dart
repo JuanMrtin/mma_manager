@@ -763,7 +763,7 @@ extension EscenasDeHistoria on Manager {
       '$el se acuerda',
       '$como\nEn su última entrevista ha contado que nunca tuviste tiempo.',
       'Escribirle y pedir perdón',
-      'Que hable la jaula',
+      viveDeOtroDeporte ? 'No contestar' : 'Que hable la jaula',
       (m) {
         final bool bien = m.personalidad(h.quien)[Rasgo.generosidad] >= 45;
         m.acabarHistoria(h, bien ? Desenlace.respeto : Desenlace.distancia);
