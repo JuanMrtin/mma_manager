@@ -83,7 +83,7 @@ class _NameEditorScreenState extends State<NameEditorScreen> {
         ],
       ),
     );
-    ctrl.dispose();
+    // Sin dispose: el diálogo sigue pintando el campo mientras se cierra.
     if (nuevo == null || !mounted) return;
 
     // Dos peleadores con el mismo nombre son uno para el juego, que los

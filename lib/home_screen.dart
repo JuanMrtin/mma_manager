@@ -290,7 +290,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
   /// Asentando la pelea: el Inicio está debajo, pero no es lo que toca ver.
   bool _asentando = false;
 
-  bool get _inicioALaVista => mounted && !_enPelea && !_asentando && (ModalRoute.of(context)?.isCurrent ?? true);
+  bool get _inicioALaVista => mounted && !_desactivada && !_enPelea && !_asentando && (ModalRoute.of(context)?.isCurrent ?? true);
+
+  // Entre que sale del árbol y se destruye ya no se puede mirar la ruta.
+  bool _desactivada = false;
+
+  @override
+  void deactivate() {
+    _desactivada = true;
+    super.deactivate();
+  }
+
+  @override
+  void activate() {
+    super.activate();
+    _desactivada = false;
+  }
 
   bool _explicando = false;
 
@@ -1686,8 +1701,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           duration: AppMotion.of(context, AppMotion.quick),
           padding: const EdgeInsets.symmetric(vertical: 12.0),
           decoration: ShapeDecoration(
-              gradient: selected ? AppTheme.relieve(AppTheme.skin.primary, 60) : null,
-              color: selected ? null : AppColors.card,
+              // Degradado en los dos estados: con color en uno, la animación
+              // mezcla ambos y la decoración no lo admite.
+              gradient: selected ? AppTheme.relieve(AppTheme.skin.primary, 60) : const LinearGradient(colors: [AppColors.card, AppColors.card]),
               shape: CintaBorder(caida: 9, side: BorderSide(color: selected ? AppColors.gold : AppColors.border, width: selected ? 1.5 : 1.0))),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             Icon(icon, color: selected ? AppTheme.skin.onPrimary : AppColors.muted, size: 18.0),

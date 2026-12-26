@@ -180,7 +180,7 @@ class _PhoneHubScreenState extends State<PhoneHubScreen> {
   Alignment _origen(String id) {
     final box = _iconos[id]?.currentContext?.findRenderObject() as RenderBox?;
     final pantalla = _pantallaKey.currentContext?.findRenderObject() as RenderBox?;
-    if (box == null || pantalla == null || !box.attached) return const Alignment(0, 0.3);
+    if (box == null || pantalla == null || !box.attached || !box.hasSize || !pantalla.hasSize) return const Alignment(0, 0.3);
     final c = box.localToGlobal(box.size.center(Offset.zero), ancestor: pantalla);
     return Alignment((c.dx / pantalla.size.width) * 2 - 1, (c.dy / pantalla.size.height) * 2 - 1);
   }
@@ -658,7 +658,7 @@ class _Globo extends StatelessWidget {
 const List<(String, List<String>)> kGruposDeApps = [
   // Ocho como mucho: lo del día a día se ve entero en la primera página.
   ('Cada día', ['mensajes', 'buzon', 'agenda', 'mi-vida', 'agente', 'promotora', 'esquina', 'clinica', 'video']),
-  ('Fuera de la jaula', ['imagen', 'tuGimnasio', 'despacho', 'contactos', 'laMesa', 'cuentas', 'equipo', 'negocios', 'patrimonio', 'deportes']),
+  ('Tu vida fuera', ['imagen', 'tuGimnasio', 'despacho', 'contactos', 'laMesa', 'cuentas', 'equipo', 'negocios', 'patrimonio', 'deportes']),
   ('Ver y consultar', ['tubo', 'cartas', 'guia', 'logros', 'vitrina', 'archivo', 'vestuario']),
 ];
 
