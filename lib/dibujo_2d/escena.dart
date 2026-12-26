@@ -1091,7 +1091,7 @@ class _Simulador {
   final List<Offset?> pisa = [null, null];
   final List<Offset> desde = [Offset.zero, Offset.zero];
   final List<double> pasoDesde = [-1, -1];
-  double? xAntes;
+  double? _xAntes;
   int _hechos = 0;
 
   /// Deja calculado hasta el paso [i].
@@ -1172,8 +1172,9 @@ class _Simulador {
     }
     _Postura p = _conAngulos(k, x, y);
     // Los pies: de pie y sin ir corriendo, pisan.
-    final double velocidad = xAntes == null ? 0 : (k.x - xAntes).abs() / (dur / n);
-    xAntes = k.x;
+    final double? antes = _xAntes;
+    final double velocidad = antes == null ? 0 : (k.x - antes).abs() / (dur / n);
+    _xAntes = k.x;
     if (k.alto > 0.40 && velocidad < 0.9) {
       final _Huesos h = _Huesos.de(p);
       final List<double> nuevo = [...x];
