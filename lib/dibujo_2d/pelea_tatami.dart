@@ -625,10 +625,10 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     return p.con(
         tronco: p.tronco + 5 * v + 2.4 * resuello,
         cabeza: p.cabeza + 3 * v - 1.5 * resuello,
-        hD: p.hD - 6 * v + 2.5 * resuello,
-        cD: p.cD - 20 * v,
-        hT: p.hT - 5 * v + 2 * resuello,
-        cT: p.cT - 20 * v);
+        hD: p.hD - 15 * v + 2.5 * resuello,
+        cD: p.cD - 34 * v,
+        hT: p.hT - 12 * v + 2 * resuello,
+        cT: p.cT - 32 * v);
   }
 
   void _notar(_Aspecto a, int q) {

@@ -270,6 +270,9 @@ void main() {
         return 'mediana ${o[o.length ~/ 2] / 1000} ms, p95 ${o[o.length * 95 ~/ 100] / 1000} ms, peor ${o.last / 1000} ms';
       }
 
+      final List<int> lentos = List.generate(dibujar.length, (i) => i)..sort((a, b) => dibujar[b].compareTo(dibujar[a]));
+      // ignore: avoid_print
+      print('FLUIDEZ vuelta $vuelta lentos (fotograma: ms): ${[for (final i in lentos.take(6)) '$i: ${dibujar[i] / 1000}'].join(', ')}');
       // ignore: avoid_print
       print('FLUIDEZ vuelta $vuelta: preparar ${preparar / 1000} ms; dibujar ${cifras(dibujar)}; rasterizar ${cifras(rasterizar)}');
     }
@@ -305,6 +308,33 @@ void main() {
     }
     final List<ui.Image> fotos = [];
     int va = 0;
+    // Dos tiras seguidas, cada 25 ms, por donde pasan un gancho y un directo.
+    final List<ui.Image> tira = [];
+    for (final int desde in [l[2].ms + 150, l[7].ms + 130]) {
+      while (va < desde) {
+        await tester.pump(const Duration(milliseconds: 25));
+        va += 25;
+      }
+      for (int i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 25));
+        va += 25;
+        await tester.runAsync(() async {
+          final ro = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+          tira.add(await ro.toImage(pixelRatio: 1));
+        });
+      }
+    }
+    await tester.runAsync(() async {
+      final ui.PictureRecorder rec = ui.PictureRecorder();
+      final Canvas c = Canvas(rec);
+      for (int i = 0; i < tira.length; i++) {
+        c.drawImage(tira[i], Offset((i % 4) * 330.0, (i ~/ 4) * 250.0), Paint());
+      }
+      final ui.Image hoja = await rec.endRecording().toImage(1320, 1000);
+      final data = await hoja.toByteData(format: ui.ImageByteFormat.png);
+      Directory('build/laminas').createSync(recursive: true);
+      File('build/laminas/estelas.png').writeAsBytesSync(data!.buffer.asUint8List());
+    });
     for (final int hasta in [500, ms ~/ 3, ms * 2 ~/ 3, ms - 250, ms + 700, ms + 1400]) {
       while (va < hasta) {
         await tester.pump(const Duration(milliseconds: 20));
