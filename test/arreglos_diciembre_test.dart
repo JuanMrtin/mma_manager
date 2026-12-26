@@ -3,6 +3,7 @@
 // que no te deja eternamente sin ranking, el viaje según donde vives, las bajas
 // de una vez y el buzón.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/base.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
@@ -51,7 +52,13 @@ void _ganar(Manager m, Fighter rival) => m.resolveProfessionalFight(
     finalPurse: 20000, originalContractSize: 6);
 
 void main() {
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  // Con semilla: sin ella, el ranking a veces se recoloca solo y la prueba
+  // del torneo fallaba de vez en cuando.
+  setUp(() {
+    sembrarAzar(3);
+    SharedPreferences.setMockInitialValues({});
+  });
+  tearDown(() => sembrarAzar(null));
 
   group('el torneo', () {
     test('ganar una pelea del torneo no mueve el ranking', () {

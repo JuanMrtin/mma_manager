@@ -261,4 +261,44 @@ void main() {
       await t.pump(const Duration(seconds: 6));
     });
   }
+  for (final d in [Deporte.boxeo, Deporte.judo]) {
+    testWidgets('la app Logros en ${d.name} enseña los suyos y no los de MMA', (t) async {
+      sembrarAzar(7);
+      SharedPreferences.setMockInitialValues({});
+      AppPrefs.tutorialVisto = true;
+      final m = vidaEn(d, edad: 21, base: 72);
+      JuegaSolo(m, 3).anos(3);
+      // Sin nada que salte al abrir el juego, como en _conOferta.
+      m
+        ..scheduledFight = null
+        ..segundaFecha = null
+        ..pendingEvent = null
+        ..galaPendiente = null
+        ..injuredWeeks = 0
+        ..suspensionMedica = 0
+        ..consecuencias.pausa = null
+        ..carreraNueva = false
+        ..currentLeagueOffer = null;
+      m.losDeportes.solicitudes.clear();
+      await _pon(t, HomeScreen(manager: m));
+      await _espera(t);
+      await t.tap(find.byKey(const Key('botonMovil')));
+      await _espera(t, 10);
+      expect(find.byKey(const Key('paginasApps')), findsOneWidget, reason: 'el móvil está abierto');
+      for (int i = 0; i < 4 && find.byKey(const Key('app-logros')).evaluate().isEmpty; i++) {
+        await t.drag(find.byKey(const Key('paginasApps')), const Offset(-320, 0), warnIfMissed: false);
+        await _espera(t);
+      }
+      await t.ensureVisible(find.byKey(const Key('app-logros')));
+      await _espera(t);
+      await t.tap(find.byKey(const Key('app-logros')));
+      await _espera(t, 10);
+      expect(t.takeException(), isNull);
+      expect(find.text('El estreno'), findsOneWidget);
+      expect(find.text('Cazador de Sumisiones'), findsNothing);
+      expect(find.text('Primer Cinturón'), findsNothing);
+      await _foto(t, 'logros_${d.name}');
+    });
+  }
+
 }

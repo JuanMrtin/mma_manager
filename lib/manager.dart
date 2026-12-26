@@ -42,6 +42,7 @@ import 'fuera_de_casa.dart';
 import 'guia.dart';
 import 'gym.dart';
 import 'league.dart';
+import 'logros_de_deporte.dart';
 import 'agent.dart'; 
 import 'shop.dart'; 
 import 'random_events.dart';
@@ -1607,6 +1608,7 @@ Manager({
     // coste de vida y los patrocinios de un peleador que ya no compite.
     if (isRetired) return;
     apuntarTuSitio();
+    revisarLogrosDeDeporte(anunciar: false);
     // Si los días se van en otra cosa, ya no estás allí.
     if (!_enSesionDeSparring) _sparring = null;
     mirarTuGente();
@@ -5441,10 +5443,13 @@ Manager({
     if (gana && titulo) {
       currentFighter.morale = (currentFighter.morale + 4).clamp(0, 100);
       if (entrenador != null) entrenador!.campeones.add(suyo.name);
+      if (viveDeOtroDeporte) return;
       _addSocialNews('${suyo.name}, compañero de gimnasio de ${currentFighter.name}, es campeón de ${liga.name}. '
           'Fiesta en $gimnasioDeLosCompaneros.');
       return;
     }
+    // Lo que hagan en la jaula ya no es cosa de tu día a día.
+    if (viveDeOtroDeporte) return;
     _addMoment(gana
         ? 'Tu compañero ${suyo.name} gana a ${otro.name} en ${liga.siglas}. En el gimnasio se nota.'
         : 'Tu compañero ${suyo.name} pierde con ${otro.name} en ${liga.siglas}. Mañana le toca a él escuchar.');
@@ -18900,7 +18905,7 @@ Manager({
     ponerAlDiaLaVitrina();
     seVanAlMuro([currentFighter]);
     _hito(TipoHito.retirada, 'Cuelgas los guantes',
-        detalle: 'A los ${currentFighter.age} años, con ${currentFighter.wins}-${currentFighter.losses}-${currentFighter.draws}.');
+        detalle: 'A los ${currentFighter.age} años, con ${viveDeOtroDeporte ? fichaDe(deportePrincipal!).record : '${currentFighter.wins}-${currentFighter.losses}-${currentFighter.draws}'}.');
     // Huevo de Pascua: irse con el cinturón puesto pasados los 40.
     seRetiroCampeon = isProfessional && currentFighter.rank == 0 && currentLeague != null;
     ligaDelAdios = seRetiroCampeon ? currentLeague!.name : '';
@@ -18920,6 +18925,8 @@ Manager({
 
   /// Resumen de carrera para la pantalla de retirada.
   CareerSummary buildCareerSummary() {
+    // Quien se retira viviendo de otro deporte se despide con lo de ese.
+    if (viveDeOtroDeporte) return _resumenDeTuDeporte(deportePrincipal!);
     final f = currentFighter;
     final ligas = <String>{};
     FightRecord? mejorVictoria;
@@ -18963,6 +18970,64 @@ Manager({
       ligaDelAdios: ligaDelAdios,
       recuerdo: totales < 8 ? '' : loQueQuedaDeTi,
       detalle: DetalleDeCarrera.de(this),
+    );
+  }
+
+  CareerSummary _resumenDeTuDeporte(Deporte d) {
+    final f = currentFighter;
+    final ficha = fichaDe(d);
+    final oros = [for (final t in ficha.titulos) if (t.puesto1) t];
+    final int mundiales = oros.where((t) => orgDeDeporte(t.org)?.nivel == NivelDeOrg.mundial).length;
+    final int defensas = oros.fold(0, (a, t) => a + t.defensas);
+    final int antes = ficha.antes;
+    final int legado = (ficha.v * 3 + antes * 2 - ficha.d + mundiales * 40 + (oros.length - mundiales) * 12 + defensas * 25 +
+            f.charisma ~/ 8 + f.socialMediaFollowers ~/ 50000)
+        .clamp(0, 9999);
+    final List<String> orgs = {
+      for (final c in ficha.combates)
+        if (orgDeDeporte(c.org) case final o?) o.nombre,
+    }.toList();
+    final Map<String, int> palmares = {};
+    for (final t in oros) {
+      if (orgDeDeporte(t.org) case final o?) palmares[o.nombre] = (palmares[o.nombre] ?? 0) + 1;
+    }
+    // Si antes peleaste en MMA, esas peleas se siguen pudiendo ver.
+    final DetalleDeCarrera detalle = DetalleDeCarrera.de(this);
+    return CareerSummary(
+      nombre: f.name,
+      apodo: f.nickname,
+      edadRetiro: retirementAge == 0 ? f.age : retirementAge,
+      anosCarrera: ((retirementYear == 0 ? year : retirementYear) - kAnoInicial).clamp(0, 60),
+      wins: ficha.v,
+      losses: ficha.d,
+      draws: ficha.e,
+      kos: antes,
+      subs: 0,
+      amateur: '',
+      titulos: mundiales,
+      defensas: defensas,
+      ligas: orgs,
+      ligaFinal: disciplina(d).nombre,
+      legacyScore: legado,
+      legacyRank: legado >= 320
+          ? 'LEYENDA'
+          : legado >= 200
+              ? 'ESTRELLA'
+              : legado >= 100
+                  ? 'CONTENDIENTE'
+                  : legado >= 40
+                      ? 'PROMESA'
+                      : 'NOVATO',
+      tasaFinalizacion: ficha.v == 0 ? 0 : (antes * 100 / ficha.v).round(),
+      peleasTotales: ficha.total,
+      mejorVictoria: null,
+      logros: unlockedAchievements.length,
+      motivo: retirementReason,
+      dineroFinal: money,
+      recuerdo: ficha.total < 8 ? '' : loQueQuedaDeTi,
+      detalle: detalle.peleas.isEmpty ? null : detalle,
+      deporte: d,
+      palmares: [for (final x in palmares.entries) x.value > 1 ? '${x.key} (x${x.value})' : x.key],
     );
   }
 
@@ -23580,6 +23645,21 @@ Manager({
       _maybeUnlock('coach_master', coach.campeones.length >= 3);
       _maybeUnlock('coach_award', coach.premios.isNotEmpty);
     }
+    revisarLogrosDeDeporte();
+  }
+
+  /// Los de los otros deportes (logros_de_deporte.dart): salen de tu ficha en
+  /// cada uno, así que una partida empezada los recibe sin repetir nada. Al
+  /// pasar los días van callados: lo que salga ahí ya estaba hecho, y no se
+  /// anuncian de golpe los de toda una carrera.
+  void revisarLogrosDeDeporte({bool anunciar = true}) {
+    for (final f in deportesTocados) {
+      for (final l in logrosDeDeporte(f.deporte)) {
+        if (unlockedAchievements.contains(l.id) || !l.hecho(f)) continue;
+        unlockedAchievements.add(l.id);
+        if (anunciar) _addSocialNews('🏅 LOGRO: 🏅 ${l.nombre} — ${l.desc}');
+      }
+    }
   }
 
   void _maybeUnlock(String id, bool condition) {
@@ -24079,6 +24159,12 @@ class CareerSummary {
   final String recuerdo;
 
   /// Todo lo demás, para el salón de la fama. null en las de entrenador.
+  /// El deporte en el que se retira; null, en MMA. Entonces el récord es el de
+  /// ese deporte, [kos] son las victorias antes del final y [palmares], dónde
+  /// fue campeón.
+  final Deporte? deporte;
+  final List<String> palmares;
+
   final DetalleDeCarrera? detalle;
 
   const CareerSummary({
@@ -24108,6 +24194,8 @@ class CareerSummary {
     this.ligaDelAdios = '',
     this.recuerdo = '',
     this.detalle,
+    this.deporte,
+    this.palmares = const [],
   });
 
   String get record => draws > 0 ? '$wins-$losses-$draws' : '$wins-$losses';
@@ -24161,7 +24249,7 @@ class CareerSummary {
       return 'Una carrera digna, de las que sostienen el deporte.';
     }
     if (peleasTotales < 5) return 'Una carrera que apenas llegó a empezar.';
-    return 'El MMA es duro. No todo el mundo llega.';
+    return deporte == null ? 'El MMA es duro. No todo el mundo llega.' : 'Es duro. No todo el mundo llega.';
   }
 }
 

@@ -1671,34 +1671,72 @@ extension _Movil on _HomeScreenState {
   Widget _appLogros() {
     final m = widget.manager;
     final f = m.currentFighter;
+    // Cada uno ve lo de su deporte: viviendo de otro, los de MMA que no tienes
+    // no salen (no los vas a conseguir).
+    final Deporte? d = m.viveDeOtroDeporte ? m.deportePrincipal : null;
+    bool tiene(Map<String, dynamic> def) => m.unlockedAchievements.contains(def['id']);
+    // Los que se consiguen igual en cualquier deporte.
+    const comunes = {'followers_100k', 'followers_1m', 'first_sponsor'};
     // Los secretos (huevos.dart) van aparte y no se ven hasta conseguirlos.
-    final normales = Manager.achievementDefs.where((d) => d['secreto'] != true).toList();
-    final secretos = Manager.achievementDefs.where((d) => d['secreto'] == true).toList();
-    final int hechosNormales = normales.where((d) => m.unlockedAchievements.contains(d['id'])).length;
-    final int hechosSecretos = secretos.where((d) => m.unlockedAchievements.contains(d['id'])).length;
+    final normales = Manager.achievementDefs
+        .where((x) => x['secreto'] != true && (d == null || tiene(x) || comunes.contains(x['id'])))
+        .toList();
+    final secretos = Manager.achievementDefs
+        .where((x) => x['secreto'] == true && (d == null || tiene(x) || x['id'] == 'vestuario'))
+        .toList();
+
+    List<InsigniaDeLogro> insignias(List<(String, String, String, bool)> l) => [
+          // Primero los conseguidos, como en las consolas.
+          for (final hecho in [true, false])
+            for (final x in l)
+              if (x.$4 == hecho) InsigniaDeLogro(id: x.$1, nombre: x.$2, descripcion: x.$3, hecho: hecho),
+        ];
+    List<(String, String, String, bool)> deDeporte(Deporte x, {bool soloHechos = false}) {
+      final ficha = m.losDeportes.siHay(m.idDe(f), x);
+      return [
+        for (final l in logrosDeDeporte(x))
+          if (m.unlockedAchievements.contains(l.id) || (ficha != null && l.hecho(ficha)))
+            (l.id, l.nombre, l.desc, true)
+          else if (!soloHechos)
+            (l.id, l.nombre, l.desc, false),
+      ];
+    }
+
+    final suyos = d == null ? const <(String, String, String, bool)>[] : deDeporte(d);
+    final generales = [
+      for (final x in normales) (x['id'] as String, x['name'] as String, x['desc'] as String, tiene(x)),
+    ];
+    // Lo que conseguiste en otros deportes no se pierde de vista.
+    final otros = <Deporte, List<(String, String, String, bool)>>{
+      for (final x in Deporte.values)
+        if (x != d)
+          if (deDeporte(x, soloHechos: true) case final l when l.isNotEmpty) x: l,
+    };
+    final todos = [...suyos, ...generales, for (final l in otros.values) ...l];
+    final int hechosSecretos = secretos.where(tiene).length;
+    final int titulos = d == null
+        ? f.titleWins
+        : (m.losDeportes.siHay(m.idDe(f), d)?.titulos.where((t) => t.puesto1).length ?? 0);
     return _pagina([
-      AnilloDeLogros(hechos: hechosNormales, total: normales.length, secretos: hechosSecretos, totalSecretos: secretos.length),
+      AnilloDeLogros(
+          hechos: todos.where((x) => x.$4).length, total: todos.length, secretos: hechosSecretos, totalSecretos: secretos.length),
       const SizedBox(height: 12),
-      if (m.kotsTrophies > 0)
+      if (d == null && m.kotsTrophies > 0)
         _filaAgenda(Icons.local_fire_department,
             '${m.kotsTrophies} ${m.kotsTrophies == 1 ? 'trofeo' : 'trofeos'} K.O.T.S.',
             'Rey de la calle', color: AppColors.warning),
-      if (f.titleWins > 0)
+      if (d == null && titulos > 0)
         _filaAgenda(Icons.emoji_events,
-            '${f.titleWins} ${f.titleWins == 1 ? 'título' : 'títulos'} y ${f.titleDefenses} ${f.titleDefenses == 1 ? 'defensa' : 'defensas'}',
+            '$titulos ${titulos == 1 ? 'título' : 'títulos'} y ${f.titleDefenses} ${f.titleDefenses == 1 ? 'defensa' : 'defensas'}',
             'Cinturones de tu carrera', color: AppColors.gold),
-      // Primero los conseguidos, como en las consolas.
-      ...filasDeLogros([
-        for (final hecho in [true, false])
-          for (final def in normales)
-            if (m.unlockedAchievements.contains(def['id']) == hecho)
-              InsigniaDeLogro(
-                id: def['id'] as String,
-                nombre: def['name'] as String,
-                descripcion: def['desc'] as String,
-                hecho: hecho,
-              ),
-      ]),
+      if (d != null) AppTheme.sectionHeader(disciplina(d).nombre),
+      ...filasDeLogros(insignias(suyos)),
+      if (d != null) AppTheme.sectionHeader('Generales'),
+      ...filasDeLogros(insignias(generales)),
+      for (final e in otros.entries) ...[
+        AppTheme.sectionHeader(disciplina(e.key).nombre),
+        ...filasDeLogros(insignias(e.value)),
+      ],
       AppTheme.sectionHeader('Secretos'),
       Padding(
         padding: const EdgeInsets.only(bottom: AppSpace.sm),
@@ -1711,7 +1749,7 @@ extension _Movil on _HomeScreenState {
             id: def['id'] as String,
             nombre: def['name'] as String,
             descripcion: def['desc'] as String,
-            hecho: m.unlockedAchievements.contains(def['id']),
+            hecho: tiene(def),
             secreto: true,
           ),
       ]),

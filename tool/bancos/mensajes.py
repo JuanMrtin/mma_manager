@@ -258,7 +258,7 @@ b('rival.pierde',
   ('Gracias por la oportunidad. Me llevo una lección.', 'Thanks for the opportunity. I\'m taking a lesson away.', 'Obrigado pela oportunidade. Levo uma lição.'),
   ('Suerte en lo que venga. Llegarás lejos.', 'Good luck with what\'s next. You\'ll go far.', 'Boa sorte no que vier. Você vai longe.'))
 b('rival.firma',
-  ('Nos vemos en la jaula. Que gane el mejor.', 'See you in the cage. May the best man win.', 'Nos vemos no cage. Que vença o melhor.'),
+  ('Nos vemos esa noche. Que gane el mejor.', 'See you on the night. May the best man win.', 'Nos vemos nessa noite. Que vença o melhor.'),
   ('He visto tus peleas. Va a ser una buena noche.', 'I\'ve watched your fights. It\'s going to be a good night.', 'Vi suas lutas. Vai ser uma boa noite.'),
   ('Respeto, pero voy a ir a por ti desde la campana.', 'Respect, but I\'m coming for you from the bell.', 'Respeito, mas vou para cima de você desde o gongo.'),
   ('Buena suerte en el campamento. La vas a necesitar.', 'Good luck in camp. You\'re going to need it.', 'Boa sorte no camp. Você vai precisar.'),
@@ -488,7 +488,7 @@ b('hater.resp',
   ('Ya veremos.', 'We\'ll see.', 'Veremos.'))
 o('hater',
   ('!bloquear', '', [('Bloquear', 'Block', 'Bloquear')]),
-  ('tiron:1,rep:-1', 'hater.resp', [('Nos vemos en la jaula, valiente.', 'See you in the cage, tough guy.', 'Nos vemos no cage, valentão.'), ('Ven al gimnasio y me lo dices a la cara.', 'Come to the gym and say it to my face.', 'Vem na academia e fala na minha cara.')]),
+  ('tiron:1,rep:-1', 'hater.resp', [('Ya nos veremos, valiente.', 'We will see each other, tough guy.', 'A gente se vê, valentão.'), ('Ven al gimnasio y me lo dices a la cara.', 'Come to the gym and say it to my face.', 'Vem na academia e fala na minha cara.')]),
   ('!visto', '', [('Ignorarlo', 'Ignore it', 'Ignorar')]))
 
 # ── QUIEN VIVE DE OTRO DEPORTE ─────────────────────────────────────────────

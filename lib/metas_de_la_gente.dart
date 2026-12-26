@@ -23,6 +23,7 @@ import 'memoria.dart';
 import 'realismo_config.dart';
 import 'traduccion/traducir.dart';
 import 'tu_gente.dart';
+import 'vivir_del_deporte.dart';
 import 'world_sim.dart';
 
 /// Meses entre una cosa y la siguiente.
@@ -120,7 +121,7 @@ extension MetasDeLaGente on Manager {
         final Gym va = mejores.first;
         seVaDelGimnasio(f, 48);
         recordar(TipoDeHecho.gimnasio, quien: [f], importancia: 2, datos: {'g': va.clave});
-        alBuzon(f.name, 'Me voy a ${va.name}. No es por vosotros: aquí ya no aprendo.', tipo: 'gente');
+        if (!viveDeOtroDeporte) alBuzon(f.name, 'Me voy a ${va.name}. No es por vosotros: aquí ya no aprendo.', tipo: 'gente');
         return true;
 
       case Meta.saltoInternacional || Meta.ganarDinero || Meta.reconocimiento:
@@ -128,6 +129,8 @@ extension MetasDeLaGente on Manager {
         if (va == null) return false;
         final String de = _ligaDeEl(f)?.name ?? '';
         ficharPorOtraLiga(f, va);
+        // Sus fichajes en la jaula no le llegan a quien vive de otra cosa.
+        if (viveDeOtroDeporte) return true;
         alBuzon(
             f.name,
             m == Meta.ganarDinero
@@ -209,7 +212,7 @@ extension MetasDeLaGente on Manager {
         ]..sort((a, b) => b.prestige.compareTo(a.prestige));
         if (bajan.isEmpty) return false;
         ficharPorOtraLiga(f, bajan.first);
-        alBuzon(f.name, 'He firmado con ${bajan.first.name}. Es más pequeña y me da igual: quiero acabar peleando, no esperando.', tipo: 'gente');
+        if (!viveDeOtroDeporte) alBuzon(f.name, 'He firmado con ${bajan.first.name}. Es más pequeña y me da igual: quiero acabar peleando, no esperando.', tipo: 'gente');
         return true;
     }
   }

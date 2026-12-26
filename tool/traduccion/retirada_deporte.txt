@@ -1,0 +1,23 @@
+ES: RÉCORD EN COMPETICIÓN
+EN: COMPETITION RECORD
+PT: CARTEL EM COMPETIÇÃO
+
+ES: {0} antes del final, {1} % de finalización
+EN: {0} inside the distance, {1}% finish rate
+PT: {0} antes do fim, {1}% de finalização
+
+ES: TU PALMARÉS
+EN: YOUR HONOURS
+PT: O TEU PALMARÉS
+
+ES: Es duro. No todo el mundo llega.
+EN: It's tough. Not everyone makes it.
+PT: É duro. Nem todos chegam lá.
+
+ES: A los {0} años, con {1}.
+EN: At {0}, with {1}.
+PT: Aos {0} anos, com {1}.
+
+ES: Cada deporte, con sus reglas
+EN: Every sport, with its own rules
+PT: Cada desporto, com as suas regras

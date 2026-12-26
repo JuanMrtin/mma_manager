@@ -40,6 +40,10 @@ class CareerRecord {
   /// antes y en las de entrenador.
   final DetalleDeCarrera? detalle;
 
+  /// El deporte en el que se retiró ('' en MMA): [kos] son entonces las
+  /// victorias antes del final.
+  final String deporte;
+
   const CareerRecord({
     required this.nombre,
     required this.apodo,
@@ -62,6 +66,7 @@ class CareerRecord {
     this.logros = 0,
     this.dineroFinal = 0,
     this.detalle,
+    this.deporte = '',
   });
 
   /// Peleas profesionales; de las carreras de antes, sacadas del récord.
@@ -97,6 +102,7 @@ class CareerRecord {
         logros: r.logros,
         dineroFinal: r.dineroFinal,
         detalle: r.detalle,
+        deporte: r.deporte?.name ?? '',
       );
 
   Map<String, dynamic> toJson() => {
@@ -121,6 +127,7 @@ class CareerRecord {
         'lg': logros,
         'di': dineroFinal,
         if (detalle != null) 'x': detalle!.toJson(),
+        if (deporte.isNotEmpty) 'dp': deporte,
       };
 
   factory CareerRecord.fromJson(Map<String, dynamic> j) => CareerRecord(
@@ -145,6 +152,7 @@ class CareerRecord {
         logros: j['lg'] as int? ?? 0,
         dineroFinal: j['di'] as int? ?? 0,
         detalle: DetalleDeCarrera.fromJson(j['x']),
+        deporte: j['dp'] as String? ?? '',
       );
 }
 

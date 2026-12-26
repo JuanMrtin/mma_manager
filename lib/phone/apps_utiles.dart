@@ -489,6 +489,16 @@ class _Anillo extends CustomPainter {
 
 /// El icono de un logro, por lo que pide.
 IconData iconoDeLogro(String id) {
+  // Los de cada deporte (logros_de_deporte.dart): 'dep.<deporte>.<cuál>'.
+  if (id.startsWith('dep.')) {
+    return switch (id.split('.').last) {
+      'primera' => Icons.military_tech,
+      'fin' || 'fin10' => Icons.flash_on,
+      'racha5' || 'racha10' => Icons.local_fire_department,
+      'veinte' => Icons.workspace_premium,
+      _ => Icons.emoji_events,
+    };
+  }
   bool hay(List<String> p) => p.any(id.contains);
   if (hay(['ko'])) return Icons.flash_on;
   if (hay(['sub'])) return Icons.all_inclusive;

@@ -88,12 +88,16 @@ class _RetirementScreenState extends State<RetirementScreen> {
                 RecordGrande(
                   record: r.record,
                   acento: acento,
-                  linea: '${r.kos} KO/TKO, ${r.subs} sumisiones, ${r.tasaFinalizacion} % de finalización',
+                  etiqueta: r.deporte == null ? 'RÉCORD PROFESIONAL' : 'RÉCORD EN COMPETICIÓN',
+                  linea: r.deporte == null
+                      ? '${r.kos} KO/TKO, ${r.subs} sumisiones, ${r.tasaFinalizacion} % de finalización'
+                      : '${r.kos} antes del final, ${r.tasaFinalizacion} % de finalización',
                   amateur: r.amateur,
                 ),
                 _rejilla(r),
                 if (r.titulos > 0) TitulosMundiales(r.titulos, r.defensas),
                 if (r.mejorVictoria != null) _mejorVictoria(r),
+                if (r.palmares.isNotEmpty) _panel('TU PALMARÉS', r.palmares.join(', ')),
                 LegadoDeCarrera(rango: r.legacyRank, puntos: r.legacyScore, veredicto: r.balance, acento: acento),
                 // Todo lo demás, en secciones que se abren (lib/salon_de_la_fama_screen.dart).
                 if (r.detalle != null && r.detalle!.peleas.isNotEmpty)
@@ -190,7 +194,7 @@ class _RetirementScreenState extends State<RetirementScreen> {
       child: Row(children: [
         celda('${r.peleasTotales}', 'PELEAS'),
         celda('${r.logros}', 'LOGROS'),
-        celda('${r.ligas.length}', 'LIGAS'),
+        r.deporte == null ? celda('${r.ligas.length}', 'LIGAS') : celda('${r.palmares.length}', 'TÍTULOS'),
         celda(fmtDinero(r.dineroFinal), 'SALDO'),
       ]),
     );

@@ -130,7 +130,9 @@ class _DeportesScreenState extends State<DeportesScreen> {
         backgroundColor: AppColors.bg,
         body: SafeArea(
           child: Column(children: [
-            CabeceraDeHistoria('Otros deportes', 'Fuera de la jaula también se pelea', Escena.golpe, _d),
+            m.viveDeOtroDeporte
+                ? CabeceraDeHistoria('Deportes', 'Cada deporte, con sus reglas', Escena.golpe, _d)
+                : CabeceraDeHistoria('Otros deportes', 'Fuera de la jaula también se pelea', Escena.golpe, _d),
             SizedBox(
               height: 50,
               child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(14, 8, 8, 6), children: [

@@ -102,7 +102,12 @@ class Efecto {
     if (m.viveDeOtroDeporte) {
       final cuenta = dep.disciplina(m.deportePrincipal!).cuenta;
       final suyas = [for (final c in claves) if (cuenta.containsKey(c)) c];
-      if (suyas.isNotEmpty) claves = suyas;
+      if (suyas.isNotEmpty) {
+        claves = suyas;
+      } else if (!claves.any(m.seEntrena)) {
+        // Ni una se hace en tu deporte (patadas en jiu-jitsu): va a lo tuyo.
+        claves = [for (final c in cuenta.keys) if (kSubSkillNames.containsKey(c)) c];
+      }
     }
     if (n > 0) {
       n = min(n, m.mejorasDeSucesosQueQuedan);

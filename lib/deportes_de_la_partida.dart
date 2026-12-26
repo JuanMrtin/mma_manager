@@ -1299,6 +1299,7 @@ extension DeportesDeLaPartida on Manager {
     }
     weeksSinceLastFight = 0;
     advanceWeek();
+    revisarLogrosDeDeporte();
     return CierreDeDeporte(s == Salio.gana ? 'Victoria' : s == Salio.empata ? 'Empate' : 'Derrota', texto, bien: s == Salio.gana);
   }
 
@@ -1419,6 +1420,7 @@ extension DeportesDeLaPartida on Manager {
       ..tocado = 0
       ..primero = 0;
     advanceWeek();
+    revisarLogrosDeDeporte();
     return CierreDeDeporte(gano ? 'Ganas' : 'Pierdes', texto, bien: gano);
   }
 
@@ -1498,6 +1500,7 @@ extension DeportesDeLaPartida on Manager {
       final OrgDeporte n = orgDeDeporte('un.nacional')!;
       if (trabaPara(n) == null) queTeLlamen(n);
     }
+    revisarLogrosDeDeporte();
     return CierreDeDeporte(cabeza, texto, bien: puesto > 0);
   }
 
