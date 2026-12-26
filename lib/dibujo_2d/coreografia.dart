@@ -552,7 +552,9 @@ class _Montador {
           _Agarre(_Parte.manoT, _Blanco.higado, encima: false),
           _Agarre(_Parte.manoD, _Blanco.nuca, delActor: false),
         ];
-        agarres.add(_Agarres(_t(ini + d * 0.22), _t(ini + d * 0.48), q == 0 ? alCuerpo : _delOtro(alCuerpo)));
+        // Donde se pelea agarrando cada proyección trae su agarre, y en judo y
+        // en grecorromana la pierna no se toca.
+        if (!estilo.agarra) agarres.add(_Agarres(_t(ini + d * 0.22), _t(ini + d * 0.48), q == 0 ? alCuerpo : _delOtro(alCuerpo)));
         final _Postura baja = _agacheP.con(y: 0.38, tronco: 34, hD: 70, cD: 70, hT: 60, cT: 60);
         final _Postura entra = _shootP.con(y: 0.30, tronco: 58, cabeza: 30);
         final _Postura aguanta = _guardia(0.28, -1).con(tronco: 22, hD: 30, cD: 60, hT: 24, cT: 50);
@@ -671,8 +673,18 @@ class _Montador {
       case Accion.derriboParado:
         void k(double f, _Postura a, _Postura b, {Curve curva = Curves.easeInOut}) =>
             clave(ini + d * f, _lados(q, a, b), curva: curva, capas: _Capas.normal);
-        void agarran(double desde, double hasta, List<_Agarre> l) =>
-            agarres.add(_Agarres(_t(ini + d * desde), _t(ini + d * hasta), q == 0 ? l : _delOtro(l)));
+        void agarran(double desde, double hasta, List<_Agarre> l) {
+          // En judo y en grecorromana la pierna no se toca: va al brazo y al pecho.
+          if (estilo.agarra) {
+            l = [
+              for (final a in l)
+                a.blanco != _Blanco.muslo
+                    ? a
+                    : _Agarre(a.parte, a.parte == _Parte.manoD ? _Blanco.brazoD : _Blanco.pecho, delActor: a.delActor, encima: a.encima),
+            ];
+          }
+          agarres.add(_Agarres(_t(ini + d * desde), _t(ini + d * hasta), q == 0 ? l : _delOtro(l)));
+        }
         clave(ini, neutro());
         // Baja el nivel (se ve venir) y dispara a las piernas.
         k(0.12, _agacheP.con(y: 0.38, tronco: 34, hD: 70, cD: 70, hT: 60, cT: 60).en(-0.24), _guardia(0.30, -1));
