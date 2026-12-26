@@ -232,8 +232,8 @@ class _Montador {
   void plano(num ms, {double? zoom}) {
     final (double z, double x, double y) = switch (sitio) {
       _Sitio.pie => (1.08, rumbo, -0.46),
-      _Sitio.clinch => (1.18, rumbo, -0.5),
-      _Sitio.suelo => (1.24, arriba == 0 ? 0.3 : -0.3, -0.26),
+      _Sitio.clinch => (1.3, rumbo, -0.52),
+      _Sitio.suelo => (1.36, arriba == 0 ? 0.3 : -0.3, -0.26),
     };
     planos.add(_Plano(_t(ms), zoom ?? z, x, y));
   }
@@ -296,7 +296,7 @@ class _Montador {
     // el clinch.
     _Postura parado(double x, [double m = -1]) => dePie ? _base(x, m) : _clinchP.en(x, m);
     final _Postura pegando = como.pose.en(-cerca + 0.15 + rumbo * dir);
-    final _Postura actua = dePie || como.parte == _Parte.rodillaT
+    final _Postura actua = dePie || !s.acierta || como.parte == _Parte.rodillaT
         ? pegando
         : _Postura.lerp(_clinchP.en(-cerca + 0.04 + rumbo * dir), pegando, 0.8);
     // Lo que le hace el golpe: la cabeza se va, el cuerpo se dobla.
@@ -318,7 +318,7 @@ class _Montador {
         ? encajado()
         : dePie
         ? _defiende(s.zona, xr + 0.02, turno('defiende', s.asalto + q), dePie: dePie)
-        : _clinchP.con(tronco: -4, cabeza: 18).en(xr + 0.03, -1);
+        : _clinchP.con(tronco: 36, cabeza: 34, y: 0.40).en(xr + 0.04, -1);
     if (s.variante == 3) {
       // Recoge la cadera y sale disparado de lejos.
       clave(ini + d * 0.30, _lados(q, _perfilP.con(y: 0.40).en(-cerca - 0.10 + rumbo * dir), _base(xr + 0.06, -1)), curva: Curves.easeOut);

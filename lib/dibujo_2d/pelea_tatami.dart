@@ -19,6 +19,7 @@ class Combate2D extends StatefulWidget {
     required this.rival,
     required this.alVer,
     this.alSumar,
+    this.alEmpezar,
     this.velocidad = 1,
     this.saludo = true,
     this.recinto = Recinto.deSiempre,
@@ -44,6 +45,10 @@ class Combate2D extends StatefulWidget {
   /// Lo que se lleva visto del minuto, de cada lado (0 eres tú): sube con cada
   /// golpe que conecta.
   final ValueChanged<List<Suma>>? alSumar;
+
+  /// Cada movimiento del minuto, cuando empieza a verse: para el rótulo de
+  /// debajo, que dice lo que está pasando.
+  final ValueChanged<Suceso>? alEmpezar;
   final double velocidad;
 
   /// Empezar saludándose. Sin él, para repetir una jugada suelta.
@@ -106,6 +111,10 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   /// Los sucesos que suman, por el instante en que pasa, y por cuál va.
   List<(double, int, Suma)> _sumas = const [];
   int _sumado = 0;
+
+  /// Los movimientos en orden y por cuál va anunciando.
+  List<Suceso> _porAnunciar = const [];
+  int _anunciado = 0;
   List<Suma> _llevan = const [Suma(), Suma()];
 
   /// Cuándo se da por vista cada línea: al conectar lo último que cuenta.
@@ -398,6 +407,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         if (s.suma case final x?) (s.ms + s.dura * s.accion.momento, x.delOtro ? 1 - s.quien : s.quien, x),
     ]..sort((a, b) => a.$1.compareTo(b.$1));
     _sumado = 0;
+    _porAnunciar = [...sucesos]..sort((a, b) => a.ms.compareTo(b.ms));
+    _anunciado = 0;
     _llevan = const [Suma(), Suma()];
     _lanceVisto = {
       for (final s in sucesos)
@@ -461,6 +472,9 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     final int ultima = widget.lances.indexWhere((x) => x.tipo == TipoDeLance.final_);
     for (final MapEntry(key: lance, value: cuando) in _lanceVisto.entries) {
       if ((ultima < 0 || lance < ultima) && cuando <= delGuion) _contar(lance + 1);
+    }
+    while (_anunciado < _porAnunciar.length && _porAnunciar[_anunciado].ms <= delGuion) {
+      widget.alEmpezar?.call(_porAnunciar[_anunciado++]);
     }
     bool suma = false;
     while (_sumado < _sumas.length && _sumas[_sumado].$1 <= delGuion) {

@@ -21,6 +21,7 @@ import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/tatami_screen.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/tu_gente.dart';
+import 'package:mma_manager/widgets/tx.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final bool _capturas = Platform.environment['CAPTURAS'] != null;
@@ -281,6 +282,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.byType(Combate2D), findsOneWidget);
       int minutos = 0;
+      // Lo que ha ido diciendo el rótulo de debajo mientras se dibujaba.
+      final Set<String> rotulos = {};
       for (int i = 0; i < 200 && find.text('VER EL RESULTADO').evaluate().isEmpty; i++) {
         // Si el rival se rompe algo, se decide antes de seguir.
         if (find.byKey(const Key('irAPorLaLesion')).evaluate().isNotEmpty) {
@@ -293,6 +296,9 @@ void main() {
         for (int k = 0; k < 8; k++) {
           await tester.pump(const Duration(milliseconds: 250));
           expect(tester.takeException(), isNull, reason: '$nombre, minuto $minutos');
+          for (final e in find.byKey(const Key('pieDel2D')).evaluate()) {
+            rotulos.add((e.widget as Tx).data ?? '');
+          }
           if (minutos < 4 && (k == 2 || k == 6)) await _foto(tester, '${nombre}_${minutos}_$k');
         }
         if (find.text('AVANZAR').evaluate().isNotEmpty) await tester.tap(find.text('AVANZAR'));
@@ -302,6 +308,9 @@ void main() {
         expect(tester.takeException(), isNull, reason: '$nombre, minuto $minutos');
       }
       expect(find.text('VER EL RESULTADO'), findsWidgets);
+      expect(
+          rotulos.any((r) => r.endsWith(' suelta las manos.') || r.endsWith(' lanza una patada.')), isTrue,
+          reason: 'el rótulo no cuenta lo que se ve: $rotulos');
       await tester.pump(const Duration(seconds: 3));
       await _foto(tester, '${nombre}_final');
       await tester.pumpWidget(const SizedBox());

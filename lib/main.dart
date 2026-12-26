@@ -65,7 +65,7 @@ import 'widgets/kit.dart';
 import 'widgets/retransmision.dart';
 import 'aspecto.dart';
 import 'widgets/resumen_animado.dart';
-import 'dibujo_2d/escena.dart' show Combate2D, CuentasDePelea, FinDeLaPelea2D, SaltaElTramo, Suma, Tramo, guionDelMinuto;
+import 'dibujo_2d/escena.dart' show Accion, Combate2D, CuentasDePelea, FinDeLaPelea2D, SaltaElTramo, Suceso, Suma, Tramo, guionDelMinuto;
 import 'widgets/sfx_hooks.dart';
 import 'anuncios.dart';
 import 'arranque.dart';
@@ -3201,6 +3201,11 @@ class _FightScreenState extends State<FightScreen>
   /// Lo que se ha visto conectar del minuto que se está dibujando: el marcador
   /// sube con cada golpe.
   final ValueNotifier<List<Suma>> _vivo = ValueNotifier(const [Suma(), Suma()]);
+
+  /// Lo que se está viendo ahora mismo en el 2D, contado en corto, y cuándo
+  /// (en el reloj del minuto) deja de mandar sobre los golpes sueltos.
+  final ValueNotifier<String> _seVe = ValueNotifier('');
+  int _rotuloHasta = 0;
   VoidCallback? _porContar2D;
 
   /// Lo que enseña el marcador ahora. Se toma una vez en cada `build`.
@@ -3441,6 +3446,7 @@ class _FightScreenState extends State<FightScreen>
     _goteo?.cancel();
     _calor?.cancel();
     _vivo.dispose();
+    _seVe.dispose();
     _temblor.dispose();
     _fogonazo.dispose();
     _scrollCtrl.dispose();
@@ -3846,10 +3852,48 @@ class _FightScreenState extends State<FightScreen>
       return;
     }
     _vivo.value = const [Suma(), Suma()];
+    _seVe.value = '';
+    _rotuloHasta = 0;
     setState(() {
       _porContar2D = contar;
       _tramo = tramo;
     });
+  }
+
+  /// El rótulo de lo que se ve: un derribo o un pase aguanta un par de
+  /// segundos; los golpes solo lo cambian cuando no hay nada más que contar.
+  void _anunciar(Suceso s) {
+    final String x = s.quien == 0 ? widget.playerFighter.name : widget.opponentFighter.name;
+    final String y = s.quien == 0 ? widget.opponentFighter.name : widget.playerFighter.name;
+    final String? gordo = switch (s.accion) {
+      Accion.derribo => '$x derriba a $y.',
+      Accion.derriboParado => '$x busca el derribo y $y lo defiende.',
+      Accion.caida => '¡$x tumba a $y!',
+      Accion.intentoDeSumision => '$x busca la sumisión.',
+      Accion.pase => '$x mejora su posición en el suelo.',
+      Accion.raspado => '$x le da la vuelta y se pone encima.',
+      Accion.levantarse => 'Vuelven a estar de pie.',
+      Accion.alSuelo => 'La pelea se va al suelo.',
+      Accion.clinch => '$x se agarra en el clinch.',
+      Accion.separacion => 'Se separan y vuelven a la distancia.',
+      Accion.amonestacion => 'El árbitro interviene.',
+      _ => null,
+    };
+    if (gordo != null) {
+      _seVe.value = gordo;
+      _rotuloHasta = s.ms + 2200;
+      return;
+    }
+    if (s.ms < _rotuloHasta) return;
+    final String? golpe = switch (s.accion) {
+      Accion.jab || Accion.directo || Accion.gancho || Accion.uppercut => '$x suelta las manos.',
+      Accion.patadaBaja || Accion.patadaCuerpo || Accion.patadaAlta => '$x lanza una patada.',
+      Accion.rodilla => '$x mete la rodilla.',
+      Accion.codo => '$x mete el codo.',
+      Accion.golpeEnElSuelo => '$x pega en el suelo.',
+      _ => null,
+    };
+    if (golpe != null) _seVe.value = golpe;
   }
 
   void _tramoVisto(int n) {
@@ -4593,6 +4637,7 @@ class _FightScreenState extends State<FightScreen>
             alVer: _tramoVisto,
             recinto: widget.recinto,
             alSumar: (l) => _vivo.value = l,
+            alEmpezar: _anunciar,
           ),
           if (_rotulo case final r?) _vistaRotulo(r, arriba: true),
         ]),
@@ -4602,16 +4647,24 @@ class _FightScreenState extends State<FightScreen>
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
           child: Center(
-            child: Tx(texto,
-                key: const Key('pieDel2D'),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: AppTheme.body(
-                    size: 12.5,
-                    color: color == AppColors.silver ? AppColors.silver : color,
-                    weight: color == AppColors.silver ? FontWeight.w400 : FontWeight.w700,
-                    height: 1.3)),
+            // Mientras se dibuja, lo que se está viendo; al acabar, lo que se
+            // cuenta del minuto.
+            child: ValueListenableBuilder<String>(
+              valueListenable: _seVe,
+              builder: (_, ahora, _) {
+                final bool enVivo = _porContar2D != null && ahora.isNotEmpty;
+                return Tx(enVivo ? ahora : texto,
+                    key: const Key('pieDel2D'),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: AppTheme.body(
+                        size: 12.5,
+                        color: enVivo ? AppColors.silver : color,
+                        weight: enVivo || color == AppColors.silver ? FontWeight.w400 : FontWeight.w700,
+                        height: 1.3));
+              },
+            ),
           ),
         ),
       ),

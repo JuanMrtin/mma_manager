@@ -10940,3 +10940,67 @@ PT: Ainda não pontua
 ES: Técnica de oro
 EN: Golden score
 PT: Golden score
+
+ES: {0} derriba a {1}.
+EN: {0} takes {1} down.
+PT: {0} derruba {1}.
+
+ES: {0} busca el derribo y {1} lo defiende.
+EN: {0} shoots for the takedown and {1} stuffs it.
+PT: {0} busca a queda e {1} defende.
+
+ES: ¡{0} tumba a {1}!
+EN: {0} drops {1}!
+PT: {0} derruba {1} com o golpe!
+
+ES: {0} busca la sumisión.
+EN: {0} goes for the submission.
+PT: {0} busca a finalização.
+
+ES: {0} mejora su posición en el suelo.
+EN: {0} improves position on the ground.
+PT: {0} melhora a posição no chão.
+
+ES: {0} le da la vuelta y se pone encima.
+EN: {0} sweeps and gets on top.
+PT: {0} raspa e fica por cima.
+
+ES: Vuelven a estar de pie.
+EN: Back on the feet.
+PT: Os dois voltam a ficar de pé.
+
+ES: La pelea se va al suelo.
+EN: The fight goes to the ground.
+PT: A luta vai para o chão.
+
+ES: {0} se agarra en el clinch.
+EN: {0} ties up in the clinch.
+PT: {0} agarra no clinche.
+
+ES: Se separan y vuelven a la distancia.
+EN: They break and reset at range.
+PT: Separam-se e voltam à distância.
+
+ES: El árbitro interviene.
+EN: The referee steps in.
+PT: O árbitro intervém.
+
+ES: {0} suelta las manos.
+EN: {0} lets the hands go.
+PT: {0} solta as mãos.
+
+ES: {0} lanza una patada.
+EN: {0} throws a kick.
+PT: {0} solta um chute.
+
+ES: {0} mete la rodilla.
+EN: {0} drives a knee.
+PT: {0} manda a joelhada.
+
+ES: {0} mete el codo.
+EN: {0} throws an elbow.
+PT: {0} manda a cotovelada.
+
+ES: {0} pega en el suelo.
+EN: {0} strikes on the ground.
+PT: {0} bate no chão.
