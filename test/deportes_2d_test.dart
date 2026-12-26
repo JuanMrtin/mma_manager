@@ -154,6 +154,26 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('lo que puntúa da tiempo a leerlo', (tester) async {
+    final List<Lance> lances = [
+      const Lance('Punto', TipoDeLance.marca, 1, 1, 5, ''),
+      const Lance('La grada', TipoDeLance.ambiente, 0, 1, 6, ''),
+      const Lance('Se buscan', TipoDeLance.tanteo, 1, 1, 9, ''),
+    ];
+    int vistas = 0;
+    await tester.pumpWidget(MaterialApp(
+      home: Combate2D(deporte: Deporte.jiujitsu, lances: lances, yo: 'Juan Prueba', rival: 'Otro Rival', saludo: false, alVer: (n) => vistas = n),
+    ));
+    final Map<int, int> cuando = {};
+    for (int ms = 0; ms < 60000 && vistas < lances.length; ms += 100) {
+      await tester.pump(const Duration(milliseconds: 100));
+      cuando.putIfAbsent(vistas, () => ms);
+    }
+    expect(vistas, lances.length);
+    expect(cuando[2]! - cuando[1]!, greaterThanOrEqualTo(1500));
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('cada deporte se ve de principio a fin', (tester) async {
     final bool capturas = Platform.environment['CAPTURAS'] == '1';
     tester.view

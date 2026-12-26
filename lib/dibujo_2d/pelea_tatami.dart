@@ -74,6 +74,9 @@ class _Seguimos {
 
 const int _kMsDeSalida = 250, _kMsEntre = 160, _kMsDeCola = 500;
 
+/// Lo que se deja leer una línea que puntúa.
+const int _kMsDeLectura = 1800;
+
 /// Deja hechas, con la pantalla quieta, las imágenes del pabellón y del tapiz
 /// de una escena de este tamaño: sin esto, el primer combate abre con un tirón.
 Future<void> prepararEscenaDeTapiz(Deporte? d, Size s, [Recinto recinto = Recinto.deSiempre]) async {
@@ -436,7 +439,13 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       final TipoDeLance t = widget.lances[s.lance].tipo;
       if (t != TipoDeLance.tanteo && t != TipoDeLance.ambiente && t != TipoDeLance.reloj) continue;
       final bool cambia = s.accion == Accion.alSuelo || s.accion == Accion.raspado || s.accion == Accion.levantarse;
-      _lanceVisto[s.lance] = cambia ? s.ms + s.dura * s.accion.momento : s.ms.toDouble();
+      final double suya = cambia ? s.ms + s.dura * s.accion.momento : s.ms.toDouble();
+      // Lo que puntúa se queda un rato a la vista antes de que lo tape esto.
+      final double? previa = _lanceVisto[s.lance - 1];
+      final TipoDeLance? de = s.lance > 0 ? widget.lances[s.lance - 1].tipo : null;
+      _lanceVisto[s.lance] = previa != null && (de == TipoDeLance.marca || de == TipoDeLance.falta)
+          ? max(suya, min(previa + _kMsDeLectura, total.toDouble()))
+          : suya;
     }
     // Las líneas sin movimiento propio (o solo la celebración), al empezarlo.
     for (final s in sucesos) {
