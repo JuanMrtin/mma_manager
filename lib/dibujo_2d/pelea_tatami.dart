@@ -724,7 +724,11 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         for (final _Parte p in const [_Parte.manoD, _Parte.manoT, _Parte.pieD, _Parte.pieT]) {
           final Offset p0 = h0.parte(p), p2 = h2.parte(p);
           final double corre = ((p0 - h0.cadera) - (p2 - h2.cadera)).distance;
-          if (corre > 0.17) estelas.add(([p0, h1.parte(p), p2], min(1.0, (corre - 0.17) / 0.2)));
+          if (corre > 0.1) {
+            // Sin tapar el puño: la estela empieza justo detrás.
+            final Offset p1 = h1.parte(p);
+            estelas.add(([Offset.lerp(p0, p1, 0.45)!, p1, p2], min(1.0, 0.25 + (corre - 0.1) / 0.18)));
+          }
         }
       }
     }

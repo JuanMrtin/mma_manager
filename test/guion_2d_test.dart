@@ -310,7 +310,7 @@ void main() {
     int va = 0;
     // Dos tiras seguidas, cada 25 ms, por donde pasan un gancho y un directo.
     final List<ui.Image> tira = [];
-    for (final int desde in [l[2].ms + 150, l[7].ms + 130]) {
+    for (final int desde in [l[3].ms + 190, l[7].ms + 130]) {
       while (va < desde) {
         await tester.pump(const Duration(milliseconds: 25));
         va += 25;

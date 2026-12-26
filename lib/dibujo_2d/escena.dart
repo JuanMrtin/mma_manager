@@ -2890,9 +2890,6 @@ class _Escena extends CustomPainter {
     for (final h in [f.receptor, f.actor, ?arb]) {
       _sombra(canvas, h);
     }
-    for (final (puntos, alfa) in f.arcos) {
-      _arco(canvas, puntos, f.aspectoActor.esquina, alfa);
-    }
     if (arb != null) _luchador(canvas, arb, _ref, 0);
     final _Huesos ha = f.actor, hr = f.receptor;
     final _Aspecto aa = f.aspectoActor, ar = f.aspectoReceptor;
@@ -2928,6 +2925,10 @@ class _Escena extends CustomPainter {
     // Las manos que agarran, por encima de lo que agarran.
     for (final (bool delActor, _Parte mano) in f.guantesEncima) {
       _luchador(canvas, delActor ? ha : hr, delActor ? aa : ar, 0, soloGuante: mano);
+    }
+    // Las estelas, por encima: por detrás las tapa el propio brazo.
+    for (final (puntos, alfa) in f.arcos) {
+      _arco(canvas, puntos, f.aspectoActor.esquina, alfa);
     }
   }
 
