@@ -9,6 +9,7 @@
 // `lastRes` vacío, cae en otra rama y concluye —en falso— que el título es
 // inalcanzable. Me pasó.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
@@ -47,6 +48,10 @@ void _ganar(Manager m, Fighter rival) {
 void main() {
   group('camino al título', () {
     test('ganando se escala el ranking hasta el cinturón', () {
+      // Sembrado: sin ello, alguna vez salían 16 peleas y la prueba caía por
+      // mala suerte.
+      sembrarAzar(7);
+      addTearDown(() => sembrarAzar(null));
       for (final ac in ['KSV', 'UFA']) {
         final m = _en(ac, 90);
         m.currentFighter.rank = 99;

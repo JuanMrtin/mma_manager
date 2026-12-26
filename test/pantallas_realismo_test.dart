@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/home_screen.dart';
@@ -698,14 +699,17 @@ void main() {
     await t.pump(const Duration(milliseconds: 400));
     await t.tap(find.text('QUE SUENE LA CAMPANA'));
     await t.pump(const Duration(milliseconds: 300));
+    // Se mira antes de jugar el minuto: a veces la pelea acaba en el primero y
+    // ya no hay mandos que mirar.
+    expect(find.text('DERRIBO'), findsNothing);
+    expect(find.text('PRESIÓN'), findsOneWidget);
+    expect(find.text('de 12'), findsOneWidget);
     final boton = find.text('AVANZAR');
     if (boton.evaluate().isNotEmpty) {
       await t.tap(boton, warnIfMissed: false);
       await t.pump(const Duration(seconds: 2));
     }
     expect(find.text('DERRIBO'), findsNothing);
-    expect(find.text('PRESIÓN'), findsOneWidget);
-    expect(find.text('de 12'), findsOneWidget);
     await _foto(t, 'realismo_11c_boxeo_pelea');
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 3));
@@ -877,6 +881,9 @@ void main() {
   });
 
   testWidgets('tanda 6: la nota tras una noche entera', (t) async {
+    // Sembrado: la pelea sale siempre igual y llega hasta el resultado.
+    sembrarAzar(7);
+    addTearDown(() => sembrarAzar(null));
     const String peso = 'Lightweight (155 lbs)';
     final l = availableLeagues.firstWhere((x) => x.acronym == 'UFA');
     final yo = _f('Juan Prueba', rank: 3)
