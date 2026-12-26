@@ -420,6 +420,7 @@ class _Montador {
       clave(ini + d * 0.75, neutro());
       arbitro = antes;
       clave(ini + d, neutro());
+      apoyar(ini, s.fin.toDouble());
       return;
     }
     if (s.accion.index <= Accion.golpeEnElSuelo.index) {
@@ -817,24 +818,32 @@ class _Montador {
         clave(ini + d * 0.80, (_base(-0.30), _base(0.30, -1)), capas: _Capas.normal);
         if (estilo == Estilo2D.boxeo || estilo == Estilo2D.kick) sonido(ini + d * 0.32, Sfx.bell);
       case Accion.celebracion:
+        // Si acaba en el suelo, se levantan antes de celebrarlo.
+        final bool enLaLona = sitio == _Sitio.suelo;
+        if (enLaLona) clave(ini, neutro());
         sitio = _Sitio.pie;
-        clave(ini, neutro());
-        arbitro = _esperaP.en(0, q == 0 ? -1 : 1);
-        clave(ini + d * 0.22, _lados(q, _victoriaP.en(-0.28), _abatidoP.en(0.34, -1)), capas: _Capas.normal);
-        clave(ini + d * 0.42, _lados(q, _victoria2P.en(-0.28), _abatidoP.en(0.34, -1)), capas: _Capas.normal);
+        if (enLaLona) {
+          clave(ini + d * 0.14, _lados(q, _rodillaP.en(-0.30), _sentadoP.en(0.40, -1)), capas: _Capas.normal);
+        } else {
+          clave(ini, neutro());
+        }
+        // El árbitro, entre los dos y sin pisar a ninguno.
+        arbitro = _esperaP.en(-0.02, q == 0 ? -1 : 1);
+        clave(ini + d * 0.26, _lados(q, _victoriaP.en(-0.38), _abatidoP.en(0.42, -1)), capas: _Capas.normal);
+        clave(ini + d * 0.42, _lados(q, _victoria2P.en(-0.38), _abatidoP.en(0.42, -1)), capas: _Capas.normal);
         sonido(ini + d * 0.2, Sfx.crowd, vibra: true);
         if (estilo == Estilo2D.karate || estilo == Estilo2D.taekwondo || estilo == Estilo2D.judo) {
           // Se colocan, se saludan y el árbitro señala al que ha ganado.
-          clave(ini + d * 0.60, _lados(q, _esperaP.en(-0.30), _esperaP.en(0.30, -1)), capas: _Capas.normal);
-          clave(ini + d * 0.78, _lados(q, _reverenciaP.en(-0.30), _reverenciaP.en(0.30, -1)), capas: _Capas.normal);
-          arbitro = _paraP.con(hD: 112, cD: 112, hT: 10, cT: 20).en(0, q == 0 ? -1 : 1);
-          clave(ini + d, _lados(q, _esperaP.en(-0.30), _esperaP.en(0.30, -1)), capas: _Capas.normal);
+          clave(ini + d * 0.60, _lados(q, _esperaP.en(-0.36), _esperaP.en(0.36, -1)), capas: _Capas.normal);
+          clave(ini + d * 0.78, _lados(q, _reverenciaP.en(-0.36), _reverenciaP.en(0.36, -1)), capas: _Capas.normal);
+          arbitro = _paraP.con(hD: 112, cD: 112, hT: 10, cT: 20).en(-0.02, q == 0 ? -1 : 1);
+          clave(ini + d, _lados(q, _esperaP.en(-0.36), _esperaP.en(0.36, -1)), capas: _Capas.normal);
         } else {
           // El árbitro en medio y le levanta la mano al que gana.
-          clave(ini + d * 0.62, _lados(q, _esperaP.en(-0.24), _abatidoP.en(0.26, -1)), capas: _Capas.normal);
-          arbitro = _esperaP.con(hD: 150, cD: 160).en(0, q == 0 ? -1 : 1);
-          clave(ini + d * 0.80, _lados(q, _brazoArriba(0).en(-0.18), _abatidoP.en(0.26, -1)), capas: _Capas.normal);
-          clave(ini + d, _lados(q, _brazoArriba(0).en(-0.18), _abatidoP.en(0.26, -1)), capas: _Capas.normal);
+          clave(ini + d * 0.62, _lados(q, _esperaP.en(-0.32), _abatidoP.en(0.36, -1)), capas: _Capas.normal);
+          arbitro = _esperaP.con(hD: 150, cD: 160).en(-0.02, q == 0 ? -1 : 1);
+          clave(ini + d * 0.80, _lados(q, _brazoArriba(0).en(-0.28), _abatidoP.en(0.36, -1)), capas: _Capas.normal);
+          clave(ini + d, _lados(q, _brazoArriba(0).en(-0.28), _abatidoP.en(0.36, -1)), capas: _Capas.normal);
         }
         return;
       case Accion.finDeLaPelea:
@@ -846,6 +855,15 @@ class _Montador {
     abrazando = false;
     clave(ini + d, neutro());
     plano(ini + d);
+    // Caídos, las manos no se quedan en el aire: cada uno agarra algo del otro.
+    if (s.accion == Accion.derribo ||
+        s.accion == Accion.derriboParado ||
+        s.accion == Accion.alSuelo ||
+        s.accion == Accion.raspado ||
+        s.accion == Accion.pase ||
+        s.accion == Accion.volteo) {
+      apoyar(ini + d * 0.9, s.fin.toDouble());
+    }
   }
 
   /// Cómo se saluda antes de empezar en cada deporte.
