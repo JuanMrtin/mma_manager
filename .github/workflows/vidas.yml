@@ -1,0 +1,60 @@
+# Medida: vidas enteras jugadas al azar (tool/sim/vidas_test.dart). Lo que no
+# cuadra, a la rama vidas-salida. Solo corre en la rama vidas.
+name: Vidas
+
+on:
+  push:
+    branches: [vidas]
+
+permissions:
+  contents: write
+
+jobs:
+  jugar:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        comienzo:
+          - mma
+          - existente
+          - entrenador,promotor,manager
+          - boxeo,sinGuantes,kickboxing
+          - muayThai,sanda,jiujitsu
+          - sinGi,libre,greco
+          - judo,sambo,combatSambo
+          - karate,taekwondo,boxeoAmateur
+          - muayAmateur,fullContact,lethwei
+          - universitaria,soloSumision,combateDeSuelo
+        semilla: [1, 101]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Jugar
+        run: |
+          mkdir -p build/vidas
+          COMIENZO='${{ matrix.comienzo }}' SEMILLA=${{ matrix.semilla }} CUANTAS=40 ANOS=16 MINUTOS=25 \
+            SALIDA=build/vidas/${{ strategy.job-index }}.txt flutter test tool/sim/vidas_test.dart 2>&1 | tail -40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vidas-${{ strategy.job-index }}
+          path: build/vidas
+  juntar:
+    needs: jugar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: todo
+          merge-multiple: true
+      - run: |
+          cd todo && git init -q && git add .
+          git -c user.name=CI -c user.email=ci@users.noreply.github.com commit -qm vidas
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:vidas-salida
