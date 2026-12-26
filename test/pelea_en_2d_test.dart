@@ -13,7 +13,7 @@ import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/dibujo_2d/escena.dart';
 import 'package:mma_manager/carrera_deportes.dart';
 import 'package:mma_manager/deportes_de_la_partida.dart';
-import 'package:mma_manager/disciplinas.dart';
+import 'package:mma_manager/disciplinas.dart' hide Accion;
 import 'package:mma_manager/fight_engine.dart' show FightState;
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/main.dart' show FightScreen, SettingsScreen;
