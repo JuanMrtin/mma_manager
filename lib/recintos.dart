@@ -491,7 +491,7 @@ void pintarJaula(Canvas canvas, Recinto r,
       ..shader = r.tipo == TipoDeArena.arena
           ? ui.Gradient.radial(Offset.zero, radio * aplaste, e.lona, const [0, 0.55, 1])
           : ui.Gradient.radial(Offset.zero, radio, e.lona, const [0, 0.55, 1], TileMode.clamp,
-              (Matrix4.identity()..scale(1.0, aplaste)).storage),
+              (Matrix4.identity()..scaleByDouble(1.0, aplaste, 1.0, 1.0)).storage),
   );
   _ovalo(canvas, const Rect.fromLTRB(-1.3, -0.32, 1.3, 0.32), e.luz.withValues(alpha: 0.13));
   // Lo pintado en la lona, tumbado en el suelo.
