@@ -354,11 +354,13 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         m.accion(s, cierra, i);
       }
     }
-    m.soltar();
     // Acabada la pelea se quedan como han quedado: el que ha caído no se
     // levanta a ponerse en guardia.
     final bool acabada = sucesos.isNotEmpty &&
         (sucesos.last.accion == Accion.finDeLaPelea || sucesos.last.accion == Accion.celebracion);
+    // En el suelo siguen agarrados hasta que empiece lo siguiente.
+    if (!acabada) m.apoyar(libre, total.toDouble());
+    m.soltar();
     if (acabada) {
       final _Clave u = m.claves.last;
       m.clave(total, (u.a, u.r), capas: u.capas);

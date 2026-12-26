@@ -364,8 +364,12 @@ class _Agarres {
 
   double peso(double t) {
     const double borde = 0.035;
-    if (t <= desde || t >= hasta) return 0;
-    return Curves.easeInOut.transform(min(1.0, min((t - desde) / borde, (hasta - t) / borde)));
+    // Las que vienen del minuto anterior o siguen en el que viene no se
+    // sueltan en el corte: si no, las manos se quedan en el aire.
+    final bool venia = desde <= 0, sigue = hasta >= 1;
+    if ((t <= desde && !venia) || (t >= hasta && !sigue)) return 0;
+    final double entra = venia ? 1 : (t - desde) / borde, sale = sigue ? 1 : (hasta - t) / borde;
+    return Curves.easeInOut.transform(min(1.0, max(0.0, min(entra, sale))));
   }
 }
 

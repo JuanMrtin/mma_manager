@@ -75,22 +75,28 @@ List<_Agarre> _agarresDelSuelo(FightState p) => switch (p) {
       // El de arriba apoya en el pecho; el de abajo le controla la muñeca y la nuca.
       FightState.groundGuard => const [
           _Agarre(_Parte.manoD, _Blanco.pecho),
+          _Agarre(_Parte.manoT, _Blanco.higado, encima: false),
           _Agarre(_Parte.manoD, _Blanco.munecaD, delActor: false),
           _Agarre(_Parte.manoT, _Blanco.nuca, delActor: false, encima: false),
         ],
       // Cruzado: la cabeza del de abajo atrapada y él haciendo marco.
       FightState.groundSideControl => const [
           _Agarre(_Parte.manoD, _Blanco.nuca, encima: false),
+          _Agarre(_Parte.manoT, _Blanco.higado),
           _Agarre(_Parte.manoD, _Blanco.pecho, delActor: false),
         ],
-      // Por la espalda: el cinturón, y el de abajo peleando las manos.
+      // Por la espalda: un brazo rodea el cuello, el otro cruza el pecho, y el
+      // de abajo pelea las manos.
       FightState.groundBack => const [
-          _Agarre(_Parte.manoD, _Blanco.garganta),
+          _Agarre(_Parte.manoD, _Blanco.nuca,
+              codo: _Blanco.menton, ajusteCodo: Offset(0.02, -0.045), ajuste: Offset(0.0, -0.05), encima: false),
+          _Agarre(_Parte.manoT, _Blanco.pecho, encima: false),
           _Agarre(_Parte.manoD, _Blanco.antebrazoD, delActor: false),
         ],
       // Montada.
       _ => const [
           _Agarre(_Parte.manoD, _Blanco.pecho),
+          _Agarre(_Parte.manoT, _Blanco.pecho, ajuste: Offset(-0.03, 0.03), encima: false),
           _Agarre(_Parte.manoD, _Blanco.higado, delActor: false),
         ],
     };
