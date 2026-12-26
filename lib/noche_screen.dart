@@ -108,7 +108,7 @@ class _NocheScreenState extends State<NocheScreen> {
         momentosEnVideo: true,
         opponentFighter: rival,
         cornerman: m.esquinaDeLaPelea,
-        recinto: switch (m.segundaVida.promotora) {
+        recinto: switch (m.segundaVida?.promotora) {
           final p? => Recinto.de(p.siglas, p.prestigio, p.siglas),
           null => Recinto.deSiempre,
         },
