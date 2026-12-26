@@ -1709,7 +1709,7 @@ extension _Gestos on _Montador {
             curva: Curves.easeIn);
         k(0.62, _agarreP.con(y: 0.36, tronco: 36).en(0.02, -1), _agarreP.con(y: 0.38, tronco: -20).en(0.18, -1));
         k(0.82, _agarreP.en(-0.18), _agarreP.en(0.22, -1));
-        ruido(0.42, Sfx.thud);
+        ruido(0.42, Sfx.whoosh);
       case Gesto.tiraYNoMueve:
         coge(0.16, 0.76, const [_Agarre(_Parte.manoD, _Blanco.pecho), _Agarre(_Parte.manoT, _Blanco.brazoD)]);
         k(0.20, ya.con(hD: 92, cD: 100).en(-0.15), otro.en(0.19, -1));
@@ -1764,7 +1764,7 @@ extension _Gestos on _Montador {
         k(0.74, coge0.con(tronco: 34).en(-0.04), cojo.con(mD: 66, rD: 16).en(0.46, -1), delante: true);
         k(0.88, ya.en(-0.20), otro.en(0.34, -1));
         for (final double f in const [0.40, 0.64]) {
-          ruido(f, Sfx.thud);
+          ruido(f, Sfx.whoosh);
         }
       case Gesto.seSienta:
         k(0.30, _sentadoP.con(tronco: 2, cabeza: 8, hD: 62, cD: 108, hT: 50, cT: 96).en(-0.16), otro.en(0.28, -1),
@@ -2051,7 +2051,7 @@ extension _Gestos on _Montador {
         k(0.56, _lonaP.con(mD: 122, rD: 60).en(0.18), _caeEncimaP.con(tronco: 74).en(0.02), curva: Curves.easeInOut);
         cae(0.56, 0.3, q);
         k(0.72, _porLaEspaldaP.con(y: 0.34, tronco: 48).en(0.00), _tortugaP.con(y: 0.22).en(0.12));
-        ruido(0.56, Sfx.thud);
+        ruido(0.56, Sfx.whoosh);
       case Gesto.piernasEnredadas:
         // Sentados los dos, cada uno con la pierna del otro.
         final _Postura uno = _sentadoP.con(tronco: -28, cabeza: 30, hD: 64, cD: 86, hT: 50, cT: 74, mD: 104, rD: 64, mT: 84, rT: 92);
@@ -2069,7 +2069,7 @@ extension _Gestos on _Montador {
         k(0.54, pesa.con(tronco: sobre.tronco + 26), empuja.con(hD: 96, cD: 150), curva: Curves.easeIn);
         k(0.70, sobre.con(y: peso + 0.02), empuja.con(mD: 120, rD: 40), curva: Curves.easeOut);
         k(0.86, pesa, empuja.con(hD: 100, cD: 140));
-        ruido(0.54, Sfx.thud);
+        ruido(0.54, Sfx.whoosh);
       case Gesto.leSujetaElBrazo:
         // El de abajo le coge la muñeca y no se la suelta.
         coge(0.18, 0.86, _delOtro(const [_Agarre(_Parte.manoD, _Blanco.munecaD), _Agarre(_Parte.manoT, _Blanco.antebrazoD)]));
@@ -2088,16 +2088,16 @@ extension _Gestos on _Montador {
         final _Postura tapado = abajo.con(hD: 134, cD: 196, hT: 128, cT: 204, cabeza: 36);
         k(0.20, armada, tapado);
         k(0.36, baja, tapado.con(cabeza: 24), curva: Curves.easeIn);
-        ruido(0.36, Sfx.thud);
+        ruido(0.36, Sfx.punch);
         k(0.52, armada, tapado);
         k(0.68, baja.con(hT: 56, cT: 40), tapado.con(cabeza: 24), curva: Curves.easeIn);
-        ruido(0.68, Sfx.thud);
+        ruido(0.68, Sfx.punch);
         k(0.86, sobre, tapado);
       case Gesto.manoDesdeAbajo:
         final _Postura sube = abajo.con(hD: 112, cD: 104, hT: 96, cT: 150);
         k(0.22, sobre, sube.con(hD: 150, cD: 190));
         k(0.46, sobre.con(tronco: sobre.tronco - 18, cabeza: -30), sube, curva: Curves.easeIn);
-        ruido(0.46, Sfx.thud);
+        ruido(0.46, Sfx.punch);
         k(0.64, sobre.con(hD: 90, cD: 150, hT: 84, cT: 156), sube.con(hD: 138, cD: 180));
         k(0.84, sobre, sube.con(hD: 126, cD: 130));
       case Gesto.miraAlArbitro:
