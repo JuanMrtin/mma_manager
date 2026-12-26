@@ -2029,7 +2029,11 @@ Manager({
         if (l.acronym != 'IMAF' && l.acronym != 'DWC' && ligaActiva(l)) l,
     ]..sort((a, b) => prestigioDeFabrica(a).compareTo(prestigioDeFabrica(b)));
     if (abiertas.isEmpty) return;
-    bool vale(League l) => fueAlguien ? prestigioDeFabrica(l) >= 20 && esLigaDeEntrada(l) : prestigioDeFabrica(l) < 20;
+    // A quien fue alguien y viene ganando no se le manda a la de entrada.
+    final bool ganando = currentFighter.wins - currentFighter.losses >= 5;
+    bool vale(League l) => !fueAlguien
+        ? prestigioDeFabrica(l) < 20
+        : prestigioDeFabrica(l) >= 20 && (ganando ? !esLigaDeEntrada(l) && prestigioDeFabrica(l) <= 75 : esLigaDeEntrada(l));
     bool espera(League l) => (_leagueCooldowns[l.acronym] ?? 0) > currentAbsWeek;
     final List<League> suyas = [for (final l in abiertas) if (vale(l) && !espera(l)) l];
     final League liga = suyas.isNotEmpty ? suyas[nuevoAzar().nextInt(suyas.length)] : abiertas.firstWhere((l) => !espera(l), orElse: () => abiertas.first);
@@ -18028,6 +18032,10 @@ Manager({
     // llamando la PFC, ONI o Rizen.
     if (netWins >= 5 && candidates.any((l) => !esLigaDeEntrada(l))) {
       candidates.removeWhere(esLigaDeEntrada);
+    } else if (netWins >= 5 && laQueTeEspera == null && candidates.every((l) => _leagueTier(l) < _mejorTierCompetido)) {
+      // Hoy solo contestan ligas por debajo de donde ya has estado: se espera
+      // a que las tuyas vuelvan a llamar (o a la última puerta).
+      return;
     }
 
     final Map<String, double> ganas = {for (final l in candidates) l.acronym: l.prestige + loQueTeQuiere(l)};
