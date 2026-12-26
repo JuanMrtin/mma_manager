@@ -22,7 +22,7 @@ import 'guia_screen.dart';
 import 'huevos.dart';
 import 'judges.dart';
 import 'manager.dart';
-import 'disciplinas.dart';
+import 'disciplinas.dart' hide Accion;
 import 'recintos.dart';
 import 'familias.dart';
 import 'deportes_screen.dart' show iconoDeDeporte;
