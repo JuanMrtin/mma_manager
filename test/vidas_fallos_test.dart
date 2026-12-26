@@ -9,7 +9,6 @@ import 'package:mma_manager/historias.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/traduccion/traducir.dart';
-import 'package:mma_manager/vivir_del_deporte.dart';
 
 const _peso = 'Lightweight (155 lbs)';
 
