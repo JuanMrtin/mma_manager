@@ -109,6 +109,15 @@ Future<void> _foto(WidgetTester tester, String nombre) async {
   });
 }
 
+/// Elige el plan si aún se puede: con el final dibujándose, los mandos se van.
+Future<void> _elPlan(WidgetTester tester, String clave) async {
+  await tester.pump(const Duration(milliseconds: 300));
+  final Finder plan = find.byKey(Key(clave));
+  if (plan.evaluate().isEmpty) return;
+  await tester.tap(plan);
+  await tester.pump(const Duration(milliseconds: 100));
+}
+
 Future<void> _ir(WidgetTester tester, String clave) async {
   // Lo de más abajo no está hecho hasta que se llega.
   for (int i = 0; i < 25 && find.byKey(Key(clave)).evaluate().isEmpty; i++) {
@@ -255,7 +264,8 @@ void main() {
         await cerrar();
         if (find.byKey(const Key('seguirElTorneo')).evaluate().isNotEmpty) break;
         // El plan solo se elige; el que juega es «Siguiente».
-        if (i < 3 && find.byKey(const Key('plan_atacar')).evaluate().isNotEmpty) await _ir(tester, 'plan_atacar');
+        if (i < 3) await _elPlan(tester, 'plan_atacar');
+        if (find.byKey(const Key('seguirElTorneo')).evaluate().isNotEmpty) break;
         await _ir(tester, 'siguienteTramo');
         await tester.pump(const Duration(milliseconds: 50));
       }
@@ -285,8 +295,8 @@ void main() {
       await _pon(tester, TatamiScreen(key: ValueKey(d), manager: m, alCerrar: (_) async {}), alto: 740);
       await _ir(tester, 'salirAlTapiz');
       if (find.byKey(const Key('plan_atacar')).evaluate().isNotEmpty) {
-        await _ir(tester, 'plan_atacar');
-        await _ir(tester, 'siguienteTramo');
+        await _elPlan(tester, 'plan_atacar');
+        if (find.byKey(const Key('seguirElTorneo')).evaluate().isEmpty) await _ir(tester, 'siguienteTramo');
       }
       await _foto(tester, 'texto_${d.name}');
       expect(tester.takeException(), isNull, reason: d.name);
