@@ -2352,7 +2352,7 @@ class _Aspecto {
   final Senales? senales;
 
   /// Todo lo que se ve de su cabeza: dos con la misma son la misma imagen.
-  late final Object clave = (esquina, piel, pelo, peinado, barba, coliflor, arbitro, senales?.clave ?? 0);
+  late final Object clave = (esquina, piel, pelo, peinado, barba, coliflor, arbitro, senales?.clave ?? 0, casco);
 
   /// Con los años, el pelo se le va poniendo gris.
   static Color _conCanas(Color pelo, Senales? s) =>
@@ -2378,6 +2378,10 @@ class _Aspecto {
 
   /// La ropa de su disciplina; null, la piel a la vista.
   Color? ropaTronco, ropaBrazos, ropaPiernas, cinturon, peto;
+
+  /// Las protecciones de su reglamento, del color de su esquina: casco,
+  /// empeineras con espinillera y guantillas.
+  Color? casco, espinillera, manopla;
 
   /// Qué lleva en las manos: null, nada; 0, guantillas de MMA; 1, guantes.
   int? manos = 0;
@@ -4124,6 +4128,13 @@ class _Escena extends CustomPainter {
           _pincel(c, en(h.cadera, rodilla, 0.55, 0.05), en(h.cadera, rodilla, 0.98, -0.02), 0.006, arruga);
           _pincel(c, en(rodilla, pie, 0.86, 0.034), en(rodilla, pie, 0.86, -0.034), 0.006, arruga);
         });
+        final Color? protege = a.espinillera;
+        if (protege != null) {
+          final Color cuero = tono(protege);
+          _capa(c, [pieza(Offset.lerp(rodilla, pie, 0.2)!, Offset.lerp(rodilla, pie, 0.94)!, 0.084, 0.058)], tinta, cuero,
+              material: _Material.cuero, brillo: false);
+          _capa(c, [pieP], tinta, cuero, material: _Material.cuero, brillo: false);
+        }
         c.restore();
         return;
       }
@@ -4302,7 +4313,7 @@ class _Escena extends CustomPainter {
         });
         return;
       }
-      final Color guante = tono(a.guante);
+      final Color guante = tono(a.manopla ?? a.guante);
       _capa(c, [
         pieza(puno - u * 0.05, puno - u * 0.012, 0.06, 0.064),
         pieza(puno - u * 0.016, puno + u * 0.03, 0.07, 0.074, bulto: 0.004, donde: 0.6),
@@ -5135,6 +5146,27 @@ class _Escena extends CustomPainter {
           break;
       }
       c.restore();
+    }
+    // El casco: la banda acolchada de la frente a la nuca, la orejera y la
+    // cinta de la barbilla. La cara queda a la vista.
+    final Color? protector = a.casco;
+    if (protector != null) {
+      final List<Offset> cascoFuera = [for (int g = 34; g <= 214; g += 12) polar(g * _rad, 0.089)];
+      final List<Offset> cascoDentro = [for (int g = 214; g >= 34; g -= 12) polar(g * _rad, 0.055)];
+      final Path cascoBanda = Path()..addPolygon([...cascoFuera, ...cascoDentro], true);
+      final Path cascoOreja = ovalo(-0.016, -0.014, 0.052, 0.066);
+      final Paint cascoFilo = Paint()
+        ..color = a.contorno
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.007
+        ..strokeJoin = StrokeJoin.round;
+      _pincel(c, en(-0.01, -0.035), en(0.036, -0.066), 0.012, _enSombra(protector));
+      for (final Path parte in [cascoBanda, cascoOreja]) {
+        c.drawPath(parte, cascoFilo);
+        c.drawPath(parte, Paint()..color = protector);
+      }
+      c.drawCircle(en(-0.016, -0.014), 0.009, Paint()..color = _enSombra(protector));
+      _trazo(c, polar(1.0, 0.078), polar(1.55, 0.08), polar(2.1, 0.078), 0.008, Colors.white.withValues(alpha: 0.35));
     }
   }
 

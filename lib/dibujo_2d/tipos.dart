@@ -168,7 +168,10 @@ void _vestir(_Aspecto a, Deporte d, Color esquina, {required bool azul}) {
     case Deporte.boxeoAmateur || Deporte.muayAmateur:
       a.manos = 1;
       a.ropaTronco = esquina;
+      // El muay amateur pelea con casco; el boxeo de élite, ya no.
+      if (d == Deporte.muayAmateur) a.casco = esquina;
     case Deporte.sanda:
+      a.casco = esquina;
       a.manos = 1;
       a.ropaTronco = oscuro;
       a.peto = esquina;
@@ -178,8 +181,9 @@ void _vestir(_Aspecto a, Deporte d, Color esquina, {required bool azul}) {
     case Deporte.karate:
       a.manos = 0;
       a.ropaTronco = a.ropaBrazos = a.ropaPiernas = _blancoDeKimono;
-      a.cinturon = esquina;
+      a.cinturon = a.manopla = a.espinillera = esquina;
     case Deporte.taekwondo:
+      a.casco = esquina;
       a.manos = null;
       a.ropaTronco = a.ropaBrazos = a.ropaPiernas = _blancoDeKimono;
       a.peto = esquina;
