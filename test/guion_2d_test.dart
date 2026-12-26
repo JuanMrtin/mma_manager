@@ -239,7 +239,7 @@ void main() {
         debugShowCheckedModeBanner: false,
         home: RepaintBoundary(
           key: _marco,
-          child: Combate2D(key: ValueKey('fluidez $vuelta'), tramo: Tramo(1, l), yo: 'Juan Prueba', rival: 'Otro Rival', alVer: (_) {}),
+          child: Combate2D(key: ValueKey('fluidez $vuelta'), deporte: null, tramo: Tramo(1, l), yo: 'Juan Prueba', rival: 'Otro Rival', alVer: (_) {}),
         ),
       ));
       final int preparar = reloj.elapsedMicroseconds;
