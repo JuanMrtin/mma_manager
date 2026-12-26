@@ -96,7 +96,8 @@ extension HistoriasDeDeportes on Manager {
         final y = deportesTocados.where((f) => f.total >= 6 && f.titulos.isNotEmpty && orgsDe(f.deporte).any((o) => o.deCasa)).firstOrNull;
         return y == null || money < 12000 ? null : _elClub(y, orgsDe(y.deporte).firstWhere((o) => o.deCasa));
       case EscenaDeDeporte.deLleno:
-        return f == null || f.total < 5 || f.dedicas >= 3 || currentFighter.age > 32 || comoSeTeVe(f.deporte) == 'Acabas de llegar' || aptitudPara(f.deporte) < 1 ? null : _deLleno(f);
+        // Es dejar la jaula: quien ya vive de otra cosa no tiene que dejarla.
+        return viveDeOtroDeporte || f == null || f.total < 5 || f.dedicas >= 3 || currentFighter.age > 32 || comoSeTeVe(f.deporte) == 'Acabas de llegar' || aptitudPara(f.deporte) < 1 ? null : _deLleno(f);
       case EscenaDeDeporte.laRodilla:
         final o = orgDeLaNoche;
         return sf == null || o == null || !esDiaDeTorneo || o.nivel.index < NivelDeOrg.internacional.index || weeksUntilFight() > 14 || weeksUntilFight() < 2 ? null : _laRodilla(o);

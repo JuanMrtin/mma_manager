@@ -235,7 +235,10 @@ class Vida {
         if (x.name == f.name) mal('pelea contra ti mismo', '');
         if (l != null && m.isProfessional && !o.superpelea && !o.granPrix) {
           if (o.peso == null && x.weightClass != f.weightClass) mal('rival de otro peso', '${x.name} ${x.weightClass} y tú ${f.weightClass}');
-          if (x.rank == 0 && f.rank > 5 && Manager.ligaTieneTitulo(l)) mal('por el cinturón sin estar arriba', '#${f.rank} en ${l.acronym}');
+          if (x.rank == 0 && f.rank > 5 && Manager.ligaTieneTitulo(l)) {
+              mal('por el cinturón sin estar arriba',
+                  '#${f.rank} en ${l.acronym}, revancha ${m.revanchaPorElTitulo}, poco aviso ${o.pocoAviso}, ${o.etiqueta}, veces ${[for (final h in f.history) if (h.opponentName == x.name) h.result]}, ${m.socialNewsFeed.take(2).join(' | ')}');
+            }
         }
       }
       if (l != null && m.isProfessional && Manager.ligaTieneTitulo(l)) {
@@ -319,13 +322,21 @@ class Vida {
       await SaveGame.save(m..pedirGuardadoDelMundo());
       final p = await SharedPreferences.getInstance();
       final uno = _foto(p);
+      // El país que falte se rellena al cargar: ponerlo antes no es cambiar.
+      for (final f in m.mundo) {
+        if (f.pais.isEmpty) m.paisDe(f);
+      }
       final Map<String, String> antesMundo = _gente(m);
       final Manager? otro = await SaveGame.load();
       if (otro != null && antesMundo.isNotEmpty) {
         final Map<String, String> ahora = _gente(otro);
         for (final k in antesMundo.keys) {
           if (ahora[k] == null) {
-            mal('al guardar y cargar desaparece alguien del mundo', k);
+            final int corte = k.indexOf(' ');
+            final String id = k.substring(0, corte), nombre = k.substring(corte + 1);
+            final mismos = [for (final f in m.mundo) if ('${f.id}' == id || f.name == nombre) '${f.id} ${f.name} ${f.leagueTag} ${f.age}'];
+            final despues = [for (final x in ahora.keys) if (x.startsWith('$id ') || x.substring(x.indexOf(' ') + 1) == nombre) x];
+            mal('al guardar y cargar desaparece alguien del mundo', '$k\nantes: $mismos\ndespués: $despues\n${antesMundo[k]}');
           } else if (ahora[k] != antesMundo[k]) {
             mal('al guardar y cargar cambia alguien del mundo', '$k\n${antesMundo[k]}\n${ahora[k]}');
           }

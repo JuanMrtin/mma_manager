@@ -220,7 +220,8 @@ enum PorQueNo {
   exclusiva('Tienes contrato en este deporte con otros.'),
   racha('Vienes de perder. Que ganes algo y habláis.'),
   silencio('No han contestado.'),
-  pais('Los de tu país van por delante, o no hay plaza.');
+  pais('Los de tu país van por delante, o no hay plaza.'),
+  bienal('El próximo es dentro de dos años. Vuelve a escribir cuando se acerque.');
 
   const PorQueNo(this.texto);
   final String texto;

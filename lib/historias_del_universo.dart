@@ -644,7 +644,7 @@ extension HistoriasDelUniverso on Manager {
   RandomEvent _superpelea(OrgDeporte o, Atleta a) => _una(
         Extraordinaria.superpelea,
         'Una sola pelea',
-        '${o.nombre} no quiere que entres en un cuadro. Quiere una noche, una lona en el centro y dos nombres: ${a.nombre} y el tuyo.\nSin puntos. Se acaba cuando uno de los dos dé la mano.',
+        '${o.nombre} no quiere que entres en un cuadro. Quiere una noche, un foco en el centro y dos nombres: ${a.nombre} y el tuyo.\nSin puntos. Se acaba cuando uno de los dos dé la mano.',
         ('Que te manden el papel', (m) {
           m.asi(Rasgo.competitividad, 4);
           m.queTeLlamen(o, contra: a.id);

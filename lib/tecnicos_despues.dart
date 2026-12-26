@@ -147,7 +147,7 @@ extension LoQueQueda on Manager {
         (
           'hijos',
           ev('El fin de semana de $n', 'Le tocan sus hijos y tú querías entrenar el sábado.', 'Que los traiga al gimnasio', 'Pedirle que cambie el fin de semana',
-              (8, 'Acaban los dos subidos al ring con tus guantes. $n los graba.'), (-8, 'Lo cambia. Pasa el sábado mirando el móvil.'))
+              (8, 'Acaban los dos con tus guantes puestos, haciendo de campeones. $n los graba.'), (-8, 'Lo cambia. Pasa el sábado mirando el móvil.'))
         ),
       if (t.pasado == Pasado.muchasDerrotas)
         (
@@ -231,7 +231,7 @@ extension LoQueQueda on Manager {
       (
         'bien',
         ev('Un cumplido', '$n dice «bien». En todo este tiempo no lo había dicho nunca.', 'Decírselo', 'Hacer como si nada',
-            (3, '«No te acostumbres.»'), (4, 'Por dentro, das una vuelta al ring con los brazos en alto.'),
+            (3, '«No te acostumbres.»'), (4, 'Por dentro, das una vuelta de honor con los brazos en alto.'),
             conB: (m) => m._animo(4))
       ),
       if (t.habla == FormaDeHablar.ironica)

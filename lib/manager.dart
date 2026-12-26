@@ -417,6 +417,16 @@ class SocialPost {
       this.likes = 0, this.retweets = 0,
       this.isPlayer = false, this.isHighlight = false,
       this.createdAtAdvance = 0});
+
+  List<Object> toRow() => [author, handle, content, timeLabel, likes, retweets, isPlayer ? 1 : 0, isHighlight ? 1 : 0, createdAtAdvance];
+
+  static SocialPost? fromRow(Object? r) {
+    if (r is! List || r.length < 9) return null;
+    int n(int i) => (r[i] as num?)?.toInt() ?? 0;
+    return SocialPost(
+      author: '${r[0]}', handle: '${r[1]}', content: '${r[2]}', timeLabel: '${r[3]}',
+      likes: n(4), retweets: n(5), isPlayer: n(6) == 1, isHighlight: n(7) == 1, createdAtAdvance: n(8));
+  }
 }
 
 // ========================================================================
@@ -1107,6 +1117,15 @@ Manager({
         _nuevoCampeon('${liga.acronym}_${f.weightClass}',
             LeagueChampion(liga.acronym, f.weightClass, f.name, monthWon: month, yearWon: year));
       }
+      // Con su contrato desde ya: sin él, aparecía al cerrar y volver a abrir.
+      contrato = aperturaDeContrato(
+        liga: liga.acronym,
+        prestigio: liga.prestige,
+        peleas: 3,
+        total: liga.basePurse,
+        tieneTitulo: ligaTieneTitulo(liga),
+        campeon: f.rank == 0,
+      )..prima = 0;
     } else {
       f.rank = 99;
     }
@@ -8748,7 +8767,8 @@ Manager({
     }
     final String? subio = mejorarAhijado(a, _rng);
     if (subio != null && _rng.nextInt(3) == 0) {
-      _addMoment('${a.name} mejora su $subio entrenando contigo.');
+      // Viviendo de otra cosa, sin hablar de golpes ni derribos de la jaula.
+      _addMoment(viveDeOtroDeporte ? '${a.name} mejora entrenando contigo.' : '${a.name} mejora su $subio entrenando contigo.');
     }
   }
 
@@ -9891,6 +9911,7 @@ Manager({
   /// (de tu zona y a tu alcance), para no empezar con la plantilla vacía.
   void empezarComoPromotor({List<String>? pesos, int plantillaInicial = 0}) {
     if (motivoParaNoPromotor != null) return;
+    _sinOfertasDePeleador();
     final SegundaVida v = _vida;
     final (String nombre, String siglas) = nombreDePromotora(tuNombreDeSiempre);
     _bolsillo('Promotora', -kParaMontarPromotora);
@@ -13419,9 +13440,17 @@ Manager({
   /// Abres tu agencia. Con [clientesIniciales], empiezas ya representando a
   /// unas promesas con hambre que se fían de ti (sin prima), para no empezar
   /// con la cartera vacía.
+  /// Quien ya no pelea no tiene invitaciones ni peleas en el aire.
+  void _sinOfertasDePeleador() {
+    if (!isRetired) return;
+    currentLeagueOffer = null;
+    currentOffer = null;
+  }
+
   void empezarComoManager({int clientesIniciales = 0}) {
     final SegundaVida v = _vida;
     if (v.agencia?.activa ?? false) return;
+    _sinOfertasDePeleador();
     final Agencia a = Agencia(fama: (v.fama ~/ 2).clamp(5, 40));
     v.agencia = a;
     v.apunta('Abres tu agencia: representas a peleadores y les buscas peleas a cambio de una comisión.');
@@ -17979,9 +18008,10 @@ Manager({
     if (candidates.isEmpty) return;
     // A quien viene ganando no le llama la liga de entrada habiendo quien le
     // llame desde su altura: un 14-0 sin contrato no vuelve a la AFL.
-    if (netWins >= 5) {
-      final int suelo = min(myTier, candidates.map(_leagueTier).reduce(max));
-      candidates.removeWhere((l) => _leagueTier(l) < suelo);
+    // Solo se quitan las de entrada: a un veterano de la UFA le siguen
+    // llamando la PFC, ONI o Rizen.
+    if (netWins >= 5 && candidates.any((l) => !esLigaDeEntrada(l))) {
+      candidates.removeWhere(esLigaDeEntrada);
     }
 
     final Map<String, double> ganas = {for (final l in candidates) l.acronym: l.prestige + loQueTeQuiere(l)};
@@ -20498,6 +20528,8 @@ Manager({
     fotosDelMes = [for (final f in fotosDelMes) ?FotoDelMes.fromJson(renombrarTodo(f.toJson(), cambios))];
     noticias = [for (final x in noticias) Noticia.fromJson(renombrarTodo(x.toJson(), cambios) as Map<String, dynamic>)];
     tubo = Tubo.fromJson(renombrarTodo(tubo.toJson(), cambios));
+    socialNewsFeed = [for (final s in socialNewsFeed) '${renombrarTodo(s, cambios)}'];
+    socialFeed = [for (final p in socialFeed) ?SocialPost.fromRow(renombrarTodo(p.toRow(), cambios))];
     vitrina.renombrar(cambios);
     cartas = Cartas.fromJson(renombrarTodo(cartas.toJson(), cambios));
     losDeportes.renombrar(cambios);
@@ -21910,6 +21942,10 @@ Manager({
         .where((f) => f.name == nombre && !identical(f, currentFighter))
         .firstOrNull;
     if (rival == null) return '$nombre ya no pelea en ${liga.name}.';
+    // Que haya una cuenta pendiente no salta la cola hasta el cinturón.
+    if (rival.rank == 0 && currentFighter.rank > 5 && ligaTieneTitulo(liga)) {
+      return '$nombre es el campeón. La revancha llegará cuando estés arriba.';
+    }
 
     final List<FightRecord> peleas =
         currentFighter.history.where((r) => r.opponentName == nombre).toList();

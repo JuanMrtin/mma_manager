@@ -113,7 +113,13 @@ const int kPronto = 45;
 const int kAlOtroAno = 130;
 
 extension DeportesDeLaPartida on Manager {
-  Modo get modoDeDeportes => opciones.realismo.modoDe(Sistema.disciplinas);
+  /// Quien vive de otro deporte los tiene encendidos, digan lo que digan las
+  /// opciones: apagados no le llamaba nadie nunca más.
+  Modo get modoDeDeportes {
+    final Modo m = opciones.realismo.modoDe(Sistema.disciplinas);
+    return m == Modo.apagado && viveDeOtroDeporte ? Modo.completo : m;
+  }
+
   MundoDeDeportes get mundoDeDeportes => losDeportes.mundo;
   FichaDeporte fichaDe(Deporte d) => losDeportes.ficha(idDe(currentFighter), d);
   List<FichaDeporte> get deportesTocados => losDeportes.tocados(idDe(currentFighter));
@@ -528,6 +534,11 @@ extension DeportesDeLaPartida on Manager {
     if (modoDeDeportes == Modo.apagado) return;
     _loTuyoTeLlama();
     for (final s in losDeportes.abiertas) {
+      // Lo que va con calendario tiene su día: pensárselo no lo mueve.
+      if (s.propuesta case final PropuestaDeporte p when (orgDeDeporte(s.org)?.meses.isNotEmpty ?? false)) {
+        p.dentroDe--;
+        if (p.dentroDe < 3) s.responde = currentAbsWeek;
+      }
       if (currentAbsWeek < s.responde) continue;
       switch (s.estado) {
         case EstadoDeSolicitud.enviada:
@@ -690,6 +701,12 @@ extension DeportesDeLaPartida on Manager {
 
   void _proponen(Solicitud s, OrgDeporte o, int cat, Random r) {
     abrirLosDeportes();
+    // Uno de cada dos años, con el de este ya pasado, no se ofrece hoy.
+    if (o.cada > 1 && _hastaElTorneo(o) > kAlOtroAno) {
+      if (s.via != Via.ellos) return _no(s, PorQueNo.bienal);
+      s.estado = EstadoDeSolicitud.caducada;
+      return;
+    }
     final f = fichaDe(o.deporte);
     final Disciplina x = disciplina(o.deporte);
     final int yo = idDe(currentFighter);
@@ -777,7 +794,11 @@ extension DeportesDeLaPartida on Manager {
     if (p == null || p.rivalId == 0) return const [];
     return [
       for (final q in Pide.values)
-        if (!s.pedido.contains(q) && (q != Pide.uno || p.combates > 1 && p.tipo == TipoDeContrato.serie) && (q != Pide.rival || !p.titulo)) q,
+        if (!s.pedido.contains(q) &&
+            (q != Pide.uno || p.combates > 1 && p.tipo == TipoDeContrato.serie) &&
+            (q != Pide.rival || !p.titulo) &&
+            (q != Pide.tiempo || (orgDeDeporte(s.org)?.meses.isEmpty ?? true)))
+          q,
     ];
   }
 

@@ -2565,9 +2565,9 @@ ES: Pedirle que cambie el fin de semana
 EN: Ask to swap weekends
 PT: Pedir que troque o fim de semana
 
-ES: Acaban los dos subidos al ring con tus guantes. {0} los graba.
-EN: The two of them end up in the ring wearing your gloves. {0} films it.
-PT: Os dois acabam em cima do ringue com as suas luvas. {0} filma.
+ES: Acaban los dos con tus guantes puestos, haciendo de campeones. {0} los graba.
+EN: The two of them end up wearing your gloves, playing champions. {0} films it.
+PT: Os dois acabam com as suas luvas calçadas, brincando de campeões. {0} filma.
 
 ES: Lo cambia. Pasa el sábado mirando el móvil.
 EN: Weekend swapped. Saturday goes by staring at a phone.
@@ -4089,9 +4089,9 @@ ES: «No te acostumbres.»
 EN: “Don't get used to it.”
 PT: «Não se acostume.»
 
-ES: Por dentro, das una vuelta al ring con los brazos en alto.
-EN: Inside, you do a lap of the ring with your arms in the air.
-PT: Por dentro, você dá uma volta no ringue com os braços para cima.
+ES: Por dentro, das una vuelta de honor con los brazos en alto.
+EN: Inside, you do a lap of honour with your arms in the air.
+PT: Por dentro, você dá uma volta de honra com os braços para cima.
 
 ES: El chiste
 EN: The joke

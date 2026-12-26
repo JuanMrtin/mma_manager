@@ -5397,3 +5397,11 @@ PT: O programa de criadores de elite. Alcance planetário.
 ES: El mayor fabricante del mundo te quiere en su equipo olímpico.
 EN: The world's biggest manufacturer wants you on its Olympic team.
 PT: O maior fabricante do mundo te quer na equipe olímpica.
+
+ES: {0} es el campeón. La revancha llegará cuando estés arriba.
+EN: {0} is the champion. The rematch will come once you're up there.
+PT: {0} é o campeão. A revanche virá quando você estiver no topo.
+
+ES: {0} mejora entrenando contigo.
+EN: {0} improves training with you.
+PT: {0} melhora treinando com você.

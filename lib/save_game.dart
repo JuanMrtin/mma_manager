@@ -1319,6 +1319,10 @@ class SaveGame {
     'palmares': [for (final p in m.palmares) {'ano': p.ano, 'titulo': p.titulo}],
     'noticias': [for (final n in m.noticias) n.toJson()],
     'contadorNoticias': m.contadorNoticias,
+    // Las redes y lo último que se ha dicho: sin guardarlas, cada vez que se
+    // abría la partida volvía la invitación al mundial amateur de la creación.
+    'dicho': m.socialNewsFeed,
+    'muro': [for (final p in m.socialFeed) p.toRow()],
     'ultimaNoticiaVista': m.ultimaNoticiaVista,
     'tubo': m.tubo.toJson(),
     'reinados': {
@@ -1708,6 +1712,8 @@ class SaveGame {
       m.noticias = [];
     }
     m.contadorNoticias = _i(d['contadorNoticias'], m.noticias.isEmpty ? 0 : m.noticias.first.numero);
+    m.socialNewsFeed = [for (final x in (d['dicho'] as List?) ?? const []) '$x'];
+    m.socialFeed = [for (final x in (d['muro'] as List?) ?? const []) ?SocialPost.fromRow(x)];
     m.ultimaNoticiaVista = _i(d['ultimaNoticiaVista'], m.contadorNoticias);
     // La app de vídeos (diciembre de 2026). Una partida de antes la siembra al
     // abrirla por primera vez.
