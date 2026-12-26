@@ -108,7 +108,7 @@ class _Armas {
 
 /// Todos los golpes que entran se dibujan, para que lo que suma en el marcador
 /// sea lo que se ha visto. De los fallados, unos pocos.
-const int kFalladosDibujadosPorMinuto = 4;
+const int kFalladosDibujadosPorMinuto = 2;
 
 /// Un minuto nunca dura en pantalla menos que esto: entre golpe y golpe se
 /// miden, se amagan y se mueven.
@@ -339,7 +339,8 @@ Tramo guionDelMinuto({
       final (_Tiro t, Accion x, int? v) = combo[i];
       final bool patada = x == Accion.patadaBaja || x == Accion.patadaCuerpo || x == Accion.patadaAlta;
       final bool flojo = t.acierta && !t.limpio;
-      final double ritmo = patada ? 0.82 : (i == 0 ? 0.8 : 0.64) * (flojo ? 0.9 : 1);
+      // Con sitio para verlo entrar y para ver lo que le hace al otro.
+      final double ritmo = patada ? 1.0 : (i == 0 ? 1.1 : 0.96) * (flojo ? 0.9 : 1);
       pasos.add(paso(q, x, p,
           acierta: t.acierta,
           zona: t.zona,
@@ -431,7 +432,7 @@ Tramo guionDelMinuto({
             zona: zx,
             variante: vx,
             sigue: i > 0,
-            ritmo: i > 0 ? 0.8 : 1,
+            ritmo: i > 0 ? 0.9 : 1.1,
             suma: Suma(golpes: cuenta, limpios: cuenta, caidas: ultimo && caeAlFinal ? 1 : 0)));
       }
     } else {

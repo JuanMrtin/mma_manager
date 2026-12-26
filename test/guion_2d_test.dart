@@ -62,6 +62,30 @@ final Map<String, List<_Caso>> _laminas = {
     for (final v in [0, 1, 2, 3, 4, 6, 7, 9])
       _c('llave $v', [(0, Accion.intentoDeSumision)], empieza: FightState.groundGuard, variante: v),
   ],
+  'limpios': [
+    for (final (n, a) in [
+      ('jab', Accion.jab),
+      ('directo', Accion.directo),
+      ('gancho', Accion.gancho),
+      ('uppercut', Accion.uppercut),
+      ('codo', Accion.codo),
+    ])
+      _c(n, [(0, a)]),
+    _c('gancho al cuerpo', [(0, Accion.gancho)], zona: Zona.cuerpo),
+    _c('combinacion', [(0, Accion.jab), (0, Accion.directo), (0, Accion.gancho)]),
+  ],
+  'clinch': [
+    _c('entrar', [(0, Accion.clinch)], acaba: FightState.clinch),
+    _c('rodillas', [(0, Accion.rodilla), (0, Accion.rodilla)], empieza: FightState.clinch, zona: Zona.cuerpo),
+    _c('dentro', [(1, Accion.uppercut), (0, Accion.codo), (1, Accion.rodilla)], empieza: FightState.clinch),
+    _c('falla', [(0, Accion.gancho), (1, Accion.codo)], empieza: FightState.clinch, acierta: false),
+    _c('salir', [(0, Accion.separacion)], empieza: FightState.clinch, acaba: FightState.standing),
+  ],
+  'defensa_del_derribo': [
+    _c('abre las piernas', [(0, Accion.derriboParado)]),
+    _c('rodilla', [(0, Accion.derriboParado)], variante: 1),
+    _c('aguanta de pie', [(0, Accion.derriboParado), (0, Accion.derriboParado)]),
+  ],
   'de_pie': [
     _c('jab directo gancho', [(0, Accion.jab), (0, Accion.directo), (0, Accion.gancho)]),
     _c('intercambio', [(0, Accion.jab), (1, Accion.directo), (0, Accion.gancho), (1, Accion.uppercut)]),
