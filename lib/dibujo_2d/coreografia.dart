@@ -868,7 +868,9 @@ class _Montador {
         s.accion == Accion.raspado ||
         s.accion == Accion.pase ||
         s.accion == Accion.volteo) {
-      apoyar(ini + d * 0.9, s.fin.toDouble());
+      // En el pase y el raspado ya han llegado antes: las manos, con ellos.
+      final bool llega = s.accion == Accion.pase || s.accion == Accion.raspado;
+      apoyar(ini + d * (llega ? 0.66 : 0.9), s.fin.toDouble());
     }
   }
 

@@ -256,7 +256,7 @@ const _Postura _lateralAbajoP =
 // Por la espalda: el de abajo boca abajo y el otro a caballo, con el pecho en
 // su espalda.
 const _Postura _porLaEspaldaP =
-    _Postura(y: 0.22, tronco: 60, cabeza: 20, hD: 46, cD: 80, hT: 56, cT: 92, mD: 34, rD: -84, mT: 26, rT: -86);
+    _Postura(y: 0.20, tronco: 68, cabeza: 22, hD: 46, cD: 80, hT: 56, cT: 92, mD: 34, rD: -84, mT: 26, rT: -86);
 
 // Otras maneras de estar en la misma posición.
 const _Postura _mariposaP =
