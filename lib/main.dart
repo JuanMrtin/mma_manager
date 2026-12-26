@@ -65,7 +65,7 @@ import 'widgets/kit.dart';
 import 'widgets/retransmision.dart';
 import 'aspecto.dart';
 import 'widgets/resumen_animado.dart';
-import 'dibujo_2d/escena.dart' show Accion, Combate2D, CuentasDePelea, FinDeLaPelea2D, SaltaElTramo, Suceso, Suma, Tramo, guionDelMinuto;
+import 'dibujo_2d/escena.dart' show Accion, Combate2D, CuentasDePelea, FinDeLaPelea2D, SaltaElTramo, Suceso, Suma, Tramo, guionDelMinuto, sinAireDe;
 import 'widgets/sfx_hooks.dart';
 import 'anuncios.dart';
 import 'arranque.dart';
@@ -4654,6 +4654,8 @@ class _FightScreenState extends State<FightScreen>
             alSumar: (l) => _vivo.value = l,
             alEmpezar: _anunciar,
             alResolver: _resolver,
+            cansancio: [sinAireDe(_mk.saludA[3]), sinAireDe(_mk.saludB[3])],
+            sangra: [_mk.isBleedingA, _mk.isBleedingB],
           ),
           if (_rotulo case final r?) _vistaRotulo(r, arriba: true),
         ]),

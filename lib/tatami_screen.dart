@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'fight_engine.dart' show Tactic;
 import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
-import 'dibujo_2d/escena.dart' show Combate2D, SaltaElTramo, prepararEscenaDeTapiz;
+import 'dibujo_2d/escena.dart' show Combate2D, SaltaElTramo, prepararEscenaDeTapiz, sinAireDe;
 import 'app_prefs.dart';
 import 'azar.dart';
 import 'cartas.dart';
@@ -924,6 +924,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
         velocidad: _velocidad == 2 ? 2.2 : 1,
         alVer: _alVer,
         recinto: _donde,
+        cansancio: [sinAireDe(c.a.gas), sinAireDe(c.b.gas)],
       );
 
   /// Debajo del dibujo, en 2D, lo último que se ha visto o dicho.

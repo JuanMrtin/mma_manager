@@ -24,7 +24,14 @@ class Combate2D extends StatefulWidget {
     this.velocidad = 1,
     this.saludo = true,
     this.recinto = Recinto.deSiempre,
+    this.cansancio = const [0, 0],
+    this.sangra = const [false, false],
   });
+
+  /// Lo cansado que está cada uno (0 fresco, 1 sin aire; 0 eres tú) y si le
+  /// han abierto un corte: se le ve en cómo se mueve y en la cara.
+  final List<double> cansancio;
+  final List<bool> sangra;
 
   /// Dónde se celebra (lib/recintos.dart).
   final Recinto recinto;
@@ -72,6 +79,10 @@ class _Seguimos {
   FightState posSuelo = FightState.groundGuard;
 }
 
+/// Cuánto se le nota el cansancio con este cardio (0-100): nada hasta que
+/// baja de 60, y del todo sin apenas aire.
+double sinAireDe(double cardio) => ((60 - cardio) / 45).clamp(0.0, 1.0);
+
 const int _kMsDeSalida = 250, _kMsEntre = 160, _kMsDeCola = 500;
 
 /// Lo que se deja leer una línea que puntúa.
@@ -93,9 +104,10 @@ LugarDelVideo _lugarDe2D(Deporte? d) => d == null ? LugarDelVideo.jaula : Estilo
 Estilo2D _estiloDe2D(Deporte? d) => d == null ? Estilo2D.kick : Estilo2D.de(d);
 
 class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMixin implements SaltaElTramo {
-  /// Como mucho 60 dibujos por segundo, también en pantallas de 120. Se mide
-  /// en tiempo de verdad: a otra velocidad sigue yendo igual de fino.
-  static const Duration _entreDibujos = Duration(milliseconds: 15);
+  /// Todos los fotogramas en pantallas de 60 y 90 Hz (saltándose uno de cada
+  /// dos, en las de 90 se quedaba en 45 y se notaba); en las de 120, uno de
+  /// cada dos. Se mide en tiempo de verdad: a otra velocidad va igual de fino.
+  static const Duration _entreDibujos = Duration(milliseconds: 10);
 
   /// Acabado el tramo, mientras llega el siguiente, siguen respirando (a menos
   /// dibujos, y un rato como mucho).
@@ -124,6 +136,15 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   int _anunciado = 0;
   List<(double, Suceso)> _porResolver = const [];
   int _resuelto = 0;
+
+  /// Lo que entra limpio, por el instante en que llega: a quién, dónde y
+  /// cuánto marca. Se va sumando según se ve, y no se borra entre minutos.
+  List<(double, int, Zona, double)> _danos = const [];
+  int _danado = 0;
+  final List<List<double>> _castigo = [
+    [0, 0, 0],
+    [0, 0, 0]
+  ];
   List<Suma> _llevan = const [Suma(), Suma()];
 
   /// Cuándo se da por vista cada línea: al conectar lo último que cuenta.
@@ -321,8 +342,32 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     return l;
   }
 
+  void _castigar(double hasta) {
+    while (_danado < _danos.length && _danos[_danado].$1 <= hasta) {
+      final (_, int q, Zona zona, double cuanto) = _danos[_danado++];
+      _castigo[q][zona.index] += cuanto;
+    }
+  }
+
+  static Zona? _zonaDe(Suceso s) => switch (s.accion) {
+        Accion.patadaBaja => Zona.piernas,
+        Accion.patadaCuerpo => Zona.cuerpo,
+        Accion.patadaAlta => Zona.cabeza,
+        Accion.jab ||
+        Accion.directo ||
+        Accion.gancho ||
+        Accion.uppercut ||
+        Accion.codo ||
+        Accion.rodilla ||
+        Accion.golpeEnElSuelo =>
+          s.zona,
+        _ => null,
+      };
+
   void _preparar() {
     _reloj.stop();
+    // Si se saltó el final del minuto, lo que entró cuenta igual.
+    _castigar(double.infinity);
     final Tramo? tramo = widget.tramo;
     if (tramo != null) {
       _estado
@@ -424,6 +469,17 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
           (s.ms + s.dura * s.accion.momento, s),
     ]..sort((a, b) => a.$1.compareTo(b.$1));
     _resuelto = 0;
+    _danos = [
+      for (final s in sucesos)
+        if (_zonaDe(s) case final zona? when s.acierta)
+          (
+            s.ms + s.dura * s.accion.momento,
+            1 - s.quien,
+            zona,
+            (s.flojo || s.suma?.limpios == 0 ? 0.4 : 1) + 2.0 * (s.suma?.caidas ?? 0),
+          ),
+    ]..sort((a, b) => a.$1.compareTo(b.$1));
+    _danado = 0;
     _llevan = const [Suma(), Suma()];
     _lanceVisto = {
       for (final s in sucesos)
@@ -452,7 +508,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       if (s.lance >= 0) _lanceVisto.putIfAbsent(s.lance, () => s.ms.toDouble());
     }
     _coreo = c;
-    _mov = _Movimiento(c.guion);
+    _mov = _Movimiento.alPaso(c.guion);
     _tAntes = 0;
     _msVistos = 0;
     _ultimoTic = Duration.zero;
@@ -514,6 +570,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       final Suceso hecho = _porResolver[_resuelto++].$2;
       widget.alResolver?.call(hecho);
     }
+    _castigar(delGuion.toDouble());
     bool suma = false;
     while (_sumado < _sumas.length && _sumas[_sumado].$1 <= delGuion) {
       final (_, int q, Suma x) = _sumas[_sumado++];
@@ -560,6 +617,31 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         rT: p.rT - pierna);
   }
 
+  /// Sin aire: algo más doblado, las manos más bajas y el pecho que sube y
+  /// baja. Solo de pie: en el suelo mandan los agarres.
+  _Postura _cansado(_Postura p, double v, double seg, double fase) {
+    if (v <= 0 || p.y != null) return p;
+    final double resuello = sin(seg * (4.2 + 2.4 * v) + fase) * v;
+    return p.con(
+        tronco: p.tronco + 5 * v + 2.4 * resuello,
+        cabeza: p.cabeza + 3 * v - 1.5 * resuello,
+        hD: p.hD - 6 * v + 2.5 * resuello,
+        cD: p.cD - 20 * v,
+        hT: p.hT - 5 * v + 2 * resuello,
+        cT: p.cT - 20 * v);
+  }
+
+  void _notar(_Aspecto a, int q) {
+    final List<double> c = _castigo[q];
+    a
+      ..marcas = c[0] >= 14 ? 3 : c[0] >= 8 ? 2 : c[0] >= 3.5 ? 1 : 0
+      ..corte = widget.sangra[q] && c[0] > 0
+      ..sinAire = widget.cansancio[q] > 0.55
+      // A saltos: así no cambia a cada fotograma.
+      ..rojezCuerpo = min(1.0, c[1] / 8)
+      ..rojezPiernas = min(1.0, c[2] / 7);
+  }
+
   _Fotograma _fotograma(double real) {
     final _Guion g = _coreo!.guion;
     final _Movimiento mov = _mov!;
@@ -568,7 +650,9 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     final double reposo = max(0.0, real * g.ms - g.ms);
 
     (_Huesos, _Huesos) crudo(double tt) {
-      final (_Postura a, _Postura r, _) = mov.en(tt.clamp(0.0, 1.0));
+      var (_Postura a, _Postura r, _) = mov.en(tt.clamp(0.0, 1.0));
+      a = _cansado(a, widget.cansancio[0], seg, 0);
+      r = _cansado(r, widget.cansancio[1], seg, 2.1);
       if (reposo <= 0) return (_Huesos.de(a), _Huesos.de(r));
       return (_Huesos.de(_respira(a, reposo, 0)), _Huesos.de(_respira(r, reposo, pi)));
     }
@@ -600,11 +684,13 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     }
 
     final List<_Efecto> efectos = [];
+    final List<(int, double)> destellos = [];
     double temblor = 0, fogonazo = 0;
     for (int i = 0; i < g.golpes.length; i++) {
       final _Golpe golpe = g.golpes[i];
       final double edad = (t - golpe.t) * g.ms / 1000;
       if (edad < 0 || edad > 0.6) continue;
+      if (golpe.fuerza >= 0.8) destellos.add((i * 977 + g.ms, edad));
       final _Huesos quien = golpe.delActor ? pareja(golpe.t).$1 : pareja(golpe.t).$2;
       final Offset p = golpe.suelo ? Offset(quien.cadera.dx, 0) : quien.parte(golpe.parte);
       efectos.add(_Efecto(p, edad / 0.6, golpe.fuerza, golpe.suelo, i * 31, golpe.delActor ? 1 : -1));
@@ -619,6 +705,24 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       if (edad < 0.35) temblor += golpe.fuerza * golpe.fuerza * 6 * (1 - edad / 0.35);
       if (golpe.fuerza >= 1 && !golpe.suelo && edad < 0.12) fogonazo = max(fogonazo, 0.32 * (1 - edad / 0.12));
     }
+    // La estela de lo que va muy deprisa: un puño, un pie o una rodilla. Se
+    // mira cuánto se ha movido respecto a la cadera, para que un derribo entero
+    // no deje rastro de todo.
+    final List<(List<Offset>, double)> estelas = [];
+    final double paso = 22 / g.ms;
+    if (reposo <= 0 && t > 2 * paso && real < 1) {
+      final (_Huesos a1, _Huesos b1) = pareja(t - paso);
+      final (_Huesos a2, _Huesos b2) = pareja(t - 2 * paso);
+      for (final (_Huesos h0, _Huesos h1, _Huesos h2) in [(a, a1, a2), (b, b1, b2)]) {
+        for (final _Parte p in const [_Parte.manoD, _Parte.manoT, _Parte.pieD, _Parte.pieT]) {
+          final Offset p0 = h0.parte(p), p2 = h2.parte(p);
+          final double corre = ((p0 - h0.cadera) - (p2 - h2.cadera)).distance;
+          if (corre > 0.17) estelas.add(([p0, h1.parte(p), p2], min(1.0, (corre - 0.17) / 0.2)));
+        }
+      }
+    }
+    _notar(_a, 0);
+    _notar(_b, 1);
     final (double zoom, Offset previsto) = g.camara(t);
     // De cerca, la cámara va con ellos: el centro, donde estén de verdad.
     final Offset foco = Offset(previsto.dx * 0.3 + (a.cadera.dx + b.cadera.dx) * 0.35, previsto.dy);
@@ -646,7 +750,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       detrasB: k.detrasB,
       abrazo: k.abrazo,
       rodea: k.rodea,
-      arcos: const [],
+      arcos: estelas,
+      destellos: destellos,
       apuro: apuro,
       dondeAprieta: dondeAprieta,
       aspectoActor: _a,

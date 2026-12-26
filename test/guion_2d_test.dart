@@ -239,7 +239,8 @@ void main() {
         debugShowCheckedModeBanner: false,
         home: RepaintBoundary(
           key: _marco,
-          child: Combate2D(key: ValueKey('fluidez $vuelta'), deporte: null, tramo: Tramo(1, l), yo: 'Juan Prueba', rival: 'Otro Rival', alVer: (_) {}),
+          child: Combate2D(key: ValueKey('fluidez $vuelta'), deporte: null, tramo: Tramo(1, l), yo: 'Juan Prueba', rival: 'Otro Rival', alVer: (_) {},
+              cansancio: const [0.3, 0.9], sangra: const [false, true]),
         ),
       ));
       final int preparar = reloj.elapsedMicroseconds;
@@ -273,6 +274,60 @@ void main() {
       print('FLUIDEZ vuelta $vuelta: preparar ${preparar / 1000} ms; dibujar ${cifras(dibujar)}; rasterizar ${cifras(rasterizar)}');
     }
   }, timeout: const Timeout(Duration(minutes: 10)));
+
+  // Cómo se le va notando: un minuto de castigo, visto de cerca al principio y
+  // según va entrando.
+  testWidgets('el castigo', skip: !hacer, (tester) async {
+    await tester.runAsync(_fuente);
+    tester.view
+      ..physicalSize = _cuadro * 2
+      ..devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    int ms = 250;
+    final List<Suceso> l = [];
+    for (int i = 0; i < 26; i++) {
+      final Accion a = const [Accion.jab, Accion.directo, Accion.gancho, Accion.patadaCuerpo, Accion.patadaBaja, Accion.uppercut][i % 6];
+      l.add(Suceso(ms, 0, a, zona: i % 9 == 4 ? Zona.cuerpo : Zona.cabeza));
+      ms += a.ms + 90;
+    }
+    await tester.pumpWidget(MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: RepaintBoundary(
+        key: _marco,
+        child: Combate2D(
+            deporte: null, tramo: Tramo(1, l), yo: 'Juan Prueba', rival: 'Otro Rival', alVer: (_) {},
+            cansancio: const [0.1, 1], sangra: const [false, true]),
+      ),
+    ));
+    for (int i = 0; i < 4; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+      await tester.pump();
+    }
+    final List<ui.Image> fotos = [];
+    int va = 0;
+    for (final int hasta in [500, ms ~/ 3, ms * 2 ~/ 3, ms - 250, ms + 700, ms + 1400]) {
+      while (va < hasta) {
+        await tester.pump(const Duration(milliseconds: 20));
+        va += 20;
+      }
+      await tester.runAsync(() async {
+        final ro = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        fotos.add(await ro.toImage(pixelRatio: 2));
+      });
+    }
+    expect(tester.takeException(), isNull);
+    await tester.runAsync(() async {
+      final ui.PictureRecorder rec = ui.PictureRecorder();
+      final Canvas c = Canvas(rec);
+      for (int i = 0; i < fotos.length; i++) {
+        c.drawImage(fotos[i], Offset((i % 2) * 660.0, (i ~/ 2) * 500.0), Paint());
+      }
+      final ui.Image hoja = await rec.endRecording().toImage(1320, 1500);
+      final data = await hoja.toByteData(format: ui.ImageByteFormat.png);
+      Directory('build/laminas').createSync(recursive: true);
+      File('build/laminas/castigo.png').writeAsBytesSync(data!.buffer.asUint8List());
+    });
+  });
 
   testWidgets('las láminas', skip: !hacer, (tester) async {
     await tester.runAsync(_fuente);

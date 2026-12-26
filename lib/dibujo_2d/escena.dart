@@ -1028,6 +1028,33 @@ class _Movimiento {
 
   _Movimiento._(this.n, this.a, this.r, this.arb);
 
+  /// Lo que falta por calcular de cada uno (solo [_Movimiento.alPaso]).
+  List<Iterator<void>>? _porHacer;
+  final List<int> _pasos = [0, 0, 0];
+
+  /// Sin calcular nada todavía: cada instante se calcula la primera vez que se
+  /// pide, y lo de antes queda hecho. De golpe, un minuto entero son miles de
+  /// pasos y se notaba un tirón al darle a Avanzar.
+  factory _Movimiento.alPaso(_Guion g, {bool vivo = true}) {
+    final double dur = g.ms / 1000;
+    final int n = max(2, (dur / _paso).ceil());
+    final List<List<_Postura?>> l = [for (int q = 0; q < 3; q++) List<_Postura?>.filled(n + 1, null)];
+    return _Movimiento._(n, l[0], l[1], l[2])
+      .._porHacer = [for (int q = 0; q < 3; q++) _simula(g, q, n, dur, vivo, l[q]).iterator];
+  }
+
+  /// Deja calculado hasta el paso [i].
+  void _hasta(int i) {
+    final List<Iterator<void>>? falta = _porHacer;
+    if (falta == null) return;
+    for (int q = 0; q < 3; q++) {
+      // La primera parada es antes de calcular nada: el paso i pide i + 2.
+      while (_pasos[q] < i + 2 && falta[q].moveNext()) {
+        _pasos[q]++;
+      }
+    }
+  }
+
   factory _Movimiento(_Guion g, {bool vivo = true}) {
     final double dur = g.ms / 1000;
     final int n = max(2, (dur / _paso).ceil());
@@ -1212,7 +1239,10 @@ class _Movimiento {
   }
 
   /// Cómo están los tres en el instante [t] del guion.
-  (_Postura, _Postura, _Postura?) en(double t) => (_lee(a, n, t)!, _lee(r, n, t)!, _lee(arb, n, t));
+  (_Postura, _Postura, _Postura?) en(double t) {
+    _hasta(min(n, (t.clamp(0.0, 1.0) * n).floor() + 1));
+    return (_lee(a, n, t)!, _lee(r, n, t)!, _lee(arb, n, t));
+  }
 }
 
 String _rotuloDelKo(String texto) {
@@ -2354,6 +2384,12 @@ class _Aspecto {
   /// Todo lo que se ve de su cabeza: dos con la misma son la misma imagen.
   late final Object clave = (esquina, piel, pelo, peinado, barba, coliflor, arbitro, senales?.clave ?? 0, casco);
 
+  /// Lo que se le va notando en la pelea: la cara marcada (0-3), el corte que
+  /// sangra, la boca abierta de cansancio y lo rojo del cuerpo y las piernas.
+  int marcas = 0;
+  bool corte = false, sinAire = false;
+  double rojezCuerpo = 0, rojezPiernas = 0;
+
   /// Con los años, el pelo se le va poniendo gris.
   static Color _conCanas(Color pelo, Senales? s) =>
       s == null || s.canas == 0 ? pelo : Color.lerp(pelo, _pelos[5], 0.17 * s.canas)!;
@@ -2527,6 +2563,10 @@ class _Fotograma {
   final double fogonazo, rayos, segRotulo, confeti, bullicio;
   final Color colorConfeti;
 
+  /// Los golpes gordos recientes (semilla y segundos que hace): el público
+  /// saca fotos.
+  final List<(int, double)> destellos;
+
   const _Fotograma({
     required this.seg,
     required this.lento,
@@ -2559,6 +2599,7 @@ class _Fotograma {
     required this.confeti,
     required this.colorConfeti,
     required this.bullicio,
+    this.destellos = const [],
   });
 }
 
@@ -2777,6 +2818,7 @@ class _Escena extends CustomPainter {
     // desplaza, y el público de delante, más.
     final Offset par = Offset(-f.foco.dx * u * zoom * 0.18, -(f.foco.dy + 0.45) * u * 0.12) + f.temblor * 0.35;
     _fondo(canvas, s, sueloEnPantalla, par);
+    if (f.destellos.isNotEmpty) _flashes(canvas, s, par);
 
     canvas.save();
     canvas.translate(s.width / 2 + f.temblor.dx, s.height * 0.60 + f.temblor.dy);
@@ -2792,6 +2834,27 @@ class _Escena extends CustomPainter {
     }
     canvas.restore();
     _loDeEncima(canvas, s);
+  }
+
+  /// Los flashes de la grada, cada uno en su sitio y con su instante.
+  void _flashes(Canvas canvas, Size s, Offset par) {
+    if (_recinto.tipo == TipoDeArena.calle) return;
+    for (final (int semilla, double edad) in f.destellos) {
+      final Random r = Random(semilla);
+      final int cuantos = _recinto.tipo == TipoDeArena.pabellon ? 4 : 9;
+      for (int i = 0; i < cuantos; i++) {
+        final double x = s.width * r.nextDouble() + par.dx * _paralajePabellon;
+        final double y = s.height * (0.1 + 0.27 * r.nextDouble()) + par.dy * _paralajePabellon;
+        final double suyo = edad - 0.45 * r.nextDouble();
+        if (suyo < 0 || suyo > 0.12) continue;
+        final double v = 1 - suyo / 0.12;
+        _Malla.disco(x, y, 6, Colors.white.withValues(alpha: 0.22 * v), 9);
+        _Malla.disco(x, y, 1.6, Colors.white.withValues(alpha: 0.95 * v), 1);
+        _Malla.papel(x, y, 13 * v, 0.9, 0, Colors.white.withValues(alpha: 0.6 * v));
+        _Malla.papel(x, y, 0.9, 13 * v, 0, Colors.white.withValues(alpha: 0.6 * v));
+      }
+    }
+    _Malla.volcar(canvas);
   }
 
   /// Un cañón de luz detrás de los dos: en los sitios oscuros, sin él se
@@ -4139,6 +4202,13 @@ class _Escena extends CustomPainter {
         return;
       }
       _capa(c, [muslo, espinilla, pieP], tinta, piel, material: _Material.piel, dentro: (_) {
+        if (a.rojezPiernas > 0 && !lejos) {
+          // Las patadas bajas, en el muslo y la espinilla.
+          final Color rojo = const Color(0xFFC92A30).withValues(alpha: 0.4 * a.rojezPiernas);
+          for (final (Offset p, double r) in [(en(h.cadera, rodilla, 0.72, 0.02), 0.045), (en(rodilla, pie, 0.3, 0.012), 0.028)]) {
+            _Malla.disco(p.dx, p.dy, r, rojo, r * 1.7);
+          }
+        }
         // El cuádriceps: la gota de encima de la rodilla.
         _pincel(c, en(h.cadera, rodilla, 0.64, 0.05), en(h.cadera, rodilla, 0.97, 0.026), 0.006, marca,
             comba: 0.006 * mira);
@@ -4411,6 +4481,14 @@ class _Escena extends CustomPainter {
       }
       final Color marca = _enSombra(a.piel).withValues(alpha: 0.3);
       Offset t(double s, double w) => h.cadera + eje * s + fT * w;
+      if (a.rojezCuerpo > 0) {
+        // Donde le van cayendo: las costillas y la boca del estómago.
+        final Color rojo = const Color(0xFFC92A30).withValues(alpha: 0.34 * a.rojezCuerpo);
+        for (final (double s, double w, double r) in const [(0.52, 0.04, 0.05), (0.42, 0.02, 0.038), (0.6, -0.03, 0.034)]) {
+          final Offset p = t(s, w);
+          _Malla.disco(p.dx, p.dy, r, rojo, r * 1.7);
+        }
+      }
       // El pectoral, el dorsal, el serrato y los abdominales.
       _relieveTrazo(c, t(0.76, 0.094), t(0.62, 0.076), t(0.6, 0.02), 0.008, marca);
       _relieve(c, t(0.74, -0.05), t(0.46, -0.034), 0.006, marca, comba: 0.006 * mira);
@@ -4594,7 +4672,7 @@ class _Escena extends CustomPainter {
     final int gesto = (duele.clamp(0.0, 1.0) * 6).round();
     final bool derecha = h.mira >= 0;
     final double px = _pixelesDeCabeza;
-    final Object clave = (a.clave, k, nivel, gesto, derecha, px.round());
+    final Object clave = (a.clave, k, nivel, gesto, derecha, px.round(), a.marcas, a.corte, a.sinAire);
     final int lado = (2 * _radioDeCabeza * px).ceil();
     final ui.Image im = _cabezas.remove(clave) ??
         () {
@@ -4806,6 +4884,27 @@ class _Escena extends CustomPainter {
           Paint()
             ..color = const Color(0xFFC0303A).withValues(alpha: 0.3 * cierra));
     }
+    if (a.marcas > 0) {
+      // Lo que ha ido entrando: el pómulo y la ceja se enrojecen, se hincha
+      // debajo del ojo y la nariz acaba cargada.
+      suave(0.042, -0.016, 0.026, const Color(0xFFC8323C).withValues(alpha: 0.13 * a.marcas));
+      suave(0.07, 0.022, 0.014, const Color(0xFFC8323C).withValues(alpha: 0.11 * a.marcas));
+      if (a.marcas >= 2) {
+        suave(0.056, -0.009, 0.015, const Color(0xFF6E2B55).withValues(alpha: a.marcas >= 3 ? 0.55 : 0.35));
+      }
+      if (a.marcas >= 3) {
+        suave(0.084, -0.02, 0.012, const Color(0xFFB8232C).withValues(alpha: 0.45));
+        _pincel(c, en(0.078, -0.033), en(0.076, -0.046), 0.0026, const Color(0xFF9B101A));
+      }
+    }
+    if (a.corte) {
+      // La ceja abierta, con el hilo de sangre que baja por delante del ojo.
+      const Color sangre = Color(0xFFA30D18);
+      _pincel(c, en(0.058, 0.03), en(0.074, 0.022), 0.0045, sangre);
+      _trazo(c, en(0.07, 0.022), en(0.073, 0.004), en(0.064, -0.02), 0.0028, sangre.withValues(alpha: 0.9));
+      _trazo(c, en(0.064, -0.02), en(0.06, -0.034), en(0.062, -0.046), 0.0017, sangre.withValues(alpha: 0.75));
+      c.drawCircle(en(0.0622, -0.047), 0.0027, Paint()..color = sangre);
+    }
     _trazo(c, en(0.073, -0.023), en(0.068, -0.033), en(0.068, -0.044), 0.0026, sombraPiel.withValues(alpha: 0.3));
     _trazo(c, en(-0.012, -0.05), en(0.016, -0.075), en(0.054, -0.085), 0.003, sombraPiel.withValues(alpha: 0.2));
     suave(0.046, -0.012, 0.016, Colors.white.withValues(alpha: 0.08));
@@ -4931,7 +5030,7 @@ class _Escena extends CustomPainter {
       }
     }
     // La boca; si duele, se abre y asoma el protector del color de su esquina.
-    if (cierra > 0.55 && !a.arbitro) {
+    if ((cierra > 0.55 || a.sinAire) && !a.arbitro) {
       c.drawPath(ovalo(0.073, -0.05, 0.02, 0.013), tinta);
       c.drawPath(ovalo(0.075, -0.0495, 0.015, 0.0055), Paint()..color = a.calzonLuz);
     } else {
