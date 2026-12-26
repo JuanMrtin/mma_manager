@@ -198,6 +198,82 @@ void main() {
     });
   }, timeout: const Timeout(Duration(minutes: 10)));
 
+  // El cronómetro: cuánto cuesta preparar un minuto entero y cada fotograma
+  // (lo que tarda en la máquina de las pruebas; sirve para comparar antes y
+  // después de tocar el dibujo).
+  testWidgets('la fluidez', skip: !hacer, (tester) async {
+    await tester.runAsync(_fuente);
+    tester.view
+      ..physicalSize = const Size(780, 720)
+      ..devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    const List<(int, Accion, FightState)> minuto = [
+      (0, Accion.jab, FightState.standing),
+      (0, Accion.directo, FightState.standing),
+      (1, Accion.patadaBaja, FightState.standing),
+      (0, Accion.gancho, FightState.standing),
+      (1, Accion.patadaAlta, FightState.standing),
+      (0, Accion.clinch, FightState.clinch),
+      (0, Accion.rodilla, FightState.clinch),
+      (1, Accion.separacion, FightState.clinch),
+      (0, Accion.derribo, FightState.groundGuard),
+      (0, Accion.golpeEnElSuelo, FightState.groundGuard),
+      (0, Accion.pase, FightState.groundSideControl),
+      (0, Accion.intentoDeSumision, FightState.groundSideControl),
+      (1, Accion.levantarse, FightState.standing),
+      (1, Accion.directo, FightState.standing),
+      (0, Accion.uppercut, FightState.standing),
+    ];
+    int ms = 250;
+    final List<Suceso> l = [];
+    for (final (q, a, p) in minuto) {
+      l.add(Suceso(ms, q, a, posicion: p));
+      ms += a.ms + 160;
+    }
+    final Stopwatch reloj = Stopwatch();
+    for (int vuelta = 1; vuelta <= 3; vuelta++) {
+      reloj
+        ..reset()
+        ..start();
+      await tester.pumpWidget(MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: RepaintBoundary(
+          key: _marco,
+          child: Combate2D(key: ValueKey('fluidez $vuelta'), tramo: Tramo(1, l), yo: 'Juan Prueba', rival: 'Otro Rival', alVer: (_) {}),
+        ),
+      ));
+      final int preparar = reloj.elapsedMicroseconds;
+      final List<int> dibujar = [], rasterizar = [];
+      for (int i = 0; i * 17 < ms + 500; i++) {
+        reloj
+          ..reset()
+          ..start();
+        await tester.pump(const Duration(milliseconds: 17));
+        dibujar.add(reloj.elapsedMicroseconds);
+        if (i % 25 == 0) {
+          await tester.runAsync(() async {
+            final ro = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+            reloj
+              ..reset()
+              ..start();
+            final ui.Image im = await ro.toImage(pixelRatio: 2);
+            await im.toByteData();
+            rasterizar.add(reloj.elapsedMicroseconds);
+            im.dispose();
+          });
+        }
+      }
+      expect(tester.takeException(), isNull);
+      String cifras(List<int> x) {
+        final List<int> o = [...x]..sort();
+        return 'mediana ${o[o.length ~/ 2] / 1000} ms, p95 ${o[o.length * 95 ~/ 100] / 1000} ms, peor ${o.last / 1000} ms';
+      }
+
+      // ignore: avoid_print
+      print('FLUIDEZ vuelta $vuelta: preparar ${preparar / 1000} ms; dibujar ${cifras(dibujar)}; rasterizar ${cifras(rasterizar)}');
+    }
+  }, timeout: const Timeout(Duration(minutes: 10)));
+
   testWidgets('las láminas', skip: !hacer, (tester) async {
     await tester.runAsync(_fuente);
     tester.view
