@@ -312,7 +312,10 @@ class _Montador {
       // Desde abajo, con el brazo o con el codo.
       final _Par base = _enElSuelo(posSuelo, ver);
       parte = v.isEven ? _Parte.manoT : _Parte.codoT;
-      final _Postura a = v.isEven ? base.$2.con(hD: 100, cD: 100) : base.$2.con(hT: 110, cT: 240, cabeza: 34);
+      // Arma el brazo y lo suelta, levantando la cabeza.
+      final _Postura carga = v.isEven ? base.$2.con(hT: 30, cT: 170, cabeza: 46) : base.$2.con(hT: 60, cT: 270, cabeza: 46);
+      final _Postura a = v.isEven ? base.$2.con(hT: 112, cT: 104, cabeza: 52) : base.$2.con(hT: 130, cT: 232, cabeza: 52);
+      clave(ini + d * 0.26, _lados(arriba, base.$1, carga));
       // Las posturas del suelo van con el de arriba a la izquierda: hay que
       // repartirlas según quién está arriba, o la escena entera se da la vuelta.
       final _Par pega = _lados(arriba, s.acierta ? base.$1.con(tronco: base.$1.tronco - 16) : base.$1.con(tronco: base.$1.tronco - 4, cabeza: -20), a);
@@ -654,8 +657,23 @@ class _Montador {
         sitio = _Sitio.pie;
       case Accion.pase:
         clave(ini, neutro());
-        final _Par medio = _lados(q, _shootP.con(y: 0.16).en(0.34), _cayendoP.en(0.34, -1));
-        clave(ini + d * 0.5, medio, capas: _Capas.normal);
+        // El de abajo no se despega de la lona: es el de arriba quien lo rodea.
+        final (_Par antesDe, _Par medio) = switch (s.posicion) {
+          FightState.groundMount => (
+              _lados(q, _rodillaPechoP.en(0.20), _lateralAbajoP.en(0.28, -1)),
+              _lados(q, _montadoP.con(y: 0.32, tronco: 36).en(0.34), _abajoP.en(0.30, -1)),
+            ),
+          FightState.groundBack => (
+              _lados(q, _rodillaPechoP.en(0.16), _lateralAbajoP.con(tronco: -100, mD: 80, rD: -10).en(0.28, -1)),
+              _lados(q, _porLaEspaldaP.con(y: 0.34, tronco: 46).en(-0.02), _tortugaP.con(y: 0.20).en(0.06)),
+            ),
+          _ => (
+              _lados(q, _porEncimaP.con(tronco: 50).en(0.00), _guardiaAbajoP.con(mD: 104, rD: 40, mT: 92, rT: 30).en(0.32, -1)),
+              _lados(q, _shootP.con(y: 0.22, tronco: 68, mD: 44, rD: -82, mT: -50, rT: -84).en(0.16), _lateralAbajoP.en(0.30, -1)),
+            ),
+        };
+        clave(ini + d * 0.32, antesDe, capas: _Capas.normal);
+        clave(ini + d * 0.64, medio, capas: _Capas.normal);
         posicion(s.posicion);
         arriba = q;
       case Accion.inmovilizacion:
