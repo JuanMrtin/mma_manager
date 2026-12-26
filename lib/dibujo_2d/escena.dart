@@ -1047,6 +1047,10 @@ class _Movimiento {
   void _hasta(int i) {
     final List<Iterator<void>>? falta = _porHacer;
     if (falta == null) return;
+    if (i + 2 - _pasos[0] > 40) {
+      // ignore: avoid_print
+      print('LENTO hasta $i de $n (iba por ${_pasos[0]}) ${StackTrace.current.toString().split('\n').take(7).join(' | ')}');
+    }
     for (int q = 0; q < 3; q++) {
       // La primera parada es antes de calcular nada: el paso i pide i + 2.
       while (_pasos[q] < i + 2 && falta[q].moveNext()) {
