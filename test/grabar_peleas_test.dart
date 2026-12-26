@@ -65,7 +65,7 @@ class _Camara {
 
   Future<void> rueda([int fotogramas = 1]) async {
     for (int i = 0; i < fotogramas; i++) {
-      await tester.pump(const Duration(microseconds: 1000000 ~/ _fps));
+      await tester.pump(Duration(microseconds: 1000000 ~/ _fps));
       await tester.runAsync(() async {
         final b = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
         final img = await b.toImage(pixelRatio: 1.5);
