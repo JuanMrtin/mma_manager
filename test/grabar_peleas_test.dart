@@ -1,6 +1,7 @@
 // Graba peleas enteras en 2D, fotograma a fotograma, para verlas en vídeo. Solo
 // con GRABAR=1 (.github/workflows/grabar.yml); sin él no hace nada. Se graba
-// al cambiar este archivo (cada grabación, desde cero).
+// al cambiar este archivo (cada grabación, desde cero; la última, con los derribos
+// y el suelo nuevos).
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
