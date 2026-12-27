@@ -174,6 +174,9 @@ extension VivirDelDeporte on Manager {
     for (final e in universo.etapas) {
       if (e.hasta == 0) e.hasta = mesDeHoy;
     }
+    // Quien empezó en la jaula no tenía ninguna etapa apuntada: sin ella, al
+    // cargar se le tomaba por alguien que nunca la había querido.
+    if (universo.etapas.isEmpty && d != null) universo.etapas.add(Etapa(null, mesDeHoy, hasta: mesDeHoy));
     universo.etapas.add(Etapa(d, mesDeHoy));
     universo
       ..principal = d
