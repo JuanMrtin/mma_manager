@@ -222,6 +222,24 @@ class Vida {
       }
       return;
     }
+    // Cifras que no pueden salirse de su sitio.
+    if (m.fatigue < 0 || m.fatigue > 100) mal('fatiga fuera de 0-100', m.fatigue);
+    if (m.injuredWeeks < 0) mal('lesión en negativo', m.injuredWeeks);
+    if (m.suspensionMedica < 0) mal('suspensión en negativo', m.suspensionMedica);
+    if (m.currentFighter.morale < 0 || m.currentFighter.morale > 100) mal('moral fuera de 0-100', m.currentFighter.morale);
+    if (m.currentFighter.socialMediaFollowers < 0) mal('seguidores en negativo', m.currentFighter.socialMediaFollowers);
+    if (m.playerGym == null && m.currentGym != null && m.estaCerrado(m.currentGym!)) mal('entrenas en un gimnasio cerrado', m.currentGym!.name);
+    if (d == null && m.currentLeague == null && (m.contrato != null || m.fightsLeftOnContract > 0)) {
+      mal('contrato de la jaula sin promotora', 'quedan ${m.fightsLeftOnContract}');
+    }
+    // El rival firmado u ofrecido sigue existiendo.
+    if (sf != null && sf.deporte.isEmpty && !sf.boxeo && !sf.kick && !sf.isKotsFight && !sf.reality && !m.enGrandPrix && m.delMundo(sf.opponent.name) == null) {
+      mal('pelea firmada contra alguien que no está en el mundo', '${sf.opponent.name} ${sf.opponent.leagueTag} ${m.currentLeague?.acronym}');
+    }
+    if (m.currentOffer case final FightOffer o when m.delMundo(o.opponent.name) == null) {
+      mal('oferta contra alguien que no está en el mundo', '${o.opponent.name} ${o.opponent.leagueTag} ${m.currentLeague?.acronym}');
+    }
+    if (sf != null && sf.atleta > 0 && m.mundoDeDeportes.porId(sf.atleta) == null) mal('combate firmado contra un deportista que ya no está', '${sf.deporte} ${sf.opponent.name}');
     // Lo que dice la ficha de otro deporte y quién está sentado en el trono.
     final int yo = m.idDe(m.currentFighter);
     for (final x in m.deportesTocados) {
