@@ -13,7 +13,7 @@ extension EscenasDeMetas on Manager {
     switch (t) {
       case TipoDeHistoria.soloUnHueco:
         final Fighter? c = _elCampeon();
-        if (!_puedesPelear || c == null || companeros.contains(c.name) || f.rank < 1 || f.rank > 8) return null;
+        if (!_puedesPelear || c == null || companeros.contains(c.name) || f.rank < 1 || f.rank > 5) return null;
         final l = [
           for (final x in mundo)
             if (x.weightClass == f.weightClass && _ligaDe(x)?.acronym == currentLeague?.acronym && x.rank >= 1 && x.rank <= 10 &&

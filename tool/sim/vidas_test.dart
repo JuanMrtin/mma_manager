@@ -321,6 +321,8 @@ class Vida {
     _guardados++;
     try {
       SharedPreferences.setMockInitialValues({});
+      // Con las preferencias en blanco, la memoria hay que volver a escribirla.
+      m.archivo.sucio = true;
       await SaveGame.save(m..pedirGuardadoDelMundo());
       final p = await SharedPreferences.getInstance();
       final uno = _foto(p);

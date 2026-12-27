@@ -806,7 +806,15 @@ class Manager {
     final Fighter f = currentFighter;
     if (f.id <= 0) return;
     final int i = _globalFighters.indexWhere((x) => x.id == f.id && x.name == f.name);
-    if (i >= 0) _globalFighters[i] = f;
+    if (i < 0) return;
+    // Lo que tu ficha no guarda (su liga, sobre todo) lo trae la del mundo.
+    final Fighter suyo = _globalFighters[i];
+    f
+      ..leagueTag = suyo.leagueTag
+      ..creado = suyo.creado
+      ..pasoPorLaUfa = suyo.pasoPorLaUfa
+      ..apodoOriginal = suyo.apodoOriginal;
+    _globalFighters[i] = f;
   }
 
   /// Todos con su número: al montar el mundo y después de cada alta.
@@ -3092,7 +3100,8 @@ Manager({
       rangosEnOtrosPesos.remove(nueva);
       caducaRangoEnOtroPeso.remove(nueva);
     }
-    if (e.doble) vaPorElDobleCinturon = true;
+    // La de un peso anterior no vale en este.
+    vaPorElDobleCinturon = e.doble;
     final int nuevoRango = e.rango;
     final String entrada = e.entrada;
 
@@ -18518,7 +18527,9 @@ Manager({
     }
     // Lo que se firmó al venir de otro deporte: el primero, a tu medida.
     if (universo.rivalAsequible && _leagueWins() == 0) {
-      final flojos = [...roster]..sort((a, b) => nivelDe(a).compareTo(nivelDe(b)));
+      final flojos = [for (final x in roster) if (x.rank != 0 || player.rank <= 5) x]
+        ..sort((a, b) => nivelDe(a).compareTo(nivelDe(b)));
+      if (flojos.isEmpty) return _generateLeagueLevelFighter(player, currentLeague!, rng);
       return flojos[rng.nextInt(min(4, flojos.length))];
     }
 

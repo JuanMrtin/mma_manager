@@ -550,7 +550,10 @@ void situar(Manager m, TipoDeHistoria t, int n) {
           break;
       }
     case TipoDeHistoria.soloUnHueco:
-      f.setAll(74);
+      // Por el cinturón solo se habla de quien está arriba del todo.
+      f
+        ..rank = 4
+        ..setAll(74);
       rivalDe(m).rank = 0;
       for (final c in m.equipo) {
         c
