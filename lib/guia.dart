@@ -519,7 +519,7 @@ final List<Capitulo> kCapitulos = [
         'Se vive a la altura de lo que se gana, y bajar de vida cuesta más que subir.',
         'Con números rojos llegan los préstamos y los plazos.',
         'En Inversiones puedes poner dinero en negocios o comprar parte de una promotora. Siguen siendo tuyas cuando dejes de pelear.',
-        'La parte de una promotora rinde más si gana puestos en popularidad y menos si los pierde.',
+        'La parte de una promotora vale más y rinde más si gana puestos en popularidad; si los pierde, vale menos y rinde menos.',
       ],
       decides: ['Invertir en tu cuerpo, en tu equipo o en tu casa.', 'Cuánto guardar para cuando no haya peleas.'],
       trae: ['Una lesión larga sin ahorros obliga a aceptar peleas que no tocaban.'],

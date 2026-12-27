@@ -2432,7 +2432,9 @@ Manager({
   /// Lo que vale hoy (0 si ha cerrado).
   int valorDeParticipacion(Participacion p) {
     final League? l = _ligaDeParticipacion(p);
-    return l == null || !ligaActiva(l) ? 0 : precioDeParticipacion(popularidadDe(l));
+    if (l == null || !ligaActiva(l)) return 0;
+    return valorDeLaParte(
+        pagado: p.pagado, hoy: precioDeParticipacion(popularidadDe(l)), ganados: p.puestoCompra - puestoDePopularidad(p.liga));
   }
 
   /// La renta al año de hoy, en %. En las últimas, no reparte.
@@ -2505,8 +2507,8 @@ Manager({
         alBuzon(
             l.siglas,
             puesto < p.puestoAvisado
-                ? '$nombre sube al puesto $puesto en popularidad: tu parte rinde más.'
-                : '$nombre baja al puesto $puesto en popularidad: tu parte rinde menos.');
+                ? '$nombre sube al puesto $puesto en popularidad: tu parte vale más y rinde más.'
+                : '$nombre baja al puesto $puesto en popularidad: tu parte vale menos y rinde menos.');
         p.puestoAvisado = puesto;
       }
     }

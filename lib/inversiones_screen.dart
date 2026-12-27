@@ -160,6 +160,7 @@ class _InversionesScreenState extends State<InversionesScreen> {
     final int valor = m.valorDeParticipacion(p);
     final double renta = m.rentaDeParticipacion(p);
     final int ganados = p.puestoCompra - puesto;
+    final int cambio = p.pagado == 0 ? 0 : ((valor - p.pagado) * 100 / p.pagado).round();
     final Color c = ganados > 0 ? AppColors.success : (ganados < 0 ? AppColors.danger : AppColors.gold);
     return OctaCard(
       key: Key('parte_${p.liga}'),
@@ -169,6 +170,8 @@ class _InversionesScreenState extends State<InversionesScreen> {
         _detalle('Puesto $puesto en popularidad (entraste en el ${p.puestoCompra})', color: c),
         _detalle('Renta: ${renta.round()}% al año  ·  ${fmtDinero(dividendoDelMes(valor, renta))} al mes'),
         _detalle('Vale ${fmtDinero(valor)}  ·  cobrado ${fmtDinero(p.cobrado)}'),
+        _detalle(cambio >= 0 ? 'Desde que entraste vale un $cambio% más' : 'Desde que entraste vale un ${-cambio}% menos',
+            color: cambio > 0 ? AppColors.success : (cambio < 0 ? AppColors.danger : AppColors.muted)),
         const SizedBox(height: 8),
         GhostButton(
           key: Key('vender_${p.liga}'),

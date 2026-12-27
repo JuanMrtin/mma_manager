@@ -2400,9 +2400,9 @@ ES: Invertir {0}
 EN: Invest {0}
 PT: Investir {0}
 
-ES: La parte de una promotora rinde más si gana puestos en popularidad y menos si los pierde.
-EN: A promotion stake pays more if it climbs the popularity ranking and less if it drops.
-PT: A parte de uma promotora rende mais se ela subir posições em popularidade e menos se cair.
+ES: La parte de una promotora vale más y rinde más si gana puestos en popularidad; si los pierde, vale menos y rinde menos.
+EN: A promotion stake is worth more and pays more if it climbs the popularity ranking; if it drops, it is worth less and pays less.
+PT: A parte de uma promotora vale mais e rende mais se ela subir posições em popularidade; se cair, vale menos e rende menos.
 
 ES: La renta base es un 8% al año. Cada puesto de popularidad que gane desde que entras la sube un 2%, y cada puesto que pierda la baja otro 2%. Si cierra, se pierde casi todo.
 EN: The base return is 8% a year. Each popularity place it gains after you buy in adds 2%, and each place it loses takes 2% off. If it shuts down, you lose almost everything.
@@ -2528,9 +2528,9 @@ ES: Ya tienes {0} inversiones activas. Espera a que terminen.
 EN: You already have {0} active investments. Wait for them to end.
 PT: Você já tem {0} investimentos ativos. Espere que terminem.
 
-ES: {0} baja al puesto {1} en popularidad: tu parte rinde menos.
-EN: {0} drops to popularity place {1}: your stake pays less.
-PT: {0} cai para a posição {1} em popularidade: a sua parte rende menos.
+ES: {0} baja al puesto {1} en popularidad: tu parte vale menos y rinde menos.
+EN: {0} drops to popularity place {1}: your stake is worth less and pays less.
+PT: {0} cai para a posição {1} em popularidade: a sua parte vale menos e rende menos.
 
 ES: {0} cierra: de tu parte recuperas ${1}.
 EN: {0} shuts down: you get ${1} back from your share.
@@ -2540,10 +2540,18 @@ ES: {0} compra una participación en {1}.
 EN: {0} buys a stake in {1}.
 PT: {0} compra uma participação na {1}.
 
-ES: {0} sube al puesto {1} en popularidad: tu parte rinde más.
-EN: {0} climbs to popularity place {1}: your stake pays more.
-PT: {0} sobe para a posição {1} em popularidade: a sua parte rende mais.
+ES: {0} sube al puesto {1} en popularidad: tu parte vale más y rinde más.
+EN: {0} climbs to popularity place {1}: your stake is worth more and pays more.
+PT: {0} sobe para a posição {1} em popularidade: a sua parte vale mais e rende mais.
 
 ES: ¿QUÉ HACES?
 EN: WHAT DO YOU DO?
 PT: O QUE VOCÊ FAZ?
+
+ES: Desde que entraste vale un {0}% más
+EN: Up {0}% since you bought in
+PT: Vale {0}% a mais desde que você entrou
+
+ES: Desde que entraste vale un {0}% menos
+EN: Down {0}% since you bought in
+PT: Vale {0}% a menos desde que você entrou

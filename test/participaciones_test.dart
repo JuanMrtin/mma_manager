@@ -41,6 +41,17 @@ void main() {
     expect(rentaAnual(50), kRentaMaxima);
   });
 
+  test('subiendo puestos tu parte vale más que lo pagado; bajando, menos', () {
+    expect(valorDeLaParte(pagado: 200000, hoy: 200000, ganados: 0), 200000);
+    expect(valorDeLaParte(pagado: 200000, hoy: 200000, ganados: 3), 248000);
+    expect(valorDeLaParte(pagado: 200000, hoy: 200000, ganados: -3), 152000);
+    // Aunque la popularidad diga otra cosa, manda el puesto.
+    expect(valorDeLaParte(pagado: 200000, hoy: 120000, ganados: 2), 232000);
+    expect(valorDeLaParte(pagado: 200000, hoy: 400000, ganados: -2), 168000);
+    expect(valorDeLaParte(pagado: 200000, hoy: 200000, ganados: -40), 50000);
+    expect(valorDeLaParte(pagado: 200000, hoy: 200000, ganados: 40), 600000);
+  });
+
   test('comprar una participación cuesta lo que dice, paga cada mes y sube con la popularidad', () {
     final m = carreraConDinero();
     final List<League> ranking = m.rankingDePopularidad;

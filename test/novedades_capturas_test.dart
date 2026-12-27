@@ -17,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'apoyo/capturas.dart';
 import 'apoyo/estrella.dart';
+import 'apoyo/mundo.dart';
 
 const _clave = 'UFA_$kLigero';
 
