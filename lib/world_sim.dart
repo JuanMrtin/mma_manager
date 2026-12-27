@@ -712,7 +712,9 @@ void evolucionar(Fighter f, Random rng) {
   // Los prospectos señalados (kProspectosFijos) siguen creciendo hasta los 33:
   // los de 29-31 no llegaban nunca a su techo.
   final bool prospecto = kProspectosFijos.containsKey(f.nombreOriginal ?? f.name);
-  if ((e <= 31 || (prospecto && e <= 33)) && nivel < f.potentialCap) {
+  // Sin recorrido no se llega a la élite: un 6-0 no puede estar en 89.
+  final double tope = f.wins + f.losses <= 6 ? min(f.potentialCap.toDouble(), 86.5) : f.potentialCap.toDouble();
+  if ((e <= 31 || (prospecto && e <= 33)) && nivel < tope) {
     // Lo que sube en un año: más cuanto más joven y más margen le queda, y
     // nunca de golpe (como mucho cuatro puntos de media en un año). Antes
     // subía hasta cinco puntos en cada atributo cada año hasta los 26, y una
@@ -721,7 +723,7 @@ void evolucionar(Fighter f, Random rng) {
     final double ritmo = prospecto
         ? (e <= 23 ? 0.40 : 0.32)
         : (e <= 23 ? 0.40 : (e <= 26 ? 0.32 : (e <= 29 ? 0.24 : 0.16)));
-    final double sube = min(margen, (margen * ritmo * (0.7 + rng.nextDouble() * 0.6)).clamp(0.3, 4.0));
+    final double sube = min(tope - nivel, (margen * ritmo * (0.7 + rng.nextDouble() * 0.6)).clamp(0.3, 4.0));
     _subirNivel(f, sube, rng);
   } else if (e >= 33) {
     final int fuerza = e >= 38 ? 3 : (e >= 35 ? 2 : 1);
