@@ -3167,6 +3167,7 @@ Manager({
 
     f.weightClass = nueva;
     f.rank = nuevoRango;
+    rivalesDeTuPeso();
     if (liga != null) {
       _leagueRosters.remove('${liga.acronym}_$antes');
       _leagueRosters.remove('${liga.acronym}_$nueva');
@@ -6816,8 +6817,9 @@ Manager({
     }
     if (_rng.nextDouble() >= 0.006) return;
     ultimaLlamadaBoxeo = currentAbsWeek;
-    final int i = _rng.nextInt(kBoxeadores.length);
-    final Boxeador b = boxeadoresDeHoy(kick: false)[i];
+    final List<Boxeador> deHoy = boxeadoresDeHoy(kick: false);
+    final int i = _rng.nextInt(deHoy.length);
+    final Boxeador b = deHoy[i];
     final int bolsa = bolsaDeBoxeo(f.socialMediaFollowers);
     final int parte = (_parteDeLaPromotora * 100).round();
     pendingEvent = RandomEvent(
@@ -7053,8 +7055,9 @@ Manager({
     }
     if (_rng.nextDouble() >= 0.006) return;
     ultimaLlamadaKick = currentAbsWeek;
-    final int i = _rng.nextInt(kKickboxers.length);
-    final Boxeador b = boxeadoresDeHoy(kick: true)[i];
+    final List<Boxeador> deHoy = boxeadoresDeHoy(kick: true);
+    final int i = _rng.nextInt(deHoy.length);
+    final Boxeador b = deHoy[i];
     final int bolsa = bolsaDeKickboxing(f.socialMediaFollowers);
     final int parte = (_parteDeLaPromotora * 100).round();
     pendingEvent = RandomEvent(

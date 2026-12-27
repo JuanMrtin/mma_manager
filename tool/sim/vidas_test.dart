@@ -229,14 +229,14 @@ class Vida {
     if (m.currentFighter.morale < 0 || m.currentFighter.morale > 100) mal('moral fuera de 0-100', m.currentFighter.morale);
     if (m.currentFighter.socialMediaFollowers < 0) mal('seguidores en negativo', m.currentFighter.socialMediaFollowers);
     if (m.playerGym == null && m.currentGym != null && m.estaCerrado(m.currentGym!)) mal('entrenas en un gimnasio cerrado', m.currentGym!.name);
-    if (d == null && m.currentLeague == null && (m.contrato != null || m.fightsLeftOnContract > 0)) {
+    if (d == null && m.currentLeague == null && m.fightsLeftOnContract > 0) {
       mal('contrato de la jaula sin promotora', 'quedan ${m.fightsLeftOnContract}');
     }
     // El rival firmado u ofrecido sigue existiendo.
-    if (sf != null && sf.deporte.isEmpty && !sf.boxeo && !sf.kick && !sf.isKotsFight && !sf.reality && !m.enGrandPrix && sf.opponent.leagueTag != 'IMAF' && m.delMundo(sf.opponent.name) == null) {
+    if (sf != null && sf.deporte.isEmpty && !sf.boxeo && !sf.kick && !sf.isKotsFight && !sf.reality && !m.enGrandPrix && m.currentLeague?.acronym != 'IMAF' && m.delMundo(sf.opponent.name) == null) {
       mal('pelea firmada contra alguien que no está en el mundo', '${sf.opponent.name} ${sf.opponent.leagueTag} ${m.currentLeague?.acronym}');
     }
-    if (m.currentOffer case final FightOffer o when o.opponent.leagueTag != 'IMAF' && m.delMundo(o.opponent.name) == null) {
+    if (m.currentOffer case final FightOffer o when m.currentLeague?.acronym != 'IMAF' && m.delMundo(o.opponent.name) == null) {
       mal('oferta contra alguien que no está en el mundo', '${o.opponent.name} ${o.opponent.leagueTag} ${m.currentLeague?.acronym}');
     }
     // Con fecha en otro deporte, el rival sigue ahí, compite en lo mismo y en tu peso.
@@ -247,7 +247,7 @@ class Vida {
         mal('combate firmado contra un deportista que ya no está', '${p.deporte} ${p.opponent.name}');
         continue;
       }
-      if (a.deporte.name != p.deporte) mal('el rival firmado compite en otro deporte', '${p.deporte} ${a.deporte.name} ${a.nombre}');
+      if (p.deporte.isNotEmpty && a.deporte.name != p.deporte) mal('el rival firmado compite en otro deporte', '${p.deporte} ${a.deporte.name} ${a.nombre}');
       final int tuyo = disciplina(a.deporte).categoriaPara(m.currentFighter.weightClass);
       if (a.cat != tuyo) mal('el rival firmado es de otro peso en otro deporte', '${p.deporte} ${a.nombre} ${a.cat} y tú $tuyo');
       if (a.id == m.idDe(m.currentFighter)) mal('combate firmado contra ti mismo', p.deporte);

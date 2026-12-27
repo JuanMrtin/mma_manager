@@ -185,12 +185,20 @@ extension DeportesDeLaPartida on Manager {
   /// siguen en activo y, cuando se van, los que mandan en cada momento.
   List<Boxeador> boxeadoresDeHoy({required bool kick}) {
     final List<Boxeador> deSalida = kick ? kKickboxers : kBoxeadores;
-    if (mundoDeDeportes.vacio || year < 2034) return deSalida;
+    if (mundoDeDeportes.vacio) return deSalida;
     final Deporte d = kick ? Deporte.kickboxing : Deporte.boxeo;
     final int cat = disciplina(d).categoriaPara(currentFighter.weightClass);
+    if (year < 2034) {
+      // Los nombres de salida, solo los de tu peso: a un ligero le llamaba un pesado.
+      final mios = [
+        for (final b in deSalida)
+          if ((mundoDeDeportes.gente[d]?.where((a) => a.nombre == b.nombre).firstOrNull?.cat ?? cat) == cat) b,
+      ];
+      if (mios.isNotEmpty) return mios;
+    }
     final o = orgsDe(d).firstWhere((o) => o.nivel == NivelDeOrg.mundial && o.criterio == Acceso.deportiva);
     final l = mundoDeDeportes.ranking(o.clave, cat).where((a) => a.id != idDe(currentFighter)).take(deSalida.length).toList();
-    return l.length < deSalida.length ? deSalida : [for (final a in l) _comoBoxeador(a)];
+    return l.isEmpty ? deSalida : [for (final a in l) _comoBoxeador(a)];
   }
 
   Boxeador _comoBoxeador(Atleta a) =>
@@ -905,7 +913,27 @@ extension DeportesDeLaPartida on Manager {
     return (promotora: promo, representante: rep, neto: bruto - promo - rep);
   }
 
+  /// Al cambiar de categoría, lo que te habían puesto sobre la mesa era contra
+  /// gente de la de antes: ponen a alguien de la tuya, y el cinturón no viaja.
+  void rivalesDeTuPeso() {
+    for (final s in losDeportes.abiertas) {
+      final p = s.propuesta;
+      final o = orgDeDeporte(s.org);
+      if (p == null || o == null || p.rivalId <= 0) continue;
+      final int cat = disciplina(o.deporte).categoriaPara(currentFighter.weightClass);
+      final Atleta? antes = mundoDeDeportes.porId(p.rivalId);
+      if (antes == null || antes.cat == cat) continue;
+      final l = [for (final a in mundoDeDeportes.ranking(o.clave, cat)) if (a.id != idDe(currentFighter)) a];
+      final Atleta? a = l.isEmpty ? null : l.last;
+      p
+        ..rivalId = a?.id ?? 0
+        ..rival = a?.nombre ?? ''
+        ..titulo = false;
+    }
+  }
+
   String firmarPropuesta(Solicitud s, {bool aunqueSea = false}) {
+    rivalesDeTuPeso();
     final String? no = trabaParaFirmar(s);
     if (no != null) return no;
     final o = orgDeDeporte(s.org)!;
