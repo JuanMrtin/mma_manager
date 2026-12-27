@@ -23143,6 +23143,9 @@ Manager({
         return [lesion, 'Haces la maleta antes de tiempo.', ..._cuentasDelSparring(s)].join('\n');
       }
       final List<String> claves = (el == null ? [...kSubSkillsByCategory['striking']!] : loQueEnsena(el))..shuffle(rng);
+      // Viviendo de otro deporte, de un compañero solo se saca lo que allí vale.
+      claves.retainWhere(seEntrena);
+      if (claves.isEmpty) claves.addAll([for (final l in kSubSkillsByCategory.values) ...l.where(seEntrena)]..shuffle(rng));
       final List<String> hoy = [];
       for (final String k in claves.take(3)) {
         final int v = yo.subSkills[k] ?? 60;
@@ -23173,7 +23176,7 @@ Manager({
                       ]
                     : teSupera
                         ? const [
-                            'Te ha llevado contra la reja toda la mañana.',
+                            viveDeOtroDeporte ? 'Te ha tenido a la defensiva toda la mañana.' : 'Te ha llevado contra la reja toda la mañana.',
                             'Te ha cazado dos veces con la misma mano.',
                           ]
                         : const [

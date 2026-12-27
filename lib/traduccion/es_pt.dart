@@ -18563,6 +18563,7 @@ const Map<String, String> kEsPt = {
   'Te ha dejado la carpeta.': 'Deixou-te a pasta.',
   'Te ha escrito esta mañana: «No sabía que pensabas eso».': 'Escreveu-te esta manhã: «Não sabia que pensavas isso».',
   'Te ha llevado contra la reja toda la mañana.': 'Você passou a manhã toda preso contra a grade.',
+  'Te ha tenido a la defensiva toda la mañana.': 'Te deixou na defensiva a manhã toda.',
   'Te habla de un pie que se mueve antes de cada golpe. Lo buscas en el vídeo. Ahí está.': 'Fala de um pé que se mexe antes de cada golpe. Você procura no vídeo. Está ali.',
   'Te hablan de calendario y de sede. Pasarán meses sin llamarte.': 'Te falam de calendário e de sede. Vão passar meses sem te ligar.',
   'Te habrías enterado antes si me hubieras preguntado alguna vez.': 'Você teria sabido antes se alguma vez tivesse perguntado.',

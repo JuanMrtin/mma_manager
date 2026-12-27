@@ -1715,3 +1715,7 @@ PT: {0} vai para {1}: a luta que tinha assinada com {2} caiu.
 ES: Gimnasio en casa
 EN: Home gym
 PT: Academia em casa
+
+ES: Te ha tenido a la defensiva toda la mañana.
+EN: They had you on the back foot all morning.
+PT: Te deixou na defensiva a manhã toda.

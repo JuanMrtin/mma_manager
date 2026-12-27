@@ -18563,6 +18563,7 @@ const Map<String, String> kEsEn = {
   'Te ha dejado la carpeta.': 'He left you the folder.',
   'Te ha escrito esta mañana: «No sabía que pensabas eso».': 'He wrote to you this morning: "I didn\'t know you thought that."',
   'Te ha llevado contra la reja toda la mañana.': 'You spent the whole morning pinned against the fence.',
+  'Te ha tenido a la defensiva toda la mañana.': 'They had you on the back foot all morning.',
   'Te habla de un pie que se mueve antes de cada golpe. Lo buscas en el vídeo. Ahí está.': 'It\'s about a foot that moves before every punch. You look for it on video. There it is.',
   'Te hablan de calendario y de sede. Pasarán meses sin llamarte.': 'They talk about schedules and venues. Months will go by without a call.',
   'Te habrías enterado antes si me hubieras preguntado alguna vez.': 'You\'d have known sooner if you\'d ever asked.',
