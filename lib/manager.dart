@@ -562,6 +562,10 @@ class Manager {
   Set<String> get rivalesFirmados => {
         if (scheduledFight != null) scheduledFight!.opponent.name,
         if (segundaFecha != null) segundaFecha!.opponent.name,
+        // Con tu torneo a medias, nadie del cuadro se va ni se corona aparte.
+        if (granPrix case final g? when !g.terminado && g.vivos.contains(currentFighter.name))
+          for (final n in g.vivos)
+            if (n != currentFighter.name) n,
       };
   // El enfriamiento vive en el setter, no en cada sitio que crea un evento.
   // Antes solo lo aplicaba el generador aleatorio, asi que una oferta de
@@ -1178,6 +1182,14 @@ Manager({
     _leagueRosters.clear();
     _elMismoQueTuFicha();
     repartirIds();
+    // La base de antes traía edades imposibles (un año, catorce), y las
+    // partidas empezadas las siguen teniendo.
+    for (final f in fighters) {
+      if (f.age < 18 && f.name != currentFighter.name) {
+        f.age = 22;
+        _mundoForzado = true;
+      }
+    }
     final bool mundoNuevo = objetivosMundo.isEmpty;
     if (mundoNuevo) {
       objetivosMundo = objetivosDeDivision(fighters);
@@ -4842,10 +4854,15 @@ Manager({
   /// Si una oferta caería dentro de la suspensión, la promotora la pone para
   /// cuando acaba. Pasa con los callouts y las revanchas pedidas al poco.
   void _fechaTrasLaSuspension(FightOffer o) {
-    if (!suspendido) return;
+    // Ni con la suspensión sin acabar ni sin haberte curado.
+    final int parado = max(suspensionMedica, injuredWeeks);
+    if (parado <= 0) return;
     final int faltan = avancesHasta(o.targetWeek, o.targetMonth, o.targetYear);
-    final int minimo = suspensionMedica + 4;
+    final int minimo = parado + 4;
     if (faltan >= minimo) return;
+    if (!entrenando) {
+      _addSocialNews('La pelea de ${currentFighter.name} contra ${o.opponent.name} se pone más tarde, para que dé tiempo a recuperarse.');
+    }
     final f = _fechaDentroDe(minimo);
     o
       ..targetWeek = f.$1
@@ -14544,6 +14561,8 @@ Manager({
     ];
     final Fighter? campeon = gente.where((x) => x.rank == 0 && !identical(x, f)).firstOrNull;
     if (campeon == null || campeon.name == currentFighter.name || rivalesFirmados.contains(campeon.name)) return false;
+    // Tu rival firmado tampoco sale a por un cinturón antes de vuestra noche.
+    if (rivalesFirmados.contains(f.name)) return false;
     final (g, _, _, _, _) = _disputarEnElMundo(f, campeon, liga, rng ?? _rng, titulo: true);
     _ponerDeAcuerdoElCinturon(liga, f.weightClass, gente);
     _leagueRosters.clear();
@@ -24081,6 +24100,8 @@ Manager({
 
   void tryGenerateKotsOffer() {
     if (parado != null) return;
+    // A un torneo clandestino no se entra lesionado ni con la baja médica.
+    if (injuredWeeks > 0 || suspendido) return;
     if (_kotsRound >= 0) return;           // Ya en torneo
     if (pendingEvent != null) return;      // Evento pendiente
     if (scheduledFight != null) return;    // Pelea ya firmada

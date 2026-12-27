@@ -286,7 +286,7 @@ class Vida {
         final bool loDijoLaFusion = _firmadaPorTitulo && m.socialNewsFeed.any((n) => n.contains('ya no es por ningún cinturón'));
         if (m.esPeleaPorTitulo(x) != _firmadaPorTitulo && !loDijoLaFusion) {
           que = 'lo que firmaste cambia: ${_firmadaPorTitulo ? 'era por el título y ya no' : 'no era por el título y ahora sí'}';
-        } else if (!sf.isKotsFight && !sf.nacional && !sf.reality && !sf.superpelea) {
+        } else if (!sf.isKotsFight && !sf.nacional && !sf.reality && !sf.superpelea && m.currentLeague?.acronym != 'DWC') {
           if (y == null && x.leagueTag.isNotEmpty) {
             que = 'el rival firmado ya no está en el mundo';
           } else if (y != null && y.weightClass != (sf.peso ?? f.weightClass)) {

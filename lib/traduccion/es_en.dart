@@ -9919,6 +9919,7 @@ const Map<String, String> kEsEn = {
   'La pelea contra {0} se retrasa un mes. La promotora ya había vendido las entradas.': 'The fight against {0} is pushed back a month. The promotion had already sold the tickets.',
   'La pelea de antes ha durado un minuto. Un tipo con auriculares te hace señas desde la puerta.': 'The fight before yours lasted one minute. A guy with headphones waves at you from the door.',
   'La pelea de {0} contra {1} se mantiene, pero ya no es por ningún cinturón.': '{0} vs {1} stays on, but no belt is at stake anymore.',
+  'La pelea de {0} contra {1} se pone más tarde, para que dé tiempo a recuperarse.': '{0}\'s fight against {1} is pushed back to give time to recover.',
   'La pelea entera': 'The whole fight',
   'La pelea entera animada en 2D, de principio a fin.': 'The whole fight animated in 2D, from start to finish.',
   'La pelea es a peso pactado: {0}': 'The fight is at a catchweight: {0}',

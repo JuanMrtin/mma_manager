@@ -86,7 +86,7 @@ class EstadoDelMiembro {
         's': subida,
         'm': meses,
         if (porcentaje > 0) 'p': porcentaje,
-        if (acuerdos.isNotEmpty) 'a': [for (final g in acuerdos) g.name],
+        if (acuerdos.isNotEmpty) 'a': [for (final g in Gesto.values) if (acuerdos.contains(g)) g.name],
         if (quejas.isNotEmpty) 'q': {for (final e in quejas.entries) e.key.name: e.value},
         if (sueldos.isNotEmpty) 'h': [for (final (a, b) in sueldos) [a, b]],
         if (promesas.isNotEmpty) 'pr': [for (final x in promesas) x.toRow()],
