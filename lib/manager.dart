@@ -22012,9 +22012,10 @@ Manager({
 
     scheduledFight = null;
     weeksSinceLastFight = 0;
-    advanceWeek();
-    // Lo que escondías y el idioma de allí (lib/realismo.dart).
+    // Lo que escondías (lib/realismo.dart), antes de que pase delante la otra fecha.
     _trasPelearTocado(nuevoAzar());
+    advanceWeek();
+    // El idioma de allí.
     if (!sinResultado) _idiomaTrasLaPelea(peleaDeHoy, seguidoresAntes);
     _publicarCaida();
     if (!sinResultado) _actualizarP4P();
