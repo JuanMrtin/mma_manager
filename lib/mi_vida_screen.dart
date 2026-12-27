@@ -489,9 +489,9 @@ Future<void> ensenarDecision(BuildContext context, Manager m) async {
                   etiqueta: etiqueta,
                   icono: Icons.campaign,
                   children: [
-                    Tx(titulo, style: AppTheme.display(size: 20)),
+                    Tx(titulo, style: AppTheme.display(size: 21).copyWith(height: 1.15)),
                     const SizedBox(height: 8),
-                    Tx(texto, style: AppTheme.body(size: 14, color: AppColors.silver)),
+                    Tx(texto, style: AppTheme.body(size: 15, color: AppColors.text, height: 1.5)),
                     if (opciones.length > 1 && m.consejoDeHoy.isNotEmpty) ...[
                       const SizedBox(height: 10),
                       LineaDeConsejo(m.consejoDeHoy),
@@ -502,8 +502,8 @@ Future<void> ensenarDecision(BuildContext context, Manager m) async {
                       CtaButton(label: opciones.first, onPressed: () => Navigator.of(ctx).pop(0))
                     else
                       for (final (i, o) in opciones.indexed) ...[
-                        if (i > 0) const SizedBox(height: 8),
-                        GhostButton(label: o, onPressed: () => Navigator.of(ctx).pop(i)),
+                        if (i > 0) const SizedBox(height: 10),
+                        BotonDeOpcion(texto: o, indice: i, color: AppColors.gold, onPressed: () => Navigator.of(ctx).pop(i)),
                       ],
                   ],
                 ),

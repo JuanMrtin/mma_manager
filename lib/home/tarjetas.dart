@@ -21,30 +21,38 @@ extension _Tarjetas on _HomeScreenState {
     String consejo = '',
     Color acento = AppColors.gold,
   }) {
+    // Una sola respuesta corta ("Entendido") es un botón normal; con varias, o
+    // si es una frase, cada una en su caja y entera.
+    final bool unaCorta = opcionB == null && opcionA.length <= 24;
     return PanelCard(
       etiqueta: etiqueta,
       icono: icono,
       acento: acento,
       children: [
-        Tx(NameOverrides.textoVisible(titulo).toUpperCase(), style: AppTheme.display(size: 18)),
-        const SizedBox(height: 6),
-        Tx(NameOverrides.textoVisible(descripcion), style: AppTheme.body(size: 13, height: 1.45)),
+        Tx(NameOverrides.textoVisible(titulo).toUpperCase(), style: AppTheme.display(size: 21).copyWith(height: 1.15)),
+        const SizedBox(height: 8),
+        Tx(NameOverrides.textoVisible(descripcion), style: AppTheme.body(size: 15, color: AppColors.text, height: 1.5)),
         if (consejo.isNotEmpty) ...[
           const SizedBox(height: 10),
           LineaDeConsejo(consejo),
         ],
-        const SizedBox(height: 14),
-        if (iguales)
-          GhostButton(label: opcionA, onPressed: onA)
+        const SizedBox(height: 16),
+        if (unaCorta)
+          CtaButton(label: opcionA, height: 46, color: acento, onColor: AppColors.bg, onPressed: onA)
         else
-          CtaButton(label: opcionA, height: 46, color: acento, onColor: AppColors.bg, onPressed: onA),
+          BotonDeOpcion(
+              texto: opcionA,
+              indice: opcionB == null ? -1 : 0,
+              color: acento,
+              destacado: !iguales,
+              onPressed: onA),
         if (opcionB != null) ...[
-          const SizedBox(height: 8),
-          GhostButton(label: opcionB, onPressed: onB),
+          const SizedBox(height: 10),
+          BotonDeOpcion(texto: opcionB, indice: 1, color: acento, onPressed: onB),
         ],
         if (opcionC != null) ...[
-          const SizedBox(height: 8),
-          GhostButton(label: opcionC, onPressed: onC),
+          const SizedBox(height: 10),
+          BotonDeOpcion(texto: opcionC, indice: 2, color: acento, onPressed: onC),
         ],
       ],
     );

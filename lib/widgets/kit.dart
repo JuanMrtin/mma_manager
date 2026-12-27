@@ -933,6 +933,89 @@ class CtaButton extends StatelessWidget {
   }
 }
 
+/// Una opción de una decisión: la frase entera, a varias líneas y sin encoger
+/// la letra, con su letra delante. Antes eran botones de una línea en
+/// mayúsculas y las frases largas se quedaban diminutas.
+class BotonDeOpcion extends StatelessWidget {
+  final String texto;
+
+  /// 0, 1, 2 → A, B, C. -1, sin letra.
+  final int indice;
+  final VoidCallback? onPressed;
+  final Color? color;
+
+  /// La que se ofrece primero cuando no dan lo mismo: rellena.
+  final bool destacado;
+
+  const BotonDeOpcion({
+    super.key,
+    required this.texto,
+    required this.onPressed,
+    this.indice = -1,
+    this.color,
+    this.destacado = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final Color acento = color ?? AppTheme.skin.ink;
+    final Color fondo = destacado ? acento : AppColors.cardHigh;
+    final Color tinta = destacado ? AppColors.bg : AppColors.text;
+    OutlinedBorder forma(bool abajo) => CorteBorder(
+        cut: AppCut.button,
+        side: BorderSide(color: acento.withValues(alpha: abajo ? 1 : 0.65), width: abajo ? 2 : 1.5));
+    return AlApoyar(
+      activo: onPressed != null,
+      builder: (context, abajo, _) => Material(
+        type: MaterialType.transparency,
+        child: Ink(
+          decoration: ShapeDecoration(
+              color: abajo ? Color.alphaBlend(acento.withValues(alpha: destacado ? 0.8 : 0.22), AppColors.cardHigh) : fondo,
+              shape: forma(abajo)),
+          child: InkWell(
+            customBorder: forma(false),
+            splashFactory: NoSplash.splashFactory,
+            highlightColor: Colors.transparent,
+            onTap: onPressed == null
+                ? null
+                : () {
+                    sfx(Sfx.tap);
+                    onPressed!();
+                  },
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 60),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
+                child: Row(children: [
+                  if (indice >= 0) ...[
+                    Container(
+                      width: 32,
+                      height: 32,
+                      alignment: Alignment.center,
+                      decoration: ShapeDecoration(
+                          color: destacado ? AppColors.bg : acento, shape: const OctagonBorder(cut: 9)),
+                      child: Text(String.fromCharCode(65 + indice),
+                          textScaler: TextScaler.noScaling,
+                          style: AppTheme.display(size: 17, color: destacado ? acento : AppColors.bg)),
+                    ),
+                    const SizedBox(width: 12),
+                  ],
+                  Expanded(
+                    child: Tx(texto,
+                        style: AppTheme.body(size: 15.5, color: tinta, weight: FontWeight.w600, height: 1.3)),
+                  ),
+                  const SizedBox(width: 6),
+                  Icon(Icons.chevron_right, size: 22, color: destacado ? AppColors.bg : acento),
+                ]),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Botón secundario: superficie neutra y filo discreto.
 class GhostButton extends StatelessWidget {
   final String label;

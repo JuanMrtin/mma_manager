@@ -82,10 +82,11 @@ class _VestuarioScreenState extends State<VestuarioScreen> {
           for (final (int i, String o) in e.opciones.indexed)
             Padding(
               padding: EdgeInsets.only(top: i == 0 ? 0 : 8),
-              child: GhostButton(
+              child: BotonDeOpcion(
                 key: Key('vestuario_$i'),
-                label: o,
-                height: 44,
+                texto: o,
+                indice: i,
+                color: AppColors.gold,
                 onPressed: () {
                   sfx(Sfx.select);
                   setState(() => m.hacerEnElVestuario(i));
