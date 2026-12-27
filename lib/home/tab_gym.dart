@@ -540,7 +540,10 @@ extension _TabGym on _HomeScreenState {
   void _queEsCadaHabilidad() => explicar(context, 'Qué es cada habilidad', [
         'Marca las que quieras y avanza días: van subiendo solas.',
         'El precio de la derecha es para subirla ya, pagando.',
-        for (final e in kQueHaceCadaHabilidad.entries) '${traducir(kSubSkillNames[e.key]!)}: ${traducir(e.value)}',
+        // Solo las que salen en la pantalla: a un boxeador no se le habla de llaves.
+        for (final cat in _categoriasDeHabilidad())
+          for (final k in cat.value)
+            if (kQueHaceCadaHabilidad[k] case final String que) '${traducir(kSubSkillNames[k]!)}: ${traducir(que)}',
       ]);
 
   /// El precio sube la habilidad al momento. La primera vez se dice, para que

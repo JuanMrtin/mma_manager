@@ -180,6 +180,9 @@ extension _AppPatrimonio on _HomeScreenState {
     );
   }
 
+  /// Quien no compite en la jaula no monta una en casa: monta su gimnasio.
+  String _nombreDelExtra(ExtraDeCasa e) => e == ExtraDeCasa.jaula && _miDeporte != null ? 'Gimnasio en casa' : kExtras[e]!.nombre;
+
   Widget _seccionExtras() {
     final m = widget.manager;
     final p = m.patrimonio;
@@ -189,13 +192,13 @@ extension _AppPatrimonio on _HomeScreenState {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         for (final e in ExtraDeCasa.values)
           if (p.extras.contains(e))
-            _filaCompra(kExtras[e]!.nombre, kExtras[e]!.efecto, 'Lo tienes', null, color: AppColors.success)
+            _filaCompra(_nombreDelExtra(e), kExtras[e]!.efecto, 'Lo tienes', null, color: AppColors.success)
           else if (p.casa < kExtras[e]!.casaMinima)
-            _filaCompra(kExtras[e]!.nombre, 'Hace falta ${kCasas[kExtras[e]!.casaMinima].nombre.toLowerCase()}.',
+            _filaCompra(_nombreDelExtra(e), 'Hace falta ${kCasas[kExtras[e]!.casaMinima].nombre.toLowerCase()}.',
                 fmtDinero(kExtras[e]!.precio), null)
           else
             _filaCompra(
-              kExtras[e]!.nombre,
+              _nombreDelExtra(e),
               kExtras[e]!.efecto,
               fmtDinero(kExtras[e]!.precio),
               m.money >= kExtras[e]!.precio ? () => _comprarYAvisar(() => m.ponerExtra(e)) : null,

@@ -1151,6 +1151,20 @@ extension _TabInicio on _HomeScreenState {
         _ => 'La defensa',
       };
 
+  /// Viviendo de otro deporte, solo los sitios donde se enseña algo del tuyo: a
+  /// un boxeador no se le manda a dar patadas a Tailandia.
+  bool _destinoConSentido(DestinoDeCampamento d) {
+    if (_miDeporte == null) return true;
+    final m = widget.manager;
+    bool algo(String categoria) => kSubSkillsByCategory[categoria]!.any(m.seEntrena);
+    return switch (d) {
+      DestinoDeCampamento.tailandia => m.seEntrena(kPatadas),
+      DestinoDeCampamento.daguestan => algo('grappling'),
+      DestinoDeCampamento.brasil => algo('submissions'),
+      DestinoDeCampamento.altura => true,
+    };
+  }
+
   Future<void> _elegirCampamentoFuera() async {
     final m = widget.manager;
     final DestinoDeCampamento? elegido = await showModalBottomSheet<DestinoDeCampamento>(
@@ -1170,6 +1184,7 @@ extension _TabInicio on _HomeScreenState {
             ),
             const SizedBox(height: 12),
             for (final d in DestinoDeCampamento.values)
+              if (_destinoConSentido(d))
               OctaCard(
                 margin: const EdgeInsets.only(bottom: 8),
                 padding: const EdgeInsets.fromLTRB(12, 11, 12, 11),

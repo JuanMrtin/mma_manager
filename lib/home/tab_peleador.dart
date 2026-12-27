@@ -876,7 +876,19 @@ extension _TabPeleador on _HomeScreenState {
     return metodoEnPalabras(r.method);
   }
 
+  /// Las que hacen algo donde compites: en el tapiz, ninguna; en un ring, las de
+  /// pie. Lo que ya tengas se sigue viendo.
+  List<Perk> _pasivasQueCuentan(Fighter f) {
+    final Deporte? d = _miDeporte;
+    if (d == null) return Perk.values;
+    const Set<Perk> depie = {Perk.corazonDeGuerrero, Perk.manosDePiedra, Perk.motorDiesel, Perk.reflexosDeVibora};
+    final bool ring = disciplina(d).ring != null;
+    return [for (final p in Perk.values) if (f.hasPerk(p) || (ring && depie.contains(p))) p];
+  }
+
   Widget _habilidadesPasivas(Fighter f) {
+    final List<Perk> pasivas = _pasivasQueCuentan(f);
+    if (pasivas.isEmpty) return const SizedBox.shrink();
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       AppTheme.sectionHeader(
         'Habilidades pasivas',
@@ -884,7 +896,7 @@ extension _TabPeleador on _HomeScreenState {
             ? TagChip('${f.perkPoints} PT', color: AppColors.gold, icono: Icons.star)
             : null,
       ),
-      for (final perk in Perk.values) _filaPerk(f, perk),
+      for (final perk in pasivas) _filaPerk(f, perk),
     ]);
   }
 

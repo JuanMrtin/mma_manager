@@ -116,7 +116,7 @@ extension _Desarrollo on _HomeScreenState {
                 TagChip('Techo $_techoConocido', color: AppColors.gold, icono: Icons.flag)
               else
                 const TagChip('Techo por ver', color: AppColors.muted, icono: Icons.help_outline),
-              if (f.perkPoints > 0) TagChip('${f.perkPoints} PT', color: AppColors.gold, icono: Icons.star),
+              if (f.perkPoints > 0 && _pasivasQueCuentan(f).isNotEmpty) TagChip('${f.perkPoints} PT', color: AppColors.gold, icono: Icons.star),
             ]),
           ]),
         ),
@@ -152,6 +152,21 @@ extension _Desarrollo on _HomeScreenState {
 
   // ── ATRIBUTOS ──────────────────────────────────────────────────────────
 
+  /// Viviendo de otro deporte, lo que allí no existe no sale: ni sumisiones para
+  /// un boxeador ni poder de KO para quien compite sin golpes.
+  bool _cuentaElAtributo(String clave) {
+    if (_miDeporte == null) return true;
+    final m = widget.manager;
+    bool algo(String categoria) => kSubSkillsByCategory[categoria]!.any(m.seEntrena);
+    return switch (clave) {
+      'striking' || 'power' || 'chin' => algo('striking'),
+      'grappling' => algo('grappling'),
+      'submissions' => algo('submissions'),
+      'takedownDefense' => m.seEntrena(kSprawl),
+      _ => true,
+    };
+  }
+
   List<Widget> _paginaAtributos() {
     final m = widget.manager;
     final Fighter f = m.currentFighter;
@@ -164,7 +179,8 @@ extension _Desarrollo on _HomeScreenState {
         padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           for (final (clave, nombre) in kAtributosDeLaFicha)
-            FilaDeAtributo(nombre, valores[clave]!, techo: techos[clave] ?? 100, cambio: mes?[clave]),
+            if (_cuentaElAtributo(clave))
+              FilaDeAtributo(nombre, valores[clave]!, techo: techos[clave] ?? 100, cambio: mes?[clave]),
           const SizedBox(height: 6),
           Tx(
               mes == null
@@ -388,13 +404,13 @@ extension _Desarrollo on _HomeScreenState {
                 Tx('CENTRO DE DESARROLLO', style: AppTheme.display(size: 15)),
                 const SizedBox(height: 2),
                 Tx('Atributos, evolución y potencial', style: AppTheme.body(size: 12, color: AppColors.muted)),
-                if ((mes != null && mes != 0) || f.perkPoints > 0 || reloj) ...[
+                if ((mes != null && mes != 0) || (f.perkPoints > 0 && _pasivasQueCuentan(f).isNotEmpty) || reloj) ...[
                   const SizedBox(height: 6),
                   Wrap(spacing: 6, runSpacing: 4, children: [
                     if (mes != null && mes != 0)
                       TagChip(mes > 0 ? '+$mes este mes' : '$mes este mes',
                           color: mes > 0 ? AppColors.success : AppColors.danger),
-                    if (f.perkPoints > 0) TagChip('${f.perkPoints} PT', color: AppColors.gold, icono: Icons.star),
+                    if (f.perkPoints > 0 && _pasivasQueCuentan(f).isNotEmpty) TagChip('${f.perkPoints} PT', color: AppColors.gold, icono: Icons.star),
                     if (reloj) const TagChip('Retirada', color: AppColors.danger, icono: Icons.timer),
                   ]),
                 ],

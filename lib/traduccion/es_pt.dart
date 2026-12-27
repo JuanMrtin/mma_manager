@@ -7877,6 +7877,7 @@ const Map<String, String> kEsPt = {
   'Gimnasio Local': 'Academia Local',
   'Gimnasio Local (Tu Barrio)': 'Academia Local (Seu Bairro)',
   'Gimnasio Local Toro Loco': 'Gimnasio Local Toro Loco',
+  'Gimnasio en casa': 'Academia em casa',
   'Gimnasio {0}': 'Academia {0}',
   'Gimnasios': 'Academias',
   'Gimnasios Titán': 'Gimnasios Titán',

@@ -7877,6 +7877,7 @@ const Map<String, String> kEsEn = {
   'Gimnasio Local': 'Local Gym',
   'Gimnasio Local (Tu Barrio)': 'Local Gym (Your Neighbourhood)',
   'Gimnasio Local Toro Loco': 'Gimnasio Local Toro Loco',
+  'Gimnasio en casa': 'Home gym',
   'Gimnasio {0}': '{0} Gym',
   'Gimnasios': 'Gyms',
   'Gimnasios Titán': 'Gimnasios Titán',
