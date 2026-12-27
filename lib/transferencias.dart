@@ -88,6 +88,32 @@ const Map<Deporte, String> kCostumbre = {
   Deporte.combateDeSuelo: 'De pie no pasa nada en tu deporte. En los demás, sí.',
 };
 
+/// La misma costumbre, contada para cuando se va a otro deporte y no a la
+/// jaula: sin dar por hecho que allí haya golpes, piernas o kimono.
+const Map<Deporte, String> kCostumbreFuera = {
+  Deporte.boxeo: 'Te agachas mucho y dejas la pierna delante, plantada.',
+  Deporte.boxeoAmateur: 'Entras y sales a puntos, sin pensar más que en las manos.',
+  Deporte.sinGuantes: 'Guardas las manos para no rompértelas.',
+  Deporte.kickboxing: 'Dejas el peso atrás, como para patear.',
+  Deporte.muayThai: 'Vas muy erguido y muy de frente.',
+  Deporte.sanda: 'Tiras y esperas a que os levanten.',
+  Deporte.jiujitsu: 'Te sientas a esperar.',
+  Deporte.sinGi: 'Das la espalda para ir a las piernas.',
+  Deporte.libre: 'Metes la cabeza por fuera y dejas el cuello.',
+  Deporte.greco: 'De cintura para abajo no miras: para ti las piernas no existían.',
+  Deporte.judo: 'Giras la espalda sin darte cuenta, como para proyectar.',
+  Deporte.sambo: 'Vas de la proyección a la pierna sin pensarlo.',
+  Deporte.combatSambo: 'Arriesgas como si aún llevaras casco y chaqueta.',
+  Deporte.karate: 'Tocas y te vas, con las manos bajas.',
+  Deporte.taekwondo: 'Dejas las manos en la cintura.',
+  Deporte.muayAmateur: 'Cambias golpes como si aún llevaras peto y casco.',
+  Deporte.fullContact: 'No esperas nada por debajo de la cintura.',
+  Deporte.lethwei: 'Entras con la cabeza por delante.',
+  Deporte.universitaria: 'Te pones bocabajo para escaparte.',
+  Deporte.soloSumision: 'Regalas la posición para buscar la llave.',
+  Deporte.combateDeSuelo: 'De pie te quedas sin saber qué hacer.',
+};
+
 /// Con lo que se llega el primer día a [b], sabiendo [hecho] en [a].
 double llegadaA(Deporte a, Deporte b, double hecho) => hecho * pasaDe(a, b) * 0.62;
 

@@ -1511,6 +1511,10 @@ Manager({
   }
 
   List<Fighter> _buildLeagueRoster(League league, String weightClass) {
+    // La Contender no tiene plantilla: cada noche llama a quien se la gana.
+    // Rellenarla creaba gente suya que, al reabrir la partida, cambiaba de liga.
+    if (league.acronym == 'DWC') return [];
+
     // ── UFA (UFC) ────────────────────────────────────────────────────────────
     if (league.acronym == "UFA") {
       final list = _globalFighters
@@ -2040,7 +2044,7 @@ Manager({
     // A quien fue alguien y viene ganando no se le manda a la de entrada.
     final bool ganando = currentFighter.wins - currentFighter.losses >= 5;
     bool vale(League l) => !fueAlguien
-        ? prestigioDeFabrica(l) < 20
+        ? prestigioDeFabrica(l) < 20 && !(ganando && l.acronym == 'AFL')
         : prestigioDeFabrica(l) >= 20 && (ganando ? !esLigaDeEntrada(l) && prestigioDeFabrica(l) <= 75 : esLigaDeEntrada(l));
     bool espera(League l) => (_leagueCooldowns[l.acronym] ?? 0) > currentAbsWeek;
     final List<League> suyas = [for (final l in abiertas) if (vale(l) && !espera(l)) l];
@@ -18047,6 +18051,12 @@ Manager({
       return;
     }
 
+    // La de debut no vuelve a llamar a quien ya tiene carrera y viene ganando.
+    if (netWins >= 4 && currentFighter.wins + currentFighter.losses >= 8 && laQueTeEspera?.acronym != 'AFL') {
+      candidates.removeWhere((l) => l.acronym == 'AFL');
+      if (candidates.isEmpty) return;
+    }
+
     final Map<String, double> ganas = {for (final l in candidates) l.acronym: l.prestige + loQueTeQuiere(l)};
     candidates.sort((a, b) => ganas[b.acronym]!.compareTo(ganas[a.acronym]!));
     // Le diste tu palabra: es la primera en sentarse.
@@ -18195,7 +18205,9 @@ Manager({
     // hablada es justo contra uno de ellos.
     final List<Fighter> todos = [...leagueRoster];
 
-    if (leagueRoster.isEmpty) {
+    if (currentLeague!.acronym == 'DWC') {
+      opponent = rivalDeLaContender(currentLeague!, rng);
+    } else if (leagueRoster.isEmpty) {
       opponent = _generateLeagueLevelFighter(player, currentLeague!, rng);
     } else {
       opponent = _selectContextualOpponent(player, leagueRoster, rng);

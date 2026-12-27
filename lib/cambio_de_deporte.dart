@@ -338,7 +338,7 @@ extension CambioDeDeporte on Manager {
       return 'Desde hoy lo tuyo es ${disciplina(d).nombre.toLowerCase()}. ${comoSeViveDe(d)}\nMisma academia, mismo maestro: casi todo lo que sabías te sirve. En lo de antes puedes seguir compitiendo.';
     }
     return 'Desde hoy vives de ${disciplina(d).nombre.toLowerCase()}. ${comoSeViveDe(d)}\n'
-        '${base == null ? 'Empiezas de cero, con gente que lleva en esto desde los seis años.' : 'De ${disciplina(base).nombre.toLowerCase()} te traes algo, y también esto: ${_enMinuscula(kCostumbre[base]!)}'}';
+        '${base == null ? 'Empiezas de cero, con gente que lleva en esto desde los seis años.' : 'De ${disciplina(base).nombre.toLowerCase()} te traes algo, y también esto: ${_enMinuscula(kCostumbreFuera[base]!)}'}';
   }
 
   String _enMinuscula(String t) => t[0].toLowerCase() + t.substring(1);

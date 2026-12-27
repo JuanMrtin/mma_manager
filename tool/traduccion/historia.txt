@@ -18208,3 +18208,83 @@ PT: Vence {0}: {1}
 ES: El próximo es dentro de dos años. Vuelve a escribir cuando se acerque.
 EN: The next one is two years away. Write again when it gets closer.
 PT: O próximo é daqui a dois anos. Volta a escrever quando estiver mais perto.
+
+ES: Te agachas mucho y dejas la pierna delante, plantada.
+EN: You duck very low and leave your lead leg out there, planted.
+PT: Você se abaixa demais e deixa a perna da frente plantada.
+
+ES: Entras y sales a puntos, sin pensar más que en las manos.
+EN: You step in and out for points, thinking only about hands.
+PT: Você entra e sai somando pontos, pensando só nas mãos.
+
+ES: Guardas las manos para no rompértelas.
+EN: You hold your hands back so you don’t break them.
+PT: Você poupa as mãos para não quebrá-las.
+
+ES: Dejas el peso atrás, como para patear.
+EN: You keep your weight back, as if to kick.
+PT: Você deixa o peso atrás, como quem vai chutar.
+
+ES: Vas muy erguido y muy de frente.
+EN: You stand very tall and very square.
+PT: Você fica muito ereto e muito de frente.
+
+ES: Tiras y esperas a que os levanten.
+EN: You throw and wait for someone to stand you up.
+PT: Você derruba e espera alguém mandar levantar.
+
+ES: Te sientas a esperar.
+EN: You sit down and wait.
+PT: Você senta e espera.
+
+ES: Das la espalda para ir a las piernas.
+EN: You turn your back to go for the legs.
+PT: Você dá as costas para buscar as pernas.
+
+ES: De cintura para abajo no miras: para ti las piernas no existían.
+EN: You never look below the waist: for you, legs didn’t exist.
+PT: Da cintura para baixo você não olha: para você as pernas não existiam.
+
+ES: Giras la espalda sin darte cuenta, como para proyectar.
+EN: You turn your back without noticing, as if to throw.
+PT: Você vira as costas sem perceber, como quem vai projetar.
+
+ES: Vas de la proyección a la pierna sin pensarlo.
+EN: You go from the throw to the leg without thinking.
+PT: Você vai da queda para a perna sem pensar.
+
+ES: Arriesgas como si aún llevaras casco y chaqueta.
+EN: You take risks as if you still wore a helmet and jacket.
+PT: Você se arrisca como se ainda usasse capacete e kimono.
+
+ES: Tocas y te vas, con las manos bajas.
+EN: You touch and leave, hands low.
+PT: Você toca e sai, com as mãos baixas.
+
+ES: Dejas las manos en la cintura.
+EN: You leave your hands at your waist.
+PT: Você deixa as mãos na cintura.
+
+ES: Cambias golpes como si aún llevaras peto y casco.
+EN: You trade shots as if you still wore a chest guard and headgear.
+PT: Você troca golpes como se ainda usasse colete e capacete.
+
+ES: No esperas nada por debajo de la cintura.
+EN: You expect nothing below the waist.
+PT: Você não espera nada abaixo da cintura.
+
+ES: Entras con la cabeza por delante.
+EN: You walk in head first.
+PT: Você entra com a cabeça na frente.
+
+ES: Te pones bocabajo para escaparte.
+EN: You go belly down to escape.
+PT: Você fica de bruços para escapar.
+
+ES: Regalas la posición para buscar la llave.
+EN: You give up position to hunt the submission.
+PT: Você entrega a posição para buscar a finalização.
+
+ES: De pie te quedas sin saber qué hacer.
+EN: On your feet you don’t know what to do.
+PT: Em pé você não sabe o que fazer.

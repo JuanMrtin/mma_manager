@@ -104,7 +104,7 @@ class CartaWidget extends StatelessWidget {
                 child: ColoredBox(
                   color: const Color(0xE6180D12),
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 5 * k, vertical: 3 * k),
+                    padding: EdgeInsets.symmetric(horizontal: 5 * k, vertical: 2 * k),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       FittedBox(
                         fit: BoxFit.scaleDown,
