@@ -78,6 +78,7 @@ class Vida {
   Object? _firmaVista;
   bool _firmadaPorTitulo = false;
   String _rivalVisto = '', _alFirmar = '';
+  ScheduledFight? _nueva;
   bool _quejado = false;
   final Map<String, int> hechos = {};
 
@@ -270,11 +271,6 @@ class Vida {
         final bool sustituto = identical(sf, _firmaVista);
         _firmaVista = sf;
         _rivalVisto = x.name;
-        if (!sustituto) {
-          final int faltan = m.weeksUntilFight();
-          if (m.suspensionMedica > faltan + 1) mal('firmas una pelea antes de acabar la suspensión médica', 'suspensión ${m.suspensionMedica}, faltan $faltan');
-          if (m.injuredWeeks > faltan + 2) mal('firmas una pelea antes de curarte', 'lesión ${m.injuredWeeks}, faltan $faltan');
-        }
         if (x.age < 18) mal('rival menor de edad', '${x.name} ${x.age}');
         _firmadaPorTitulo = m.esPeleaPorTitulo(x);
         _alFirmar = '${sustituto ? 'sustituto ' : ''}${_firmadaPorTitulo ? 'por el título ' : ''}${sf.granPrix ? 'torneo ' : ''}${foto()} · ${diario.length > 3 ? diario.sublist(diario.length - 3).join(', ') : diario.join(', ')}';
@@ -300,6 +296,19 @@ class Vida {
           mal(que, 'al firmar: $_alFirmar\n       ahora: ${foto()}\n       ${m.socialNewsFeed.take(6).join(' | ')}');
         }
       }
+    }
+    // Cualquier pelea, de cualquier deporte, nada más firmarse.
+    if (sf != null && !identical(sf, _nueva)) {
+      _nueva = sf;
+      final int faltan = m.weeksUntilFight();
+      if (!sf.isKotsFight && (m.injuredWeeks > faltan + 2 || m.suspensionMedica > faltan + 1)) {
+        mal('firmas una pelea de ${sf.deporte.isEmpty ? 'la jaula' : 'otro deporte'} antes de estar recuperado',
+            '${sf.deporte} lesión ${m.injuredWeeks}, suspensión ${m.suspensionMedica}, faltan $faltan');
+      }
+    }
+    final ScheduledFight? otra = m.segundaFecha;
+    if (sf != null && otra != null && sf.targetWeek == otra.targetWeek && sf.targetMonth == otra.targetMonth && sf.targetYear == otra.targetYear) {
+      mal('dos peleas el mismo día', '${sf.deporte} ${sf.opponent.name} y ${otra.deporte} ${otra.opponent.name}');
     }
     if (_pasos % 60 == 0) {
       revisarElMundo();
@@ -473,11 +482,16 @@ class Vida {
     _peleas++;
     _sinPelear = 0;
     if (sf.boxeo) {
+      final Deporte? otro = sf.deporte.isEmpty ? null : Deporte.values.where((x) => x.name == sf.deporte).firstOrNull;
+      final int combates = otro == null ? 0 : m.fichaDe(otro).combates.length;
+      final String deLaJaula = f.recordString;
       intenta('noche de ${sf.deporte.isEmpty ? (sf.kick ? 'kickboxing' : 'boxeo') : sf.deporte}', () {
         final String t = m.resolverBoxeo(m.pelearBoxeo(rng: r));
         texto('resultado de la noche', t);
         if (identical(m.scheduledFight, sf)) mal('la noche se cierra y la pelea sigue firmada', '${sf.deporte} ${sf.opponent.name}');
       });
+      if (otro != null && m.pendingEvent == null && m.fichaDe(otro).combates.length <= combates) mal('la noche no queda en el historial de su deporte', '${otro.name} $combates');
+      if (f.recordString != deLaJaula) mal('una noche de otro deporte cambia el récord de la jaula', '${sf.deporte} $deLaJaula → ${f.recordString}');
       return;
     }
     final Fighter yo = f, rival = sf.opponent;
