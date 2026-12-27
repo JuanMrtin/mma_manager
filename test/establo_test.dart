@@ -93,6 +93,11 @@ void main() {
     for (int i = 0; i < 60 && m.agendaDelEstablo.contains(p); i++) {
       m.pendingEvent = null;
       m.currentOffer = null;
+      // Sin sobrecarga: si se lesiona entrenando se cae del cartel, y aquí se
+      // mira la pelea disputada (la lesión tiene su prueba más abajo).
+      m.estadoEnElGimnasio(p.peleador)
+        ..fatiga = 0
+        ..baja = 0;
       m.advanceWeek();
     }
     expect(m.agendaDelEstablo.contains(p), isFalse);
