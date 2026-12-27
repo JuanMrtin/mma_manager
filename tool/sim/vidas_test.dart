@@ -273,7 +273,9 @@ class Vida {
         if (m.esPeleaPorTitulo(x) != _firmadaPorTitulo) {
           que = 'lo que firmaste cambia: ${_firmadaPorTitulo ? 'era por el título y ya no' : 'no era por el título y ahora sí'}';
         } else if (!sf.isKotsFight && !sf.nacional && !sf.reality && !sf.superpelea) {
-          if (y != null && y.weightClass != (sf.peso ?? f.weightClass)) {
+          if (y == null && x.leagueTag.isNotEmpty) {
+            que = 'el rival firmado ya no está en el mundo';
+          } else if (y != null && y.weightClass != (sf.peso ?? f.weightClass)) {
             que = 'el rival firmado es de otro peso';
           } else if (y != null && m.currentLeague != null && ligaDeEtiqueta(y.leagueTag) != m.currentLeague!.acronym) {
             que = 'el rival firmado es de otra promotora';
