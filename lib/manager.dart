@@ -21359,6 +21359,8 @@ Manager({
       sf.sparringDe = n(sf.sparringDe);
     }
     duenoDelPueblo = n(duenoDelPueblo);
+    // Los interinos de tu promotora, también.
+    interinos = {for (final e in interinos.entries) e.key: n(e.value)};
     if (recurso case final r?) recurso = Recurso.fromJson(renombrarTodo(r.toJson(), cambios));
     if (temporadaEnLaCasa case final t?) temporadaEnLaCasa = TemporadaDeEntrenador.fromJson(renombrarTodo(t.toJson(), cambios));
     for (final e in interinosDeLiga.entries.toList()) {
