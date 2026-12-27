@@ -1447,6 +1447,9 @@ Manager({
               final sB = b.striking + b.grappling + b.cardio + b.power + b.chin + b.fightIq;
               return sB.compareTo(sA); // mejor primero
             });
+            // Con quien tienes firmado no se le corona mientras tanto.
+            final int libre = roster.indexWhere((f) => !rivalesFirmados.contains(f.name));
+            if (libre > 0) roster.insert(0, roster.removeAt(libre));
             for (int i = 0; i < roster.length; i++) {
               if (i == 0) {
                 roster[i].rank = 0;  // campeón
@@ -1493,8 +1496,11 @@ Manager({
         // Quien acaba de perder el cinturón no lo recupera sin pelear.
         if (ligaTieneTitulo(league) && !roster.any((f) => f.rank == 0) && toRank.isNotEmpty &&
             !tituloVacanteDeSalidaPendiente(league.acronym, wc)) {
-          final Fighter heredero =
-              toRank.where((f) => !perdioPorElTituloHacePoco(f, year, month)).firstOrNull ?? toRank.first;
+          final Set<String> firmados = rivalesFirmados;
+          final List<Fighter> pueden = [for (final f in toRank) if (!firmados.contains(f.name)) f];
+          final Fighter heredero = pueden.where((f) => !perdioPorElTituloHacePoco(f, year, month)).firstOrNull ??
+              pueden.firstOrNull ??
+              toRank.first;
           toRank.remove(heredero);
           heredero.rank = 0;
           for (int i = 0; i < toRank.length; i++) {

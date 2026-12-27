@@ -226,7 +226,7 @@ class Vida {
           final String a = x.league.acronym;
           if (a == 'DWC' && m.estuvisteEnLaUfa) mal('la Contender llama a quien ya estuvo en la UFA', f.recordString);
           if (a == 'IMAF' && m.isProfessional) mal('el amateur llama a un profesional', f.recordString);
-          if (a == 'AFL' && m.isProfessional && f.wins + f.losses >= 8 && x.fights > 0 && !o.isRenewal && f.wins > f.losses + 3) mal('la AFL llama a un veterano ganador', '${f.recordString} desde ${l?.acronym ?? 'libre'}; vino de: ${f.history.isEmpty ? '-' : f.history.first.leagueName}; la principal ${o.league.acronym} primera ${o.isFirstPro}, palabra ${m.promotoras.palabra}; ${m.socialNewsFeed.take(4).join(' | ')}');
+          if (a == 'AFL' && m.isProfessional && f.wins + f.losses >= 8 && x.fights > 0 && !o.isRenewal && f.wins > f.losses + 3 && m.promotoras.palabra?.$1 != 'AFL') mal('la AFL llama a un veterano ganador', '${f.recordString} desde ${l?.acronym ?? 'libre'}; vino de: ${f.history.isEmpty ? '-' : f.history.first.leagueName}; la principal ${o.league.acronym} primera ${o.isFirstPro}, palabra ${m.promotoras.palabra}; ${m.socialNewsFeed.take(4).join(' | ')}');
           if (!m.ligaActiva(x.league)) mal('oferta de una promotora cerrada', a);
           if (x.fights <= 0 && a != 'IMAF') mal('oferta de cero peleas', a);
         }
