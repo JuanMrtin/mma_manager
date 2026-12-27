@@ -18292,3 +18292,11 @@ PT: Em pé você não sabe o que fazer.
 ES: {0} se ha hecho con el cinturón: la promotora retira la oferta y busca otro rival para {1}.
 EN: {0} has taken the belt: the promotion withdraws the offer and looks for another opponent for {1}.
 PT: {0} ficou com o cinturão: a promotora retira a proposta e procura outro adversário para {1}.
+
+ES: Estás metido en un torneo de tu categoría: primero hay que acabarlo.
+EN: You are in a tournament at your weight: finish it first.
+PT: Você está num torneio da sua categoria: primeiro tem que terminá-lo.
+
+ES: La pelea de {0} contra {1} se mantiene, pero ya no es por ningún cinturón.
+EN: {0} vs {1} stays on, but no belt is at stake anymore.
+PT: A luta de {0} contra {1} está mantida, mas já não vale cinturão nenhum.

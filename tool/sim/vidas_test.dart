@@ -476,7 +476,8 @@ class Vida {
       if (lesion != null) texto('lesión', m.lesionarseEnLaPelea(lesion));
     });
     if (cuenta && m.pendingEvent == null) {
-      if (yo.wins + yo.losses + yo.draws != antes + 1) mal('la pelea no suma una al récord', '$antes → ${yo.recordString}');
+      final bool nula = yo.history.isNotEmpty && yo.history.first.result == 'NC';
+      if (yo.wins + yo.losses + yo.draws != antes + (nula ? 0 : 1)) mal('la pelea no suma una al récord', '$antes → ${yo.recordString}');
       if (yo.history.length != historia + 1) mal('la pelea no queda una vez en el historial', '$historia → ${yo.history.length}');
     }
     if (identical(m.scheduledFight, sf) && !sf.isKotsFight) {

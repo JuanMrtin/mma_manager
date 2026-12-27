@@ -1507,7 +1507,13 @@ Manager({
       _leagueRosters[key] = roster;
     }
 
-    return List<Fighter>.from(_leagueRosters[key]!);
+    // Quien se ha ido a otra promotora desde que se hizo la lista, fuera: se
+    // le seguía viendo en el ranking y te lo ofrecían de rival.
+    final List<Fighter> guardados = _leagueRosters[key]!;
+    bool suyo(Fighter f) => ligaDeEtiqueta(f.leagueTag) == league.acronym;
+    bool seFue(Fighter f) => !identical(f, currentFighter) && ligaDeEtiqueta(f.leagueTag) != null && !suyo(f);
+    if (guardados.any(suyo)) guardados.removeWhere(seFue);
+    return List<Fighter>.from(guardados);
   }
 
   List<Fighter> _buildLeagueRoster(League league, String weightClass) {
@@ -3043,6 +3049,7 @@ Manager({
     final String? nueva = categoriaVecina(f.weightClass, paso);
     if (nueva == null) return 'No hay categoría ${paso > 0 ? 'por encima' : 'por debajo'} de la tuya.';
     if (scheduledFight != null) return 'Tienes una pelea firmada: primero hay que pelearla.';
+    if (!obligada && enGrandPrix) return 'Estás metido en un torneo de tu categoría: primero hay que acabarlo.';
     if (obligada || rangosEnOtrosPesos.containsKey(nueva)) return null;
     final int ahora = year * 12 + month;
     if (ultimoCambioDeCategoria > 0 && ahora - ultimoCambioDeCategoria < 12) {
@@ -15788,6 +15795,17 @@ Manager({
         '${grande.name} absorbe a ${chica.name}: una sola promotora más fuerte.', motivo: motivo, causa: causa);
     if (currentLeagueOffer?.league.acronym == chica.acronym) currentLeagueOffer = null;
     if (currentLeague?.acronym == chica.acronym) {
+      // Con quien tenías firmado se muda contigo: la pelea sigue en pie.
+      final sf = scheduledFight;
+      if (sf != null && sf.deporte.isEmpty && !sf.superpelea) {
+        for (final Fighter? x in [sf.opponent, delMundo(sf.opponent.name)]) {
+          if (x != null && ligaDeEtiqueta(x.leagueTag) == chica.acronym) _mudarA(x, grande);
+        }
+        if (currentFighter.rank == 0 || sf.opponent.rank == 0) {
+          sf.opponent.rank = 99;
+          _addSocialNews('La pelea de ${currentFighter.name} contra ${sf.opponent.name} se mantiene, pero ya no es por ningún cinturón.');
+        }
+      }
       currentLeague = grande;
       currentFighter.rank = 99;
       avisosDeTemporada.add('${grande.name} absorbe a ${chica.name}: tu contrato sigue, ahora en ${grande.name}. '
@@ -20722,7 +20740,12 @@ Manager({
       conCorona.sort((a, b) => _rankQuality(b).compareTo(_rankQuality(a)));
       nuevo = conCorona.first;
     } else {
-      final clasificados = roster.where((f) => f.rank <= 15).toList()
+      // Quien tiene firmada la pelea contigo (o tú, con una firmada) no hereda
+      // nada: lo que aceptaste pasaba a ser por el cinturón.
+      final Set<String> firmados = rivalesFirmados;
+      final clasificados = roster
+          .where((f) => f.rank <= 15 && !firmados.contains(f.name) && !(scheduledFight != null && identical(f, currentFighter)))
+          .toList()
         ..sort((a, b) => a.rank.compareTo(b.rank));
       // Quien acaba de perder el cinturón no lo recupera sin pelear: lo hereda
       // el mejor situado que no lo perdió en el último año.
