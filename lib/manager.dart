@@ -7166,6 +7166,9 @@ Manager({
     final Random r = rng ?? _rng;
     if (motivoParaNoVolver != null) return null;
     esperasDeVuelta++;
+    // Pasan años: lo que tuvieras de campeón ya no es tuyo.
+    _dejarTusCinturonesAlRetirarte();
+    dejarLosCinturonesDeOtrosDeportes();
     final f = currentFighter;
     final int anos = (1 + r.nextInt(2)).clamp(1, max(1, 40 - f.age));
     for (int i = 0; i < anos; i++) {
@@ -20920,7 +20923,21 @@ Manager({
   /// Antes solo se movía tu peso: los campeones de los demás se retiraban o se
   /// iban y nadie heredaba. A los veinte años quedaba uno entre siete
   /// categorías.
+  /// Retirado no se guarda ningún cinturón: quedan vacantes.
+  void _dejarTusCinturonesAlRetirarte() {
+    if (!isRetired) return;
+    final Set<String> ligas = {for (final c in leagueChampions.values) if (c.fighterName == currentFighter.name) c.leagueAcronym};
+    if (ligas.isEmpty) return;
+    _soltarCoronas();
+    currentFighter.rank = 99;
+    for (final acr in ligas) {
+      final String nombre = availableLeagues.where((l) => l.acronym == acr).firstOrNull?.name ?? acr;
+      _addSocialNews('${currentFighter.name} deja vacante el cinturón de $nombre.');
+    }
+  }
+
   void _mesDeLosCinturones({Random? rng}) {
+    _dejarTusCinturonesAlRetirarte();
     if (_globalFighters.isEmpty) return;
     final Random r = rng ?? _rng;
     final String? miPeso = isRetired ? null : currentFighter.weightClass;

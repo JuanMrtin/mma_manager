@@ -234,7 +234,7 @@ class Vida {
     for (final e in m.mundoDeDeportes.tronos.entries) {
       if (e.value.id != yo) continue;
       final List<String> k = e.key.split('|');
-      if (!m.deportesTocados.any((x) => x.titulos.any((t) => !t.torneo && t.hasta == 0 && t.org == k[0] && '${t.cat}' == k[1]))) {
+      if (!m.deportesTocados.any((x) => x.titulos.any((t) => (t.torneo || t.hasta == 0) && t.org == k[0] && '${t.cat}' == k[1]))) {
         mal('tienes un trono que tu ficha no apunta', e.key);
       }
     }

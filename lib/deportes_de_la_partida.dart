@@ -207,6 +207,7 @@ extension DeportesDeLaPartida on Manager {
     final int yo = idDe(currentFighter);
     final int antes = mundoDeDeportes.sucesos.length;
     final SucesoDeDeporte? ultimo = mundoDeDeportes.sucesos.firstOrNull;
+    dejarLosCinturonesDeOtrosDeportes();
     mundoDeDeportes.pasarMes(ano: ano, mes: mes, rng: r, deFuera: {yo, tuId});
     _losTronosQueYaNoSonTuyos(yo);
     _elPlazoDelCinturon(yo);
@@ -260,6 +261,26 @@ extension DeportesDeLaPartida on Manager {
         if (suyo == null || suyo.id != yo || mesDeHoy - suyo.ultima != o!.plazoDeDefensa) continue;
         alBuzon(o.nombre, 'Se ha cumplido el plazo para defender el cinturón. Te damos ${o.mesesSinDefender - o.plazoDeDefensa} meses más. Después queda vacante.', tipo: 'aviso');
       }
+    }
+  }
+
+  /// Retirado, los cinturones de los otros deportes quedan vacantes.
+  void dejarLosCinturonesDeOtrosDeportes() {
+    if (!isRetired) return;
+    final int yo = idDe(currentFighter);
+    final List<String> tuyos = [for (final e in mundoDeDeportes.tronos.entries) if (e.value.id == yo) e.key];
+    for (final k in tuyos) {
+      final List<String> p = k.split('|');
+      final o = orgDeDeporte(p[0]);
+      if (o == null) continue;
+      final int cat = int.parse(p[1]);
+      mundoDeDeportes.dejaElTrono(o, cat, mesDeHoy);
+      for (final f in (losDeportes.fichas[yo] ?? const <Deporte, FichaDeporte>{}).values) {
+        for (final t in f.titulos) {
+          if (t.hasta == 0 && t.org == o.clave && t.cat == cat) t.hasta = mesDeHoy;
+        }
+      }
+      noticia('${currentFighter.name} deja vacante el cinturón de ${o.nombre}.');
     }
   }
 
