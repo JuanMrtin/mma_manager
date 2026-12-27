@@ -233,13 +233,28 @@ class Vida {
       mal('contrato de la jaula sin promotora', 'quedan ${m.fightsLeftOnContract}');
     }
     // El rival firmado u ofrecido sigue existiendo.
-    if (sf != null && sf.deporte.isEmpty && !sf.boxeo && !sf.kick && !sf.isKotsFight && !sf.reality && !m.enGrandPrix && m.delMundo(sf.opponent.name) == null) {
+    if (sf != null && sf.deporte.isEmpty && !sf.boxeo && !sf.kick && !sf.isKotsFight && !sf.reality && !m.enGrandPrix && sf.opponent.leagueTag != 'IMAF' && m.delMundo(sf.opponent.name) == null) {
       mal('pelea firmada contra alguien que no está en el mundo', '${sf.opponent.name} ${sf.opponent.leagueTag} ${m.currentLeague?.acronym}');
     }
-    if (m.currentOffer case final FightOffer o when m.delMundo(o.opponent.name) == null) {
+    if (m.currentOffer case final FightOffer o when o.opponent.leagueTag != 'IMAF' && m.delMundo(o.opponent.name) == null) {
       mal('oferta contra alguien que no está en el mundo', '${o.opponent.name} ${o.opponent.leagueTag} ${m.currentLeague?.acronym}');
     }
-    if (sf != null && sf.atleta > 0 && m.mundoDeDeportes.porId(sf.atleta) == null) mal('combate firmado contra un deportista que ya no está', '${sf.deporte} ${sf.opponent.name}');
+    // Con fecha en otro deporte, el rival sigue ahí, compite en lo mismo y en tu peso.
+    for (final p in [sf, m.segundaFecha]) {
+      if (p == null || p.atleta <= 0) continue;
+      final a = m.mundoDeDeportes.porId(p.atleta);
+      if (a == null) {
+        mal('combate firmado contra un deportista que ya no está', '${p.deporte} ${p.opponent.name}');
+        continue;
+      }
+      if (a.deporte.name != p.deporte) mal('el rival firmado compite en otro deporte', '${p.deporte} ${a.deporte.name} ${a.nombre}');
+      final int tuyo = disciplina(a.deporte).categoriaPara(m.currentFighter.weightClass);
+      if (a.cat != tuyo) mal('el rival firmado es de otro peso en otro deporte', '${p.deporte} ${a.nombre} ${a.cat} y tú $tuyo');
+      if (a.id == m.idDe(m.currentFighter)) mal('combate firmado contra ti mismo', p.deporte);
+    }
+    if (sf != null && m.segundaFecha != null && sf.deporte.isEmpty && !sf.boxeo && m.segundaFecha!.deporte.isEmpty && !m.segundaFecha!.boxeo) {
+      mal('dos peleas en la jaula firmadas a la vez', '${sf.opponent.name} y ${m.segundaFecha!.opponent.name}');
+    }
     // Lo que dice la ficha de otro deporte y quién está sentado en el trono.
     final int yo = m.idDe(m.currentFighter);
     for (final x in m.deportesTocados) {

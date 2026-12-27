@@ -213,9 +213,8 @@ extension DeportesDeLaPartida on Manager {
     _elPlazoDelCinturon(yo);
     if (losDeportes.ultimoAno < ano) {
       losDeportes.ultimoAno = ano;
-      final sf = scheduledFight;
       mundoDeDeportes.pasarAno(ano: ano, rng: r, nuevoId: personas.nuevo, usados: {...nombresOcupados}, intocables: {
-        if (sf != null && sf.atleta > 0) sf.atleta,
+        ..._conFechaContigo,
         for (final s in losDeportes.abiertas) if (s.propuesta != null) s.propuesta!.rivalId,
       });
       if (modo != Modo.simplificado) {
@@ -1556,6 +1555,10 @@ extension DeportesDeLaPartida on Manager {
     Deporte.libre: 5, Deporte.sambo: 3, Deporte.combatSambo: 6, Deporte.judo: 3, Deporte.kickboxing: 4, Deporte.greco: 2, Deporte.sinGi: 3, Deporte.muayThai: 2, Deporte.karate: 1, Deporte.boxeo: 1,
   };
 
+  /// Los que te esperan con fecha, la primera o la segunda: ni se retiran ni
+  /// cambian de deporte antes de pelear contigo.
+  Set<int> get _conFechaContigo => {for (final p in [scheduledFight, segundaFecha]) if (p != null && p.atleta > 0) p.atleta};
+
   /// Cada año, alguno prueba en la jaula y alguno de la jaula prueba fuera.
   void _losQueCambian(Random r, int ano) {
     final int hoy = mesDeHoy;
@@ -1564,7 +1567,7 @@ extension DeportesDeLaPartida on Manager {
     for (final d in sacos.take(2)) {
       final l = [
         for (final a in mundoDeDeportes.gente[d] ?? const <Atleta>[])
-          if (!a.enLaJaula && a.edad(ano) >= 20 && a.edad(ano) <= 29 && a.nivel >= 78 && a.id != scheduledFight?.atleta && !losDeportes.abiertas.any((s) => s.propuesta?.rivalId == a.id)) a,
+          if (!a.enLaJaula && a.edad(ano) >= 20 && a.edad(ano) <= 29 && a.nivel >= 78 && !_conFechaContigo.contains(a.id) && !losDeportes.abiertas.any((s) => s.propuesta?.rivalId == a.id)) a,
       ];
       if (l.isEmpty) continue;
       final a = l[r.nextInt(l.length)];
