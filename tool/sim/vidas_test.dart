@@ -442,6 +442,10 @@ class Vida {
       return;
     }
     final Fighter yo = f, rival = sf.opponent;
+    final bool cuenta = !sf.isKotsFight && m.isProfessional && !sf.nacional && !sf.reality;
+    final int antes = yo.wins + yo.losses + yo.draws, historia = yo.history.length;
+    final int edadRival = rival.age;
+    if (edadRival > 46) mal('rival en la jaula con ${edadRival > 50 ? 'más de cincuenta' : 'más de cuarenta y seis'} años', '${rival.name} $edadRival ${rival.recordString}');
     intenta('pelea en la jaula', () {
       yo.resetFightStatus();
       rival.resetFightStatus();
@@ -472,6 +476,10 @@ class Vida {
       final lesion = e.lesionDe(yo);
       if (lesion != null) texto('lesión', m.lesionarseEnLaPelea(lesion));
     });
+    if (cuenta && m.pendingEvent == null) {
+      if (yo.wins + yo.losses + yo.draws != antes + 1) mal('la pelea no suma una al récord', '$antes → ${yo.recordString}');
+      if (yo.history.length != historia + 1) mal('la pelea no queda una vez en el historial', '$historia → ${yo.history.length}');
+    }
     if (identical(m.scheduledFight, sf) && !sf.isKotsFight) {
       if (sf.reality || sf.nacional) {
         m.scheduledFight = null;
