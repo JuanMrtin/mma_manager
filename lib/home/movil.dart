@@ -501,7 +501,7 @@ extension _Movil on _HomeScreenState {
     final int aMedias = b.aMedias.fold(0, (a, x) => a + x.deEsteMes);
     final int sale = -pagos.where((p) => p.alMes < 0).fold(0, (a, p) => a + p.alMes);
     final int inversiones = m.rentaDeTusInversiones;
-    final int ingresos = m.totalSponsorIncome + academia + documental + m.sueldoDeEntrenador + entra + max(0, aMedias) + inversiones;
+    final int ingresos = m.totalSponsorIncome + academia + documental + m.sueldoDeEntrenador + entra + inversiones + max(0, aMedias);
     final int gastos = m.vida.manutencion + gym + equipo + especialistas + medicos + m.currentDiet.monthlyCost + vida + casa + sale + cuotas + coche + b.papeles.alMes + max(0, -aMedias);
     return _pagina([
       TarjetaDelBanco(

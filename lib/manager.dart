@@ -21361,9 +21361,9 @@ Manager({
     duenoDelPueblo = n(duenoDelPueblo);
     if (recurso case final r?) recurso = Recurso.fromJson(renombrarTodo(r.toJson(), cambios));
     if (temporadaEnLaCasa case final t?) temporadaEnLaCasa = TemporadaDeEntrenador.fromJson(renombrarTodo(t.toJson(), cambios));
-    for (final e in interinos.entries.toList()) {
+    for (final e in interinosDeLiga.entries.toList()) {
       final Interino? otro = Interino.fromJson(renombrarTodo(e.value.toJson(), cambios));
-      if (otro != null) interinos[e.key] = otro;
+      if (otro != null) interinosDeLiga[e.key] = otro;
     }
     final of = currentOffer;
     if (of != null) of.opponent.name = n(of.opponent.name);
