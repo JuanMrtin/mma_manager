@@ -528,6 +528,8 @@ double probabilidadDeSaltoDeCampeon(Fighter f) {
 
 double probabilidadRetiro(Fighter f, {double mediaLiga = 0}) {
   final int e = f.age;
+  // Con 45 ya no sigue nadie: salía gente de 49 peleando.
+  if (e >= 45) return 1;
   // Aviso del jugador: "han pasado seis años y las ligas ya están casi
   // totalmente reemplazadas, sobre todo WOW; que vaya aún más lento". Medido
   // antes: en seis años se retiraba el 44% de la base, y en WOW el 36% de su
