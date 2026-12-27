@@ -86,7 +86,10 @@ void main() {
     print('arriba: ${peleas.length}, media ${media.toStringAsFixed(2)} peleas en dos años, máximo $maximo; '
         'repiten derrota por el título: $derrotasPorTitulo; siguen en su top 5: $siguen de $eran');
     expect(media, lessThanOrEqualTo(4.5), reason: 'el top 5 pelea dos veces al año, no tres o cuatro');
-    expect(maximo, lessThanOrEqualTo(7), reason: 'tres al año como mucho, y menos arriba');
+    final Fighter? elQueMas = [for (final f in arriba) if (m.mundo.contains(f) && f.wins + f.losses + f.draws - peleasAntes[f]! == maximo) f].firstOrNull;
+    expect(maximo, lessThanOrEqualTo(7),
+        reason: 'tres al año como mucho, y menos arriba. ${elQueMas?.name} (${elQueMas?.leagueTag}): '
+            '${elQueMas?.history.where((r) => r.ano > 0).map((r) => '${r.ano}/${r.mes} ${r.opponentName} ${r.leagueName}${r.porTitulo ? ' T' : ''}').join(', ')}');
     expect(derrotasPorTitulo, isEmpty);
     expect(siguen / eran, lessThan(0.85), reason: 'el top se mueve');
   });

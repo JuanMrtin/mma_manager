@@ -800,10 +800,15 @@ bool perdioPorElTituloHacePoco(Fighter f, int ano, int mes) => f.history.any((r)
 /// Peleas de [f] en el año [ano], según su historial.
 int peleasDelAno(Fighter f, int ano) => f.history.where((r) => r.ano == ano).length;
 
+/// Como mucho en dos años seguidos, caigan como caigan.
+int topeEnDosAnos(Fighter f) => peleasMaximasAlAno(f) * 2 + 1;
+
 /// ¿Puede [f] pelear en [mes] de [ano]? No si ya ha hecho las de su año, ni si
 /// su última pelea fue hace menos de lo que necesita para recuperarse.
 bool puedePelear(Fighter f, int ano, int mes) {
   if (peleasDelAno(f, ano) >= peleasMaximasAlAno(f)) return false;
+  // Por año natural se colaban: tres en 2026, tres en 2027 y dos antes de abril.
+  if (f.history.where((r) => r.ano > 0 && (ano * 12 + mes) - (r.ano * 12 + r.mes) < 24).length >= topeEnDosAnos(f)) return false;
   if (f.history.isEmpty || f.history.first.ano == 0) return true;
   final ultima = f.history.first;
   return (ano * 12 + mes) - (ultima.ano * 12 + ultima.mes) >= mesesEntrePeleas(f);
@@ -837,7 +842,8 @@ List<int> mesesLibres(List<int> ocupados, int n) {
 void sumarPeleasDelAno(Fighter f, double mediaLiga, Random rng,
     {List<Fighter> rivales = const [], String liga = '', int ano = 0}) {
   final int objetivo = esEstrella(f) ? 1 : (esDeArriba(f) ? 1 + rng.nextInt(2) : 1 + rng.nextInt(3));
-  final int peleas = max(0, objetivo - (ano > 0 ? peleasDelAno(f, ano) : 0));
+  int peleas = max(0, objetivo - (ano > 0 ? peleasDelAno(f, ano) : 0));
+  if (ano > 0) peleas = min(peleas, max(0, topeEnDosAnos(f) - peleasDelAno(f, ano) - peleasDelAno(f, ano - 1)));
   // Los rivales sin él, sin copiar la división entera para cada peleador: se
   // salta su sitio al contar. Sale el mismo rival que con la lista copiada.
   final int suSitio = peleas > 0 ? rivales.indexWhere((r) => identical(r, f)) : -1;
