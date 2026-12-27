@@ -611,7 +611,17 @@ extension _TabInicio on _HomeScreenState {
         : s.boxeo
             ? m.deporteDeLaNoche != null ? '${m.nombreDeLaNoche}  ·  ${m.reglasDeLaNoche}' : (s.kick ? '${m.nocheDeBoxeo}  ·  Kickboxing, a 3 asaltos' : '${m.nocheDeBoxeo}  ·  Boxeo, a 12 asaltos')
         : m.unificacionContra(s.opponent) != null
-            ? '${m.eventoDeLaPelea}  ·  Campeón contra campeón'
+            ? (m.unificacionContra(s.opponent) == kInterino
+                ? '${m.eventoDeLaPelea}  ·  Contra el interino'
+                : '${m.eventoDeLaPelea}  ·  Campeón contra campeón')
+        : s.pueblo
+            ? '${m.eventoDeLaPelea}  ·  Cinturón del Pueblo'
+        : s.entrenadores
+            ? '${m.eventoDeLaPelea}  ·  Los dos entrenadores'
+        : s.interino
+            ? '${m.eventoDeLaPelea}  ·  Cinturón interino'
+        : s.eliminatoria
+            ? '${m.eventoDeLaPelea}  ·  Eliminatoria por el título'
         : s.reality || s.nacional || s.granPrix || s.superpelea || !m.isProfessional || m.currentLeague == null
             ? (ciudad == null
                 ? (m.currentLeague?.name ?? 'Próxima pelea')

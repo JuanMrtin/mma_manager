@@ -47,11 +47,16 @@ extension _Marco on _HomeScreenState {
           const SizedBox(width: 10),
         ],
         if (!conSelector)
+          // Con la letra grande del móvil, la fecha se encoge antes que perder
+          // el mes y el año.
           Expanded(
-            child: Tx(m.currentDate,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTheme.body(size: 12.5, color: AppColors.silver, weight: FontWeight.w500)),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Tx(m.currentDate,
+                  maxLines: 1,
+                  style: AppTheme.body(size: 12.5, color: AppColors.silver, weight: FontWeight.w500)),
+            ),
           ),
         const SizedBox(width: 6),
         // Sin botón de anuncio: el dinero por anuncio sale en momentos concretos

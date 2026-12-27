@@ -5,6 +5,7 @@ import 'cicatrices.dart';
 import 'estadisticas.dart';
 
 import 'huevos.dart';
+import 'titulos.dart';
 
 export 'arbitros.dart' show Referee, RefereeStyle, availableReferees;
 
@@ -524,6 +525,9 @@ class Investment {
 /// capital riesgo un 36%, con mucho riesgo. Antes el texto decía "por semana",
 /// se cobraban una vez al mes y el capital no volvía: el fondo "seguro" hacía
 /// perder 840 y la inmobiliaria 4.400.
+/// Cuántas inversiones se pueden tener a la vez.
+const int kInversionesALaVez = 5;
+
 const List<Map<String, dynamic>> availableInvestments = [
   {'name': 'Fondo Indexado Global', 'cost': 5000, 'monthlyReturn': 30, 'months': 12, 'risk': InvestmentRisk.bajo, 'desc': 'Inversión estable en bolsa global. Retorno modesto pero seguro.'},
   {'name': 'Acciones Tech (NASDAQ)', 'cost': 8000, 'monthlyReturn': 100, 'months': 12, 'risk': InvestmentRisk.medio, 'desc': 'Acciones de tecnología. Puede ir muy bien o muy mal.'},
@@ -531,6 +535,15 @@ const List<Map<String, dynamic>> availableInvestments = [
   {'name': 'Inmobiliaria Local', 'cost': 20000, 'monthlyReturn': 90, 'months': 24, 'risk': InvestmentRisk.bajo, 'desc': 'Piso en alquiler en tu ciudad. Estable a largo plazo.'},
   {'name': 'Startup Deportiva', 'cost': 10000, 'monthlyReturn': 250, 'months': 12, 'risk': InvestmentRisk.alto, 'desc': 'Una app de fitness que promete. Puede ser el pelotazo.'},
   {'name': 'Franquicia de Comida Sana', 'cost': 15000, 'monthlyReturn': 130, 'months': 24, 'risk': InvestmentRisk.medio, 'desc': 'Restaurante healthy. Los deportistas comen aquí.'},
+  {'name': 'Bonos del Estado', 'cost': 10000, 'monthlyReturn': 25, 'months': 12, 'risk': InvestmentRisk.bajo, 'desc': 'Deuda pública: poco y seguro.'},
+  {'name': 'Plaza de Garaje', 'cost': 18000, 'monthlyReturn': 80, 'months': 36, 'risk': InvestmentRisk.bajo, 'desc': 'Se alquila sola.'},
+  {'name': 'Marca de Ropa de Combate', 'cost': 25000, 'monthlyReturn': 300, 'months': 18, 'risk': InvestmentRisk.medio, 'desc': 'Camisetas y pantalones de pelea.'},
+  {'name': 'Estudio de Videojuegos', 'cost': 35000, 'monthlyReturn': 700, 'months': 12, 'risk': InvestmentRisk.alto, 'desc': 'Un juego de peleas en desarrollo.'},
+  {'name': 'Clínica de Fisioterapia', 'cost': 40000, 'monthlyReturn': 350, 'months': 24, 'risk': InvestmentRisk.medio, 'desc': 'Fisios para deportistas y para el barrio.'},
+  {'name': 'Local Comercial', 'cost': 90000, 'monthlyReturn': 500, 'months': 36, 'risk': InvestmentRisk.bajo, 'desc': 'Un bajo alquilado a un negocio.'},
+  {'name': 'Cadena de Gimnasios', 'cost': 150000, 'monthlyReturn': 1400, 'months': 36, 'risk': InvestmentRisk.medio, 'desc': 'Varios gimnasios de barrio con cuota mensual.'},
+  {'name': 'Hotel Rural', 'cost': 250000, 'monthlyReturn': 1900, 'months': 48, 'risk': InvestmentRisk.medio, 'desc': 'Para concentraciones y turistas.'},
+  {'name': 'Edificio de Pisos', 'cost': 600000, 'monthlyReturn': 2900, 'months': 60, 'risk': InvestmentRisk.bajo, 'desc': 'Un edificio entero en alquiler.'},
 ];
 
 class Fighter {
@@ -1037,7 +1050,9 @@ class Fighter {
   String get recordString => "$wins-$losses-$draws ($kos KO, $subs SUB)";
   String get rankString => rank == 0
       ? "CAMPEÓN"
-      : cinturonPorUnificar.isNotEmpty
+      : cinturonPorUnificar == kInterino
+          ? "CAMPEÓN INTERINO"
+          : cinturonPorUnificar.isNotEmpty
           ? "CAMPEÓN DE $cinturonPorUnificar"
           : (rank <= 15 ? "#$rank" : "Sin ranking");
 

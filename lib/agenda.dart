@@ -12,6 +12,7 @@ import 'deportes_de_la_partida.dart';
 import 'tu_casa.dart';
 import 'memoria.dart';
 import 'separacion.dart';
+import 'titulos.dart';
 import 'tu_gente.dart';
 
 /// De qué va, para el color y el icono.
@@ -49,6 +50,24 @@ extension AgendaDeLaPartida on Manager {
       mes(c, titulo, detalle, es, dia: d);
     }
 
+    // Los cinturones con fecha: el que conservas en otro peso, la vuelta del
+    // campeón lesionado y la pelea por el título que te ganaste.
+    for (final e in caducaRangoEnOtroPeso.entries) {
+      final int? r = rangosEnOtrosPesos[e.key];
+      if (r == null) continue;
+      final String peso = Manager.weightClassesEs[e.key] ?? e.key;
+      mes(e.value - 1, r == 0 ? 'Si no lo defiendes, pierdes tu cinturón del $peso' : 'Pierdes tu puesto en el $peso', '',
+          DeQueEs.combate);
+    }
+    if (interinoDeTuDivision case final i? when i.campeon != currentFighter.name) {
+      mes(i.vuelve, 'Vuelve el campeón', i.campeon, DeQueEs.vuelta);
+    }
+    if (tiroPorElTitulo case final t? when tienesElTiroPrometido) {
+      mes(t.$2 + kMesesDeLaPromesa, 'Caduca tu pelea por el título', 'La ganaste en la eliminatoria', DeQueEs.combate);
+    }
+    if (recurso case final r? when r.resuelve > 0) {
+      mes(r.resuelve, 'La comisión contesta tu recurso', r.rival, DeQueEs.respuesta);
+    }
     if (segundaFecha case final s?) {
       avance(currentAbsWeek + faltanPara(s), s.boxeo ? orgDeDeporte(s.orgDeporte)?.nombre ?? 'Otro deporte' : 'Pelea vs ${s.opponent.name}', 'Tu segunda fecha', DeQueEs.combate);
     }

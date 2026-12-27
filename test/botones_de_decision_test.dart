@@ -4,6 +4,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -87,6 +88,13 @@ Future<void> _montar(WidgetTester t, Widget pantalla, {double alto = 780, double
 
 Future<void> _foto(WidgetTester t, String nombre) async {
   if (!_capturas) return;
+  // Las fotos de la cabecera, cargadas antes de sacar la captura.
+  await t.runAsync(() async {
+    for (final e in find.byType(Image).evaluate()) {
+      await precacheImage((e.widget as Image).image, e);
+    }
+  });
+  await t.pump(const Duration(milliseconds: 100));
   await t.runAsync(() async {
     final b = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final ui.Image img = await b.toImage(pixelRatio: 2);
@@ -109,7 +117,14 @@ void main() {
   testWidgets('el suceso en el Inicio: las tres opciones enteras', (t) async {
     for (final (nombre, letra) in [('inicio', 1.0), ('inicio_letra_grande', 1.3)]) {
       final m = _mgr()..pendingEvent = _suceso();
+      // Si algo desborda, que la salida diga qué fila es.
+      final FlutterExceptionHandler? antes = FlutterError.onError;
+      FlutterError.onError = (d) {
+        debugPrint(d.toString());
+        antes?.call(d);
+      };
       await _montar(t, HomeScreen(key: ValueKey(nombre), manager: m), letra: letra, alto: 900);
+      FlutterError.onError = antes;
       expect(t.takeException(), isNull, reason: nombre);
       expect(find.byType(BotonDeOpcion), findsNWidgets(3), reason: nombre);
       // Ninguna se corta: cada texto ocupa las líneas que necesita.
@@ -128,6 +143,7 @@ void main() {
             builder: (c) =>
                 Scaffold(body: Center(child: TextButton(onPressed: () => ensenarDecision(c, m), child: const Text('ver'))))));
     await t.tap(find.text('ver'));
+    await t.pump(const Duration(milliseconds: 700));
     await t.pump(const Duration(milliseconds: 700));
     expect(t.takeException(), isNull);
     expect(find.byType(BotonDeOpcion), findsNWidgets(3));

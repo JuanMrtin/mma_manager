@@ -1787,3 +1787,763 @@ PT: Unificação  ·  campeão contra campeão
 ES: {0}  ·  Campeón contra campeón
 EN: {0}  ·  Champion vs champion
 PT: {0}  ·  Campeão contra campeão
+
+ES: A cinco asaltos: campeón contra campeón interino, y el que gane se queda como único campeón.
+EN: Five rounds: champion against interim champion, and the winner is left as the only champion.
+PT: Cinco assaltos: campeão contra campeão interino, e quem vencer fica como único campeão.
+
+ES: A cinco asaltos: defiendes tu cinturón interino mientras el campeón sigue de baja. Cuando vuelva, se unifican en una sola pelea.
+EN: Five rounds: you defend your interim belt while the champion is still out. When he returns, both are unified in one fight.
+PT: Cinco assaltos: você defende o seu cinturão interino enquanto o campeão continua afastado. Quando ele voltar, os dois se unificam numa só luta.
+
+ES: A las estrellas de la UFA a veces les toca entrenar un equipo en su reality y, al acabar, pelear con el otro entrenador.
+EN: UFA stars are sometimes asked to coach a team on its reality show and then fight the other coach.
+PT: Às vezes as estrelas da UFA treinam uma equipe no reality e, no fim, lutam contra o outro treinador.
+
+ES: A otra cosa. La próxima, que no llegue a las tarjetas.
+EN: Moving on. Next time, don't let it reach the scorecards.
+PT: Vida que segue. Na próxima, não deixe chegar às papeletas.
+
+ES: A veces la promotora anuncia una eliminatoria: el que gane pelea por el título en su siguiente combate.
+EN: Sometimes the promotion announces a title eliminator: the winner fights for the belt next.
+PT: Às vezes a organização anuncia uma eliminatória: quem vencer disputa o título na luta seguinte.
+
+ES: Apretarles a tope
+EN: Push them hard
+PT: Puxar forte
+
+ES: Aprietas: unos llegan como aviones y a otro se le carga la espalda.
+EN: You push them: some arrive flying and another one strains his back.
+PT: Você puxa forte: uns chegam voando e outro trava as costas.
+
+ES: Así ya no puede ser: la UFA busca otra pelea.
+EN: It can't happen now: the UFA will look for another fight.
+PT: Assim não dá mais: a UFA vai procurar outra luta.
+
+ES: Así ya no puede ser: la temporada sigue sin ti.
+EN: It can't happen now: the season goes on without you.
+PT: Assim não dá mais: a temporada segue sem você.
+
+ES: Bajar a defenderlo
+EN: Drop down to defend it
+PT: Descer para defendê-lo
+
+ES: CAMPEÓN INTERINO
+EN: INTERIM CHAMPION
+PT: CAMPEÃO INTERINO
+
+ES: Caduca tu pelea por el título
+EN: Your title shot expires
+PT: Sua disputa de título expira
+
+ES: Campeón contra campeón interino: la {0} quiere a {1} contra {2} por un solo cinturón.
+EN: Champion against interim champion: the {0} wants {1} against {2} for a single belt.
+PT: Campeão contra campeão interino: a {0} quer {1} contra {2} por um só cinturão.
+
+ES: Campeón interino
+EN: Interim champion
+PT: Campeão interino
+
+ES: Casi toda la prensa te vio ganar a {0} y los jueces se la dieron a él. Puedes recurrir a la comisión: casi nunca cambia nada y, cuando pasa, la pelea queda en "sin resultado". El abogado cobra ${1}.
+EN: Almost all the press had you beating {0} and the judges gave it to him. You can appeal to the commission: it almost never changes anything and, when it does, the fight becomes a "no contest". The lawyer charges ${1}.
+PT: Quase toda a imprensa viu você vencer {0} e os juízes deram para ele. Você pode recorrer à comissão: quase nunca muda nada e, quando muda, a luta fica "sem resultado". O advogado cobra ${1}.
+
+ES: Cinturón del Pueblo
+EN: People's Belt
+PT: Cinturão do Povo
+
+ES: Cinturón del Pueblo perdido
+EN: People's Belt lost
+PT: Cinturão do Povo perdido
+
+ES: Cinturón del Pueblo retenido
+EN: People's Belt retained
+PT: Cinturão do Povo mantido
+
+ES: Cinturón interino perdido
+EN: Interim belt lost
+PT: Cinturão interino perdido
+
+ES: Cinturón interino retenido
+EN: Interim belt retained
+PT: Cinturão interino mantido
+
+ES: Con dos cinturones de dos pesos tienes un año para defender el otro; si no, hay que soltarlo.
+EN: With belts in two weights you have one year to defend the other one; if not, you have to give it up.
+PT: Com cinturões de dois pesos você tem um ano para defender o outro; senão, tem que largá-lo.
+
+ES: Con su guardia y su estilo: en la jaula te sorprende menos.
+EN: Same stance and style: he'll surprise you less in the cage.
+PT: Com a guarda e o estilo dele: na jaula ele te surpreende menos.
+
+ES: Con {0} de baja, el {1} tendrá un campeón interino.
+EN: With {0} out, the {1} will have an interim champion.
+PT: Com {0} afastado, o {1} terá um campeão interino.
+
+ES: Cuando el campeón vuelve, campeón e interino se pelean el único cinturón. Si no vuelve, lo hereda el interino.
+EN: When the champion returns, champion and interim champion fight for the only belt. If he doesn't, the interim champion inherits it.
+PT: Quando o campeão volta, campeão e interino disputam o único cinturão. Se não voltar, o interino herda.
+
+ES: CÓMO ENTRENAS A TUS CHICOS
+EN: HOW YOU COACH YOUR GUYS
+PT: COMO VOCÊ TREINA A SUA TURMA
+
+ES: DOS CINTURONES
+EN: TWO BELTS
+PT: DOIS CINTURÕES
+
+ES: ELIGE TU EQUIPO
+EN: PICK YOUR TEAM
+PT: ESCOLHA A SUA EQUIPE
+
+ES: ELIMINATORIA: el que gane entre {0} y {1} pelea por el título del {2}.
+EN: TITLE ELIMINATOR: the winner of {0} and {1} fights for the {2} title.
+PT: ELIMINATÓRIA: quem vencer entre {0} e {1} disputa o título do {2}.
+
+ES: ENTRENADOR EN {0}
+EN: COACH ON {0}
+PT: TREINADOR EM {0}
+
+ES: El campeón está de baja. A cinco asaltos: el que gane es campeón interino y, cuando vuelva el campeón, se pelean los dos cinturones.
+EN: The champion is out. Five rounds: the winner is interim champion and, when the champion returns, they fight for both belts.
+PT: O campeão está afastado. Cinco assaltos: quem vencer é campeão interino e, quando o campeão voltar, eles disputam os dois cinturões.
+
+ES: El cinturón interino del {0} queda vacante: no lo puede ganar quien falló el peso.
+EN: The {0} interim belt is left vacant: the fighter who missed weight can't win it.
+PT: O cinturão interino do {0} fica vago: quem não bateu o peso não pode conquistá-lo.
+
+ES: El que gane pelea por el título en su siguiente combate. El que pierda vuelve a la cola.
+EN: The winner fights for the title next. The loser goes back in line.
+PT: Quem vencer disputa o título na próxima luta. Quem perder volta para a fila.
+
+ES: El {0} queda libre: {1} ya no está en la UFA.
+EN: The {0} is vacated: {1} is no longer in the UFA.
+PT: O {0} fica vago: {1} já não está na UFA.
+
+ES: El {0} se queda sin dueño: no lo puede ganar quien falló el peso.
+EN: The {0} is left without an owner: the fighter who missed weight can't win it.
+PT: O {0} fica sem dono: quem não bateu o peso não pode conquistá-lo.
+
+ES: Eliminatoria  ·  el que gane, al título
+EN: Title eliminator  ·  winner gets the shot
+PT: Eliminatória  ·  quem vencer vai ao título
+
+ES: Eliminatoria por el título, a {0} asaltos
+EN: Title eliminator, {0} rounds
+PT: Eliminatória pelo título, {0} assaltos
+
+ES: Empate por el {0}: {1}.
+EN: Draw for the {0}: {1}.
+PT: Empate pelo {0}: {1}.
+
+ES: En la UFA existe además el Cinturón del Pueblo: se lo juegan los dos golpeadores más seguidos de un peso, fuera del ranking.
+EN: The UFA also has the People's Belt: the two most followed strikers in a weight fight for it, outside the rankings.
+PT: Na UFA existe também o Cinturão do Povo: os dois trocadores mais seguidos de um peso o disputam, fora do ranking.
+
+ES: En la jaula puedes traer un sparring que pelee como él: cuesta y cansa, pero te sorprende menos.
+EN: In the cage you can bring in a sparring partner who fights like him: it costs money and energy, but he surprises you less.
+PT: Na jaula você pode trazer um sparring que luta como ele: custa e cansa, mas ele te surpreende menos.
+
+ES: Entrenan con la cabeza fría. Llegan enteros.
+EN: They train with a cool head. They arrive in one piece.
+PT: Treinam com cabeça fria. Chegam inteiros.
+
+ES: Entrenando contra su doble
+EN: Training against his double
+PT: Treinando contra o dublê dele
+
+ES: Entrenar un equipo
+EN: Coach a team
+PT: Treinar uma equipe
+
+ES: Firmado. Primero, tu equipo; al acabar, {0} en la jaula.
+EN: Signed. First, your team; then {0} in the cage.
+PT: Assinado. Primeiro, a sua equipe; no fim, {0} na jaula.
+
+ES: Firmado: {0}, a cinco asaltos.
+EN: Signed: {0}, five rounds.
+PT: Assinado: {0}, cinco assaltos.
+
+ES: Has ganado la eliminatoria: tu siguiente pelea es por el título.
+EN: You won the eliminator: your next fight is for the title.
+PT: Você venceu a eliminatória: sua próxima luta é pelo título.
+
+ES: INTERINO
+EN: INTERIM
+PT: INTERINO
+
+ES: La UFA quiere que defiendas el {0} contra {1}.
+EN: The UFA wants you to defend the {0} against {1}.
+PT: A UFA quer que você defenda o {0} contra {1}.
+
+ES: La UFA quiere que entrenes un equipo del programa contra el de {0}. Unas semanas en la tele con tus chicos y, al acabar, os peleáis los dos en un estelar a cinco asaltos.
+EN: The UFA wants you to coach a team on the show against {0}'s. A few weeks on TV with your guys and then the two of you fight in a five-round main event.
+PT: A UFA quer que você treine uma equipe do programa contra a de {0}. Algumas semanas na TV com a sua turma e, no fim, vocês dois lutam na luta principal de cinco assaltos.
+
+ES: La UFA quiere que vayas a por el {0}, que tiene {1}.
+EN: The UFA wants you to go after the {0}, held by {1}.
+PT: A UFA quer que você vá atrás do {0}, que está com {1}.
+
+ES: La UFA saca el {0} y quiere que se lo juegue la gente que más tira: tú y {1}.
+EN: The UFA is launching the {0} and wants the biggest draws to fight for it: you and {1}.
+PT: A UFA lança o {0} e quer que os nomes que mais vendem o disputem: você e {1}.
+
+ES: La comisión anula la decisión: {0} contra {1} queda en "sin resultado".
+EN: The commission overturns the decision: {0} against {1} becomes a "no contest".
+PT: A comissão anula a decisão: {0} contra {1} fica "sem resultado".
+
+ES: La comisión contesta tu recurso
+EN: The commission answers your appeal
+PT: A comissão responde o seu recurso
+
+ES: La comisión desestima el recurso de {0}: la decisión contra {1} se queda como está.
+EN: The commission rejects {0}'s appeal: the decision against {1} stands.
+PT: A comissão rejeita o recurso de {0}: a decisão contra {1} fica como está.
+
+ES: La comisión ha desestimado tu recurso contra {0}. La derrota se queda.
+EN: The commission has rejected your appeal against {0}. The loss stands.
+PT: A comissão rejeitou o seu recurso contra {0}. A derrota fica.
+
+ES: La comisión te da la razón: aquella derrota contra {0} ya no cuenta.
+EN: The commission sides with you: that loss to {0} no longer counts.
+PT: A comissão te dá razão: aquela derrota para {0} já não conta.
+
+ES: La ganaste en la eliminatoria
+EN: You earned it in the eliminator
+PT: Você a conquistou na eliminatória
+
+ES: La promotora cumple: {0} peleará por el título contra {1}.
+EN: The promotion keeps its word: {0} will fight {1} for the title.
+PT: A organização cumpre: {0} vai disputar o título contra {1}.
+
+ES: La {0} quiere que defiendas los dos cinturones o que sueltes uno. El de {1} lleva tiempo parado: en {2} {3} lo declara vacante.
+EN: The {0} wants you to defend both belts or give one up. The {1} one has been idle for a while: in {2} {3} it will be declared vacant.
+PT: A {0} quer que você defenda os dois cinturões ou largue um. O de {1} está parado há tempo: em {2} {3} ele será declarado vago.
+
+ES: Lo dejas pasar. Tu camino sigue siendo el ranking.
+EN: You pass. Your path is still the rankings.
+PT: Você deixa passar. Seu caminho continua sendo o ranking.
+
+ES: Lo dejas pasar. Tu carrera va primero.
+EN: You pass. Your career comes first.
+PT: Você deixa passar. Sua carreira vem primeiro.
+
+ES: Los dos entrenadores de La Casa, a {0} asaltos
+EN: The two coaches of The House, {0} rounds
+PT: Os dois treinadores da Casa, {0} assaltos
+
+ES: Luchadores
+EN: Wrestlers
+PT: Wrestlers
+
+ES: Luchadores: menos espectáculo y más control.
+EN: Wrestlers: less show, more control.
+PT: Wrestlers: menos espetáculo e mais controle.
+
+ES: No te llega para el abogado. Se queda como está.
+EN: You can't afford the lawyer. It stays as it is.
+PT: Você não tem dinheiro para o advogado. Fica como está.
+
+ES: Pegadores
+EN: Punchers
+PT: Pegadores
+
+ES: Pierdes tu puesto en el {0}
+EN: You lose your spot at {0}
+PT: Você perde seu lugar no {0}
+
+ES: Por el Cinturón del Pueblo, a {0} asaltos
+EN: For the People's Belt, {0} rounds
+PT: Pelo Cinturão do Povo, {0} assaltos
+
+ES: Por el cinturón interino, a {0} asaltos
+EN: For the interim belt, {0} rounds
+PT: Pelo cinturão interino, {0} assaltos
+
+ES: Presentado. La comisión contestará en un mes o dos.
+EN: Filed. The commission will answer in a month or two.
+PT: Protocolado. A comissão responde em um ou dois meses.
+
+ES: Primer día en la casa. Te toca elegir antes que {0}: ¿con qué gente vas?
+EN: First day in the house. You pick before {0}: who do you go with?
+PT: Primeiro dia na casa. Você escolhe antes de {0}: com que turma você vai?
+
+ES: Que se vaya si quiere
+EN: Let him go if he wants
+PT: Que vá embora se quiser
+
+ES: ROBO EN LAS TARJETAS
+EN: ROBBED ON THE SCORECARDS
+PT: ROUBADO NAS PAPELETAS
+
+ES: Semanas de campamento en la casa. {0} los tiene entrenando dos veces al día.
+EN: Weeks of camp in the house. {0} has his team training twice a day.
+PT: Semanas de camp na casa. {0} põe os dele para treinar duas vezes por dia.
+
+ES: Sentarte con él
+EN: Sit down with him
+PT: Sentar com ele
+
+ES: Si no lo defiendes, pierdes tu cinturón del {0}
+EN: If you don't defend it, you lose your {0} belt
+PT: Se não defender, você perde o seu cinturão do {0}
+
+ES: Si tu promotora la absorben siendo campeón, tu cinturón se unifica con el de la nueva.
+EN: If your promotion is taken over while you're champion, your belt is unified with the new one's.
+PT: Se a sua organização for absorvida com você campeão, seu cinturão é unificado com o da nova.
+
+ES: Sin traer
+EN: Not hired
+PT: Sem contratar
+
+ES: Soltar ese cinturón
+EN: Give up that belt
+PT: Largar esse cinturão
+
+ES: Subir a defenderlo
+EN: Move up to defend it
+PT: Subir para defendê-lo
+
+ES: Te quedas con los que pegan. La casa hace ruido.
+EN: You take the punchers. The house gets loud.
+PT: Você fica com os pegadores. A casa faz barulho.
+
+ES: Te quedas con uno: el de {0} vuelve a estar en juego.
+EN: You keep one: the {0} belt is up for grabs again.
+PT: Você fica com um: o de {0} volta a estar em jogo.
+
+ES: Termina la temporada: tu equipo acaba {0}. Ahora, {1}.
+EN: The season is over: your team finishes {0}. Now, {1}.
+PT: A temporada acabou: sua equipe termina {0}. Agora, {1}.
+
+ES: Termina la temporada: tu equipo acaba {0}. Tu pelea con {1} queda en el aire.
+EN: The season is over: your team finishes {0}. Your fight with {1} is up in the air.
+PT: A temporada acabou: sua equipe termina {0}. Sua luta com {1} fica no ar.
+
+ES: Tienes {0} {1}: si no lo defiendes, queda vacante.
+EN: You have {0} {1}: if you don't defend it, it's vacated.
+PT: Você tem {0} {1}: se não defender, fica vago.
+
+ES: Tu pelea por el título
+EN: Your title shot
+PT: Sua disputa de título
+
+ES: Técnica y cabeza
+EN: Technique and smarts
+PT: Técnica e cabeça
+
+ES: UNO QUIERE IRSE
+EN: ONE WANTS TO LEAVE
+PT: UM QUER IR EMBORA
+
+ES: Un robo se puede recurrir a la comisión: casi nunca cambia nada y, cuando pasa, queda en "sin resultado".
+EN: A robbery can be appealed to the commission: it almost never changes anything and, when it does, it becomes a "no contest".
+PT: Dá para recorrer de um roubo na comissão: quase nunca muda nada e, quando muda, fica "sem resultado".
+
+ES: Un sparring como él
+EN: A sparring partner like him
+PT: Um sparring como ele
+
+ES: Unas semanas viendo sus golpes: en la jaula no te va a pillar nada por sorpresa.
+EN: A few weeks seeing his shots: nothing will catch you by surprise in the cage.
+PT: Umas semanas vendo os golpes dele: na jaula nada vai te pegar de surpresa.
+
+ES: Unificación  ·  con el campeón interino
+EN: Unification  ·  with the interim champion
+PT: Unificação  ·  com o campeão interino
+
+ES: Unificación: campeón contra campeón interino, a {0} asaltos
+EN: Unification: champion vs interim champion, {0} rounds
+PT: Unificação: campeão contra campeão interino, {0} assaltos
+
+ES: Vuelve el campeón
+EN: The champion returns
+PT: O campeão volta
+
+ES: Ya no hay tiempo para prepararlo.
+EN: There's no time left to prepare it.
+PT: Já não há tempo para preparar.
+
+ES: se fractura el pómulo en un sparring
+EN: fractures his cheekbone in sparring
+PT: fratura o osso da face num sparring
+
+ES: se opera del hombro
+EN: has shoulder surgery
+PT: opera o ombro
+
+ES: se opera la espalda
+EN: has back surgery
+PT: opera as costas
+
+ES: se queda sin dueño
+EN: is left without an owner
+PT: fica sem dono
+
+ES: se rompe el ligamento cruzado
+EN: tears his cruciate ligament
+PT: rompe o ligamento cruzado
+
+ES: se rompe el pie entrenando
+EN: breaks his foot in training
+PT: quebra o pé treinando
+
+ES: se rompe la mano en el gimnasio
+EN: breaks his hand in the gym
+PT: quebra a mão na academia
+
+ES: {0}  ·  Cinturón del Pueblo
+EN: {0}  ·  People's Belt
+PT: {0}  ·  Cinturão do Povo
+
+ES: {0}  ·  Cinturón interino
+EN: {0}  ·  Interim belt
+PT: {0}  ·  Cinturão interino
+
+ES: {0}  ·  Contra el interino
+EN: {0}  ·  Against the interim champion
+PT: {0}  ·  Contra o interino
+
+ES: {0}  ·  Eliminatoria por el título
+EN: {0}  ·  Title eliminator
+PT: {0}  ·  Eliminatória pelo título
+
+ES: {0}  ·  Los dos entrenadores
+EN: {0}  ·  The two coaches
+PT: {0}  ·  Os dois treinadores
+
+ES: {0} Cinco asaltos y una bolsa grande. No cuenta para el ranking.
+EN: {0} Five rounds and a big purse. It doesn't count for the rankings.
+PT: {0} Cinco assaltos e uma bolsa grande. Não conta para o ranking.
+
+ES: {0} contra {1}, por el {2}.
+EN: {0} against {1}, for the {2}.
+PT: {0} contra {1}, pelo {2}.
+
+ES: {0} contra {1}: por el cinturón interino del {2}.
+EN: {0} against {1}: for the {2} interim belt.
+PT: {0} contra {1}: pelo cinturão interino do {2}.
+
+ES: {0} defenderá el cinturón interino del {1} contra {2}.
+EN: {0} will defend the {1} interim belt against {2}.
+PT: {0} vai defender o cinturão interino do {1} contra {2}.
+
+ES: {0} deja el cinturón: {1}, el interino, es el campeón del {2} de {3}.
+EN: {0} gives up the belt: {1}, the interim champion, is the {3} {2} champion.
+PT: {0} deixa o cinturão: {1}, o interino, é o campeão do {2} do {3}.
+
+ES: {0} deja vacante el cinturón de {1} de {2}.
+EN: {0} vacates the {2} {1} belt.
+PT: {0} deixa vago o cinturão de {1} do {2}.
+
+ES: {0} echa de menos a su hija y dice que se va de la casa.
+EN: {0} misses his daughter and says he's leaving the house.
+PT: {0} sente falta da filha e diz que vai sair da casa.
+
+ES: {0} es el campeón interino del {1}.
+EN: {0} is the {1} interim champion.
+PT: {0} é o campeão interino do {1}.
+
+ES: {0} está de baja y habrá cinturón interino. Eres el #{1}: la próxima oferta puede ser por él.
+EN: {0} is out and there will be an interim belt. You're #{1}: your next offer could be for it.
+PT: {0} está afastado e haverá cinturão interino. Você é o #{1}: a próxima proposta pode ser por ele.
+
+ES: {0} gana a {1} y es el campeón interino del {2} de {3}.
+EN: {0} beats {1} and is the {3} {2} interim champion.
+PT: {0} vence {1} e é o campeão interino do {2} do {3}.
+
+ES: {0} gana a {1} y se lleva el {2}.
+EN: {0} beats {1} and takes the {2}.
+PT: {0} vence {1} e leva o {2}.
+
+ES: {0} gana la eliminatoria: su siguiente pelea es por el título del {1}.
+EN: {0} wins the eliminator: his next fight is for the {1} title.
+PT: {0} vence a eliminatória: a próxima luta é pelo título do {1}.
+
+ES: {0} lleva más de un año sin defender: el {1} tendrá un campeón interino.
+EN: {0} hasn't defended in over a year: the {1} will have an interim champion.
+PT: {0} está há mais de um ano sem defender: o {1} terá um campeão interino.
+
+ES: {0} lo retiene
+EN: {0} retains it
+PT: {0} o mantém
+
+ES: {0} rechaza la pelea por el título que se había ganado: se acabó la promesa.
+EN: {0} turns down the title shot he had earned: the promise is over.
+PT: {0} recusa a disputa de título que tinha conquistado: a promessa acabou.
+
+ES: {0} recurre ante la comisión la decisión contra {1}.
+EN: {0} appeals the decision against {1} to the commission.
+PT: {0} recorre à comissão da decisão contra {1}.
+
+ES: {0} retiene el cinturón interino del {1}.
+EN: {0} retains the {1} interim belt.
+PT: {0} mantém o cinturão interino do {1}.
+
+ES: {0} retiene el {1} ante {2}.
+EN: {0} retains the {1} against {2}.
+PT: {0} mantém o {1} contra {2}.
+
+ES: {0} se queda, y ahora pelea por ti.
+EN: {0} stays, and now he fights for you.
+PT: {0} fica, e agora luta por você.
+
+ES: {0} se va. Entra un suplente con pocos días.
+EN: {0} leaves. A replacement comes in on short notice.
+PT: {0} vai embora. Entra um substituto de última hora.
+
+ES: {0} te debe la revancha por el cinturón contra {1}.
+EN: {0} owes you a title rematch against {1}.
+PT: {0} te deve a revanche pelo cinturão contra {1}.
+
+ES: {0} y {1} serán los entrenadores de la nueva temporada de {2}.
+EN: {0} and {1} will coach the new season of {2}.
+PT: {0} e {1} serão os treinadores da nova temporada de {2}.
+
+ES: {0} ya está de vuelta: no habrá cinturón interino en el {1} de {2}.
+EN: {0} is back: there will be no interim belt at {2} {1}.
+PT: {0} já está de volta: não haverá cinturão interino no {1} do {2}.
+
+ES: {0} {1}: estará fuera unos {2} meses. El {3} tendrá un campeón interino.
+EN: {0} {1}: out for about {2} months. The {3} will have an interim champion.
+PT: {0} {1}: ficará fora uns {2} meses. O {3} terá um campeão interino.
+
+ES: {0}, como {1}. Cuesta ${2} y cansa.
+EN: {0}, like {1}. It costs ${2} and it's tiring.
+PT: {0}, como {1}. Custa ${2} e cansa.
+
+ES: {0}: el equipo de {1} gana {2} al de {3}.
+EN: {0}: {1}'s team beats {3}'s {2}.
+PT: {0}: a equipe de {1} vence a de {3} por {2}.
+
+ES: {0}: el equipo de {1} gana {2}-{3} al de {4}.
+EN: {0}: {1}'s team beats {4}'s {2}-{3}.
+PT: {0}: a equipe de {1} vence a de {4} por {2}-{3}.
+
+ES: {0}: tablas, {1}, entre los equipos de {2} y {3}.
+EN: {0}: level, {1}, between {2}'s and {3}'s teams.
+PT: {0}: empate, {1}, entre as equipes de {2} e {3}.
+
+ES: ¡{0} es el campeón interino del {1}!
+EN: {0} is the {1} interim champion!
+PT: {0} é o campeão interino do {1}!
+
+ES: A {0} la compra otra promotora: liquidan tu parte y cobras ${1}.
+EN: Another promotion buys {0}: your share is paid out and you get ${1}.
+PT: Outra promotora compra a {0}: liquidam a sua parte e você recebe ${1}.
+
+ES: Bonos del Estado
+EN: Government Bonds
+PT: Títulos do Tesouro
+
+ES: COMPRAR
+EN: BUY
+PT: COMPRAR
+
+ES: Cadena de Gimnasios
+EN: Gym Chain
+PT: Rede de Academias
+
+ES: Camisetas y pantalones de pelea.
+EN: T-shirts and fight shorts.
+PT: Camisetas e calções de luta.
+
+ES: Clínica de Fisioterapia
+EN: Physiotherapy Clinic
+PT: Clínica de Fisioterapia
+
+ES: Cobrarás {0}: lo que vale hoy menos la comisión.
+EN: You will get {0}: what it is worth today minus the fee.
+PT: Você receberá {0}: o que vale hoje menos a comissão.
+
+ES: Comprar una participación
+EN: Buy a stake
+PT: Comprar uma participação
+
+ES: Deuda pública: poco y seguro.
+EN: Government debt: small but safe.
+PT: Dívida pública: pouco e seguro.
+
+ES: Dinero que trabaja por ti.
+EN: Money that works for you.
+PT: Dinheiro que trabalha por você.
+
+ES: Edificio de Pisos
+EN: Apartment Building
+PT: Prédio de Apartamentos
+
+ES: En Inversiones puedes poner dinero en negocios o comprar parte de una promotora. Siguen siendo tuyas cuando dejes de pelear.
+EN: In Investments you can put money into businesses or buy part of a promotion. They stay yours after you stop fighting.
+PT: Em Investimentos você pode aplicar dinheiro em negócios ou comprar parte de uma promotora. Continuam sendo suas quando parar de lutar.
+
+ES: En negocios
+EN: In businesses
+PT: Em negócios
+
+ES: En promotoras
+EN: In promotions
+PT: Em promotoras
+
+ES: Estudio de Videojuegos
+EN: Video Game Studio
+PT: Estúdio de Videogames
+
+ES: Fisios para deportistas y para el barrio.
+EN: Physios for athletes and the neighbourhood.
+PT: Fisioterapeutas para atletas e para o bairro.
+
+ES: Hotel Rural
+EN: Country Hotel
+PT: Hotel Rural
+
+ES: Invertir {0}
+EN: Invest {0}
+PT: Investir {0}
+
+ES: La parte de una promotora rinde más si gana puestos en popularidad y menos si los pierde.
+EN: A promotion stake pays more if it climbs the popularity ranking and less if it drops.
+PT: A parte de uma promotora rende mais se ela subir posições em popularidade e menos se cair.
+
+ES: La renta base es un 8% al año. Cada puesto de popularidad que gane desde que entras la sube un 2%, y cada puesto que pierda la baja otro 2%. Si cierra, se pierde casi todo.
+EN: The base return is 8% a year. Each popularity place it gains after you buy in adds 2%, and each place it loses takes 2% off. If it shuts down, you lose almost everything.
+PT: O rendimento base é de 8% ao ano. Cada posição de popularidade que ganhe desde que você entra soma 2%, e cada posição que perca tira outros 2%. Se fechar, perde-se quase tudo.
+
+ES: Las inversiones están apagadas en tu realismo: las tuyas siguen.
+EN: Investments are turned off in your realism settings: yours carry on.
+PT: Os investimentos estão desligados no seu realismo: os seus continuam.
+
+ES: Local Comercial
+EN: Commercial Unit
+PT: Ponto Comercial
+
+ES: Marca de Ropa de Combate
+EN: Fight Clothing Brand
+PT: Marca de Roupa de Luta
+
+ES: Móvil, Banco, Inversiones y Patrimonio
+EN: Phone, Bank, Investments and Assets
+PT: Celular, Banco, Investimentos e Patrimônio
+
+ES: Negocios que pagan cada mes y devuelven lo puesto al terminar.
+EN: Businesses that pay every month and return your money at the end.
+PT: Negócios que pagam todo mês e devolvem o investido no final.
+
+ES: Negocios y participaciones en promotoras
+EN: Businesses and promotion stakes
+PT: Negócios e participações em promotoras
+
+ES: No puedes estar en más de {0} promotoras a la vez.
+EN: You cannot hold stakes in more than {0} promotions at once.
+PT: Você não pode estar em mais de {0} promotoras ao mesmo tempo.
+
+ES: Pagan cada mes y devuelven lo puesto al terminar, salvo que se hundan. Hasta {0} a la vez.
+EN: They pay every month and return your money at the end, unless they go under. Up to {0} at once.
+PT: Pagam todo mês e devolvem o investido no final, a não ser que quebrem. Até {0} de uma vez.
+
+ES: Pagas {0} y cobrarás cada mes según su puesto en popularidad.
+EN: You pay {0} and get money every month depending on its popularity place.
+PT: Você paga {0} e receberá todo mês conforme a posição de popularidade dela.
+
+ES: Para concentraciones y turistas.
+EN: For training camps and tourists.
+PT: Para concentrações e turistas.
+
+ES: Participaciones en promotoras: caras, y rinden más si suben en popularidad.
+EN: Promotion stakes: expensive, and they pay more if the promotion grows in popularity.
+PT: Participações em promotoras: caras, e rendem mais se elas crescerem em popularidade.
+
+ES: Plaza de Garaje
+EN: Parking Space
+PT: Vaga de Garagem
+
+ES: Puesto {0} en popularidad (entraste en el {1})
+EN: Popularity place {0} (you bought in at {1})
+PT: Posição {0} em popularidade (você entrou na {1})
+
+ES: Renta: {0}% al año  ·  {1} al mes
+EN: Return: {0}% a year  ·  {1} a month
+PT: Rendimento: {0}% ao ano  ·  {1} por mês
+
+ES: Se alquila sola.
+EN: It rents itself out.
+PT: Aluga-se sozinha.
+
+ES: Siguen siendo tuyas cuando dejes de pelear.
+EN: They stay yours after you stop fighting.
+PT: Continuam sendo suas quando parar de lutar.
+
+ES: Todavía no has invertido.
+EN: You have not invested yet.
+PT: Você ainda não investiu.
+
+ES: Tu dinero trabajando
+EN: Your money at work
+PT: Seu dinheiro trabalhando
+
+ES: Tus inversiones
+EN: Your investments
+PT: Seus investimentos
+
+ES: Tuya
+EN: Yours
+PT: Sua
+
+ES: Un bajo alquilado a un negocio.
+EN: A ground-floor unit rented to a business.
+PT: Uma loja alugada a um negócio.
+
+ES: Un edificio entero en alquiler.
+EN: A whole building for rent.
+PT: Um prédio inteiro para alugar.
+
+ES: Un juego de peleas en desarrollo.
+EN: A fighting game in development.
+PT: Um jogo de luta em desenvolvimento.
+
+ES: Vale {0}  ·  cobrado {1}
+EN: Worth {0}  ·  earned {1}
+PT: Vale {0}  ·  recebido {1}
+
+ES: Varios gimnasios de barrio con cuota mensual.
+EN: Several neighbourhood gyms with a monthly fee.
+PT: Várias academias de bairro com mensalidade.
+
+ES: Vender la participación
+EN: Sell the stake
+PT: Vender a participação
+
+ES: Vendes tu parte de {0} por ${1}.
+EN: You sell your share of {0} for ${1}.
+PT: Você vende a sua parte da {0} por ${1}.
+
+ES: Ya eres socio de {0}: cobrarás cada mes según cómo le vaya.
+EN: You are now a partner in {0}: you will get money every month depending on how it does.
+PT: Você já é sócio da {0}: receberá todo mês conforme ela for.
+
+ES: Ya tienes una participación en esa promotora.
+EN: You already have a stake in that promotion.
+PT: Você já tem uma participação nessa promotora.
+
+ES: Ya tienes {0} inversiones activas. Espera a que terminen.
+EN: You already have {0} active investments. Wait for them to end.
+PT: Você já tem {0} investimentos ativos. Espere que terminem.
+
+ES: {0} baja al puesto {1} en popularidad: tu parte rinde menos.
+EN: {0} drops to popularity place {1}: your stake pays less.
+PT: {0} cai para a posição {1} em popularidade: a sua parte rende menos.
+
+ES: {0} cierra: de tu parte recuperas ${1}.
+EN: {0} shuts down: you get ${1} back from your share.
+PT: {0} fecha: da sua parte você recupera ${1}.
+
+ES: {0} compra una participación en {1}.
+EN: {0} buys a stake in {1}.
+PT: {0} compra uma participação na {1}.
+
+ES: {0} sube al puesto {1} en popularidad: tu parte rinde más.
+EN: {0} climbs to popularity place {1}: your stake pays more.
+PT: {0} sobe para a posição {1} em popularidade: a sua parte rende mais.
+
+ES: ¿QUÉ HACES?
+EN: WHAT DO YOU DO?
+PT: O QUE VOCÊ FAZ?

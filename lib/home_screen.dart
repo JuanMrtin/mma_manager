@@ -20,12 +20,15 @@ import 'random_events.dart' show enDolares;
 import 'azar.dart';
 import 'consecuencias.dart';
 import 'bolsillo_screen.dart';
+import 'inversiones_screen.dart';
+import 'widgets/decision_ui.dart';
 import 'economia.dart';
 import 'economia_de_la_partida.dart';
 import 'metas_de_negocio.dart';
 import 'oficios.dart';
 import 'oficios_screen.dart';
 import 'manager.dart';
+import 'titulos.dart';
 import 'mesa_negociacion.dart';
 import 'negociacion.dart';
 import 'fighter.dart';
@@ -805,7 +808,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
             : m.esLaUltimaNoche
                 ? 'La última pelea de ${player.name}'
             : m.unificacionContra(opponent) != null
-                ? 'Unificación: campeón contra campeón, a $asaltos asaltos'
+                ? (m.unificacionContra(opponent) == kInterino
+                    ? 'Unificación: campeón contra campeón interino, a $asaltos asaltos'
+                    : 'Unificación: campeón contra campeón, a $asaltos asaltos')
+            : m.scheduledFight!.pueblo
+                ? 'Por el Cinturón del Pueblo, a $asaltos asaltos'
+            : m.scheduledFight!.entrenadores && !_esPorTitulo(opponent)
+                ? 'Los dos entrenadores de La Casa, a $asaltos asaltos'
+            : m.scheduledFight!.interino
+                ? 'Por el cinturón interino, a $asaltos asaltos'
+            : m.scheduledFight!.eliminatoria
+                ? 'Eliminatoria por el título, a $asaltos asaltos'
             : _esPorTitulo(opponent)
                 ? 'Pelea por el título, a $asaltos asaltos'
                 : asaltos == 5
@@ -1133,6 +1146,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       // Hay que mirarlo aquí: al resolver la pelea los rangos ya se han movido.
       final bool porTitulo = _esPorTitulo(opponent);
       final bool eraCampeon = porTitulo && player.rank == 0;
+      final bool porElInterino = m.scheduledFight!.interino;
+      final bool eraInterino = porElInterino && m.eresCampeonInterino;
+      final bool porElPueblo = m.scheduledFight!.pueblo;
+      final bool eraDelPueblo = porElPueblo && m.tienesElCinturonDelPueblo;
 
       final List<String> avisos = [];
       m.pausasVividas++;
@@ -1364,7 +1381,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       if (!mounted) return;
 
       final bool esCampeon = player.rank == 0;
-      final _Cinturon cinturon = !porTitulo
+      final bool ahoraInterino = player.cinturonPorUnificar == kInterino;
+      final bool ahoraDelPueblo = porElPueblo && m.tienesElCinturonDelPueblo;
+      final _Cinturon cinturon = porElPueblo
+          ? (ahoraDelPueblo
+              ? (eraDelPueblo ? _Cinturon.puebloRetenido : _Cinturon.puebloGanado)
+              : (eraDelPueblo ? _Cinturon.puebloPerdido : _Cinturon.nada))
+          : porElInterino
+          ? (ahoraInterino
+              ? (eraInterino ? _Cinturon.interinoRetenido : _Cinturon.interinoGanado)
+              : (eraInterino ? _Cinturon.interinoPerdido : _Cinturon.nada))
+          : !porTitulo
           ? _Cinturon.nada
           : (eraCampeon
               ? (esCampeon ? _Cinturon.retenido : _Cinturon.perdido)

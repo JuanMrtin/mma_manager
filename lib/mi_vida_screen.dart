@@ -26,6 +26,7 @@ import 'vivir_del_deporte.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/imagenes_apps.dart';
+import 'widgets/decision_ui.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
 import 'realismo_de_la_partida.dart';
@@ -485,19 +486,15 @@ Future<void> ensenarDecision(BuildContext context, Manager m) async {
             insetPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 30),
             child: EntranceFade(
               child: SingleChildScrollView(
-                child: PanelCard(
+                child: TarjetaDeDecision(
                   etiqueta: etiqueta,
                   icono: Icons.campaign,
-                  children: [
-                    Tx(titulo, style: AppTheme.display(size: 21).copyWith(height: 1.15)),
-                    const SizedBox(height: 8),
-                    Tx(texto, style: AppTheme.body(size: 15, color: AppColors.text, height: 1.5)),
-                    if (opciones.length > 1 && m.consejoDeHoy.isNotEmpty) ...[
-                      const SizedBox(height: 10),
-                      LineaDeConsejo(m.consejoDeHoy),
-                    ],
-                    const SizedBox(height: 16),
-                    // Todos los botones iguales: ninguna es la buena.
+                  titulo: titulo,
+                  texto: texto,
+                  consejo: opciones.length > 1 && m.consejoDeHoy.isNotEmpty ? LineaDeConsejo(m.consejoDeHoy) : null,
+                  pregunta: opciones.length > 1,
+                  // Todos los botones iguales: ninguna es la buena.
+                  opciones: [
                     if (opciones.length == 1)
                       CtaButton(label: opciones.first, onPressed: () => Navigator.of(ctx).pop(0))
                     else

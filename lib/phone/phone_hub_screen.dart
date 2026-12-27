@@ -661,7 +661,7 @@ class _Globo extends StatelessWidget {
 const List<(String, List<String>)> kGruposDeApps = [
   // Ocho como mucho: lo del día a día se ve entero en la primera página.
   ('Cada día', ['mensajes', 'buzon', 'agenda', 'mi-vida', 'agente', 'promotora', 'esquina', 'clinica', 'video']),
-  ('Tu vida fuera', ['imagen', 'tuGimnasio', 'despacho', 'contactos', 'laMesa', 'cuentas', 'equipo', 'negocios', 'patrimonio', 'deportes']),
+  ('Tu vida fuera', ['imagen', 'tuGimnasio', 'despacho', 'contactos', 'laMesa', 'cuentas', 'equipo', 'negocios', 'inversiones', 'patrimonio', 'deportes']),
   ('Ver y consultar', ['tubo', 'cartas', 'guia', 'logros', 'vitrina', 'archivo', 'vestuario']),
 ];
 

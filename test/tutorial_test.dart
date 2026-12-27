@@ -428,7 +428,7 @@ void main() {
     expect(_tu.activo, isFalse);
     // Se resuelve como en la partida: se decide y se lee el resultado. (Quitarlo
     // por detrás ya no vale: cambiar de pestaña no rehace lo que no ha cambiado.)
-    await _tocar(t, find.byWidgetPredicate((w) => w is GhostButton && w.label.toLowerCase() == 'esta vez no'));
+    await _tocar(t, find.byWidgetPredicate((w) => w is BotonDeOpcion && w.texto.toLowerCase() == 'esta vez no'));
     await _tocar(t, _boton('ENTENDIDO'));
     expect(m.pendingEvent, isNull);
     // Al repintar el Inicio, el campamento.

@@ -23,6 +23,7 @@ import 'home_screen.dart';
 import 'league.dart';
 import 'main.dart';
 import 'bolsillo_screen.dart';
+import 'inversiones_screen.dart';
 import 'economia_de_la_partida.dart';
 import 'realismo_config.dart';
 import 'manager.dart';
@@ -254,6 +255,12 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
           colors: const [Color(0xFFF2C14E), Color(0xFF8A5A00)],
           badge: () => m.bolsillo.deudas.where((d) => d.impagos > 0).length,
           builder: (_) => BolsilloScreen(manager: m, alCambiar: cambio),
+        ),
+      if (m.modoDeEconomia != Modo.apagado || m.activeInvestments.isNotEmpty || m.participaciones.isNotEmpty)
+        PhoneApp(
+          id: 'inversiones', label: 'Inversiones', icon: Icons.trending_up,
+          colors: const [Color(0xFF5FE0B0), Color(0xFF0F6B57)],
+          builder: (_) => InversionesScreen(manager: m, alCambiar: cambio),
         ),
       if (m.modoDeDeportes != Modo.apagado)
         PhoneApp(

@@ -179,6 +179,17 @@ extension _Movil on _HomeScreenState {
           builder: (_) => _appBanco(),
         ),
         PhoneApp(
+          id: 'inversiones', label: 'Inversiones', icon: Icons.trending_up,
+          colors: const [Color(0xFF5FE0B0), Color(0xFF0F6B57)],
+          builder: (_) => InversionesScreen(
+            manager: widget.manager,
+            alCambiar: () {
+              _recarga(() {});
+              _autoSave();
+            },
+          ),
+        ),
+        PhoneApp(
           id: 'patrimonio', label: 'Patrimonio', icon: Icons.villa,
           colors: const [Color(0xFFFFD36B), Color(0xFFB8860B)],
           builder: (_) => _appPatrimonio(),
@@ -489,7 +500,8 @@ extension _Movil on _HomeScreenState {
     final int coche = b.coche?.alMes ?? 0;
     final int aMedias = b.aMedias.fold(0, (a, x) => a + x.deEsteMes);
     final int sale = -pagos.where((p) => p.alMes < 0).fold(0, (a, p) => a + p.alMes);
-    final int ingresos = m.totalSponsorIncome + academia + documental + m.sueldoDeEntrenador + entra + max(0, aMedias);
+    final int inversiones = m.rentaDeTusInversiones;
+    final int ingresos = m.totalSponsorIncome + academia + documental + m.sueldoDeEntrenador + entra + max(0, aMedias) + inversiones;
     final int gastos = m.vida.manutencion + gym + equipo + especialistas + medicos + m.currentDiet.monthlyCost + vida + casa + sale + cuotas + coche + b.papeles.alMes + max(0, -aMedias);
     return _pagina([
       TarjetaDelBanco(
@@ -514,6 +526,21 @@ extension _Movil on _HomeScreenState {
         ),
         const SizedBox(height: 14),
       ],
+      FilaLinea(
+        key: const Key('verInversiones'),
+        titulo: 'Tus inversiones',
+        detalle: 'Negocios y participaciones en promotoras',
+        icono: Icons.trending_up,
+        margin: EdgeInsets.zero,
+        onTap: () => Navigator.of(context)
+            .push(MaterialPageRoute<void>(
+                builder: (_) => InversionesScreen(manager: m, alCambiar: () {
+                      _recarga(() {});
+                      _autoSave();
+                    })))
+            .then((_) => _recarga(() {})),
+      ),
+      const SizedBox(height: 14),
       Container(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
         decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(14)),
@@ -524,6 +551,7 @@ extension _Movil on _HomeScreenState {
           if (m.sueldoDeEntrenador > 0) _filaImporte('Entrenador', m.sueldoDeEntrenador),
           if (academia > 0) _filaImporte('Academia', academia),
           if (documental > 0) _filaImporte('Documental', documental),
+          if (inversiones > 0) _filaImporte('Inversiones', inversiones),
           _filaImporte('Gimnasio', -gym),
           if (equipo > 0) _filaImporte('Equipo', -equipo),
           if (especialistas > 0) _filaImporte('Cuerpo técnico', -especialistas),
@@ -544,73 +572,7 @@ extension _Movil on _HomeScreenState {
       ),
       if (m.cuentasDelAno.isNotEmpty) MovimientosDelAno(titulo: 'Movimientos de ${m.year}', cuentas: m.cuentasDelAno),
       if (m.cuentasAnoPasado.isNotEmpty) MovimientosDelAno(titulo: 'Movimientos de ${m.year - 1}', cuentas: m.cuentasAnoPasado),
-      const SizedBox(height: 14),
-      _seccionInversiones(),
     ]);
-  }
-
-  Widget _seccionInversiones() {
-    final m = widget.manager;
-    return _buildBusinessSection(
-      title: 'Inversiones',
-      sectionIcon: Icons.trending_up,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        if (m.activeInvestments.isEmpty)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Tx(t('noInvest'), style: AppTheme.body(size: 12.5, color: AppColors.muted)),
-          )
-        else
-          for (final inv in m.activeInvestments)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Row(children: [
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Tx(inv.name,
-                        style: AppTheme.body(size: 13, color: inv.hasLost ? AppColors.danger : AppColors.text, weight: FontWeight.w700)),
-                    Tx(inv.hasLost ? 'Perdida' : '${inv.returnLabel}  ·  quedan ${inv.monthsLeft} meses',
-                        style: AppTheme.body(size: 11.5, color: inv.hasLost ? AppColors.danger : AppColors.gold)),
-                  ]),
-                ),
-                TagChip(inv.riskLabel, color: AppColors.gold),
-              ]),
-            ),
-        if (m.activeInvestments.length < 3 && m.activo(Sistema.inversiones)) ...[
-          const Divider(height: 16),
-          for (int i = 0; i < availableInvestments.length; i++)
-            _filaInversion(i),
-        ],
-      ]),
-    );
-  }
-
-  Widget _filaInversion(int i) {
-    final m = widget.manager;
-    final data = availableInvestments[i];
-    final int coste = data['cost'] as int;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5),
-      child: Row(children: [
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Tx(data['name'] as String, style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
-            Tx('+${fmtDinero(data['monthlyReturn'] as int)}/mes  ·  ${data['months']} meses',
-                style: AppTheme.body(size: 11, color: AppColors.muted)),
-          ]),
-        ),
-        const SizedBox(width: 8),
-        SizedBox(
-          width: 86,
-          child: GhostButton(
-            label: fmtDinero(coste),
-            height: 34,
-            color: m.money >= coste ? AppColors.gold : null,
-            onPressed: m.money >= coste ? () => _recarga(() => _avisar(m.investMoney(i))) : null,
-          ),
-        ),
-      ]),
-    );
   }
 
   void _avisar(String texto) {

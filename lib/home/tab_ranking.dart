@@ -518,7 +518,7 @@ extension _TabRanking on _HomeScreenState {
                   style: AppTheme.body(size: 13.5,
                       color: soyYo ? AppTheme.skin.ink : AppColors.text, weight: FontWeight.w700)),
               if (p.cinturonPorUnificar.isNotEmpty)
-                Tx('Campeón de ${p.cinturonPorUnificar}, por unificar',
+                Tx(p.cinturonPorUnificar == kInterino ? 'Campeón interino' : 'Campeón de ${p.cinturonPorUnificar}, por unificar',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTheme.body(size: 11, color: AppColors.gold, weight: FontWeight.w700))
@@ -546,7 +546,9 @@ extension _TabRanking on _HomeScreenState {
     final int perdidas = contraTi.where((r) => r.result == 'L').length;
     final String puesto = p.rank == 0
         ? 'Campeón'
-        : p.cinturonPorUnificar.isNotEmpty
+        : p.cinturonPorUnificar == kInterino
+            ? 'Campeón interino'
+            : p.cinturonPorUnificar.isNotEmpty
             ? 'Campeón de ${p.cinturonPorUnificar}'
             : (p.rank <= 15 ? '#${p.rank}' : 'Sin ranking');
     Widget cifra(int n, String etiqueta, Color color) => Expanded(

@@ -25,6 +25,9 @@ import 'cartas.dart';
 import 'ultima_pelea.dart';
 import 'consecuencias.dart';
 import 'manager.dart';
+import 'titulos.dart';
+import 'participaciones.dart';
+import 'recurso.dart';
 import 'carrera_deportes.dart';
 import 'deportistas.dart';
 import 'representantes.dart';
@@ -1097,6 +1100,13 @@ class SaveGame {
     'pesajesTrasBajar': m.pesajesTrasBajar,
     'vaPorElDobleCinturon': m.vaPorElDobleCinturon,
     'revanchaPorElTitulo': m.revanchaPorElTitulo,
+    if (m.interinos.isNotEmpty) 'interinos': {for (final e in m.interinos.entries) e.key: e.value.toJson()},
+    if (m.tiroPorElTitulo case final t?) 'tiroPorElTitulo': [t.$1, t.$2],
+    if (m.recurso case final r?) 'recurso': r.toJson(),
+    if (m.duenoDelPueblo.isNotEmpty) 'duenoDelPueblo': m.duenoDelPueblo,
+    if (m.defensasDelPueblo > 0) 'defensasDelPueblo': m.defensasDelPueblo,
+    if (m.anoDelPueblo > 0) 'anoDelPueblo': m.anoDelPueblo,
+    if (m.participaciones.isNotEmpty) 'participaciones': [for (final p in m.participaciones) p.toRow()],
     'recuperacionDelCorte': m.recuperacionDelCorte,
     'pesaje': m.pesaje == null
         ? null
@@ -1199,6 +1209,8 @@ class SaveGame {
     'boxeo': [m.victoriasBoxeo, m.derrotasBoxeo, m.empatesBoxeo, m.ultimaLlamadaBoxeo, m.boxeadorFirmado],
     'kickboxing': [m.victoriasKick, m.derrotasKick, m.empatesKick, m.ultimaLlamadaKick],
     'anoDelCasting': m.anoDelCasting,
+    if (m.temporadaEnLaCasa case final t?) 'temporadaEnLaCasa': t.toJson(),
+    if (m.anoDeEntrenadorEnLaCasa > 0) 'anoDeEntrenadorEnLaCasa': m.anoDeEntrenadorEnLaCasa,
     'companeros': m.companeros,
     'hijosPeleadores': m.hijosPeleadores,
     if (m.hijoPorEntrenar != null) 'hijoPorEntrenar': m.hijoPorEntrenar,
@@ -1442,6 +1454,11 @@ class SaveGame {
       'rivalSinCampamento': s.rivalSinCampamento,
       'llegadaPronto': s.llegadaPronto,
       'superpelea': s.superpelea,
+      if (s.interino) 'interino': 1,
+      if (s.eliminatoria) 'eliminatoria': 1,
+      if (s.sparringDe.isNotEmpty) 'sparringDe': s.sparringDe,
+      if (s.entrenadores) 'entrenadores': 1,
+      if (s.pueblo) 'pueblo': 1,
       'granPrix': s.granPrix,
       'reality': s.reality,
       'boxeo': s.boxeo,
@@ -1481,6 +1498,11 @@ class SaveGame {
       ..rivalSinCampamento = sf['rivalSinCampamento'] == true
       ..llegadaPronto = sf['llegadaPronto'] as bool?
       ..superpelea = sf['superpelea'] == true
+      ..interino = sf['interino'] == 1
+      ..eliminatoria = sf['eliminatoria'] == 1
+      ..sparringDe = sf['sparringDe'] as String? ?? ''
+      ..entrenadores = sf['entrenadores'] == 1
+      ..pueblo = sf['pueblo'] == 1
       ..granPrix = sf['granPrix'] == true
       ..reality = sf['reality'] == true
       ..boxeo = sf['boxeo'] == true
@@ -1516,6 +1538,8 @@ class SaveGame {
     'pocoAviso': o.pocoAviso,
     'etiqueta': o.etiqueta,
     'superpelea': o.superpelea,
+    if (o.interino) 'interino': 1,
+    if (o.eliminatoria) 'eliminatoria': 1,
     'granPrix': o.granPrix,
     'rivalLiga': o.rivalLiga,
   };
@@ -1872,6 +1896,8 @@ class SaveGame {
       m.ultimaLlamadaKick = _i(kb[3], -9999);
     }
     m.anoDelCasting = _i(d['anoDelCasting'], 0);
+    m.temporadaEnLaCasa = TemporadaDeEntrenador.fromJson(d['temporadaEnLaCasa']);
+    m.anoDeEntrenadorEnLaCasa = _i(d['anoDeEntrenadorEnLaCasa'], 0);
     m.companeros = [for (final n in (d['companeros'] as List? ?? const [])) '$n'];
     m.hijosPeleadores = [for (final n in (d['hijosPeleadores'] as List? ?? const [])) '$n'];
     m.hijoPorEntrenar = d['hijoPorEntrenar'] as String?;
@@ -1983,6 +2009,8 @@ class SaveGame {
             etiqueta: o['etiqueta'] as String?,
           )
             ..superpelea = o['superpelea'] == true
+            ..interino = o['interino'] == 1
+            ..eliminatoria = o['eliminatoria'] == 1
             ..granPrix = o['granPrix'] == true
             ..rivalLiga = o['rivalLiga'] as String? ?? '';
       m.currentOffer = oferta(co)
@@ -2097,6 +2125,23 @@ class SaveGame {
     m.pesajesTrasBajar = _i(d['pesajesTrasBajar'], 99);
     m.vaPorElDobleCinturon = d['vaPorElDobleCinturon'] as bool? ?? false;
     m.revanchaPorElTitulo = d['revanchaPorElTitulo'] as String?;
+    m.interinos.clear();
+    for (final e in (d['interinos'] as Map? ?? const {}).entries) {
+      final Interino? i = Interino.fromJson(e.value);
+      if (i != null) m.interinos['${e.key}'] = i;
+    }
+    final Object? tiro = d['tiroPorElTitulo'];
+    m.tiroPorElTitulo = tiro is List && tiro.length == 2 && tiro[0] is String && tiro[1] is num
+        ? (tiro[0] as String, (tiro[1] as num).toInt())
+        : null;
+    m.recurso = Recurso.fromJson(d['recurso']);
+    m.duenoDelPueblo = d['duenoDelPueblo'] as String? ?? '';
+    m.defensasDelPueblo = _i(d['defensasDelPueblo'], 0);
+    m.anoDelPueblo = _i(d['anoDelPueblo'], 0);
+    m.participaciones = [
+      if (d['participaciones'] case final List l)
+        for (final x in l) ?Participacion.fromRow(x),
+    ];
     m.recuperacionDelCorte = _i(d['recuperacionDelCorte'], 0);
     m.contrato = d['contrato'] is Map ? Contrato.fromJson(Map<String, dynamic>.from(d['contrato'] as Map)) : null;
     m.exclusivaDe = d['exclusivaDe'] as String?;

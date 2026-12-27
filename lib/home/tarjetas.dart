@@ -24,19 +24,15 @@ extension _Tarjetas on _HomeScreenState {
     // Una sola respuesta corta ("Entendido") es un botón normal; con varias, o
     // si es una frase, cada una en su caja y entera.
     final bool unaCorta = opcionB == null && opcionA.length <= 24;
-    return PanelCard(
+    return TarjetaDeDecision(
       etiqueta: etiqueta,
       icono: icono,
       acento: acento,
-      children: [
-        Tx(NameOverrides.textoVisible(titulo).toUpperCase(), style: AppTheme.display(size: 21).copyWith(height: 1.15)),
-        const SizedBox(height: 8),
-        Tx(NameOverrides.textoVisible(descripcion), style: AppTheme.body(size: 15, color: AppColors.text, height: 1.5)),
-        if (consejo.isNotEmpty) ...[
-          const SizedBox(height: 10),
-          LineaDeConsejo(consejo),
-        ],
-        const SizedBox(height: 16),
+      titulo: NameOverrides.textoVisible(titulo).toUpperCase(),
+      texto: NameOverrides.textoVisible(descripcion),
+      consejo: consejo.isEmpty ? null : LineaDeConsejo(consejo),
+      pregunta: opcionB != null,
+      opciones: [
         if (unaCorta)
           CtaButton(label: opcionA, height: 46, color: acento, onColor: AppColors.bg, onPressed: onA)
         else
@@ -484,7 +480,15 @@ extension _Tarjetas on _HomeScreenState {
           tu: m.currentFighter,
           rival: opponent,
           cabecera: m.unificacionContra(opponent) != null
-              ? 'Unificación  ·  campeón contra campeón'
+              ? (m.unificacionContra(opponent) == kInterino
+                  ? 'Unificación  ·  con el campeón interino'
+                  : 'Unificación  ·  campeón contra campeón')
+              : oferta.interino
+              ? 'Cinturón interino'
+              : oferta.eliminatoria
+              ? 'Eliminatoria  ·  el que gane, al título'
+              : m.tienesElTiroPrometido && opponent.rank == 0
+              ? 'Tu pelea por el título'
               : oferta.granPrix
               ? '${oferta.etiqueta ?? 'Torneo'}  ·  ${opponent.rankString}'
               : oferta.superpelea
@@ -571,9 +575,25 @@ extension _Tarjetas on _HomeScreenState {
                   style: AppTheme.body(size: 12, color: AppColors.gold)),
               const SizedBox(height: 6),
             ],
+            if (oferta.interino) ...[
+              Tx(m.eresCampeonInterino
+                      ? 'A cinco asaltos: defiendes tu cinturón interino mientras el campeón sigue de baja. '
+                          'Cuando vuelva, se unifican en una sola pelea.'
+                      : 'El campeón está de baja. A cinco asaltos: el que gane es campeón interino y, cuando '
+                          'vuelva el campeón, se pelean los dos cinturones.',
+                  style: AppTheme.body(size: 12, color: AppColors.gold)),
+              const SizedBox(height: 6),
+            ],
+            if (oferta.eliminatoria) ...[
+              Tx('El que gane pelea por el título en su siguiente combate. El que pierda vuelve a la cola.',
+                  style: AppTheme.body(size: 12, color: AppColors.gold)),
+              const SizedBox(height: 6),
+            ],
             if (m.unificacionContra(opponent) != null) ...[
-              Tx('Campeón contra campeón, a cinco asaltos: cada uno llega con su cinturón y el que gane se '
-                  'queda como único campeón.',
+              Tx(m.unificacionContra(opponent) == kInterino
+                      ? 'A cinco asaltos: campeón contra campeón interino, y el que gane se queda como único campeón.'
+                      : 'Campeón contra campeón, a cinco asaltos: cada uno llega con su cinturón y el que gane se '
+                          'queda como único campeón.',
                   style: AppTheme.body(size: 12, color: AppColors.gold)),
               const SizedBox(height: 6),
             ],

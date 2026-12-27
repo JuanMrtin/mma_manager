@@ -456,6 +456,8 @@ extension _TabPeleador on _HomeScreenState {
             TagChip(disciplina(d).nombreDeCategoria(disciplina(d).categoriaPara(f.weightClass))),
           ] else ...[
             TagChip(f.rankString, color: skin.ink),
+            if (widget.manager.tienesElCinturonDelPueblo)
+              const TagChip('Cinturón del Pueblo', color: AppColors.gold, icono: Icons.emoji_events),
             if (liga != null) TagChip(liga.siglas),
             TagChip(nombrePeso(f.weightClass)),
           ],

@@ -167,7 +167,7 @@ extension _Prepelea on _HomeScreenState {
           const SizedBox(height: 12),
           Row(children: [
             dato('${vivo.wins}-${vivo.losses}-${vivo.draws}', 'RÉCORD'),
-            dato(_puestoDelRival(s) ?? (vivo.cinturonPorUnificar.isNotEmpty ? 'Campeón' : vivo.rankString), 'RANKING'),
+            dato(_puestoDelRival(s) ?? (vivo.cinturonPorUnificar.isNotEmpty && vivo.cinturonPorUnificar != kInterino ? 'Campeón' : vivo.rankString), 'RANKING'),
             Expanded(
               child: Column(children: [
                 SizedBox(
@@ -366,6 +366,25 @@ extension _Prepelea on _HomeScreenState {
               : '$diasPlan días trabajado${planHecho ? '' : ' (aún verde)'}',
           color: plan == null ? AppColors.warning : AppTheme.skin.ink,
           onTap: _elegirPlan,
+        ),
+      if (m.entrenasContraSuDoble || m.puedesTraerSuDoble)
+        TarjetaDePrepelea(
+          key: const Key('tarjetaDoble'),
+          icono: Icons.people_alt,
+          titulo: 'Un sparring como él',
+          estado: m.entrenasContraSuDoble ? 'Entrenando contra su doble' : 'Sin traer',
+          detalle: m.entrenasContraSuDoble
+              ? 'Con su guardia y su estilo: en la jaula te sorprende menos.'
+              : '${guardiaDe(s.opponent)}, como ${s.opponent.name}. Cuesta \$${m.costeDelSparringImitador} y cansa.',
+          color: m.entrenasContraSuDoble ? AppColors.gold : AppColors.chalk,
+          onTap: m.entrenasContraSuDoble
+              ? null
+              : () {
+                  late String texto;
+                  _recarga(() => texto = m.traerSuDoble());
+                  _autoSave();
+                  _avisarArriba(traducir(texto));
+                },
         ),
       if (!s.isKotsFight)
         TarjetaDePrepelea(

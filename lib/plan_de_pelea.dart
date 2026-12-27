@@ -79,3 +79,15 @@ double efectoDelPlan(PlanDePelea p, Fighter yo, Fighter rival, int avances, {boo
   final double trabajo = (avances / kAvancesParaElPlan).clamp(0.3, 1.0);
   return kPremioDelPlan * a * ejecucion * trabajo;
 }
+
+// --- El sparring que pelea como tu rival ---
+
+/// Lo que te ahorra en la jaula haber entrenado contra alguien como él: es como
+/// un 2,5% de forma.
+const double kVentajaDelDoble = 0.025;
+
+/// Lo que cansa: son sesiones a tope.
+const int kFatigaDelDoble = 6;
+
+/// Avances que tienen que quedar para traerlo (seis días).
+const int kAvancesParaElDoble = 3;

@@ -115,7 +115,7 @@ Future<void> _avanzar(WidgetTester t) async {
 Future<void> _leerSucesos(WidgetTester t, Manager m) async {
   for (int i = 0; i < 3 && m.pendingEvent != null; i++) {
     final ev = m.pendingEvent!;
-    final opcion = find.text(traducir(ev.opcion(ev.orden.first)).toUpperCase()).last;
+    final opcion = find.text(traducir(ev.opcion(ev.orden.first))).last;
     await t.ensureVisible(opcion);
     await t.pump(const Duration(milliseconds: 300));
     await t.tap(opcion);

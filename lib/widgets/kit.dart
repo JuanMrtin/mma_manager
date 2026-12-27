@@ -933,9 +933,9 @@ class CtaButton extends StatelessWidget {
   }
 }
 
-/// Una opción de una decisión: la frase entera, a varias líneas y sin encoger
-/// la letra, con su letra delante. Antes eran botones de una línea en
-/// mayúsculas y las frases largas se quedaban diminutas.
+/// Una opción de una decisión: una franja con su letra y la frase entera al
+/// lado, a varias líneas y sin encoger la letra. Antes eran botones de una
+/// línea en mayúsculas y las frases largas se quedaban diminutas.
 class BotonDeOpcion extends StatelessWidget {
   final String texto;
 
@@ -959,61 +959,110 @@ class BotonDeOpcion extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color acento = color ?? AppTheme.skin.ink;
-    final Color fondo = destacado ? acento : AppColors.cardHigh;
-    final Color tinta = destacado ? AppColors.bg : AppColors.text;
-    OutlinedBorder forma(bool abajo) => CorteBorder(
-        cut: AppCut.button,
-        side: BorderSide(color: acento.withValues(alpha: abajo ? 1 : 0.65), width: abajo ? 2 : 1.5));
+    final Color claro = Color.lerp(acento, Colors.white, 0.18)!;
+    final Color hondo = Color.lerp(acento, Colors.black, 0.18)!;
+    final bool conLetra = indice >= 0;
     return AlApoyar(
       activo: onPressed != null,
-      builder: (context, abajo, _) => Material(
-        type: MaterialType.transparency,
-        child: Ink(
-          decoration: ShapeDecoration(
-              color: abajo ? Color.alphaBlend(acento.withValues(alpha: destacado ? 0.8 : 0.22), AppColors.cardHigh) : fondo,
-              shape: forma(abajo)),
-          child: InkWell(
-            customBorder: forma(false),
-            splashFactory: NoSplash.splashFactory,
-            highlightColor: Colors.transparent,
-            onTap: onPressed == null
-                ? null
-                : () {
-                    sfx(Sfx.tap);
-                    onPressed!();
-                  },
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 60),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
-                child: Row(children: [
-                  if (indice >= 0) ...[
-                    Container(
-                      width: 32,
-                      height: 32,
-                      alignment: Alignment.center,
-                      decoration: ShapeDecoration(
-                          color: destacado ? AppColors.bg : acento, shape: const OctagonBorder(cut: 9)),
-                      child: Text(String.fromCharCode(65 + indice),
-                          textScaler: TextScaler.noScaling,
-                          style: AppTheme.display(size: 17, color: destacado ? acento : AppColors.bg)),
-                    ),
-                    const SizedBox(width: 12),
-                  ],
-                  Expanded(
-                    child: Tx(texto,
-                        style: AppTheme.body(size: 15.5, color: tinta, weight: FontWeight.w600, height: 1.3)),
+      builder: (context, abajo, _) {
+        // Pulsado se llena entero del color: se ve bajo el dedo cuál se ha tocado.
+        final bool lleno = destacado || abajo;
+        final Color tinta = lleno ? AppColors.bg : AppColors.text;
+        final OutlinedBorder forma = CorteBorder(
+            cut: AppCut.button, side: BorderSide(color: lleno ? claro : acento.withValues(alpha: 0.8), width: 1.5));
+        return Transform.scale(
+          scale: abajo ? 0.98 : 1,
+          child: Material(
+            type: MaterialType.transparency,
+            child: ClipPath(
+              clipper: ShapeBorderClipper(shape: forma),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.centerLeft,
+                    end: Alignment.centerRight,
+                    colors: lleno
+                        ? [claro, acento]
+                        : [Color.alphaBlend(acento.withValues(alpha: 0.16), AppColors.cardHigh), AppColors.cardHigh],
                   ),
-                  const SizedBox(width: 6),
-                  Icon(Icons.chevron_right, size: 22, color: destacado ? AppColors.bg : acento),
-                ]),
+                ),
+                child: DecoratedBox(
+                  position: DecorationPosition.foreground,
+                  decoration: ShapeDecoration(shape: forma),
+                  child: InkWell(
+                    splashFactory: NoSplash.splashFactory,
+                    highlightColor: Colors.transparent,
+                    onTap: onPressed == null
+                        ? null
+                        : () {
+                            sfx(Sfx.tap);
+                            onPressed!();
+                          },
+                    child: Stack(children: [
+                      if (conLetra)
+                        Positioned(
+                          left: 0,
+                          top: 0,
+                          bottom: 0,
+                          width: 50,
+                          child: CustomPaint(
+                            painter: _FranjaDeLetra(lleno ? [AppColors.bg, AppColors.bg] : [claro, hondo]),
+                            child: Align(
+                              alignment: const Alignment(-0.25, 0),
+                              child: Text(String.fromCharCode(65 + indice),
+                                  textScaler: TextScaler.noScaling,
+                                  style: AppTheme.display(size: 26, color: lleno ? claro : AppColors.bg)),
+                            ),
+                          ),
+                        ),
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 64),
+                        child: Padding(
+                          padding: EdgeInsets.fromLTRB(conLetra ? 60 : 16, 13, 10, 13),
+                          child: Row(children: [
+                            Expanded(
+                              child: Tx(texto,
+                                  style: AppTheme.body(size: 16, color: tinta, weight: FontWeight.w700, height: 1.32)),
+                            ),
+                            const SizedBox(width: 6),
+                            Icon(Icons.arrow_forward, size: 20, color: lleno ? AppColors.bg : acento),
+                          ]),
+                        ),
+                      ),
+                    ]),
+                  ),
+                ),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
+}
+
+/// La franja de la letra, con el canto de la derecha inclinado como las cintas.
+class _FranjaDeLetra extends CustomPainter {
+  final List<Color> colores;
+  const _FranjaDeLetra(this.colores);
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, 0)
+        ..lineTo(s.width, 0)
+        ..lineTo(s.width - 10, s.height)
+        ..lineTo(0, s.height)
+        ..close(),
+      Paint()
+        ..shader = LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: colores)
+            .createShader(Offset.zero & s),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_FranjaDeLetra o) => o.colores[0] != colores[0] || o.colores[1] != colores[1];
 }
 
 /// Botón secundario: superficie neutra y filo discreto.

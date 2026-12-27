@@ -125,6 +125,7 @@ const Map<String, (String, List<String>)> kParaQueSirve = {
   'tubo': ('Vídeos del mundo de la pelea.', ['Análisis, previas y lo que opinan de ti.', 'Es para mirar: aquí no se decide nada.']),
   'marcas': ('Marcas que te pagan cada mes.', ['Firma hasta llenar los huecos.', 'Lee la letra pequeña: algunas exigen cosas a cambio.']),
   'banco': ('Tu dinero, línea a línea.', ['Lo que entra y lo que se va cada mes.', 'Si te quedas en rojo, aquí ves por qué.']),
+  'inversiones': ('Dinero que trabaja por ti.', ['Negocios que pagan cada mes y devuelven lo puesto al terminar.', 'Participaciones en promotoras: caras, y rinden más si suben en popularidad.', 'Siguen siendo tuyas cuando dejes de pelear.']),
   'patrimonio': ('En qué convertir el dinero.', ['Tu casa, la de tus padres y otras compras grandes.', 'Algunas ayudan a descansar; todas cuestan mantenerlas.']),
   'mi-vida': ('Los tuyos y tu tiempo.', ['Ve a ver a tu gente con las tardes libres del mes.', 'Si faltas mucho, en casa se nota.', 'Tu bolsillo, tus deudas y cómo te ven.']),
   'promotora': ('Tu contrato y lo que piensan de ti.', ['Las peleas que te quedan y lo que cobras.', 'Mira si están contentos contigo: se nota al renovar.']),

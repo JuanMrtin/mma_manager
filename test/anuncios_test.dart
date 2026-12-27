@@ -416,7 +416,7 @@ void main() {
         }
         // Al pasar el mes puede salir una decisión: se contesta y se sigue.
         for (int k = 0; k < 12 && find.byType(Dialog).evaluate().isNotEmpty; k++) {
-          final boton = find.descendant(of: find.byType(Dialog), matching: find.byWidgetPredicate((w) => w is CtaButton || w is GhostButton));
+          final boton = find.descendant(of: find.byType(Dialog), matching: find.byWidgetPredicate((w) => w is CtaButton || w is GhostButton || w is BotonDeOpcion));
           if (boton.evaluate().isNotEmpty) await t.tap(boton.first, warnIfMissed: false);
           await t.pump(const Duration(milliseconds: 400));
         }

@@ -315,6 +315,17 @@ class Archivo {
     sucio = true;
   }
 
+  /// La comisión anula una pelea: pasa a "sin resultado" también en la memoria
+  /// del mundo. Es la última de ese mes entre los dos.
+  void anularPelea(int a, int b, {required int cuando}) {
+    for (final h in de(a).reversed) {
+      if (h.tipo != TipoDeHecho.pelea || h.cuando != cuando || !h.quien.contains(b)) continue;
+      h.datos['r'] = 'NC';
+      sucio = true;
+      return;
+    }
+  }
+
   /// Los que se recuerdan cambian de nombre con los demás.
   void renombrar(Map<String, String> cambios) {
     for (final f in fichas.values) {

@@ -1,7 +1,7 @@
 part of '../home_screen.dart';
 
 /// Qué le pasó al cinturón en esta pelea.
-enum _Cinturon { nada, ganado, retenido, perdido }
+enum _Cinturon { nada, ganado, retenido, perdido, interinoGanado, interinoRetenido, interinoPerdido, puebloGanado, puebloRetenido, puebloPerdido }
 
 /// El resultado oficial, a pantalla completa. Cuando se abre, la pelea ya está
 /// anotada en la carrera: esto solo la cuenta.
@@ -128,7 +128,9 @@ class _SecuenciaResultadoState extends State<_SecuenciaResultado> {
       );
     }
     return ConfettiOverlay(
-      trigger: widget.cinturon == _Cinturon.ganado,
+      trigger: widget.cinturon == _Cinturon.ganado ||
+          widget.cinturon == _Cinturon.interinoGanado ||
+          widget.cinturon == _Cinturon.puebloGanado,
       child: _PantallaResultado(
         estado: _estado,
         engine: widget.engine,
@@ -612,11 +614,19 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
   }
 
   Widget _bandaCinturon() {
-    final bool perdido = widget.cinturon == _Cinturon.perdido;
+    final bool perdido = widget.cinturon == _Cinturon.perdido ||
+        widget.cinturon == _Cinturon.interinoPerdido ||
+        widget.cinturon == _Cinturon.puebloPerdido;
     final Color c = perdido ? AppColors.danger : AppColors.gold;
     final String titulo = switch (widget.cinturon) {
       _Cinturon.ganado => 'Nuevo campeón',
       _Cinturon.retenido => 'Cinturón retenido',
+      _Cinturon.interinoGanado => 'Campeón interino',
+      _Cinturon.interinoRetenido => 'Cinturón interino retenido',
+      _Cinturon.interinoPerdido => 'Cinturón interino perdido',
+      _Cinturon.puebloGanado => 'Cinturón del Pueblo',
+      _Cinturon.puebloRetenido => 'Cinturón del Pueblo retenido',
+      _Cinturon.puebloPerdido => 'Cinturón del Pueblo perdido',
       _ => 'Cinturón perdido',
     };
     return OctaCard(

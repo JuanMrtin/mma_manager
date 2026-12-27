@@ -69,3 +69,59 @@ bool puedeIrAlCasting({
   required bool yaLoGano,
 }) =>
     !yaLoGano && !enLaUfa && edad >= 21 && edad <= 32 && peleasPro >= 3 && prestigioDeSuLiga < 48;
+
+// --- Entrenar en La Casa ---
+//
+// A las estrellas de la UFA a veces les ofrecen ser el entrenador de un equipo
+// del programa contra otra estrella de su peso. Sus chicos pelean durante la
+// temporada y, al acabar, los dos entrenadores se miden en un estelar.
+// (test/reality_entrenador_test.dart)
+
+/// Mes en que se ofrece (no el del casting).
+const int kMesDeEntrenadores = 7;
+
+/// De cada cien años en que podrías, los que te llaman.
+const int kProbDeEntrenador = 35;
+
+/// Años que pasan antes de volver a llamarte.
+const int kAnosEntreTemporadas = 3;
+
+/// Avances hasta la pelea de entrenadores: unos cuatro meses.
+const int kAvancesHastaLosEntrenadores = 60;
+
+/// Avances entre un momento de la temporada y el siguiente.
+const int kAvancesEntreMomentos = 14;
+
+/// Combates entre los dos equipos.
+const int kCombatesDeEquipo = 4;
+
+class TemporadaDeEntrenador {
+  /// El entrenador del otro equipo.
+  final String rival;
+
+  /// 0 elegir equipo, 1 cómo entrenar, 2 el que quiere irse, 3 los combates.
+  int fase;
+
+  /// El avance del próximo momento.
+  int proximo;
+
+  /// Lo que suman tus decisiones: cada punto, un 6% más por combate.
+  int ventaja;
+
+  /// Cómo se llama el equipo de casa y el chico que quiere irse.
+  String chico;
+
+  TemporadaDeEntrenador({required this.rival, this.fase = 0, this.proximo = 0, this.ventaja = 0, this.chico = ''});
+
+  Map<String, dynamic> toJson() => {'r': rival, 'f': fase, 'p': proximo, 'v': ventaja, if (chico.isNotEmpty) 'c': chico};
+
+  static TemporadaDeEntrenador? fromJson(Object? d) {
+    if (d is! Map || d['r'] is! String) return null;
+    int n(String k) => (d[k] as num?)?.toInt() ?? 0;
+    return TemporadaDeEntrenador(
+        rival: d['r'] as String, fase: n('f'), proximo: n('p'), ventaja: n('v'), chico: d['c'] as String? ?? '');
+  }
+}
+
+/// La probabilidad de que tu chico gane su combate.
+double probDeTuEquipo(int ventaja) => (0.5 + ventaja * 0.06).clamp(0.2, 0.8);

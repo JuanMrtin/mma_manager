@@ -198,7 +198,7 @@ void main() {
     }
     await _montar(t, HomeScreen(manager: m));
     await _pasos(t, 12);
-    await Scrollable.ensureVisible(t.element(find.text('LLAMAR CADA NOCHE')), alignment: 0.9);
+    await Scrollable.ensureVisible(t.element(find.text('Llamar cada noche')), alignment: 0.9);
     await _pasos(t);
     await _foto(t, 'inicio_hospital');
   });
@@ -217,8 +217,8 @@ void main() {
     await _montar(t, DespuesScreen(manager: m));
     await _toca(t, 'pasarMes');
     await _foto(t, 'negocios_decision');
-    expect(find.text('PAGAR LA DEUDA'), findsWidgets);
-    await t.tap(find.text('PAGAR LA DEUDA').last);
+    expect(find.text('Pagar la deuda'), findsWidgets);
+    await t.tap(find.text('Pagar la deuda').last);
     await _pasos(t);
     await _foto(t, 'negocios_resultado');
     expect(m.pendingEvent, isNull);
@@ -265,8 +265,8 @@ void main() {
       lista(tipo);
       await _montar(t, HomeScreen(manager: m));
       await _pasos(t, 12);
-      final String boton = (a ? m.pendingEvent!.optionA : m.pendingEvent!.optionB).toUpperCase();
-      final String ultimo = m.pendingEvent!.optionB.toUpperCase();
+      final String boton = a ? m.pendingEvent!.optionA : m.pendingEvent!.optionB;
+      final String ultimo = m.pendingEvent!.optionB;
       await Scrollable.ensureVisible(t.element(find.text(ultimo)), alignment: 0.95);
       await _pasos(t);
       await _foto(t, 'oficio_${tipo.name}');
@@ -357,7 +357,7 @@ void main() {
       final ev = m.pendingEvent!;
       await _montar(t, HomeScreen(manager: m));
       await _pasos(t, 10);
-      final String ultimo = ev.opcion(ev.orden.last).toUpperCase();
+      final String ultimo = ev.opcion(ev.orden.last);
       expect(find.text(ultimo), findsWidgets, reason: tipo.name);
       await Scrollable.ensureVisible(t.element(find.text(ultimo).last), alignment: 0.95);
       await _pasos(t, 3);
@@ -366,7 +366,7 @@ void main() {
         continue;
       }
       await _foto(t, 'carrera_${tipo.name}');
-      await t.tap(find.text(ev.optionA.toUpperCase()).last);
+      await t.tap(find.text(ev.optionA).last);
       await _pasos(t, 10);
       await _foto(t, 'carrera_${tipo.name}_despues');
     }
