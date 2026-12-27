@@ -18288,3 +18288,7 @@ PT: Você entrega a posição para buscar a finalização.
 ES: De pie te quedas sin saber qué hacer.
 EN: On your feet you don’t know what to do.
 PT: Em pé você não sabe o que fazer.
+
+ES: {0} se ha hecho con el cinturón: la promotora retira la oferta y busca otro rival para {1}.
+EN: {0} has taken the belt: the promotion withdraws the offer and looks for another opponent for {1}.
+PT: {0} ficou com o cinturão: a promotora retira a proposta e procura outro adversário para {1}.

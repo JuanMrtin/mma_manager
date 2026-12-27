@@ -24342,6 +24342,7 @@ const Map<String, String> kEsPt = {
   '{0} se ha dejado la libreta abierta. Hay una página con tu nombre.': '{0} deixou o caderno aberto. Tem uma página com o seu nome.',
   '{0} se ha equivocado de día con los billetes. Nueve horas en un aeropuerto.': '{0} errou o dia das passagens. Nove horas num aeroporto.',
   '{0} se ha ganado un sitio en nuestro radar internacional.': '{0} ganhou um lugar no nosso radar internacional.',
+  '{0} se ha hecho con el cinturón: la promotora retira la oferta y busca otro rival para {1}.': '{0} ficou com o cinturão: a promotora retira a proposta e procura outro adversário para {1}.',
   '{0} se ha hecho imprescindible': '{0} se tornou imprescindível',
   '{0} se ha ido con otro sin despedirse de nadie.': '{0} foi embora com outro sem se despedir de ninguém.',
   '{0} se ha ido del gimnasio en mitad de tu sparring.': '{0} saiu da academia no meio do seu sparring.',

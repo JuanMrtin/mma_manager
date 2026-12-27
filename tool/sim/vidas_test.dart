@@ -278,7 +278,8 @@ class Vida {
     }
     if (a is List && b is List) {
       if (a.length != b.length) {
-        out.add('$ruta: ${a.length} elementos → ${b.length}');
+        final Set<String> x = {for (final e in a) jsonEncode(e)}, y = {for (final e in b) jsonEncode(e)};
+        out.add('$ruta: ${a.length} elementos → ${b.length}; de menos ${[for (final s in x.difference(y).take(2)) _corta(s)]}, de más ${[for (final s in y.difference(x).take(2)) _corta(s)]}');
         return;
       }
       for (int i = 0; i < a.length; i++) {
@@ -288,6 +289,8 @@ class Vida {
     }
     if (a != b) out.add('$ruta: ${_corto(a)} → ${_corto(b)}');
   }
+
+  String _corta(String s) => s.length > 220 ? '${s.substring(0, 220)}…' : s;
 
   String _corto(Object? o) {
     final String s = '$o';

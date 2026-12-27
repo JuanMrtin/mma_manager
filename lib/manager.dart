@@ -1651,6 +1651,25 @@ Manager({
   // --- MOTOR DE TIEMPO Y EVENTOS ---
   // ========================================================================
   void advanceWeek() {
+    _avanzarLaSemana();
+    _ofertaAlDia();
+  }
+
+  /// Quien te ofrecían se ha hecho con el cinturón mientras tanto: la pelea
+  /// pasaba a ser por el título sin que estés arriba para disputarlo.
+  void _ofertaAlDia() {
+    final FightOffer? o = currentOffer;
+    final League? liga = currentLeague;
+    if (o == null || liga == null || !isProfessional || !ligaTieneTitulo(liga)) return;
+    if (o.superpelea || o.granPrix || o.peso != null || vaPorElDobleCinturon) return;
+    final f = currentFighter;
+    if (o.opponent.rank != 0 || f.rank <= 5 || revanchaPorElTitulo == o.opponent.name) return;
+    if (f.rank <= 10 && f.history.any((h) => h.opponentName == o.opponent.name)) return;
+    currentOffer = null;
+    _addSocialNews('${o.opponent.name} se ha hecho con el cinturón: la promotora retira la oferta y busca otro rival para ${f.name}.');
+  }
+
+  void _avanzarLaSemana() {
     // Una carrera retirada no avanza. Sin esta guarda el calendario seguía
     // corriendo detrás de la pantalla de legado: se cobraba el gimnasio, el
     // coste de vida y los patrocinios de un peleador que ya no compite.
@@ -2043,12 +2062,15 @@ Manager({
     if (abiertas.isEmpty) return;
     // A quien fue alguien y viene ganando no se le manda a la de entrada.
     final bool ganando = currentFighter.wins - currentFighter.losses >= 5;
+    // La de debut no es para quien ya tiene carrera y viene ganando.
+    final bool sinDebut = currentFighter.wins - currentFighter.losses >= 4 && currentFighter.wins + currentFighter.losses >= 8;
+    bool sirve(League l) => !(sinDebut && l.acronym == 'AFL');
     bool vale(League l) => !fueAlguien
-        ? prestigioDeFabrica(l) < 20 && !(ganando && l.acronym == 'AFL')
+        ? prestigioDeFabrica(l) < 20 && sirve(l)
         : prestigioDeFabrica(l) >= 20 && (ganando ? !esLigaDeEntrada(l) && prestigioDeFabrica(l) <= 75 : esLigaDeEntrada(l));
     bool espera(League l) => (_leagueCooldowns[l.acronym] ?? 0) > currentAbsWeek;
     final List<League> suyas = [for (final l in abiertas) if (vale(l) && !espera(l)) l];
-    final League liga = suyas.isNotEmpty ? suyas[nuevoAzar().nextInt(suyas.length)] : abiertas.firstWhere((l) => !espera(l), orElse: () => abiertas.first);
+    final League liga = suyas.isNotEmpty ? suyas[nuevoAzar().nextInt(suyas.length)] : abiertas.firstWhere((l) => !espera(l) && sirve(l), orElse: () => abiertas.firstWhere(sirve, orElse: () => abiertas.first));
     rachaParaVolver.remove(liga.acronym);
     currentLeagueOffer = LeagueOffer(liga, 2, liga.basePurse);
     _addSocialNews('Nadie más llamaba a ${currentFighter.name}. La ${liga.siglas} le da otra oportunidad: dos peleas, y a empezar de nuevo.');

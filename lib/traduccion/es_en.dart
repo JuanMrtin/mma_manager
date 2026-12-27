@@ -24342,6 +24342,7 @@ const Map<String, String> kEsEn = {
   '{0} se ha dejado la libreta abierta. Hay una página con tu nombre.': '{0} has left the notebook open. There\'s a page with your name on it.',
   '{0} se ha equivocado de día con los billetes. Nueve horas en un aeropuerto.': '{0} got the date wrong on the tickets. Nine hours in an airport.',
   '{0} se ha ganado un sitio en nuestro radar internacional.': '{0} has earned a spot on our international radar.',
+  '{0} se ha hecho con el cinturón: la promotora retira la oferta y busca otro rival para {1}.': '{0} has taken the belt: the promotion withdraws the offer and looks for another opponent for {1}.',
   '{0} se ha hecho imprescindible': '{0} has become indispensable',
   '{0} se ha ido con otro sin despedirse de nadie.': '{0} left with another coach without saying goodbye to anyone.',
   '{0} se ha ido del gimnasio en mitad de tu sparring.': '{0} walked out in the middle of your sparring.',
