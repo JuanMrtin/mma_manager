@@ -7199,14 +7199,17 @@ Manager({
   /// liga en la que se retiró, o a una de nivel medio.
   League _ligaDeLaVuelta() {
     final f = currentFighter;
-    League? por(String acr) => availableLeagues.where((l) => l.acronym == acr).firstOrNull;
+    // Una promotora cerrada no llama a nadie.
+    final List<League> abiertas = availableLeagues.where(ligaActiva).toList();
+    League? por(String acr) => abiertas.where((l) => l.acronym == acr).firstOrNull;
     if (f.titleWins > 0 || f.legacyScore >= 200) {
-      return (peleasEnLaUfa > 0 ? por('UFA') : null) ?? por('PFC') ?? availableLeagues.last;
+      return (peleasEnLaUfa > 0 ? por('UFA') : null) ?? por('PFC') ?? abiertas.last;
     }
     final String ultima = f.history.isEmpty ? '' : f.history.first.leagueName;
-    final League? suya = availableLeagues.where((l) => l.name == ultima || l.acronym == ultima).firstOrNull;
+    final League? suya = abiertas.where((l) => l.name == ultima || l.acronym == ultima).firstOrNull;
     if (suya != null && suya.acronym != 'DWC' && suya.acronym != 'IMAF') return suya;
-    return availableLeagues.where((l) => l.prestige >= 40 && l.prestige <= 60).firstOrNull ?? availableLeagues[2];
+    return abiertas.where((l) => l.prestige >= 40 && l.prestige <= 60).firstOrNull ??
+        abiertas.where((l) => l.acronym != 'DWC' && l.acronym != 'IMAF').first;
   }
 
   /// Vuelves: la carrera sigue, sin contrato y con la oferta encima de la mesa.

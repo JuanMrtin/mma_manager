@@ -1314,13 +1314,14 @@ extension DeportesDeLaPartida on Manager {
     if (s == Salio.pierde) texto += _deberesDe(x);
     texto += loQueDejaEnTuCasa(o, s, titulo: sf.tituloDeporte);
     if (f.total == 1 && currentFighter.history.isNotEmpty) texto += '\nTu primera en ${x.nombre.toLowerCase()}. Va aparte del récord de la jaula.';
-    _seAcaba();
     fatigue = (fatigue + 18).clamp(0, 100);
+    // La baja médica, antes de que pase delante la otra fecha: si no llegas, se cae.
     final Suspension? sus = suspensionTrasPelea(perdio: s == Salio.pierde, metodo: r.antesDelLimite ? 'KO' : 'DEC', saludCabeza: r.cabeza);
     if (sus != null) {
       final String t = suspender(sus);
       if (t.isNotEmpty) texto += '\n$t';
     }
+    _seAcaba();
     weeksSinceLastFight = 0;
     advanceWeek();
     revisarLogrosDeDeporte();
