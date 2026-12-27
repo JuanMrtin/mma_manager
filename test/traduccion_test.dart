@@ -269,6 +269,11 @@ void main() {
       expect(traducirA('pt', 'Pesaje oficial'), 'Pesagem oficial');
     });
 
+    test('una palabra en minúscula no sale con las mayúsculas al revés', () {
+      expect(traducirA('en', 'muay thai'), 'muay thai');
+      expect(traducirA('pt', 'muay thai'), 'muay thai');
+    });
+
     test('plantilla con datos', () {
       expect(traducirA('en', 'Faltan 12 días para la pelea'), isNot(contains('Faltan')));
       expect(traducirA('en', 'Quedan 12 días para la pelea'), '12 days until the fight');

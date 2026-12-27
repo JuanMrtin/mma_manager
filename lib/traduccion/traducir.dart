@@ -447,6 +447,10 @@ class _Idioma {
     // Empezaba en minúscula (una palabra dentro de una frase): también la traducida.
     final String? primera = letras.isEmpty ? null : letras.first;
     if (primera != null && primera != primera.toUpperCase() && original.startsWith(primera)) {
+      // La del diccionario puede ser un rótulo entero en mayúsculas: bajar solo
+      // la primera dejaba «mUAY THAI». Las siglas, cortas, se quedan.
+      final String suyas = _letra.allMatches(traducido).map((m) => m.group(0)!).join();
+      if (suyas.length >= 5 && suyas == suyas.toUpperCase()) return traducido.toLowerCase();
       final int i = traducido.indexOf(_letra);
       if (i >= 0) return traducido.substring(0, i) + traducido[i].toLowerCase() + traducido.substring(i + 1);
     }
