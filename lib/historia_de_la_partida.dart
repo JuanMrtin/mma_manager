@@ -687,7 +687,7 @@ extension HistoriaDeLaPartida on Manager {
     final List<Hallazgo> l = [];
     void pon(TipoDeHallazgo t, int a, {int b = 0, int n = 0, String org = '', String donde = ''}) {
       final h = Hallazgo(t, a, b: b, n: n, org: org, donde: donde, cuando: mesDeHoy);
-      if (a > 0 && !ya.contains(h.huella)) l.add(h);
+      if (a > 0 && !ya.contains(h.huella) && seSabeQuien(h)) l.add(h);
     }
 
     // Dos del mismo gimnasio, campeones el mismo año.
@@ -735,6 +735,9 @@ extension HistoriaDeLaPartida on Manager {
     final de = mio.isNotEmpty && r.nextInt(3) > 0 ? mio : l;
     return de[r.nextInt(de.length)];
   }
+
+  /// Si de los dos se sabe aún el nombre: sin él, la historia no se cuenta.
+  bool seSabeQuien(Hallazgo h) => nombreDeId(h.a).isNotEmpty && (h.b == 0 || nombreDeId(h.b).isNotEmpty);
 
   String contarHallazgo(Hallazgo h) {
     final String a = nombreDeId(h.a), b = nombreDeId(h.b), org = siglasDeOrg(h.org);

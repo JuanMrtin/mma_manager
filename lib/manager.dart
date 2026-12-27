@@ -19106,6 +19106,7 @@ Manager({
       retirementReason = reason;
       retirementAge = currentFighter.age;
       retirementYear = year;
+      dejarLosCinturonesDeOtrosDeportes();
       _addSocialNews('${currentFighter.name} cuelga los guantes. $reason');
       ponerAlDiaLaVitrina();
       seVanAlMuro([currentFighter]);
@@ -19117,6 +19118,8 @@ Manager({
     retirementAge = currentFighter.age;
     retirementYear = year;
     recordarRetirada(currentFighter, contigo: true);
+    // Aquí y no al pasar el mes: con los otros deportes apagados no llegaba.
+    dejarLosCinturonesDeOtrosDeportes();
     ponerAlDiaLaVitrina();
     seVanAlMuro([currentFighter]);
     _hito(TipoHito.retirada, 'Cuelgas los guantes',

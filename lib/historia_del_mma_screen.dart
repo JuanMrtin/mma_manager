@@ -297,7 +297,7 @@ class _HistoriaDelMmaScreenState extends State<HistoriaDelMmaScreen> {
       if (s.isNotEmpty) (por[h.ano] ??= []).add(s);
     }
     final anos = por.keys.toList()..sort((a, b) => b.compareTo(a));
-    final halla = m.laHistoria.hallazgos;
+    final halla = [for (final h in m.laHistoria.hallazgos) if (m.seSabeQuien(h)) h];
     if (anos.isEmpty && halla.isEmpty) {
       return const [OctaCard(child: EmptyNote(icono: Icons.newspaper, texto: 'Las primeras portadas se están escribiendo ahora.'))];
     }
