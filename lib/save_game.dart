@@ -781,6 +781,7 @@ class SaveGame {
         (f.creado ? 1 : 0) + (f.pasoPorLaUfa ? 2 : 0),
         indice(paises, f.pais),
         f.id,
+        if (f.cinturonPorUnificar.isNotEmpty) f.cinturonPorUnificar,
         ];
 
     return {
@@ -854,6 +855,7 @@ class SaveGame {
       // Las de antes no lo guardaban: se deduce al cargar (ponerNacionalidades).
       if (r.length > 31 && r[31] is int && (r[31] as int) < paises.length) f.pais = paises[r[31] as int];
       if (r.length > 32) f.id = _i(r[32]);
+      if (r.length > 33 && r[33] is String) f.cinturonPorUnificar = r[33] as String;
       return f;
     }
 
@@ -1380,6 +1382,7 @@ class SaveGame {
     'subs': f.subs,
     'winStreak': f.winStreak,
     'rank': f.rank,
+    if (f.cinturonPorUnificar.isNotEmpty) 'porUnificar': f.cinturonPorUnificar,
     'striking': f.striking,
     'grappling': f.grappling,
     'submissions': f.submissions,
@@ -2188,6 +2191,7 @@ class SaveGame {
     f.subs = _i(d['subs']);
     f.winStreak = _i(d['winStreak'], 0);
     f.rank = _i(d['rank']);
+    f.cinturonPorUnificar = d['porUnificar'] as String? ?? '';
     f.maxChin = _i(d['maxChin'], 100);
     f.maxCardio = _i(d['maxCardio'], 100);
     f.maxPower = _i(d['maxPower'], 100);

@@ -610,6 +610,8 @@ extension _TabInicio on _HomeScreenState {
         // Una noche de boxeo no es una noche de MMA de tu promotora.
         : s.boxeo
             ? m.deporteDeLaNoche != null ? '${m.nombreDeLaNoche}  ·  ${m.reglasDeLaNoche}' : (s.kick ? '${m.nocheDeBoxeo}  ·  Kickboxing, a 3 asaltos' : '${m.nocheDeBoxeo}  ·  Boxeo, a 12 asaltos')
+        : m.unificacionContra(s.opponent) != null
+            ? '${m.eventoDeLaPelea}  ·  Campeón contra campeón'
         : s.reality || s.nacional || s.granPrix || s.superpelea || !m.isProfessional || m.currentLeague == null
             ? (ciudad == null
                 ? (m.currentLeague?.name ?? 'Próxima pelea')

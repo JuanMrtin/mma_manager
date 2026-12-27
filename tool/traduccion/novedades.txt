@@ -1743,3 +1743,47 @@ PT: {0} absorve {1}: seu contrato continua, agora no {2}. Você chega como desaf
 ES: ¡UNIFICACIÓN! {0} contra {1}: un solo cinturón para {2}.
 EN: UNIFICATION! {0} vs {1}: one belt for {2}.
 PT: UNIFICAÇÃO! {0} contra {1}: um só cinturão para o {2}.
+
+ES: CAMPEÓN DE {0}
+EN: {0} CHAMPION
+PT: CAMPEÃO DO {0}
+
+ES: Campeón de {0}
+EN: {0} champion
+PT: Campeão do {0}
+
+ES: Campeón de {0}, por unificar
+EN: {0} champion, unification pending
+PT: Campeão do {0}, a unificar
+
+ES: Unificación
+EN: Unification
+PT: Unificação
+
+ES: campeón contra campeón
+EN: champion vs champion
+PT: campeão contra campeão
+
+ES: Campeón contra campeón
+EN: Champion vs champion
+PT: Campeão contra campeão
+
+ES: Campeón contra campeón, a cinco asaltos: cada uno llega con su cinturón y el que gane se queda como único campeón.
+EN: Champion vs champion, five rounds: each one brings his belt and the winner is left as the only champion.
+PT: Campeão contra campeão, em cinco assaltos: cada um chega com o seu cinturão e quem vencer fica como único campeão.
+
+ES: Unificación: campeón contra campeón, a {0} asaltos
+EN: Unification: champion vs champion, {0} rounds
+PT: Unificação: campeão contra campeão, em {0} assaltos
+
+ES: ¡UNIFICADO! {0} es el campeón indiscutido del {1} de {2}.
+EN: UNIFIED! {0} is the undisputed {1} champion of {2}.
+PT: UNIFICADO! {0} é o campeão indiscutível do {1} do {2}.
+
+ES: Unificación  ·  campeón contra campeón
+EN: Unification  ·  champion vs champion
+PT: Unificação  ·  campeão contra campeão
+
+ES: {0}  ·  Campeón contra campeón
+EN: {0}  ·  Champion vs champion
+PT: {0}  ·  Campeão contra campeão

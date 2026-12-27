@@ -475,7 +475,9 @@ extension _Tarjetas on _HomeScreenState {
         TutorialAncla(AnclaTutorial.ofertaPelea, child: FightPoster(
           tu: m.currentFighter,
           rival: opponent,
-          cabecera: oferta.granPrix
+          cabecera: m.unificacionContra(opponent) != null
+              ? 'Unificación  ·  campeón contra campeón'
+              : oferta.granPrix
               ? '${oferta.etiqueta ?? 'Torneo'}  ·  ${opponent.rankString}'
               : oferta.superpelea
               ? 'Superpelea  ·  campeón de ${oferta.rivalLiga}'
@@ -558,6 +560,12 @@ extension _Tarjetas on _HomeScreenState {
             const SizedBox(height: 6),
             if (oferta.granPrix) ...[
               Tx('Pelea del torneo: cuenta en tu récord, no en el ranking. Si la rechazas, quedas fuera del torneo.',
+                  style: AppTheme.body(size: 12, color: AppColors.gold)),
+              const SizedBox(height: 6),
+            ],
+            if (m.unificacionContra(opponent) != null) ...[
+              Tx('Campeón contra campeón, a cinco asaltos: cada uno llega con su cinturón y el que gane se '
+                  'queda como único campeón.',
                   style: AppTheme.body(size: 12, color: AppColors.gold)),
               const SizedBox(height: 6),
             ],

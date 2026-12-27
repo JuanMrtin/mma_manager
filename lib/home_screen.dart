@@ -804,6 +804,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
                 ? 'Superpelea: campeón de ${m.scheduledFight!.rivalLiga} contra campeón'
             : m.esLaUltimaNoche
                 ? 'La última pelea de ${player.name}'
+            : m.unificacionContra(opponent) != null
+                ? 'Unificación: campeón contra campeón, a $asaltos asaltos'
             : _esPorTitulo(opponent)
                 ? 'Pelea por el título, a $asaltos asaltos'
                 : asaltos == 5

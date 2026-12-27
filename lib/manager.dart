@@ -14525,6 +14525,7 @@ Manager({
     if (antes == peso) return;
     final int estaba = f.rank;
     final String? liga = ligaDeEtiqueta(f.leagueTag);
+    f.cinturonPorUnificar = '';
     f.weightClass = peso;
     _dejaSuPeso(f, antes);
     if (estaba >= 1 && estaba <= 15) {
@@ -15693,6 +15694,7 @@ Manager({
   }
 
   void _mudarA(Fighter f, League l) {
+    f.cinturonPorUnificar = '';
     f.leagueTag = etiquetaPrincipal(l.acronym);
     f.rank = 99;
   }
@@ -15880,6 +15882,7 @@ Manager({
         final Fighter? c = delMundo(e.value);
         if (c != null && c.weightClass == e.key && ligaDeEtiqueta(c.leagueTag) == grande.acronym) {
           _ponerDeAspirante(c, grande);
+          if (getChampion(grande.acronym, e.key) != null) c.cinturonPorUnificar = chica.siglas;
         }
       }
     }
@@ -15915,6 +15918,7 @@ Manager({
       if (llegasCampeon && suyo != null) {
         // Dos campeones: primer aspirante y, lo siguiente, la unificación.
         _ponerDeAspirante(currentFighter, grande);
+        currentFighter.cinturonPorUnificar = chica.siglas;
         _pedirUnificacion(grande, 0);
         currentOffer = null;
         avisosDeTemporada.add('${grande.name} absorbe a ${chica.name}: tu contrato sigue, ahora en ${grande.name}. '
@@ -15980,8 +15984,21 @@ Manager({
         }
       }
     }
-    if (x == null) consecuencias.huellas.remove(clave);
+    if (x == null) {
+      consecuencias.huellas.remove(clave);
+      yo.cinturonPorUnificar = '';
+      final Fighter? p = quien == 0 ? null : persona(quien);
+      if (p != null) delMundo(p.name)?.cinturonPorUnificar = '';
+    }
     return x;
+  }
+
+  /// Las siglas del cinturón que se une al tuyo (o al suyo) si la pelea contra
+  /// [rival] es la unificación: campeón contra campeón. Null si no lo es.
+  String? unificacionContra(Fighter rival) {
+    final String suyo = (delMundo(rival.name) ?? rival).cinturonPorUnificar;
+    final String siglas = suyo.isNotEmpty ? suyo : currentFighter.cinturonPorUnificar;
+    return siglas.isNotEmpty && esPeleaPorTitulo(rival) ? siglas : null;
   }
 
   /// [rica] asalta la plantilla de [victima]: se lleva a varios de su top 10.
@@ -21719,6 +21736,7 @@ Manager({
       currentFighter.rank = 99;
     }
     currentLeague = targetLeague;
+    currentFighter.cinturonPorUnificar = '';
     if (ligaNueva) _ponerCreditoDeLlegada(targetLeague);
     scheduledFight = null;
     currentOffer = null; 
@@ -21978,6 +21996,7 @@ Manager({
 
     // Hay que mirarlo ANTES: checkAndUpdateChampion mueve los rangos.
     final bool isTitleFight = esPeleaPorTitulo(opponent);
+    final bool unifica = unificacionContra(opponent) != null;
 
     player.history.insert(
         0,
@@ -22050,6 +22069,15 @@ Manager({
       } else {
         checkAndUpdateChampion(playerWon, opponent);
       }
+    }
+    if (!isDraw && !sinResultado) {
+      final Fighter rivalReal = delMundo(opponent.name) ?? opponent;
+      if (unifica && sinTitulo == null) {
+        _addSocialNews('¡UNIFICADO! ${playerWon ? player.name : opponent.name} es el campeón indiscutido del '
+            '${_nombreCategoria(player.weightClass)} de ${currentLeague!.name}.');
+      }
+      if (isTitleFight || !playerWon) player.cinturonPorUnificar = '';
+      if (isTitleFight || playerWon) rivalReal.cinturonPorUnificar = '';
     }
     updatePromoterSatisfaction(playerWon, isDraw);
     resolveTrashTalkAfterFight(playerWon);
@@ -23826,6 +23854,9 @@ Manager({
     if (metodo == null || asalto == null) {
       (metodo, asalto) = metodoYAsalto(ganador, perdedor, rng, asaltos: titulo ? 5 : 3);
     }
+    // Peleando por el título (o perdiendo) ya no queda nada por unificar.
+    if (titulo) ganador.cinturonPorUnificar = '';
+    perdedor.cinturonPorUnificar = '';
     if (metodo == 'KO') ganador.kos++;
     if (metodo == 'SUB') ganador.subs++;
     for (final (yo, otro, res) in [(ganador, perdedor, 'W'), (perdedor, ganador, 'L')]) {

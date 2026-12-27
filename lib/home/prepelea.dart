@@ -167,7 +167,7 @@ extension _Prepelea on _HomeScreenState {
           const SizedBox(height: 12),
           Row(children: [
             dato('${vivo.wins}-${vivo.losses}-${vivo.draws}', 'RÉCORD'),
-            dato(_puestoDelRival(s) ?? vivo.rankString, 'RANKING'),
+            dato(_puestoDelRival(s) ?? (vivo.cinturonPorUnificar.isNotEmpty ? 'Campeón' : vivo.rankString), 'RANKING'),
             Expanded(
               child: Column(children: [
                 SizedBox(

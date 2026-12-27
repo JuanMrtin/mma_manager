@@ -112,12 +112,14 @@ void main() {
     _coronar(m, 'MPL');
     m.fusionarLigas(_liga('MPL'), _liga('OCG'));
     expect(m.currentFighter.rank, 1);
+    expect(m.currentFighter.rankString, 'CAMPEÓN DE ${_liga('MPL').siglas}');
     expect(m.avisosDeTemporada.join(), contains(campeon!));
     for (int i = 0; i < 80 && m.currentOffer == null; i++) {
       m.pendingEvent = null;
       m.advanceWeek();
     }
     expect(m.currentOffer?.opponent.name, campeon);
+    expect(m.unificacionContra(m.currentOffer!.opponent), _liga('MPL').siglas);
   });
 
   test('campeón de la grande: el campeón de la absorbida viene a unificar', () {
@@ -133,6 +135,8 @@ void main() {
       m.advanceWeek();
     }
     expect(m.currentOffer?.opponent.name, otro);
+    expect(m.unificacionContra(m.currentOffer!.opponent), _liga('MPL').siglas);
+    expect(m.delMundo(otro!)!.rankString, 'CAMPEÓN DE ${_liga('MPL').siglas}');
   });
 
   test('las ligas que sostienen la carrera no quiebran ni se fusionan', () {

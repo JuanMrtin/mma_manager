@@ -517,8 +517,14 @@ extension _TabRanking on _HomeScreenState {
                   overflow: TextOverflow.ellipsis,
                   style: AppTheme.body(size: 13.5,
                       color: soyYo ? AppTheme.skin.ink : AppColors.text, weight: FontWeight.w700)),
-              Tx('${codigoDePais(widget.manager.paisDe(p))}  ·  ${p.age} años',
-                  style: AppTheme.body(size: 11, color: AppColors.muted)),
+              if (p.cinturonPorUnificar.isNotEmpty)
+                Tx('Campeón de ${p.cinturonPorUnificar}, por unificar',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.body(size: 11, color: AppColors.gold, weight: FontWeight.w700))
+              else
+                Tx('${codigoDePais(widget.manager.paisDe(p))}  ·  ${p.age} años',
+                    style: AppTheme.body(size: 11, color: AppColors.muted)),
             ]),
           ),
           Tx('${p.wins}-${p.losses}-${p.draws}', style: AppTheme.stat(size: 14, color: AppColors.silver)),
@@ -538,7 +544,11 @@ extension _TabRanking on _HomeScreenState {
         soyYo ? const [] : yo.history.where((r) => r.opponentName == p.name).toList();
     final int ganadas = contraTi.where((r) => r.result == 'W').length;
     final int perdidas = contraTi.where((r) => r.result == 'L').length;
-    final String puesto = p.rank == 0 ? 'Campeón' : (p.rank <= 15 ? '#${p.rank}' : 'Sin ranking');
+    final String puesto = p.rank == 0
+        ? 'Campeón'
+        : p.cinturonPorUnificar.isNotEmpty
+            ? 'Campeón de ${p.cinturonPorUnificar}'
+            : (p.rank <= 15 ? '#${p.rank}' : 'Sin ranking');
     Widget cifra(int n, String etiqueta, Color color) => Expanded(
           child: Column(children: [
             Tx('$n', style: AppTheme.stat(size: 34, color: color)),

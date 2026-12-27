@@ -579,6 +579,10 @@ class Fighter {
   /// máquina porque todos los de verdad ya se han retirado".
   bool creado = false;
 
+  /// Las siglas de la promotora absorbida cuyo cinturón trae: es campeón contra
+  /// campeón hasta que se unifiquen. Vacío, nada pendiente.
+  String cinturonPorUnificar = '';
+
   /// El aspecto que eligió el jugador para su peleador (lib/aspecto.dart);
   /// los demás no tienen: el suyo sale del nombre.
   AspectoElegido? _aspecto;
@@ -1031,7 +1035,11 @@ class Fighter {
   }
 
   String get recordString => "$wins-$losses-$draws ($kos KO, $subs SUB)";
-  String get rankString => rank == 0 ? "CAMPEÓN" : (rank <= 15 ? "#$rank" : "Sin ranking");
+  String get rankString => rank == 0
+      ? "CAMPEÓN"
+      : cinturonPorUnificar.isNotEmpty
+          ? "CAMPEÓN DE $cinturonPorUnificar"
+          : (rank <= 15 ? "#$rank" : "Sin ranking");
 
   /// Declive por edad, dos veces al año.
   ///
