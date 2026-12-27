@@ -239,6 +239,13 @@ class Vida {
         _ofertaVista = o;
         final x = o.opponent;
         if (x.name == f.name) mal('pelea contra ti mismo', '');
+        if (l != null && m.isProfessional && !o.superpelea && !o.granPrix && o.peso == null && l.acronym != 'DWC' && l.acronym != 'IMAF') {
+          final y = m.mundo.where((y) => y.name == x.name).firstOrNull;
+          if (y != null && ligaDeEtiqueta(y.leagueTag) != l.acronym) {
+            final suyos = m.mundo.where((z) => ligaDeEtiqueta(z.leagueTag) == l.acronym && z.weightClass == f.weightClass).length;
+            mal('te ofrecen a alguien de otra promotora', '${x.name} #${x.rank} ${x.leagueTag}/${y.leagueTag} mismo objeto ${identical(x, y)} · ${l.acronym} tiene $suyos en ${f.weightClass} · ${m.socialNewsFeed.take(4).join(' | ')}');
+          }
+        }
         if (l != null && m.isProfessional && !o.superpelea && !o.granPrix) {
           if (o.peso == null && x.weightClass != f.weightClass) mal('rival de otro peso', '${x.name} ${x.weightClass} y tú ${f.weightClass}');
           // La revancha que pides tú vale hasta el #10.
