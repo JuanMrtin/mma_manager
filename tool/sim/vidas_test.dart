@@ -270,6 +270,12 @@ class Vida {
         final bool sustituto = identical(sf, _firmaVista);
         _firmaVista = sf;
         _rivalVisto = x.name;
+        if (!sustituto) {
+          final int faltan = m.weeksUntilFight();
+          if (m.suspensionMedica > faltan + 1) mal('firmas una pelea antes de acabar la suspensión médica', 'suspensión ${m.suspensionMedica}, faltan $faltan');
+          if (m.injuredWeeks > faltan + 2) mal('firmas una pelea antes de curarte', 'lesión ${m.injuredWeeks}, faltan $faltan');
+        }
+        if (x.age < 18) mal('rival menor de edad', '${x.name} ${x.age}');
         _firmadaPorTitulo = m.esPeleaPorTitulo(x);
         _alFirmar = '${sustituto ? 'sustituto ' : ''}${_firmadaPorTitulo ? 'por el título ' : ''}${sf.granPrix ? 'torneo ' : ''}${foto()} · ${diario.length > 3 ? diario.sublist(diario.length - 3).join(', ') : diario.join(', ')}';
         _quejado = false;
@@ -295,7 +301,10 @@ class Vida {
         }
       }
     }
-    if (_pasos % 60 == 0) revisarElMundo();
+    if (_pasos % 60 == 0) {
+      revisarElMundo();
+      revisarLosRankings();
+    }
     if (sf != null) {
       final int faltan = m.weeksUntilFight();
       if (faltan < -2) mal('pelea firmada con la fecha pasada', '${sf.opponent.name} $faltan, ${sf.deporte}');
@@ -307,6 +316,29 @@ class Vida {
     for (final x in m.deportesTocados) {
       final c = x.contrato;
       if (c != null && c.quedan < 0) mal('contrato de otro deporte sin combates', '${x.deporte.name} ${c.org}');
+    }
+  }
+
+  /// Lo que se ve al abrir el ranking: la tuya y una al azar.
+  void revisarLosRankings() {
+    if (m.entrenando || m.deportePrincipal != null) return;
+    final List<League> otras = m.availableLeagues;
+    for (final l in [if (m.currentLeague != null) m.currentLeague!, if (otras.isNotEmpty) otras[(_pasos ~/ 60) % otras.length]]) {
+      final List<Fighter> r = m.getLeagueRanking(l);
+      if (r.where((x) => x.rank == 0).length > 1) mal('ranking con dos campeones', '${l.acronym}: ${r.where((x) => x.rank == 0).map((x) => x.name).join(', ')}');
+      final Set<String> vistos = {};
+      final bool hay = m.mundo.any((z) => ligaDeEtiqueta(z.leagueTag) == l.acronym && z.weightClass == f.weightClass);
+      int puesto = 0;
+      for (final x in r) {
+        if (!vistos.add(x.name)) mal('repetido en el ranking', '${l.acronym}: ${x.name}');
+        if (x.weightClass != f.weightClass) mal('en el ranking alguien de otro peso', '${l.acronym}: ${x.name} ${x.weightClass}');
+        if (hay && x.name != f.name && ligaDeEtiqueta(x.leagueTag) != l.acronym) mal('en el ranking alguien de otra promotora', '${l.acronym}: ${x.name} ${x.leagueTag} #${x.rank}');
+        if (x.name == f.name && m.isRetired) mal('retirado y en el ranking', l.acronym);
+        if (x.rank >= 1 && x.rank <= 15) {
+          if (x.rank <= puesto) mal('dos con el mismo puesto en el ranking', '${l.acronym}: #${x.rank} ${x.name}');
+          puesto = x.rank;
+        }
+      }
     }
   }
 
