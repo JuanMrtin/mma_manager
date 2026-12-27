@@ -2651,7 +2651,7 @@ Manager({
         _globalFighters.where((f) => f.weightClass == t.peso && tags.contains(f.leagueTag)).toList();
     if (suyos.any((f) => f.rank == 0)) return null;
     final List<Fighter> aspirantes = suyos
-        .where((f) => f.name != currentFighter.name && f.rank >= 1 && f.rank <= 15)
+        .where((f) => f.name != currentFighter.name && !rivalesFirmados.contains(f.name) && f.rank >= 1 && f.rank <= 15)
         .toList()
       ..sort((a, b) => a.rank.compareTo(b.rank));
     if (aspirantes.length < 2) return null;
@@ -3186,15 +3186,18 @@ Manager({
         .toList()
       ..sort((a, b) => a.rank.compareTo(b.rank));
     _leagueRosters.remove('${liga.acronym}_$peso');
-    if (ranked.isEmpty) {
+    // Con quien tienes firmado no hereda: tu pelea cambiaba sin avisarte.
+    final Set<String> firmados = rivalesFirmados;
+    final Fighter? heredero = ranked.where((f) => !firmados.contains(f.name)).firstOrNull;
+    if (heredero == null) {
       leagueChampions.remove('${liga.acronym}_$peso');
       _addSocialNews(motivo);
       return;
     }
-    final Fighter heredero = ranked.first;
     heredero.rank = 0;
-    for (int i = 1; i < ranked.length; i++) {
-      ranked[i].rank = i;
+    final List<Fighter> resto = [for (final f in ranked) if (!identical(f, heredero)) f];
+    for (int i = 0; i < resto.length; i++) {
+      resto[i].rank = i + 1;
     }
     _nuevoCampeon('${liga.acronym}_$peso', LeagueChampion(liga.acronym, peso, heredero.name,
         monthWon: month, yearWon: year));
@@ -15788,6 +15791,14 @@ Manager({
     final EstadoDeLiga g = estadoDeLigas.putIfAbsent(grande.acronym, EstadoDeLiga.new);
     g.bonusPrestigio = max(g.bonusPrestigio, min(g.bonusPrestigio + 4, 95 - prestigioDeFabrica(grande)));
     aplicarLigas();
+    // Se mira antes de mudar a nadie: al mudarse, el puesto se borra.
+    final ScheduledFight? firmada =
+        currentLeague?.acronym == chica.acronym && scheduledFight?.superpelea == false && scheduledFight?.deporte.isEmpty == true
+            ? scheduledFight
+            : null;
+    final bool porElCinturon = firmada != null &&
+        (currentFighter.rank == 0 || firmada.opponent.rank == 0 || delMundo(firmada.opponent.name)?.rank == 0);
+    final bool rivalDeLaChica = firmada != null && ligaDeEtiqueta(firmada.opponent.leagueTag) == chica.acronym;
     for (final f in _plantillaDe(chica.acronym)) {
       if (objetivosMundo.containsKey('${grande.acronym}|${f.weightClass}')) {
         _mudarA(f, grande);
@@ -15802,12 +15813,14 @@ Manager({
     if (currentLeagueOffer?.league.acronym == chica.acronym) currentLeagueOffer = null;
     if (currentLeague?.acronym == chica.acronym) {
       // Con quien tenías firmado se muda contigo: la pelea sigue en pie.
-      final sf = scheduledFight;
-      if (sf != null && sf.deporte.isEmpty && !sf.superpelea) {
-        for (final Fighter? x in [sf.opponent, delMundo(sf.opponent.name)]) {
-          if (x != null && ligaDeEtiqueta(x.leagueTag) == chica.acronym) _mudarA(x, grande);
+      final sf = firmada;
+      if (sf != null) {
+        if (rivalDeLaChica) {
+          for (final Fighter? x in [sf.opponent, delMundo(sf.opponent.name)]) {
+            if (x != null && ligaDeEtiqueta(x.leagueTag) != grande.acronym) _mudarA(x, grande);
+          }
         }
-        if (currentFighter.rank == 0 || sf.opponent.rank == 0) {
+        if (porElCinturon) {
           sf.opponent.rank = 99;
           _addSocialNews('La pelea de ${currentFighter.name} contra ${sf.opponent.name} se mantiene, pero ya no es por ningún cinturón.');
         }
@@ -17732,7 +17745,8 @@ Manager({
       {required Set<String> fuera, required Fighter despojado, String motivo = 'no dio el peso'}) {
     final String key = '${liga.acronym}_${currentFighter.weightClass}';
     final List<Fighter> aspirantes = roster
-        .where((f) => !fuera.contains(f.name) && f.name != despojado.name && f.rank >= 1 && f.rank <= 15)
+        .where((f) => !fuera.contains(f.name) && !rivalesFirmados.contains(f.name) &&
+            f.name != despojado.name && f.rank >= 1 && f.rank <= 15)
         .toList()
       ..sort((a, b) => a.rank.compareTo(b.rank));
     despojado.rank = 1;

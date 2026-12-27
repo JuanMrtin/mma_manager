@@ -44,7 +44,6 @@ import 'package:mma_manager/voz_de_deporte.dart';
 import 'package:mma_manager/world_sim.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../test/apoyo/mundo.dart';
 
 /// Lo que se ha encontrado: cada cosa una vez, con las veces y un ejemplo.
 final Map<String, (int, String)> casos = {};
@@ -277,7 +276,9 @@ class Vida {
       }
       if (!_quejado) {
         String? que;
-        if (m.esPeleaPorTitulo(x) != _firmadaPorTitulo) {
+        // Una fusión puede quitar el cinturón de en medio, y lo dice.
+        final bool loDijoLaFusion = _firmadaPorTitulo && m.socialNewsFeed.any((n) => n.contains('ya no es por ningún cinturón'));
+        if (m.esPeleaPorTitulo(x) != _firmadaPorTitulo && !loDijoLaFusion) {
           que = 'lo que firmaste cambia: ${_firmadaPorTitulo ? 'era por el título y ya no' : 'no era por el título y ahora sí'}';
         } else if (!sf.isKotsFight && !sf.nacional && !sf.reality && !sf.superpelea) {
           if (y == null && x.leagueTag.isNotEmpty) {
@@ -854,7 +855,9 @@ Manager crear(String comienzo, int s) {
 /// Lo que hace la pantalla principal al abrir una partida nueva.
 void _iniciar(Manager m, String peso) {
   if (m.currentGym == null && m.playerGym == null) m.currentGym = m.estaCerrado(starterGym) ? m.gimnasiosAbiertos.first : starterGym;
-  m.initGlobalFighters(mundoDe({peso})..removeWhere((f) => f.name == m.currentFighter.name));
+  // El mundo entero, como en el juego: con un solo peso, cambiar de categoría
+  // dejaba las promotoras vacías y salían fallos que no existen.
+  m.initGlobalFighters(generateDatabase()..removeWhere((f) => f.name == m.currentFighter.name));
   m
     ..marcarNovedadesAlDia()
     ..rellenarPlantillas()

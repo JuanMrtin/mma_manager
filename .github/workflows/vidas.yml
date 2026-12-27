@@ -38,7 +38,7 @@ jobs:
       - name: Jugar
         run: |
           mkdir -p build/vidas
-          COMIENZO='${{ matrix.comienzo }}' SEMILLA=${{ matrix.semilla }} CUANTAS=40 ANOS=16 MINUTOS=25 \
+          COMIENZO='${{ matrix.comienzo }}' SEMILLA=${{ matrix.semilla }} CUANTAS=40 ANOS=16 MINUTOS=75 \
             SALIDA=build/vidas/${{ strategy.job-index }}.txt flutter test tool/sim/vidas_test.dart 2>&1 | tail -40
       - uses: actions/upload-artifact@v4
         if: always()
