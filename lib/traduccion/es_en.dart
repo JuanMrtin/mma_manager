@@ -6577,6 +6577,7 @@ const Map<String, String> kEsEn = {
   'Entrenamiento': 'Training',
   'Entrenamiento abierto': 'Open workout',
   'Entrenamiento abierto de {0}: cámaras, aficionados y {1}.': '{0}\'s open workout: cameras, fans and {1}.',
+  'Entrenan MMA en tu gimnasio y son tus sparrings gratis en el campamento.': 'They train MMA at your gym and they\'re your free sparring partners in camp.',
   'Entrenan allí': 'They train there',
   'Entrenan allí {0}. A las siete de la mañana ya hay alguien esperando a que abran.': '{0} train there. By seven in the morning there\'s already someone waiting for it to open.',
   'Entrenan contigo': 'Training with you',

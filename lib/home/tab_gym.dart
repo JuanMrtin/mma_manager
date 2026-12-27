@@ -752,7 +752,9 @@ extension _TabGym on _HomeScreenState {
             ]),
           ),
         const SizedBox(height: 4),
-        Tx('Son tus sparrings gratis en el campamento. Si te ofrecen pelear con uno, puedes decir que no sin castigo.',
+        Tx(m.viveDeOtroDeporte
+            ? 'Entrenan MMA en tu gimnasio y son tus sparrings gratis en el campamento.'
+            : 'Son tus sparrings gratis en el campamento. Si te ofrecen pelear con uno, puedes decir que no sin castigo.',
             style: AppTheme.body(size: 11, color: AppColors.muted)),
         if (apadrinables.isNotEmpty) ...[
           const SizedBox(height: 4),
@@ -769,7 +771,8 @@ extension _TabGym on _HomeScreenState {
     );
   }
 
-  String _lineaCompanero(Fighter f) => '${f.wins}-${f.losses}-${f.draws}  ·  ${widget.manager.ligaDeCompanero(f)}'
+  // Viviendo de otro deporte hay que decir de qué es ese récord: no es del tuyo.
+  String _lineaCompanero(Fighter f) => '${widget.manager.viveDeOtroDeporte ? 'MMA ' : ''}${f.wins}-${f.losses}-${f.draws}  ·  ${widget.manager.ligaDeCompanero(f)}'
       '${f.rank == 0 ? '  ·  C' : (f.rank >= 1 && f.rank <= 15 ? '  ·  #${f.rank}' : '')}';
 
   /// Los cinturones de la pared: los tuyos y los de tu gente.

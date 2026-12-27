@@ -1719,3 +1719,7 @@ PT: Academia em casa
 ES: Te ha tenido a la defensiva toda la mañana.
 EN: They had you on the back foot all morning.
 PT: Te deixou na defensiva a manhã toda.
+
+ES: Entrenan MMA en tu gimnasio y son tus sparrings gratis en el campamento.
+EN: They train MMA at your gym and they're your free sparring partners in camp.
+PT: Treinam MMA na sua academia e são seus sparrings de graça no camp.

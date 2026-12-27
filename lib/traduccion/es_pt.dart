@@ -6577,6 +6577,7 @@ const Map<String, String> kEsPt = {
   'Entrenamiento': 'Treinamento',
   'Entrenamiento abierto': 'Treino aberto',
   'Entrenamiento abierto de {0}: cámaras, aficionados y {1}.': 'Treino aberto de {0}: câmeras, torcedores e {1}.',
+  'Entrenan MMA en tu gimnasio y son tus sparrings gratis en el campamento.': 'Treinam MMA na sua academia e são seus sparrings de graça no camp.',
   'Entrenan allí': 'Treinam lá',
   'Entrenan allí {0}. A las siete de la mañana ya hay alguien esperando a que abran.': 'Treinam ali {0}. Às sete da manhã já há alguém à espera que abram.',
   'Entrenan contigo': 'Treinam com você',
