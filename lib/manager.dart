@@ -4616,9 +4616,12 @@ Manager({
     // La superpelea, el torneo y el reality tienen su rival y no otro.
     if (sf.superpelea || sf.granPrix || sf.reality || sf.boxeo || sf.nacional) return null;
     if (sf.opponent.rank == 0) return null;
-    final roster = _getFightersForLeague(liga)..removeWhere((f) => f.name == sf.opponent.name);
+    // El campeón no entra de sustituto: la pelea pasaba a ser por el cinturón
+    // sin que te lo hubieras ganado.
+    final roster = _getFightersForLeague(liga)..removeWhere((f) => f.name == sf.opponent.name || (f.rank == 0 && ligaTieneTitulo(liga)));
     if (roster.isEmpty) return null;
-    return _selectContextualOpponent(currentFighter, roster, rng);
+    final Fighter nuevo = _selectContextualOpponent(currentFighter, roster, rng);
+    return nuevo.rank == 0 && ligaTieneTitulo(liga) ? null : nuevo;
   }
 
   /// Un rival de tu liga elegido como en cualquier oferta, sin ofrecerlo. Para

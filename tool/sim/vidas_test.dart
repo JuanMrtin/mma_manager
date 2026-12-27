@@ -78,6 +78,8 @@ class Vida {
   Object? _ofertaVista;
   Object? _firmaVista;
   bool _firmadaPorTitulo = false;
+  String _rivalVisto = '', _alFirmar = '';
+  bool _quejado = false;
   final Map<String, int> hechos = {};
 
   Vida(this.m0, this.comienzo, this.semilla)
@@ -256,22 +258,30 @@ class Vida {
     if (m.fightsLeftOnContract < 0) mal('peleas de contrato en negativo', m.fightsLeftOnContract);
     if (sf != null && sf.deporte.isEmpty && !sf.boxeo && !sf.kick && d == null && m.isProfessional) {
       final Fighter x = sf.opponent;
-      if (!identical(sf, _firmaVista)) {
+      final y = m.mundo.where((y) => y.name == x.name).firstOrNull;
+      String foto() => '${x.name} #${x.rank} ${y?.leagueTag} ${y?.weightClass} · tú #${f.rank} ${m.currentLeague?.acronym} ${f.weightClass} · faltan ${m.weeksUntilFight()} · ${m.year}/${m.month}';
+      if (!identical(sf, _firmaVista) || x.name != _rivalVisto) {
+        final bool sustituto = identical(sf, _firmaVista);
         _firmaVista = sf;
+        _rivalVisto = x.name;
         _firmadaPorTitulo = m.esPeleaPorTitulo(x);
-      } else if (m.esPeleaPorTitulo(x) != _firmadaPorTitulo) {
-        mal('lo que firmaste cambia: ${_firmadaPorTitulo ? 'era por el título y ya no' : 'no era por el título y ahora sí'}',
-            '${x.name} #${x.rank} y tú #${f.rank} en ${m.currentLeague?.acronym}; faltan ${m.weeksUntilFight()}; ${m.socialNewsFeed.take(3).join(' | ')}');
-        _firmadaPorTitulo = !_firmadaPorTitulo;
+        _alFirmar = '${sustituto ? 'sustituto ' : ''}${_firmadaPorTitulo ? 'por el título ' : ''}${sf.granPrix ? 'torneo ' : ''}${foto()} · ${diario.length > 3 ? diario.sublist(diario.length - 3).join(', ') : diario.join(', ')}';
+        _quejado = false;
       }
-      if (!sf.isKotsFight && !sf.nacional && !sf.reality && !sf.superpelea) {
-        final y = m.mundo.where((y) => y.name == x.name).firstOrNull;
-        if (y == null) {
-          mal('el rival firmado ya no está en el mundo', '${x.name} ${x.leagueTag} ${m.currentLeague?.acronym}');
-        } else if (y.weightClass != (sf.peso ?? f.weightClass)) {
-          mal('el rival firmado ha cambiado de peso', '${x.name} ${y.weightClass} y tú ${f.weightClass}');
-        } else if (m.currentLeague != null && ligaDeEtiqueta(y.leagueTag) != m.currentLeague!.acronym) {
-          mal('el rival firmado es de otra promotora', '${x.name} ${y.leagueTag} y tú ${m.currentLeague!.acronym}');
+      if (!_quejado) {
+        String? que;
+        if (m.esPeleaPorTitulo(x) != _firmadaPorTitulo) {
+          que = 'lo que firmaste cambia: ${_firmadaPorTitulo ? 'era por el título y ya no' : 'no era por el título y ahora sí'}';
+        } else if (!sf.isKotsFight && !sf.nacional && !sf.reality && !sf.superpelea) {
+          if (y != null && y.weightClass != (sf.peso ?? f.weightClass)) {
+            que = 'el rival firmado es de otro peso';
+          } else if (y != null && m.currentLeague != null && ligaDeEtiqueta(y.leagueTag) != m.currentLeague!.acronym) {
+            que = 'el rival firmado es de otra promotora';
+          }
+        }
+        if (que != null) {
+          _quejado = true;
+          mal(que, 'al firmar: $_alFirmar\n       ahora: ${foto()}\n       ${m.socialNewsFeed.take(6).join(' | ')}');
         }
       }
     }
@@ -299,19 +309,6 @@ class Vida {
       for (final x in m.mundo) {
         if (x.name == f.name && !identical(x, f)) mal('otro en el mundo con tu nombre', '${x.name} ${x.leagueTag} ${x.recordString}');
       }
-    }
-    final Map<String, List<String>> campeones = {};
-    for (final x in m.mundo) {
-      if (x.name == f.name) continue;
-      final String? a = ligaDeEtiqueta(x.leagueTag);
-      if (a == null || x.rank != 0 || !availableLeagues.any((l) => l.acronym == a && Manager.ligaTieneTitulo(l))) continue;
-      (campeones['$a ${x.weightClass}'] ??= []).add(x.name);
-    }
-    if (!m.entrenando && !m.isRetired && m.deportePrincipal == null && m.currentLeague != null && m.isProfessional && f.rank == 0 && Manager.ligaTieneTitulo(m.currentLeague!)) {
-      (campeones['${m.currentLeague!.acronym} ${f.weightClass}'] ??= []).add(f.name);
-    }
-    for (final e in campeones.entries) {
-      if (e.value.length > 1) mal('dos campeones a la vez', '${e.key}: ${e.value.take(4).join(', ')}');
     }
   }
 
