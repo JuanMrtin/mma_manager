@@ -210,7 +210,33 @@ class Vida {
       if (m.currentOffer != null) mal('retirado y con oferta de pelea', m.currentOffer!.opponent.name);
       if (m.currentLeagueOffer != null) mal('retirado y con oferta de promotora', m.currentLeagueOffer!.league.acronym);
       if (sf != null) mal('retirado y con pelea firmada', '${sf.opponent.name} ${sf.deporte}');
+      // Un año entero retirado y sigue siendo campeón de algo.
+      if (m.year > m.retirementYear + 1) {
+        final int yo = m.idDe(m.currentFighter);
+        for (final e in m.mundoDeDeportes.tronos.entries) {
+          if (e.value.id == yo) mal('retirado hace más de un año y campeón de otro deporte', '${e.key} retirado en ${m.retirementYear}, hoy ${m.year}');
+        }
+        for (final e in m.leagueChampions.entries) {
+          if (e.value.fighterName == m.currentFighter.name) mal('retirado hace más de un año y campeón en la jaula', '${e.key} retirado en ${m.retirementYear}, hoy ${m.year}');
+        }
+      }
       return;
+    }
+    // Lo que dice la ficha de otro deporte y quién está sentado en el trono.
+    final int yo = m.idDe(m.currentFighter);
+    for (final x in m.deportesTocados) {
+      for (final t in x.titulos) {
+        if (t.torneo || t.hasta > 0) continue;
+        final int? quien = m.mundoDeDeportes.trono(t.org, t.cat)?.id;
+        if (quien != yo) mal('la ficha dice que tienes un cinturón que tiene otro', '${t.org} ${t.cat} trono $quien');
+      }
+    }
+    for (final e in m.mundoDeDeportes.tronos.entries) {
+      if (e.value.id != yo) continue;
+      final List<String> k = e.key.split('|');
+      if (!m.deportesTocados.any((x) => x.titulos.any((t) => !t.torneo && t.hasta == 0 && t.org == k[0] && '${t.cat}' == k[1]))) {
+        mal('tienes un trono que tu ficha no apunta', e.key);
+      }
     }
     if (d != null) {
       if (m.currentOffer != null) mal('viviendo de otro deporte, oferta de pelea de la jaula', '${d.name}: ${m.currentOffer!.opponent.name} ${m.currentOffer!.opponent.leagueTag}');
