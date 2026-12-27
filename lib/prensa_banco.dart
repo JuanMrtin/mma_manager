@@ -457,7 +457,7 @@ const Map<String, List<String>> kBancoPrensa = {
   'breve.ante.resultado@velada': [
     'RESULTADOS',
     'LA NOCHE',
-    'ENTRE LAS CUERDAS',
+    'BAJO LOS FOCOS',
   ],
   'breve.ante.resultado@torneo': [
     'RESULTADOS',

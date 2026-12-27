@@ -381,7 +381,7 @@ b('breve.cuerpo.general',
 # Las breves de otro deporte (Variador.claveEn): nada de jaulas.
 b('breve.ante.negocio@otro', ('NEGOCIOS', 'BUSINESS', 'NEGÓCIOS'), ('EMPRESA', 'COMPANY', 'EMPRESA'), ('PATROCINIOS', 'SPONSORSHIP', 'PATROCÍNIOS'))
 b('breve.ante.resultado@otro', ('RESULTADOS', 'RESULTS', 'RESULTADOS'), ('LA NOCHE', 'FIGHT NIGHT', 'A NOITE'))
-b('breve.ante.resultado@velada', ('RESULTADOS', 'RESULTS', 'RESULTADOS'), ('LA NOCHE', 'FIGHT NIGHT', 'A NOITE'), ('ENTRE LAS CUERDAS', 'BETWEEN THE ROPES', 'ENTRE AS CORDAS'))
+b('breve.ante.resultado@velada', ('RESULTADOS', 'RESULTS', 'RESULTADOS'), ('LA NOCHE', 'FIGHT NIGHT', 'A NOITE'), ('BAJO LOS FOCOS', 'UNDER THE LIGHTS', 'SOB OS HOLOFOTES'))
 b('breve.ante.resultado@torneo', ('RESULTADOS', 'RESULTS', 'RESULTADOS'), ('EL CAMPEONATO', 'THE CHAMPIONSHIP', 'O CAMPEONATO'))
 b('breve.ante.titulo@torneo', ('PODIO', 'PODIUM', 'PÓDIO'), ('CAMPEONATO', 'CHAMPIONSHIP', 'CAMPEONATO'))
 b('breve.ante.torneo@torneo', ('CAMPEONATO', 'CHAMPIONSHIP', 'CAMPEONATO'), ('INSCRITOS', 'ENTRIES', 'INSCRITOS'))
