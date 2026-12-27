@@ -322,7 +322,7 @@ class Vida {
   /// Lo que se ve al abrir el ranking: la tuya y una al azar.
   void revisarLosRankings() {
     if (m.entrenando || m.deportePrincipal != null) return;
-    final List<League> otras = m.availableLeagues;
+    final List<League> otras = availableLeagues;
     for (final l in [if (m.currentLeague != null) m.currentLeague!, if (otras.isNotEmpty) otras[(_pasos ~/ 60) % otras.length]]) {
       final List<Fighter> r = m.getLeagueRanking(l);
       if (r.where((x) => x.rank == 0).length > 1) mal('ranking con dos campeones', '${l.acronym}: ${r.where((x) => x.rank == 0).map((x) => x.name).join(', ')}');
