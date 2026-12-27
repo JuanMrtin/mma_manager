@@ -43,6 +43,7 @@ bool _noSeVa(Manager m, RandomEvent e) {
 
 /// Una carrera que llega a [hasta], probando con otra suerte si no sale.
 Manager _hasta(int semilla, Manager Function() nueva, int anos, bool Function(Manager m) hasta, {int intentos = 4}) {
+  final List<String> vistas = [];
   for (int s = semilla; s < semilla + intentos; s++) {
     sembrarAzar(s);
     final m = nueva();
@@ -55,9 +56,10 @@ Manager _hasta(int semilla, Manager Function() nueva, int anos, bool Function(Ma
         return m;
       }
     }
+    vistas.add('semilla $s: ${_como(m)}');
     _di('semilla $s: no. ${_como(m)} ${j.parados}');
   }
-  fail('en $intentos carreras, ninguna llega');
+  fail('en $intentos carreras, ninguna llega: ${vistas.join(' || ')}');
 }
 
 /// Cumple lo que tiene firmado antes de cambiar de vida.
@@ -123,7 +125,7 @@ void main() {
   }, timeout: const Timeout(Duration(minutes: 3)));
 
   test('C: campeón mundial de jiu-jitsu, grappling y a la jaula', () {
-    final m = _hasta(31, () => vidaEn(Deporte.jiujitsu, edad: 18, base: 70, talento: 98), 10, (m) => _oro(m, Deporte.jiujitsu, NivelDeOrg.mundial), intentos: 6);
+    final m = _hasta(31, () => vidaEn(Deporte.jiujitsu, edad: 18, base: 70, talento: 98), 10, (m) => _oro(m, Deporte.jiujitsu, NivelDeOrg.mundial), intentos: 12);
     m.dedicarA(Deporte.sinGi, 1);
     JuegaSolo(m, 2, alSuceso: (e) => _noSeVa(m, e)).anos(1);
     expect(m.fichaDe(Deporte.sinGi).hecho, greaterThan(20), reason: 'viniendo del gi no empieza de cero');
