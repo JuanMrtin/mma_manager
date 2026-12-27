@@ -376,7 +376,7 @@ extension EscenasDeMetas on Manager {
   _Escena _marcha(Historia h, Fighter f) {
     final League? va = dondeLeFicharian(f), hoy = currentLeague;
     final bool aqui = companeros.contains(f.name);
-    if (va == null || hoy == null || _ligaDe(f)?.acronym != hoy.acronym) return _cerrar(h);
+    if (va == null || hoy == null || _ligaDe(f)?.acronym != hoy.acronym || rivalesFirmados.contains(f.name)) return _cerrar(h);
     _esDe(h, va.acronym);
     return RandomEvent(
       'No se lo digas a nadie',

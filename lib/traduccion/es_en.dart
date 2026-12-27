@@ -1320,6 +1320,7 @@ const Map<String, String> kEsEn = {
   'Así me gusta. Me pongo guapa.': 'That\'s what I like. I\'ll get dressed up.',
   'Así me gusta. Pero primero, dormir.': 'That\'s how I like it. But first, sleep.',
   'Así me gusta. Va a ser épico.': 'That\'s what I like. It\'ll be epic.',
+  'Así no puedes presentarte. El año que viene habrá otro casting.': 'You can\'t apply like this. There will be another casting next year.',
   'Así noqueó {0} a {1} (análisis completo)': 'How {0} knocked out {1} (full breakdown)',
   'Así queda el ranking de la {0} después de lo que ha pasado este mes. ¿Estás de acuerdo?': 'This is how the {0} rankings look after this month. Do you agree?',
   'Así se ha hecho siempre': 'It\'s always been done this way',

@@ -1320,6 +1320,7 @@ const Map<String, String> kEsPt = {
   'Así me gusta. Me pongo guapa.': 'Assim que eu gosto. Vou me arrumar.',
   'Así me gusta. Pero primero, dormir.': 'Assim que eu gosto. Mas primeiro, dormir.',
   'Así me gusta. Va a ser épico.': 'Assim que eu gosto. Vai ser épico.',
+  'Así no puedes presentarte. El año que viene habrá otro casting.': 'Assim você não pode se inscrever. No ano que vem haverá outra seleção.',
   'Así noqueó {0} a {1} (análisis completo)': 'Assim {0} nocauteou {1} (análise completa)',
   'Así queda el ranking de la {0} después de lo que ha pasado este mes. ¿Estás de acuerdo?': 'Assim fica o ranking da {0} depois do que aconteceu neste mês. Você concorda?',
   'Así se ha hecho siempre': 'Sempre se fez assim',

@@ -6590,6 +6590,10 @@ Manager({
   }
 
   String entrarAlCasting() {
+    // El aviso puede llevar días esperando: desde entonces te has podido lesionar o firmar.
+    if (injuredWeeks > 0 || suspendido || parado != null || scheduledFight != null) {
+      return 'Así no puedes presentarte. El año que viene habrá otro casting.';
+    }
     final League? ufa = availableLeagues.where((l) => l.acronym == 'UFA').firstOrNull;
     final List<Fighter> estrellas = ufa == null
         ? []
@@ -14574,6 +14578,8 @@ Manager({
 
   /// [f] firma con [liga]: entra sin puesto, como cualquiera que llega.
   void ficharPorOtraLiga(Fighter f, League liga) {
+    // Con quien tienes firmado no se va antes de vuestra noche.
+    if (rivalesFirmados.contains(f.name)) return;
     f
       ..leagueTag = etiquetaPrincipal(liga.acronym)
       ..rank = puestoAlLlegar(f, liga);
@@ -15772,7 +15778,7 @@ Manager({
     // Ficha a los de arriba de las ligas de su nivel.
     final List<Fighter> estrellas = [
       for (final f in _globalFighters)
-        if (f.name != currentFighter.name && f.rank >= 1 && f.rank <= 5 &&
+        if (f.name != currentFighter.name && !rivalesFirmados.contains(f.name) && f.rank >= 1 && f.rank <= 5 &&
             ligaDeEtiqueta(f.leagueTag) != l.acronym &&
             switch (availableLeagues.where((x) => x.acronym == ligaDeEtiqueta(f.leagueTag)).firstOrNull) {
               final League o? => o.acronym != 'UFA' && o.acronym != 'DWC' && (o.prestige - base).abs() <= 18,
@@ -15855,7 +15861,8 @@ Manager({
   List<Fighter> asaltarPlantilla(League rica, League victima, {MotivoDeLiga? motivo, Hecho? causa}) {
     final List<Fighter> top = [
       for (final f in _plantillaDe(victima.acronym))
-        if (f.rank >= 1 && f.rank <= 10 && objetivosMundo.containsKey('${rica.acronym}|${f.weightClass}')) f,
+        if (f.rank >= 1 && f.rank <= 10 && !rivalesFirmados.contains(f.name) &&
+            objetivosMundo.containsKey('${rica.acronym}|${f.weightClass}')) f,
     ]..shuffle(_rng);
     final List<Fighter> fichados = top.take(3 + _rng.nextInt(3)).toList();
     if (fichados.isEmpty) return const [];
