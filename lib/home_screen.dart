@@ -719,8 +719,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     if (m.scheduledFight != null && m.injuredWeeks > 0) {
       int weeksLeft = m.weeksUntilFight();
       if (m.injuredWeeks >= weeksLeft && weeksLeft > 0) {
+        final String rival = m.scheduledFight!.opponent.name;
         m.scheduledFight = null;
-        if (mounted) {        }
+        // Se caía sin decir nada: la pelea desaparecía de la pantalla.
+        if (mounted) avisar(context, 'La pelea contra $rival se cae: la lesión no te deja llegar.');
       }
     }
   }

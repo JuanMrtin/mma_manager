@@ -18304,3 +18304,7 @@ PT: A luta de {0} contra {1} está mantida, mas já não vale cinturão nenhum.
 ES: La pelea de {0} contra {1} se pone más tarde, para que dé tiempo a recuperarse.
 EN: {0}'s fight against {1} is pushed back to give time to recover.
 PT: A luta de {0} contra {1} fica para mais tarde, para dar tempo de recuperar.
+
+ES: La pelea contra {0} se cae: la lesión no te deja llegar.
+EN: The fight against {0} is off: your injury means you will not make it.
+PT: A luta contra {0} caiu: a lesão não te deixa chegar.

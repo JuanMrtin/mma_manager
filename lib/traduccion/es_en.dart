@@ -9915,6 +9915,7 @@ const Map<String, String> kEsEn = {
   'La pelea contada en texto, con los mejores momentos en vídeo.': 'The fight told in text, with the best moments on video.',
   'La pelea contada minuto a minuto, con lo más reciente arriba.': 'The fight told minute by minute, with the latest on top.',
   'La pelea contra {0} es en {1} días.': 'The fight against {0} is in {1} days.',
+  'La pelea contra {0} se cae: la lesión no te deja llegar.': 'The fight against {0} is off: your injury means you will not make it.',
   'La pelea contra {0} se retrasa hasta que puedas.': 'The fight against {0} is pushed back until you can make it.',
   'La pelea contra {0} se retrasa un mes. La promotora ya había vendido las entradas.': 'The fight against {0} is pushed back a month. The promotion had already sold the tickets.',
   'La pelea de antes ha durado un minuto. Un tipo con auriculares te hace señas desde la puerta.': 'The fight before yours lasted one minute. A guy with headphones waves at you from the door.',

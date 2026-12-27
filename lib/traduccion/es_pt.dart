@@ -9915,6 +9915,7 @@ const Map<String, String> kEsPt = {
   'La pelea contada en texto, con los mejores momentos en vídeo.': 'A luta contada em texto, com os melhores momentos em vídeo.',
   'La pelea contada minuto a minuto, con lo más reciente arriba.': 'A luta contada minuto a minuto, com o mais recente em cima.',
   'La pelea contra {0} es en {1} días.': 'A luta contra {0} é em {1} dias.',
+  'La pelea contra {0} se cae: la lesión no te deja llegar.': 'A luta contra {0} caiu: a lesão não te deixa chegar.',
   'La pelea contra {0} se retrasa hasta que puedas.': 'A luta contra {0} é adiada até você poder.',
   'La pelea contra {0} se retrasa un mes. La promotora ya había vendido las entradas.': 'A luta contra {0} é adiada um mês. A organização já tinha vendido os ingressos.',
   'La pelea de antes ha durado un minuto. Un tipo con auriculares te hace señas desde la puerta.': 'A luta anterior durou um minuto. Um cara de fone faz sinal da porta.',
