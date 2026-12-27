@@ -25,6 +25,12 @@ Fighter _f(String n) => Fighter(
 
 League _liga(String acr) => availableLeagues.firstWhere((l) => l.acronym == acr);
 
+void _coronar(Manager m, String acr) {
+  final String peso = m.currentFighter.weightClass;
+  m.leagueChampions['${acr}_$peso'] = LeagueChampion(acr, peso, m.currentFighter.name, monthWon: m.month, yearWon: m.year);
+  m.currentFighter.rank = 0;
+}
+
 Manager _mgr(String liga) {
   final m = Manager(name: 'P', currentFighter: _f('Yo'))
     ..initGlobalFighters(generateDatabase())
@@ -96,6 +102,37 @@ void main() {
     expect(m.currentLeague?.acronym, 'OCG');
     expect(m.fightsLeftOnContract, 3);
     expect(_plantilla(m, 'MPL'), 0);
+  });
+
+  test('campeón de la absorbida: llegas de aspirante y lo siguiente es la unificación', () {
+    final m = _mgr('MPL');
+    m.getLeagueRanking(_liga('OCG'));
+    final String? campeon = m.getChampion('OCG', m.currentFighter.weightClass)?.fighterName;
+    expect(campeon, isNotNull);
+    _coronar(m, 'MPL');
+    m.fusionarLigas(_liga('MPL'), _liga('OCG'));
+    expect(m.currentFighter.rank, 1);
+    expect(m.avisosDeTemporada.join(), contains(campeon!));
+    for (int i = 0; i < 80 && m.currentOffer == null; i++) {
+      m.pendingEvent = null;
+      m.advanceWeek();
+    }
+    expect(m.currentOffer?.opponent.name, campeon);
+  });
+
+  test('campeón de la grande: el campeón de la absorbida viene a unificar', () {
+    final m = _mgr('OCG');
+    m.getLeagueRanking(_liga('MPL'));
+    final String? otro = m.getChampion('MPL', m.currentFighter.weightClass)?.fighterName;
+    expect(otro, isNotNull);
+    _coronar(m, 'OCG');
+    m.fusionarLigas(_liga('MPL'), _liga('OCG'));
+    expect(m.currentFighter.rank, 0);
+    for (int i = 0; i < 80 && m.currentOffer == null; i++) {
+      m.pendingEvent = null;
+      m.advanceWeek();
+    }
+    expect(m.currentOffer?.opponent.name, otro);
   });
 
   test('las ligas que sostienen la carrera no quiebran ni se fusionan', () {

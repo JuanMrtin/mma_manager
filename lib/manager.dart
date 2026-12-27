@@ -15844,6 +15844,18 @@ Manager({
     final EstadoDeLiga g = estadoDeLigas.putIfAbsent(grande.acronym, EstadoDeLiga.new);
     g.bonusPrestigio = max(g.bonusPrestigio, min(g.bonusPrestigio + 4, 95 - prestigioDeFabrica(grande)));
     aplicarLigas();
+    // Quién tiene cada cinturón, antes de mover nada: se unifican.
+    final String miPeso = currentFighter.weightClass;
+    final bool hayDos = ligaTieneTitulo(chica) && ligaTieneTitulo(grande);
+    final Map<String, String> deLaChica = {
+      for (final c in leagueChampions.values)
+        if (c.leagueAcronym == chica.acronym && c.fighterName != currentFighter.name) c.weightClass: c.fighterName,
+    };
+    final bool reinas = !isRetired && currentFighter.rank == 0 && ligaTieneTitulo(grande);
+    final bool llegasCampeon = hayDos && reinas && currentLeague?.acronym == chica.acronym;
+    final bool recibesAlOtro = hayDos && reinas && currentLeague?.acronym == grande.acronym;
+    final String? elDeLaGrande = llegasCampeon ? getChampion(grande.acronym, miPeso)?.fighterName : null;
+    if (llegasCampeon) deLaChica.remove(miPeso);
     // Se mira antes de mudar a nadie: al mudarse, el puesto se borra.
     final ScheduledFight? firmada =
         currentLeague?.acronym == chica.acronym && scheduledFight?.superpelea == false && scheduledFight?.deporte.isEmpty == true
@@ -15861,8 +15873,27 @@ Manager({
       }
     }
     _quitarCinturones(chica.acronym);
+    _leagueRosters.clear();
+    // El campeón de cada peso de la absorbida entra de primer aspirante.
+    if (hayDos) {
+      for (final e in deLaChica.entries) {
+        final Fighter? c = delMundo(e.value);
+        if (c != null && c.weightClass == e.key && ligaDeEtiqueta(c.leagueTag) == grande.acronym) {
+          _ponerDeAspirante(c, grande);
+        }
+      }
+    }
     _registrarMovimiento(TipoDeMovimiento.fusion, chica, grande.acronym,
         '${grande.name} absorbe a ${chica.name}: una sola promotora más fuerte.', motivo: motivo, causa: causa);
+    if (recibesAlOtro) {
+      final Fighter? otro = deLaChica[miPeso] == null ? null : delMundo(deLaChica[miPeso]!);
+      if (otro != null && ligaDeEtiqueta(otro.leagueTag) == grande.acronym) {
+        _pedirUnificacion(grande, idDe(otro));
+        currentOffer = null;
+        avisosDeTemporada.add('${grande.name} absorbe a ${chica.name}: los cinturones se unifican. '
+            'La próxima que te ofrezcan será contra ${otro.name}, el campeón de ${chica.name}.');
+      }
+    }
     if (currentLeagueOffer?.league.acronym == chica.acronym) currentLeagueOffer = null;
     if (currentLeague?.acronym == chica.acronym) {
       // Con quien tenías firmado se muda contigo: la pelea sigue en pie.
@@ -15874,15 +15905,83 @@ Manager({
           }
         }
         if (porElCinturon) {
-          sf.opponent.rank = 99;
+          if (sf.opponent.rank == 0) sf.opponent.rank = 1;
           _addSocialNews('La pelea de ${currentFighter.name} contra ${sf.opponent.name} se mantiene, pero ya no es por ningún cinturón.');
         }
       }
       currentLeague = grande;
       currentFighter.rank = 99;
-      avisosDeTemporada.add('${grande.name} absorbe a ${chica.name}: tu contrato sigue, ahora en ${grande.name}. '
-          'Empiezas sin puesto en su ranking.');
+      final Fighter? suyo = elDeLaGrande == null ? null : delMundo(elDeLaGrande);
+      if (llegasCampeon && suyo != null) {
+        // Dos campeones: primer aspirante y, lo siguiente, la unificación.
+        _ponerDeAspirante(currentFighter, grande);
+        _pedirUnificacion(grande, 0);
+        currentOffer = null;
+        avisosDeTemporada.add('${grande.name} absorbe a ${chica.name}: tu contrato sigue, ahora en ${grande.name}. '
+            'Llegas como campeón: la próxima que te ofrezcan será la unificación contra ${suyo.name}.');
+      } else if (llegasCampeon && sf == null) {
+        // Su cinturón de tu peso no tenía dueño: es tuyo.
+        currentFighter.rank = 0;
+        currentOffer = null;
+        _nuevoCampeon('${grande.acronym}_$miPeso',
+            LeagueChampion(grande.acronym, miPeso, currentFighter.name, monthWon: month, yearWon: year));
+        avisosDeTemporada.add('${grande.name} absorbe a ${chica.name}: tu contrato sigue, ahora en ${grande.name}. '
+            'Su cinturón de tu peso estaba vacante: te lo dan a ti.');
+      } else {
+        if (llegasCampeon) _ponerDeAspirante(currentFighter, grande);
+        avisosDeTemporada.add(llegasCampeon
+            ? '${grande.name} absorbe a ${chica.name}: tu contrato sigue, ahora en ${grande.name}. Llegas de primer aspirante.'
+            : '${grande.name} absorbe a ${chica.name}: tu contrato sigue, ahora en ${grande.name}. '
+                'Empiezas sin puesto en su ranking.');
+      }
     }
+  }
+
+  /// [f] pasa a ser el #1 de su peso en [liga]; los de detrás bajan uno.
+  void _ponerDeAspirante(Fighter f, League liga) {
+    for (final x in _plantillaDe(liga.acronym)) {
+      if (x.weightClass == f.weightClass && !identical(x, f) && x.rank >= 1 && x.rank <= 15) {
+        x.rank = x.rank == 15 ? 99 : x.rank + 1;
+      }
+    }
+    f.rank = 1;
+  }
+
+  // ── UNIFICACIÓN DE CINTURONES TRAS UNA FUSIÓN ──
+
+  /// [quien]: el número del otro campeón, o 0 si quien llega eres tú y te toca
+  /// contra quien mande.
+  void _pedirUnificacion(League liga, int quien) {
+    consecuencias.huellas.removeWhere((k, _) => k.startsWith('unificacion:'));
+    consecuencias.huellas['unificacion:${liga.acronym}'] = (mesDeHoy, quien);
+  }
+
+  /// Contra quién te toca unificar hoy. Null si no hay unificación pendiente o
+  /// ya no puede haberla (perdiste, se hizo, el otro ya no está o pasó mucho).
+  Fighter? _rivalDeLaUnificacion() {
+    final League? liga = currentLeague;
+    if (liga == null) return null;
+    final String clave = 'unificacion:${liga.acronym}';
+    final (int, int)? u = consecuencias.huellas[clave];
+    if (u == null) return null;
+    final (int mes, int quien) = u;
+    final Fighter yo = currentFighter;
+    final desde = yo.history.where((h) => h.ano > 0 && cuandoEs(h.ano, h.mes) >= mes);
+    Fighter? x;
+    if (mesDeHoy - mes <= 18 && !desde.any((h) => h.result == 'L')) {
+      if (quien == 0) {
+        if (yo.rank != 0) x = _campeonNpcEn(liga, yo.weightClass);
+      } else if (yo.rank == 0) {
+        final Fighter? p = persona(quien);
+        final Fighter? y = p == null ? null : delMundo(p.name);
+        if (y != null && y.weightClass == yo.weightClass && ligaDeEtiqueta(y.leagueTag) == liga.acronym &&
+            !desde.any((h) => h.result == 'W' && h.opponentName == y.name)) {
+          x = y;
+        }
+      }
+    }
+    if (x == null) consecuencias.huellas.remove(clave);
+    return x;
   }
 
   /// [rica] asalta la plantilla de [victima]: se lleva a varios de su top 10.
@@ -18368,6 +18467,9 @@ Manager({
         revanchaPorElTitulo = null;
       }
     }
+    // La unificación que dejó una fusión va por delante de todo.
+    final Fighter? unificar = _rivalDeLaUnificacion();
+    if (unificar != null) opponent = unificar;
     // Sin título por el peso: la promotora no te da al campeón.
     opponent = _sinElCinturon(opponent, leagueRoster, rng);
     // Un cinturón se ha puesto por medio: lo hablado queda para la siguiente.
@@ -18403,7 +18505,10 @@ Manager({
     // por el doble cinturón o tiene la revancha: le quitaba la pelea por el
     // título (lo cazó `test/cambio_categoria_test.dart`, una vez de cada diez).
     String? otroPeso;
-    final bool vaPorUnCinturon = vaPorElDobleCinturon || revanchaPorElTitulo != null;
+    final bool vaPorUnCinturon = vaPorElDobleCinturon || revanchaPorElTitulo != null || unificar != null;
+    if (unificar != null && opponent.name == unificar.name) {
+      _addSocialNews('¡UNIFICACIÓN! ${player.name} contra ${opponent.name}: un solo cinturón para ${currentLeague!.name}.');
+    }
     if (!vaPorUnCinturon && palabra == null && player.rank >= 2 && player.rank <= 15 && rng.nextInt(100) < 8 &&
         currentLeague!.acronym != 'DWC' && currentLeague!.acronym != 'IMAF') {
       final int paso = rng.nextBool() ? 1 : -1;
@@ -18426,7 +18531,7 @@ Manager({
 
     // El campeón que ya ha defendido puede recibir la superpelea.
     finalPurse = _bolsaDePelea(finalPurse);
-    final FightOffer? superpelea = palabra != null ? null : _quizaSuperpelea(tWeek, tMonth, tYear, finalPurse, rng);
+    final FightOffer? superpelea = palabra != null || unificar != null ? null : _quizaSuperpelea(tWeek, tMonth, tYear, finalPurse, rng);
     if (superpelea != null) {
       currentOffer = superpelea;
       _addSocialNews('¡SUPERPELEA! ${currentLeague!.name} y ${superpelea.rivalLiga} negocian ${player.name} contra '

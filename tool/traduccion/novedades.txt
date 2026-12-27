@@ -1723,3 +1723,23 @@ PT: Te deixou na defensiva a manhã toda.
 ES: Entrenan MMA en tu gimnasio y son tus sparrings gratis en el campamento.
 EN: They train MMA at your gym and they're your free sparring partners in camp.
 PT: Treinam MMA na sua academia e são seus sparrings de graça no camp.
+
+ES: {0} absorbe a {1}: los cinturones se unifican. La próxima que te ofrezcan será contra {2}, el campeón de {3}.
+EN: {0} absorbs {1}: the belts are unified. Your next offer will be against {2}, the {3} champion.
+PT: {0} absorve {1}: os cinturões se unificam. Sua próxima proposta será contra {2}, o campeão do {3}.
+
+ES: {0} absorbe a {1}: tu contrato sigue, ahora en {2}. Llegas como campeón: la próxima que te ofrezcan será la unificación contra {3}.
+EN: {0} absorbs {1}: your contract carries on, now in {2}. You arrive as champion: your next offer will be the unification bout against {3}.
+PT: {0} absorve {1}: seu contrato continua, agora no {2}. Você chega como campeão: a próxima proposta será a unificação contra {3}.
+
+ES: {0} absorbe a {1}: tu contrato sigue, ahora en {2}. Su cinturón de tu peso estaba vacante: te lo dan a ti.
+EN: {0} absorbs {1}: your contract carries on, now in {2}. Their belt at your weight was vacant: it's yours.
+PT: {0} absorve {1}: seu contrato continua, agora no {2}. O cinturão do seu peso estava vago: agora é seu.
+
+ES: {0} absorbe a {1}: tu contrato sigue, ahora en {2}. Llegas de primer aspirante.
+EN: {0} absorbs {1}: your contract carries on, now in {2}. You arrive as the number one contender.
+PT: {0} absorve {1}: seu contrato continua, agora no {2}. Você chega como desafiante número um.
+
+ES: ¡UNIFICACIÓN! {0} contra {1}: un solo cinturón para {2}.
+EN: UNIFICATION! {0} vs {1}: one belt for {2}.
+PT: UNIFICAÇÃO! {0} contra {1}: um só cinturão para o {2}.
