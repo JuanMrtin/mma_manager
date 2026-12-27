@@ -8,6 +8,7 @@ import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/mercado.dart';
 import 'package:mma_manager/participaciones.dart';
+import 'package:mma_manager/promotoras_de_la_partida.dart';
 import 'package:mma_manager/realismo_config.dart';
 import 'package:mma_manager/save_game.dart';
 

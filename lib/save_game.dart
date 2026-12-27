@@ -1100,7 +1100,7 @@ class SaveGame {
     'pesajesTrasBajar': m.pesajesTrasBajar,
     'vaPorElDobleCinturon': m.vaPorElDobleCinturon,
     'revanchaPorElTitulo': m.revanchaPorElTitulo,
-    if (m.interinos.isNotEmpty) 'interinos': {for (final e in m.interinos.entries) e.key: e.value.toJson()},
+    if (m.interinosDeLiga.isNotEmpty) 'interinosDeLiga': {for (final e in m.interinosDeLiga.entries) e.key: e.value.toJson()},
     if (m.tiroPorElTitulo case final t?) 'tiroPorElTitulo': [t.$1, t.$2],
     if (m.recurso case final r?) 'recurso': r.toJson(),
     if (m.duenoDelPueblo.isNotEmpty) 'duenoDelPueblo': m.duenoDelPueblo,
@@ -2125,10 +2125,10 @@ class SaveGame {
     m.pesajesTrasBajar = _i(d['pesajesTrasBajar'], 99);
     m.vaPorElDobleCinturon = d['vaPorElDobleCinturon'] as bool? ?? false;
     m.revanchaPorElTitulo = d['revanchaPorElTitulo'] as String?;
-    m.interinos.clear();
-    for (final e in (d['interinos'] as Map? ?? const {}).entries) {
+    m.interinosDeLiga.clear();
+    for (final e in (d['interinosDeLiga'] as Map? ?? const {}).entries) {
       final Interino? i = Interino.fromJson(e.value);
-      if (i != null) m.interinos['${e.key}'] = i;
+      if (i != null) m.interinosDeLiga['${e.key}'] = i;
     }
     final Object? tiro = d['tiroPorElTitulo'];
     m.tiroPorElTitulo = tiro is List && tiro.length == 2 && tiro[0] is String && tiro[1] is num

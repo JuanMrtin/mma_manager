@@ -38,7 +38,7 @@ bool avanzarHasta(Manager m, bool Function() hasta, {int tope = 900, int rank = 
     m.historias.abiertas.clear();
     m.currentOffer = null;
     m.currentFighter.rank = rank;
-    m.interinos.clear();
+    m.interinosDeLiga.clear();
     m.advanceWeek();
   }
   return hasta();

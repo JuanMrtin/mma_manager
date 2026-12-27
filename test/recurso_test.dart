@@ -7,6 +7,7 @@ import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/recurso.dart';
 import 'package:mma_manager/save_game.dart';
+import 'package:mma_manager/tu_gente.dart';
 
 import 'apoyo/mundo.dart';
 

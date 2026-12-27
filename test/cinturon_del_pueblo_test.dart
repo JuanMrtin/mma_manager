@@ -27,12 +27,12 @@ void main() {
     expect(m.asaltosDe(sf.opponent), 5);
     expect(m.pesajeDeTitulo, isTrue);
     expect(m.esPeleaPorTitulo(sf.opponent), isFalse);
-    expect(sf.purse, greaterThan(300000));
+    expect(sf.basePurse, greaterThan(300000));
 
     final int puesto = m.currentFighter.rank;
     m.resolveProfessionalFight(
         opponent: sf.opponent, playerWon: true, isDraw: false, winMethod: 'KO', round: 2,
-        finalPurse: sf.purse, originalContractSize: 10);
+        finalPurse: sf.basePurse, originalContractSize: 10);
     expect(m.tienesElCinturonDelPueblo, isTrue);
     expect(m.currentFighter.rank, puesto, reason: 'no es el cinturón de la división');
     expect(m.palmares.map((p) => p.titulo), contains(kCinturonDelPueblo));

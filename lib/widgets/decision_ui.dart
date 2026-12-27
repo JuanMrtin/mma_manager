@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import 'imagenes_apps.dart';
-import 'kit.dart';
 import 'tx.dart';
 
 /// La escena que toca según de qué va la decisión; la misma siempre para el

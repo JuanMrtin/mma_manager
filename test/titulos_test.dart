@@ -9,6 +9,7 @@ import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/titulos.dart';
+import 'package:mma_manager/tu_gente.dart';
 
 const _fw = 'Featherweight (145 lbs)';
 const _lw = 'Lightweight (155 lbs)';
@@ -43,7 +44,7 @@ bool _avanzar(Manager m, bool Function() hasta, {int tope = 600, bool guardarOfe
     m.pendingEvent = null;
     m.historias.abiertas.clear();
     if (!guardarOferta) m.currentOffer = null;
-    if (sinInterinoNuevo) m.interinos.clear();
+    if (sinInterinoNuevo) m.interinosDeLiga.clear();
     m.advanceWeek();
   }
   return hasta();
@@ -60,14 +61,14 @@ void main() {
   test('con el campeón de baja, otros dos se juegan el interino y al volver se unifica', () {
     final m = _en(_lw, rank: 9);
     final String campeon = m.getChampion('UFA', _lw)!.fighterName;
-    m.interinos[_clave] = Interino(campeon: campeon, vuelve: m.mesDeHoy + 9, plazo: m.mesDeHoy);
-    expect(_avanzar(m, () => m.interinos[_clave]?.nombre.isNotEmpty ?? false), isTrue);
-    final String interino = m.interinos[_clave]!.nombre;
+    m.interinosDeLiga[_clave] = Interino(campeon: campeon, vuelve: m.mesDeHoy + 9, plazo: m.mesDeHoy);
+    expect(_avanzar(m, () => m.interinosDeLiga[_clave]?.nombre.isNotEmpty ?? false), isTrue);
+    final String interino = m.interinosDeLiga[_clave]!.nombre;
     expect(interino, isNot(campeon));
     expect(m.delMundo(interino)!.cinturonPorUnificar, kInterino);
     expect(m.leagueChampions[_clave]!.fighterName, campeon, reason: 'el de baja sigue siendo el campeón');
 
-    expect(_avanzar(m, () => !m.interinos.containsKey(_clave)), isTrue);
+    expect(_avanzar(m, () => !m.interinosDeLiga.containsKey(_clave)), isTrue);
     expect([campeon, interino], contains(m.leagueChampions[_clave]!.fighterName));
     expect(m.delMundo(interino)?.cinturonPorUnificar ?? '', '');
   });
@@ -75,7 +76,7 @@ void main() {
   test('si eres de los dos primeros, te lo ofrecen; ganarlo te hace campeón interino', () {
     final m = _en(_lw, rank: 1);
     final String campeon = m.getChampion('UFA', _lw)!.fighterName;
-    m.interinos[_clave] = Interino(campeon: campeon, vuelve: m.mesDeHoy + 10, plazo: m.mesDeHoy + 8);
+    m.interinosDeLiga[_clave] = Interino(campeon: campeon, vuelve: m.mesDeHoy + 10, plazo: m.mesDeHoy + 8);
     expect(_avanzar(m, () => m.currentOffer != null, guardarOferta: true), isTrue);
     expect(m.currentOffer!.interino, isTrue);
     expect(m.currentOffer!.opponent.name, isNot(campeon));
@@ -88,7 +89,7 @@ void main() {
 
     m.resolveProfessionalFight(
         opponent: sf.opponent, playerWon: true, isDraw: false, winMethod: 'DEC', round: 5,
-        finalPurse: sf.purse, originalContractSize: 8);
+        finalPurse: sf.basePurse, originalContractSize: 8);
     expect(m.eresCampeonInterino, isTrue);
     expect(m.currentFighter.cinturonPorUnificar, kInterino);
     expect(m.currentFighter.rank, isNot(0));
@@ -134,11 +135,11 @@ void main() {
 
   test('el interino y la promesa se guardan', () async {
     final m = _en(_lw, rank: 3);
-    m.interinos[_clave] = Interino(campeon: 'Alguien', vuelve: 5, plazo: 3, nombre: 'Otro');
+    m.interinosDeLiga[_clave] = Interino(campeon: 'Alguien', vuelve: 5, plazo: 3, nombre: 'Otro');
     m.tiroPorElTitulo = (_clave, m.mesDeHoy);
     await SaveGame.save(m);
     final Manager c = (await SaveGame.load())!;
-    expect(c.interinos[_clave]!.toJson(), m.interinos[_clave]!.toJson());
+    expect(c.interinosDeLiga[_clave]!.toJson(), m.interinosDeLiga[_clave]!.toJson());
     expect(c.tiroPorElTitulo, m.tiroPorElTitulo);
   });
 }

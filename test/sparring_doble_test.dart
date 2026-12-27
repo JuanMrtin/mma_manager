@@ -39,7 +39,8 @@ void main() {
     expect(m.puedesTraerSuDoble, isTrue);
     expect(m.costeDelSparringImitador, 10000);
     final double antes = m.castigoFormaJugador;
-    final int dinero = m.money, fatiga = m.fatigue;
+    final int dinero = m.money;
+    final double fatiga = m.fatigue;
     m.traerSuDoble();
     expect(m.money, dinero - 10000);
     expect(m.fatigue, fatiga + kFatigaDelDoble);
@@ -53,7 +54,7 @@ void main() {
     // Si cambia el rival, ese sparring ya no vale.
     final otro = m.getLeagueRanking(m.currentLeague!).firstWhere((f) => f.rank == 5);
     final sf = m.scheduledFight!;
-    m.scheduledFight = ScheduledFight(otro, sf.week, sf.month, sf.year, sf.purse)..sparringDe = sf.sparringDe;
+    m.scheduledFight = ScheduledFight(otro, sf.targetWeek, sf.targetMonth, sf.targetYear, sf.basePurse)..sparringDe = sf.sparringDe;
     expect(m.entrenasContraSuDoble, isFalse);
     expect(m.puedesTraerSuDoble, isTrue);
   });
