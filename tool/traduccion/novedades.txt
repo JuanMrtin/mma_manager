@@ -1707,3 +1707,7 @@ PT: Ninguém mais ligava para {0}. A {1} dá outra chance: duas lutas, e começa
 ES: {0} y la {1} no renuevan: queda libre.
 EN: {0} and {1} don't renew: a free agent now.
 PT: {0} e a {1} não renovam: agente livre.
+
+ES: {0} se va a {1}: la pelea que tenía firmada con {2} se cae.
+EN: {0} moves to {1}: the fight they had signed with {2} is off.
+PT: {0} vai para {1}: a luta que tinha assinada com {2} caiu.

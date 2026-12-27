@@ -24488,6 +24488,7 @@ const Map<String, String> kEsPt = {
   '{0} se va a {1} hasta su pelea.': '{0} vai para {1} até a luta.',
   '{0} se va a {1}, pero antes se despide en tu jaula. Ponle en un cartel: la despedida vende.': '{0} vai para o {1}, mas antes se despede no seu cage. Coloque-o num card: a despedida vende.',
   '{0} se va a {1}. Está hecho.': '{0} vai para {1}. Está feito.',
+  '{0} se va a {1}: la pelea que tenía firmada con {2} se cae.': '{0} vai para {1}: a luta que tinha assinada com {2} caiu.',
   '{0} se va con {1}.': '{0} vai para {1}.',
   '{0} se va de campamento a {1} para preparar la pelea contra {2}.': '{0} vai fazer camp em {1} para preparar a luta contra {2}.',
   '{0} se va de campamento a {1}.': '{0} vai fazer camp em {1}.',

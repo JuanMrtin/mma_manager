@@ -24488,6 +24488,7 @@ const Map<String, String> kEsEn = {
   '{0} se va a {1} hasta su pelea.': '{0} goes to {1} until the fight.',
   '{0} se va a {1}, pero antes se despide en tu jaula. Ponle en un cartel: la despedida vende.': '{0} is leaving for {1}, but first says goodbye in your cage. Put him on a card: a farewell sells.',
   '{0} se va a {1}. Está hecho.': '{0} is off to {1}. It\'s done.',
+  '{0} se va a {1}: la pelea que tenía firmada con {2} se cae.': '{0} moves to {1}: the fight they had signed with {2} is off.',
   '{0} se va con {1}.': '{0} leaves for {1}.',
   '{0} se va de campamento a {1} para preparar la pelea contra {2}.': '{0} goes to camp in {1} to prepare for the fight against {2}.',
   '{0} se va de campamento a {1}.': '{0} goes to camp in {1}.',

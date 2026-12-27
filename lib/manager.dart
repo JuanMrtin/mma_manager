@@ -14853,13 +14853,33 @@ Manager({
   void cerrarseLaPuertaDe(League l, int avances) =>
       _leagueCooldowns[l.acronym] = max(_leagueCooldowns[l.acronym] ?? 0, currentAbsWeek + avances);
 
+  /// Lo que tenías firmado con tu promotora de la jaula se cae (firmas con otra,
+  /// la cierran o rompe contigo). La calle, el ring, el programa y los otros
+  /// deportes no son suyos y se quedan.
+  bool caeLaPeleaDeTuPromotora() {
+    bool suya(ScheduledFight? s) => s != null && s.deporte.isEmpty && !s.boxeo && !s.kick && !s.isKotsFight && !s.reality && !s.nacional;
+    bool cae = false;
+    if (suya(segundaFecha)) {
+      segundaFecha = null;
+      ligaDeLaSegunda = '';
+      cae = true;
+    }
+    if (suya(scheduledFight)) {
+      scheduledFight = null;
+      assignedReferee = null;
+      clearWeightCutEffects();
+      cae = true;
+      pasaLaSegundaFecha();
+    }
+    return cae;
+  }
+
   /// Tu promotora rompe el contrato: sin liga, sin puesto y sin cinturón.
   void teRompenElContrato(String noticia) {
     final League? l = currentLeague;
     if (l == null) return;
     _soltarCoronas();
-    scheduledFight = null;
-    assignedReferee = null;
+    caeLaPeleaDeTuPromotora();
     currentOffer = null;
     currentLeagueOffer = null;
     rachaParaVolver[l.acronym] = 3;
@@ -15760,8 +15780,7 @@ Manager({
     if (currentLeagueOffer?.league.acronym == l.acronym) currentLeagueOffer = null;
     if (currentLeague?.acronym != l.acronym) return;
     // Tu promotora ha cerrado.
-    final bool habiaPelea = scheduledFight != null && !scheduledFight!.isKotsFight && !scheduledFight!.boxeo;
-    if (habiaPelea) scheduledFight = null;
+    final bool habiaPelea = caeLaPeleaDeTuPromotora();
     currentLeague = null;
     fightsLeftOnContract = 0;
     contrato = null;
@@ -19321,6 +19340,15 @@ Manager({
 
       // Antes de firmar: lo que te guardan se mira desde fuera.
       final SitioAlVolver? vuelta = isRenewal ? null : sitioAlVolver(currentLeagueOffer!.league);
+      // Con otra promotora, lo firmado con la de antes no viaja: en el reality
+      // se podía aceptar una pelea en la tuya con la oferta de la UFA delante.
+      final League? antes = currentLeague;
+      if (antes != null && antes.acronym != currentLeagueOffer!.league.acronym) {
+        currentOffer = null;
+        if (caeLaPeleaDeTuPromotora()) {
+          _addSocialNews('${currentFighter.name} se va a ${currentLeagueOffer!.league.name}: la pelea que tenía firmada con ${antes.name} se cae.');
+        }
+      }
       currentLeague = currentLeagueOffer!.league;
       // Quien firma de profesional ya ha debutado: si luego se queda libre, no
       // le llega el primer contrato obligatorio de la AFL.
