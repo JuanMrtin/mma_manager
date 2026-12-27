@@ -41,6 +41,7 @@ import 'package:mma_manager/tu_casa.dart';
 import 'package:mma_manager/vestuario.dart';
 import 'package:mma_manager/vivir_del_deporte.dart';
 import 'package:mma_manager/voz_de_deporte.dart';
+import 'package:mma_manager/world_sim.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../test/apoyo/mundo.dart';
@@ -73,7 +74,10 @@ class Vida {
   Deporte? _antes;
   int _cambioEn = -1000;
   bool _segundaSola = false;
+  int _pasos = 0;
   Object? _ofertaVista;
+  Object? _firmaVista;
+  bool _firmadaPorTitulo = false;
   final Map<String, int> hechos = {};
 
   Vida(this.m0, this.comienzo, this.semilla)
@@ -250,6 +254,28 @@ class Vida {
       }
     }
     if (m.fightsLeftOnContract < 0) mal('peleas de contrato en negativo', m.fightsLeftOnContract);
+    if (sf != null && sf.deporte.isEmpty && !sf.boxeo && !sf.kick && d == null && m.isProfessional) {
+      final Fighter x = sf.opponent;
+      if (!identical(sf, _firmaVista)) {
+        _firmaVista = sf;
+        _firmadaPorTitulo = m.esPeleaPorTitulo(x);
+      } else if (m.esPeleaPorTitulo(x) != _firmadaPorTitulo) {
+        mal('lo que firmaste cambia: ${_firmadaPorTitulo ? 'era por el título y ya no' : 'no era por el título y ahora sí'}',
+            '${x.name} #${x.rank} y tú #${f.rank} en ${m.currentLeague?.acronym}; faltan ${m.weeksUntilFight()}; ${m.socialNewsFeed.take(3).join(' | ')}');
+        _firmadaPorTitulo = !_firmadaPorTitulo;
+      }
+      if (!sf.isKotsFight && !sf.nacional && !sf.reality && !sf.superpelea) {
+        final y = m.mundo.where((y) => y.name == x.name).firstOrNull;
+        if (y == null) {
+          mal('el rival firmado ya no está en el mundo', '${x.name} ${x.leagueTag} ${m.currentLeague?.acronym}');
+        } else if (y.weightClass != (sf.peso ?? f.weightClass)) {
+          mal('el rival firmado ha cambiado de peso', '${x.name} ${y.weightClass} y tú ${f.weightClass}');
+        } else if (m.currentLeague != null && ligaDeEtiqueta(y.leagueTag) != m.currentLeague!.acronym) {
+          mal('el rival firmado es de otra promotora', '${x.name} ${y.leagueTag} y tú ${m.currentLeague!.acronym}');
+        }
+      }
+    }
+    if (_pasos % 60 == 0) revisarElMundo();
     if (sf != null) {
       final int faltan = m.weeksUntilFight();
       if (faltan < -2) mal('pelea firmada con la fecha pasada', '${sf.opponent.name} $faltan, ${sf.deporte}');
@@ -261,6 +287,31 @@ class Vida {
     for (final x in m.deportesTocados) {
       final c = x.contrato;
       if (c != null && c.quedan < 0) mal('contrato de otro deporte sin combates', '${x.deporte.name} ${c.org}');
+    }
+  }
+
+  void revisarElMundo() {
+    final Set<String> vistos = {};
+    for (final x in m.mundo) {
+      if (!vistos.add(x.name)) mal('dos peleadores con el mismo nombre en el mundo', x.name);
+    }
+    if (vistos.contains(f.name) && !m.entrenando) {
+      for (final x in m.mundo) {
+        if (x.name == f.name && !identical(x, f)) mal('otro en el mundo con tu nombre', '${x.name} ${x.leagueTag} ${x.recordString}');
+      }
+    }
+    final Map<String, List<String>> campeones = {};
+    for (final x in m.mundo) {
+      if (x.name == f.name) continue;
+      final String? a = ligaDeEtiqueta(x.leagueTag);
+      if (a == null || x.rank != 0 || !availableLeagues.any((l) => l.acronym == a && Manager.ligaTieneTitulo(l))) continue;
+      (campeones['$a ${x.weightClass}'] ??= []).add(x.name);
+    }
+    if (!m.entrenando && !m.isRetired && m.deportePrincipal == null && m.currentLeague != null && m.isProfessional && f.rank == 0 && Manager.ligaTieneTitulo(m.currentLeague!)) {
+      (campeones['${m.currentLeague!.acronym} ${f.weightClass}'] ??= []).add(f.name);
+    }
+    for (final e in campeones.entries) {
+      if (e.value.length > 1) mal('dos campeones a la vez', '${e.key}: ${e.value.take(4).join(', ')}');
     }
   }
 
@@ -656,6 +707,7 @@ class Vida {
     int igual = 0, pasos = 0;
     while (m.currentAbsWeek < fin && m.year < finAno && pasos < anos * 260) {
       pasos++;
+      _pasos = pasos;
       await paso();
       revisar();
       leer();
