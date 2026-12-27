@@ -23175,7 +23175,7 @@ Manager({
                         'Mucha técnica y ninguna prisa. Hoy, nada nuevo.',
                       ]
                     : teSupera
-                        ? const [
+                        ? [
                             viveDeOtroDeporte ? 'Te ha tenido a la defensiva toda la mañana.' : 'Te ha llevado contra la reja toda la mañana.',
                             'Te ha cazado dos veces con la misma mano.',
                           ]
