@@ -97,15 +97,14 @@ void main() {
     expect(ufaTop5, lessThan(campeon));
   });
 
-  test('con los huecos llenos de calderilla llega una oferta que los sustituye', () {
+  test('con los huecos llenos no llega nada: lo firmado se cumple', () {
     final m = _m(_f(rank: 0, wins: 30, seguidores: 3000000), 'UFA');
     for (final n in ['A', 'B', 'C']) {
       m.activeSponsors.add(
           ActiveSponsorContract(Sponsor(n, '', 200, 0), 36, 36, 1, 2030));
     }
 
-    int g = 0;
-    while (m.pendingEvent?.title != 'OFERTA DE PATROCINIO' && g++ < 3000) {
+    for (int g = 0; g < 60; g++) {
       m.pendingEvent = null;
       // Una historia sin contestar vuelve a preguntar en cada avance.
       m.historias.abiertas.clear();
@@ -116,16 +115,9 @@ void main() {
         ..oferta = null
         ..acabo = null;
       m.advanceWeek();
+      expect(m.pendingEvent?.title, isNot('OFERTA DE PATROCINIO'));
     }
-    final ev = m.pendingEvent;
-    expect(ev?.title, 'OFERTA DE PATROCINIO',
-        reason: 'una estrella no puede quedarse atada a contratos de 200');
-
-    final ingresosAntes = m.totalSponsorIncome;
-    m.resolveEvent(optionA: true);
-
-    expect(m.activeSponsors, hasLength(3), reason: 'sustituye, no añade');
-    expect(m.totalSponsorIncome, greaterThan(ingresosAntes + 5000));
+    expect([for (final c in m.activeSponsors) c.sponsor.name], ['A', 'B', 'C']);
   });
 
   test('renovar actualiza al valor de hoy y nunca baja', () {
