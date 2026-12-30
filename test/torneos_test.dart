@@ -164,9 +164,15 @@ void main() {
 
   test('el reality: exhibiciones fuera del récord, final oficial y contrato con la UFA', () {
     final m = _en('AFL', rank: 5);
-    expect(
-        puedeIrAlCasting(edad: 26, peleasPro: 7, prestigioDeSuLiga: 8, enLaUfa: false, yaLoGano: false), isTrue);
-    expect(puedeIrAlCasting(edad: 26, peleasPro: 7, prestigioDeSuLiga: 100, enLaUfa: true, yaLoGano: false), isFalse);
+    bool llaman({int edad = 24, int victorias = 6, int derrotas = 1, int racha = 3, int prestigio = 8, bool enLaUfa = false}) =>
+        puedeIrAlCasting(edad: edad, victorias: victorias, derrotas: derrotas, racha: racha, prestigioDeSuLiga: prestigio, enLaUfa: enLaUfa, yaLoGano: false);
+    expect(llaman(), isTrue);
+    expect(llaman(prestigio: 100, enLaUfa: true), isFalse);
+    // Solo a un buen prospecto.
+    expect(llaman(victorias: 3, derrotas: 0), isFalse);
+    expect(llaman(victorias: 5, derrotas: 3), isFalse);
+    expect(llaman(racha: 1), isFalse);
+    expect(llaman(edad: 31), isFalse);
     m.entrarAlCasting();
     expect(m.scheduledFight?.reality, isTrue);
     expect(m.asaltosDe(m.scheduledFight!.opponent), kAsaltosEnLaCasa);

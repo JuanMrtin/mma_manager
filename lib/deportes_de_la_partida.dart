@@ -1201,10 +1201,12 @@ extension DeportesDeLaPartida on Manager {
   void ponerLasReglas(FightEngine e) {
     final Deporte? d = deporteDeLaNoche;
     final ReglasDeRing? r = d == null ? null : disciplina(d).ring;
+    // En la calle se pelea como en la jaula, con derribos y suelo.
+    final bool calle = r?.suelo ?? false;
     e
-      ..deporte = d
-      ..boxeo = true
-      ..kick = r?.patadas ?? false
+      ..deporte = calle ? null : d
+      ..boxeo = !calle
+      ..kick = !calle && (r?.patadas ?? false)
       ..maxRounds = asaltosDeLaNoche
       ..minutosPropios = r?.minutos
       ..sinJueces = orgDeLaNoche?.sinJueces ?? false
@@ -1592,7 +1594,7 @@ extension DeportesDeLaPartida on Manager {
   // ── LOS QUE CAMBIAN DE DEPORTE ────────────────────────────────────────────
 
   static const Map<Deporte, int> _vanALaJaula = {
-    Deporte.libre: 5, Deporte.sambo: 3, Deporte.combatSambo: 6, Deporte.judo: 3, Deporte.kickboxing: 4, Deporte.greco: 2, Deporte.sinGi: 3, Deporte.muayThai: 2, Deporte.karate: 1, Deporte.boxeo: 1,
+    Deporte.libre: 5, Deporte.sambo: 3, Deporte.combatSambo: 6, Deporte.judo: 3, Deporte.kickboxing: 4, Deporte.greco: 2, Deporte.sinGi: 3, Deporte.muayThai: 2, Deporte.karate: 1, Deporte.boxeo: 1, Deporte.callejera: 3,
   };
 
   /// Los que te esperan con fecha, la primera o la segunda: ni se retiran ni

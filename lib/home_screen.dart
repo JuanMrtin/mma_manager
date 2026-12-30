@@ -901,6 +901,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     // suyas.
     final Deporte? otro = m.deporteDeLaNoche;
     final ReglasDeRing? reglas = otro == null ? null : disciplina(otro).ring;
+    // En la calle: las reglas de la jaula, sin jaula.
+    final bool calle = reglas?.suelo ?? false;
     final Fighter yo = m.currentFighter;
     final Fighter rival = m.scheduledFight!.opponent;
     final String noche = m.nocheDeBoxeo;
@@ -920,7 +922,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
               : m.scheduledFight!.kick ? '$noche  ·  Kickboxing, a 3 asaltos' : '$noche  ·  Boxeo, a 12 asaltos',
           asaltos: otro != null ? m.asaltosDeLaNoche : (m.scheduledFight!.kick ? 3 : 12),
           sinJueces: m.orgDeLaNoche?.sinJueces ?? false,
-          recinto: Recinto.deOrg(m.orgDeLaNoche),
+          recinto: calle ? Recinto.calle : Recinto.deOrg(m.orgDeLaNoche),
           minutosPorAsalto: reglas?.minutos,
           guantes: reglas?.guantes,
           alSonarCampana: () {
@@ -932,9 +934,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           entrenador: m.entrenando ? m.entrenador!.nombre : null,
           nerviosA: m.nerviosDeTuNoche,
           factorLesiones: m.opciones.factorLesiones,
-          boxeo: true,
-          deporte: otro ?? (m.scheduledFight!.kick ? Deporte.kickboxing : Deporte.boxeo),
-          kick: m.scheduledFight!.kick,
+          boxeo: !calle,
+          deporte: calle ? null : otro ?? (m.scheduledFight!.kick ? Deporte.kickboxing : Deporte.boxeo),
+          kick: !calle && m.scheduledFight!.kick,
           pesos: m.pesaje == null ? null : (tu: m.pesaje!.jaula, rival: m.pesaje!.rivalJaula),
           localia: m.localiaDeLaPelea,
           castigoFormaA: m.castigoDelVestuario,

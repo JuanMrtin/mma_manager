@@ -10,7 +10,7 @@ void main() {
   CombateDeTapiz uno(Disciplina d, double a, double b, Random r) => CombateDeTapiz(d, EnElTapiz(1, 'A', a), EnElTapiz(2, 'B', b), rng: r)..resolver();
 
   test('veintiún deportes, y cada uno con su formato, su dinero y su gente', () {
-    expect(Deporte.values, hasLength(21));
+    expect(Deporte.values, hasLength(22));
     for (final d in Deporte.values) {
       final x = disciplina(d);
       expect(x.formato == Formato.torneo ? x.tapiz : x.ring, isNotNull, reason: x.nombre);

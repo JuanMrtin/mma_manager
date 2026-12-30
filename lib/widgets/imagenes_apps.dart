@@ -55,7 +55,7 @@ Deporte? _parecidoA(Deporte d) => switch (d) {
       Deporte.boxeoAmateur => Deporte.boxeo,
       Deporte.fullContact => Deporte.kickboxing,
       Deporte.muayAmateur => Deporte.muayThai,
-      Deporte.lethwei => Deporte.sinGuantes,
+      Deporte.lethwei || Deporte.callejera => Deporte.sinGuantes,
       _ => null,
     };
 

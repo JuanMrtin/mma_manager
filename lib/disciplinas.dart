@@ -22,7 +22,9 @@ export 'continentes.dart';
 enum Deporte {
   boxeo, sinGuantes, kickboxing, muayThai, sanda, jiujitsu, sinGi, libre, greco, judo, sambo, combatSambo, karate, taekwondo,
   // Los de diciembre de 2026, al final: el puesto se usa para la suerte de cada uno.
-  boxeoAmateur, muayAmateur, fullContact, lethwei, universitaria, soloSumision, combateDeSuelo;
+  boxeoAmateur, muayAmateur, fullContact, lethwei, universitaria, soloSumision, combateDeSuelo,
+  // La pelea en la calle, con las reglas de la jaula y sin ella.
+  callejera;
 
   static Deporte? de(Object? nombre) => values.where((d) => d.name == nombre).firstOrNull;
 }
@@ -39,6 +41,7 @@ String rotuloDeDeporte(Deporte d) => switch (d) {
       Deporte.soloSumision => 'SUMISIÓN',
       Deporte.combateDeSuelo => 'COMBAT JJ',
       Deporte.combatSambo => 'COMBAT S.',
+      Deporte.callejera => 'CALLE',
       _ => disciplina(d).nombre.toUpperCase(),
     };
 
@@ -134,7 +137,10 @@ class ReglasDeRing {
   /// Lo que pega un golpe con esos guantes, frente a los de MMA.
   final double guantes;
   final bool patadas;
-  const ReglasDeRing({required this.asaltos, required this.minutos, required this.guantes, required this.patadas});
+
+  /// Vale derribar y seguir en el suelo: se pelea como en la jaula.
+  final bool suelo;
+  const ReglasDeRing({required this.asaltos, required this.minutos, required this.guantes, required this.patadas, this.suelo = false});
 }
 
 class Disciplina {
@@ -554,6 +560,15 @@ const Map<Deporte, Disciplina> kDisciplinas = {
     cuenta: {kControlSuelo: 0.22, kEstrang: 0.18, kLlaves: 0.16, kDefSub: 0.16, kGuardWork: 0.10, 'chin': 0.08, 'fightIq': 0.10},
     traslado: 0.92, ensena: [kControlSuelo, kEstrang, kDefSub], declive: 34,
     paises: ['EE.UU.', 'EE.UU.', 'Brasil', 'México', 'Canadá', 'Reino Unido'],
+  ),
+  Deporte.callejera: Disciplina(
+    deporte: Deporte.callejera, nombre: 'Pelea callejera', formato: Formato.velada, kilos: _kgSinGuantes,
+    reglas: 'En la calle, sin jaula y sin guantes. Valen puños, patadas, derribos y suelo. Tres asaltos de tres minutos; quien no puede seguir o se rinde, pierde.',
+    equipo: 'Vendas en las manos y pantalón corto.',
+    ring: ReglasDeRing(asaltos: 3, minutos: 3, guantes: 1.2, patadas: true, suelo: true),
+    cuenta: {'striking': 0.22, 'power': 0.18, 'chin': 0.18, 'grappling': 0.14, 'submissions': 0.08, 'cardio': 0.10, 'fightIq': 0.10},
+    traslado: 0.92, ensena: [kCruzado, kGancho, kDerribo], declive: 32,
+    paises: ['Suecia', 'Polonia', 'España', 'Reino Unido', 'EE.UU.', 'Rusia', 'Países Bajos', 'México'],
   ),
 };
 
@@ -1018,6 +1033,13 @@ const List<OrgDeporte> kOrgsDeDeporte = [
   OrgDeporte('sd.velada', Deporte.sanda, 'Veladas de Clubes de Sanda', _l, _abi, '', '', 0, 80, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
   OrgDeporte('bj.velada', Deporte.jiujitsu, 'Superpeleas de Academias', _l, _abi, '', '', 0, 80, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
   OrgDeporte('gr.velada', Deporte.sinGi, 'Superpeleas sin Kimono', _l, _abi, '', '', 0, 80, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  // Pelea callejera
+  OrgDeporte('cl.barrio', Deporte.callejera, 'Quedadas de Barrio', _l, _abi, '', '', 0, 100, tipo: TipoDeOrg.abierto, deQuien: DeQuien.pais),
+  OrgDeporte('cl.nave', Deporte.callejera, 'La Nave', _r, _abi, '', '', 0, 700, tipo: TipoDeOrg.abierto, caracter: Caracter.espectaculo),
+  OrgDeporte('cl.kots', Deporte.callejera, 'K.O.T.S.', _i, _dep, 'Gotemburgo', 'Suecia', 1, 9000, caracter: Caracter.espectaculo),
+  OrgDeporte('cl.nacional', Deporte.callejera, 'Cinturón Callejero Nacional', _n, _dep, '', '', 0, 2500, tipo: TipoDeOrg.organismo, deQuien: DeQuien.pais),
+  OrgDeporte('cl.continental', Deporte.callejera, 'Continental sin Jaula', _i, _dep, 'Varsovia', 'Polonia', 1, 8000, tipo: TipoDeOrg.organismo, deQuien: DeQuien.continente),
+  OrgDeporte('cl.mundial', Deporte.callejera, 'Mundial de la Calle', _m, _dep, 'Gotemburgo', 'Suecia', 1, 30000, tipo: TipoDeOrg.organismo, deQuien: DeQuien.mundo, caracter: Caracter.tradicion),
 ];
 
 final Map<String, OrgDeporte> _porClave = {for (final o in kOrgsDeDeporte) o.clave: o};

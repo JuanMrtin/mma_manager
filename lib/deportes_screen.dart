@@ -49,7 +49,7 @@ enum PaginaDeDeportes {
 }
 
 IconData iconoDeDeporte(Deporte d) => switch (d) {
-      Deporte.boxeo || Deporte.sinGuantes => Icons.sports_mma,
+      Deporte.boxeo || Deporte.sinGuantes || Deporte.callejera => Icons.sports_mma,
       Deporte.kickboxing || Deporte.muayThai || Deporte.sanda || Deporte.karate || Deporte.taekwondo => Icons.sports_martial_arts,
       _ => Icons.sports_kabaddi,
     };

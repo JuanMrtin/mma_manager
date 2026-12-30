@@ -46,7 +46,9 @@ String descripcionDelConsejo(ConsejoDeEsquina c) => switch (c) {
 /// si no es MMA, que habla de lo suyo. [aFavor]: los asaltos que se llevan de
 /// ventaja (negativo, de menos); null antes de empezar, que nadie va ganando.
 String fraseDelConsejo(ConsejoDeEsquina c, Random rng, {String? distintaDe, Deporte? deporte, int? aFavor}) {
-  final List<String> todas = deporte != null ? VozDeDeporte.frases(deporte, 'esq.${c.name}') : switch (c) {
+  // Un deporte que se cuenta como la jaula no trae frases suyas.
+  final List<String> suyas = deporte == null ? const [] : VozDeDeporte.frases(deporte, 'esq.${c.name}');
+  final List<String> todas = suyas.isNotEmpty ? suyas : switch (c) {
     ConsejoDeEsquina.respira => const [
         'Respira. Por la nariz. Vuelve a tu distancia.',
         'Tranquilo, recupera. Este asalto, con cabeza.',

@@ -17,7 +17,7 @@ bool _de(Deporte d, List<Deporte> l) => l.contains(d);
 const _kimono = [Deporte.judo, Deporte.jiujitsu, Deporte.sambo, Deporte.combatSambo];
 const _lucha = [Deporte.libre, Deporte.greco, Deporte.universitaria];
 const _punos = [Deporte.boxeo, Deporte.boxeoAmateur, Deporte.sinGuantes];
-const _piernas = [Deporte.kickboxing, Deporte.muayThai, Deporte.muayAmateur, Deporte.fullContact, Deporte.lethwei, Deporte.sanda, Deporte.taekwondo, Deporte.karate];
+const _piernas = [Deporte.kickboxing, Deporte.muayThai, Deporte.muayAmateur, Deporte.fullContact, Deporte.lethwei, Deporte.sanda, Deporte.taekwondo, Deporte.karate, Deporte.callejera];
 
 final List<_Momento> _momentos = [
   // ── De todos ────────────────────────────────────────────────────────────

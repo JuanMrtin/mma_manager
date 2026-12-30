@@ -81,7 +81,7 @@ class ResultadoBoxeo {
     required this.cabeza,
   });
 
-  bool get antesDelLimite => metodo == 'KO' || metodo == 'TKO';
+  bool get antesDelLimite => metodo == 'KO' || metodo == 'TKO' || metodo == 'Sumisión';
 }
 
 const List<String> _ganadosPronto = [

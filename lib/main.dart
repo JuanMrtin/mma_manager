@@ -3319,6 +3319,7 @@ class _FightScreenState extends State<FightScreen>
     ResumenAnimado.lugar = _lugar = LugarDelVideo.de(_deporte);
     // No se quita al salir: los vídeos del resultado son de la misma noche.
     ResumenAnimado.recinto = widget.recinto;
+    peleaEnLaCalle = widget.recinto.tipo == TipoDeArena.calle;
     _temblor = AnimationController(vsync: this, duration: AppMotion.slow);
     _fogonazo = AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
 
@@ -3453,6 +3454,7 @@ class _FightScreenState extends State<FightScreen>
   @override
   void dispose() {
     if (ResumenAnimado.lugar == _lugar) ResumenAnimado.lugar = LugarDelVideo.jaula;
+    peleaEnLaCalle = false;
     _autoTimer?.cancel();
     _rotuloTimer?.cancel();
     _gradaTimer?.cancel();

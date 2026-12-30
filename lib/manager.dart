@@ -6818,7 +6818,9 @@ Manager({
     final League? liga = currentLeague;
     if (!puedeIrAlCasting(
       edad: f.age,
-      peleasPro: f.wins + f.losses + f.draws,
+      victorias: f.wins,
+      derrotas: f.losses,
+      racha: f.winStreak,
       prestigioDeSuLiga: liga?.prestige ?? 0,
       enLaUfa: estuvisteEnLaUfa || _mejorPrestigioCompetido >= 75,
       yaLoGano: realityGanado,
@@ -7445,7 +7447,9 @@ Manager({
         ? 'Empate'
         : w == 'DQ'
             ? 'Descalificación'
-            : antes
+            : w == 'SUB'
+                ? 'Sumisión'
+                : antes
                 ? (w == 'KO' && e.detalleFinal != 'TKO' ? 'KO' : 'TKO')
                 : e.detalleFinal.contains('Unánime')
                     ? 'Decisión unánime'

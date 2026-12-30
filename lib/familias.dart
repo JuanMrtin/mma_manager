@@ -20,7 +20,8 @@ enum Familia {
   judo('Judo', 'Un agarre, un segundo y al suelo. De los que van a Los Juegos.', [Deporte.judo]),
   sambo('Sambo', 'La escuela rusa: proyecciones y llaves de pierna, con golpes o sin ellos.', [Deporte.sambo, Deporte.combatSambo]),
   karate('Karate', 'Entrar, tocar y salir antes de que te vean.', [Deporte.karate]),
-  taekwondo('Taekwondo', 'Patadas a la cabeza y piernas que no paran.', [Deporte.taekwondo]);
+  taekwondo('Taekwondo', 'Patadas a la cabeza y piernas que no paran.', [Deporte.taekwondo]),
+  calle('Pelea callejera', 'Sin jaula y sin guantes, con la gente alrededor. Como en K.O.T.S.', [Deporte.callejera]);
 
   const Familia(this.titulo, this.que, this.deportes);
   final String titulo, que;

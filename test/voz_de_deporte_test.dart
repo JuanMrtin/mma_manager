@@ -25,7 +25,8 @@ Fighter _f(String n, {FightingStyle estilo = FightingStyle.kickboxer}) => Fighte
     submissions: 50, takedownDefense: 60, discipline: 60, injuryProneness: 75, fightIq: 70, charisma: 60)
   ..fightingStyle = estilo;
 
-final _deRing = [for (final d in Deporte.values) if (disciplina(d).ring != null) d];
+// La calle se cuenta como la jaula: no tiene banco propio.
+final _deRing = [for (final d in Deporte.values) if (disciplina(d).ring != null && !disciplina(d).ring!.suelo) d];
 final _deTapiz = [for (final d in Deporte.values) if (disciplina(d).tapiz != null) d];
 
 /// Un combate de ring entero, contado como en la pantalla: el motor y el

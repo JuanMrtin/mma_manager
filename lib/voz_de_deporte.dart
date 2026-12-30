@@ -40,9 +40,10 @@ class VozDeDeporte {
 
 const _ring = {Deporte.boxeo, Deporte.sinGuantes, Deporte.kickboxing, Deporte.muayThai, Deporte.lethwei};
 const _conCuerdas = {..._ring, Deporte.boxeoAmateur, Deporte.muayAmateur, Deporte.fullContact};
-const _estrangulan = {Deporte.jiujitsu, Deporte.sinGi, Deporte.judo, Deporte.combatSambo, Deporte.soloSumision, Deporte.combateDeSuelo};
+const _estrangulan = {Deporte.callejera, Deporte.jiujitsu, Deporte.sinGi, Deporte.judo, Deporte.combatSambo, Deporte.soloSumision, Deporte.combateDeSuelo};
 const _aLasPiernas = {Deporte.sinGi, Deporte.sambo, Deporte.combatSambo, Deporte.soloSumision, Deporte.combateDeSuelo};
 const _patean = {
+  Deporte.callejera, //
   Deporte.kickboxing, Deporte.muayThai, Deporte.lethwei, Deporte.sanda, Deporte.karate, Deporte.taekwondo, //
   Deporte.combatSambo, Deporte.muayAmateur, Deporte.fullContact,
 };
@@ -59,8 +60,8 @@ bool conGuantes(Deporte d) => _guantes.contains(d);
 List<String> sufijosDe(Deporte d, {bool? porVeladas}) {
   final bool velada = porVeladas ?? disciplina(d).formato == Formato.velada, cuerdas = _conCuerdas.contains(d);
   return [
-    cuerdas || d == Deporte.sanda ? 'golpeo' : 'tapiz',
-    if (!velada) 'torneo' else if (cuerdas) 'velada',
+    cuerdas || d == Deporte.sanda || d == Deporte.callejera ? 'golpeo' : 'tapiz',
+    if (!velada) 'torneo' else if (cuerdas || d == Deporte.callejera) 'velada',
     'otro',
   ];
 }
@@ -78,9 +79,9 @@ final List<(RegExp, Set<Deporte>)> _soloDe = [
   (r'gam-jeom|\bsensor|\bchagi\b', {Deporte.taekwondo}),
   (r'\bpetos?\b', {Deporte.taekwondo, Deporte.sanda, Deporte.muayAmateur}),
   (r'\bpatad|\bpatea|\bespinilla\b', _patean),
-  (r'\brodillaz|rodilla en salto|rodilla al (estómago|hígado)', {Deporte.kickboxing, Deporte.muayThai, Deporte.lethwei, Deporte.combatSambo, Deporte.muayAmateur}),
-  (r'\bcodazo|(?<=^|[.!] )codo (de|corto)\b|\bcodo giratorio', {Deporte.muayThai, Deporte.lethwei, Deporte.combatSambo, Deporte.muayAmateur}),
-  (r'\bcabezazo', {Deporte.lethwei}),
+  (r'\brodillaz|rodilla en salto|rodilla al (estómago|hígado)', {Deporte.kickboxing, Deporte.muayThai, Deporte.lethwei, Deporte.combatSambo, Deporte.muayAmateur, Deporte.callejera}),
+  (r'\bcodazo|(?<=^|[.!] )codo (de|corto)\b|\bcodo giratorio', {Deporte.muayThai, Deporte.lethwei, Deporte.combatSambo, Deporte.muayAmateur, Deporte.callejera}),
+  (r'\bcabezazo', {Deporte.lethwei, Deporte.callejera}),
   (r'lekkha moun|\bhne\b|birmania', {Deporte.lethwei}),
   (r'mongkol|wai kru|\bteep\b', {Deporte.muayThai, Deporte.muayAmateur}),
   (r'estrangula|mataleón|guillotina|\btriángulo', _estrangulan),
@@ -91,9 +92,9 @@ final List<(RegExp, Set<Deporte>)> _soloDe = [
   (r'\bpalmas\b', {Deporte.combateDeSuelo}),
   (r'\bsuplex\b', {Deporte.greco, Deporte.libre}),
   (r'muerte súbita|\bfacultad\b', {Deporte.universitaria}),
-  (r'\bcuenta de (ocho|diez)\b|\bjab\b|\bcrochet\b|\buppercut\b', {..._conCuerdas, Deporte.sanda, Deporte.combatSambo}),
-  (r'\bclinch\b', {Deporte.muayThai, Deporte.lethwei, Deporte.muayAmateur}),
-  (r'\bderribos?\b', {Deporte.jiujitsu, Deporte.sinGi, Deporte.soloSumision, Deporte.combateDeSuelo, Deporte.libre, Deporte.greco, Deporte.universitaria, Deporte.combatSambo, Deporte.sambo}),
+  (r'\bcuenta de (ocho|diez)\b|\bjab\b|\bcrochet\b|\buppercut\b', {..._conCuerdas, Deporte.sanda, Deporte.combatSambo, Deporte.callejera}),
+  (r'\bclinch\b', {Deporte.muayThai, Deporte.lethwei, Deporte.muayAmateur, Deporte.callejera}),
+  (r'\bderribos?\b', {Deporte.jiujitsu, Deporte.sinGi, Deporte.soloSumision, Deporte.combateDeSuelo, Deporte.libre, Deporte.greco, Deporte.universitaria, Deporte.combatSambo, Deporte.sambo, Deporte.callejera}),
 ].map((x) => (RegExp(x.$1, caseSensitive: false, unicode: true), x.$2)).toList();
 
 /// Lo primero que [texto] (en español) dice y no es de [d]; null, si todo vale.

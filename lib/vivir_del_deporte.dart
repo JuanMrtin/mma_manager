@@ -55,6 +55,7 @@ const Map<Deporte, Set<String>> kSeEntrenaEn = {
   Deporte.boxeo: {kJab, kCruzado, kGancho, kMovimiento},
   Deporte.boxeoAmateur: {kJab, kCruzado, kGancho, kMovimiento},
   Deporte.sinGuantes: {kJab, kCruzado, kGancho, kMovimiento},
+  Deporte.callejera: {kJab, kCruzado, kGancho, kPatadas, kMovimiento, kDerribo, kSprawl, kClinch, kDefClinch, kControlSuelo, kGuardWork, kEstrang, kDefSub},
   Deporte.kickboxing: {kJab, kCruzado, kGancho, kPatadas, kMovimiento},
   Deporte.fullContact: {kJab, kCruzado, kGancho, kPatadas, kMovimiento},
   Deporte.muayThai: {kJab, kCruzado, kGancho, kPatadas, kMovimiento, kClinch, kDefClinch},

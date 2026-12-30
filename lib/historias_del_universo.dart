@@ -52,7 +52,7 @@ const Map<Deporte, (String, String)> kDondeNacio = {
   Deporte.judo: ('Tokio', 'Japón'), Deporte.karate: ('Okinawa', 'Japón'), Deporte.muayThai: ('Bangkok', 'Tailandia'), Deporte.muayAmateur: ('Bangkok', 'Tailandia'),
   Deporte.kickboxing: ('Ámsterdam', 'Países Bajos'), Deporte.jiujitsu: ('Río de Janeiro', 'Brasil'), Deporte.sinGi: ('Austin', 'EE.UU.'), Deporte.soloSumision: ('Austin', 'EE.UU.'),
   Deporte.libre: ('Majachkalá', 'Rusia'), Deporte.greco: ('Teherán', 'Irán'), Deporte.sambo: ('Moscú', 'Rusia'), Deporte.combatSambo: ('Moscú', 'Rusia'), Deporte.taekwondo: ('Seúl', 'Corea del Sur'),
-  Deporte.boxeo: ('Ciudad de México', 'México'), Deporte.boxeoAmateur: ('La Habana', 'Cuba'), Deporte.lethwei: ('Rangún', 'Birmania'), Deporte.sanda: ('Pekín', 'China'),
+  Deporte.boxeo: ('Ciudad de México', 'México'), Deporte.boxeoAmateur: ('La Habana', 'Cuba'), Deporte.lethwei: ('Rangún', 'Birmania'), Deporte.sanda: ('Pekín', 'China'), Deporte.callejera: ('Gotemburgo', 'Suecia'),
 };
 
 extension HistoriasDelUniverso on Manager {

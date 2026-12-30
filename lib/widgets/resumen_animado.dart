@@ -57,6 +57,7 @@ enum LugarDelVideo {
   static LugarDelVideo de(Deporte? d) => switch (d) {
         null => jaula,
         Deporte.sinGuantes || Deporte.lethwei => ringSinGuantes,
+        Deporte.callejera => jaula,
         _ => ring,
       };
 }
@@ -4995,7 +4996,9 @@ class _Escena extends CustomPainter {
         });
         return;
       }
-      if (ResumenAnimado.lugar == LugarDelVideo.ringSinGuantes) {
+      // En la calle no hay guantes: las manos, vendadas.
+      if (ResumenAnimado.lugar == LugarDelVideo.ringSinGuantes ||
+          (ResumenAnimado.lugar == LugarDelVideo.jaula && ResumenAnimado.recinto.tipo == TipoDeArena.calle)) {
         // La mano vendada: la gasa en la muñeca y la palma, los nudillos fuera.
         final Color gasa = tono(const Color(0xFFE6DFD3));
         _capa(c, [pieza(puno - u * 0.008, puno + u * 0.026, 0.056, 0.056, bulto: 0.004, donde: 0.6)], tinta, piel,

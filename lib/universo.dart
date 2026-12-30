@@ -32,7 +32,7 @@ enum Grupo {
 Grupo grupoDe(Deporte d) => switch (d) {
       Deporte.jiujitsu || Deporte.sinGi || Deporte.soloSumision || Deporte.combateDeSuelo => Grupo.suelo,
       Deporte.boxeo || Deporte.kickboxing || Deporte.muayThai || Deporte.sanda || Deporte.combatSambo => Grupo.golpeo,
-      Deporte.sinGuantes || Deporte.lethwei => Grupo.duro,
+      Deporte.sinGuantes || Deporte.lethwei || Deporte.callejera => Grupo.duro,
       _ => Grupo.federado,
     };
 

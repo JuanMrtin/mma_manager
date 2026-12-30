@@ -25,7 +25,7 @@ void main() {
       final l = [for (final x in kAtletasDeSalida[d.name] ?? const <String>[]) x.split('|')];
       for (int c = 0; c < disciplina(d).kilos.length; c++) {
         final int n = l.where((p) => int.parse(p[2]) == c).length;
-        expect(n, greaterThanOrEqualTo(switch (d) { Deporte.boxeo => 40, Deporte.kickboxing => 25, Deporte.lethwei || Deporte.combateDeSuelo || Deporte.muayThai => 0, _ => 3 }), reason: '${d.name} $c: $n');
+        expect(n, greaterThanOrEqualTo(switch (d) { Deporte.boxeo => 40, Deporte.kickboxing => 25, Deporte.lethwei || Deporte.combateDeSuelo || Deporte.muayThai || Deporte.callejera => 0, _ => 3 }), reason: '${d.name} $c: $n');
       }
       for (final p in l) {
         expect(int.parse(p[2]), inInclusiveRange(0, disciplina(d).kilos.length - 1), reason: p[0]);

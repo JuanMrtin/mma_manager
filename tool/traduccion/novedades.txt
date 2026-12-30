@@ -3119,3 +3119,83 @@ PT: O que você combina nas Mensagens acontece de verdade: a entrevista sai na I
 ES: PÓDCAST
 EN: PODCAST
 PT: PODCAST
+
+ES: Pelea callejera
+EN: Street fighting
+PT: Luta de rua
+
+ES: CALLE
+EN: STREET
+PT: RUA
+
+ES: En la calle, sin jaula y sin guantes. Valen puños, patadas, derribos y suelo. Tres asaltos de tres minutos; quien no puede seguir o se rinde, pierde.
+EN: In the street, no cage and no gloves. Punches, kicks, takedowns and ground are allowed. Three three-minute rounds; whoever can't go on or taps loses.
+PT: Na rua, sem jaula e sem luvas. Valem socos, chutes, quedas e chão. Três rounds de três minutos; quem não consegue seguir ou desiste, perde.
+
+ES: Vendas en las manos y pantalón corto.
+EN: Wraps on the hands and shorts.
+PT: Bandagens nas mãos e bermuda.
+
+ES: Sin jaula y sin guantes, con la gente alrededor. Como en K.O.T.S.
+EN: No cage and no gloves, with the crowd around you. Like K.O.T.S.
+PT: Sem jaula e sem luvas, com o público em volta. Como no K.O.T.S.
+
+ES: Quedadas de Barrio
+EN: Neighbourhood Meets
+PT: Encontros de Bairro
+
+ES: La Nave
+EN: The Warehouse
+PT: O Galpão
+
+ES: Cinturón Callejero Nacional
+EN: National Street Belt
+PT: Cinturão de Rua Nacional
+
+ES: Continental sin Jaula
+EN: No-Cage Continental
+PT: Continental sem Jaula
+
+ES: Mundial de la Calle
+EN: Street World Title
+PT: Mundial da Rua
+
+ES: Te agarras a lo que hay y pegas donde cae. Con árbitro y reglas eso se paga.
+EN: You grab whatever's there and hit wherever it lands. With a referee and rules, that costs you.
+PT: Você agarra o que tiver e bate onde cair. Com árbitro e regras, isso custa caro.
+
+ES: Vas a por todo desde el primer segundo, como en la calle.
+EN: You go all out from the first second, like in the street.
+PT: Você vai com tudo desde o primeiro segundo, como na rua.
+
+ES: Sin árbitro que te salve
+EN: No referee to save you
+PT: Sem árbitro para te salvar
+
+ES: Gana un combate antes de que acabe el tiempo.
+EN: Win a fight before time runs out.
+PT: Vença uma luta antes do fim do tempo.
+
+ES: Se pelea en la calle, sobre el asfalto y con la gente alrededor: ni jaula, ni guantes.
+EN: You fight in the street, on the tarmac, with people around: no cage, no gloves.
+PT: Luta-se na rua, no asfalto e com o público em volta: nem jaula, nem luvas.
+
+ES: Vale casi todo lo de la jaula: puños, patadas, derribos y suelo.
+EN: Almost everything from the cage is allowed: punches, kicks, takedowns and ground.
+PT: Vale quase tudo da jaula: socos, chutes, quedas e chão.
+
+ES: Son tres asaltos cortos. Quien no puede seguir o se rinde, pierde.
+EN: Three short rounds. Whoever can't go on or taps loses.
+PT: São três rounds curtos. Quem não consegue seguir ou desiste, perde.
+
+ES: Se empieza en las quedadas de barrio y lo más grande es el Mundial de la Calle. K.O.T.S. es donde te ven.
+EN: You start at neighbourhood meets and the biggest thing is the Street World Title. K.O.T.S. is where you get seen.
+PT: Começa-se nos encontros de bairro e o maior é o Mundial da Rua. No K.O.T.S. é onde te veem.
+
+ES: Sumisión
+EN: Submission
+PT: Finalização
+
+ES: Gotemburgo
+EN: Gothenburg
+PT: Gotemburgo

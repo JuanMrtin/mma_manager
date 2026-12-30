@@ -36,13 +36,56 @@ import 'es_pt.dart';
 const Map<String, Map<String, String>> kDiccionarios = {'en': kEsEn, 'pt': kEsPt};
 
 /// Texto en el idioma activo. En español, tal cual.
+/// Se está viendo una pelea en la calle: ni jaula, ni reja, ni lona. Lo pone la
+/// pantalla de la pelea mientras dura.
+bool peleaEnLaCalle = false;
+
 String traducir(String texto) {
   if (texto.isEmpty) return texto;
-  if (appLang == 'es') return pulir(texto, 'es');
-  final _Idioma? i = _idioma(appLang);
-  if (i == null) return texto;
-  return pulir(i.traducir(texto), appLang);
+  final String t;
+  if (appLang == 'es') {
+    t = pulir(texto, 'es');
+  } else {
+    final _Idioma? i = _idioma(appLang);
+    if (i == null) return texto;
+    t = pulir(i.traducir(texto), appLang);
+  }
+  return peleaEnLaCalle ? sinJaula(t, appLang) : t;
 }
+
+/// Las frases de la jaula, dichas en la calle.
+String sinJaula(String texto, String idioma) {
+  String t = texto;
+  for (final (RegExp re, String por) in _deLaCalle[idioma] ?? const <(RegExp, String)>[]) {
+    t = t.replaceAllMapped(re, (m) {
+      final String v = m[0]!;
+      // Respeta la mayúscula del principio y los rótulos en mayúsculas.
+      if (v.length > 1 && v == v.toUpperCase()) return por.toUpperCase();
+      return v[0] == v[0].toUpperCase() ? '${por[0].toUpperCase()}${por.substring(1)}' : por;
+    });
+  }
+  return t;
+}
+
+final Map<String, List<(RegExp, String)>> _deLaCalle = {
+  for (final e in {
+    'es': {
+      'de la jaula': 'del corro', 'a la jaula': 'al corro', 'la jaula': 'el corro', 'jaula': 'corro',
+      'del octógono': 'del corro', 'al octógono': 'al corro', 'el octógono': 'el corro', 'octógono': 'corro',
+      'contra la reja': 'contra las vallas', 'la reja': 'las vallas', 'reja': 'valla',
+      'de la lona': 'del suelo', 'a la lona': 'al suelo', 'la lona': 'el suelo', 'lona': 'suelo',
+    },
+    'en': {'the cage': 'the circle', 'cage': 'circle', 'octagon': 'circle', 'fence': 'barriers', 'canvas': 'pavement'},
+    'pt': {
+      'na grade': 'nas barreiras', 'à grade': 'às barreiras', 'da grade': 'das barreiras', 'a grade': 'as barreiras', 'grade': 'barreiras',
+      'do octógono': 'da roda', 'no octógono': 'na roda', 'o octógono': 'a roda', 'octógono': 'roda',
+      'na lona': 'no chão', 'à lona': 'ao chão', 'da lona': 'do chão', 'a lona': 'o chão', 'lona': 'chão',
+    },
+  }.entries)
+    e.key: [
+      for (final x in e.value.entries) (RegExp('(?<![\\p{L}])${x.key}(?![\\p{L}])', caseSensitive: false, unicode: true), x.value),
+    ],
+};
 
 /// Lo que solo se estropea al juntar trozos: el punto de «Jr.» y el de la frase
 /// («Jr..»), «de el Grand Prix» y «1 meses». Se arregla al pintar, así vale

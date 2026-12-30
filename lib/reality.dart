@@ -59,16 +59,19 @@ class Reality {
   }
 }
 
-/// Si a un peleador así le llaman al casting: profesional con algo de récord,
-/// joven, fuera de las grandes y sin haberlo ganado ya.
+/// Si a un peleador así le llaman al casting. La Casa no llama a cualquiera: a
+/// un buen prospecto, joven, que gana casi siempre y llega en racha, fuera de
+/// las grandes y sin haberlo ganado ya.
 bool puedeIrAlCasting({
   required int edad,
-  required int peleasPro,
+  required int victorias,
+  required int derrotas,
+  required int racha,
   required int prestigioDeSuLiga,
   required bool enLaUfa,
   required bool yaLoGano,
 }) =>
-    !yaLoGano && !enLaUfa && edad >= 21 && edad <= 32 && peleasPro >= 3 && prestigioDeSuLiga < 48;
+    !yaLoGano && !enLaUfa && edad >= 21 && edad <= 28 && victorias >= 4 && derrotas * 3 <= victorias && racha >= 2 && prestigioDeSuLiga < 48;
 
 // --- Entrenar en La Casa ---
 //

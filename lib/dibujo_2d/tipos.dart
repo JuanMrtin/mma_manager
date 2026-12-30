@@ -142,7 +142,7 @@ enum Estilo2D {
 
   static Estilo2D de(Deporte d) => switch (d) {
         Deporte.boxeo || Deporte.boxeoAmateur || Deporte.sinGuantes => boxeo,
-        Deporte.kickboxing || Deporte.muayThai || Deporte.muayAmateur || Deporte.lethwei || Deporte.sanda || Deporte.fullContact => kick,
+        Deporte.kickboxing || Deporte.muayThai || Deporte.muayAmateur || Deporte.lethwei || Deporte.sanda || Deporte.fullContact || Deporte.callejera => kick,
         Deporte.karate => karate,
         Deporte.taekwondo => taekwondo,
         Deporte.judo || Deporte.sambo || Deporte.combatSambo => judo,
@@ -157,6 +157,7 @@ enum Estilo2D {
   /// Dónde se ve cada deporte.
   static LugarDelVideo lugarDe(Deporte d) => switch (d) {
         Deporte.sinGuantes || Deporte.lethwei => LugarDelVideo.ringSinGuantes,
+        Deporte.callejera => LugarDelVideo.jaula,
         Deporte.boxeo || Deporte.boxeoAmateur || Deporte.kickboxing || Deporte.muayThai || Deporte.muayAmateur || Deporte.fullContact => LugarDelVideo.ring,
         _ => LugarDelVideo.tapiz,
       };
@@ -174,7 +175,7 @@ void _vestir(_Aspecto a, Deporte d, Color esquina, {required bool azul}) {
   switch (d) {
     case Deporte.boxeo || Deporte.kickboxing || Deporte.muayThai:
       a.manos = 1;
-    case Deporte.sinGuantes || Deporte.lethwei:
+    case Deporte.sinGuantes || Deporte.lethwei || Deporte.callejera:
       a.manos = 1;
     case Deporte.boxeoAmateur || Deporte.muayAmateur:
       a.manos = 1;

@@ -17,6 +17,7 @@ class LogroDeDeporte {
   return switch (d) {
     Deporte.boxeo || Deporte.boxeoAmateur => ('La cuenta de diez', 'Gana un combate antes del último gong.'),
     Deporte.sinGuantes => ('A puño limpio', 'Gana un combate antes del último gong.'),
+    Deporte.callejera => ('Sin árbitro que te salve', 'Gana un combate antes de que acabe el tiempo.'),
     Deporte.kickboxing || Deporte.fullContact => ('Sin esperar a la campana', 'Gana un combate antes del último gong.'),
     Deporte.muayThai || Deporte.muayAmateur || Deporte.lethwei => ('Sin jueces', 'Gana un combate antes del último gong.'),
     Deporte.judo => ('Ippon', 'Gana un combate antes de que acabe el tiempo.'),
