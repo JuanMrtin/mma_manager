@@ -333,7 +333,15 @@ enum TipoDeHistoria {
   laFactura.oficio(cada: kUnaVez),
   videoSiete.oficio(cada: kUnaVez),
   laEspalda.oficio(cada: kUnaVez),
-  laPlaza.oficio(cada: kUnaVez);
+  laPlaza.oficio(cada: kUnaVez),
+
+  // Las que mueven hasta dónde llegas (lib/historias_del_techo.dart).
+  desaprender.oficio(cada: kUnaVez),
+  elHombro.oficio(cada: kUnaVez),
+  elQueTeZurra.oficio(cada: kUnaVez),
+  laGira.oficio(cada: kUnaVez),
+  lasHoras.oficio(cada: kUnaVez),
+  pideParar.oficio(cada: kUnaVez);
 
   const TipoDeHistoria({this.soloPeleando = false, this.cada = 0}) : delOficio = false;
   const TipoDeHistoria.oficio({required this.cada})
@@ -350,12 +358,15 @@ enum TipoDeHistoria {
   bool get nueva => index >= TipoDeHistoria.cierraTuGimnasio.index && !_deDespues;
 
   /// Las de lib/historias_de_la_vida.dart.
-  bool get deLaVida => _deDespues && !aLaLarga;
+  bool get deLaVida => _deDespues && !aLaLarga && !delTecho;
 
   /// Las de lib/historias_a_la_larga.dart, y las siete que salen años después
   /// por lo que decidiste en una de ellas.
-  bool get aLaLarga => index >= TipoDeHistoria.medioHermano.index;
-  bool get vuelveALaLarga => index >= TipoDeHistoria.elDesmayo.index;
+  bool get aLaLarga => index >= TipoDeHistoria.medioHermano.index && !delTecho;
+  bool get vuelveALaLarga => index >= TipoDeHistoria.elDesmayo.index && !delTecho;
+
+  /// Las de lib/historias_del_techo.dart: suben o bajan hasta dónde llegas.
+  bool get delTecho => index >= TipoDeHistoria.desaprender.index;
 
   /// Las que vinieron después de las del oficio y la carrera: con su archivo.
   bool get _deDespues => index >= TipoDeHistoria.laCustodia.index;
@@ -374,12 +385,13 @@ enum TipoDeHistoria {
         sinSuelo, laMemoria, alumnoDeAlli, soloUnHueco, elCuaderno, subeATuPeso, laCarta,
         elVendaje, elPanico, laRetina, elQueSale, tuExYTuCompanero,
         elBrazo, doceVideos, seQuemaSuGimnasio, noDuermes, quinceDias, suHijoNoSirve, elDesmayo,
+        desaprender, elHombro, elQueTeZurra, pideParar,
       }.contains(this);
 
   /// Si uno de los dos ya no entrena allí, no hay segunda parte.
   bool get entreCompaneros => const {
         dosVoces, elProdigio, losNumeros, pesoPeligroso, capitan, deBlanco, clasesDeNoche, laMano, teHanGrabado,
-        ultimoCampamento,
+        ultimoCampamento, elQueTeZurra,
       }.contains(this);
 
   /// Las de lib/historias_del_camino.dart.
@@ -407,7 +419,7 @@ enum TipoDeHistoria {
   bool get deEsaPersona => const {
         soloUnHueco, elCuaderno, elGuion, seMarcha, hablaDeEl, vuelvePorTi, subeATuPeso, loQueLeHiciste,
         teSupera, acapara, nidoDeCampeones, elInvicto, rivalFacil, conTuFamilia, noGanes, elJovenAspira, talentoDeOtro,
-        lejosDeCasa, antiguoRival, elQueEchaste, seleccionDeLucha, dosHimnos, alumnoDeAlli,
+        lejosDeCasa, antiguoRival, elQueEchaste, seleccionDeLucha, dosHimnos, alumnoDeAlli, elQueTeZurra,
       }.contains(this);
 
   /// Van de dónde entrenas: viviendo en otro país no salen.
@@ -439,6 +451,7 @@ enum TipoDeHistoria {
         reposo, elEmbargo, losPapeles, sinNomina, seMudaCon, elOtro, vivirContigo, laExEnferma, dejaElInstituto, tuExYTuCompanero, //
         alLimite, demasiadosGolpes, laCarta, elMote, subeATuPeso, //
         unaCamaDeMas, tuMadreYEl, elQueSeFue, suPaciente, desdeUnaCama, deLuto, laLibreta, noOye, //
+        pideParar, //
       }.contains(this);
 
   bool get reencuentro => this == viejoRival || this == viejoCompanero;

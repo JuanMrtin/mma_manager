@@ -62,6 +62,7 @@ part 'historias_de_metas.dart';
 part 'historias_con_nombre.dart';
 part 'historias_de_la_vida.dart';
 part 'historias_a_la_larga.dart';
+part 'historias_del_techo.dart';
 
 /// Lo que se espera a que el otro pelee, en avances: después, la historia se
 /// cierra sola (90 son seis meses).
@@ -101,6 +102,7 @@ extension EscenasDeHistoria on Manager {
     if (t.soloPeleando && (!peleasTu || !isProfessional)) return null;
     if (viveDeOtroDeporte && !kHistoriasDeCualquiera.contains(t)) return null;
     if (!cabeHoy(t) || (t.ocupaTusNoches && historias.abiertas.any((h) => h.tipo.ocupaTusNoches))) return null;
+    if (t.delTecho) return _candidatoDelTecho(t);
     if (t.aLaLarga) return _candidatoALaLarga(t);
     if (t.deLaVida) return _candidatoDeLaVida(t);
     if (t.deLaCarrera) return _candidatoDeLaCarrera(t);
@@ -262,6 +264,7 @@ extension EscenasDeHistoria on Manager {
   /// (entonces la historia queda cerrada).
   RandomEvent? escenaDe(Historia h, String el, Hecho origen) {
     if (h.tipo.soloPeleando && !peleasTu) return _cerrar(h);
+    if (h.tipo.delTecho) return _escenaDelTecho(h, el);
     if (h.tipo.aLaLarga) return _escenaALaLarga(h, el);
     if (h.tipo.deLaVida) return _escenaDeLaVida(h, el);
     if (h.tipo.deLaCarrera) return _escenaDeLaCarrera(h, el);

@@ -1,0 +1,541 @@
+# Las decisiones que mueven el techo (lib/historias_del_techo.dart).
+
+ES: La guardia nueva
+EN: The new guard
+PT: A nova guarda
+
+ES: Puliendo lo de siempre
+EN: Polishing the same old thing
+PT: Lapidando o de sempre
+
+ES: El hombro que cruje
+EN: The creaking shoulder
+PT: O ombro que estala
+
+ES: El que te gana cada día
+EN: The one who beats you every day
+PT: Quem ganha de você todo dia
+
+ES: La gira de exhibiciones
+EN: The exhibition tour
+PT: A turnê de exibições
+
+ES: Las horas que nadie ve
+EN: The hours nobody sees
+PT: As horas que ninguém vê
+
+ES: El cuerpo pide parar
+EN: Your body asks you to stop
+PT: O corpo pede uma pausa
+
+ES: El fisio del hombro
+EN: The shoulder physio
+PT: O fisio do ombro
+
+ES: El analista de vídeo
+EN: The video analyst
+PT: O analista de vídeo
+
+ES: Así no llegas
+EN: You won't get there like this
+PT: Assim você não chega
+
+ES: Tu entrenador de golpeo te para a media sesión.
+EN: Your striking coach stops you halfway through the session.
+PT: Seu treinador de trocação para você no meio do treino.
+
+ES: «Con esa guardia ganas aquí. Arriba no. Hay que rehacerla entera, y vas a estar meses peor.»
+EN: “That guard wins down here. Not up there. We have to rebuild it from scratch, and you'll be worse for months.”
+PT: «Com essa guarda você ganha aqui. Lá em cima, não. Tem que refazer tudo, e você vai piorar por meses.»
+
+ES: Rehacerla entera
+EN: Rebuild it from scratch
+PT: Refazer tudo
+
+ES: Pulir la que tienes
+EN: Polish the one you have
+PT: Lapidar a que você tem
+
+ES: Vuelves a golpear el saco como el primer día.
+EN: You're hitting the bag like it's your first day again.
+PT: Você volta a bater no saco como no primeiro dia.
+
+ES: «Tú mandas», dice. No vuelve a sacar el tema.
+EN: “You're the boss,” he says. He never brings it up again.
+PT: «Você manda», ele diz. Nunca mais toca no assunto.
+
+ES: La guardia sale sola
+EN: The guard comes on its own
+PT: A guarda sai sozinha
+
+ES: Hace meses que no piensas en los pies. Ayer paraste una mano que antes no veías venir.
+EN: You haven't thought about your feet in months. Yesterday you blocked a punch you never used to see coming.
+PT: Faz meses que você não pensa nos pés. Ontem parou uma mão que antes nem via chegando.
+
+ES: Enseñársela al mundo
+EN: Show it to the world
+PT: Mostrar ao mundo
+
+ES: Guardártela para la pelea
+EN: Save it for the fight
+PT: Guardar para a luta
+
+ES: Cuelgas el vídeo del antes y el después.
+EN: You post the before-and-after video.
+PT: Você posta o vídeo do antes e depois.
+
+ES: Nadie fuera del gimnasio sabe que ahora eres otro.
+EN: Nobody outside the gym knows you're a different fighter now.
+PT: Ninguém fora da academia sabe que agora você é outro.
+
+ES: Te han cogido la medida
+EN: They've figured you out
+PT: Já pegaram o seu jeito
+
+ES: En el vídeo de tu último sparring se ve claro: quien te conoce ya sabe por dónde entrarte.
+EN: Your last sparring video makes it clear: anyone who knows you knows where to get in.
+PT: O vídeo do seu último sparring deixa claro: quem conhece você já sabe por onde entrar.
+
+ES: Aceptar que es tarde
+EN: Accept it's too late
+PT: Aceitar que é tarde
+
+ES: Parchearlo a deshora
+EN: Patch it after hours
+PT: Remendar fora de hora
+
+ES: Seguirás ganando a muchos. A unos pocos, ya no.
+EN: You'll keep beating plenty of people. A few, not anymore.
+PT: Você vai continuar ganhando de muitos. De alguns poucos, não mais.
+
+ES: Entrenas de noche lo que no quisiste cambiar de día.
+EN: You train at night what you wouldn't change by day.
+PT: Você treina à noite o que não quis mudar de dia.
+
+ES: El hombro cruje
+EN: The shoulder creaks
+PT: O ombro estala
+
+ES: El médico mira la resonancia sin prisa.
+EN: The doctor takes his time with the MRI.
+PT: O médico olha a ressonância sem pressa.
+
+ES: «Aguanta. No sé cuánto. Si lo opero ahora, son tres meses parado y sales mejor que entraste.»
+EN: “It's holding. I don't know for how long. If I operate now, it's three months out and you come back better than before.”
+PT: «Está aguentando. Não sei quanto. Se eu operar agora, são três meses parado e você sai melhor do que entrou.»
+
+ES: Operarte ya
+EN: Operate now
+PT: Operar já
+
+ES: Fisio y paciencia
+EN: Physio and patience
+PT: Fisio e paciência
+
+ES: Tirar con él
+EN: Push on with it
+PT: Seguir assim
+
+ES: Te despiertas con el brazo en cabestrillo.
+EN: You wake up with your arm in a sling.
+PT: Você acorda com o braço na tipoia.
+
+ES: Gomas, hielo y {0} al mes durante ocho meses.
+EN: Bands, ice and {0} a month for eight months.
+PT: Elásticos, gelo e {0} por mês durante oito meses.
+
+ES: No le cuentas a nadie lo que ha dicho.
+EN: You don't tell anyone what he said.
+PT: Você não conta a ninguém o que ele disse.
+
+ES: El hombro nuevo
+EN: The new shoulder
+PT: O ombro novo
+
+ES: Tres meses de goma y uno de rabia. Hoy has levantado más que antes de operarte.
+EN: Three months of bands and one of rage. Today you lifted more than before the surgery.
+PT: Três meses de elástico e um de raiva. Hoje você levantou mais do que antes de operar.
+
+ES: Volver poco a poco
+EN: Come back little by little
+PT: Voltar aos poucos
+
+ES: Volver a por todo
+EN: Come back all out
+PT: Voltar com tudo
+
+ES: El médico te enseña las dos resonancias juntas.
+EN: The doctor shows you both MRIs side by side.
+PT: O médico mostra as duas ressonâncias lado a lado.
+
+ES: En la primera semana ya estás haciendo sparring.
+EN: You're sparring within the first week.
+PT: Na primeira semana você já está fazendo sparring.
+
+ES: Ya casi no suena
+EN: It barely clicks anymore
+PT: Quase não estala mais
+
+ES: El fisio aprieta donde dolía y esperas el latigazo. No llega.
+EN: The physio presses where it used to hurt and you brace for the jolt. It never comes.
+PT: O fisio aperta onde doía e você espera a fisgada. Ela não vem.
+
+ES: Seguir con las gomas
+EN: Stick with the bands
+PT: Continuar com os elásticos
+
+ES: Dejarlo ya
+EN: Drop it now
+PT: Largar já
+
+ES: No ganas nada que se vea. No pierdes nada.
+EN: You gain nothing anyone can see. You lose nothing.
+PT: Você não ganha nada que se veja. Não perde nada.
+
+ES: Te ahorras la cuota. El hombro toma nota.
+EN: You save the fee. The shoulder takes note.
+PT: Você economiza a mensalidade. O ombro anota.
+
+ES: Se ha roto
+EN: It's torn
+PT: Rompeu
+
+ES: Ha aguantado
+EN: It held
+PT: Aguentou
+
+ES: Fue un jab en un sparring cualquiera. Oíste el ruido antes que el dolor.
+EN: It was a jab in an ordinary sparring round. You heard it before you felt it.
+PT: Foi um jab num sparring qualquer. Você ouviu o barulho antes da dor.
+
+ES: Meses dándole y no ha vuelto a sonar. Unas veces sale bien.
+EN: Months of work and it hasn't clicked again. Sometimes it pays off.
+PT: Meses forçando e não estalou mais. Às vezes dá certo.
+
+ES: Operarte ahora
+EN: Operate now then
+PT: Operar agora
+
+ES: No tentar más la suerte
+EN: Stop pushing your luck
+PT: Não abusar mais da sorte
+
+ES: Aprender a pelear con uno
+EN: Learn to fight with one
+PT: Aprender a lutar com um só
+
+ES: Seguir igual
+EN: Carry on as before
+PT: Seguir igual
+
+ES: Lo que era una limpieza es una reconstrucción.
+EN: What would have been a clean-up is now a reconstruction.
+PT: O que era uma limpeza virou uma reconstrução.
+
+ES: Te haces experto en esconderlo.
+EN: You become an expert at hiding it.
+PT: Você vira especialista em esconder.
+
+ES: Cambias dos ejercicios y sigues.
+EN: You swap two exercises and carry on.
+PT: Você troca dois exercícios e segue.
+
+ES: El médico ya no te pregunta.
+EN: The doctor stops asking.
+PT: O médico já nem pergunta.
+
+ES: Te gana cada día
+EN: Beats you every day
+PT: Ganha de você todo dia
+
+ES: {0} te pasa por encima en cada sesión. Vuelves a casa sin ganas de cenar.
+EN: {0} runs right over you every session. You get home with no appetite.
+PT: {0} passa por cima de você em todo treino. Você volta para casa sem vontade de jantar.
+
+ES: Podrías pedir otros compañeros.
+EN: You could ask for other partners.
+PT: Você poderia pedir outros parceiros.
+
+ES: Seguir con {0}
+EN: Keep training with {0}
+PT: Continuar com {0}
+
+ES: Buscar a tu medida
+EN: Find someone your level
+PT: Buscar alguém do seu nível
+
+ES: Mañana a la misma hora.
+EN: Same time tomorrow.
+PT: Amanhã no mesmo horário.
+
+ES: Vuelves a ganar asaltos y a dormir bien.
+EN: You're winning rounds and sleeping well again.
+PT: Você volta a ganhar rounds e a dormir bem.
+
+ES: Hoy le has ganado el asalto
+EN: Today you took the round
+PT: Hoje você ganhou o round
+
+ES: {0} escupe el protector y se te queda mirando.
+EN: {0} spits out the mouthguard and stares at you.
+PT: {0} cospe o protetor e fica olhando para você.
+
+ES: «¿Desde cuándo haces eso?»
+EN: “Since when do you do that?”
+PT: «Desde quando você faz isso?»
+
+ES: Contarle cómo
+EN: Show how you did it
+PT: Contar como fez
+
+ES: Callarte y repetirlo
+EN: Say nothing and do it again
+PT: Ficar quieto e repetir
+
+ES: Os quedáis media hora repitiendo la entrada.
+EN: You both stay half an hour drilling the entry.
+PT: Vocês ficam meia hora repetindo a entrada.
+
+ES: Mañana vuelve a intentar pasarte por encima. No puede.
+EN: Tomorrow he tries to run over you again. He can't.
+PT: Amanhã tenta passar por cima de novo. Não consegue.
+
+ES: Aquí ya nadie te aprieta
+EN: Nobody pushes you here anymore
+PT: Aqui ninguém aperta mais você
+
+ES: Llevas meses ganando en el gimnasio. Tu entrenador dice que se nota, y no lo dice contento.
+EN: You've been winning in the gym for months. Your coach says it shows, and he doesn't sound happy about it.
+PT: Faz meses que você ganha na academia. Seu treinador diz que dá para notar, e não diz feliz.
+
+ES: Volver con {0}
+EN: Go back to {0}
+PT: Voltar para {0}
+
+ES: Quedarte como estás
+EN: Stay as you are
+PT: Ficar como está
+
+ES: {0} no hace preguntas. Te tira a los dos minutos.
+EN: {0} asks no questions. You're on the floor within two minutes.
+PT: {0} não faz perguntas. Derruba você em dois minutos.
+
+ES: Ganar cada tarde también se entrena. Otra cosa, no.
+EN: Winning every evening is a kind of training too. Just not for anything else.
+PT: Ganhar toda tarde também é treino. De outra coisa, não.
+
+ES: Seis meses de gira
+EN: Six months on tour
+PT: Seis meses de turnê
+
+ES: Un organizador pone {0} sobre la mesa: exhibiciones, fotos y cenas, un fin de semana tras otro.
+EN: A promoter puts {0} on the table: exhibitions, photos and dinners, one weekend after another.
+PT: Um organizador põe {0} na mesa: exibições, fotos e jantares, um fim de semana atrás do outro.
+
+ES: Entrenar, lo que se pueda.
+EN: Training, whenever you can.
+PT: Treinar, o que der.
+
+ES: Firmar la gira
+EN: Sign for the tour
+PT: Assinar a turnê
+
+ES: Quedarte en el gimnasio
+EN: Stay in the gym
+PT: Ficar na academia
+
+ES: La primera noche te pagan antes de ponerte los guantes.
+EN: The first night they pay you before your gloves are on.
+PT: Na primeira noite pagam antes de você calçar as luvas.
+
+ES: Ves las fotos de quien sí fue.
+EN: You look at the photos of whoever went.
+PT: Você vê as fotos de quem foi.
+
+ES: La maleta sin deshacer
+EN: The suitcase still packed
+PT: A mala sem desfazer
+
+ES: Vuelves con dinero y con la sensación de que tus compañeros van ahora un paso por delante.
+EN: You come back with money and the feeling your teammates are now a step ahead.
+PT: Você volta com dinheiro e a sensação de que seus colegas agora estão um passo à frente.
+
+ES: Encerrarte a recuperar
+EN: Lock yourself in and catch up
+PT: Se trancar para recuperar
+
+ES: Disfrutar lo ganado
+EN: Enjoy the money
+PT: Curtir o que ganhou
+
+ES: Se recupera casi todo. Casi.
+EN: You get almost all of it back. Almost.
+PT: Dá para recuperar quase tudo. Quase.
+
+ES: Un mes de sofá y restaurantes.
+EN: A month of sofa and restaurants.
+PT: Um mês de sofá e restaurantes.
+
+ES: Lo que no se vio
+EN: What nobody saw
+PT: O que ninguém viu
+
+ES: Fueron meses sin una foto que enseñar. Hoy tu entrenador ha grabado el entreno para enseñárselo a los nuevos.
+EN: Months without a single photo to show. Today your coach filmed your session to show the newcomers.
+PT: Foram meses sem uma foto para mostrar. Hoje seu treinador gravou o treino para mostrar aos novatos.
+
+ES: Seguir sin ruido
+EN: Carry on quietly
+PT: Seguir sem alarde
+
+ES: Publicar el vídeo
+EN: Post the video
+PT: Publicar o vídeo
+
+ES: Nadie te ha visto crecer.
+EN: Nobody saw you grow.
+PT: Ninguém viu você crescer.
+
+ES: Se comparte más que cualquier gira.
+EN: It gets shared more than any tour.
+PT: Compartilham mais do que qualquer turnê.
+
+ES: Dos horas cada noche
+EN: Two hours every night
+PT: Duas horas toda noite
+
+ES: Un analista te ofrece estudiar contigo: {0} al mes durante un año y dos horas de vídeo cada noche.
+EN: An analyst offers to study with you: {0} a month for a year and two hours of tape every night.
+PT: Um analista se oferece para estudar com você: {0} por mês durante um ano e duas horas de vídeo toda noite.
+
+ES: Contratarle
+EN: Hire him
+PT: Contratar
+
+ES: Prefieres sudar
+EN: You'd rather sweat
+PT: Você prefere suar
+
+ES: La primera noche te enseña tres cosas que haces sin saberlo.
+EN: The first night he shows you three things you do without knowing.
+PT: Na primeira noite ele mostra três coisas que você faz sem saber.
+
+ES: «El vídeo no pega», le dices.
+EN: “Tape doesn't punch,” you tell him.
+PT: «Vídeo não dá soco», você diz.
+
+ES: Lo ves antes de que pase
+EN: You see it before it happens
+PT: Você vê antes de acontecer
+
+ES: En el sparring supiste lo que venía medio segundo antes. El analista dice que eso ya es tuyo.
+EN: In sparring you knew what was coming half a second early. The analyst says that's yours for good now.
+PT: No sparring você soube o que vinha meio segundo antes. O analista diz que isso agora é seu.
+
+ES: Renovar otro año
+EN: Renew for another year
+PT: Renovar por mais um ano
+
+ES: Seguir por tu cuenta
+EN: Carry on by yourself
+PT: Seguir por conta própria
+
+ES: Firmáis en una servilleta.
+EN: You sign on a napkin.
+PT: Vocês assinam num guardanapo.
+
+ES: Te deja sus apuntes.
+EN: He leaves you his notes.
+PT: Ele deixa as anotações com você.
+
+ES: La misma trampa dos veces
+EN: The same trap twice
+PT: A mesma armadilha duas vezes
+
+ES: Te han hecho dos veces en un mes lo mismo. En el vídeo se veía venir desde lejos.
+EN: You got caught by the same thing twice in a month. On tape you could see it coming a mile off.
+PT: Fizeram a mesma coisa com você duas vezes num mês. No vídeo dava para ver de longe.
+
+ES: Sentarte a mirar
+EN: Sit down and watch
+PT: Sentar para assistir
+
+ES: Arreglarlo sudando
+EN: Sweat it out
+PT: Resolver no suor
+
+ES: Tarde, pero aprendes a mirarte.
+EN: Late, but you learn to watch yourself.
+PT: Tarde, mas você aprende a se observar.
+
+ES: Hay cosas que no se arreglan con más rondas.
+EN: Some things don't get fixed with more rounds.
+PT: Há coisas que não se resolvem com mais rounds.
+
+ES: Te levantas cansado y te acuestas cansado. El preparador lo dice sin rodeos: «Dos meses, o te paras tú o te para él.»
+EN: You wake up tired and go to bed tired. Your trainer puts it bluntly: “Two months. Either you stop, or your body stops you.”
+PT: Você acorda cansado e deita cansado. O preparador diz sem rodeios: «Dois meses: ou você para, ou o corpo para você.»
+
+ES: Parar de verdad
+EN: Really stop
+PT: Parar de verdade
+
+ES: Ni un día
+EN: Not a single day
+PT: Nem um dia
+
+ES: La primera semana no sabes qué hacer con las tardes.
+EN: The first week you don't know what to do with your evenings.
+PT: Na primeira semana você não sabe o que fazer com as tardes.
+
+ES: Te pones las vendas. Pesan.
+EN: You wrap your hands. They feel heavy.
+PT: Você coloca as bandagens. Pesam.
+
+ES: Vuelves con hambre
+EN: You come back hungry
+PT: Você volta com fome
+
+ES: El primer día de vuelta pegas como hace un año. Se te había olvidado cómo era no estar roto.
+EN: On your first day back you hit like you did a year ago. You'd forgotten what not being broken felt like.
+PT: No primeiro dia de volta você bate como há um ano. Tinha esquecido como era não estar quebrado.
+
+ES: Guardar un día libre
+EN: Keep one day off
+PT: Guardar um dia de folga
+
+ES: Recuperar lo perdido
+EN: Make up for lost time
+PT: Recuperar o perdido
+
+ES: Los domingos, ni el gimnasio en foto.
+EN: On Sundays, not even a photo of the gym.
+PT: Aos domingos, nem foto da academia.
+
+ES: Dobles sesiones desde el primer lunes.
+EN: Two-a-days from the very first Monday.
+PT: Treinos em dobro desde a primeira segunda.
+
+ES: El cuerpo cobra
+EN: Your body collects
+PT: O corpo cobra
+
+ES: Llevas semanas sin mejorar nada y ayer te quedaste dormido en el coche, en la puerta del gimnasio.
+EN: You haven't improved at anything in weeks, and yesterday you fell asleep in the car outside the gym.
+PT: Faz semanas que você não melhora em nada e ontem dormiu no carro, na porta da academia.
+
+ES: Parar ahora, tarde
+EN: Stop now, late
+PT: Parar agora, tarde
+
+ES: Apretar los dientes
+EN: Grit your teeth
+PT: Cerrar os dentes
+
+ES: Lo que no paraste a tiempo cuesta el doble.
+EN: What you didn't stop in time costs double.
+PT: O que você não parou a tempo custa o dobro.
+
+ES: Sigues yendo. Algo se ha quedado por el camino.
+EN: You keep going. Something got left behind along the way.
+PT: Você continua indo. Algo ficou pelo caminho.
