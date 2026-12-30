@@ -1822,9 +1822,9 @@ ES: Casting de {0}
 EN: {0} casting
 PT: Seleção do {0}
 
-ES: La UFA busca promesas para la nueva temporada de su reality. Primero una pelea para entrar; dentro, eliminatorias a dos asaltos que no cuentan en tu récord, y la final en directo en la UFA: quien la gana, firma por la UFA. Mientras estés en la casa no hay otras peleas.
-EN: The UFA is looking for prospects for the new season of its reality show. First a fight to get in; inside, two-round knockout fights that don't count on your record, and the final live on the UFA: whoever wins signs with the UFA. While you're in the house there are no other fights.
-PT: A UFA busca promessas para a nova temporada do reality. Primeiro uma luta para entrar; dentro, eliminatórias de dois rounds que não contam no cartel, e a final ao vivo na UFA: quem vencer assina com a UFA. Enquanto você estiver na casa não há outras lutas.
+ES: La UFA busca promesas para la nueva temporada de su reality. Primero una pelea para entrar; dentro, eliminatorias a tres asaltos y sin empates, que no cuentan en tu récord, y la final en directo en la UFA: quien la gana, firma por la UFA. Mientras estés en la casa no hay otras peleas.
+EN: The UFA is looking for prospects for the new season of its reality show. First a fight to get in; inside, three-round knockout fights with no draws that don't count on your record, and the final live on the UFA: whoever wins signs with the UFA. While you're in the house there are no other fights.
+PT: A UFA busca promessas para a nova temporada do reality. Primeiro uma luta para entrar; dentro, eliminatórias de três rounds sem empates que não contam no cartel, e a final ao vivo na UFA: quem vencer assina com a UFA. Enquanto você estiver na casa não há outras lutas.
 
 ES: Presentarme
 EN: Sign up

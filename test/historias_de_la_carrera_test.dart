@@ -18,6 +18,7 @@ import 'package:mma_manager/lesion_pelea.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/memoria.dart';
 import 'package:mma_manager/save_game.dart';
+import 'package:mma_manager/shop.dart';
 import 'package:mma_manager/tecnicos_de_la_partida.dart';
 import 'package:mma_manager/traduccion/traducir.dart';
 import 'package:mma_manager/tu_gente.dart';
@@ -188,6 +189,23 @@ void main() {
     situar(m, TipoDeHistoria.elJovenAspira, 1);
     m.currentFighter.age = 28;
     expect(sale(TipoDeHistoria.elJovenAspira), isFalse);
+  });
+
+  test('con la leyenda, su equipo lleva tu rincón; al dejarle, vuelve el tuyo', () async {
+    sembrarAzar(12);
+    final m = await abrir();
+    m.currentCorner = availableCorners[3];
+    empieza(m, TipoDeHistoria.elMaestro);
+    m.decidir(0);
+    expect(m.currentCorner.clave, kEsquinaDelMaestro);
+    expect(m.currentCorner.healBonus, greaterThan(availableCorners[3].healBonus));
+    expect(m.currentCorner.staminaBonus, greaterThan(availableCorners[3].staminaBonus));
+    await SaveGame.save(m);
+    final Manager otra = (await SaveGame.load())!;
+    expect(otra.currentCorner.clave, kEsquinaDelMaestro);
+    otra.llegaUnEntrenador();
+    pasar(otra, 1);
+    expect(otra.currentCorner.clave, availableCorners[3].clave);
   });
 
   test('si se jubila, se jubila: esquina vacía, eliges a otro y él no vuelve', () async {

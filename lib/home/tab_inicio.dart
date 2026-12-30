@@ -75,7 +75,7 @@ extension _TabInicio on _HomeScreenState {
               if (m.enGrandPrix) _bandaTorneo(),
               if (m.reality != null) _bandaReality(),
               if (m.nacional != null) _bandaNacional(),
-              if (_haySegunda && !diaDePelea) _filaSegundaOportunidad(),
+              if (_haySegunda && SaveGame.aTiempoDeRepetir(m) && !diaDePelea) _filaSegundaOportunidad(),
               if (m.suspendido && m.scheduledFight == null) _tarjetaSuspension(),
               // Lo que toca ahora, antes que nada de lo que solo informa.
               if (!diaDePelea)
@@ -465,7 +465,7 @@ extension _TabInicio on _HomeScreenState {
         child: FilaLinea(
           key: const Key('filaSegunda'),
           titulo: 'Segunda oportunidad',
-          detalle: 'Vuelve a la noche de tu última derrota y pelea otra vez.',
+          detalle: 'Vuelve a la noche de tu última derrota. Solo durante las tres semanas siguientes.',
           icono: Icons.replay,
           color: AppColors.gold,
           margin: EdgeInsets.zero,

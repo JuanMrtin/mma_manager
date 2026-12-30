@@ -567,6 +567,20 @@ void main() {
       expect(await SaveGame.haySegundaOportunidad(), isFalse);
     });
 
+    test('solo se ofrece las tres semanas siguientes a la pelea', () async {
+      final m = _mgr();
+      _firmar(m);
+      SaveGame.recordarAntesDeLaPelea(m);
+      await SaveGame.cerrarLaPelea(perdida: true);
+      expect(SaveGame.aTiempoDeRepetir(m), isTrue);
+      for (int i = 0; i < 10; i++) {
+        m.advanceWeek();
+      }
+      expect(SaveGame.aTiempoDeRepetir(m), isTrue);
+      m.month += 1;
+      expect(SaveGame.aTiempoDeRepetir(m), isFalse);
+    });
+
     test('si la app se cierra a mitad de la pelea, la derrota también se puede repetir', () async {
       final m = _mgr();
       _firmar(m);

@@ -1695,6 +1695,7 @@ Manager({
   void advanceWeek() {
     _avanzarLaSemana();
     _ofertaAlDia();
+    revisarLaEsquinaDelMaestro();
   }
 
   /// Quien te ofrecían se ha hecho con el cinturón mientras tanto: la pelea
@@ -6801,7 +6802,7 @@ Manager({
     pendingEvent = RandomEvent(
       'Casting de $kNombreReality',
       'La UFA busca promesas para la nueva temporada de su reality. Primero una pelea para entrar; dentro, '
-          'eliminatorias a dos asaltos que no cuentan en tu récord, y la final en directo en la UFA: quien la '
+          'eliminatorias a tres asaltos y sin empates, que no cuentan en tu récord, y la final en directo en la UFA: quien la '
           'gana, firma por la UFA. Mientras estés en la casa no hay otras peleas.',
       'Presentarme',
       'No es mi momento',
@@ -6861,8 +6862,8 @@ Manager({
         '${r.esLaFinal ? ', en directo en la UFA' : ''}.');
   }
 
-  /// Asaltos de la pelea del reality: dos en la casa, tres en la final.
-  int get asaltosDelReality => reality?.esLaFinal == true ? 3 : kAsaltosEnLaCasa;
+  /// Asaltos de la pelea del reality.
+  int get asaltosDelReality => kAsaltosEnLaCasa;
 
   /// Una pelea del reality terminada. Las de la casa son exhibiciones: no van
   /// al récord, pero el cuerpo se las lleva. La final es oficial, en la UFA.
@@ -15824,7 +15825,9 @@ Manager({
   List<(String, String)> get miEquipo => [
         if (currentStaff != availableStaff.first) (currentStaff.name, currentStaff.role),
         for (final c in playerGym?.coaches ?? const <Coach>[]) (c.name, c.role),
-        if (currentCorner != availableCorners.first) (currentCorner.name, 'Esquina'),
+        // La del maestro va con él: ni se va sola ni se le puede fichar.
+        if (currentCorner != availableCorners.first && currentCorner.clave != kEsquinaDelMaestro)
+          (currentCorner.name, 'Esquina'),
       ];
 
   EstadoDelMiembro estadoDe(String nombre) =>

@@ -4882,9 +4882,9 @@ ES: La final es oficial, en directo en la UFA. Quien gana, firma por la UFA.
 EN: The final is official, live on the UFA. Whoever wins signs with the UFA.
 PT: A final é oficial, ao vivo na UFA. Quem vencer assina com a UFA.
 
-ES: En la casa, equipo de {0}. A dos asaltos y sin récord oficial.
-EN: In the house, team {0}. Two rounds and no official record.
-PT: Na casa, equipe de {0}. Dois rounds e sem cartel oficial.
+ES: En la casa, equipo de {0}. A tres asaltos, sin empates y sin récord oficial.
+EN: In the house, team {0}. Three rounds, no draws and no official record.
+PT: Na casa, equipe de {0}. Três rounds, sem empates e sem cartel oficial.
 
 ES: Gran final
 EN: Grand final

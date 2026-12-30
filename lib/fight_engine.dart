@@ -615,6 +615,10 @@ class FightEngine {
   bool sinJueces = false;
   bool _pidioTiempoA = false, _pidioTiempoB = false;
 
+  /// En La Casa de la UFA alguien tiene que pasar: sin empates ni peleas sin
+  /// resultado.
+  bool sinEmpate = false;
+
   /// Lo que pega un golpe con guantes de boxeo frente a los de MMA.
   double get _guantes => guantesPropios ?? (kick ? 0.6 : (boxeo ? 0.5 : 1.0));
 
@@ -2623,15 +2627,34 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     }
 
     // A la manera de siempre no hay jueces: nadie cayó, nadie gana.
-    final (bool? ganaA, String decisionType) = sinJueces
+    var (bool? ganaA, String decisionType) = sinJueces
         ? (null, 'Empate: los dos de pie')
         : Veredicto(judgesForA, judgesForB, judgesDraw).leer(tecnica: tecnica);
+    if (ganaA == null && sinEmpate) {
+      ganaA = _desempate();
+      decisionType = 'Decisión de desempate';
+    }
     fightWinner = ganaA == null ? null : (ganaA ? fighterA : fighterB);
     _ganaAOficial = ganaA;
     _votoDeLaPrensa();
     winMethod = fightWinner == null ? "DRAW" : "DEC";
     detalleFinal = decisionType;
     _generatePostFightStats(fighterA, fighterB, decisionType);
+  }
+
+  /// Cuando no puede haber empate: manda la suma de las tarjetas; si también
+  /// va igualada, lo que hizo cada uno; y si ni eso, a cara o cruz.
+  bool _desempate() {
+    double total = 0;
+    for (int j = 0; j < judgeScoresA.length; j++) {
+      total += judgeScoresA[j] - judgeScoresB[j];
+    }
+    if (total == 0) {
+      for (final r in asaltos) {
+        total += Juez.neutral.ventaja(r);
+      }
+    }
+    return total == 0 ? rng.nextBool() : total > 0;
   }
 
   /// Cada periodista puntúa la pelea entera por su cuenta, como los medios que
@@ -2770,7 +2793,7 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     faltas.add(Falta(asalto: currentRound, deA: identical(autor, a), tipo: tipo, castigo: CastigoFalta.aviso));
     final String falta = "FALTA: ${tipo.nombre} sin querer de ${autor.name}. ${victima.name} no puede seguir.";
     isFinished = true;
-    if (currentRound - 1 >= (maxRounds >= 5 ? 3 : 2)) {
+    if (currentRound - 1 >= (maxRounds >= 5 ? 3 : 2) || sinEmpate) {
       _anotarMinuto();
       _scoreTheRound(a, b);
       _calculateJudgesDecision(a, b, tecnica: true);

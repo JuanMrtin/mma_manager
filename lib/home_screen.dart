@@ -841,6 +841,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           referee: m.assignedReferee,
           cartel: cartel,
           asaltos: asaltos,
+          sinEmpate: m.scheduledFight!.reality,
           pesos: m.pesaje == null ? null : (tu: m.pesaje!.jaula, rival: m.pesaje!.rivalJaula),
           alSonarCampana: () {
             SaveGame.tomarLaFotoYa();
@@ -1106,6 +1107,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     m.prepararRival();
     final engine = FightEngine()
       ..maxRounds = m.asaltosDe(rival)
+      ..sinEmpate = m.scheduledFight!.reality
       ..localia = m.localiaDeLaPelea
       ..castigoFormaA = m.castigoFormaJugador
       ..castigoFormaB = m.castigoFormaRival

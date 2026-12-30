@@ -2995,6 +2995,7 @@ class FightScreen extends StatefulWidget {
     this.minutosPorAsalto,
     this.guantes,
     this.sinJueces = false,
+    this.sinEmpate = false,
     this.kick = false,
     this.momentosEnVideo = false,
     this.deporte,
@@ -3337,6 +3338,7 @@ class _FightScreenState extends State<FightScreen>
       ..minutosPropios = widget.minutosPorAsalto
       ..guantesPropios = widget.guantes
       ..sinJueces = widget.sinJueces
+      ..sinEmpate = widget.sinEmpate
       ..ponerSenales(widget.playerFighter, widget.opponentFighter);
     sfx(Sfx.crowd, volumen: 0.5);
 

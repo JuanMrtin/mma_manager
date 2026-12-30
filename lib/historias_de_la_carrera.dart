@@ -1214,6 +1214,22 @@ extension EscenasDeLaCarrera on Manager {
   // ── EL MAESTRO ────────────────────────────────────────────────────────────
 
   static const String _kMaestro = 'Hacer todo lo que dice el maestro';
+  static const String _kEsquinaDeAntes = 'esquinaDeAntesDelMaestro';
+
+  Cornerman get esquinaDelMaestro => availableCorners.firstWhere((c) => c.clave == kEsquinaDelMaestro);
+
+  /// Sigues entrenando con la leyenda.
+  bool get conElMaestro {
+    final String? el = consecuencias.deQue[TipoDeHistoria.elMaestro.name];
+    return el != null && !isRetired && !entrenando && entrenadorPrincipal?.nombre == el;
+  }
+
+  /// Si ya no estáis juntos, su equipo se va con él y vuelve el tuyo de antes.
+  void revisarLaEsquinaDelMaestro() {
+    if (currentCorner.clave != kEsquinaDelMaestro || conElMaestro) return;
+    currentCorner = esquinaGuardada(consecuencias.deQue[_kEsquinaDeAntes], null);
+    if (currentCorner.clave == kEsquinaDelMaestro) currentCorner = availableCorners.first;
+  }
 
   _Escena _maestro(Historia h, String el) => RandomEvent(
         'El maestro pone una condición',
@@ -1222,6 +1238,7 @@ extension EscenasDeLaCarrera on Manager {
         'Dejarlo todo e ir',
         'Decir que tu gente va contigo',
         (_) {
+          final String antesDelMaestro = currentCorner.clave;
           for (final (n, _) in miEquipo) {
             quitarDelEquipo(n);
           }
@@ -1229,6 +1246,8 @@ extension EscenasDeLaCarrera on Manager {
           final bool bueno = _suerte(58);
           final Tecnico nuevo = llegaUnEntrenador(ensena: bueno ? 20 : 4, fama: 40, plus: _pago(0.03, 300, 6000), bien: false);
           _esDe(h, nuevo.nombre);
+          consecuencias.deQue[_kEsquinaDeAntes] = antesDelMaestro;
+          currentCorner = esquinaDelMaestro;
           cambiarElRitmo(bueno ? 20 : -4, 14, _kMaestro, secreta: true);
           if (!bueno) pesarCadaMes(-3, 14, _kMaestro);
           gestoAnte(Mirada.entrenadores, -8);
@@ -1239,6 +1258,7 @@ extension EscenasDeLaCarrera on Manager {
             '$el te devuelve la libreta con tus notas. No falta ni una hoja.',
             'Tu esquina y medio gimnasio se quedan atrás.',
             'Desde hoy te entrena ${nuevo.nombre}.',
+            'Su equipo será tu esquina: ${enDolares(esquinaDelMaestro.costPerFight)} por pelea.',
             _deja(this, moral: -10, techo: 1, porque: 'Ir con una leyenda'),
           ]);
         },

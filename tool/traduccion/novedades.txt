@@ -2639,3 +2639,31 @@ PT: {0} Fight Club
 ES: En tu equipo
 EN: On your team
 PT: Na sua equipe
+
+ES: Decisión de desempate
+EN: Tie-break decision
+PT: Decisão de desempate
+
+ES: Vuelve a la noche de tu última derrota. Solo durante las tres semanas siguientes.
+EN: Go back to the night of your last loss. Only during the following three weeks.
+PT: Volte à noite da sua última derrota. Só durante as três semanas seguintes.
+
+ES: Solo en las tres semanas tras perder una pelea. Una vez por pelea.
+EN: Only in the three weeks after losing a fight. Once per fight.
+PT: Só nas três semanas depois de perder uma luta. Uma vez por luta.
+
+ES: Vuelve a la noche de tu última derrota y pelea otra vez. Hay tres semanas.
+EN: Go back to the night of your last loss and fight again. You have three weeks.
+PT: Volte à noite da sua última derrota e lute outra vez. Você tem três semanas.
+
+ES: El Equipo del Maestro
+EN: The Master's Team
+PT: A Equipe do Mestre
+
+ES: La leyenda y los suyos, en tu rincón. Mejor que cualquier otra esquina.
+EN: The legend and their people in your corner. Better than any other.
+PT: A lenda e a turma dela no seu corner. Melhor que qualquer outro.
+
+ES: Su equipo será tu esquina: {0} por pelea.
+EN: Their team will be your corner: {0} per fight.
+PT: A equipe dele será seu corner: {0} por luta.

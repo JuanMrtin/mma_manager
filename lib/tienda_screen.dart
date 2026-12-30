@@ -96,7 +96,9 @@ class _TiendaScreenState extends State<TiendaScreen> {
       Articulo.puesta => p.porQueNoPuestaAPunto,
       Articulo.bolsa => null,
       Articulo.segunda || Articulo.segunda3 =>
-        _haySegunda ? null : 'Solo tras perder una pelea, y hasta la siguiente. Una vez por pelea.',
+        _haySegunda && SaveGame.aTiempoDeRepetir(p)
+            ? null
+            : 'Solo en las tres semanas tras perder una pelea. Una vez por pelea.',
       _ => null,
     };
   }

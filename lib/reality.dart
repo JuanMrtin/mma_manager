@@ -1,8 +1,8 @@
 // "La Casa de la UFA": el reality de la UFA, inventado para el juego. Cada
 // enero hay casting para promesas que aún no han llegado a las grandes. Se
 // entra ganando una pelea, se vive en una casa con otros quince, y las
-// eliminatorias se pelean a dos asaltos, como exhibiciones que no cuentan en el
-// récord. La final se pelea en directo en la UFA: esa sí es oficial, y quien la
+// eliminatorias se pelean a tres asaltos y sin empates, como exhibiciones que no
+// cuentan en el récord. La final se pelea en directo en la UFA: esa sí es oficial, y quien la
 // gana firma por la UFA.
 //
 // Sin interfaz (test/reality_test.dart). El `Manager` lo engancha en la sección
@@ -20,8 +20,8 @@ const List<String> kRegionesParaNombres = ['EE.UU.', 'Brasil', 'España', 'Rusia
 /// Mes del casting.
 const int kMesCasting = 1;
 
-/// Asaltos de las eliminatorias de la casa; la final, a tres.
-const int kAsaltosEnLaCasa = 2;
+/// Asaltos de las peleas de la casa, también la final.
+const int kAsaltosEnLaCasa = 3;
 
 /// Seguidores que da cada fase vivida en la tele.
 const List<int> kFamaPorFase = [3000, 12000, 20000, 40000];

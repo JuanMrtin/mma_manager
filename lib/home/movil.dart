@@ -661,7 +661,7 @@ extension _Movil on _HomeScreenState {
         icono: Icons.groups,
         children: [
           for (final c in availableCorners)
-            if (!m.noVolveria(c.name))
+            if (!m.noVolveria(c.name) && (c.clave != kEsquinaDelMaestro || m.conElMaestro || m.currentCorner == c))
             _opcionRadio(
               activa: m.currentCorner == c,
               titulo: c.name,

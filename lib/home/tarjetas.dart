@@ -748,7 +748,7 @@ extension _Tarjetas on _HomeScreenState {
               ? 'Gana la pelea de entrada y entras en la casa.'
               : r.esLaFinal
                   ? 'La final es oficial, en directo en la UFA. Quien gana, firma por la UFA.'
-                  : 'En la casa, equipo de ${r.entrenador}. A dos asaltos y sin récord oficial.',
+                  : 'En la casa, equipo de ${r.entrenador}. A tres asaltos, sin empates y sin récord oficial.',
           style: AppTheme.body(size: 11.5, color: AppColors.muted),
         ),
       ],

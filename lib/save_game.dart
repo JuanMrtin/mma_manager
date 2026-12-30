@@ -220,6 +220,7 @@ class SaveGame {
 
   static Future<void> ponerRanura(int r) async {
     _ranura = r.clamp(0, kRanuras - 1);
+    _nocheDeLaSegunda = null;
     _antes = null;
     _vigente = null;
     final p = await SharedPreferences.getInstance();
@@ -236,6 +237,29 @@ class SaveGame {
   // ── SEGUNDA OPORTUNIDAD ──────────────────────────────────────────────────
 
   static (String, Future<String?>)? _antes;
+
+  /// Cuánto dura la oferta: las tres semanas siguientes a la pelea (cada avance
+  /// son dos días).
+  static const int kAvancesDeLaSegunda = 11;
+
+  /// La noche de la derrota que se puede repetir, contada como `currentAbsWeek`.
+  static int? _nocheDeLaSegunda;
+
+  static int? _nocheDe(String? partida) {
+    if (partida == null) return null;
+    try {
+      final d = jsonDecode(partida) as Map<String, dynamic>;
+      return _i(d['week'], 0) + _i(d['month'], 0) * 15 + _i(d['year'], 0) * 180;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Si todavía se está a tiempo de repetir esa noche.
+  static bool aTiempoDeRepetir(Manager m) {
+    final int? noche = _nocheDeLaSegunda;
+    return noche == null || m.currentAbsWeek - noche <= kAvancesDeLaSegunda;
+  }
 
   /// Lo de antes que ya está escrito, y la escritura en marcha: al sonar la
   /// campana se guarda ya. Si se queda solo en memoria y la app se cierra a mitad
@@ -344,6 +368,7 @@ class SaveGame {
         await p.setString(suMundo, mundo);
       }
       await p.setString(partida, antes.$1);
+      _nocheDeLaSegunda = _nocheDe(antes.$1);
       _escrito = antes;
     } catch (e, st) {
       CrashLog.record(e, st, source: 'segunda');
@@ -354,7 +379,9 @@ class SaveGame {
   static Future<bool> haySegundaOportunidad() async {
     try {
       final p = await SharedPreferences.getInstance();
-      return p.containsKey(_segundaKey) && !(p.getBool(_peleaKey) ?? false);
+      if (!p.containsKey(_segundaKey) || (p.getBool(_peleaKey) ?? false)) return false;
+      _nocheDeLaSegunda = _nocheDe(p.getString(_segundaKey));
+      return true;
     } catch (_) {
       return false;
     }

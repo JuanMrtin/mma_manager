@@ -17,6 +17,8 @@ import 'cercanos.dart';
 import 'cercanos_nombres.dart' show nombresDeCasa;
 import 'consecuencias.dart';
 import 'gym.dart';
+import 'catalogo.dart' show esquinaGuardada;
+import 'shop.dart';
 import 'peso.dart' show categoriaVecina;
 import 'negociacion.dart' show redondearDinero;
 import 'sede.dart' show Sede, sedesDelMundo;
