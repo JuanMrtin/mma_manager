@@ -124,7 +124,10 @@ void main() {
   });
 
   testWidgets('se entra desde la pestaña del gimnasio y se entrena allí', (tester) async {
-    final m = (await tester.runAsync(_abrir))!..money = 500000;
+    // Con una pelea firmada no se muda nadie a otra ciudad.
+    final m = (await tester.runAsync(_abrir))!
+      ..money = 500000
+      ..scheduledFight = null;
     await _pon(tester, GimnasiosScreen(manager: m));
     final g = m.gimnasios.abiertos.where((g) => g.clave != m.currentGym?.clave && g.nivel == 1 && availableGyms.any((x) => x.clave == g.clave)).first;
     await tester.scrollUntilVisible(find.byKey(Key('gim_${g.clave}')), 300, scrollable: find.byType(Scrollable).last);
