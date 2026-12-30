@@ -69,7 +69,7 @@ void main() {
     expect(m.puedeIrALaContender, isFalse);
     // En la grande le cogen el teléfono.
     expect(m.puertasDeLaJaula.any((p) => p.liga.acronym == 'UFA'), isTrue);
-    final League ufa = m.availableLeagues.firstWhere((l) => l.acronym == 'UFA');
+    final League ufa = availableLeagues.firstWhere((l) => l.acronym == 'UFA');
     expect(m.meritoParaLiga(ufa).motivos, contains('campeón unificado de boxeo'));
     m.firmarCon(ufa, peleas: 4, bolsa: 60000);
     expect(m.creditoDeLlegada, greaterThanOrEqualTo(4));
@@ -100,7 +100,7 @@ void main() {
 
   test('todas las combinaciones: lo ganado en una cosa se nota en cualquier otra', () async {
     final m = await _sinDebutar();
-    final League ufa = m.availableLeagues.firstWhere((l) => l.acronym == 'UFA');
+    final League ufa = availableLeagues.firstWhere((l) => l.acronym == 'UFA');
     final List<Deporte?> todo = [null, ...Deporte.values];
     final List<String> fallos = [];
     for (final de in todo) {
@@ -131,7 +131,7 @@ void main() {
   test('un cinturón de la grande también se nota al pasar al boxeo', () async {
     final m = await _sinDebutar();
     expect(m.tienesCartel(orgDeDeporte('bx.consejo')!), isFalse);
-    final League ufa = m.availableLeagues.firstWhere((l) => l.acronym == 'UFA');
+    final League ufa = availableLeagues.firstWhere((l) => l.acronym == 'UFA');
     m.currentFighter.history.add(FightRecord(opponentName: 'Otro', result: 'W', method: 'KO', round: 1, leagueName: ufa.name, porTitulo: true));
     expect(m.cartelDeFueraPara(Deporte.boxeo).titulo, 'campeón de la ${ufa.siglas}');
     expect(m.tienesCartel(orgDeDeporte('bx.consejo')!), isTrue);
