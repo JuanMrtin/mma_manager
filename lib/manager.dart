@@ -15508,7 +15508,7 @@ Manager({
     final bool libre = scheduledFight == null && injuredWeeks <= 0 && parado == null && !suspendido && reality == null &&
         nacional == null && !enGrandPrix && !isInKots && !viveDeOtroDeporte && fightsLeftOnContract > 0 &&
         !const {'DWC', 'IMAF'}.contains(l?.acronym) && revanchaPorElTitulo == null && !vaPorElDobleCinturon;
-    if (libre && x != null && l != null && _ligaDe(x)?.acronym == l.acronym && x.weightClass == currentFighter.weightClass &&
+    if (libre && x != null && l != null && ligaDe(x)?.acronym == l.acronym && x.weightClass == currentFighter.weightClass &&
         puedePelear(x, year, month) && !rivalesFirmados.contains(el)) {
       consecuencias.prometida = null;
       rivalPedido = null;
