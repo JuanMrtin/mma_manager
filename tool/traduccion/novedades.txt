@@ -2915,3 +2915,75 @@ PT: A partir de hoje a academia do bairro se chama {0}.
 ES: Más de uno pasará por delante para hacerse la foto.
 EN: More than one person will walk past just to take a picture.
 PT: Mais de um vai passar na frente só para tirar foto.
+
+ES: Ya sabemos hasta dónde puedes llegar, y es más de lo que parecía al principio. Tus primeras peleas lo han dicho.
+EN: Now we know how far you can go, and it is more than it looked at first. Your first fights have shown it.
+PT: Agora sabemos até onde você pode chegar, e é mais do que parecia no começo. Suas primeiras lutas mostraram.
+
+ES: Ya sabemos hasta dónde puedes llegar. Tus primeras peleas han sido duras y se nota: toca trabajar el doble.
+EN: Now we know how far you can go. Your first fights were hard and it shows: time to work twice as much.
+PT: Agora sabemos até onde você pode chegar. Suas primeiras lutas foram duras e dá para notar: hora de trabalhar em dobro.
+
+ES: Ya sabemos hasta dónde puedes llegar. Está en tu ficha, en el centro de desarrollo.
+EN: Now we know how far you can go. It is on your profile, in the development centre.
+PT: Agora sabemos até onde você pode chegar. Está na sua ficha, no centro de desenvolvimento.
+
+ES: Tu cuerpo técnico
+EN: Your coaching staff
+PT: Sua comissão técnica
+
+ES: La noche del cinturón te enseñó que puedes con más
+EN: Belt night showed you that you can handle more
+PT: A noite do cinturão mostrou que você aguenta mais
+
+ES: Ganaste a alguien que era mejor que tú
+EN: You beat someone who was better than you
+PT: Você venceu alguém que era melhor que você
+
+ES: Un nocaut así deja algo dentro
+EN: A knockout like that stays with you
+PT: Um nocaute assim deixa marca
+
+ES: Tres derrotas seguidas pesan
+EN: Three losses in a row weigh on you
+PT: Três derrotas seguidas pesam
+
+ES: Una actuación de época
+EN: A performance for the ages
+PT: Uma atuação histórica
+
+ES: Un año entrenando reventado pasa factura
+EN: A year of training exhausted takes its toll
+PT: Um ano treinando esgotado cobra o preço
+
+ES: Un año entero de trabajo serio
+EN: A whole year of serious work
+PT: Um ano inteiro de trabalho sério
+
+ES: Un año casi sin pisar el gimnasio
+EN: A year barely setting foot in the gym
+PT: Um ano quase sem pisar na academia
+
+ES: Techo entre {0} y {1}
+EN: Ceiling between {0} and {1}
+PT: Teto entre {0} e {1}
+
+ES: Cómo te fueron las primeras peleas
+EN: How your first fights went
+PT: Como foram suas primeiras lutas
+
+ES: Techo natural en torno a {0}. Las grandes noches y los años de trabajo todavía pueden moverlo.
+EN: Natural ceiling around {0}. Big nights and years of work can still move it.
+PT: Teto natural em torno de {0}. Grandes noites e anos de trabalho ainda podem movê-lo.
+
+ES: Tu techo aún se está formando: hacen falta {0} peleas (llevas {1}) y {2} sesiones (llevas {3}). Cómo te vaya en ellas también lo mueve.
+EN: Your ceiling is still forming: it takes {0} fights (you have {1}) and {2} sessions (you have {3}). How they go also moves it.
+PT: Seu teto ainda está se formando: são necessárias {0} lutas (você tem {1}) e {2} sessões (você tem {3}). Como elas forem também o move.
+
+ES: Al principio no se sabe: se forma con tus primeras ocho peleas, amateur incluido, y ochenta sesiones de trabajo. Cómo te vaya en ellas lo sube o lo baja.
+EN: At first nobody knows it: it forms over your first eight fights, amateur included, and eighty training sessions. How they go raises or lowers it.
+PT: No começo ninguém sabe: ele se forma nas suas oito primeiras lutas, amador incluído, e oitenta sessões de trabalho. Como elas forem o sobe ou o desce.
+
+ES: Después, una noche grande (un cinturón, ganar a alguien mejor, una actuación de época) puede subirlo. Un año serio de trabajo también. Un año sin entrenar o entrenando reventado, lo baja.
+EN: Later, a big night (a belt, beating someone better, a performance for the ages) can raise it. So can a serious year of work. A year without training, or training exhausted, lowers it.
+PT: Depois, uma grande noite (um cinturão, vencer alguém melhor, uma atuação histórica) pode subi-lo. Um ano sério de trabalho também. Um ano sem treinar ou treinando esgotado o diminui.

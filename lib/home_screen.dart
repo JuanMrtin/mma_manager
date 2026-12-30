@@ -29,6 +29,7 @@ import 'metas_de_negocio.dart';
 import 'oficios.dart';
 import 'oficios_screen.dart';
 import 'manager.dart';
+import 'techo_vivo.dart';
 import 'titulos.dart';
 import 'mesa_negociacion.dart';
 import 'negociacion.dart';
@@ -2287,18 +2288,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           Tx(revelado ? 'Sesiones para cerrar el informe' : 'La marca: cuando empiezan a opinar',
               style: AppTheme.body(size: 10.5, color: AppColors.muted)),
         ],
-        if (firme) ...[
-          const SizedBox(height: 10),
-          Row(children: [
-            Icon(Icons.trending_up, color: accent, size: 14),
-            const SizedBox(width: 7),
-            Expanded(child: Tx(
-              'Techo natural en torno a ${f.potentialCap}. Pasado ese punto '
-              'cada mejora cuesta cinco veces más trabajo.',
+        const SizedBox(height: 10),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(m.techoConocido ? Icons.trending_up : Icons.hourglass_bottom, color: m.techoConocido ? accent : AppColors.muted, size: 14),
+          const SizedBox(width: 7),
+          Expanded(
+            child: Tx(
+              m.techoConocido
+                  ? 'Techo natural en torno a ${f.potentialCap}. Las grandes noches y los años de trabajo todavía pueden moverlo.'
+                  : 'Tu techo aún se está formando: hacen falta $kPeleasParaElTecho peleas (llevas ${m.peleasParaTuTecho}) y $kSesionesParaElTecho sesiones (llevas $sesiones). Cómo te vaya en ellas también lo mueve.',
               style: AppTheme.body(size: 11.5, color: AppColors.muted, height: 1.35),
-            )),
-          ]),
-        ],
+            ),
+          ),
+        ]),
       ],
     );
   }

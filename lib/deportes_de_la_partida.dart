@@ -33,6 +33,7 @@ import 'hitos.dart';
 import 'kickboxing.dart';
 import 'league.dart';
 import 'manager.dart';
+import 'techo_vivo.dart';
 import 'memoria.dart';
 import 'mente.dart';
 import 'name_overrides.dart';
@@ -1314,6 +1315,17 @@ extension DeportesDeLaPartida on Manager {
     apuntar('Bolsas', q.neto);
     apuntarCombate(o.deporte, CombateDeporte(cuando: mesDeHoy, org: o.clave, cat: cat, rivalId: sf.atleta, rival: sf.opponent.name, salio: s, como: r.metodo,
         asalto: r.asalto, antes: r.antesDelLimite, titulo: sf.tituloDeporte, cobro: q.neto, donde: sf.sede?.nombre ?? ''));
+    if (s != Salio.nulo) {
+      granNoche(
+          gano: s == Salio.gana,
+          titulo: sf.tituloDeporte && s == Salio.gana,
+          rivalMedia: sf.opponent.mediaGeneral,
+          tuMedia: currentFighter.mediaGeneral,
+          metodo: r.metodo,
+          asalto: r.asalto,
+          tresSeguidas: f.combates.length >= 3 && f.combates.reversed.take(3).every((x) => x.salio == Salio.pierde));
+    }
+    formarElTecho();
     if (o.deporte == Deporte.boxeo) {
       s == Salio.gana ? victoriasBoxeo++ : s == Salio.pierde ? derrotasBoxeo++ : empatesBoxeo++;
     } else if (o.deporte == Deporte.kickboxing) {

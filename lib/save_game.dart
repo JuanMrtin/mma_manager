@@ -1212,6 +1212,7 @@ class SaveGame {
     'casa': m.casa.toJson(),
     if (m.primerosPasos case final p?) 'primerosPasos': [...p],
     'consecuencias': m.consecuencias.toJson(),
+    'techoVivo': 1,
     if (!m.cartas.vacia) 'cartas': m.cartas.toJson(),
     if (m.assignedReferee != null && m.scheduledFight != null) 'arbitro': m.assignedReferee!.name,
     if (m.arbitros.isNotEmpty) 'arbitros': {for (final e in m.arbitros.entries) e.key: e.value.toRow()},
@@ -1880,6 +1881,8 @@ class SaveGame {
     m.casa = TuGente.fromJson(d['casa']);
     m.primerosPasos = d['primerosPasos'] is List ? {for (final x in d['primerosPasos'] as List) '$x'} : null;
     m.consecuencias = Consecuencias.fromJson(d['consecuencias']);
+    // Una partida de antes: quien ya sabía su techo lo sigue sabiendo.
+    if (d['techoVivo'] == null && _i(d['trainingSessions'], 0) >= 55) m.consecuencias.formacion = 0;
     m.ultimaPelea = UltimaPelea.fromRow(d['ultimaPelea']);
     m.cartas = Cartas.fromJson(d['cartas']);
     if (d['arbitros'] case final Map a) {

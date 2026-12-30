@@ -59,6 +59,7 @@ import 'campamento_de_elite.dart';
 import 'arbitros.dart';
 import 'cartas.dart';
 import 'consecuencias.dart';
+import 'techo_vivo.dart';
 import 'comision.dart';
 import 'mente.dart';
 import 'variador.dart';
@@ -6802,7 +6803,8 @@ Manager({
       if (r.enLaCasa) currentFighter.gainFollowers(kFamaPorFase[r.fase] ~/ 12);
       return;
     }
-    if (month != kMesCasting || anoDelCasting == year || pendingEvent != null || _eventCooldown > 0 || !isProfessional || viveDeOtroDeporte) {
+    // En enero; si entonces estás liado (pelea u oferta), aún llegas en febrero.
+    if (month < kMesCasting || month > kMesCasting + 1 || anoDelCasting == year || pendingEvent != null || _eventCooldown > 0 || !isProfessional || viveDeOtroDeporte) {
       return;
     }
     if (scheduledFight != null || currentOffer != null || suspendido || injuredWeeks > 0 || parado != null || isInKots || enGrandPrix) {
@@ -6821,7 +6823,7 @@ Manager({
     }
     anoDelCasting = year;
     // No todos los años te llaman.
-    if (_rng.nextInt(100) >= 70) return;
+    if (_rng.nextInt(100) >= 60) return;
     pendingEvent = RandomEvent(
       'Casting de $kNombreReality',
       'La UFA busca promesas para la nueva temporada de su reality. Primero una pelea para entrar; dentro, '
@@ -9531,6 +9533,7 @@ Manager({
       final double peso = cambio > 0 ? tironPorPosicion(posicion) : (posicion == PosicionEnCartel.estelar ? 1.2 : 1.0);
       tiron = (tiron + (cambio * peso).round()).clamp(0, 100);
       if (n.nota >= 9) _addSocialNews('Actuación de época de ${f.name}: la prensa le pone un ${n.nota}.');
+      if (resultado == 'W' && !entrenando) actuacionDeEpoca(n.nota);
       if (entrenando && n.nota >= 8) entrenador!.confianza = (entrenador!.confianza + 2).clamp(0, 100);
     }
     if (cuentaParaTiron) {
@@ -23009,6 +23012,7 @@ Manager({
     // Va después de wins/kos/subs para que el ratio de finalizaciones ya
     // cuente la de hoy.
     String? breakthroughNotice;
+    final int rivalAntes = opponent.mediaGeneral, tuAntes = player.mediaGeneral;
     if (!isDraw) {
       applyFightExperience(playerWon, winMethod);
       breakthroughNotice = tryCareerBreakthrough(playerWon, winMethod, opponent);
@@ -23037,6 +23041,17 @@ Manager({
           evento: peleaDeHoy == null || peleaDeHoy.isKotsFight || (currentLeague?.prestige ?? 0) < 20 ? '' : eventoDeLaPelea,
           lugar: peleaDeHoy?.sede?.nombre ?? '',
         ));
+    if (!isDraw && !sinResultado) {
+      granNoche(
+          gano: playerWon,
+          titulo: isTitleFight && playerWon,
+          rivalMedia: rivalAntes,
+          tuMedia: tuAntes,
+          metodo: winMethod,
+          asalto: round,
+          tresSeguidas: player.history.length >= 3 && player.history.take(3).every((r) => r.result == 'L'));
+    }
+    formarElTecho();
 
     // Lo que dijiste de él antes de la pelea también queda.
     if (player.trashTalkPending || player.wasRespectfulPending) {
@@ -24451,6 +24466,7 @@ Manager({
       }
       yo.syncStatsFromSubSkills();
       if (ritmo == Ritmo.aTope) _tryMainStatGrowth(claves, rng, sparringBonus: true);
+      if (fatigue >= 80) consecuencias.alLimite++;
       trainingSessions++;
       fatigue = (fatigue + ritmo.fatiga + rng.nextDouble() * 3).clamp(0.0, 100.0);
       _sesionDeFuerza = true;
@@ -24571,6 +24587,7 @@ Manager({
     }
     currentFighter.syncStatsFromSubSkills();
     _tryMainStatGrowth(subSkillKeys, rng);
+    if (fatigue >= 80) consecuencias.alLimite++;
     trainingSessions++;
     kmCorridos += 4 + nuevoAzar().nextDouble() * 5;
 
@@ -24683,6 +24700,7 @@ Manager({
 
     currentFighter.syncStatsFromSubSkills();
     _tryMainStatGrowth(subSkillKeys, rng, campBonus: true);
+    if (fatigue >= 80) consecuencias.alLimite++;
     trainingSessions++;
     kmCorridos += 4 + nuevoAzar().nextDouble() * 5;
 
@@ -24763,6 +24781,7 @@ Manager({
     }
     currentFighter.syncStatsFromSubSkills();
     _tryMainStatGrowth(partner.boostedSubSkills, rng, campBonus: true, sparringBonus: true);
+    if (fatigue >= 80) consecuencias.alLimite++;
     trainingSessions++;
     kmCorridos += 4 + nuevoAzar().nextDouble() * 5;
 

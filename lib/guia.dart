@@ -97,6 +97,8 @@ final List<Capitulo> kCapitulos = [
         'Cada carrera nace con un techo distinto. Cerca de él se aprende mucho más despacio.',
         'El informe de los ojeadores lo estima. De los demás solo ves un rango, que se estrecha al conocerles mejor.',
         'El techo se mueve: baja con los nocauts y las lesiones graves, y algunas decisiones lo suben o lo bajan.',
+        'Al principio no se sabe: se forma con tus primeras ocho peleas, amateur incluido, y ochenta sesiones de trabajo. Cómo te vaya en ellas lo sube o lo baja.',
+        'Después, una noche grande (un cinturón, ganar a alguien mejor, una actuación de época) puede subirlo. Un año serio de trabajo también. Un año sin entrenar o entrenando reventado, lo baja.',
       ],
       decides: ['Cuándo cambiar de gimnasio o de maestro si te has estancado.', 'Cuánto castigo aceptas en los entrenamientos y en las peleas.'],
       trae: ['Llegar tarde a tu techo es peor que tener un techo bajo: los años no esperan.'],

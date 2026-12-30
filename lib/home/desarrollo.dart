@@ -68,9 +68,9 @@ extension _Desarrollo on _HomeScreenState {
         .whenComplete(elegida.dispose);
   }
 
-  /// El techo natural, solo cuando el informe ya está firmado: antes nadie lo
-  /// sabe (CLAUDE.md, información oculta).
-  int? get _techoConocido => widget.manager.trainingSessions >= 55 ? widget.manager.currentFighter.potentialCap : null;
+  /// El techo natural, solo cuando ya se ha formado con peleas y trabajo: antes
+  /// nadie lo sabe (CLAUDE.md, información oculta).
+  int? get _techoConocido => widget.manager.techoConocido ? widget.manager.currentFighter.potentialCap : null;
 
   /// Arriba: la media con el techo, quién es y en qué momento está.
   Widget _cabeceraDelDesarrollo() {
@@ -115,7 +115,8 @@ extension _Desarrollo on _HomeScreenState {
               if (_techoConocido != null)
                 TagChip('Techo $_techoConocido', color: AppColors.gold, icono: Icons.flag)
               else
-                const TagChip('Techo por ver', color: AppColors.muted, icono: Icons.help_outline),
+                TagChip(switch (m.techoEnRango) { (final int a, final int b) => 'Techo entre $a y $b', null => 'Techo por ver' },
+                    color: AppColors.muted, icono: Icons.help_outline),
               if (f.perkPoints > 0 && _pasivasQueCuentan(f).isNotEmpty) TagChip('${f.perkPoints} PT', color: AppColors.gold, icono: Icons.star),
             ]),
           ]),
@@ -334,8 +335,9 @@ extension _Desarrollo on _HomeScreenState {
     final m = widget.manager;
     final List<Racha> rachas = m.rachasDeHoy.toList();
     final List<CambioDeTecho> techo = m.consecuencias.techo.reversed.take(5).toList();
+    final int formacion = m.consecuencias.formacion ?? 0;
     final int casa = m.ritmoDeTuCasa(null);
-    if (rachas.isEmpty && techo.isEmpty && casa == 0) return const [];
+    if (rachas.isEmpty && techo.isEmpty && casa == 0 && formacion == 0) return const [];
     Widget fila(bool? sube, String porque, String cuando) => Padding(
           padding: const EdgeInsets.symmetric(vertical: 5),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -363,11 +365,12 @@ extension _Desarrollo on _HomeScreenState {
             for (final r in rachas) fila(r.secreta ? null : r.porCiento > 0, r.porque, r.secreta ? 'Por ver' : faltan(r)),
             if (casa != 0) fila(casa > 0, casa > 0 ? 'Tu gimnasio pasa por su mejor momento' : 'Tu gimnasio pasa apuros', ''),
           ],
-          if ((rachas.isNotEmpty || casa != 0) && techo.isNotEmpty) const SizedBox(height: 10),
-          if (techo.isNotEmpty) ...[
+          if ((rachas.isNotEmpty || casa != 0) && (techo.isNotEmpty || formacion != 0)) const SizedBox(height: 10),
+          if (techo.isNotEmpty || formacion != 0) ...[
             Tx('LO QUE HA MOVIDO TU TECHO', style: AppTheme.label(size: 9.5)),
             const SizedBox(height: 4),
             for (final t in techo) fila(t.cuanto > 0, t.porque, '${t.mes ~/ 12}'),
+            if (formacion != 0) fila(formacion > 0, 'Cómo te fueron las primeras peleas', ''),
           ],
         ]),
       ),

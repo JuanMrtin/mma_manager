@@ -24,10 +24,11 @@ import 'separacion.dart';
 import 'tu_gente.dart';
 import 'gimnasios_de_la_partida.dart';
 import 'deportes_de_la_partida.dart';
+import 'techo_vivo.dart';
 
 /// Lo que se mueve el techo por lo que decides: al año y en toda la carrera.
-const int kTechoSubeAlAno = 2, kTechoBajaAlAno = 3;
-const int kTechoSubeEnTotal = 5, kTechoBajaEnTotal = 8;
+const int kTechoSubeAlAno = 3, kTechoBajaAlAno = 4;
+const int kTechoSubeEnTotal = 10, kTechoBajaEnTotal = 10;
 
 /// Entre cuánto se mueve el ritmo, con todo junto.
 const double kRitmoMinimo = 0.6, kRitmoMaximo = 1.35;
@@ -153,6 +154,13 @@ class Consecuencias {
   final Map<String, int> lejosDeAqui = {};
   final List<CambioDeTecho> techo = [];
 
+  /// Cuánto movió el techo cómo te estrenaste (null: aún se está formando).
+  int? formacion;
+
+  /// El repaso de cada año (cuándo y con cuántas sesiones), las veces que
+  /// entrenaste reventado desde entonces y la última noche que movió el techo.
+  int repaso = 0, sesionesEnElRepaso = 0, alLimite = 0, ultimaGranNoche = -1;
+
   /// Los agentes con los que acabaste mal.
   final Set<String> agentesFuera = {};
 
@@ -189,6 +197,10 @@ class Consecuencias {
         if (deBaja.isNotEmpty) 'baja': {for (final e in deBaja.entries) '${e.key}': e.value},
         if (lejosDeAqui.isNotEmpty) 'lejosDeAqui': {...lejosDeAqui},
         if (techo.isNotEmpty) 'techo': [for (final t in techo) [t.mes, t.cuanto, t.porque]],
+        if (formacion != null) 'formacion': formacion,
+        if (repaso != 0) 'repaso': [repaso, sesionesEnElRepaso],
+        if (alLimite != 0) 'alLimite': alLimite,
+        if (ultimaGranNoche >= 0) 'granNoche': ultimaGranNoche,
         if (agentesFuera.isNotEmpty) 'agentes': [...agentesFuera],
         if (sabeTuPlan != 0) 'plan': sabeTuPlan,
         if (fuera != null) 'fuera': fuera!.toJson(),
@@ -251,6 +263,14 @@ class Consecuencias {
     for (final l in filas('techo')) {
       if (l[0] is num && l[1] is num) c.techo.add(CambioDeTecho((l[0] as num).toInt(), (l[1] as num).toInt(), '${l[2]}'));
     }
+    c.formacion = (raw['formacion'] as num?)?.toInt();
+    if (raw['repaso'] case [final num cuando, final num sesiones]) {
+      c
+        ..repaso = cuando.toInt()
+        ..sesionesEnElRepaso = sesiones.toInt();
+    }
+    c.alLimite = (raw['alLimite'] as num?)?.toInt() ?? 0;
+    c.ultimaGranNoche = (raw['granNoche'] as num?)?.toInt() ?? -1;
     c.sabeTuPlan = (raw['plan'] as num?)?.toInt() ?? 0;
     c.fuera = FueraDeCasa.fromJson(raw['fuera']);
     if (raw['gimnasio'] case [final String g, final num d]) {
@@ -664,6 +684,7 @@ extension LoQueDejaCadaDecision on Manager {
     final c = consecuencias;
     // El seguro es de quien pelea: al dejarlo, se acaba.
     if (!peleasTu) dejarDePagar(kSeguroMedico);
+    mesDelTecho();
     for (final p in c.pagos.toList()) {
       apuntar(p.concepto, p.alMes);
       if (--p.meses <= 0) c.pagos.remove(p);
