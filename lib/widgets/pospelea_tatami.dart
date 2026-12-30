@@ -64,7 +64,7 @@ class _PospeleaDeTatamiState extends State<PospeleaDeTatami> {
           _titulo(i, c),
           // Peleado en el ring (sin relato del tapiz): golpes y caídas.
           if (c.relato.isEmpty && kRingDeTorneo.containsKey(c.disciplina.deporte)) ...[
-            DuelRow('GOLPES LIMPIOS', c.a.total, c.b.total),
+            DuelRow('LIMPIOS', c.a.total, c.b.total),
             DuelRow(c.disciplina.deporte == Deporte.sanda ? 'PROYECCIONES' : 'CAÍDAS', c.a.marcados, c.b.marcados),
           ] else ...[
             if (!c.r.jueces) DuelRow('PUNTOS', c.a.total, c.b.total),
