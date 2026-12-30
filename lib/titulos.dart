@@ -11,8 +11,9 @@ const String kInterino = 'INTERINO';
 
 /// El hueco que deja un campeón que no puede pelear, en una división.
 class Interino {
-  /// El campeón que falta.
-  final String campeon;
+  /// El campeón que falta. Si pierde el cinturón peleando, pasa a ser quien
+  /// se lo ha quitado.
+  String campeon;
 
   /// El mes en que vuelve (`cuandoEs`).
   int vuelve;

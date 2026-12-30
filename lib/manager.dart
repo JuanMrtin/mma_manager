@@ -21968,7 +21968,7 @@ Manager({
     final League liga = _ligaDelJugador!;
     final String peso = currentFighter.weightClass;
     final String yo = currentFighter.name;
-    final bool campeonTu = i.campeon == yo;
+    bool campeonTu = i.campeon == yo;
     final bool firmadaPorElInterino = scheduledFight?.interino == true || currentOffer?.interino == true;
     bool enLaDivision(Fighter f) => f.weightClass == peso && ligaDeEtiqueta(f.leagueTag) == liga.acronym;
 
@@ -21985,6 +21985,20 @@ Manager({
       (i.nombre == yo ? currentFighter : delMundo(i.nombre))?.cinturonPorUnificar = '';
       interinosDeLiga.remove(clave);
       return;
+    }
+    // Lo perdió peleando (sigue en la división, pero el cinturón es de otro):
+    // el interino no hereda nada, ahora le toca unificar con el campeón nuevo.
+    if (i.nombre.isNotEmpty && reg != null && reg.fighterName != i.campeon) {
+      Fighter? enJuego(String n) {
+        final Fighter? f = n == yo ? currentFighter : delMundo(n);
+        return f != null && enLaDivision(f) ? f : null;
+      }
+
+      if (enJuego(i.campeon) != null && enJuego(reg.fighterName) != null) {
+        i.campeon = reg.fighterName;
+        i.vuelve = mesDeHoy;
+        campeonTu = i.campeon == yo;
+      }
     }
     // El campeón ya no lo es (lo dejó, se retiró o se fue): hereda el interino.
     final Fighter? campeon = campeonTu ? currentFighter : delMundo(i.campeon);
