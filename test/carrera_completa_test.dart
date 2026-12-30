@@ -63,12 +63,16 @@ void _decidirComoUnJugador(Manager m, Random rng) {
     }
   }
   if (m.currentOffer != null) m.acceptOffer();
+  // Con los huecos llenos y dinero de sobra se compra otro: desde que un
+  // patrocinio no se rescinde a medias, así se hace sitio para las grandes.
+  if (m.precioDelHueco case final int precio when m.marcasLlenas && m.money > precio * 3) m.comprarHuecoDeMarca();
   if (m.pendingSponsorOffer != null) m.acceptSponsorOffer();
   m.pendingAgentOffer = null;
   m.pendingAgentRenewalOffer = null;
   for (final r in m.pendingRenewalOffers.toList()) {
     final idx = m.activeSponsors.indexWhere((c) => c.sponsor.name == r.sponsor.name);
-    if (idx >= 0) m.renewSponsorContractAt(idx);
+    // Las marcas pequeñas se dejan caer cuando ya se puede aspirar a más.
+    if (idx >= 0 && (m.repComercial < 80 || r.sponsor.monthlyIncome >= 8000)) m.renewSponsorContractAt(idx);
     m.pendingRenewalOffers.remove(r);
   }
 }
@@ -226,11 +230,11 @@ _Balance _simular(int carreras) {
             'noticias ${m.socialNewsFeed.take(6).join(' | ')}');
       }
       if (paso % 25 == 0) _comprobarCoronas(m, b);
+      // Lo mejor que llegó a cobrar en la carrera, no lo que le queda al final.
+      b.mejorPatrocinio = max(b.mejorPatrocinio, m.activeSponsors.fold(0, (a, s) => a + s.sponsor.monthlyIncome));
     }
 
     b.anos += m.year - anoInicial;
-    final int patrocinio = m.activeSponsors.fold(0, (a, s) => a + s.sponsor.monthlyIncome);
-    b.mejorPatrocinio = max(b.mejorPatrocinio, patrocinio);
   }
   return b;
 }

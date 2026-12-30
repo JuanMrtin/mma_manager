@@ -23,7 +23,7 @@ FightRecord _r(String result, [String method = 'Decision']) =>
 
 void main() {
   test('no se sabe hasta juntar peleas y trabajo, y ganarlas lo sube', () {
-    final m = _mgr()..trainingSessions = 100;
+    final m = _mgr()..trainingSessions = 300;
     m.formarElTecho();
     expect(m.techoConocido, isFalse);
     final (int a, int b) = m.techoEnRango!;
@@ -44,6 +44,30 @@ void main() {
     m.formarElTecho();
     expect(m.currentFighter.potentialCap, lessThan(80));
     expect(m.currentFighter.talent, lessThan(kTalentoDeSalida));
+  });
+
+  test('se puede acabar muy alto y muy bajo', () {
+    final bien = _mgr()..trainingSessions = 320;
+    bien.currentFighter
+      ..age = 19
+      ..discipline = 95
+      ..striking = 80
+      ..grappling = 80
+      ..submissions = 80
+      ..takedownDefense = 80
+      ..power = 80
+      ..cardio = 80
+      ..chin = 80
+      ..fightIq = 80;
+    bien.amateurHistory.addAll([for (int i = 0; i < 8; i++) _r('W', 'KO')]);
+    final mal = _mgr()..trainingSessions = 80;
+    mal.currentFighter
+      ..age = 30
+      ..discipline = 45
+      ..striking = 75;
+    mal.amateurHistory.addAll([for (int i = 0; i < 8; i++) _r(i < 2 ? 'W' : 'L')]);
+    expect(bien.techoPorMeritos, greaterThanOrEqualTo(93));
+    expect(mal.techoPorMeritos, lessThanOrEqualTo(72));
   });
 
   test('sin azar: con lo mismo sale lo mismo, y cada cosa cuenta', () {

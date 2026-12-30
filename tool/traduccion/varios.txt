@@ -11049,9 +11049,9 @@ ES: Tus primeras peleas
 EN: Your first fights
 PT: Suas primeiras lutas
 
-ES: Cinturones ganados
-EN: Belts won
-PT: Cinturões conquistados
+ES: Torneos y cinturones
+EN: Tournaments and belts
+PT: Torneios e cinturões
 
 ES: La edad a la que llegas
 EN: The age you get there

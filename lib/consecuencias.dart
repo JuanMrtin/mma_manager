@@ -162,6 +162,9 @@ class Consecuencias {
   int? salida;
   int rotura = 0;
 
+  /// Sesiones entrenando reventado de los años ya repasados.
+  int castigo = 0;
+
   /// El repaso de cada año (cuándo y con cuántas sesiones), las veces que
   /// entrenaste reventado desde entonces y la última noche que movió el techo.
   int repaso = 0, sesionesEnElRepaso = 0, alLimite = 0, ultimaGranNoche = -1;
@@ -205,6 +208,7 @@ class Consecuencias {
         if (formacion != null) 'formacion': formacion,
         if (salida != null) 'salida': salida,
         if (rotura != 0) 'rotura': rotura,
+        if (castigo != 0) 'castigo': castigo,
         if (repaso != 0) 'repaso': [repaso, sesionesEnElRepaso],
         if (alLimite != 0) 'alLimite': alLimite,
         if (ultimaGranNoche >= 0) 'granNoche': ultimaGranNoche,
@@ -273,6 +277,7 @@ class Consecuencias {
     c.formacion = (raw['formacion'] as num?)?.toInt();
     c.salida = (raw['salida'] as num?)?.toInt();
     c.rotura = (raw['rotura'] as num?)?.toInt() ?? 0;
+    c.castigo = (raw['castigo'] as num?)?.toInt() ?? 0;
     if (raw['repaso'] case [final num cuando, final num sesiones]) {
       c
         ..repaso = cuando.toInt()

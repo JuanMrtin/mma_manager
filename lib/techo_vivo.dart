@@ -16,7 +16,7 @@ import 'tu_gente.dart';
 const int kPeleasParaElTecho = 8, kSesionesParaElTecho = 80;
 
 /// De dónde parte la cuenta del techo, y entre qué y qué sale.
-const int kTechoBase = 77, kTechoMinimo = 70, kTechoMaximo = 96;
+const int kTechoBase = 73, kTechoMinimo = 70, kTechoMaximo = 96;
 
 extension TechoVivo on Manager {
   int get peleasParaTuTecho {
@@ -68,25 +68,30 @@ extension TechoVivo on Manager {
 
     // Cuánto entrenas entre pelea y pelea.
     final double porPelea = trainingSessions / max(1, peleasParaTuTecho);
-    final int trabajo = porPelea >= 15 ? 2 : porPelea >= 12 ? 1 : porPelea < 8 ? -2 : porPelea < 10 ? -1 : 0;
+    final int trabajo = porPelea >= 35 ? 2 : porPelea >= 22 ? 1 : porPelea < 8 ? -3 : porPelea < 14 ? -1 : 0;
 
-    final int disciplina = f.discipline >= 85 ? 3 : f.discipline >= 75 ? 2 : f.discipline >= 65 ? 1 : f.discipline < 45 ? -3 : f.discipline < 55 ? -1 : 0;
+    final int disciplina = f.discipline >= 90 ? 3 : f.discipline >= 80 ? 2 : f.discipline >= 70 ? 1 : f.discipline < 50 ? -3 : f.discipline < 60 ? -1 : 0;
 
     final int sala = playerGym != null ? 3 : (currentGym?.qualityMultiplier ?? 1);
-    final int gimnasio = sala >= 4 ? 2 : sala == 3 ? 1 : 0;
+    final int gimnasio = sala >= 3 ? 2 : sala == 2 ? 1 : -1;
+
+    // Ganar el torneo amateur sin perder, y los cinturones que caigan.
+    final torneo = amateurHistory.take(3).toList();
+    final bool campeonAmateur = torneo.length == 3 && torneo.every((r) => r.result == 'W');
 
     // Un juego sin agujeros llega más lejos que una sola arma.
     final l = [f.striking, f.grappling, f.submissions, f.takedownDefense];
     final int hueco = l.reduce(max) - l.reduce(min);
     final int completo = hueco <= 8 ? 2 : hueco <= 14 ? 1 : hueco >= 25 ? -1 : 0;
 
-    final int cuerpo = -(c.alLimite >= 20 ? 2 : c.alLimite >= 10 ? 1 : 0) - min(3, f.chronicInjuries.length);
+    final int reventado = c.castigo + c.alLimite;
+    final int cuerpo = -(reventado >= 20 ? 3 : reventado >= 8 ? 1 : 0) - min(3, f.chronicInjuries.length);
 
-    final int nivel = f.mediaGeneral >= 76 ? 2 : f.mediaGeneral >= 70 ? 1 : 0;
+    final int nivel = f.mediaGeneral >= 78 ? 2 : f.mediaGeneral >= 72 ? 1 : f.mediaGeneral < 60 ? -2 : f.mediaGeneral < 66 ? -1 : 0;
 
     return [
-      ('Tus primeras peleas', n == 0 ? 0 : (nota / n * 6).round().clamp(-8, 8)),
-      ('Cinturones ganados', min(2, cinturones)),
+      ('Tus primeras peleas', n == 0 ? 0 : (nota / n * 5).round().clamp(-8, 8)),
+      ('Torneos y cinturones', min(2, (campeonAmateur ? 1 : 0) + cinturones)),
       ('La edad a la que llegas', edad),
       ('Lo que entrenas', trabajo),
       ('Tu disciplina', disciplina),
@@ -98,7 +103,7 @@ extension TechoVivo on Manager {
   }
 
   /// El techo que sale hoy de esas cuentas.
-  int get techoPorMeritos => (kTechoBase + cuentasDelTecho.fold(0, (a, x) => a + x.$2)).clamp(kTechoMinimo, kTechoMaximo);
+  int get techoPorMeritos => (kTechoBase + cuentasDelTecho.fold<int>(0, (a, x) => a + x.$2)).clamp(kTechoMinimo, kTechoMaximo);
 
   /// Con qué techo empezó la carrera. En las partidas de antes, que lo tenían
   /// sorteado, lo que han movido tus decisiones es lo único que se respeta.
@@ -139,7 +144,8 @@ extension TechoVivo on Manager {
     final int talento = (kTalentoDeSalida + (meritos - kTechoDePartida) * 2).clamp(25, 95);
     f.talent = apodoEspecial(f.nickname) == Apodo.theGreat ? max(f.talent, talento) : talento;
     // El cuerpo: quien no se revienta aguanta más años.
-    final int cuidado = c.alLimite == 0 && f.chronicInjuries.isEmpty ? 10 : (c.alLimite >= 20 ? -12 : 0);
+    final int reventado = c.castigo + c.alLimite;
+    final int cuidado = reventado == 0 && f.chronicInjuries.isEmpty ? 10 : (reventado >= 20 ? -12 : 0);
     f.injuryProneness = (f.injuryProneness + cuidado).clamp(45, 85);
     alBuzon(
         'Tu cuerpo técnico',
@@ -199,6 +205,7 @@ extension TechoVivo on Manager {
     c
       ..repaso = mesDeHoy
       ..sesionesEnElRepaso = trainingSessions
+      ..castigo += c.alLimite
       ..alLimite = 0;
   }
 }

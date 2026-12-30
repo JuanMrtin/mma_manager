@@ -6,7 +6,6 @@
 // habilidad — a nivel 91 rendía 180 veces más que entrenar y la curva de
 // dificultad no se aplicaba.
 import 'package:flutter_test/flutter_test.dart';
-import 'dart:math';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/fighter.dart';
 
