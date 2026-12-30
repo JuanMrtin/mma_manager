@@ -791,11 +791,9 @@ class PanelCard extends StatelessWidget {
                   Icon(icono, color: c, size: 16),
                   const SizedBox(width: 7),
                 ],
-                // Sin cifra a la derecha, el título usa todo el ancho; con ella,
-                // hasta tres quintos (antes, solo la mitad: se cortaba).
-                Flexible(
-                  flex: extra != null ? 3 : 1,
-                  fit: extra != null ? FlexFit.loose : FlexFit.tight,
+                // El título se queda con todo lo que no ocupe la cifra: con un
+                // reparto fijo se cortaba aunque la cifra fuera corta.
+                Expanded(
                   child: Tx(etiqueta.toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -803,8 +801,8 @@ class PanelCard extends StatelessWidget {
                 ),
                 if (extra != null) ...[
                   const SizedBox(width: 8),
-                  Expanded(
-                    flex: 2,
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.28),
                     child: Tx(extra!.toUpperCase(),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
