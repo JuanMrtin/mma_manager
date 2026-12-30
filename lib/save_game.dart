@@ -1051,6 +1051,7 @@ class SaveGame {
     'playerGymCoaches': m.playerGym?.coaches.map((c) => c.clave).toList(),
     'playerGymFacilities': m.playerGym?.facilities.map((f) => f.name).toList(),
     'personal': [for (final s in m.personal) s.clave],
+    'huecosDeMarca': m.huecosComprados,
     'activeSponsors': m.activeSponsors.map((c) => {
       'name': c.sponsor.name,
       'description': c.sponsor.description,
@@ -2114,6 +2115,7 @@ class SaveGame {
     }
 
     // Restaurar contratos de patrocinio activos
+    m.huecosComprados = _i(d['huecosDeMarca'], 0).clamp(0, Manager.kPrecioDelHueco.length);
     final sponsorList = (d['activeSponsors'] as List?) ?? [];
     for (final raw in sponsorList) {
       final s = raw as Map<String, dynamic>;

@@ -3049,6 +3049,9 @@ class FightScreen extends StatefulWidget {
   /// El lethwei de siempre: si nadie cae, empate.
   final bool sinJueces;
 
+  /// Sin empates: si las tarjetas empatan, decide el desempate (La Casa de la UFA).
+  final bool sinEmpate;
+
   /// Con [boxeo], una noche de kickboxing: con patadas (`FightEngine.kick`).
   final bool kick;
 

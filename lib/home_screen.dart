@@ -93,6 +93,7 @@ import 'theme/marca.dart';
 import 'theme/promo_skin.dart';
 import 'theme/sin_tiron.dart';
 import 'widgets/anim.dart';
+import 'historias_escenas.dart' show EscenasDeLaCarrera;
 import 'widgets/aviso_movil.dart';
 import 'widgets/ayuda_ui.dart';
 import 'widgets/confetti_overlay.dart';
@@ -2992,15 +2993,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
               ),
               Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
                 Tx('Huecos'.toUpperCase(), style: AppTheme.label(size: 8.5)),
-                Text('${m.activeSponsors.length}/${Manager.maxSponsorSlots}', style: AppTheme.stat(size: 18, color: AppColors.text)),
+                Text('${m.activeSponsors.length}/${m.huecosDeMarca}', style: AppTheme.stat(size: 18, color: AppColors.text)),
               ]),
             ]),
           ),
 
-        // Los 3 slots
-        for (int si = 0; si < m.activeSponsors.length && si < Manager.maxSponsorSlots; si++) _buildSponsorSlot(m, si),
+        // Los contratos firmados.
+        for (int si = 0; si < m.activeSponsors.length; si++) _buildSponsorSlot(m, si),
         // Los huecos libres, juntos en una fila: cuántos quedan se ve de un vistazo.
-        if (m.activeSponsors.length < Manager.maxSponsorSlots)
+        if (!m.marcasLlenas)
           Container(
             key: const Key('huecosDeMarca'),
             margin: const EdgeInsets.only(bottom: 8, top: 2),
@@ -3008,7 +3009,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
             decoration: AppTheme.panel(color: AppColors.surface, cut: AppCut.chip),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Row(children: [
-                for (int si = m.activeSponsors.length; si < Manager.maxSponsorSlots; si++) ...[
+                for (int si = m.activeSponsors.length; si < m.huecosDeMarca; si++) ...[
                   if (si > m.activeSponsors.length) const SizedBox(width: 8),
                   Expanded(
                     child: Container(
@@ -3032,6 +3033,29 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
                   textAlign: TextAlign.center, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
             ]),
           ),
+
+        if (m.precioDelHueco case final int precio) ...[
+          Tx('Lo que firmas se cumple hasta el final. Para tener más marcas a la vez, abre otro hueco.',
+              textAlign: TextAlign.center, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+          const SizedBox(height: 6),
+          GhostButton(
+            key: const Key('abrirHueco'),
+            label: 'Abrir otro hueco · ${fmtDinero(precio)}',
+            icon: Icons.add_business,
+            height: 40,
+            color: AppColors.gold,
+            onPressed: m.money < precio
+                ? null
+                : () {
+                    final String dicho = m.comprarHuecoDeMarca();
+                    _recarga(() {});
+                    avisar(context, dicho);
+                  },
+          ),
+          const SizedBox(height: 8),
+        ] else
+          Tx('Lo que firmas se cumple hasta el final.',
+              textAlign: TextAlign.center, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
 
         // Oferta nueva pendiente
         if (newOffer != null) ...[
@@ -3057,7 +3081,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
               Row(children: [
                 Expanded(child: GhostButton(label: 'RECHAZAR', onPressed: () => setState(() => m.declineSponsorOffer()))),
                 const SizedBox(width: 10),
-                Expanded(child: CtaButton(label: m.activeSponsors.length >= Manager.maxSponsorSlots ? 'SLOTS LLENOS' : 'FIRMAR', onPressed: m.activeSponsors.length >= Manager.maxSponsorSlots
+                Expanded(child: CtaButton(label: m.marcasLlenas ? 'SLOTS LLENOS' : 'FIRMAR', onPressed: m.marcasLlenas
                       ? null
                       : () => setState(() => m.acceptSponsorOffer()))),
               ]),
@@ -3154,21 +3178,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
                 Expanded(child: CtaButton(label: 'RENOVAR', onPressed: () => setState(() => m.renewSponsorContractAt(idx)))),
               ]),
             ]),
-          ),
-        ] else ...[
-          const SizedBox(height: 6),
-          Align(
-            alignment: Alignment.centerRight,
-            child: SizedBox(
-              width: 140,
-              child: GhostButton(
-                label: t('terminate'),
-                icon: Icons.cancel_outlined,
-                height: 34,
-                color: AppColors.danger,
-                onPressed: () => setState(() => m.dropSponsorContract(idx)),
-              ),
-            ),
           ),
         ],
       ]),

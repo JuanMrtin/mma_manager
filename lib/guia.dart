@@ -505,6 +505,7 @@ final List<Capitulo> kCapitulos = [
         'Pagan al mes o por pelea. Miran tus seguidores y tu conducta.',
         'Traen letra pequeña: exclusividad, publicaciones, actos, primas y rebajas.',
         'Las organizaciones grandes visten a todos igual: allí tu marca no sale en la jaula.',
+        'Lo que firmas dura hasta el final. Hay tres huecos y puedes pagar por abrir hasta tres más.',
       ],
       decides: ['Pocas marcas buenas o muchas pequeñas.', 'Cuánto tiempo les das.'],
       trae: ['Incumplir una cláusula quita dinero y cierra la puerta de esa marca.'],

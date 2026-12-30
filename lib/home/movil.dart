@@ -375,7 +375,7 @@ extension _Movil on _HomeScreenState {
               icono: Icons.payments, color: AppColors.gold,
               titulo: 'MARCAS',
               valor: '${fmtDinero(m.totalSponsorIncome)}/mes',
-              sub: '${m.activeSponsors.length} de ${Manager.maxSponsorSlots} contratos',
+              sub: '${m.activeSponsors.length} de ${m.huecosDeMarca} contratos',
             ),
           ),
         ),

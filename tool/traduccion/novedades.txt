@@ -2739,3 +2739,35 @@ PT: Profesor Azevedo
 ES: Psicóloga Rivas
 EN: Psicóloga Rivas
 PT: Psicóloga Rivas
+
+ES: Lo que firmas se cumple hasta el final. Para tener más marcas a la vez, abre otro hueco.
+EN: What you sign runs to the end. To have more brands at once, open another slot.
+PT: O que você assina vale até o fim. Para ter mais marcas ao mesmo tempo, abra outra vaga.
+
+ES: Lo que firmas se cumple hasta el final.
+EN: What you sign runs to the end.
+PT: O que você assina vale até o fim.
+
+ES: Abrir otro hueco · {0}
+EN: Open another slot · {0}
+PT: Abrir outra vaga · {0}
+
+ES: No se pueden abrir más huecos.
+EN: No more slots can be opened.
+PT: Não dá para abrir mais vagas.
+
+ES: No te llega para abrir otro hueco.
+EN: You can't afford another slot.
+PT: Você não tem dinheiro para outra vaga.
+
+ES: Hueco abierto: ya caben {0} marcas.
+EN: Slot opened: you can now have {0} brands.
+PT: Vaga aberta: agora cabem {0} marcas.
+
+ES: No te quedan huecos. Espera a que acabe un contrato o abre otro hueco.
+EN: You have no free slots. Wait for a contract to end or open another slot.
+PT: Você não tem vagas. Espere um contrato acabar ou abra outra vaga.
+
+ES: Lo que firmas dura hasta el final. Hay tres huecos y puedes pagar por abrir hasta tres más.
+EN: What you sign lasts to the end. There are three slots and you can pay to open up to three more.
+PT: O que você assina dura até o fim. Há três vagas e dá para pagar para abrir até mais três.

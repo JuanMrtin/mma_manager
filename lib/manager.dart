@@ -905,6 +905,26 @@ class Manager {
   // Al no renovar, el contrato expira naturalmente al final, sin cortarse de golpe.
   static const int maxSponsorSlots = 3;
 
+  /// Lo que cuesta cada hueco de más, por orden.
+  static const List<int> kPrecioDelHueco = [25000, 80000, 250000];
+
+  /// Los huecos que has abierto pagando, aparte de los tres de siempre.
+  int huecosComprados = 0;
+  int get huecosDeMarca => maxSponsorSlots + huecosComprados;
+  bool get marcasLlenas => activeSponsors.length >= huecosDeMarca;
+
+  /// Lo que cuesta el siguiente hueco, o null si ya no quedan.
+  int? get precioDelHueco => huecosComprados < kPrecioDelHueco.length ? kPrecioDelHueco[huecosComprados] : null;
+
+  String comprarHuecoDeMarca() {
+    final int? precio = precioDelHueco;
+    if (precio == null) return 'No se pueden abrir más huecos.';
+    if (money < precio) return 'No te llega para abrir otro hueco.';
+    apuntar('Patrocinios', -precio);
+    huecosComprados++;
+    return 'Hueco abierto: ya caben $huecosDeMarca marcas.';
+  }
+
   int get availableSponsorSlots {
     final int rep = currentFighter.reputation + currentAgent.reputationBonus;
     if (rep >= 50) return 3;
@@ -1987,13 +2007,10 @@ Manager({
     if (pendingEvent == null && _eventCooldown == 0 && pendingSponsorOffer == null) {
       final int myRep = repComercial;
       int sponsorChance = (myRep / 15).clamp(2, 12).toInt();
-      if (activeSponsors.isNotEmpty && myRep < 40) sponsorChance = 0;
-      if (activeSponsors.length >= 2 && myRep < 80) sponsorChance = 0;
-      // Con los tres huecos llenos no se buscaba nada, y una estrella se
-      // quedaba atada 36 meses a los contratos de cuando no era nadie.
-      if (activeSponsors.length >= maxSponsorSlots) {
-        sponsorChance = myRep >= 60 ? 6 : 0;
-      }
+      if (activeSponsors.length > huecosComprados && myRep < 40) sponsorChance = 0;
+      if (activeSponsors.length >= 2 + huecosComprados && myRep < 80) sponsorChance = 0;
+      // Lo firmado se cumple entero: sin hueco libre no llama nadie.
+      if (marcasLlenas) sponsorChance = 0;
       sponsorChance = (sponsorChance * empujeDelAgente(Encargo.marcas)).round();
       if (sponsorChance > 0 && !esMenor && nuevoAzar().nextInt(100) < sponsorChance) _tryGenerateSponsorOffer();
     }
@@ -4759,14 +4776,8 @@ Manager({
     final Sponsor marca = eligible[pickIndex];
     final int oferta = valorDeMarca(marca);
 
-    // Sin hueco libre solo merece la pena si mejora claramente al peor contrato
-    ActiveSponsorContract? aSustituir;
-    if (activeSponsors.length >= maxSponsorSlots) {
-      final ordenados = List<ActiveSponsorContract>.from(activeSponsors)
-        ..sort((a, b) => a.sponsor.monthlyIncome.compareTo(b.sponsor.monthlyIncome));
-      if (oferta < ordenados.first.sponsor.monthlyIncome * 1.5) return;
-      aSustituir = ordenados.first;
-    }
+    // Sin hueco libre no hay oferta: nadie rompe un contrato antes de acabar.
+    if (marcasLlenas) return;
 
     // Copia con el precio pactado: el catálogo no se toca y el contrato ya
     // guarda lo que de verdad te pagan.
@@ -4789,24 +4800,13 @@ Manager({
 
     // Llega como evento igual que los demás — aparece en el tab de Inicio
     final Sponsor capturedSponsor = chosen;
-    final ActiveSponsorContract? capturedSustituto = aSustituir;
-    final String avisoCambio = capturedSustituto == null
-        ? ''
-        : '\n\nNo te quedan huecos: firmar rescinde tu contrato con '
-          '${capturedSustituto.sponsor.name} '
-          '(\$${capturedSustituto.sponsor.monthlyIncome}/mes).';
     pendingEvent = RandomEvent(
       'OFERTA DE PATROCINIO',
-      '${capturedSponsor.name}\n\n$pitch\n\n${capturedSponsor.description}$letraPequena$avisoCambio',
+      '${capturedSponsor.name}\n\n$pitch\n\n${capturedSponsor.description}$letraPequena',
       'FIRMAR (+\$${capturedSponsor.monthlyIncome}/mes)',
       'DECLINAR',
       (m) {
-        if (capturedSustituto != null) {
-          m.activeSponsors.remove(capturedSustituto);
-          m.pendingRenewalOffers.removeWhere(
-              (o) => o.sponsor.name == capturedSustituto.sponsor.name);
-        }
-        if (m.activeSponsors.length >= maxSponsorSlots) {
+        if (m.marcasLlenas) {
           // Antes esto cerraba el evento sin decir nada y el jugador se
           // quedaba sin saber por que no habia pasado nada.
           return 'No te quedan huecos de patrocinio libres. El acuerdo se cae.';
@@ -22463,11 +22463,11 @@ Manager({
   // --- SISTEMA DE PATROCINIOS CON DURACIÓN ---
   // ========================================================================
 
-  /// Acepta la oferta de patrocinio pendiente. Añade al pool de hasta 3 contratos.
+  /// Acepta la oferta de patrocinio pendiente, si queda hueco.
   String acceptSponsorOffer() {
     if (pendingSponsorOffer == null) return 'No hay oferta de patrocinio pendiente.';
-    if (activeSponsors.length >= maxSponsorSlots) {
-      return 'Ya tienes $maxSponsorSlots patrocinadores activos. Rescinde uno antes de firmar otro.';
+    if (marcasLlenas) {
+      return 'No te quedan huecos. Espera a que acabe un contrato o abre otro hueco.';
     }
     final s = pendingSponsorOffer!.sponsor;
     final rng = nuevoAzar();
@@ -22480,7 +22480,7 @@ Manager({
     currentSponsor = s; // Legacy compat
     pendingSponsorOffer = null;
     
-    final slotInfo = '${activeSponsors.length}/$maxSponsorSlots slots de patrocinio ocupados.';
+    final slotInfo = '${activeSponsors.length}/$huecosDeMarca slots de patrocinio ocupados.';
     _addSocialNews('${currentFighter.name} firma con ${s.name}. ${months >= 12 ? '${months ~/ 12} año(s)' : '$months meses'} de contrato.');
     return '¡Firmado con ${s.name}! ${months >= 12 ? '${months ~/ 12} año(s)' : '$months meses'} — +\$${s.monthlyIncome}/mes base. $slotInfo';
   }
@@ -22495,16 +22495,6 @@ Manager({
 
   /// Renovar el primer contrato activo (compatibilidad legacy)
   void renewSponsorContract() => renewSponsorContractAt(0);
-
-  /// Rescindir un contrato por índice (0, 1, 2)
-  void dropSponsorContract([int index = 0]) {
-    if (index < 0 || index >= activeSponsors.length) return;
-    final name = activeSponsors[index].sponsor.name;
-    pendingRenewalOffers.removeWhere((o) => o.sponsor.name == name);
-    activeSponsors.removeAt(index);
-    if (activeSponsors.isEmpty) currentSponsor = availableSponsors[0];
-    _addSocialNews('${currentFighter.name} rescinde su contrato con $name.');
-  }
 
   /// Renovar un contrato específico por índice
   void renewSponsorContractAt(int index) {
