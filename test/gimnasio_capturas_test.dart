@@ -119,7 +119,7 @@ void main() {
         'Coste de vida': -18000,
         'Impuestos': -36000,
       };
-    await t.pumpWidget(MaterialApp(theme: AppTheme.theme, builder: enmarcada, home: AppCuentas(manager: m)));
+    await t.pumpWidget(MaterialApp(theme: AppTheme.theme, builder: enmarcada, home: Scaffold(body: AppCuentas(manager: m))));
     await _esperar(t, 14);
     await foto(t, 'gimnasio', '8_cuentas');
     expect(t.takeException(), isNull);

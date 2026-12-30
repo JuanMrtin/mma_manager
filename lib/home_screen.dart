@@ -3712,7 +3712,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
                 detalle: 'El local costará ${fmtDinero(2000 * gym.level)} más al mes.',
               ),
             // Botón normal — precio completo
-            CtaButton(label: 'MEJORAR GYM — \$$fullCost', icon: Icons.upgrade, onPressed: m.money >= fullCost ? () => setState(() {
+            CtaButton(label: 'MEJORAR GYM — ${fmtDinero(fullCost)}', icon: Icons.upgrade, onPressed: m.money >= fullCost ? () => setState(() {
                 final msg = m.upgradePlayerGym();
                                 avisar(ctx, msg, color: AppColors.gold);
               }) : null),
@@ -3728,8 +3728,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
                   ctx,
                   title: t('gymDiscount20'),
                   description:
-                      'Ve un anuncio y mejora tu gimnasio por \$$discCost en vez de \$$fullCost.',
-                  rewardLabel: '-20% — solo \$$discCost',
+                      'Ve un anuncio y mejora tu gimnasio por ${fmtDinero(discCost)} en vez de ${fmtDinero(fullCost)}.',
+                  rewardLabel: '-20% — solo ${fmtDinero(discCost)}',
                   onRewarded: () {
                     if (m.money < discCost) {
                       avisar(ctx, t('notEnoughEvenDiscount'), color: AppColors.danger);

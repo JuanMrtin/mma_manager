@@ -4396,7 +4396,7 @@ Manager({
     final ScheduledFight sf = scheduledFight!;
     sf.sparringDe = sf.opponent.name;
     fatigue = (fatigue + kFatigaDelDoble).clamp(0.0, 100.0);
-    return 'Unas semanas viendo sus golpes: en la jaula no te va a pillar nada por sorpresa.';
+    return 'Unas semanas viendo sus golpes: en la jaula te va a sorprender menos.';
   }
 
   /// La rueda de prensa caliente de la semana de pelea: vendes la pelea sin

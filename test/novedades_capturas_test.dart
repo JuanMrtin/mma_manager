@@ -112,6 +112,8 @@ void main() {
             (m) => '')
       ),
     ]) {
+      // Con uno sin contestar, el nuevo esperaría su turno.
+      m.pendingEvent = null;
       m.pendingEvent = suceso;
       await _montar(t, m, nombre);
       await _foto(t, nombre);

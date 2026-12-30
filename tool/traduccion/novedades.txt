@@ -2144,9 +2144,9 @@ ES: Un sparring como él
 EN: A sparring partner like him
 PT: Um sparring como ele
 
-ES: Unas semanas viendo sus golpes: en la jaula no te va a pillar nada por sorpresa.
-EN: A few weeks seeing his shots: nothing will catch you by surprise in the cage.
-PT: Umas semanas vendo os golpes dele: na jaula nada vai te pegar de surpresa.
+ES: Unas semanas viendo sus golpes: en la jaula te va a sorprender menos.
+EN: A few weeks seeing his shots: he will surprise you less in the cage.
+PT: Umas semanas vendo os golpes dele: na jaula ele vai te surpreender menos.
 
 ES: Unificación  ·  con el campeón interino
 EN: Unification  ·  with the interim champion

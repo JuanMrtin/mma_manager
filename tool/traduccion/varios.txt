@@ -9570,17 +9570,17 @@ ES: Tu dinero actual: ${0}
 EN: Your current money: ${0}
 PT: Seu dinheiro atual: ${0}
 
-ES: MEJORAR GYM — ${0}
-EN: UPGRADE GYM — ${0}
-PT: MELHORAR ACADEMIA — ${0}
+ES: MEJORAR GYM — {0}
+EN: UPGRADE GYM — {0}
+PT: MELHORAR ACADEMIA — {0}
 
-ES: Ve un anuncio y mejora tu gimnasio por ${0} en vez de ${1}.
-EN: Watch an ad and upgrade your gym for ${0} instead of ${1}.
-PT: Veja um anúncio e melhore sua academia por ${0} em vez de ${1}.
+ES: Ve un anuncio y mejora tu gimnasio por {0} en vez de {1}.
+EN: Watch an ad and upgrade your gym for {0} instead of {1}.
+PT: Veja um anúncio e melhore sua academia por {0} em vez de {1}.
 
-ES: -20% — solo ${0}
-EN: -20% — only ${0}
-PT: -20% — só ${0}
+ES: -20% — solo {0}
+EN: -20% — only {0}
+PT: -20% — só {0}
 
 ES: Negocios
 EN: Business
