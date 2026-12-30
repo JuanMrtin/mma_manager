@@ -37,6 +37,33 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  test('a un joven la UFA le suele querer ver antes en la Contender', () {
+    final m = _m()..currentLeague = null;
+    final f = m.currentFighter
+      ..age = 23
+      ..wins = 15
+      ..losses = 0
+      ..winStreak = 8
+      ..striking = 84
+      ..grappling = 84
+      ..cardio = 84
+      ..chin = 84
+      ..power = 84
+      ..fightIq = 84;
+    f.history.insert(0, FightRecord(opponentName: 'X', result: 'W', method: 'DEC', round: 3, leagueName: 'X'));
+    m.firstLeagueOfferSent = true;
+    int ufa = 0, contender = 0;
+    for (int i = 0; i < 300; i++) {
+      m.currentLeagueOffer = null;
+      m.generarOfertaDeLiga();
+      final String? liga = m.currentLeagueOffer?.league.acronym;
+      if (liga == 'UFA') ufa++;
+      if (liga == 'DWC') contender++;
+    }
+    expect(contender, greaterThan(ufa), reason: 'Contender $contender, UFA $ufa');
+    expect(ufa, greaterThan(0), reason: 'directo también se puede entrar');
+  });
+
   test('la oferta de la Contender llega con el rival, y firmarla es firmar la pelea', () {
     final m = _m();
     final oferta = _ofertaDeLaContender(m);

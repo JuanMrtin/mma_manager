@@ -6818,7 +6818,7 @@ Manager({
     }
     anoDelCasting = year;
     // No todos los años te llaman.
-    if (_rng.nextInt(100) >= 55) return;
+    if (_rng.nextInt(100) >= 70) return;
     pendingEvent = RandomEvent(
       'Casting de $kNombreReality',
       'La UFA busca promesas para la nueva temporada de su reality. Primero una pelea para entrar; dentro, '
@@ -18711,6 +18711,12 @@ Manager({
   /// Que llame quien tenga que llamar (para las pruebas).
   void generarOfertaDeLiga() => _generateLeagueOffer();
 
+  /// Hasta esta edad se es un prospecto: a la UFA se llega sobre todo por la
+  /// Contender, y que te fiche directamente es lo raro.
+  static const int kEdadDeProspecto = 26;
+
+  bool get esProspecto => currentFighter.age <= kEdadDeProspecto && puedeIrALaContender;
+
   void _generateLeagueOffer() {
     // Al acabar el contrato, unos días solo puede hablar contigo tu promotora
     // (la UFC se reserva 60 o 90): nadie más llama.
@@ -18831,11 +18837,14 @@ Manager({
       if (candidates.isEmpty) return;
     }
 
-    final Map<String, double> ganas = {for (final l in candidates) l.acronym: l.prestige + loQueTeQuiere(l)};
+    final Map<String, double> ganas = {
+      for (final l in candidates)
+        l.acronym: l.prestige + loQueTeQuiere(l) + (l.acronym == 'DWC' && esProspecto ? 8 : 0),
+    };
     candidates.sort((a, b) => ganas[b.acronym]!.compareTo(ganas[a.acronym]!));
     // Le diste tu palabra: es la primera en sentarse.
     final League? prometida = laQueTeEspera;
-    final League chosen;
+    League chosen;
     if (prometida != null) {
       chosen = prometida;
     } else if (candidates.length == 1 || rng.nextInt(100) < 70) {
@@ -18844,6 +18853,13 @@ Manager({
       final pool = candidates.take(3).toList();
       pool.shuffle(rng);
       chosen = pool.first;
+    }
+    // A un prospecto la UFA suele querer verle antes en la Contender.
+    final bool antesLaContender = prometida == null && esProspecto && rng.nextInt(100) < 75;
+    if (chosen.acronym == 'UFA' && antesLaContender) {
+      final League? dwc = availableLeagues.where((l) => l.acronym == 'DWC').firstOrNull;
+      final bool descansa = (_leagueCooldowns['DWC'] ?? 0) > currentAbsWeek;
+      if (dwc != null && ligaActiva(dwc) && teLlamarian(dwc) && !descansa) chosen = dwc;
     }
 
     int fights;
@@ -18875,7 +18891,7 @@ Manager({
     if (vale && chosen.acronym != 'DWC') {
       final List<LeagueOffer> otras = [
         for (final l in candidates)
-          if (l.acronym != chosen.acronym && l.acronym != 'DWC')
+          if (l.acronym != chosen.acronym && l.acronym != 'DWC' && !(l.acronym == 'UFA' && antesLaContender))
             LeagueOffer(
                 l,
                 l.acronym == 'UFA' ? rng.nextInt(4) + 2 : rng.nextInt(3) + 1,
@@ -25360,8 +25376,8 @@ Manager({
   /// 0 = todavía no se ha armado el primer enfriamiento.
   int kotsNextOffer = 0;
 
-  /// Dos años de calendario entre una oferta y la siguiente.
-  static const int kKotsCooldown = 360;
+  /// Año y medio de calendario entre una oferta y la siguiente.
+  static const int kKotsCooldown = 270;
 
   void tryGenerateKotsOffer() {
     if (parado != null) return;
@@ -25384,13 +25400,14 @@ Manager({
 
     // Tiene que ser una rareza. Esto iba por avance, a 15 avances el mes:
     // sin contrato era un 20% (te caía casi seguro en cuanto quedabas libre) y
-    // en una liga un 3% (más de cuatro veces al año). Ahora, con contrato, sale
-    // en torno a una vez cada cuatro años, y en la UFA casi nunca.
+    // en una liga un 3% (más de cuatro veces al año). Con contrato sale en torno
+    // a una vez cada cuatro años (el jugador pidió verlo un poco más), y en la
+    // UFA casi nunca.
     double chance;
     if (!hasContract) {
-      chance = 0.002;
-    } else if (!isUFA)   chance = 0.0015;
-    else               chance = 0.0005;
+      chance = 0.0027;
+    } else if (!isUFA)   chance = 0.0025;
+    else               chance = 0.0006;
 
     if (rng.nextDouble() > chance) return;
 

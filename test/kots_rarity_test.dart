@@ -83,7 +83,7 @@ void main() {
     expect(total / carreras, lessThan(0.5), reason: '${total / carreras}');
   });
 
-  test('nunca salen dos ofertas con menos de dos años de diferencia', () {
+  test('nunca salen dos ofertas con menos de año y medio de diferencia', () {
     final m = Manager(name: 'P', currentFighter: _f())
       ..initGlobalFighters(db)
       ..isProfessional = true;
