@@ -398,11 +398,14 @@ def muestra(n=60):
 
 
 def atletas(ya):
-    """Los de los otros deportes (tool/deportes/retocados.tsv), si no están ya."""
-    ruta = os.path.join('tool', 'deportes', 'retocados.tsv')
-    with open(ruta, encoding='utf-8') as f:
-        pares = [l.rstrip('\n').split('\t') for l in f][1:]
-    return [{'id': b, 'name': a} for a, b in sorted(pares, key=lambda p: p[1]) if b not in ya]
+    """Los de los otros deportes (tool/deportes/retocados.tsv) y los de la
+    historia (tool/nombres/historicos.tsv), si no están ya."""
+    pares = {}
+    for ruta in (os.path.join('tool', 'deportes', 'retocados.tsv'), os.path.join('tool', 'nombres', 'historicos.tsv')):
+        with open(ruta, encoding='utf-8') as f:
+            for a, b in [l.rstrip('\n').split('\t') for l in f][1:]:
+                pares.setdefault(b, a)
+    return [{'id': b, 'name': a} for b, a in sorted(pares.items()) if b not in ya]
 
 
 def paquete(filas):

@@ -13,6 +13,8 @@ import 'casas.dart' show hermanasDe;
 import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
 import 'disciplinas.dart';
+import 'historicos.dart';
+import 'historicos_screen.dart';
 import 'familias.dart';
 import 'fighter.dart' show FightRecord;
 import 'manager.dart';
@@ -498,6 +500,15 @@ class _DeportesScreenState extends State<DeportesScreen> {
     final int yo = m.idDe(m.currentFighter);
     return [
       _eligeDeporte(),
+      if (kMejoresDeSiempre.containsKey(_d))
+        FilaLinea(
+          key: const Key('losMasGrandes'),
+          titulo: 'Los más grandes',
+          detalle: 'El ranking de siempre y el salón de la fama',
+          icono: Icons.emoji_events,
+          color: AppColors.gold,
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HistoricosScreen(manager: m, deporte: _d))),
+        ),
       SelectorDeOpcion<String>(
         key: const Key('eligeOrg'),
         etiqueta: 'Organización',

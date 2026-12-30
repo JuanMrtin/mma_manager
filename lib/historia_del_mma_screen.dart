@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'eras.dart';
 import 'eternos.dart';
 import 'historia_de_la_partida.dart';
+import 'historicos_screen.dart';
 import 'legado.dart';
 import 'manager.dart';
 import 'que_fue_de.dart';
@@ -118,6 +119,14 @@ class _HistoriaDelMmaScreenState extends State<HistoriaDelMmaScreen> {
     final Color c = _colorDe(_muro);
     final tuya = m.eternos.candidato(m.tuId, _muro);
     return [
+      FilaLinea(
+        key: const Key('losMasGrandes'),
+        titulo: 'Los más grandes',
+        detalle: 'El ranking de siempre y el salón de la fama',
+        icono: Icons.emoji_events,
+        color: AppColors.gold,
+        onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HistoricosScreen(manager: m))),
+      ),
       SelectorDeOpcion<String>(
         key: const Key('elegirMuro'),
         etiqueta: 'El muro de',

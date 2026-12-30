@@ -1137,7 +1137,7 @@ extension DeportesDeLaPartida on Manager {
       for (final o in kOrgsDeDeporte)
         if (o.nivel.index >= NivelDeOrg.nacional.index && o.criterio != Acceso.abierta && o.criterio != Acceso.seleccion)
           if (trabaPara(o) == null && (!pidePermisoPara(o) || permisoPara(o) != null || (fichaDe(o.deporte).total > 0 && analizarPermiso(o).veredicto != Veredicto.no)))
-            if (o.criterio == Acceso.taquilla ? currentFighter.socialMediaFollowers >= seguidoresPara(o) : (tienesCartel(o) && nivelEn(o.deporte) >= o.liston - 7 && (fichaDe(o.deporte).total >= 3 || _nombreEnLaJaula)))
+            if (o.criterio == Acceso.taquilla ? currentFighter.socialMediaFollowers >= seguidoresPara(o) : (tienesCartel(o) && nivelEn(o.deporte) >= o.liston - 7 && (fichaDe(o.deporte).total >= 3 || _conNombrePara(o))))
               o,
     ];
     if (l.isEmpty) return;

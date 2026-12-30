@@ -781,6 +781,7 @@ final List<Capitulo> kCapitulos = [
         'Se entra por votación. Cada votante mira una cosa distinta, y hay quien tarda años.',
         'Puedes elegir quién te presenta.',
         'Aparte está tu salón, en el menú: ahí van todas tus carreras terminadas.',
+        'En «Los más grandes», desde Deportes o desde La historia, están el ranking de siempre y el salón de la fama de verdad de cada deporte, y el puesto en el que te deja tu carrera.',
       ],
       decides: ['Quién te presenta y qué cuentas esa noche.'],
       trae: ['Es para siempre, aunque empieces otra partida.'],

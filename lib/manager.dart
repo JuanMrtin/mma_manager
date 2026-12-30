@@ -20405,7 +20405,7 @@ Manager({
   /// Quien llega siendo alguien en otro deporte no llega como un debutante.
   void _anunciarElCartel(League l) {
     final CartelDeFuera c = cartelDeFueraPara(null);
-    if (!c.sonado || currentFighter.wins + currentFighter.losses + currentFighter.draws > 0) return;
+    if (!c.sonado || peleasDesde(null, c.desde) > 0) return;
     final f = currentFighter;
     _addSocialNews('${f.name}, ${c.titulo}, firma con ${l.name}. No es un debut cualquiera.');
     alBuzon(l.siglas, 'Te anunciamos como lo que eres: ${c.titulo}. La noche de tu debut va a mirar mucha gente.');

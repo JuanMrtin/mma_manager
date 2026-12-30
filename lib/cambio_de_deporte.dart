@@ -17,6 +17,7 @@ import 'casas.dart';
 import 'deportes_de_la_partida.dart';
 import 'disciplinas.dart';
 import 'familias.dart';
+import 'fighter.dart';
 import 'hitos.dart';
 import 'league.dart';
 import 'manager.dart';
@@ -39,7 +40,10 @@ class CartelDeFuera {
 
   /// «campeón unificado de boxeo»; null, sin título que anunciar.
   final String? titulo;
-  const CartelDeFuera(this.puntos, [this.titulo]);
+
+  /// El mes en que se ganó lo que se anuncia.
+  final int desde;
+  const CartelDeFuera(this.puntos, [this.titulo, this.desde = 0]);
   static const CartelDeFuera ninguno = CartelDeFuera(0);
   bool get sonado => puntos >= 5 && titulo != null;
 }
@@ -62,13 +66,12 @@ extension CambioDeDeporte on Manager {
   /// Lo que se anuncia de ti al llegar a [d] (null, la jaula): tus títulos en
   /// todo lo demás. Deja de contar cuando ya llevas unos combates allí.
   CartelDeFuera cartelDeFueraPara(Deporte? d) {
-    final f = currentFighter;
-    // Solo se mira: preguntar por el cartel no abre una ficha.
-    final int aqui = d == null ? f.wins + f.losses + f.draws : (losDeportes.siHay(idDe(f), d)?.total ?? 0);
-    if (aqui >= kCombatesConCartel) return CartelDeFuera.ninguno;
     var mejor = CartelDeFuera.ninguno;
     int sitios = 0;
     void cuenta(CartelDeFuera c) {
+      // Lo que ya has peleado aquí desde entonces habla por ti: el cartel de
+      // fuera dura los primeros combates, los tengas de antes o no.
+      if (c.puntos == 0 || peleasDesde(d, c.desde) >= kCombatesConCartel) return;
       if (c.puntos >= 3) sitios++;
       if (c.puntos > mejor.puntos) mejor = c;
     }
@@ -78,17 +81,30 @@ extension CambioDeDeporte on Manager {
     }
     if (d != null) cuenta(_cartelDeLaJaula());
     // Campeón en dos cosas distintas: eso no lo trae casi nadie.
-    return sitios >= 2 ? CartelDeFuera(mejor.puntos + 1, mejor.titulo) : mejor;
+    return sitios >= 2 ? CartelDeFuera(mejor.puntos + 1, mejor.titulo, mejor.desde) : mejor;
   }
+
+  /// Los combates que llevas en [d] (null, la jaula) desde el mes [desde].
+  /// Solo se mira: preguntar no abre una ficha.
+  int peleasDesde(Deporte? d, int desde) {
+    final f = currentFighter;
+    if (d != null) return losDeportes.siHay(idDe(f), d)?.combates.where((c) => c.cuando >= desde).length ?? 0;
+    return f.history.where((r) => _mesDe(r) >= desde).length;
+  }
+
+  /// El mes de una pelea de la jaula; 0 en las de partidas muy antiguas.
+  int _mesDe(FightRecord r) => r.ano == 0 ? 0 : r.ano * 12 + r.mes.clamp(1, 12) - 1;
 
   CartelDeFuera _cartelEn(FichaDeporte x) {
     final String que = disciplina(x.deporte).nombre.toLowerCase();
     final int invicto = x.d == 0 && x.v >= 15 ? 1 : 0;
     final Set<String> mundiales = {};
     bool sigue = false, torneo = false, juegos = false, internacional = false, nacional = false;
+    int desde = 0;
     for (final t in x.titulos) {
       final o = orgDeDeporte(t.org);
       if (o == null || t.puesto != 1) continue;
+      if (o.nivel.index >= NivelDeOrg.nacional.index) desde = max(desde, t.desde);
       if (t.juegos) juegos = true;
       switch (o.nivel) {
         case NivelDeOrg.mundial:
@@ -106,27 +122,36 @@ extension CambioDeDeporte on Manager {
           break;
       }
     }
-    if (juegos) return CartelDeFuera(6 + invicto, 'campeón olímpico de $que');
+    if (juegos) return CartelDeFuera(6 + invicto, 'campeón olímpico de $que', desde);
     if (mundiales.length >= 2) {
-      return sigue ? CartelDeFuera(7 + invicto, 'campeón unificado de $que') : CartelDeFuera(5 + invicto, 'excampeón unificado de $que');
+      return sigue
+          ? CartelDeFuera(7 + invicto, 'campeón unificado de $que', desde)
+          : CartelDeFuera(5 + invicto, 'excampeón unificado de $que', desde);
     }
     if (torneo || mundiales.isNotEmpty) {
-      return sigue || torneo ? CartelDeFuera(5 + invicto, 'campeón del mundo de $que') : CartelDeFuera(4 + invicto, 'excampeón del mundo de $que');
+      // Lo más alto de la universidad es su campeonato nacional, no un mundial.
+      if (x.deporte == Deporte.universitaria) return CartelDeFuera(5 + invicto, 'campeón nacional de $que', desde);
+      return sigue || torneo
+          ? CartelDeFuera(5 + invicto, 'campeón del mundo de $que', desde)
+          : CartelDeFuera(4 + invicto, 'excampeón del mundo de $que', desde);
     }
-    if (internacional) return CartelDeFuera(3 + invicto, 'campeón internacional de $que');
-    return nacional ? CartelDeFuera(1 + invicto, 'campeón nacional de $que') : CartelDeFuera(invicto);
+    if (internacional) return CartelDeFuera(3 + invicto, 'campeón internacional de $que', desde);
+    return nacional ? CartelDeFuera(1 + invicto, 'campeón nacional de $que', desde) : CartelDeFuera(invicto, null, desde);
   }
 
   CartelDeFuera _cartelDeLaJaula() {
     League? mejor;
+    int desde = 0;
     for (final r in currentFighter.history) {
       if (!r.porTitulo || r.result != 'W') continue;
       final League? l = availableLeagues.where((x) => x.name == r.leagueName || x.acronym == r.leagueName).firstOrNull;
-      if (l != null && (mejor == null || l.prestige > mejor.prestige)) mejor = l;
+      if (l == null || (mejor != null && l.prestige < mejor.prestige)) continue;
+      desde = mejor == null || l.prestige > mejor.prestige ? _mesDe(r) : max(desde, _mesDe(r));
+      mejor = l;
     }
     if (mejor == null || mejor.prestige < 40) return CartelDeFuera.ninguno;
     final int puntos = mejor.prestige >= 95 ? 7 : (mejor.prestige >= 80 ? 5 : 3);
-    return CartelDeFuera(puntos, 'campeón de la ${mejor.siglas}');
+    return CartelDeFuera(puntos, 'campeón de la ${mejor.siglas}', desde);
   }
 
   /// Lo que se paga de más por quien llega con nombre (1, nada).
@@ -158,6 +183,8 @@ extension CambioDeDeporte on Manager {
 
   /// Lo que piensan los que fichan, en una frase.
   String get comoTeVenDesdeLaJaula {
+    final CartelDeFuera cartel = cartelDeFueraPara(null);
+    if (cartel.sonado) return 'Saben quién eres: ${cartel.titulo}.';
     final int d = valorDeportivo, c = valorComercial;
     if (d < 25 && c < 30) return 'Allí todavía no sabe nadie quién eres.';
     if (c >= d + 20) return 'Les interesa tu nombre. De cómo pelearías, hablan menos.';
@@ -366,10 +393,11 @@ extension CambioDeDeporte on Manager {
   List<Puerta> get puertasDeLaJaula {
     final l = <Puerta>[];
     final League? imaf = ligaPorClave('IMAF');
-    if (!isProfessional && amateurFightsCompleted == 0 && imaf != null) {
+    final CartelDeFuera cartel = cartelDeFueraPara(null);
+    // A un campeón del mundo de otra cosa no se le apunta a un torneo amateur.
+    if (!isProfessional && amateurFightsCompleted == 0 && imaf != null && !cartel.sonado) {
       l.add(Puerta(imaf, 3, 0, 'De amateur, tres combates. Es por donde entra casi todo el mundo.'));
     }
-    final CartelDeFuera cartel = cartelDeFueraPara(null);
     // A un campeón del mundo le cogen el teléfono hasta en la primera.
     final double hasta = cartel.sonado ? 100 : max(valorDeportivo * 0.55, universo.jaula * 0.22).clamp(8, 60);
     if (isProfessional || universo.jaula >= 28 || valorDeportivo >= 34 || cartel.sonado) {
@@ -430,13 +458,13 @@ extension CambioDeDeporte on Manager {
     pasarAVivirDe(d);
     _dejaHuella(de, d);
     final Deporte? base = deDondeVienes(d);
-    if (de != null && sonFamilia(de, d)) {
-      return 'Desde hoy lo tuyo es ${disciplina(d).nombre.toLowerCase()}. ${comoSeViveDe(d)}\nMisma academia, mismo maestro: casi todo lo que sabías te sirve. En lo de antes puedes seguir compitiendo.';
-    }
     final CartelDeFuera cartel = cartelDeFueraPara(d);
     if (cartel.sonado) {
       addSocialNews('${currentFighter.name}, ${cartel.titulo}, prueba suerte en ${disciplina(d).nombre.toLowerCase()}.');
       currentFighter.gainFollowers(currentFighter.socialMediaFollowers * cartel.puntos ~/ 50);
+    }
+    if (de != null && sonFamilia(de, d)) {
+      return 'Desde hoy lo tuyo es ${disciplina(d).nombre.toLowerCase()}. ${comoSeViveDe(d)}\nMisma academia, mismo maestro: casi todo lo que sabías te sirve. En lo de antes puedes seguir compitiendo.';
     }
     return 'Desde hoy vives de ${disciplina(d).nombre.toLowerCase()}. ${comoSeViveDe(d)}\n'
         '${cartel.sonado ? 'Llegas como ${cartel.titulo}: las grandes noches no se hacen esperar, pero los rivales tampoco te van a regalar nada.\n' : ''}'

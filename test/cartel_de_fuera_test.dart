@@ -13,6 +13,7 @@ import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/save_game.dart';
+import 'package:mma_manager/tu_gente.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Una partida sin un combate todavía en la jaula.
@@ -34,6 +35,12 @@ Future<Manager> _sinDebutar() async {
     ..history.clear();
   m.abrirLosDeportes();
   return m;
+}
+
+/// Una pelea de la jaula de hace [meses] meses.
+FightRecord _pelea(Manager m, String result, String liga, {int meses = 0}) {
+  final int cuando = m.mesDeHoy - meses;
+  return FightRecord(opponentName: 'Otro', result: result, method: 'KO', round: 1, leagueName: liga, ano: cuando ~/ 12, mes: cuando % 12 + 1);
 }
 
 void _titulo(Manager m, String org) {
@@ -73,8 +80,52 @@ void main() {
     final m = await _sinDebutar();
     _titulo(m, 'bx.consejo');
     expect(m.cartelDeFueraPara(null).sonado, isTrue);
-    m.currentFighter.wins = kCombatesConCartel;
+    for (int i = 0; i < kCombatesConCartel; i++) {
+      m.currentFighter.history.add(_pelea(m, 'W', 'Regional'));
+    }
     expect(m.cartelDeFueraPara(null).puntos, 0);
+  });
+
+  test('quien ya peleó en la jaula y vuelve de campeón tampoco es un cualquiera', () async {
+    final m = await _sinDebutar();
+    // Diez peleas pequeñas de hace años, y después los dos cinturones de boxeo.
+    for (int i = 0; i < 10; i++) {
+      m.currentFighter.history.add(_pelea(m, 'W', 'Regional', meses: 60 + i));
+    }
+    m.currentFighter.wins = 10;
+    _titulo(m, 'bx.consejo');
+    _titulo(m, 'bx.asociacion');
+    expect(m.cartelDeFueraPara(null).titulo, 'campeón unificado de boxeo');
+  });
+
+  test('todas las combinaciones: lo ganado en una cosa se nota en cualquier otra', () async {
+    final m = await _sinDebutar();
+    final League ufa = m.availableLeagues.firstWhere((l) => l.acronym == 'UFA');
+    final List<Deporte?> todo = [null, ...Deporte.values];
+    final List<String> fallos = [];
+    for (final de in todo) {
+      m.losDeportes.fichas.remove(m.idDe(m.currentFighter));
+      m.currentFighter.history.clear();
+      final String titulo;
+      if (de == null) {
+        m.currentFighter.history.add(FightRecord(opponentName: 'Otro', result: 'W', method: 'KO', round: 1, leagueName: ufa.name, porTitulo: true));
+        titulo = 'campeón de la ${ufa.siglas}';
+      } else {
+        final mundiales = orgsDe(de).where((o) => o.nivel == NivelDeOrg.mundial).toList();
+        if (mundiales.isEmpty) {
+          fallos.add('${de.name}: no tiene título mundial');
+          continue;
+        }
+        _titulo(m, mundiales.first.clave);
+        titulo = disciplina(de).nombre.toLowerCase();
+      }
+      for (final a in todo) {
+        if (a == de) continue;
+        final c = m.cartelDeFueraPara(a);
+        if (!c.sonado || !(c.titulo ?? '').contains(titulo)) fallos.add('${de?.name ?? 'jaula'} -> ${a?.name ?? 'jaula'}: ${c.puntos} ${c.titulo}');
+      }
+    }
+    expect(fallos, isEmpty, reason: fallos.join('\n'));
   });
 
   test('un cinturón de la grande también se nota al pasar al boxeo', () async {

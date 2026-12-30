@@ -1,0 +1,413 @@
+# Los más grandes de cada deporte y los salones de la fama (lib/historicos_screen.dart).
+
+ES: EE.UU.
+EN: USA
+PT: EUA
+
+ES: Campeón del semipesado y del pesado.
+EN: Champion at light heavyweight and heavyweight.
+PT: Campeão do meio-pesado e do pesado.
+
+ES: Campeón del wélter y del medio.
+EN: Champion at welterweight and middleweight.
+PT: Campeão do meio-médio e do médio.
+
+ES: Dieciséis victorias seguidas en la grande.
+EN: Sixteen straight wins in the big league.
+PT: Dezesseis vitórias seguidas na grande.
+
+ES: Rey de los pesados en Japón: casi diez años sin perder.
+EN: King of the heavyweights in Japan: almost ten years unbeaten.
+PT: Rei dos pesados no Japão: quase dez anos sem perder.
+
+ES: Se retiró con 29-0.
+EN: Retired 29-0.
+PT: Aposentou-se com 29-0.
+
+ES: Once defensas seguidas en el mosca.
+EN: Eleven straight defences at flyweight.
+PT: Onze defesas seguidas no mosca.
+
+ES: Campeón del ligero y del wélter.
+EN: Champion at lightweight and welterweight.
+PT: Campeão do leve e do meio-médio.
+
+ES: Campeón del pluma en dos etapas.
+EN: Two-time featherweight champion.
+PT: Campeão do pena em duas fases.
+
+ES: Rey del pluma durante años.
+EN: King of the featherweights for years.
+PT: Rei do pena durante anos.
+
+ES: Campeona en dos divisiones.
+EN: Champion in two divisions.
+PT: Campeã em duas divisões.
+
+ES: Tres veces campeón del mundo del peso pesado.
+EN: Three-time heavyweight champion of the world.
+PT: Três vezes campeão mundial dos pesados.
+
+ES: Campeón del wélter y cinco veces del medio.
+EN: Welterweight champion and five-time middleweight champion.
+PT: Campeão do meio-médio e cinco vezes do médio.
+
+ES: Veinticinco defensas del peso pesado.
+EN: Twenty-five heavyweight title defences.
+PT: Vinte e cinco defesas do peso pesado.
+
+ES: Campeón en ocho divisiones.
+EN: Champion in eight divisions.
+PT: Campeão em oito divisões.
+
+ES: Tres cinturones a la vez en tres pesos.
+EN: Three belts at once in three weights.
+PT: Três cinturões ao mesmo tempo em três pesos.
+
+ES: Campeón en cuatro divisiones.
+EN: Champion in four divisions.
+PT: Campeão em quatro divisões.
+
+ES: El pluma al que casi no se podía tocar.
+EN: The featherweight you could hardly touch.
+PT: O pena em quem quase não se conseguia tocar.
+
+ES: Se retiró con 50-0.
+EN: Retired 50-0.
+PT: Aposentou-se com 50-0.
+
+ES: Campeón en cinco divisiones.
+EN: Champion in five divisions.
+PT: Campeão em cinco divisões.
+
+ES: Se retiró con 49-0.
+EN: Retired 49-0.
+PT: Aposentou-se com 49-0.
+
+ES: Campeón en tres divisiones.
+EN: Champion in three divisions.
+PT: Campeão em três divisões.
+
+ES: El campeón del peso pesado más joven de la historia.
+EN: The youngest heavyweight champion in history.
+PT: O campeão dos pesados mais jovem da história.
+
+ES: Campeón de Inglaterra a puño limpio.
+EN: Bare-knuckle champion of England.
+PT: Campeão da Inglaterra sem luvas.
+
+ES: Campeón sin guantes y padre del boxeo con ellos.
+EN: Bare-knuckle champion and father of gloved boxing.
+PT: Campeão sem luvas e pai do boxe com elas.
+
+ES: El último gran campeón a puño limpio.
+EN: The last great bare-knuckle champion.
+PT: O último grande campeão sem luvas.
+
+ES: El primero que peleó con técnica.
+EN: The first to fight with technique.
+PT: O primeiro a lutar com técnica.
+
+ES: Su pelea contra un americano paralizó el país.
+EN: His fight against an American brought the country to a standstill.
+PT: A luta dele contra um americano parou o país.
+
+ES: Cuatro Grand Prix mundiales.
+EN: Four world Grand Prix titles.
+PT: Quatro Grand Prix mundiais.
+
+ES: Tres Grand Prix mundiales.
+EN: Three world Grand Prix titles.
+PT: Três Grand Prix mundiais.
+
+ES: Reinó muchos años entre los pesados.
+EN: Ruled the heavyweights for many years.
+PT: Reinou muitos anos entre os pesados.
+
+ES: El más fino de los pesos medios.
+EN: The slickest of the middleweights.
+PT: O mais fino dos pesos médios.
+
+ES: Dos veces campeón del torneo de 70 kilos.
+EN: Two-time winner of the 70-kilo tournament.
+PT: Duas vezes campeão do torneio de 70 quilos.
+
+ES: Ganó el Grand Prix mundial de 1996.
+EN: Won the 1996 world Grand Prix.
+PT: Venceu o Grand Prix mundial de 1996.
+
+ES: Campeón del gran estadio en cuatro pesos y del mundo de boxeo.
+EN: Grand stadium champion at four weights and world boxing champion.
+PT: Campeão do grande estádio em quatro pesos e mundial de boxe.
+
+ES: El rey de la rodilla.
+EN: The king of the knee.
+PT: O rei da joelhada.
+
+ES: Campeón del gran estadio en cuatro pesos.
+EN: Grand stadium champion at four weights.
+PT: Campeão do grande estádio em quatro pesos.
+
+ES: La leyenda de los años sesenta.
+EN: The legend of the sixties.
+PT: A lenda dos anos sessenta.
+
+ES: Campeón del gran estadio durante años.
+EN: Grand stadium champion for years.
+PT: Campeão do grande estádio durante anos.
+
+ES: Campeón del estadio y de la grande de Asia.
+EN: Champion of the stadium and of Asia's biggest promotion.
+PT: Campeão do estádio e da grande da Ásia.
+
+ES: De los más técnicos de los noventa.
+EN: One of the most technical of the nineties.
+PT: Um dos mais técnicos dos anos noventa.
+
+ES: El europeo que conquistó Tailandia.
+EN: The European who conquered Thailand.
+PT: O europeu que conquistou a Tailândia.
+
+ES: Oro olímpico de boxeo y figura del muay thai.
+EN: Olympic boxing gold and a muay thai star.
+PT: Ouro olímpico no boxe e figura do muay thai.
+
+ES: El primer rey de reyes del sanda.
+EN: The first king of kings of sanda.
+PT: O primeiro rei dos reis do sanda.
+
+ES: Varios Mundiales y rey del sanda.
+EN: Several World Championships and king of sanda.
+PT: Vários Mundiais e rei do sanda.
+
+ES: Campeona del mundo una y otra vez.
+EN: World champion time and again.
+PT: Campeã mundial vezes sem conta.
+
+ES: Campeón del mundo en varios pesos.
+EN: World champion at several weights.
+PT: Campeão mundial em vários pesos.
+
+ES: El que cambió el juego de los ligeros.
+EN: The man who changed the lightweight game.
+PT: O que mudou o jogo dos leves.
+
+ES: Leyenda del peso pluma.
+EN: A featherweight legend.
+PT: Lenda do peso pena.
+
+ES: Campeón del peso y del absoluto.
+EN: Champion of his weight and of the open class.
+PT: Campeão do peso e do absoluto.
+
+ES: El más dominante del grappling actual.
+EN: The most dominant grappler of today.
+PT: O mais dominante do grappling atual.
+
+ES: Campeón de peso y de superpelea durante años.
+EN: Weight and superfight champion for years.
+PT: Campeão do peso e de superluta durante anos.
+
+ES: Cuatro oros en el gran torneo.
+EN: Four golds at the biggest tournament.
+PT: Quatro ouros no grande torneio.
+
+ES: Ganó su peso y el absoluto, todo por sumisión.
+EN: Won his weight and the open class, all by submission.
+PT: Venceu o peso e o absoluto, tudo por finalização.
+
+ES: Tres oros seguidos en el gran torneo.
+EN: Three straight golds at the biggest tournament.
+PT: Três ouros seguidos no grande torneio.
+
+ES: Campeón de su peso y de superpelea.
+EN: Champion of his weight and of the superfight.
+PT: Campeão do peso e de superluta.
+
+ES: El que enseñó a atacar las piernas.
+EN: The man who taught everyone to attack the legs.
+PT: O que ensinou a atacar as pernas.
+
+ES: La llave que lleva su nombre la sigue haciendo todo el mundo.
+EN: Everyone still uses the lock that carries his name.
+PT: A chave com o nome dele ainda é usada por todos.
+
+ES: Varios Mundiales y pesado invicto en la jaula.
+EN: Several World Championships and an unbeaten heavyweight in the cage.
+PT: Vários Mundiais e pesado invicto na jaula.
+
+ES: Varios Mundiales y plata olímpica.
+EN: Several World Championships and Olympic silver.
+PT: Vários Mundiais e prata olímpica.
+
+ES: Oro olímpico en kata.
+EN: Olympic gold in kata.
+PT: Ouro olímpico no kata.
+
+ES: Plata olímpica en kata.
+EN: Olympic silver in kata.
+PT: Prata olímpica no kata.
+
+ES: Se retiró como campeón sin haber perdido.
+EN: Retired as an unbeaten champion.
+PT: Aposentou-se como campeão sem ter perdido.
+
+ES: El pionero que todos imitaron.
+EN: The pioneer everyone copied.
+PT: O pioneiro que todos imitaram.
+
+ES: Uno de los padres del full contact.
+EN: One of the fathers of full contact.
+PT: Um dos pais do full contact.
+
+ES: Campeón en muchas organizaciones.
+EN: Champion in many organisations.
+PT: Campeão em muitas organizações.
+
+ES: El pionero en Europa.
+EN: The pioneer in Europe.
+PT: O pioneiro na Europa.
+
+ES: Campeón del peso abierto en Birmania.
+EN: Openweight champion in Myanmar.
+PT: Campeão do peso aberto na Birmânia.
+
+ES: Figura de los pesos grandes.
+EN: A star of the big weights.
+PT: Figura dos pesos grandes.
+
+ES: Ídolo en su país.
+EN: An idol in his country.
+PT: Ídolo no seu país.
+
+ES: Invicto en la universidad: 159-0.
+EN: Unbeaten in college: 159-0.
+PT: Invicto na universidade: 159-0.
+
+ES: Una sola derrota en la universidad.
+EN: A single defeat in college.
+PT: Uma única derrota na universidade.
+
+ES: El primero con cuatro títulos.
+EN: The first with four titles.
+PT: O primeiro com quatro títulos.
+
+ES: Cuatro títulos en cuatro pesos distintos.
+EN: Four titles at four different weights.
+PT: Quatro títulos em quatro pesos diferentes.
+
+ES: Cuatro títulos nacionales.
+EN: Four national titles.
+PT: Quatro títulos nacionais.
+
+ES: Dos títulos nacionales.
+EN: Two national titles.
+PT: Dois títulos nacionais.
+
+ES: Tres títulos nacionales.
+EN: Three national titles.
+PT: Três títulos nacionais.
+
+ES: Buscaba la sumisión desde cualquier sitio.
+EN: Hunted the submission from anywhere.
+PT: Buscava a finalização de qualquer lugar.
+
+ES: Pionero de las llaves de pierna.
+EN: A pioneer of leg locks.
+PT: Pioneiro das chaves de perna.
+
+ES: El de los finales por las piernas.
+EN: The man of the leg-lock finishes.
+PT: O dos finais pelas pernas.
+
+ES: Salón de la Fama de la UFA
+EN: UFA Hall of Fame
+PT: Hall da Fama da UFA
+
+ES: Salón de la Fama Internacional del Boxeo
+EN: International Boxing Hall of Fame
+PT: Hall da Fama Internacional do Boxe
+
+ES: Salón de la Fama GLORYA
+EN: GLORYA Hall of Fame
+PT: Hall da Fama GLORYA
+
+ES: Salón de la Fama IBJJK
+EN: IBJJK Hall of Fame
+PT: Hall da Fama IBJJK
+
+ES: Salón de la Fama ADKC
+EN: ADKC Hall of Fame
+PT: Hall da Fama ADKC
+
+ES: Salón de la Fama UWV
+EN: UWV Hall of Fame
+PT: Hall da Fama UWV
+
+ES: Salón de la Fama IJK
+EN: IJK Hall of Fame
+PT: Hall da Fama IJK
+
+ES: Salón de la Fama FIAZ
+EN: FIAZ Hall of Fame
+PT: Hall da Fama FIAZ
+
+ES: Salón de la Fama WTK
+EN: WTK Hall of Fame
+PT: Hall da Fama WTK
+
+ES: Salón de la Fama Nacional de la Lucha
+EN: National Wrestling Hall of Fame
+PT: Hall da Fama Nacional da Luta
+
+ES: Los más grandes
+EN: The all-time greats
+PT: Os maiores
+
+ES: La historia de verdad de cada deporte
+EN: The real history of each sport
+PT: A história de verdade de cada esporte
+
+ES: Los mejores de siempre
+EN: The best ever
+PT: Os melhores de sempre
+
+ES: Con lo que llevas: {0} de 100
+EN: With what you have: {0} out of 100
+PT: Com o que você tem: {0} de 100
+
+ES: Tu carrera aquí vale {0} de 100. Para entrar en la conversación hacen falta {1}.
+EN: Your career here is worth {0} out of 100. You need {1} to be in the conversation.
+PT: A sua carreira aqui vale {0} de 100. Para entrar na conversa são precisos {1}.
+
+ES: 1 oro olímpico
+EN: 1 Olympic gold
+PT: 1 ouro olímpico
+
+ES: {0} oros olímpicos
+EN: {0} Olympic golds
+PT: {0} ouros olímpicos
+
+ES: 1 título mundial
+EN: 1 world title
+PT: 1 título mundial
+
+ES: {0} títulos mundiales
+EN: {0} world titles
+PT: {0} títulos mundiais
+
+ES: Este deporte no tiene un salón de la fama oficial: aquí solo van sus leyendas.
+EN: This sport has no official hall of fame: here are just its legends.
+PT: Este esporte não tem um hall da fama oficial: aqui só entram as suas lendas.
+
+ES: Salón de la fama
+EN: Hall of fame
+PT: Hall da fama
+
+ES: El ranking de siempre y el salón de la fama
+EN: The all-time ranking and the hall of fame
+PT: O ranking de sempre e o hall da fama
+
+ES: En «Los más grandes», desde Deportes o desde La historia, están el ranking de siempre y el salón de la fama de verdad de cada deporte, y el puesto en el que te deja tu carrera.
+EN: In “The all-time greats”, from Sports or from History, you will find each sport's all-time ranking and real hall of fame, and where your career puts you.
+PT: Em «Os maiores», a partir de Esportes ou de A história, estão o ranking de sempre e o hall da fama de verdade de cada esporte, e o lugar em que a sua carreira deixa você.

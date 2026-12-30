@@ -38,6 +38,7 @@ import 'compresion_web.dart' if (dart.library.io) 'compresion_io.dart';
 import 'fighter_database.dart';
 import 'league.dart';
 import 'atletas_banco.dart';
+import 'historicos.dart';
 import 'name_overrides.dart';
 
 const String kFormatoPaquete = 'mma-manager-pack';
@@ -261,6 +262,9 @@ class BaseDeNombres {
   static Set<String> get atletas => _atletas ??= {
         for (final l in [...kAtletasDeSalida.values, ...kLeyendasDeDeportes.values])
           for (final x in l) x.split('|').first,
+        // Y los de «Los más grandes» y sus salones (lib/historicos.dart).
+        for (final l in kMejoresDeSiempre.values) for (final y in l) y.nombre,
+        for (final s in kSalonesDeVerdad.values) ...s.miembros,
       };
 }
 
