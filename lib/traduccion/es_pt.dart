@@ -2162,8 +2162,6 @@ const Map<String, String> kEsPt = {
   'Campañas': 'Campanhas',
   'Campeon Mundial Activo': 'Campeão Mundial em Atividade',
   'Campeon europeo de kickboxing activo. Su nivel de golpeo esta muy por encima del tuyo.': 'Campeão europeu de kickboxing em atividade. O nível de trocação dele está muito acima do seu.',
-  'Campeona del mundo una y otra vez.': 'Campeã mundial vezes sem conta.',
-  'Campeona en dos divisiones.': 'Campeã em duas divisões.',
   'Campeonato NCAV': 'Campeonato NCAV',
   'Campeonato Nacional de Grappling': 'Campeonato Nacional de Grappling',
   'Campeonato de {0}': 'Campeonato de {0}',

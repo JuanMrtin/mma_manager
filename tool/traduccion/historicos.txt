@@ -40,10 +40,6 @@ ES: Rey del pluma durante años.
 EN: King of the featherweights for years.
 PT: Rei do pena durante anos.
 
-ES: Campeona en dos divisiones.
-EN: Champion in two divisions.
-PT: Campeã em duas divisões.
-
 ES: Tres veces campeón del mundo del peso pesado.
 EN: Three-time heavyweight champion of the world.
 PT: Três vezes campeão mundial dos pesados.
@@ -179,10 +175,6 @@ PT: O primeiro rei dos reis do sanda.
 ES: Varios Mundiales y rey del sanda.
 EN: Several World Championships and king of sanda.
 PT: Vários Mundiais e rei do sanda.
-
-ES: Campeona del mundo una y otra vez.
-EN: World champion time and again.
-PT: Campeã mundial vezes sem conta.
 
 ES: Campeón del mundo en varios pesos.
 EN: World champion at several weights.

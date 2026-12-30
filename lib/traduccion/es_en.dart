@@ -2162,8 +2162,6 @@ const Map<String, String> kEsEn = {
   'Campañas': 'Campaigns',
   'Campeon Mundial Activo': 'Active World Champion',
   'Campeon europeo de kickboxing activo. Su nivel de golpeo esta muy por encima del tuyo.': 'Active European kickboxing champion. His striking level is far above yours.',
-  'Campeona del mundo una y otra vez.': 'World champion time and again.',
-  'Campeona en dos divisiones.': 'Champion in two divisions.',
   'Campeonato NCAV': 'NCAV Championship',
   'Campeonato Nacional de Grappling': 'National Grappling Championship',
   'Campeonato de {0}': '{0} Championship',

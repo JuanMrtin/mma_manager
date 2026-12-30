@@ -27,19 +27,19 @@ def L(nombre, pais, oros=0, mundiales=0, nota=''):
     return (nombre, pais, oros, mundiales, nota)
 
 
+# Solo hombres: en el juego no salen mujeres (lo pidió el dueño).
 # None es la jaula. El orden es el de la lista: el primero, el mejor.
 MEJORES = {
     None: [
         L('Jon Jones', 'EE.UU.', nota='Campeón del semipesado y del pesado.'),
+        L('Demetrious Johnson', 'EE.UU.', nota='Once defensas seguidas en el mosca.'),
         L('Georges St-Pierre', 'Canadá', nota='Campeón del wélter y del medio.'),
         L('Anderson Silva', 'Brasil', nota='Dieciséis victorias seguidas en la grande.'),
         L('Fedor Emelianenko', 'Rusia', nota='Rey de los pesados en Japón: casi diez años sin perder.'),
         L('Khabib Nurmagomedov', 'Rusia', nota='Se retiró con 29-0.'),
-        L('Demetrious Johnson', 'EE.UU.', nota='Once defensas seguidas en el mosca.'),
         L('Islam Makhachev', 'Rusia', nota='Campeón del ligero y del wélter.'),
         L('Alexander Volkanovski', 'Australia', nota='Campeón del pluma en dos etapas.'),
         L('Jose Aldo', 'Brasil', nota='Rey del pluma durante años.'),
-        L('Amanda Nunes', 'Brasil', nota='Campeona en dos divisiones.'),
     ],
     'boxeo': [
         L('Muhammad Ali', 'EE.UU.', nota='Tres veces campeón del mundo del peso pesado.'),
@@ -93,7 +93,6 @@ MEJORES = {
         L('Marcus Almeida', 'Brasil', mundiales=13),
         L('Marcelo Garcia', 'Brasil', mundiales=5),
         L('Lucas Lepri', 'Brasil', mundiales=7),
-        L('Beatriz Mesquita', 'Brasil', nota='Campeona del mundo una y otra vez.'),
         L('Leandro Lo', 'Brasil', nota='Campeón del mundo en varios pesos.'),
         L('Rafael Mendes', 'Brasil', nota='El que cambió el juego de los ligeros.'),
         L('Rubens Charles', 'Brasil', nota='Leyenda del peso pluma.'),
@@ -111,8 +110,6 @@ MEJORES = {
     'libre': [
         L('Buvaisar Saitiev', 'Rusia', 3, 6),
         L('Alexander Medved', 'Bielorrusia', 3, 7),
-        L('Kaori Icho', 'Japón', 4, 10),
-        L('Saori Yoshida', 'Japón', 3, 13),
         L('Sergei Beloglazov', 'Rusia', 2, 6),
         L('Arsen Fadzayev', 'Rusia', 2, 6),
         L('John Smith', 'EE.UU.', 2, 4),
@@ -132,20 +129,16 @@ MEJORES = {
         L('Teddy Riner', 'Francia', 3, 11),
         L('Yasuhiro Yamashita', 'Japón', 1, 4),
         L('Tadahiro Nomura', 'Japón', 3, 1),
-        L('Ryoko Tani', 'Japón', 2, 7),
         L('Anton Geesink', 'Países Bajos', 1, 2),
         L('Shohei Ono', 'Japón', 2, 3),
         L('David Douillet', 'Francia', 2, 4),
         L('Kosei Inoue', 'Japón', 1, 3),
         L('Jeon Ki-young', 'Corea del Sur', 1, 3),
-        L('Ingrid Berghmans', 'Bélgica', 0, 6),
         L('Masahiko Kimura', 'Japón', nota='La llave que lleva su nombre la sigue haciendo todo el mundo.'),
     ],
     'sambo': [
         L('Murat Hasanov', 'Rusia', mundiales=11),
-        L('Svetlana Galyant', 'Rusia', mundiales=7),
         L('Rais Rahmatulin', 'Rusia', mundiales=7),
-        L('Marina Mokhnatkina', 'Rusia', mundiales=7),
         L('Sergey Lopovok', 'Rusia', mundiales=6),
         L('Jeykhun Mammadov', 'Azerbaiyán', mundiales=6),
         L('Viktor Savinov', 'Ucrania', mundiales=6),
@@ -158,21 +151,15 @@ MEJORES = {
     ],
     'karate': [
         L('Rafael Aghayev', 'Azerbaiyán', nota='Varios Mundiales y plata olímpica.'),
-        L('Sandra Sanchez', 'España', 1, nota='Oro olímpico en kata.'),
         L('Ryo Kiyuna', 'Japón', 1, nota='Oro olímpico en kata.'),
         L('Luigi Busa', 'Italia', 1),
         L('Steven Da Costa', 'Francia', 1),
-        L('Feryal Abdelaziz', 'Egipto', 1),
         L('Antonio Diaz', 'Venezuela', mundiales=2),
         L('Damian Quintero', 'España', nota='Plata olímpica en kata.'),
     ],
     'taekwondo': [
         L('Hadi Saei', 'Irán', 2),
-        L('Chen Zhong', 'China', 2),
         L('Jung Kook-hyun', 'Corea del Sur', mundiales=4),
-        L('Hwang Kyung-seon', 'Corea del Sur', 2),
-        L('Jade Jones', 'Reino Unido', 2),
-        L('Wu Jingyu', 'China', 2),
         L('Cha Dong-min', 'Corea del Sur', 1),
         L('Joel Gonzalez', 'España', 1),
         L('Servet Tazegul', 'Turquía', 1),
@@ -222,8 +209,8 @@ MEJORES = {
 SALONES = {
     None: ('Salón de la Fama de la UFA', [
         'Royce Gracie', 'Ken Shamrock', 'Dan Severn', 'Randy Couture', 'Chuck Liddell', 'Matt Hughes', 'B.J. Penn',
-        'Ronda Rousey', 'Michael Bisping', 'Georges St-Pierre', 'Daniel Cormier', 'Khabib Nurmagomedov', 'Jose Aldo',
-        'Anderson Silva', 'Joanna Jedrzejczyk', 'Amanda Nunes', 'Demetrious Johnson', 'Dominick Cruz',
+        'Michael Bisping', 'Georges St-Pierre', 'Daniel Cormier', 'Khabib Nurmagomedov', 'Jose Aldo',
+        'Anderson Silva', 'Demetrious Johnson', 'Dominick Cruz',
     ]),
     'boxeo': ('Salón de la Fama Internacional del Boxeo', [
         'Muhammad Ali', 'Sugar Ray Robinson', 'Joe Louis', 'Rocky Marciano', 'Willie Pep', 'Henry Armstrong',
@@ -233,26 +220,25 @@ SALONES = {
     'kickboxing': ('Salón de la Fama GLORYA', ['Semmy Schilt', 'Joe Valtellini', 'Alex Pereira']),
     'jiujitsu': ('Salón de la Fama IBJJK', [
         'Roger Gracie', 'Marcelo Garcia', 'Marcus Almeida', 'Andre Galvao', 'Rafael Mendes', 'Lucas Lepri',
-        'Beatriz Mesquita', 'Gabi Garcia', 'Kyra Gracie', 'Leandro Lo', 'Alexandre Ribeiro', 'Saulo Ribeiro',
+        'Leandro Lo', 'Alexandre Ribeiro', 'Saulo Ribeiro',
     ]),
     'sinGi': ('Salón de la Fama ADKC', [
         'Roger Gracie', 'Andre Galvao', 'Marcelo Garcia', 'Royler Gracie', 'Renzo Gracie', 'Ricardo Arona',
         'Mario Sperry', 'Dean Lister', 'Rafael Mendes', 'Saulo Ribeiro', 'Alexandre Ribeiro', 'Jean Jacques Machado',
         'Ronaldo Souza', 'Fabricio Werdum',
     ]),
-    'libre': ('Salón de la Fama UWV', ['Saori Yoshida', 'Kaori Icho', 'Mavlet Batirov', 'Tonya Verbeek']),
+    'libre': ('Salón de la Fama UWV', ['Mavlet Batirov']),
     'greco': ('Salón de la Fama UWV', ['Aleksandr Karelin', 'Pertti Ukkola', 'Gheorghe Berceanu', 'Levon Julfalakyan']),
     'judo': ('Salón de la Fama IJK', [
-        'Anton Geesink', 'Yasuhiro Yamashita', 'Ryoko Tani', 'Kosei Inoue', 'Ingrid Berghmans', 'David Douillet',
-        'Jeon Ki-young', 'Willem Ruska', 'Neil Adams', 'Robert Van de Walle', 'Driulis Gonzalez', 'Hitoshi Saito',
-        'Ayumi Tanimoto',
+        'Anton Geesink', 'Yasuhiro Yamashita', 'Kosei Inoue', 'David Douillet',
+        'Jeon Ki-young', 'Willem Ruska', 'Neil Adams', 'Robert Van de Walle', 'Hitoshi Saito',
     ]),
     'sambo': ('Salón de la Fama FIAZ', [
-        'Murat Hasanov', 'Svetlana Galyant', 'Rais Rahmatulin', 'Marina Mokhnatkina', 'Sergey Lopovok',
+        'Murat Hasanov', 'Rais Rahmatulin', 'Sergey Lopovok',
         'Jeykhun Mammadov', 'Viktor Savinov', 'Huseyin Khaibulaev', 'Ilya Khlybov', 'Vladimir Shkalov',
     ]),
     'combatSambo': ('Salón de la Fama FIAZ', ['Fedor Emelianenko']),
-    'taekwondo': ('Salón de la Fama WTK', ['Jung Kook-hyun', 'Chen Zhong']),
+    'taekwondo': ('Salón de la Fama WTK', ['Jung Kook-hyun']),
     'universitaria': ('Salón de la Fama Nacional de la Lucha', ['Dan Gable', 'John Smith', 'Cael Sanderson']),
 }
 
