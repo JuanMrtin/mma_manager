@@ -314,9 +314,15 @@ void main() {
       bool sale = false;
       for (int n = 1; n < 30 && !sale; n++) {
         preparar(m, TipoDeHistoria.victoriaFacil, n);
+        m
+          ..consecuencias.pausa = null
+          ..revanchaPorElTitulo = null
+          ..vaPorElDobleCinturon = false;
         sale = m.empezarHistoria(TipoDeHistoria.victoriaFacil);
       }
-      expect(sale, isTrue);
+      expect(sale, isTrue,
+          reason: 'firmar hoy: ${m.puedesFirmarPeleaHoy}; liga ${m.currentLeague?.acronym}; baja ${m.injuredWeeks}; torneo ${m.enGrandPrix}; '
+              'kots ${m.isInKots}; otro ${m.viveDeOtroDeporte}; nacional ${m.nacional != null}; reality ${m.reality != null}; racha ${m.currentFighter.winStreak}');
       final ev = m.pendingEvent!;
       final String boton = facil ? ev.optionA : ev.optionB;
       final String frase = m.resolveEvent(optionA: facil);

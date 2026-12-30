@@ -161,11 +161,14 @@ extension EscenasDelOficio on Manager {
               if (delMundo(x.name) case final Fighter y) y,
         ]);
       case TipoDeHistoria.victoriaFacil:
-        if (currentLeague == null || scheduledFight != null || rivalPedido != null || fightsLeftOnContract <= 0 || f.winStreak < 1) return null;
+        // Se elige entre dos peleas que se firman en el acto: las dos tienen
+        // que poder firmarse hoy.
+        if (!puedesFirmarPeleaHoy || rivalPedido != null || f.winStreak < 1) return null;
         final List<Fighter> liga = [
           for (final x in getLeagueRanking(currentLeague!))
-            if (x.name != f.name && x.weightClass == f.weightClass && !companeros.contains(x.name))
-              if (delMundo(x.name) case final Fighter y) y,
+            if (x.name != f.name && !companeros.contains(x.name))
+              if (delMundo(x.name) case final Fighter y)
+                if (sePuedeFirmarContra(y)) y,
         ];
         final double yo = f.mediaGeneral.toDouble();
         final flojos = [for (final x in liga) if (x.rank != 0 && x.mediaGeneral < yo - 1 && x.wins + x.losses > 4) x]

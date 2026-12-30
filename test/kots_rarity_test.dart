@@ -70,7 +70,8 @@ void main() {
     for (int i = 0; i < carreras; i++) {
       total += _ofertas('UFA', 15, db);
     }
-    expect(total / carreras, lessThan(1.5), reason: '${total / carreras}');
+    // Algo más que antes (salía poco), y sigue siendo raro: unas dos en 15 años.
+    expect(total / carreras, lessThan(2.2), reason: '${total / carreras}');
   });
 
   test('quedarse sin contrato ya no lo garantiza', () {

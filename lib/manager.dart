@@ -15502,15 +15502,21 @@ Manager({
   /// Has dicho que sí a una pelea contra [el]: queda firmada en el acto. Si
   /// ahora no puede ser (ya tienes una, o él no está para pelear), será tu
   /// próxima oferta. Devuelve la frase que lo cuenta.
+  /// Puedes firmar una pelea hoy: sin baja, torneo ni cinturón por medio. Una
+  /// suspensión médica no lo impide: la fecha se pone para después.
+  bool get puedesFirmarPeleaHoy =>
+      currentLeague != null && scheduledFight == null && injuredWeeks <= 0 && parado == null && reality == null &&
+      nacional == null && !enGrandPrix && !isInKots && !viveDeOtroDeporte && fightsLeftOnContract > 0 &&
+      !const {'DWC', 'IMAF'}.contains(currentLeague?.acronym) && revanchaPorElTitulo == null && !vaPorElDobleCinturon;
+
+  /// Y [x] está para pelear contigo.
+  bool sePuedeFirmarContra(Fighter x) =>
+      puedesFirmarPeleaHoy && ligaDe(x)?.acronym == currentLeague!.acronym && x.weightClass == currentFighter.weightClass &&
+      puedePelear(x, year, month) && !rivalesFirmados.contains(x.name);
+
   String pactarPelea(String el) {
     final Fighter? x = delMundo(el);
-    final League? l = currentLeague;
-    // Lo que impide firmar hoy (una baja, un torneo, un cinturón por medio).
-    final bool libre = scheduledFight == null && injuredWeeks <= 0 && parado == null && !suspendido && reality == null &&
-        nacional == null && !enGrandPrix && !isInKots && !viveDeOtroDeporte && fightsLeftOnContract > 0 &&
-        !const {'DWC', 'IMAF'}.contains(l?.acronym) && revanchaPorElTitulo == null && !vaPorElDobleCinturon;
-    if (libre && x != null && l != null && ligaDe(x)?.acronym == l.acronym && x.weightClass == currentFighter.weightClass &&
-        puedePelear(x, year, month) && !rivalesFirmados.contains(el)) {
+    if (x != null && sePuedeFirmarContra(x)) {
       consecuencias.prometida = null;
       rivalPedido = null;
       firmarPelea(x, avances: 18);
