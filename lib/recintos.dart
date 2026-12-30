@@ -168,8 +168,8 @@ void pintarPolideportivo(Canvas canvas, Size s, double suelo, double margen, Rec
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2.4);
   // La pancarta de la velada.
-  // Alta, por encima del larguero de la jaula.
-  final Rect pancarta = Rect.fromCenter(center: Offset(w * 0.58, h * 0.14), width: w * 0.46, height: h * 0.085);
+  // Alta, por encima del larguero de la jaula y de las cuerdas del ring.
+  final Rect pancarta = Rect.fromCenter(center: Offset(w * 0.58, h * 0.088), width: w * 0.46, height: h * 0.075);
   canvas.drawRect(pancarta, Paint()..color = const Color(0xFFDDD9CF));
   canvas.drawRect(Rect.fromLTWH(pancarta.left, pancarta.bottom - h * 0.014, pancarta.width, h * 0.014),
       Paint()..color = const Color(0xFFB2242F));
