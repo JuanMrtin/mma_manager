@@ -16,7 +16,7 @@ void main() {
     final p = e.perfilPublico(Cuenta.hoy);
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     // Sin enlaces en ningún móvil: se invita solo con el código.
-    expect(textoDeInvitacion(e.codigo), contains(e.codigo));
+    expect(textoDeInvitacion(e.codigo), contains(codigoFormateado(e.codigo)));
     expect(textoDeInvitacion(e.codigo), isNot(contains('http')));
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     for (final t in [textoDeInvitacion(e.codigo), qrDelPerfil(p), textoDelPerfil(p)]) {
