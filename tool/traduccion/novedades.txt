@@ -2564,9 +2564,9 @@ ES: Tus técnicos
 EN: Your coaches
 PT: Seus técnicos
 
-ES: Contratas a quien quieras: cada uno mejora lo suyo.
-EN: You hire whoever you want: each one improves their own area.
-PT: Você contrata quem quiser: cada um melhora a sua área.
+ES: Cada uno mejora lo suyo. Cuanta más reputación tengas, mejores vienen.
+EN: Each one improves their own area. The more reputation you have, the better ones come.
+PT: Cada um melhora a sua área. Quanto mais reputação você tiver, melhores chegam.
 
 ES: Tu equipamiento
 EN: Your equipment

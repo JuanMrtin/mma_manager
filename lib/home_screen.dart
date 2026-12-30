@@ -3574,7 +3574,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
         const VentajaDeAcademia(
           icono: Icons.sports_kabaddi,
           titulo: 'Tus técnicos',
-          detalle: 'Contratas a quien quieras: cada uno mejora lo suyo.',
+          detalle: 'Cada uno mejora lo suyo. Cuanta más reputación tengas, mejores vienen.',
         ),
         const VentajaDeAcademia(
           icono: Icons.fitness_center,
