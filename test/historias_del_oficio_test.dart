@@ -20,6 +20,7 @@ import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/separacion.dart';
 import 'package:mma_manager/traduccion/traducir.dart';
 import 'package:mma_manager/tu_gente.dart';
+import 'package:mma_manager/vivir_del_deporte.dart';
 import 'apoyo/decisiones.dart';
 
 final List<TipoDeHistoria> _nuevas = [for (final t in TipoDeHistoria.values) if (t.nueva && !t.deLaCarrera) t];
