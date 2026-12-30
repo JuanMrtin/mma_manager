@@ -2205,6 +2205,7 @@ class SaveGame {
     if ((m.currentLeagueOffer?.isFirstPro ?? false) && ahora.wins + ahora.losses + ahora.draws > 0) m.currentLeagueOffer = null;
     if ((m.currentLeague != null && m.isProfessional) || ahora.wins + ahora.losses + ahora.draws > 0) m.firstLeagueOfferSent = true;
     m.sinLaJaula();
+    m.sinElMundialAmateur();
     return m;
   }
 

@@ -8921,10 +8921,26 @@ Manager({
     scheduledFight = null;
     _olvidarSucesos();
     socialNewsFeed.clear();
+    sinElMundialAmateur();
     _maybeUnlock('coach_mode', true);
     _familiaDelEntrenador(e);
     _addSocialNews('${e.nombre} abre su etapa de entrenador. Busca su primer pupilo.');
     _hito(TipoHito.entrenador, 'Empiezas como entrenador', detalle: '${nombreDeEspecialidadDe(e)} es lo que mejor enseñas.');
+  }
+
+  /// Quien empieza de entrenador, de promotor o de mánager no ha peleado
+  /// nunca: fuera la selección para el Mundial Amateur que trae toda carrera
+  /// nueva, de las noticias, de la prensa y de las redes. También al cargar,
+  /// por las partidas de antes.
+  void sinElMundialAmateur() {
+    final Fighter f = currentFighter;
+    if (!isRetired || f.wins + f.losses + f.draws + amateurFightsCompleted > 0) return;
+    // Quien peleó y colgó los guantes no empieza de cero.
+    if (retirementYear != 0 && retirementReason != 'Entrenador') return;
+    bool sobra(String s) => s.contains('IMAF') && s.contains(f.name);
+    socialNewsFeed.removeWhere(sobra);
+    socialFeed.removeWhere((p) => sobra(p.content));
+    noticias.removeWhere((n) => sobra('${n.toJson()}'));
   }
 
   /// Cuándo fue el último viaje de ojeo (año × 12 + mes) y lo que se vio.
@@ -10507,6 +10523,7 @@ Manager({
   void empezarComoPromotor({List<String>? pesos, int plantillaInicial = 0}) {
     if (motivoParaNoPromotor != null) return;
     _sinOfertasDePeleador();
+    sinElMundialAmateur();
     final SegundaVida v = _vida;
     final (String nombre, String siglas) = nombreDePromotora(tuNombreDeSiempre);
     _bolsillo('Promotora', -kParaMontarPromotora);
@@ -14046,6 +14063,7 @@ Manager({
     final SegundaVida v = _vida;
     if (v.agencia?.activa ?? false) return;
     _sinOfertasDePeleador();
+    sinElMundialAmateur();
     final Agencia a = Agencia(fama: (v.fama ~/ 2).clamp(5, 40));
     v.agencia = a;
     v.apunta('Abres tu agencia: representas a peleadores y les buscas peleas a cambio de una comisión.');

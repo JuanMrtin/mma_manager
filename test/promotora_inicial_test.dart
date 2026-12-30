@@ -39,6 +39,22 @@ Manager _negocio({int dinero = 250000, int fama = 10}) {
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  test('quien empieza de promotor o de mánager no ha sido seleccionado para el Mundial Amateur', () {
+    for (final (nombre, empezar) in [
+      ('promotor', (Manager m) => m.empezarComoPromotor()),
+      ('mánager', (Manager m) => m.empezarComoManager()),
+    ]) {
+      final m = _negocio();
+      bool mundial(String s) => s.contains('IMAF') && s.contains('Javier Mendoza');
+      expect(m.socialNewsFeed.any(mundial), isTrue, reason: 'toda carrera nueva la trae');
+      empezar(m);
+      expect(m.socialNewsFeed.any(mundial), isFalse, reason: nombre);
+      expect(m.socialFeed.any((p) => mundial(p.content)), isFalse, reason: nombre);
+      expect(m.noticias.any((n) => mundial('${n.toJson()}')), isFalse, reason: nombre);
+      expect(m.currentLeagueOffer, isNull, reason: nombre);
+    }
+  });
+
   group('la promotora', () {
     test('nace con las categorías elegidas y cuatro en cada una', () {
       final m = _negocio();
