@@ -6403,6 +6403,7 @@ const Map<String, String> kEsPt = {
   'En todas las fotos hay un sitio con tu nombre escrito a mano.': 'Em todas as fotos há um lugar com seu nome escrito à mão.',
   'En total': 'No total',
   'En tu academia también se entrena esto. Ya puedes apuntarte donde quieras.': 'Na sua academia também se treina isto. Já pode se inscrever onde quiser.',
+  'En tu equipo': 'Na sua equipe',
   'En tu gimnasio hace semanas que no te guardan el turno.': 'Na sua academia faz semanas que não guardam seu horário.',
   'En tu mejor momento': 'No seu melhor momento',
   'En tu misma academia': 'Na sua mesma academia',

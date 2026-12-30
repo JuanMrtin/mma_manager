@@ -6403,6 +6403,7 @@ const Map<String, String> kEsEn = {
   'En todas las fotos hay un sitio con tu nombre escrito a mano.': 'In every photo there\'s a seat with your name written by hand.',
   'En total': 'In total',
   'En tu academia también se entrena esto. Ya puedes apuntarte donde quieras.': 'Your academy trains this too. You can enter wherever you like now.',
+  'En tu equipo': 'On your team',
   'En tu gimnasio hace semanas que no te guardan el turno.': 'At your gym they stopped saving your slot weeks ago.',
   'En tu mejor momento': 'In your prime',
   'En tu misma academia': 'At your own academy',

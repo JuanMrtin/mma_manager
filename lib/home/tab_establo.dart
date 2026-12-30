@@ -126,31 +126,29 @@ extension _TabEstablo on _HomeScreenState {
       icono: Icons.groups_3,
       extra: m.especialistas.isEmpty ? null : '${fmtDinero(m.sueldosDelCuerpoTecnico)}/${traducir('mes')}',
       children: [
+        const SizedBox(height: 4),
         for (final e in Especialista.values)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
-            child: Row(children: [
-              MarcaDeEleccion(activa: m.especialistas.contains(e), lado: 17),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Tx('${traducir(nombreDelEspecialista(e))} · ${fmtDinero(sueldoDelEspecialista(e))}/${traducir('mes')}',
-                      style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
-                  Tx(descripcionDelEspecialista(e), style: AppTheme.body(size: 11.5, color: AppColors.muted)),
-                ]),
-              ),
-              const SizedBox(width: 6),
-              SizedBox(
-                width: 96,
-                child: GhostButton(
-                  key: Key('especialista-${e.name}'),
-                  label: m.especialistas.contains(e) ? 'Despedir' : 'Contratar',
-                  height: 32,
-                  color: m.especialistas.contains(e) ? null : AppColors.gold,
-                  onPressed: () => _recarga(() => _avisar(m.cambiarEspecialista(e, !m.especialistas.contains(e)))),
-                ),
-              ),
-            ]),
+          FichaDeAcademia(
+            icono: switch (e) {
+              Especialista.golpeo => Icons.sports_mma,
+              Especialista.lucha => Icons.sports_kabaddi,
+              Especialista.bjj => Icons.sports_martial_arts,
+              Especialista.preparadorFisico => Icons.fitness_center,
+              Especialista.fisio => Icons.healing,
+              Especialista.nutricionista => Icons.restaurant,
+            },
+            tuyo: m.especialistas.contains(e),
+            titulo: nombreDelEspecialista(e),
+            detalle: descripcionDelEspecialista(e),
+            precio: '${fmtDinero(sueldoDelEspecialista(e))}/${traducir('mes')}',
+            notaDelPrecio: m.especialistas.contains(e) ? 'En tu equipo' : null,
+            boton: GhostButton(
+              key: Key('especialista-${e.name}'),
+              label: m.especialistas.contains(e) ? 'Despedir' : 'Contratar',
+              height: 40,
+              color: m.especialistas.contains(e) ? AppColors.danger : AppColors.gold,
+              onPressed: () => _recarga(() => _avisar(m.cambiarEspecialista(e, !m.especialistas.contains(e)))),
+            ),
           ),
       ],
     );
@@ -166,23 +164,34 @@ extension _TabEstablo on _HomeScreenState {
       children: [
         for (final n in NormasDelGimnasio.values)
           Padding(
-            padding: const EdgeInsets.only(bottom: 6),
+            padding: const EdgeInsets.only(bottom: 8),
             child: Pressable(
               key: Key('normas-${n.name}'),
               scale: 0.99,
               onTap: () => _recarga(() => m.ponerNormas(n)),
               child: Container(
-                padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
-                decoration: BoxDecoration(
-                  color: m.normasDelGimnasio == n ? AppTheme.skin.primary.withValues(alpha: 0.2) : AppColors.card,
-                  border: Border(
-                      left: BorderSide(
-                          color: m.normasDelGimnasio == n ? AppTheme.skin.ink : AppColors.border, width: 3)),
+                padding: const EdgeInsets.fromLTRB(11, 10, 11, 10),
+                decoration: ShapeDecoration(
+                  color: m.normasDelGimnasio == n
+                      ? Color.alphaBlend(AppTheme.skin.primary.withValues(alpha: 0.22), AppColors.surface)
+                      : AppColors.surface,
+                  shape: CorteBorder(
+                      cut: 9,
+                      side: BorderSide(
+                          color: m.normasDelGimnasio == n ? AppTheme.skin.ink : AppColors.border,
+                          width: m.normasDelGimnasio == n ? 1.6 : 1)),
                 ),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Tx(nombreDeLasNormas(n),
-                      style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
-                  Tx(descripcionDeLasNormas(n), style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+                child: Row(children: [
+                  MarcaDeEleccion(activa: m.normasDelGimnasio == n, lado: 20),
+                  const SizedBox(width: 11),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Tx(nombreDeLasNormas(n), style: AppTheme.display(size: 15, color: AppColors.text)),
+                      const SizedBox(height: 2),
+                      Tx(descripcionDeLasNormas(n),
+                          style: AppTheme.body(size: 12.5, color: AppColors.silver, height: 1.35)),
+                    ]),
+                  ),
                 ]),
               ),
             ),

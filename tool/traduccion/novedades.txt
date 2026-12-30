@@ -2635,3 +2635,7 @@ PT: {0} Team
 ES: {0} Fight Club
 EN: {0} Fight Club
 PT: {0} Fight Club
+
+ES: En tu equipo
+EN: On your team
+PT: Na sua equipe
