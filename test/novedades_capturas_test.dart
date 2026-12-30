@@ -6,7 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/app_lang.dart';
 import 'package:mma_manager/azar.dart';
+import 'package:mma_manager/carrera_deportes.dart';
+import 'package:mma_manager/deportes_de_la_partida.dart';
+import 'package:mma_manager/disciplinas.dart';
 import 'package:mma_manager/fighter.dart';
+import 'package:mma_manager/historicos_screen.dart';
 import 'package:mma_manager/home_screen.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/theme/app_theme.dart';
@@ -137,6 +141,28 @@ void main() {
     expect(avanzarHasta(m, () => m.pendingEvent?.title.startsWith('ENTRENADOR EN') ?? false, tope: 2400, rank: 3), isTrue);
     await _montar(t, m, 'casa');
     await _foto(t, '8_entrenador_en_la_casa');
+    await _fin(t);
+  });
+
+  testWidgets('los más grandes, con tu puesto', (t) async {
+    final m = _limpia();
+    m.abrirLosDeportes();
+    final f = m.fichaDe(Deporte.boxeo);
+    for (final org in ['bx.consejo', 'bx.asociacion']) {
+      f.titulos.add(TituloDeporte(org, 0, m.mesDeHoy - 30, defensas: 4));
+    }
+    t.view.physicalSize = const Size(1080, 2400);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    for (final (d, nombre) in [(Deporte.boxeo, '7_grandes_boxeo'), (null, '8_grandes_mma')]) {
+      await t.pumpWidget(MaterialApp(
+          debugShowCheckedModeBanner: false, theme: AppTheme.theme, builder: enmarcada, home: HistoricosScreen(key: ValueKey(nombre), manager: m, deporte: d)));
+      await _esperar(t);
+      await _foto(t, nombre);
+      await t.drag(find.byType(Scrollable).last, const Offset(0, -900));
+      await _esperar(t);
+      await _foto(t, '${nombre}_salon');
+    }
     await _fin(t);
   });
 
