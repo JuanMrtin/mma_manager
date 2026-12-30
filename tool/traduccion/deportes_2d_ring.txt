@@ -39,3 +39,15 @@ PT: Será a sua próxima luta.
 ES: Le dices a la promotora que adelante.
 EN: You tell the promotion to go ahead.
 PT: Você diz à organização para seguir em frente.
+
+ES: En las redes ya le han puesto comillas a la palabra campeón.
+EN: On social media they are already putting the word champion in quotes.
+PT: Nas redes já puseram aspas na palavra campeão.
+
+ES: La propuesta está en la app Deportes.
+EN: The offer is in the Sports app.
+PT: A proposta está no app Esportes.
+
+ES: «¿Seguro?», preguntan. Te ponen a {0}, el primero de la lista.
+EN: “Are you sure?”, they ask. They book you against {0}, top of the list.
+PT: “Tem certeza?”, perguntam. Colocam você contra {0}, o primeiro da lista.

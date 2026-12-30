@@ -668,15 +668,25 @@ extension HistoriasDelUniverso on Manager {
         }),
       );
 
+  /// Has elegido con quién: se firma en el acto y, si hoy no se puede, la
+  /// propuesta se queda en la app.
+  String _firmaOQueda(Solicitud s) {
+    if (trabaParaFirmar(s) == null) {
+      final String r = firmarPropuesta(s);
+      if (s.estado == EstadoDeSolicitud.firmada) return r;
+    }
+    return 'La propuesta está en la app Deportes.';
+  }
+
   RandomEvent _cinturonSinDueno(OrgDeporte o, Atleta campeon, Atleta flojo) => _una(
         Extraordinaria.cinturonSinDueno,
         'Un cinturón sin dueño',
         '${campeon.nombre} no puede defender y ${o.nombre} va a poner en juego un título interino. Te ofrecen a ${flojo.nombre}, a quien ganarías hasta en un mal día.\nEl campeón sigue siendo el campeón. Eso no lo dice nadie en voz alta.',
         ('Pelear por él', (m) {
-          m.queTeLlamen(o, contra: flojo.id);
+          final String queda = m._firmaOQueda(m.queTeLlamen(o, contra: flojo.id));
           m.gestoAnte(Mirada.deportiva, -4);
           m.asi(Rasgo.ambicion, 4);
-          return 'La propuesta está en la app Deportes. En las redes ya le han puesto comillas a la palabra campeón.';
+          return '$queda\nEn las redes ya le han puesto comillas a la palabra campeón.';
         }),
         ('Esperar al de verdad', (m) {
           m._con(Extraordinaria.cinturonSinDueno, campeon.id);
@@ -689,8 +699,8 @@ extension HistoriasDelUniverso on Manager {
           final int cat = disciplina(o.deporte).categoriaPara(m.currentFighter.weightClass);
           final l = [for (final a in m.mundoDeDeportes.ranking(o.clave, cat)) if (a.id != m.idDe(m.currentFighter) && a.id != campeon.id) a];
           m.gestoAnte(Mirada.deportiva, 3);
-          m.queTeLlamen(o, contra: l.first.id);
-          return '«¿Seguro?», preguntan. Te ponen a ${l.first.nombre}, el primero de la lista.\nEstá en la app Deportes.';
+          final String queda = m._firmaOQueda(m.queTeLlamen(o, contra: l.first.id));
+          return '«¿Seguro?», preguntan. Te ponen a ${l.first.nombre}, el primero de la lista.\n$queda';
         }),
         eco: const [0, 9, 0],
       );
