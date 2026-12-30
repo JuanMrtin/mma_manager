@@ -9715,9 +9715,9 @@ ES: El informe de los ojeadores lo estima. De los demás solo ves un rango, que 
 EN: The scouts' report estimates it. For others you only see a range, which narrows as you get to know them.
 PT: O relatório dos olheiros estima. Dos outros você só vê uma faixa, que se estreita ao conhecê-los melhor.
 
-ES: El techo se mueve: baja con los nocauts y las lesiones graves, y algunas decisiones lo suben o lo bajan.
-EN: The ceiling moves: it drops with knockouts and serious injuries, and some decisions raise or lower it.
-PT: O teto se move: baixa com os nocautes e as lesões graves, e algumas decisões o sobem ou baixam.
+ES: El techo se mueve: un nocaut en el primer asalto pasados los treinta o tres derrotas seguidas lo bajan, y algunas decisiones lo suben o lo bajan.
+EN: The ceiling moves: a first-round knockout past thirty or three losses in a row lower it, and some decisions raise or lower it.
+PT: O teto se move: um nocaute no primeiro round depois dos trinta ou três derrotas seguidas o baixam, e algumas decisões o sobem ou baixam.
 
 ES: Cuándo cambiar de gimnasio o de maestro si te has estancado.
 EN: When to change gym or teacher if you've stalled.
@@ -10647,9 +10647,9 @@ ES: Lo que el cuerpo va apuntando aunque hoy no duela.
 EN: What the body writes down even if it doesn't hurt today.
 PT: O que o corpo vai anotando mesmo que hoje não doa.
 
-ES: Cada nocaut baja la barbilla y el techo. No vuelven.
-EN: Every knockout lowers the chin and the ceiling. They don't come back.
-PT: Cada nocaute baixa o queixo e o teto. Não voltam.
+ES: Cada nocaut te quita barbilla, y ya no vuelve.
+EN: Every knockout takes some of your chin, and it doesn't come back.
+PT: Cada nocaute tira um pouco do seu queixo, e ele não volta.
 
 ES: A partir de cierta edad se pierde algo cada año. En los deportes de velocidad, antes; en el suelo, más tarde.
 EN: Past a certain age you lose something every year. In sports of speed, earlier; on the ground, later.

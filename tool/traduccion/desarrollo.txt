@@ -36,9 +36,9 @@ ES: Tu desarrollo
 EN: Your development
 PT: Seu desenvolvimento
 
-ES: Tus atributos, cómo cambian mes a mes y hasta dónde puedes llegar. Suben con lo que entrenas; los golpes recibidos bajan tu techo para siempre.
-EN: Your attributes, how they change month by month and how far you can go. They rise with what you train; the shots you take lower your ceiling for good.
-PT: Seus atributos, como mudam mês a mês e até onde você pode chegar. Sobem com o que você treina; os golpes recebidos baixam seu teto para sempre.
+ES: Tus atributos, cómo cambian mes a mes y hasta dónde puedes llegar. Suben con lo que entrenas; cada nocaut que recibes te quita barbilla para siempre.
+EN: Your attributes, how they change month by month and how far you can go. They rise with what you train; every knockout you take costs you chin for good.
+PT: Seus atributos, como mudam mês a mês e até onde você pode chegar. Sobem com o que você treina; cada nocaute que você sofre tira queixo para sempre.
 
 ES: CENTRO DE DESARROLLO
 EN: DEVELOPMENT CENTRE

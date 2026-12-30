@@ -96,7 +96,7 @@ final List<Capitulo> kCapitulos = [
       como: [
         'Tu techo no se sortea: lo marca lo que haces. Cerca de él se aprende mucho más despacio.',
         'El informe de los ojeadores lo estima. De los demás solo ves un rango, que se estrecha al conocerles mejor.',
-        'El techo se mueve: baja con los nocauts y las lesiones graves, y algunas decisiones lo suben o lo bajan.',
+        'El techo se mueve: un nocaut en el primer asalto pasados los treinta o tres derrotas seguidas lo bajan, y algunas decisiones lo suben o lo bajan.',
         'Al principio no se sabe: se calcula con tus primeras ocho peleas, amateur incluido, y ochenta sesiones de trabajo. Cuentan cómo te vaya, la edad, lo que entrenas, tu disciplina, tu gimnasio, lo completo que seas y cómo te cuides.',
         'Después, una noche grande (un cinturón, ganar a alguien mejor, una actuación de época) puede subirlo. Un año serio de trabajo también. Un año sin entrenar o entrenando reventado, lo baja.',
       ],
@@ -214,7 +214,7 @@ final List<Capitulo> kCapitulos = [
   Capitulo('salud', 'Salud y desgaste', ParteDeGuia.entrenar,
       que: 'Lo que el cuerpo va apuntando aunque hoy no duela.',
       como: [
-        'Cada nocaut baja la barbilla y el techo. No vuelven.',
+        'Cada nocaut te quita barbilla, y ya no vuelve.',
         'A partir de cierta edad se pierde algo cada año. En los deportes de velocidad, antes; en el suelo, más tarde.',
         'El servicio médico frena las dos cosas si se paga todos los meses, no un mes suelto.',
         'Los tratamientos ayudan, te dejan unos días de baja y cada vez cuestan más.',

@@ -668,8 +668,8 @@ final List<PasoTutorial> kGuionDelTutorial = [
     pestana: 1,
     ancla: AnclaTutorial.atributos,
     titulo: 'Tu desarrollo',
-    cuerpo: 'Tus atributos, cómo cambian mes a mes y hasta dónde puedes llegar. Suben con lo que entrenas; los golpes '
-        'recibidos bajan tu techo para siempre.',
+    cuerpo: 'Tus atributos, cómo cambian mes a mes y hasta dónde puedes llegar. Suben con lo que entrenas; cada nocaut '
+        'que recibes te quita barbilla para siempre.',
     visibleSi: (m, t) => !m.entrenando,
   ),
   PasoTutorial(
