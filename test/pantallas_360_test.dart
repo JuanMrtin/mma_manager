@@ -655,13 +655,19 @@ void _pruebas() {
     await t.tap(selector);
     await t.pumpAndSettle();
     await _sinDesbordes(t, 'gimnasio staff');
-    final GymStaff otro = availableStaff.firstWhere((s) => s != m.currentStaff);
-    final opcion = find.byKey(Key('opcion-${otro.name}'));
-    await t.ensureVisible(opcion);
-    await t.pumpAndSettle();
-    await t.tap(opcion);
-    await t.pumpAndSettle();
-    expect(m.currentStaff, otro);
+    // Dos a la vez.
+    for (final GymStaff otro in availableStaff.skip(1).take(2)) {
+      final opcion = find.byKey(Key('contratar-${otro.name}'));
+      for (int i = 0; i < 25 && opcion.evaluate().isEmpty; i++) {
+        await t.dragFrom(const Offset(180, 450), const Offset(0, -200));
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      await t.ensureVisible(opcion);
+      await t.pumpAndSettle();
+      await t.tap(opcion);
+      await t.pumpAndSettle();
+    }
+    expect(m.personal, availableStaff.skip(1).take(2).toList());
   });
 
   // La Contender no tiene plantilla: en el ranking, cómo se entra y quién se la ha ganado.

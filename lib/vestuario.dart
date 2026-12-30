@@ -233,7 +233,8 @@ extension ElVestuario on Manager {
         calidadDeEsquina(esquinaDeLaPelea.healBonus, esquinaDeLaPelea.staminaBonus) * 10 +
         s.campamento * 5 +
         min(8, s.avancesConPlan) +
-        (s.videoDelRival ? 12 : 0) -
+        (s.videoDelRival ? 12 : 0) +
+        estudioDelPersonal -
         (s.pocoAviso || s.rivalSinCampamento ? 14 : 0);
     return q.round().clamp(0, 100);
   }

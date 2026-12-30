@@ -39,6 +39,29 @@ void main() {
     Tutorial.instancia.saltar();
   });
 
+  testWidgets('tu personal: varios a la vez', (t) async {
+    _movil(t);
+    final m = carreraConDinero(dinero: 640000);
+    await t.pumpWidget(MaterialApp(theme: AppTheme.theme, builder: enmarcada, home: HomeScreen(manager: m)));
+    await _esperar(t);
+    await t.tap(find.text('GIMNASIO'));
+    await _esperar(t);
+    final Finder panel = find.byKey(const Key('selectorStaff'));
+    await t.scrollUntilVisible(panel, 300,
+        scrollable: find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).first);
+    await _esperar(t);
+    await t.tap(panel);
+    await _esperar(t, 14);
+    final Finder primero = find.byKey(const Key('contratar-Coach Mendoza'));
+    await t.ensureVisible(primero);
+    await _esperar(t);
+    await t.tap(primero);
+    await _esperar(t, 14);
+    await foto(t, 'gimnasio', '9_personal');
+    expect(m.personal, hasLength(1));
+    await _fin(t);
+  });
+
   testWidgets('tu gimnasio: se ahorra, se construye y se llena', (t) async {
     _movil(t);
     final m = carreraConDinero(dinero: 640000);

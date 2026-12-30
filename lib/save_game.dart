@@ -1050,7 +1050,7 @@ class SaveGame {
     'playerGymMaintCost': m.playerGym?.baseMonthlyMaintenanceCost,
     'playerGymCoaches': m.playerGym?.coaches.map((c) => c.clave).toList(),
     'playerGymFacilities': m.playerGym?.facilities.map((f) => f.name).toList(),
-    'personal': m.currentStaff.clave,
+    'personal': [for (final s in m.personal) s.clave],
     'activeSponsors': m.activeSponsors.map((c) => {
       'name': c.sponsor.name,
       'description': c.sponsor.description,
@@ -1705,7 +1705,16 @@ class SaveGame {
       m.currentGym = null;
     }
 
-    m.currentStaff = personalGuardado(d['personal'], d['staffIdx']);
+    // Antes solo se podía tener a uno.
+    final Object? suPersonal = d['personal'];
+    m.personal.clear();
+    if (suPersonal is List) {
+      for (final Object? c in suPersonal) {
+        m.contratarPersonal(personalGuardado(c, null));
+      }
+    } else {
+      m.contratarPersonal(personalGuardado(suPersonal, d['staffIdx']));
+    }
 
     m.difficultyGrowthMult = (d['diffGrowthMult'] as num?)?.toDouble() ?? 0.85;
     m.selectedTrainSkills = Set<String>.from((d['selectedTrainSkills'] as List?) ?? []);

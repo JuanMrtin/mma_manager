@@ -2667,3 +2667,75 @@ PT: A lenda e a turma dela no seu corner. Melhor que qualquer outro.
 ES: Su equipo será tu esquina: {0} por pelea.
 EN: Their team will be your corner: {0} per fight.
 PT: A equipe dele será seu corner: {0} por luta.
+
+ES: Ex campeón regional. Lo que entrenas de golpeo cunde un 8% más.
+EN: Former regional champion. Your striking training gets 8% more out of it.
+PT: Ex-campeão regional. O que você treina de trocação rende 8% a mais.
+
+ES: Entrenador de Jiu-Jitsu
+EN: Jiu-Jitsu coach
+PT: Treinador de Jiu-Jitsu
+
+ES: Cinturón negro. Lo que entrenas de derribos, suelo y sumisiones cunde un 8% más.
+EN: Black belt. Your takedown, ground and submission training gets 8% more out of it.
+PT: Faixa-preta. O que você treina de quedas, chão e finalizações rende 8% a mais.
+
+ES: Preparador físico
+EN: Strength and conditioning coach
+PT: Preparador físico
+
+ES: Lleva tus cargas y tu recuperación: cada día te quitas más fatiga.
+EN: Runs your workload and recovery: you shed more fatigue every day.
+PT: Cuida das cargas e da recuperação: você perde mais fadiga a cada dia.
+
+ES: Psicóloga deportiva
+EN: Sports psychologist
+PT: Psicóloga do esporte
+
+ES: Trabaja la cabeza: las dudas que deja un nocaut se van antes.
+EN: Works on your head: the doubts a knockout leaves fade sooner.
+PT: Trabalha a cabeça: as dúvidas que um nocaute deixa passam antes.
+
+ES: Analista de vídeo
+EN: Video analyst
+PT: Analista de vídeo
+
+ES: Desmenuza a tu rival: llegas sabiendo más de lo que hace.
+EN: Breaks your opponent down: you walk in knowing more about what they do.
+PT: Destrincha seu rival: você chega sabendo mais do que ele faz.
+
+ES: Jefa de redes
+EN: Social media manager
+PT: Chefe de redes
+
+ES: Lleva tus redes: cada mes te siguen más.
+EN: Runs your socials: more people follow you every month.
+PT: Cuida das suas redes: a cada mês mais gente te segue.
+
+ES: Tu personal
+EN: Your staff
+PT: Seu pessoal
+
+ES: Puedes tener a varios a la vez
+EN: You can have several at once
+PT: Você pode ter vários ao mesmo tempo
+
+ES: Analista Ortega
+EN: Analista Ortega
+PT: Analista Ortega
+
+ES: Nora Salas
+EN: Nora Salas
+PT: Nora Salas
+
+ES: Preparador Ibáñez
+EN: Preparador Ibáñez
+PT: Preparador Ibáñez
+
+ES: Profesor Azevedo
+EN: Profesor Azevedo
+PT: Profesor Azevedo
+
+ES: Psicóloga Rivas
+EN: Psicóloga Rivas
+PT: Psicóloga Rivas

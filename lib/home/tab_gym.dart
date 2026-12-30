@@ -848,17 +848,7 @@ extension _TabGym on _HomeScreenState {
         const SizedBox(height: AppSpace.md),
       ] else ...[
       const SizedBox(height: AppSpace.sm),
-      SelectorDeOpcion<GymStaff>(
-        key: const Key('selectorStaff'),
-        etiqueta: 'Staff',
-        icono: Icons.people,
-        valor: m.currentStaff,
-        opciones: [for (final s in availableStaff) if (!m.noVolveria(s.name)) s],
-        titulo: (s) => s.name,
-        detalle: (s) => s.description,
-        precio: (s) => s.monthlyCost > 0 ? m.textoDeLaPaga(s.name) : '',
-        alElegir: (v) => _recarga(() => m.currentStaff = v),
-      ),
+      _tuPersonal(),
       const SizedBox(height: AppSpace.md),
       if (m.modoDelEquipo != Modo.apagado && !m.entrenando && m.cuerpoTecnico.isNotEmpty)
         PanelCard(
@@ -875,6 +865,56 @@ extension _TabGym on _HomeScreenState {
       ],
     ]);
   }
+
+  /// El personal que contratas aparte del gimnasio: a los que quieras.
+  Widget _tuPersonal() {
+    final m = widget.manager;
+    return KeyedSubtree(
+      key: const Key('selectorStaff'),
+      child: SeccionPlegable(
+        id: 'personal',
+        titulo: 'Tu personal',
+        icono: Icons.people,
+        resumen: m.personal.isEmpty ? 'Puedes tener a varios a la vez' : m.personal.map((s) => s.name).join(' · '),
+        cifra: m.personal.isEmpty ? null : '${m.personal.length}',
+        children: [
+          for (final s in availableStaff.skip(1))
+            if (!m.noVolveria(s.name))
+              FichaDeAcademia(
+                icono: _iconoDelPersonal(s),
+                tuyo: m.personal.contains(s),
+                titulo: s.name,
+                junto: Tx(s.role, style: AppTheme.body(size: 12, color: AppColors.silver)),
+                detalle: s.description,
+                precio: traducir(m.textoDeLaPaga(s.name)),
+                boton: GhostButton(
+                  key: Key(m.personal.contains(s) ? 'despedir-${s.name}' : 'contratar-${s.name}'),
+                  label: m.personal.contains(s) ? 'Despedir' : 'Contratar',
+                  height: 40,
+                  color: m.personal.contains(s) ? AppColors.danger : AppColors.gold,
+                  onPressed: () => _recarga(() => m.personal.contains(s) ? m.despedirPersonal(s) : m.contratarPersonal(s)),
+                ),
+              ),
+        ],
+      ),
+    );
+  }
+
+  IconData _iconoDelPersonal(GymStaff s) => s.weightCutBonus > 0
+      ? Icons.restaurant
+      : s.injuryReduction > 0
+          ? Icons.healing
+          : s.strikingBonus > 0
+              ? Icons.sports_mma
+              : s.grapplingBonus > 0
+                  ? Icons.sports_kabaddi
+                  : s.descanso > 0
+                      ? Icons.fitness_center
+                      : s.quitaDudas
+                          ? Icons.psychology
+                          : s.estudio > 0
+                              ? Icons.videocam
+                              : Icons.campaign;
 
   Widget _seccionDieta() {
     final m = widget.manager;

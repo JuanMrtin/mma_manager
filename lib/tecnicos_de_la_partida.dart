@@ -306,7 +306,9 @@ extension TecnicosDeLaPartida on Manager {
   /// pones de más a quien te entrena (su sueldo lo paga el suyo).
   int get costeDeTuEquipo {
     int x = 0;
-    if (currentStaff != availableStaff.first) x += pagaDe(currentStaff.name) + _viajesDe(currentStaff.name);
+    for (final s in personal) {
+      x += pagaDe(s.name) + _viajesDe(s.name);
+    }
     if (currentCorner != availableCorners.first) x += _viajesDe(currentCorner.name);
     final String? n = playerGym == null ? entrenadorPrincipal?.nombre : null;
     return n == null ? x : x + subidaDe(n) + _viajesDe(n);

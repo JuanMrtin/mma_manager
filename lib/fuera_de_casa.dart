@@ -126,7 +126,7 @@ extension LejosDeCasa on Manager {
       hasta: currentAbsWeek + kMedioAno,
       desde: currentAbsWeek,
       gimnasio: antes.clave,
-      personal: currentStaff.clave,
+      personal: [for (final s in personal) s.clave].join(','),
       gimnasioDesde: mesDeHoy - mesesEnElGimnasio,
       gente: [for (final f in equipo) idDe(f)],
       quien: quien,
@@ -181,8 +181,10 @@ extension LejosDeCasa on Manager {
     }
     companeros.remove(seFue);
     olvidarSparrings();
-    final GymStaff personal = personalGuardado(x.personal, null);
-    if (!noVolveria(personal.name)) currentStaff = personal;
+    for (final String clave in x.personal.split(',')) {
+      final GymStaff suyo = personalGuardado(clave, null);
+      if (!noVolveria(suyo.name)) contratarPersonal(suyo);
+    }
     final String llega = companeros.where((n) => !gente.contains(n)).firstOrNull ?? '';
     return seFue.isEmpty ? '' : '$seFue>$llega';
   }

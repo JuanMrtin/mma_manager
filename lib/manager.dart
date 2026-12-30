@@ -552,7 +552,25 @@ class Manager {
   Agent get currentAgent => agentContract?.agent ?? availableAgents[0];
   Sponsor currentSponsor; 
   Cornerman currentCorner;
-  GymStaff currentStaff;
+  /// El personal que tienes contratado: los que quieras a la vez.
+  final List<GymStaff> personal = [];
+
+  /// El primero de tu personal (o nadie).
+  GymStaff get currentStaff => personal.firstOrNull ?? availableStaff.first;
+
+  /// Te quedas solo con [s].
+  set currentStaff(GymStaff s) {
+    personal.clear();
+    contratarPersonal(s);
+  }
+
+  void contratarPersonal(GymStaff s) {
+    if (s != availableStaff.first && !personal.contains(s)) personal.add(s);
+  }
+
+  void despedirPersonal(GymStaff s) => personal.remove(s);
+
+  int get estudioDelPersonal => personal.fold(0, (a, s) => a + s.estudio);
 
   // Estado del Juego
   List<Fighter> _globalFighters = [];
@@ -1089,8 +1107,7 @@ Manager({
     this.rejectedFights = 0,
   }) :
        currentSponsor = availableSponsors[0],
-       currentCorner = availableCorners[0],
-       currentStaff = availableStaff[0] {
+       currentCorner = availableCorners[0] {
          // Las ligas son las mismas para todas las partidas: cada una empieza
          // con las de fábrica y su mercado se aplica al cargarla.
          aplicarLigas();
@@ -1757,8 +1774,11 @@ Manager({
 
     final natRec = 1.0 + nuevoAzar().nextDouble() * 1.5 +
         (_conMetodo(MetodoEntrenador.preparacionFisica) ? 1.0 : 0.0);
-    fatigue = (fatigue - natRec).clamp(0.0, 100.0);
+    fatigue = (fatigue - natRec - personal.fold(0.0, (a, s) => a + s.descanso)).clamp(0.0, 100.0);
     _descansoEnCasa();
+    if (currentAbsWeek % 4 == 0 && currentFighter.dudas > 0 && personal.any((s) => s.quitaDudas)) {
+      currentFighter.dudas--;
+    }
 
     _pesoDelDia();
 
@@ -2943,7 +2963,7 @@ Manager({
       (0.65 + currentFighter.discipline * 0.0035 + _ayudaConElPeso * 0.25).clamp(0.6, 1.0);
 
   /// Lo que ayudan con el peso el nutricionista y las instalaciones, de 0 a 0,75.
-  double get _ayudaConElPeso => (currentStaff.weightCutBonus +
+  double get _ayudaConElPeso => (personal.fold(0.0, (a, s) => a + s.weightCutBonus) +
           (playerGym?.effectiveWeightCutBonus ?? 0.0) +
           (_conMetodo(MetodoEntrenador.gestionDelPeso) ? 0.2 : 0.0))
       .clamp(0.0, 0.75);
@@ -15823,7 +15843,7 @@ Manager({
   /// Tu equipo técnico: el entrenador del gimnasio, los de tu academia y tu
   /// esquina (si no es tu hermano). Nombre y papel.
   List<(String, String)> get miEquipo => [
-        if (currentStaff != availableStaff.first) (currentStaff.name, currentStaff.role),
+        for (final s in personal) (s.name, s.role),
         for (final c in playerGym?.coaches ?? const <Coach>[]) (c.name, c.role),
         // La del maestro va con él: ni se va sola ni se le puede fichar.
         if (currentCorner != availableCorners.first && currentCorner.clave != kEsquinaDelMaestro)
@@ -15860,7 +15880,7 @@ Manager({
 
   /// Deja de trabajar para ti alguien de los que contratas.
   void quitarDelEquipo(String nombre) {
-    if (currentStaff.name == nombre) currentStaff = availableStaff.first;
+    personal.removeWhere((s) => s.name == nombre);
     playerGym?.coaches.removeWhere((c) => c.name == nombre);
     if (currentCorner.name == nombre) currentCorner = availableCorners.first;
     equipoTecnico.remove(nombre);
@@ -20678,6 +20698,8 @@ Manager({
     // Desconectado de las redes en el campamento, no se crece ni se cae.
     if (desconectadoDeRedes) return;
     final f = currentFighter;
+    final double deRedes = personal.fold(0.0, (a, s) => a + s.seguidores);
+    if (deRedes > 0) f.socialMediaFollowers += max(20, (f.socialMediaFollowers * deRedes / 100).round());
     final int objetivo = seguidoresObjetivo;
     final int s = f.socialMediaFollowers;
     if (s < objetivo) {
@@ -24054,7 +24076,7 @@ Manager({
     if (!compiteDeVerdad) return 0.0;
 
     final double resistance = (currentFighter.injuryProneness
-            + currentStaff.injuryReduction
+            + personal.fold(0.0, (a, s) => a + s.injuryReduction)
             + (playerGym?.effectiveInjuryReduction ?? 0.0))
         .clamp(30.0, 120.0);
     // Cada punto de resistencia sobre 70 recorta un 1,2% del riesgo
@@ -24085,6 +24107,12 @@ Manager({
   /// Para enseñarlo: lo que rinde el gimnasio para todo el establo.
   double get multiplicadorDelGimnasio =>
       1.0 + (playerGym != null ? playerGym!.effectiveQualityMultiplier : (currentGym?.qualityMultiplier ?? 1)) * 0.16;
+
+  int _delPersonalEn(String categoria) => switch (categoria) {
+        'striking' => personal.fold(0, (a, s) => a + s.strikingBonus),
+        'grappling' || 'submissions' || 'defense' => personal.fold(0, (a, s) => a + s.grapplingBonus),
+        _ => 0,
+      };
 
   int _subSkillImproveChance(int currentValue, {String? clave}) {
     final gq = playerGym != null
@@ -24171,6 +24199,8 @@ Manager({
           factorDeQuimica(quimica) *
           (clave == null ? 1.0 : factorDeEspecialistas(especialistas, _categoriaDe(clave)));
     }
+    // Tus especialistas de golpeo y de suelo.
+    if (clave != null) rawChance *= 1 + _delPersonalEn(_categoriaDe(clave)) / 100;
     // Un equipo técnico unido saca más de cada sesión (lib/equipo_tecnico.dart).
     rawChance *= factorDeTuEquipo;
     // Quien te entrena, lo que sabe enseñar y cómo estáis (lib/tecnico.dart).
@@ -25247,7 +25277,7 @@ Manager({
     _maybeUnlock('al_gramo', true);
     _addSocialNews('⚖️ ${currentFighter.name} da el peso al gramo: ${tope.toStringAsFixed(3).replaceAll('.', ',')} kg, '
         'ni uno más.');
-    final String quien = currentStaff.weightCutBonus > 0 ? 'Tu nutricionista' : 'Tu entrenador';
+    final String quien = personal.any((s) => s.weightCutBonus > 0) ? 'Tu nutricionista' : 'Tu entrenador';
     return 'AL GRAMO: la báscula marca ${tope.toStringAsFixed(3).replaceAll('.', ',')} kg, justo lo máximo que se permite. '
         '$quien te escribe: «Ni yo lo habría clavado así».';
   }

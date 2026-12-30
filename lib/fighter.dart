@@ -162,10 +162,20 @@ class GymStaff {
   String role;
   String description;
   int monthlyCost;
-  // Efectos: aumentan stat base por entrenamiento
-  int strikingBonus;        // Entrenador de Boxeo: mejora precisión
+  // Lo que hace cada uno. Se puede tener a todos los que se paguen.
+  /// Lo que se aprende de más de golpeo y de suelo en cada sesión, en %.
+  int strikingBonus;
+  int grapplingBonus;
   double weightCutBonus;    // Nutricionista: reduce impacto del corte de peso
   double injuryReduction;   // Fisioterapeuta: reduce injuryProneness efectivo
+  /// Fatiga de más que se recupera cada día.
+  double descanso;
+  /// Ayuda a que las dudas se vayan antes.
+  bool quitaDudas;
+  /// Puntos de más en el estudio del rival.
+  int estudio;
+  /// Seguidores de más cada mes, en % de los que tienes.
+  double seguidores;
 
   GymStaff({
     this.clave = '',
@@ -174,8 +184,13 @@ class GymStaff {
     required this.description,
     required this.monthlyCost,
     this.strikingBonus = 0,
+    this.grapplingBonus = 0,
     this.weightCutBonus = 0.0,
     this.injuryReduction = 0.0,
+    this.descanso = 0.0,
+    this.quitaDudas = false,
+    this.estudio = 0,
+    this.seguidores = 0.0,
   });
 }
 
@@ -191,9 +206,9 @@ final List<GymStaff> availableStaff = [
     clave: 'personal.mendoza',
     name: "Coach Mendoza",
     role: "Entrenador de Boxeo",
-    description: "Ex campeón regional. Mejora tu precisión de striking en cada sesión.",
+    description: "Ex campeón regional. Lo que entrenas de golpeo cunde un 8% más.",
     monthlyCost: 800,
-    strikingBonus: 2,
+    strikingBonus: 8,
   ),
   GymStaff(
     clave: 'personal.kimura',
@@ -210,6 +225,46 @@ final List<GymStaff> availableStaff = [
     description: "Reduce la probabilidad de lesiones durante el campamento tratando micro-lesiones antes de que se agraven.",
     monthlyCost: 1000,
     injuryReduction: 20.0,
+  ),
+  GymStaff(
+    clave: 'personal.azevedo',
+    name: "Profesor Azevedo",
+    role: "Entrenador de Jiu-Jitsu",
+    description: "Cinturón negro. Lo que entrenas de derribos, suelo y sumisiones cunde un 8% más.",
+    monthlyCost: 900,
+    grapplingBonus: 8,
+  ),
+  GymStaff(
+    clave: 'personal.ibanez',
+    name: "Preparador Ibáñez",
+    role: "Preparador físico",
+    description: "Lleva tus cargas y tu recuperación: cada día te quitas más fatiga.",
+    monthlyCost: 900,
+    descanso: 0.6,
+  ),
+  GymStaff(
+    clave: 'personal.rivas',
+    name: "Psicóloga Rivas",
+    role: "Psicóloga deportiva",
+    description: "Trabaja la cabeza: las dudas que deja un nocaut se van antes.",
+    monthlyCost: 700,
+    quitaDudas: true,
+  ),
+  GymStaff(
+    clave: 'personal.ortega',
+    name: "Analista Ortega",
+    role: "Analista de vídeo",
+    description: "Desmenuza a tu rival: llegas sabiendo más de lo que hace.",
+    monthlyCost: 600,
+    estudio: 12,
+  ),
+  GymStaff(
+    clave: 'personal.salas',
+    name: "Nora Salas",
+    role: "Jefa de redes",
+    description: "Lleva tus redes: cada mes te siguen más.",
+    monthlyCost: 500,
+    seguidores: 1.5,
   ),
 ];
 

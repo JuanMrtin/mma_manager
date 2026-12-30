@@ -232,7 +232,7 @@ extension MemoriaDelMundo on Manager {
   /// Quién trabaja contigo, dónde entrenas y para quién peleas, en claves.
   Set<String> get _tuGenteAhora {
     final r = <String>{
-      if (!isRetired && currentStaff != availableStaff.first) currentStaff.clave,
+      if (!isRetired) for (final s in personal) s.clave,
       if (!isRetired && currentCorner != availableCorners.first) currentCorner.clave,
       for (final c in playerGym?.coaches ?? const []) c.clave as String,
       if (agentContract != null) agentContract!.agent.clave,
