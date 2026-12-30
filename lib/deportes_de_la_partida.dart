@@ -20,6 +20,7 @@ import 'carrera_deportes.dart';
 import 'casas.dart';
 import 'comision.dart';
 import 'consecuencias.dart';
+import 'cuerpo_de_la_partida.dart';
 import 'deberes.dart';
 import 'deportistas.dart';
 import 'disciplinas.dart';
