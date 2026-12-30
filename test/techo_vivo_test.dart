@@ -9,6 +9,7 @@ import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/techo_vivo.dart';
+import 'package:mma_manager/tu_gente.dart';
 import 'package:mma_manager/vivir_del_deporte.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
