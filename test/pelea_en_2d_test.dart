@@ -360,7 +360,8 @@ void main() {
               minutosPorAsalto: r.minutos,
               guantes: r.guantes,
               momentosEnVideo: true,
-            ));
+            ),
+            alto: 800);
         await tester.tap(find.text('QUE SUENE LA CAMPANA'));
         await tester.pump(const Duration(milliseconds: 500));
         expect(find.byType(Combate2D), findsOneWidget);
@@ -373,7 +374,7 @@ void main() {
         }
       } else {
         final Manager m = (await tester.runAsync(() => _carreraDe(d)))!;
-        await _pon(tester, TatamiScreen(manager: m, momentosEnVideo: true, alCerrar: (_) async {}));
+        await _pon(tester, TatamiScreen(manager: m, momentosEnVideo: true, alCerrar: (_) async {}), alto: 800);
         await tester.tap(find.byKey(const Key('salirAlTapiz')));
         await tester.pump(const Duration(milliseconds: 600));
         // Los torneos de golpeo se pelean en la pantalla de la jaula.
