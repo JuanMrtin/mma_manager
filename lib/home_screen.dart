@@ -2224,7 +2224,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
   // --- INFORME DE OJEADORES ---
   // El techo no se sortea: sale de las primeras peleas, de lo que se entrena y
   // de cómo se cuida uno (lib/techo_vivo.dart). Hasta que se sabe, se enseña
-  // cuánto falta y qué está contando ahora mismo.
+  // cuánto falta. Lo que cuenta no se enseña: es secreto.
   // ==========================================================================
   Widget _buildScoutingCard() {
     final m = widget.manager;
@@ -2266,14 +2266,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
         if (!sabido) ...[
           marcha('Peleas, de cualquier deporte', m.peleasParaTuTecho, kPeleasParaElTecho),
           marcha('Sesiones de trabajo', m.trainingSessions, kSesionesParaElTecho),
-          const SizedBox(height: 12),
-          Tx('Lo que está contando', style: AppTheme.label(size: 10)),
-          const SizedBox(height: 6),
-          Wrap(spacing: 6, runSpacing: 6, children: [
-            for (final (String que, int puntos) in m.cuentasDelTecho)
-              TagChip('${traducir(que)} ${puntos > 0 ? '+$puntos' : '$puntos'}',
-                  color: puntos > 0 ? AppColors.success : (puntos < 0 ? AppColors.warning : AppColors.muted)),
-          ]),
         ],
       ],
     );

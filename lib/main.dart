@@ -1342,7 +1342,7 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Tx('Usar una ventaja de salida', style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w600)),
-            Tx('Empiezas con 5.000 más y 1.000 seguidores más. Te quedan $n.',
+            Tx('Empiezas con \$5.000 más y 1.000 seguidores más. Te quedan $n.',
                 style: AppTheme.body(size: 12, color: AppColors.muted)),
           ]),
         ),

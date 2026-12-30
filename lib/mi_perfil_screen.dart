@@ -488,7 +488,7 @@ class _MiPerfilScreenState extends State<MiPerfilScreen> {
         Tx(
           n == 0
               ? 'No tienes ninguna. Se ganan invitando a amigos, canjeando el código de uno, con algunos logros y al subir a los niveles 10, 25 y 50.'
-              : 'Tienes $n. Al crear una carrera de peleador puedes usar una: empiezas con 5.000 más y 1.000 seguidores más.',
+              : 'Tienes $n. Al crear una carrera de peleador puedes usar una: empiezas con \$5.000 más y 1.000 seguidores más.',
           style: AppTheme.body(size: 12.5, color: AppColors.silver, height: 1.35),
         ),
         if (n > 0) ...[

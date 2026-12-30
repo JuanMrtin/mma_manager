@@ -24083,9 +24083,6 @@ Manager({
     if (f.age > 30) return null;                          // solo siendo joven
     if (f.potentialCap >= kHardPotentialCap) return null;
 
-    // Juventud: a los 21 cuenta entero, a los 30 ya casi nada
-    final double youth = ((31 - f.age) / 10.0).clamp(0.0, 1.0);
-
     // Nivel del rival respecto al tuyo: finalizar a alguien mejor vale mucho más
     final double oppAvg = (opponent.striking + opponent.grappling
         + opponent.cardio + opponent.fightIq) / 4.0;
@@ -24096,6 +24093,17 @@ Manager({
     // Ratio de finalizaciones de toda la carrera: premia al que finaliza
     // SIEMPRE, no al que un día tuvo suerte
     final double finishRate = f.wins > 0 ? ((f.kos + f.subs) / f.wins) : 0.0;
+    return romperElTecho(quality: quality, finishRate: finishRate);
+  }
+
+  /// Lo que acerca a romper el techo una finalización, en la jaula o en
+  /// cualquier otro deporte: [quality] (0-1,5) es lo bueno que era el rival
+  /// para ti y [finishRate], cuántas de tus victorias acabas antes. Sin dados.
+  String? romperElTecho({required double quality, required double finishRate}) {
+    final f = currentFighter;
+    if (f.age > 30 || f.potentialCap >= kHardPotentialCap) return null;
+    // Juventud: a los 21 cuenta entero, a los 30 ya casi nada
+    final double youth = ((31 - f.age) / 10.0).clamp(0.0, 1.0);
 
     // El peso del rival es deliberadamente duro: finalizar a alguien de tu
     // nivel apenas cuenta (x0,70), finalizar a alguien claramente mejor casi

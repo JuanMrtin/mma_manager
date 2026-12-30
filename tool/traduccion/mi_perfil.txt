@@ -107,9 +107,9 @@ ES: Tú, por cada amigo que lo canjee: una ventaja de salida (hasta diez). Con e
 EN: You, for each friend who redeems it: a head start (up to ten). With the first, the Friendship frame; with three, the Ambassador title; with ten, Locker Room Captain.
 PT: Você, por cada amigo que resgatar: uma vantagem inicial (até dez). Com o primeiro, a moldura Amizade; com três, o título Embaixador; com dez, Capitão do vestiário.
 
-ES: Una ventaja de salida: al crear una carrera de peleador, 5.000 más y 1.000 seguidores más.
-EN: A head start: when you create a fighter career, 5,000 more and 1,000 more followers.
-PT: Uma vantagem inicial: ao criar uma carreira de lutador, 5.000 a mais e 1.000 seguidores a mais.
+ES: Una ventaja de salida: al crear una carrera de peleador, $5.000 más y 1.000 seguidores más.
+EN: A head start: when you create a fighter career, $5,000 more and 1,000 more followers.
+PT: Uma vantagem inicial: ao criar uma carreira de lutador, $5.000 a mais e 1.000 seguidores a mais.
 
 ES: Amigos invitados: {0}
 EN: Friends invited: {0}
@@ -847,9 +847,9 @@ ES: Usar una ventaja de salida
 EN: Use a head start
 PT: Usar uma vantagem inicial
 
-ES: Empiezas con 5.000 más y 1.000 seguidores más. Te quedan {0}.
-EN: You start with 5,000 more and 1,000 more followers. You have {0} left.
-PT: Você começa com 5.000 a mais e 1.000 seguidores a mais. Restam {0}.
+ES: Empiezas con $5.000 más y 1.000 seguidores más. Te quedan {0}.
+EN: You start with $5,000 more and 1,000 more followers. You have {0} left.
+PT: Você começa com $5.000 a mais e 1.000 seguidores a mais. Restam {0}.
 
 ES: Mi perfil
 EN: My profile
@@ -979,9 +979,9 @@ ES: No tienes ninguna. Se ganan invitando a amigos, canjeando el código de uno,
 EN: You have none. You earn them by inviting friends, redeeming a friend's code, with some achievements and on reaching levels 10, 25 and 50.
 PT: Você não tem nenhuma. Ganha convidando amigos, resgatando o código de um, com algumas conquistas e ao chegar aos níveis 10, 25 e 50.
 
-ES: Tienes {0}. Al crear una carrera de peleador puedes usar una: empiezas con 5.000 más y 1.000 seguidores más.
-EN: You have {0}. When you create a fighter career you can use one: you start with 5,000 more and 1,000 more followers.
-PT: Você tem {0}. Ao criar uma carreira de lutador você pode usar uma: começa com 5.000 a mais e 1.000 seguidores a mais.
+ES: Tienes {0}. Al crear una carrera de peleador puedes usar una: empiezas con $5.000 más y 1.000 seguidores más.
+EN: You have {0}. When you create a fighter career you can use one: you start with $5,000 more and 1,000 more followers.
+PT: Você tem {0}. Ao criar uma carreira de lutador você pode usar uma: começa com $5.000 a mais e 1.000 seguidores a mais.
 
 ES: Se ganan invitando a amigos, canjeando el código de uno, con algunos logros y al subir a los niveles 10, 25 y 50.
 EN: You earn them by inviting friends, redeeming a friend's code, with some achievements and on reaching levels 10, 25 and 50.

@@ -1,11 +1,15 @@
 // El techo tarda en verse y se mueve con las primeras peleas, las grandes
 // noches y cómo se trabaja cada año.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/carrera_deportes.dart';
 import 'package:mma_manager/consecuencias.dart';
+import 'package:mma_manager/deportes_de_la_partida.dart';
+import 'package:mma_manager/disciplinas.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/save_game.dart';
 import 'package:mma_manager/techo_vivo.dart';
+import 'package:mma_manager/vivir_del_deporte.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Manager _mgr() => Manager(
@@ -85,6 +89,54 @@ void main() {
     expect(uno(disciplina: 90).currentFighter.potentialCap, greaterThan(base));
     expect(uno(edad: 31).currentFighter.potentialCap, lessThan(base));
     expect(uno(sesiones: 150).currentFighter.potentialCap, greaterThan(base));
+  });
+
+  test('viviendo de otro deporte se mira lo de ese deporte', () {
+    int puntos(Manager m, String que) => m.cuentasDelTecho.firstWhere((c) => c.$1 == que).$2;
+    Manager uno({required bool boxeando}) {
+      final m = _mgr()..trainingSessions = 100;
+      final f = m.currentFighter
+        ..striking = 90
+        ..grappling = 40
+        ..submissions = 40
+        ..takedownDefense = 40
+        ..initSubSkills();
+      for (final k in disciplina(Deporte.boxeo).cuenta.keys) {
+        if (f.subSkills.containsKey(k)) f.subSkills[k] = 82;
+      }
+      if (boxeando) {
+        m.universo
+          ..principal = Deporte.boxeo
+          ..principalDe = m.idDe(f);
+        m.fichaDe(Deporte.boxeo).hecho = 90;
+      }
+      return m;
+    }
+
+    final jaula = uno(boxeando: false), boxeo = uno(boxeando: true);
+    // En la jaula es un peleador de una sola arma; boxeando, está completo.
+    expect(puntos(jaula, 'Un juego completo'), -1);
+    expect(puntos(boxeo, 'Un juego completo'), 2);
+    expect(boxeo.nivelEn(Deporte.boxeo), greaterThan(jaula.currentFighter.mediaGeneral.toDouble()));
+    expect(puntos(boxeo, 'Tu nivel ahora'), greaterThan(puntos(jaula, 'Tu nivel ahora')));
+
+    // Un cinturón ganado fuera de la jaula también es un cinturón.
+    expect(puntos(boxeo, 'Torneos y cinturones'), 0);
+    boxeo.apuntarCombate(
+        Deporte.boxeo,
+        CombateDeporte(cuando: boxeo.mesDeHoy, org: 'bx.consejo', cat: 0, rivalId: 1, rival: 'X', salio: Salio.gana, como: 'KO', asalto: 1, antes: true, titulo: true));
+    expect(puntos(boxeo, 'Torneos y cinturones'), 1);
+  });
+
+  test('acabar antes en cualquier deporte acerca a romper el techo', () {
+    final m = _mgr();
+    m.currentFighter.age = 21;
+    String? aviso;
+    for (int i = 0; i < 8 && aviso == null; i++) {
+      aviso = m.romperElTecho(quality: 1.3, finishRate: 1);
+    }
+    expect(aviso, isNotNull);
+    expect(m.currentFighter.potentialCap, 87);
   });
 
   test('lo que hayan movido las decisiones por el camino se respeta', () {

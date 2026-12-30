@@ -6,10 +6,13 @@ import 'dart:math';
 
 import 'carrera_deportes.dart' show Salio;
 import 'consecuencias.dart';
+import 'deportes_de_la_partida.dart';
+import 'disciplinas.dart';
 import 'fighter.dart';
 import 'huevos.dart';
 import 'manager.dart';
 import 'tu_gente.dart';
+import 'vivir_del_deporte.dart';
 
 /// Peleas (de cualquier deporte, amateur incluido) y sesiones que hacen falta
 /// para saber hasta dónde puedes llegar.
@@ -31,8 +34,28 @@ extension TechoVivo on Manager {
 
   bool get techoConocido => consecuencias.formacion != null;
 
+  /// De qué deporte se vive (null, la jaula): el techo se mira con sus peleas,
+  /// sus habilidades, su nivel y sus edades.
+  Deporte? get _deporteDelTecho => viveDeOtroDeporte ? deportePrincipal : null;
+
+  /// Las habilidades que hacen completo a quien pelea en eso. En la jaula, los
+  /// cuatro atributos; fuera, lo que cuenta en tu deporte.
+  List<int> get _lasDelJuegoCompleto {
+    final f = currentFighter;
+    final d = _deporteDelTecho;
+    if (d != null) {
+      final suyas = [for (final k in disciplina(d).cuenta.keys) if (f.subSkills.containsKey(k)) f.subSkills[k]!];
+      if (suyas.length >= 2) return suyas;
+    }
+    return [f.striking, f.grappling, f.submissions, f.takedownDefense];
+  }
+
+  /// Tu nivel de hoy donde compites.
+  int get _nivelDeHoy => _deporteDelTecho == null ? currentFighter.mediaGeneral : nivelEn(_deporteDelTecho!).round();
+
   /// Lo que está contando para tu techo, cada cosa con sus puntos. Nada de
-  /// azar: con lo mismo sale lo mismo.
+  /// azar: con lo mismo sale lo mismo. **No se le enseña al jugador** (lo pidió
+  /// el dueño: es secreto).
   List<(String, int)> get cuentasDelTecho {
     final f = currentFighter;
     final c = consecuencias;
@@ -54,7 +77,8 @@ extension TechoVivo on Manager {
     }
     for (final d in (losDeportes.fichas[idDe(f)] ?? const {}).values) {
       for (final x in d.combates) {
-        if (x.salio != Salio.nulo) cuenta(x.salio == Salio.gana ? true : (x.salio == Salio.pierde ? false : null), false);
+        if (x.salio != Salio.nulo) cuenta(x.salio == Salio.gana ? true : (x.salio == Salio.pierde ? false : null), x.antes);
+        if (x.titulo && x.salio == Salio.gana) cinturones++;
       }
     }
     // Quien llega con récord pero sin sus peleas apuntadas, por el récord.
@@ -63,14 +87,17 @@ extension TechoVivo on Manager {
       n = f.wins + f.losses + f.draws;
     }
 
-    // Lo que te queda por crecer depende de cuándo llegas.
-    final int edad = f.age <= 21 ? 4 : f.age <= 23 ? 3 : f.age <= 25 ? 2 : f.age <= 27 ? 0 : f.age <= 30 ? -2 : -4;
+    // Lo que te queda por crecer depende de cuándo llegas, y cada deporte tiene
+    // sus edades: donde se baja antes, los mismos años pesan más.
+    final d = _deporteDelTecho;
+    final int anos = f.age + (d == null ? 0 : (32 - disciplina(d).declive).clamp(-3, 5));
+    final int edad = anos <= 21 ? 4 : anos <= 23 ? 3 : anos <= 25 ? 2 : anos <= 27 ? 0 : anos <= 30 ? -2 : -4;
 
     // Cuánto entrenas entre pelea y pelea.
     final double porPelea = trainingSessions / max(1, peleasParaTuTecho);
     final int trabajo = porPelea >= 35 ? 2 : porPelea >= 22 ? 1 : porPelea < 8 ? -3 : porPelea < 14 ? -1 : 0;
 
-    final int disciplina = f.discipline >= 90 ? 3 : f.discipline >= 80 ? 2 : f.discipline >= 70 ? 1 : f.discipline < 50 ? -3 : f.discipline < 60 ? -1 : 0;
+    final int constancia = f.discipline >= 90 ? 3 : f.discipline >= 80 ? 2 : f.discipline >= 70 ? 1 : f.discipline < 50 ? -3 : f.discipline < 60 ? -1 : 0;
 
     final int sala = playerGym != null ? 3 : (currentGym?.qualityMultiplier ?? 1);
     final int gimnasio = sala >= 3 ? 2 : sala == 2 ? 1 : -1;
@@ -80,21 +107,24 @@ extension TechoVivo on Manager {
     final bool campeonAmateur = torneo.length == 3 && torneo.every((r) => r.result == 'W');
 
     // Un juego sin agujeros llega más lejos que una sola arma.
-    final l = [f.striking, f.grappling, f.submissions, f.takedownDefense];
+    final l = _lasDelJuegoCompleto;
     final int hueco = l.reduce(max) - l.reduce(min);
-    final int completo = hueco <= 8 ? 2 : hueco <= 14 ? 1 : hueco >= 25 ? -1 : 0;
+    // Las habilidades sueltas se separan más que los atributos, que son medias.
+    final int margen = d == null ? 0 : 2;
+    final int completo = hueco <= 8 + margen ? 2 : hueco <= 14 + margen ? 1 : hueco >= 25 + margen ? -1 : 0;
 
     final int reventado = c.castigo + c.alLimite;
     final int cuerpo = -(reventado >= 20 ? 3 : reventado >= 8 ? 1 : 0) - min(3, f.chronicInjuries.length);
 
-    final int nivel = f.mediaGeneral >= 78 ? 2 : f.mediaGeneral >= 72 ? 1 : f.mediaGeneral < 60 ? -2 : f.mediaGeneral < 66 ? -1 : 0;
+    final int hoy = _nivelDeHoy;
+    final int nivel = hoy >= 78 ? 2 : hoy >= 72 ? 1 : hoy < 60 ? -2 : hoy < 66 ? -1 : 0;
 
     return [
       ('Tus primeras peleas', n == 0 ? 0 : (nota / n * 5).round().clamp(-8, 8)),
       ('Torneos y cinturones', min(2, (campeonAmateur ? 1 : 0) + cinturones)),
       ('La edad a la que llegas', edad),
       ('Lo que entrenas', trabajo),
-      ('Tu disciplina', disciplina),
+      ('Tu disciplina', constancia),
       ('Tu gimnasio', gimnasio),
       ('Un juego completo', completo),
       ('Cómo te cuidas', cuerpo),

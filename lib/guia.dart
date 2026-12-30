@@ -97,7 +97,7 @@ final List<Capitulo> kCapitulos = [
         'Tu techo no se sortea: lo marca lo que haces. Cerca de él se aprende mucho más despacio.',
         'El informe de los ojeadores lo estima. De los demás solo ves un rango, que se estrecha al conocerles mejor.',
         'El techo se mueve: un nocaut en el primer asalto pasados los treinta o tres derrotas seguidas lo bajan, y algunas decisiones lo suben o lo bajan.',
-        'Al principio no se sabe: se calcula con tus primeras ocho peleas, amateur incluido, y ochenta sesiones de trabajo. Cuentan cómo te vaya, la edad, lo que entrenas, tu disciplina, tu gimnasio, lo completo que seas y cómo te cuides.',
+        'Al principio no se sabe: se va viendo con tus primeras ocho peleas, en el deporte que sea, y ochenta sesiones de trabajo. Cómo se calcula exactamente no lo sabe nadie.',
         'Después, una noche grande (un cinturón, ganar a alguien mejor, una actuación de época) puede subirlo. Un año serio de trabajo también. Un año sin entrenar o entrenando reventado, lo baja.',
       ],
       decides: ['Cuándo cambiar de gimnasio o de maestro si te has estancado.', 'Cuánto castigo aceptas en los entrenamientos y en las peleas.'],

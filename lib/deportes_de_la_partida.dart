@@ -1404,16 +1404,20 @@ extension DeportesDeLaPartida on Manager {
     apuntar('Bolsas', q.neto);
     apuntarCombate(o.deporte, CombateDeporte(cuando: mesDeHoy, org: o.clave, cat: cat, rivalId: sf.atleta, rival: sf.opponent.name, salio: s, como: r.metodo,
         asalto: r.asalto, antes: r.antesDelLimite, titulo: sf.tituloDeporte, cobro: q.neto, donde: sf.sede?.nombre ?? ''));
+    // El rival y tú, medidos en ese deporte y no por la jaula.
+    final int rivalAqui = a?.nivel.round() ?? sf.opponent.mediaGeneral;
+    String? rompes;
     if (s != Salio.nulo) {
       granNoche(
           gano: s == Salio.gana,
           titulo: sf.tituloDeporte && s == Salio.gana,
-          rivalMedia: sf.opponent.mediaGeneral,
-          tuMedia: currentFighter.mediaGeneral,
+          rivalMedia: rivalAqui,
+          tuMedia: nivelEn(o.deporte).round(),
           metodo: r.metodo,
           asalto: r.asalto,
           tresSeguidas: f.combates.length >= 3 && f.combates.reversed.take(3).every((x) => x.salio == Salio.pierde));
     }
+    if (s == Salio.gana && r.antesDelLimite) rompes = _romperEnDeporte(o.deporte, rivalAqui);
     formarElTecho();
     if (o.deporte == Deporte.boxeo) {
       s == Salio.gana ? victoriasBoxeo++ : s == Salio.pierde ? derrotasBoxeo++ : empatesBoxeo++;
@@ -1463,6 +1467,7 @@ extension DeportesDeLaPartida on Manager {
     if (s == Salio.pierde) texto += _deberesDe(x);
     texto += loQueDejaEnTuCasa(o, s, titulo: sf.tituloDeporte);
     if (f.total == 1 && currentFighter.history.isNotEmpty) texto += '\nTu primera en ${x.nombre.toLowerCase()}. Va aparte del récord de la jaula.';
+    if (rompes != null) texto += '\n$rompes';
     fatigue = (fatigue + 18).clamp(0, 100);
     // La baja médica, antes de que pase delante la otra fecha: si no llegas, se cae.
     final Suspension? sus = suspensionTrasPelea(perdio: s == Salio.pierde, metodo: r.antesDelLimite ? 'KO' : 'DEC', saludCabeza: r.cabeza);
@@ -1575,6 +1580,8 @@ extension DeportesDeLaPartida on Manager {
     apuntarCombate(o.deporte, CombateDeporte(cuando: mesDeHoy, org: o.clave, cat: c.cat, rivalId: a.id, rival: a.nombre, salio: gano ? Salio.gana : Salio.pierde, como: m.resumen, asalto: m.periodo,
         antes: m.forma == FormaDeGanar.final_, titulo: porElCinturon, ronda: c.ronda(0), cobro: q.neto, donde: sf.sede?.nombre ?? ''));
     if (porElCinturon) _titulo(o, c.cat, gano ? Salio.gana : Salio.pierde, a);
+    final String? rompes = _lasNochesDelTapiz(o.deporte, titulo: porElCinturon && gano, vencidos: [if (gano) a.nivel.round()],
+        finalizados: [if (gano && m.forma == FormaDeGanar.final_) a.nivel.round()]);
     final contrato = fichaDe(o.deporte).contrato;
     if (contrato != null && contrato.org == o.clave && contrato.quedan > 0) contrato.quedan--;
     if (q.neto > 0) apuntar('Bolsas', q.neto);
@@ -1589,6 +1596,7 @@ extension DeportesDeLaPartida on Manager {
         : gano ? 'Una sola pelea, sin cuadro y sin mañana. ${a.nombre} te levanta el brazo.' : 'Una sola pelea y es de ${a.nombre}. Os quedáis hablando en el centro, sentados.';
     texto += '\n${_enQueSeVa(q)}';
     texto += loQueDejaEnTuCasa(o, gano ? Salio.gana : Salio.pierde, titulo: porElCinturon);
+    if (rompes != null) texto += '\n$rompes';
     _seAcaba();
     losDeportes
       ..tocado = 0
@@ -1596,6 +1604,37 @@ extension DeportesDeLaPartida on Manager {
     advanceWeek();
     revisarLogrosDeDeporte();
     return CierreDeDeporte(gano ? 'Ganas' : 'Pierdes', texto, bien: gano);
+  }
+
+  /// Las noches del tapiz también mueven el techo: un oro grande, ganar a
+  /// alguien mejor, acabar antes, o tres derrotas seguidas.
+  String? _lasNochesDelTapiz(Deporte d, {required bool titulo, required List<int> vencidos, required List<int> finalizados}) {
+    final f = fichaDe(d);
+    final int tu = nivelEn(d).round();
+    final int mejor = vencidos.isEmpty ? 0 : vencidos.reduce(max);
+    granNoche(
+        gano: titulo || mejor >= tu + 4,
+        titulo: titulo,
+        rivalMedia: mejor,
+        tuMedia: tu,
+        metodo: '',
+        asalto: 0,
+        tresSeguidas: f.combates.length >= 3 && f.combates.reversed.take(3).every((x) => x.salio == Salio.pierde));
+    String? rompes;
+    for (final int nivel in finalizados) {
+      rompes = _romperEnDeporte(d, nivel) ?? rompes;
+    }
+    formarElTecho();
+    return rompes;
+  }
+
+  /// Acabar antes de tiempo siendo joven, en cualquier deporte.
+  String? _romperEnDeporte(Deporte d, int rival) {
+    if (!peleasTu) return null;
+    final ganadas = fichaDe(d).combates.where((x) => x.salio == Salio.gana).toList();
+    return romperElTecho(
+        quality: ((rival - nivelEn(d) + 8.0) / 16.0).clamp(0.0, 1.5),
+        finishRate: ganadas.isEmpty ? 0.0 : ganadas.where((x) => x.antes).length / ganadas.length);
   }
 
   CierreDeDeporte cerrarElTorneo(CuadroDeTorneo c, {Random? rng}) {
@@ -1616,6 +1655,10 @@ extension DeportesDeLaPartida on Manager {
           como: m.resumen, asalto: m.periodo, antes: m.forma == FormaDeGanar.final_, titulo: i == c.rivales.length - 1, ronda: c.ronda(i), cobro: i == c.hechos.length - 1 ? premio - rep : 0, donde: sf.sede?.nombre ?? ''));
     }
     if (premio > 0) apuntar('Bolsas', premio - rep);
+    final String? rompes = _lasNochesDelTapiz(o.deporte,
+        titulo: puesto == 1 && o.nivel.index >= NivelDeOrg.nacional.index,
+        vencidos: [for (int i = 0; i < c.hechos.length; i++) if (c.gano(c.hechos[i])) c.rivales[i].nivel.round()],
+        finalizados: [for (int i = 0; i < c.hechos.length; i++) if (c.gano(c.hechos[i]) && c.hechos[i].forma == FormaDeGanar.final_) c.rivales[i].nivel.round()]);
     if (puesto > 0) f.titulos.add(TituloDeporte(o.clave, c.cat, mesDeHoy, hasta: mesDeHoy, torneo: true, puesto: puesto, juegos: c.juegos));
     final int cuando = mesDeHoy;
     if (puesto == 1) {
@@ -1658,6 +1701,7 @@ extension DeportesDeLaPartida on Manager {
       if (sube != null) texto += '\nCon esto te pueden seleccionar para ${sube.nombre}.';
     }
     if (puesto != 1) texto += _deberesDe(x);
+    if (rompes != null) texto += '\n$rompes';
     _seAcaba();
     final int tocado = losDeportes.tocado;
     losDeportes

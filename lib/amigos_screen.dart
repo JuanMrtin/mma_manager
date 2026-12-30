@@ -338,7 +338,7 @@ class _InvitarScreenState extends State<InvitarScreen> with _ConLaCuenta {
           _punto(Icons.redeem, 'Tu amigo, al canjear tu código: una ventaja de salida, el título Recomendado y el marco Amistad.'),
           _punto(Icons.person_add,
               'Tú, por cada amigo que lo canjee (hasta diez): tres segundas oportunidades y una ventaja de salida. Con el primero, el marco Amistad; con tres, el título Embajador; con diez, Capitán del vestuario.'),
-          _punto(Icons.rocket_launch, 'Una ventaja de salida: al crear una carrera de peleador, 5.000 más y 1.000 seguidores más.'),
+          _punto(Icons.rocket_launch, 'Una ventaja de salida: al crear una carrera de peleador, \$5.000 más y 1.000 seguidores más.'),
           const SizedBox(height: 4),
           Tx('Amigos invitados: ${e.amigosInvitados}', style: AppTheme.body(size: 12, color: AppColors.chalk, weight: FontWeight.w700)),
         ],

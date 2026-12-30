@@ -11089,9 +11089,9 @@ ES: Tu techo no se sortea: lo marca lo que haces. Cerca de él se aprende mucho 
 EN: Your ceiling isn't drawn by lot: what you do sets it. Close to it you learn much more slowly.
 PT: Seu teto não é sorteado: quem define é o que você faz. Perto dele se aprende muito mais devagar.
 
-ES: Al principio no se sabe: se calcula con tus primeras ocho peleas, amateur incluido, y ochenta sesiones de trabajo. Cuentan cómo te vaya, la edad, lo que entrenas, tu disciplina, tu gimnasio, lo completo que seas y cómo te cuides.
-EN: At first nobody knows: it's worked out from your first eight fights, amateur included, and eighty training sessions. Your results, age, training, discipline, gym, how complete you are and how you look after yourself all count.
-PT: No começo não se sabe: é calculado com suas primeiras oito lutas, amador incluído, e oitenta sessões de treino. Contam seus resultados, a idade, o que você treina, sua disciplina, sua academia, o quanto você é completo e como se cuida.
+ES: Al principio no se sabe: se va viendo con tus primeras ocho peleas, en el deporte que sea, y ochenta sesiones de trabajo. Cómo se calcula exactamente no lo sabe nadie.
+EN: At first nobody knows: it shows through your first eight fights, in whatever sport, and eighty sessions of work. Exactly how it is worked out, nobody knows.
+PT: No começo ninguém sabe: vai aparecendo com suas primeiras oito lutas, no esporte que for, e oitenta sessões de trabalho. Como se calcula exatamente, ninguém sabe.
 
 ES: Ya sabemos hasta dónde puedes llegar, y es muy arriba. Te lo has ganado con tus primeras peleas y con el trabajo.
 EN: We now know how far you can go, and it's very high. You've earned it with your first fights and your work.
