@@ -8,7 +8,6 @@ import 'package:mma_manager/app_lang.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/home_screen.dart';
-import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/titulos.dart';

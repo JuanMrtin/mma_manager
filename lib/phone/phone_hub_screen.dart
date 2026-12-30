@@ -673,7 +673,9 @@ typedef _PaginaDeApps = ({String? titulo, List<List<PhoneApp>> filas});
 List<_PaginaDeApps> _repartir(List<PhoneApp> apps, {required int columnas, required int filas}) {
   final Set<String> puestas = {for (final g in kGruposDeApps) ...g.$2};
   final grupos = <(String?, List<PhoneApp>)>[
-    if (apps.length <= columnas * 2 && filas > 1)
+    // Si caben de un vistazo (tres filas como mucho), sin repartir: los cambios
+    // de oficio no se esconden en otra página.
+    if (apps.length <= columnas * min(filas, 3) && filas > 1)
       (null, apps)
     else ...[
       for (final (nombre, ids) in kGruposDeApps) (nombre, [for (final id in ids) ...apps.where((a) => a.id == id)]),

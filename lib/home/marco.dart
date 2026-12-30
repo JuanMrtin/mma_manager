@@ -41,8 +41,13 @@ extension _Marco on _HomeScreenState {
             ]),
           )
         else ...[
-          RotuloInclinado(
-            child: Tx(_rotulo(m), style: AppTheme.display(size: 14, color: skin.onPrimary, spacing: 0.8)),
+          // Con tope de ancho: con la letra grande del móvil se encoge en vez de
+          // sacar los botones de la pantalla.
+          _conTope(
+            104,
+            RotuloInclinado(
+              child: Tx(_rotulo(m), style: AppTheme.display(size: 14, color: skin.onPrimary, spacing: 0.8)),
+            ),
           ),
           const SizedBox(width: 10),
         ],
@@ -62,8 +67,11 @@ extension _Marco on _HomeScreenState {
         // Sin botón de anuncio: el dinero por anuncio sale en momentos concretos
         // (saldo bajo, rescate), no como un grifo. El jugador: "dos anuncios al
         // mes es demasiado; como salen está bien, de vez en cuando".
-        Tx(fmtDinero(m.money),
-            style: AppTheme.stat(size: 20, color: m.money < 0 ? AppColors.danger : AppColors.gold)),
+        _conTope(
+          112,
+          Tx(fmtDinero(m.money),
+              maxLines: 1, style: AppTheme.stat(size: 20, color: m.money < 0 ? AppColors.danger : AppColors.gold)),
+        ),
         const SizedBox(width: 4),
         // La tienda y los ajustes, fuera del móvil y a mano en cualquier pestaña.
         TutorialAncla(
@@ -92,6 +100,12 @@ extension _Marco on _HomeScreenState {
       ]),
     );
   }
+
+  /// Como mucho [ancho]: lo que pase de ahí se dibuja más pequeño.
+  Widget _conTope(double ancho, Widget hijo) => ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: ancho),
+        child: FittedBox(fit: BoxFit.scaleDown, child: hijo),
+      );
 
   /// Para quién peleas; viviendo de otro deporte, cuál.
   String _rotulo(Manager m) => _miDeporte == null ? m.ligaDelJugador?.siglas ?? 'LIBRE' : rotuloDeDeporte(_miDeporte!);

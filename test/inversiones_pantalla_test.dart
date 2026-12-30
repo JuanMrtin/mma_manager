@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mma_manager/inversiones_screen.dart';
 import 'package:mma_manager/league.dart';
+import 'package:mma_manager/promotoras_de_la_partida.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 
 import 'apoyo/capturas.dart';
@@ -49,6 +50,8 @@ void main() {
     await _esperar(t);
     expect(m.participaciones.single.liga, barata.acronym);
 
+    // La promotora despega: tu parte vale más y rinde más.
+    m.promotorasDelMundo.casas[barata.acronym]!.publico = 70;
     await t.tap(find.byKey(const Key('inversiones_tuyas')));
     await _esperar(t, 20);
     expect(find.byKey(Key('parte_${barata.acronym}')), findsOneWidget);

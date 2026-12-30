@@ -367,25 +367,6 @@ extension _Prepelea on _HomeScreenState {
           color: plan == null ? AppColors.warning : AppTheme.skin.ink,
           onTap: _elegirPlan,
         ),
-      if (m.entrenasContraSuDoble || m.puedesTraerSuDoble)
-        TarjetaDePrepelea(
-          key: const Key('tarjetaDoble'),
-          icono: Icons.people_alt,
-          titulo: 'Un sparring como él',
-          estado: m.entrenasContraSuDoble ? 'Entrenando contra su doble' : 'Sin traer',
-          detalle: m.entrenasContraSuDoble
-              ? 'Con su guardia y su estilo: en la jaula te sorprende menos.'
-              : '${guardiaDe(s.opponent)}, como ${s.opponent.name}. Cuesta \$${m.costeDelSparringImitador} y cansa.',
-          color: m.entrenasContraSuDoble ? AppColors.gold : AppColors.chalk,
-          onTap: m.entrenasContraSuDoble
-              ? null
-              : () {
-                  late String texto;
-                  _recarga(() => texto = m.traerSuDoble());
-                  _autoSave();
-                  _avisarArriba(traducir(texto));
-                },
-        ),
       if (!s.isKotsFight)
         TarjetaDePrepelea(
           key: const Key('tarjetaCampamentoFuera'),
@@ -411,6 +392,25 @@ extension _Prepelea on _HomeScreenState {
               : '$diasCamp días trabajado${campHecho ? '' : ' (aún verde)'}',
           color: nivel == NivelDeCampamento.casa ? AppColors.chalk : AppColors.gold,
           onTap: nivel != NivelDeCampamento.total ? _elegirCampamento : null,
+        ),
+      if (m.entrenasContraSuDoble || m.puedesTraerSuDoble)
+        TarjetaDePrepelea(
+          key: const Key('tarjetaDoble'),
+          icono: Icons.people_alt,
+          titulo: 'Un sparring como él',
+          estado: m.entrenasContraSuDoble ? 'Entrenando contra su doble' : 'Sin traer',
+          detalle: m.entrenasContraSuDoble
+              ? 'Con su guardia y su estilo: en la jaula te sorprende menos.'
+              : '${guardiaDe(s.opponent)}, como ${s.opponent.name}. Cuesta \$${m.costeDelSparringImitador} y cansa.',
+          color: m.entrenasContraSuDoble ? AppColors.gold : AppColors.chalk,
+          onTap: m.entrenasContraSuDoble
+              ? null
+              : () {
+                  late String texto;
+                  _recarga(() => texto = m.traerSuDoble());
+                  _autoSave();
+                  _avisarArriba(traducir(texto));
+                },
         ),
     ];
   }
