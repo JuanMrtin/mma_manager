@@ -1132,6 +1132,9 @@ Manager({
          // con las de fábrica y su mercado se aplica al cargarla.
          aplicarLigas();
 
+         // Los nombres que cambian son de cada partida.
+         nombresCambiados.clear();
+
          // --- PASO 0: GIMNASIO DE ARRANQUE ---
          // Toda partida nueva empieza en el gym barato ($300/mes, sin requisito
          // de reputación). Se fija aquí y no en la UI para que no dependa de
@@ -16122,6 +16125,9 @@ Manager({
     _hito(TipoHito.vida, aCasa ? 'Vuelves a casa' : 'Te mudas a ${destino.ciudad}', detalle: destino.descripcion);
     return partes;
   }
+
+  /// Un gimnasio pasa a llamarse [nombre], en todas partes.
+  void renombrarGimnasio(String clave, String nombre) => nombresCambiados[clave] = nombre;
 
   // ── Se vive donde se entrena ─────────────────────────────────────────────
 

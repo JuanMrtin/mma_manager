@@ -3,10 +3,15 @@
 enum GymSpecialty { striking, grappling, wrestling, bjj, balanced, mma }
 enum GymTier { basico, medio, elite, legendary }
 
+/// Los gimnasios que han cambiado de nombre en esta partida (clave y nombre
+/// nuevo): todo lo que enseña un gimnasio lee el nombre de aquí.
+final Map<String, String> nombresCambiados = {};
+
 class Gym {
   /// Con esto se guarda y se recuerda: no cambia aunque cambie el nombre.
   final String clave;
-  final String name;
+  final String _name;
+  String get name => nombresCambiados[clave] ?? _name;
   final String description;
   final GymSpecialty specialty;
   final int monthlyCost;
@@ -14,7 +19,8 @@ class Gym {
   final GymTier tier;
   final int minReputation;
   final String region;
-  const Gym({required this.clave, required this.name, required this.description, required this.specialty, required this.monthlyCost, required this.qualityMultiplier, required this.tier, required this.minReputation, required this.region});
+  const Gym({required this.clave, required String name, required this.description, required this.specialty, required this.monthlyCost, required this.qualityMultiplier, required this.tier, required this.minReputation, required this.region})
+      : _name = name;
 }
 
 enum CoachSpecialty { striking, grappling, wrestling, bjj, conditioning, nutrition, sports_psych }

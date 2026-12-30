@@ -1168,6 +1168,7 @@ class SaveGame {
     'nochesGrandes': m.nochesGrandes,
     'medallasGrappling': m.medallasDeGrappling,
     if (m.ciudadBase != null) 'ciudadBase': m.ciudadBase,
+    if (nombresCambiados.isNotEmpty) 'gimnasiosRenombrados': {...nombresCambiados},
     'mesesEnLaBase': m.mesesEnLaBase,
     'calorDeRivalidad': m.calorDeRivalidad,
     if (m.segundaVida != null) 'segundaVida': m.segundaVida!.toJson(),
@@ -1825,6 +1826,9 @@ class SaveGame {
     m.nochesEnormes = (d['nochesEnormes'] as num?)?.toInt() ?? rodaje.enormes;
     m.medallasDeGrappling = [for (final x in (d['medallasGrappling'] as List?) ?? const []) '$x'];
     m.ciudadBase = d['ciudadBase'] as String?;
+    nombresCambiados.addAll({
+      for (final e in ((d['gimnasiosRenombrados'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}',
+    });
     m.mesesEnLaBase = (d['mesesEnLaBase'] as num?)?.toInt() ?? 0;
     m.segundaVida = d['segundaVida'] is Map ? SegundaVida.fromJson(d['segundaVida'] as Map) : null;
     m.calorDeRivalidad = {

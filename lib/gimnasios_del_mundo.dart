@@ -57,7 +57,8 @@ int redondeaCien(num x) => (x / 100).round() * 100;
 class GimnasioVivo {
   /// La de `Gym.clave`, o 'casa.x' en los que no estaban en esa lista.
   final String clave;
-  final String nombre;
+  final String _nombre;
+  String get nombre => nombresCambiados[clave] ?? _nombre;
   final String region;
   final String ciudad;
   final int fundado;
@@ -102,7 +103,7 @@ class GimnasioVivo {
 
   GimnasioVivo({
     required this.clave,
-    required this.nombre,
+    required String nombre,
     required this.region,
     required this.ciudad,
     required this.fundado,
@@ -128,7 +129,8 @@ class GimnasioVivo {
     this.sinFigura = 0,
     this.sinEntrenador = 0,
     this.cerrado = 0,
-  })  : nombreDelDueno = nombreDelDueno ?? fundador,
+  })  : _nombre = nombre,
+        nombreDelDueno = nombreDelDueno ?? fundador,
         gente = gente ?? {},
         campeones = campeones ?? [];
 
@@ -149,7 +151,7 @@ class GimnasioVivo {
               : GymTier.basico;
 
   List<Object> toRow() => [
-        clave, nombre, region, ciudad, fundado, fundador, especialidad.name, filosofia.name, dueno.name, nombreDelDueno,
+        clave, _nombre, region, ciudad, fundado, fundador, especialidad.name, filosofia.name, dueno.name, nombreDelDueno,
         (hoy * 10).round(), (siempre * 10).round(), caja, deuda, nivel, tecnicos, sedes, gestion, alquiler,
         [for (final e in gente.entries) ...[e.key, e.value]],
         [for (final c in campeones) [c.$1, c.$2, c.$3]],

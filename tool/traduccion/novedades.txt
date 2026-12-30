@@ -2907,3 +2907,11 @@ PT: Você vai se mudar para {0}. Mudança: {1}
 ES: entrenas en {0}
 EN: you now train at {0}
 PT: agora você treina na {0}
+
+ES: Desde hoy el gimnasio del barrio se llama {0}.
+EN: From today the neighbourhood gym is called {0}.
+PT: A partir de hoje a academia do bairro se chama {0}.
+
+ES: Más de uno pasará por delante para hacerse la foto.
+EN: More than one person will walk past just to take a picture.
+PT: Mais de um vai passar na frente só para tirar foto.
