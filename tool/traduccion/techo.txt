@@ -224,10 +224,6 @@ ES: Aprender a pelear con uno
 EN: Learn to fight with one
 PT: Aprender a lutar com um só
 
-ES: Seguir igual
-EN: Carry on as before
-PT: Seguir igual
-
 ES: Lo que era una limpieza es una reconstrucción.
 EN: What would have been a clean-up is now a reconstruction.
 PT: O que era uma limpeza virou uma reconstrução.

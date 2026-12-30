@@ -17709,7 +17709,7 @@ const Map<String, String> kEsEn = {
   'Seguir hasta que se rompan': 'Keep going until they fall apart',
   'Seguir hasta que tú digas': 'Go on until you say so',
   'Seguir hasta tener otra': 'Keep going until there\'s another',
-  'Seguir igual': 'Carry on as before',
+  'Seguir igual': 'Carry on the same',
   'Seguir igual, cambiar de estilo o cambiar de deporte.': 'Carrying on as you are, changing style or changing sport.',
   'Seguir juntos': 'Stay together',
   'Seguir la pelea': 'Back to the fight',

@@ -17709,7 +17709,7 @@ const Map<String, String> kEsPt = {
   'Seguir hasta que se rompan': 'Continuar até se romperem',
   'Seguir hasta que tú digas': 'Continuar até você dizer',
   'Seguir hasta tener otra': 'Continuar até ter outra',
-  'Seguir igual': 'Seguir igual',
+  'Seguir igual': 'Continuar igual',
   'Seguir igual, cambiar de estilo o cambiar de deporte.': 'Seguir igual, mudar de estilo ou mudar de esporte.',
   'Seguir juntos': 'Continuar juntos',
   'Seguir la pelea': 'Voltar à luta',
