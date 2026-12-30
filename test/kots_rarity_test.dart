@@ -81,7 +81,9 @@ void main() {
     for (int i = 0; i < carreras; i++) {
       total += _ofertas(null, 2, db);
     }
-    expect(total / carreras, lessThan(0.5), reason: '${total / carreras}');
+    // Lo normal es 0,39 (un año esperando y otro con el 0,27% por avance), y con
+    // 80 carreras baila: con el listón en 0,5 fallaba alguna vez sin motivo.
+    expect(total / carreras, lessThan(0.6), reason: '${total / carreras}');
   });
 
   test('nunca salen dos ofertas con menos de año y medio de diferencia', () {

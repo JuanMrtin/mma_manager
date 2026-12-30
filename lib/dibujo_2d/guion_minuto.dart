@@ -6,7 +6,10 @@ part of 'escena.dart';
 /// Un tramo que dibujar: cada uno con su número, para saber cuándo cambia, y
 /// cómo están al empezarlo.
 class Tramo {
-  const Tramo(this.n, this.sucesos, {this.posicion = FightState.standing, this.arriba = 0});
+  const Tramo(this.n, this.sucesos, {this.posicion = FightState.standing, this.arriba = 0, this.nuevoAsalto = false});
+
+  /// El primer minuto de un asalto: empiezan en el centro.
+  final bool nuevoAsalto;
   final int n;
   final List<Suceso> sucesos;
   final FightState posicion;
@@ -485,5 +488,5 @@ Tramo guionDelMinuto({
       guion.add(Suceso(ms, manda, Accion.separacion, posicion: FightState.standing));
     }
   }
-  return Tramo(n, guion, posicion: empieza, arriba: empiezaArriba);
+  return Tramo(n, guion, posicion: empieza, arriba: empiezaArriba, nuevoAsalto: antes.minuto == 1);
 }

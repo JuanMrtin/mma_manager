@@ -719,8 +719,13 @@ void main() {
     t.view.physicalSize = const Size(360 * 3, 640 * 3);
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
+    // Una de cada nueve acaba antes del primer descanso (un nocaut es un
+    // nocaut): se prueba las veces que haga falta, con el azar sembrado.
+    sembrarAzar(11);
+    addTearDown(() => sembrarAzar(null));
     bool visto = false;
-    for (int intento = 0; intento < 4 && !visto; intento++) {
+    final List<String> queHubo = [];
+    for (int intento = 0; intento < 12 && !visto; intento++) {
       await t.pumpWidget(const SizedBox());
       await t.pumpWidget(MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -746,8 +751,11 @@ void main() {
         await t.pump(const Duration(seconds: 2));
       }
       visto = find.textContaining('¿QUÉ LE DICES?').evaluate().isNotEmpty;
+      if (!visto) {
+        queHubo.add(find.textContaining('COMBATE TERMINADO').evaluate().isNotEmpty ? 'terminada' : 'sin botón ni descanso');
+      }
     }
-    expect(visto, isTrue, reason: 'tras el primer asalto llega el descanso');
+    expect(visto, isTrue, reason: 'tras el primer asalto llega el descanso: $queHubo');
     await _foto(t, 'tanda4_3_descanso');
     await t.tap(find.text('AJUSTE'));
     await t.pump(const Duration(milliseconds: 300));

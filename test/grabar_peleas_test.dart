@@ -7,6 +7,7 @@
 // la cámara más cerca, la luz detrás y el rótulo de lo que se ve, sin adelantarse
 // ni quedarse atrás. Ahora, con las marcas del castigo,
 // el cansancio, las estelas y los flashes. Y con la pausa tras cada punto.
+// Y con la reja, las cuerdas y la valla, los rótulos y la cámara lenta.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;

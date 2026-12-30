@@ -27,7 +27,9 @@ import '../sfx_service.dart';
 import '../tatami.dart';
 import '../theme/app_theme.dart';
 import '../theme/marca.dart';
+import '../widgets/tx.dart';
 
+part 'borde.dart';
 part 'coreografia.dart';
 part 'gestos.dart';
 part 'guion_minuto.dart';
@@ -689,6 +691,13 @@ class _Guion {
   /// Las demás llaves del asalto.
   final List<_Agarres> masAgarres;
 
+  /// Los ratos con alguien contra el borde, y los que van a cámara lenta.
+  final List<_Arrimado> arrimados;
+  final List<(double, double)> lentos;
+
+  /// Los rótulos de los grandes momentos: de cuándo a cuándo y qué dicen.
+  final List<(double, double, String)> carteles;
+
   _Agarres? agarresEn(double t) {
     for (final _Agarres x in masAgarres) {
       if (x.peso(t) > 0) return x;
@@ -727,6 +736,9 @@ class _Guion {
     this.masAgarres = const [],
     this.soloHombro = false,
     this.losDosPegan = false,
+    this.arrimados = const [],
+    this.lentos = const [],
+    this.carteles = const [],
   });
 
   /// Los dos, con lo que tocan en su sitio: el golpe en la superficie de la
@@ -2557,6 +2569,11 @@ class _Fotograma {
   /// saca fotos.
   final List<(int, double)> destellos;
 
+  /// El borde contra el que hay alguien (-1, 1 o 0 si nadie), cuánto se ve,
+  /// cuánto cede y cuánto tiembla.
+  final int borde;
+  final double bordeAlfa, bordeApoyo, bordeTiembla;
+
   const _Fotograma({
     required this.seg,
     required this.lento,
@@ -2590,6 +2607,10 @@ class _Fotograma {
     required this.colorConfeti,
     required this.bullicio,
     this.destellos = const [],
+    this.borde = 0,
+    this.bordeAlfa = 0,
+    this.bordeApoyo = 0,
+    this.bordeTiembla = 0,
   });
 }
 
@@ -2816,6 +2837,7 @@ class _Escena extends CustomPainter {
     canvas.translate(-f.foco.dx, -f.foco.dy);
     _laJaulaEn(canvas, s);
     if (deCerca) _luzSobreEllos(canvas);
+    _pintarElBorde(canvas, f.borde, f.bordeAlfa, apoyo: f.bordeApoyo, tiembla: f.bordeTiembla);
     _losDibujados(canvas);
     final Offset? aprieta = f.dondeAprieta;
     if (aprieta != null) _apuro(canvas, aprieta, f.apuro);
@@ -3061,8 +3083,9 @@ class _Escena extends CustomPainter {
     );
     // Las siluetas no cambian: una imagen, que se corre con la cámara.
     final ui.Image im = _siluetas(s);
+    // Contra el borde la cámara se va mucho de lado: sin dejar hueco.
     canvas.drawImageRect(im, Rect.fromLTWH(0, 0, im.width.toDouble(), im.height.toDouble()),
-        Rect.fromLTWH(par.dx - _margenPublico, arriba - _margenPublico, s.width + 2 * _margenPublico, _altoPublico(s)),
+        Rect.fromLTWH(par.dx.clamp(-_margenPublico, _margenPublico) - _margenPublico, arriba - _margenPublico, s.width + 2 * _margenPublico, _altoPublico(s)),
         _imagenSuave);
   }
 

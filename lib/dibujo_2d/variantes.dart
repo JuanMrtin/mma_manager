@@ -146,6 +146,7 @@ List<_Manera> _manerasDe(Accion a, Zona zona, {required bool dePie}) => switch (
           if (dePie) _m(_martilloP, _Parte.manoT, true),
           _m(_directoP.con(tronco: 14, mD: 20, mT: -44, rT: -20), _Parte.manoT),
           if (dePie) _m(_directoPasoP, _Parte.manoT),
+          if (dePie && zona == Zona.cabeza) _m(_supermanP.con(hT: 104, cT: 96), _Parte.manoT),
         ],
       Accion.gancho => [
           _m(_ganchoP, _Parte.manoT),
@@ -157,6 +158,8 @@ List<_Manera> _manerasDe(Accion a, Zona zona, {required bool dePie}) => switch (
           if (dePie) _m(_martilloP.con(hT: 140, cT: 130), _Parte.manoT, true),
           if (dePie && zona == Zona.cabeza) _m(_checkP, _Parte.manoD),
           if (zona == Zona.cuerpo) _m(_palaP, _Parte.manoT),
+          // El gancho saltando, sin haber tirado antes el jab.
+          if (dePie && zona == Zona.cabeza) _m(_ganchoDelanteP.con(y: 0.57, mD: 52, rD: -34), _Parte.manoD),
         ],
       Accion.uppercut => [
           _m(_uppercutP, _Parte.manoT),
@@ -178,6 +181,7 @@ List<_Manera> _manerasDe(Accion a, Zona zona, {required bool dePie}) => switch (
           _m(zona == Zona.cabeza ? _rodillaAltaP : _rodillazoP.con(tronco: -14, mT: 84, rT: -40), _Parte.rodillaT),
           if (dePie) _m(_rodillaSaltoP, _Parte.rodillaT),
           if (dePie) _m(_rodillaCurvaP, _Parte.rodillaT),
+          if (dePie) _m(_rodillazoP.con(y: 0.53, tronco: -6, mT: 114, rT: -10), _Parte.rodillaT),
         ],
       Accion.patadaBaja => [
           _m(_patadaBajaP, _Parte.pieT),
@@ -206,6 +210,8 @@ List<_Manera> _manerasDe(Accion a, Zona zona, {required bool dePie}) => switch (
           _m(_talonP, _Parte.pieT, true),
           _m(_preguntaP, _Parte.pieT),
           if (dePie) _m(_altaSaltoP, _Parte.pieT),
+          // La frontal a la cara.
+          if (dePie) _m(_frontalP.con(mT: 132, rT: 124, tronco: -32), _Parte.pieT),
         ],
       _ => [_m(_golpeAbajoP, _Parte.manoT)],
     };
@@ -222,7 +228,15 @@ _Postura _encaja(Zona zona, double x, double fuerza, int v) => switch (zona) {
     };
 
 /// Cómo se libra de uno que no entra.
-_Postura _defiende(Zona zona, double x, int v, {required bool dePie}) => switch (v % 9) {
+_Postura _defiende(Zona zona, double x, int v, {required bool dePie}) => switch (v % 13) {
+      // Se hunde por debajo de lo que va a la cabeza.
+      9 => zona == Zona.cabeza && dePie ? _agacheP.con(tronco: 66, y: 0.34, cabeza: 10).en(x, -1) : _bloqueoP.en(x + 0.02, -1),
+      // Se echa atrás del todo y le pasa rozando.
+      10 => zona == Zona.cabeza && dePie ? _atrasP.con(tronco: -56, cabeza: -4, y: 0.43, mD: 46, rD: 4).en(x + 0.04, -1) : _atrasP.en(x + 0.09, -1),
+      // Gira el hombro y lo deja resbalar.
+      11 => zona == Zona.piernas ? _frenaPataP.en(x, -1) : _ladeoP.con(tronco: -14, hD: 20, cD: 60).en(x + 0.02, -1),
+      // Lo desvía con la mano.
+      12 => _apartaP.con(hD: 98, cD: 128, tronco: -6).en(x + 0.01, -1),
       // Muralla con los dos antebrazos, se echa muy atrás o pivota fuera.
       6 => _bloqueoP.con(tronco: 30, y: 0.43, cabeza: 24).en(x, -1),
       7 => dePie && zona == Zona.cabeza
@@ -239,7 +253,26 @@ _Postura _defiende(Zona zona, double x, int v, {required bool dePie}) => switch 
     };
 
 /// Los que se miden sin pegar: cada vez una cosa.
-_Par _bregaDePie(int vez) => switch (vez % 18) {
+_Par _bregaDePie(int vez) => switch (vez % 28) {
+      // Dan vueltas: hacia un lado y hacia el otro.
+      18 => (_guardia(-0.23, 1, 1), _guardia(0.42, -1)),
+      19 => (_guardia(-0.43), _guardia(0.23, -1, 1)),
+      // Se tocan los guantes buscando el hueco.
+      20 => (_jabP.con(hD: 82, cD: 112, tronco: 8).en(-0.26), _jabP.con(hD: 82, cD: 112, tronco: 8).en(0.26, -1)),
+      // Amaga la patada y el otro levanta la pierna.
+      21 => (_oblicuaP.con(mD: 30, rD: 20).en(-0.30), _frenaPataP.con(mD: 58).en(0.33, -1)),
+      // Los dos cambian de nivel a la vez.
+      22 => (_agacheP.en(-0.32), _agacheP.con(tronco: 30).en(0.33, -1)),
+      // Uno suelta los brazos para descansarlos.
+      23 => (_sueltaP.con(hD: 40, cD: 60, tronco: -6).en(-0.38), _guardia(0.30, -1, 1)),
+      // Avanza tapado y el otro sale de lado.
+      24 => (_guardia(-0.27).con(tronco: 22, cabeza: 16), _ladeoP.en(0.34, -1)),
+      // Cara a cara: ninguno da un paso atrás.
+      25 => (_retaP.en(-0.31), _retaP.en(0.31, -1)),
+      // Lo aparta de un empujón.
+      26 => (_empujaP.con(hD: 70, cD: 110).en(-0.24), _atrasP.en(0.43, -1)),
+      // Vuelven los dos a su distancia, rebotando.
+      27 => (_guardia(-0.41, 1, 1), _guardia(0.41, -1, 1)),
       // Cambia de guardia, rebota hondo, baja las manos, avanza cerrado...
       11 => (_guardia(-0.31, 1, 1).con(hD: 24, cD: 165, hT: 44, cT: 158, mD: -20, rD: -10, mT: 24, rT: 4), _guardia(0.34, -1)),
       12 => (_guardia(-0.34).con(y: 0.42, mD: 48, rD: -14, mT: -14, rT: -40), _guardia(0.33, -1, 1)),

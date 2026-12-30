@@ -89,6 +89,10 @@ class _Seguimos {
 
   /// Lo que se han ido por el tapiz o la jaula.
   double rumbo = 0;
+
+  /// Contra qué borde estaban y cuánto corridos.
+  int pared = 0;
+  double corre = 0;
   FightState posSuelo = FightState.groundGuard;
 
   /// Qué golpes y qué llaves se llevan vistos, para seguir el turno.
@@ -140,8 +144,14 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   final ValueNotifier<int> _ms = ValueNotifier(0);
   late final _Seguimos _estado = _Seguimos()
     ..veces.addAll({
-      if (widget.empiezaPor > 0)
-        for (final Accion a in Accion.values) a: widget.empiezaPor - 1,
+      // Cada pelea empieza cada cosa por un sitio distinto.
+      for (final Object de in <Object>[
+        ...Accion.values,
+        'derribo', 'parada', 'caida', 'levantarse', 'reja', 'llave', 'acorrala', 'derriboEnElBorde', 'defiende',
+        for (final FightState p in FightState.values) ('ver', p),
+        for (final Zona z in Zona.values) ('encaja', z),
+      ])
+        de: widget.empiezaPor > 0 ? widget.empiezaPor - 1 : _semillaDeLaPelea('${widget.yo}|${widget.rival}|$de') % 24 - 1,
     });
   _Coreografia? _coreo;
   _Movimiento? _mov;
@@ -504,6 +514,12 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
                 : _Sitio.suelo
         ..arriba = tramo.arriba
         ..posSuelo = tramo.posicion == FightState.standing || tramo.posicion == FightState.clinch ? _estado.posSuelo : tramo.posicion;
+      // Cada asalto empieza en el centro.
+      if (tramo.nuevoAsalto) {
+        _estado
+          ..pared = 0
+          ..corre = 0;
+      }
     }
     final int desde = min(_animados, widget.lances.length);
     final _Sitio sitio = _estado.sitio;
@@ -521,6 +537,13 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       ..arriba = arriba
       ..posSuelo = pos
       ..rumbo = _estado.rumbo
+      ..conBorde = _lugarDe2D(widget.deporte) != LugarDelVideo.tapiz
+      ..pared = _estado.pared
+      ..corre = _estado.corre
+      .._arrimadoDesde = _estado.pared == 0 ? null : 0
+      ..plante0 = _semillaDeLaPelea('${widget.yo}|${widget.rival}|a') % 5
+      ..plante1 = _semillaDeLaPelea('${widget.yo}|${widget.rival}|b') % 5
+      ..desfase = _semillaDeLaPelea('${widget.rival}|${widget.yo}') % 28
       ..arbitro = _arbitroFuera
       ..veces = _estado.veces;
     m.clave(0, m.neutro());
@@ -552,8 +575,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     if (!acabada) m.apoyar(libre, total.toDouble());
     m.soltar();
     if (acabada) {
-      final _Clave u = m.claves.last;
-      m.clave(total, (u.a, u.r), capas: u.capas);
+      m.quietos(total);
     } else {
       m.clave(total, m.neutro());
     }
@@ -562,8 +584,11 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         ..sitio = m.sitio
         ..arriba = m.arriba
         ..posSuelo = m.posSuelo
-        ..rumbo = m.rumbo;
+        ..rumbo = m.rumbo
+        ..pared = m.pared
+        ..corre = m.corre;
     }
+    m.cerrarElBorde();
     m.planos.sort((a, b) => a.t.compareTo(b.t));
     m.apuro.sort((a, b) => a.$1.compareTo(b.$1));
     final _Coreografia c = _Coreografia(
@@ -578,6 +603,9 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         rotulo: '',
         apuro: m.apuro,
         masAgarres: m.agarres,
+        arrimados: m.arrimados,
+        lentos: m.lentos,
+        carteles: m.carteles,
         losDosPegan: true,
         enPelea: true,
       ),
@@ -669,7 +697,12 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
 
   void _tic(Duration pasado) {
     final _Coreografia c = _coreo!;
-    final double deprisa = MediaQuery.disableAnimationsOf(context) ? 1000 : widget.velocidad;
+    double deprisa = MediaQuery.disableAnimationsOf(context) ? 1000 : widget.velocidad;
+    // Lo gordo, a cámara lenta: se ve cómo llega y cómo cae.
+    if (!MediaQuery.disableAnimationsOf(context) && c.guion.lentos.isNotEmpty && _msVistos < c.guion.ms) {
+      final double t = c.guion.tDe(_msVistos / c.guion.ms);
+      if (c.guion.lentos.any((x) => t >= x.$1 && t <= x.$2)) deprisa *= 0.45;
+    }
     _msVistos += (pasado - _ultimoTic).inMicroseconds * deprisa / 1000;
     _ultimoTic = pasado;
     final int dur = c.guion.ms;
@@ -856,6 +889,20 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     }
     _notar(_a, 0);
     _notar(_b, 1);
+    int borde = 0;
+    double bordeAlfa = 0, bordeApoyo = 0;
+    for (final _Arrimado x in g.arrimados) {
+      if (t < x.desde || t > x.hasta) continue;
+      // Entra y sale fundido; el que viene de antes o sigue después, entero.
+      final double entra = x.desde <= 0 ? 1 : (t - x.desde) * g.ms / 260;
+      final double sale = x.hasta >= 1 ? 1 : (x.hasta - t) * g.ms / 260;
+      borde = x.lado;
+      bordeAlfa = max(0, min(1, min(entra, sale)));
+      for (final _Huesos h in [a, b]) {
+        final double espalda = max(h.cadera.dx * borde, h.cuello.dx * borde) + 0.09;
+        bordeApoyo = max(bordeApoyo, (espalda - _xDelBorde).clamp(0.0, 0.16));
+      }
+    }
     final (double zoom, Offset previsto) = g.camara(t);
     // De cerca, la cámara va con ellos: el centro, donde estén de verdad.
     final Offset foco = Offset(previsto.dx * 0.3 + (a.cadera.dx + b.cadera.dx) * 0.35, previsto.dy);
@@ -885,6 +932,10 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       rodea: k.rodea,
       arcos: estelas,
       destellos: destellos,
+      borde: borde,
+      bordeAlfa: bordeAlfa,
+      bordeApoyo: bordeApoyo,
+      bordeTiembla: sin(seg * 46) * min(0.05, temblor * 0.008),
       apuro: apuro,
       dondeAprieta: dondeAprieta,
       aspectoActor: _a,
@@ -911,8 +962,20 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         child: RepaintBoundary(
           child: ValueListenableBuilder<int>(
             valueListenable: _ms,
-            builder: (context, ms, _) =>
-                CustomPaint(size: Size.infinite, painter: _Escena(_fotograma(ms / _coreo!.guion.ms), deCerca: true)),
+            builder: (context, ms, _) {
+              final _Guion g = _coreo!.guion;
+              final double f = ms / g.ms;
+              final Widget dibujo = CustomPaint(size: Size.infinite, painter: _Escena(_fotograma(f), deCerca: true));
+              String? cartel;
+              if (f < 1 && g.carteles.isNotEmpty) {
+                final double t = g.tDe(f);
+                for (final c in g.carteles) {
+                  if (t >= c.$1 && t <= c.$2) cartel = c.$3;
+                }
+              }
+              if (cartel == null) return dibujo;
+              return Stack(fit: StackFit.expand, children: [dibujo, _Rotulo(cartel)]);
+            },
           ),
         ),
       ),
@@ -961,4 +1024,29 @@ class _Relleno {
             Gesto.frenaLaPatada,
           ], [], [Accion.jab, Accion.directo, Accion.patadaBaja, Accion.patadaCuerpo]),
       };
+}
+
+/// El rótulo de un gran momento, arriba del todo para no tapar la pelea.
+class _Rotulo extends StatelessWidget {
+  const _Rotulo(this.texto);
+
+  final String texto;
+
+  @override
+  Widget build(BuildContext context) => Align(
+        alignment: Alignment.topCenter,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 10, left: 10, right: 10),
+          child: DecoratedBox(
+            decoration: const ShapeDecoration(
+              color: Color(0xE6140A0D),
+              shape: CintaBorder(side: BorderSide(color: AppColors.oroLogo, width: 1.5)),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
+              child: Tx(texto, textAlign: TextAlign.center, style: AppTheme.display(size: 18, color: AppColors.oroLogo)),
+            ),
+          ),
+        ),
+      );
 }
