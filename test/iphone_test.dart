@@ -11,11 +11,13 @@ import 'package:mma_manager/cuenta.dart';
 void main() {
   tearDown(() => debugDefaultTargetPlatformOverride = null);
 
-  test('en un iPhone, invitar y el QR no llevan a Google Play', () {
+  test('invitar es solo con el código, y en un iPhone nada nombra a Google', () {
     final e = EstadoDeCuenta.nueva(20261224, Random(4));
     final p = e.perfilPublico(Cuenta.hoy);
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
-    expect(textoDeInvitacion(e.codigo), contains('play.google.com'));
+    // Sin enlaces en ningún móvil: se invita solo con el código.
+    expect(textoDeInvitacion(e.codigo), contains(e.codigo));
+    expect(textoDeInvitacion(e.codigo), isNot(contains('http')));
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     for (final t in [textoDeInvitacion(e.codigo), qrDelPerfil(p), textoDelPerfil(p)]) {
       expect(t.toLowerCase(), isNot(contains('google')), reason: t);

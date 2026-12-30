@@ -6203,6 +6203,7 @@ Manager({
         !firmados.contains(x.name) &&
         !esCompanero(x.name) &&
         !_enLaAgenda(x.name) &&
+        !_teEsperaParaUnificar(x) &&
         puedePelear(x, year, month);
     final List<Fighter> libres = _divisionDelMundo(liga.acronym, f.weightClass).where(libre).toList();
     if (libres.isEmpty) return null;
@@ -16682,6 +16683,15 @@ Manager({
     return x;
   }
 
+  /// El campeón que viene a unificar contigo te espera: no pelea aparte, que si
+  /// perdiera ya no habría qué unificar.
+  bool _teEsperaParaUnificar(Fighter f) {
+    final League? liga = currentLeague;
+    if (liga == null) return false;
+    final (int, int)? u = consecuencias.huellas['unificacion:${liga.acronym}'];
+    return u != null && u.$2 != 0 && mesDeHoy - u.$1 <= 18 && persona(u.$2)?.name == f.name;
+  }
+
   /// Las siglas del cinturón que se une al tuyo (o al suyo) si la pelea contra
   /// [rival] es la unificación: campeón contra campeón. Null si no lo es.
   String? unificacionContra(Fighter rival) {
@@ -25215,7 +25225,7 @@ Manager({
       final Set<String> firmados = rivalesFirmados;
       bool libre(Fighter f) =>
           f.name != currentFighter.name && !firmados.contains(f.name) && !_enLaAgenda(f.name) &&
-          !_peleaPorTuAgenda(f.name) && f.cinturonPorUnificar != kInterino && puedePelear(f, year, month);
+          !_peleaPorTuAgenda(f.name) && !_teEsperaParaUnificar(f) && f.cinturonPorUnificar != kInterino && puedePelear(f, year, month);
       final eligible = roster.where((f) => libre(f) && f.rank >= 1 && f.rank <= 10).toList();
       if (eligible.isEmpty) continue;
       eligible.shuffle(rng);
