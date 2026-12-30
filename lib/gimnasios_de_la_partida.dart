@@ -122,14 +122,14 @@ extension GimnasiosDeLaPartida on Manager {
     final String? no = porQueNoPuedesIr(g);
     if (no != null) return no;
     final int coste = costeDeIrA(g);
-    final BaseDeOperaciones? allí = teMudasPor(g) ? baseDelGimnasio(g) : null;
-    if (allí != null) {
+    final BaseDeOperaciones? alli = teMudasPor(g) ? baseDelGimnasio(g) : null;
+    if (alli != null) {
       apuntar('Mudanza', -coste);
       mudarteConElGimnasio(g);
     }
     currentGym = g;
     cerrarLaCharlaSiYaNoEsTuyo();
-    return allí == null ? 'Entrenas en ${g.name}.' : 'Entrenas en ${g.name} y te mudas a ${allí.ciudad}.';
+    return alli == null ? 'Entrenas en ${g.name}.' : 'Entrenas en ${g.name} y te mudas a ${alli.ciudad}.';
   }
 
   String siglasDeLaLiga(String? acr) => availableLeagues.where((l) => l.acronym == acr).firstOrNull?.siglas ?? '';

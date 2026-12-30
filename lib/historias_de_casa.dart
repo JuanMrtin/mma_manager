@@ -1143,7 +1143,7 @@ extension EscenasDeCasa on Manager {
           m.gestoAnte(Mirada.historia, 6);
           m._bien(h, c, 8, Desenlace.respeto);
           // El gimnasio cambia de nombre en todas partes.
-          final String nuevo = '${m.tuNombreDeSiempre} Gym';
+          final String nuevo = [m.tuNombreDeSiempre, 'Gym'].join(' ');
           m.renombrarGimnasio(_kBarrio, nuevo);
           return 'Desde hoy el gimnasio del barrio se llama $nuevo.\nMás de uno pasará por delante para hacerse la foto.\n${_deja(m, moral: 6, seguidores: 5000)}';
         },
