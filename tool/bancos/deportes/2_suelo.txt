@@ -20,6 +20,14 @@ Pelea por la nuca. {0} tira, {1} empuja. | Fighting for the collar tie. {0} snap
 {0} busca el brazo por dentro. {1} se lo cambia por el suyo. | {0} fights for the underhook. {1} trades him for his own. | {0} busca o braço por dentro. {1} troca pelo dele.
 Arrastre de brazo de {0}. {1} gira a tiempo y se queda de frente. | Arm drag by {0}. {1} turns in time and stays square. | Arm drag de {0}. {1} gira a tempo e fica de frente.
 {0} amaga la guillotina para que {1} saque la cabeza. | {0} shows the guillotine so {1} pulls his head out. | {0} finge a guilhotina para {1} tirar a cabeça.
+{0} coge la nuca de {1} y lo zarandea para sacarlo de sitio. | {0} takes {1}'s neck and snaps him around. | {0} pega a nuca de {1} e o sacode para tirá-lo do lugar.
+Mano contra mano, cabeza contra cabeza. Nadie regala nada. | Hand to hand, head to head. Nobody gives anything away. | Mão com mão, cabeça com cabeça. Ninguém dá nada.
+{0} amaga abajo y {1} baja las manos a tiempo. | {0} fakes low and {1} drops his hands just in time. | {0} finta embaixo e {1} abaixa as mãos a tempo.
+{1} se escurre del agarre: con el sudor no hay dónde sujetar. | {1} slips the grip: all that sweat leaves nothing to hold. | {1} escapa da pegada: com o suor não há onde segurar.
+{0} busca el brazo por dentro y {1} lo cierra con el codo. | {0} pummels for an underhook and {1} shuts it with his elbow. | {0} busca o braço por dentro e {1} fecha com o cotovelo.
+{0} da un paso al lado y obliga a {1} a girarse deprisa. | {0} steps to the side and makes {1} turn in a hurry. | {0} dá um passo ao lado e obriga {1} a girar depressa.
+Los dos con las rodillas dobladas, midiéndose a un palmo. | Both bent at the knees, sizing each other up a hand's width apart. | Os dois com os joelhos dobrados, medindo-se a um palmo.
+{1} le aparta las manos una tras otra. {0} insiste. | {1} swats the hands away one after another. {0} keeps coming. | {1} afasta as mãos uma atrás da outra. {0} insiste.
 # contra
 {0} alarga el pie un palmo de más y {1} se queda con el talón. | {0} leaves a foot out too far and {1} takes the heel. | {0} estica o pé um palmo a mais e {1} fica com o calcanhar.
 {0} deja la cabeza fuera al entrar. {1} la abraza. | {0} leaves his head outside on the shot. {1} hugs it. | {0} deixa a cabeça para fora ao entrar. {1} abraça.
@@ -30,9 +38,20 @@ Las cuatro piernas enredadas. Ninguno enseña el talón. | Four legs tangled. No
 {1} va soltando los dedos de {0} uno a uno. | {1} peels {0}'s fingers off one by one. | {1} vai soltando os dedos de {0} um a um.
 {0} cierra el triángulo con las piernas en la cintura. {1} mira el reloj. | {0} locks a body triangle. {1} looks at the clock. | {0} fecha o triângulo de corpo. {1} olha o relógio.
 {1} mete la mariposa y levanta a {0} medio palmo. No llega. | {1} inserts butterfly hooks and lifts {0} half a foot. Not enough. | {1} coloca a borboleta e levanta {0} meio palmo. Não chega.
+{0} presiona con el pecho y {1} intenta meter la rodilla para hacer hueco. | {0} drives his chest down while {1} tries to wedge a knee in for space. | {0} pressiona com o peito e {1} tenta enfiar o joelho para abrir espaço.
+{1} le controla las mangas y no le deja avanzar ni un centímetro. | {1} holds the grips and won't let him move an inch. | {1} controla a pegada e não o deixa avançar um centímetro.
+{0} trabaja por pasar las piernas. {1} las recoge una y otra vez. | {0} works to get past the legs. {1} keeps bringing them back. | {0} trabalha para passar as pernas. {1} as recolhe de novo e de novo.
+{1} mueve la cadera y consigue recuperar la distancia. | {1} shifts his hips and gets the distance back. | {1} mexe o quadril e recupera a distância.
+{0} se asienta arriba sin prisa, apretando poco a poco. | {0} settles on top in no hurry, tightening bit by bit. | {0} se assenta por cima sem pressa, apertando aos poucos.
+{1} busca un brazo desde abajo y {0} lo retira a tiempo. | {1} reaches for an arm from the bottom and {0} pulls it back in time. | {1} busca um braço por baixo e {0} o tira a tempo.
+{0} intenta aislarle un brazo. {1} junta las manos y aguanta. | {0} tries to isolate an arm. {1} clasps his hands and holds on. | {0} tenta isolar um braço. {1} junta as mãos e aguenta.
 # enpie
 {1} se levanta con las manos en el tapiz y {0} le deja ir. | {1} posts and stands, and {0} lets him go. | {1} se levanta com as mãos no tapete e {0} deixa.
 Fuera del círculo. De pie, en el centro. | Out of bounds. Standing, in the centre. | Fora do círculo. De pé, no centro.
+El árbitro los levanta: ahí abajo no pasaba nada. | The referee stands them up: nothing was happening down there. | O árbitro os levanta: ali embaixo não acontecia nada.
+{0} consigue ponerse en pie y se arregla la ropa sin prisa. | {0} gets back to his feet and straightens his kit, in no hurry. | {0} consegue ficar de pé e ajeita a roupa sem pressa.
+Los dos se levantan a la vez, resoplando. | They both get up at once, puffing. | Os dois se levantam juntos, bufando.
+Vuelta al centro y a empezar de pie. | Back to the middle to start again standing. | De volta ao centro para recomeçar de pé.
 # cansado
 {0} tiene las manos en las rodillas un segundo. {1} lo ha visto. | {0} has his hands on his knees for a second. {1} saw it. | {0} põe as mãos nos joelhos por um segundo. {1} viu.
 A {0} le resbala todo. Ya no aprieta. | Everything slips from {0}. There's no squeeze left. | Tudo escorrega de {0}. Já não aperta.
@@ -137,6 +156,14 @@ Los dos de rodillas, a un palmo. Alguien tiene que moverse. | Both on their knee
 {1} limpia el agarre del tobillo como quien se sacude el polvo. | {1} clears the ankle grip like dusting himself off. | {1} limpa a pegada do tornozelo como quem tira o pó.
 {0} mete la mano hacia el cuello. {1} se la aparta con dos dedos. | {0} sneaks a hand to the neck. {1} moves it away with two fingers. | {0} enfia a mão no pescoço. {1} afasta com dois dedos.
 Nada, y nada otra vez. Los dos saben que solo hace falta un error. | Nothing, and nothing again. Both know one mistake is enough. | Nada, e nada de novo. Os dois sabem que basta um erro.
+{0} coge la nuca de {1} y lo zarandea para sacarlo de sitio. | {0} takes {1}'s neck and snaps him around. | {0} pega a nuca de {1} e o sacode para tirá-lo do lugar.
+Mano contra mano, cabeza contra cabeza. Nadie regala nada. | Hand to hand, head to head. Nobody gives anything away. | Mão com mão, cabeça com cabeça. Ninguém dá nada.
+{0} amaga abajo y {1} baja las manos a tiempo. | {0} fakes low and {1} drops his hands just in time. | {0} finta embaixo e {1} abaixa as mãos a tempo.
+{1} se escurre del agarre: con el sudor no hay dónde sujetar. | {1} slips the grip: all that sweat leaves nothing to hold. | {1} escapa da pegada: com o suor não há onde segurar.
+{0} busca el brazo por dentro y {1} lo cierra con el codo. | {0} pummels for an underhook and {1} shuts it with his elbow. | {0} busca o braço por dentro e {1} fecha com o cotovelo.
+{0} da un paso al lado y obliga a {1} a girarse deprisa. | {0} steps to the side and makes {1} turn in a hurry. | {0} dá um passo ao lado e obriga {1} a girar depressa.
+Los dos con las rodillas dobladas, midiéndose a un palmo. | Both bent at the knees, sizing each other up a hand's width apart. | Os dois com os joelhos dobrados, medindo-se a um palmo.
+{1} le aparta las manos una tras otra. {0} insiste. | {1} swats the hands away one after another. {0} keeps coming. | {1} afasta as mãos uma atrás da outra. {0} insiste.
 # contra
 {0} se lanza al pie y deja el suyo. {1} es más rápido. | {0} dives for the foot and leaves his own. {1} is faster. | {0} se lança no pé e deixa o dele. {1} é mais rápido.
 {0} aprieta donde no es. {1} se sale y ya está atacando. | {0} squeezes the wrong spot. {1} slips out and is already attacking. | {0} aperta onde não é. {1} sai e já está atacando.
@@ -147,9 +174,20 @@ Nada, y nada otra vez. Los dos saben que solo hace falta un error. | Nothing, an
 {0} cambia del pie al cuello, y del cuello al brazo. {1} va llegando a todo. | {0} goes from foot to neck, and from neck to arm. {1} keeps catching up. | {0} troca do pé para o pescoço, e do pescoço para o braço. {1} vai chegando a tudo.
 {1} pega el codo a las costillas y cierra los ojos. | {1} glues his elbow to his ribs and closes his eyes. | {1} cola o cotovelo nas costelas e fecha os olhos.
 {0} estira y {1} pone el pulgar arriba para el árbitro: sigue. | {0} extends and {1} gives the referee a thumbs up: he's fine. | {0} estica e {1} mostra o polegar ao árbitro: segue.
+{0} presiona con el pecho y {1} intenta meter la rodilla para hacer hueco. | {0} drives his chest down while {1} tries to wedge a knee in for space. | {0} pressiona com o peito e {1} tenta enfiar o joelho para abrir espaço.
+{1} le controla las mangas y no le deja avanzar ni un centímetro. | {1} holds the grips and won't let him move an inch. | {1} controla a pegada e não o deixa avançar um centímetro.
+{0} trabaja por pasar las piernas. {1} las recoge una y otra vez. | {0} works to get past the legs. {1} keeps bringing them back. | {0} trabalha para passar as pernas. {1} as recolhe de novo e de novo.
+{1} mueve la cadera y consigue recuperar la distancia. | {1} shifts his hips and gets the distance back. | {1} mexe o quadril e recupera a distância.
+{0} se asienta arriba sin prisa, apretando poco a poco. | {0} settles on top in no hurry, tightening bit by bit. | {0} se assenta por cima sem pressa, apertando aos poucos.
+{1} busca un brazo desde abajo y {0} lo retira a tiempo. | {1} reaches for an arm from the bottom and {0} pulls it back in time. | {1} busca um braço por baixo e {0} o tira a tempo.
+{0} intenta aislarle un brazo. {1} junta las manos y aguanta. | {0} tries to isolate an arm. {1} clasps his hands and holds on. | {0} tenta isolar um braço. {1} junta as mãos e aguenta.
 # enpie
 {1} se levanta de un tirón y sale del enredo. | {1} yanks himself up and out of the tangle. | {1} se levanta num puxão e sai do enrosco.
 Se separan solos. Nadie los ha mandado levantar. | They separate on their own. Nobody told them to stand. | Eles se separam sozinhos. Ninguém mandou levantar.
+El árbitro los levanta: ahí abajo no pasaba nada. | The referee stands them up: nothing was happening down there. | O árbitro os levanta: ali embaixo não acontecia nada.
+{0} consigue ponerse en pie y se arregla la ropa sin prisa. | {0} gets back to his feet and straightens his kit, in no hurry. | {0} consegue ficar de pé e ajeita a roupa sem pressa.
+Los dos se levantan a la vez, resoplando. | They both get up at once, puffing. | Os dois se levantam juntos, bufando.
+Vuelta al centro y a empezar de pie. | Back to the middle to start again standing. | De volta ao centro para recomeçar de pé.
 # cansado
 A {0} le tiemblan los brazos de tanto apretar para nada. | {0}'s arms shake from squeezing for nothing. | Os braços de {0} tremem de tanto apertar à toa.
 {0} se tumba un momento boca arriba, como en la playa. | {0} lies on his back for a moment, like at the beach. | {0} deita um instante de barriga para cima, como na praia.
@@ -223,6 +261,14 @@ De pie, los dos con prisa por ir abajo. {0} tira de la nuca. | On the feet, both
 El árbitro les recuerda que de pie, nada de manos. | The referee reminds them: no hands on the feet. | O árbitro lembra: em pé, nada de mãos.
 {0} engancha el tobillo y {1} se suelta a saltos. | {0} hooks the ankle and {1} hops free. | {0} engancha o tornozelo e {1} se solta aos pulos.
 Los dos con el protector fuera de la boca, cogiendo aire. | Both with mouthguards half out, grabbing air. | Os dois com o protetor fora da boca, pegando ar.
+{0} coge la nuca de {1} y lo zarandea para sacarlo de sitio. | {0} takes {1}'s neck and snaps him around. | {0} pega a nuca de {1} e o sacode para tirá-lo do lugar.
+Mano contra mano, cabeza contra cabeza. Nadie regala nada. | Hand to hand, head to head. Nobody gives anything away. | Mão com mão, cabeça com cabeça. Ninguém dá nada.
+{0} amaga abajo y {1} baja las manos a tiempo. | {0} fakes low and {1} drops his hands just in time. | {0} finta embaixo e {1} abaixa as mãos a tempo.
+{1} se escurre del agarre: con el sudor no hay dónde sujetar. | {1} slips the grip: all that sweat leaves nothing to hold. | {1} escapa da pegada: com o suor não há onde segurar.
+{0} busca el brazo por dentro y {1} lo cierra con el codo. | {0} pummels for an underhook and {1} shuts it with his elbow. | {0} busca o braço por dentro e {1} fecha com o cotovelo.
+{0} da un paso al lado y obliga a {1} a girarse deprisa. | {0} steps to the side and makes {1} turn in a hurry. | {0} dá um passo ao lado e obriga {1} a girar depressa.
+Los dos con las rodillas dobladas, midiéndose a un palmo. | Both bent at the knees, sizing each other up a hand's width apart. | Os dois com os joelhos dobrados, medindo-se a um palmo.
+{1} le aparta las manos una tras otra. {0} insiste. | {1} swats the hands away one after another. {0} keeps coming. | {1} afasta as mãos uma atrás da outra. {0} insiste.
 # contra
 {0} levanta el brazo para pegar y {1} se lo queda. | {0} raises his arm to strike and {1} keeps it. | {0} levanta o braço para bater e {1} fica com ele.
 {0} entra a por el pie y se lleva una palma en la oreja. {1} aprovecha. | {0} goes for the foot and eats a palm on the ear. {1} takes over. | {0} entra no pé e leva uma palma na orelha. {1} aproveita.
@@ -233,9 +279,20 @@ Los dos con el protector fuera de la boca, cogiendo aire. | Both with mouthguard
 {1} busca el pie mientras se tapa con el otro brazo. | {1} hunts the foot while covering with the other arm. | {1} busca o pé enquanto se cobre com o outro braço.
 {0} suelta dos palmas para que {1} suba las manos. Quiere el cuello. | {0} drops two palms so {1} raises his hands. He wants the neck. | {0} solta duas palmas para {1} subir as mãos. Quer o pescoço.
 {1} responde desde abajo con la mano abierta. Suena más de lo que duele. | {1} answers from the bottom with an open hand. It sounds worse than it is. | {1} responde de baixo com a mão aberta. Soa mais do que dói.
+{0} presiona con el pecho y {1} intenta meter la rodilla para hacer hueco. | {0} drives his chest down while {1} tries to wedge a knee in for space. | {0} pressiona com o peito e {1} tenta enfiar o joelho para abrir espaço.
+{1} le controla las mangas y no le deja avanzar ni un centímetro. | {1} holds the grips and won't let him move an inch. | {1} controla a pegada e não o deixa avançar um centímetro.
+{0} trabaja por pasar las piernas. {1} las recoge una y otra vez. | {0} works to get past the legs. {1} keeps bringing them back. | {0} trabalha para passar as pernas. {1} as recolhe de novo e de novo.
+{1} mueve la cadera y consigue recuperar la distancia. | {1} shifts his hips and gets the distance back. | {1} mexe o quadril e recupera a distância.
+{0} se asienta arriba sin prisa, apretando poco a poco. | {0} settles on top in no hurry, tightening bit by bit. | {0} se assenta por cima sem pressa, apertando aos poucos.
+{1} busca un brazo desde abajo y {0} lo retira a tiempo. | {1} reaches for an arm from the bottom and {0} pulls it back in time. | {1} busca um braço por baixo e {0} o tira a tempo.
+{0} intenta aislarle un brazo. {1} junta las manos y aguanta. | {0} tries to isolate an arm. {1} clasps his hands and holds on. | {0} tenta isolar um braço. {1} junta as mãos e aguenta.
 # enpie
 {1} se escapa y se pone de pie. Se acabaron las palmas por ahora. | {1} escapes and stands. No more palms for now. | {1} escapa e fica de pé. Acabaram as palmas por ora.
 El árbitro los trae al centro. De pie otra vez. | The referee brings them to the centre. Standing again. | O árbitro traz os dois ao centro. De pé outra vez.
+El árbitro los levanta: ahí abajo no pasaba nada. | The referee stands them up: nothing was happening down there. | O árbitro os levanta: ali embaixo não acontecia nada.
+{0} consigue ponerse en pie y se arregla la ropa sin prisa. | {0} gets back to his feet and straightens his kit, in no hurry. | {0} consegue ficar de pé e ajeita a roupa sem pressa.
+Los dos se levantan a la vez, resoplando. | They both get up at once, puffing. | Os dois se levantam juntos, bufando.
+Vuelta al centro y a empezar de pie. | Back to the middle to start again standing. | De volta ao centro para recomeçar de pé.
 # cansado
 {0} pega ya sin levantar el codo. | {0} strikes without lifting his elbow any more. | {0} já bate sem levantar o cotovelo.
 A {0} se le ven los cinco dedos marcados en la cara. | You can see all five fingers printed on {0}'s face. | Dá para ver os cinco dedos marcados no rosto de {0}.

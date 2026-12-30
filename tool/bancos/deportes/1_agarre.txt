@@ -26,6 +26,16 @@ Manga y solapa para {0}. Tira, y {1} no se mueve del sitio. | Sleeve and lapel f
 Los dos con el cinturón por las rodillas. El árbitro pide que se arreglen el judogi. | Both belts are down by the knees. The referee has them fix their judogi. | Os dois com a faixa nos joelhos. O árbitro manda arrumar o judogi.
 Mate. Vuelven a las marcas soplándose los dedos. | Matte. They go back to their marks blowing on their fingers. | Matte. Voltam às marcas soprando os dedos.
 {0} busca la espalda por encima y {1} agacha la cabeza a tiempo. | {0} reaches over the back and {1} ducks his head in time. | {0} busca as costas por cima e {1} abaixa a cabeça a tempo.
+{0} busca la manga y {1} esconde la mano detrás de la espalda. | {0} hunts for the sleeve and {1} hides the hand behind his back. | {0} busca a manga e {1} esconde a mão atrás das costas.
+Guerra de agarres en el centro. {0} rompe el de {1} de un tirón. | A grip fight in the middle. {0} rips {1}'s hold off. | Guerra de pegadas no centro. {0} arranca a de {1} com um puxão.
+{0} rodea por la derecha buscando el ángulo y {1} le sigue con la cadera. | {0} circles right looking for the angle and {1} follows with his hips. | {0} gira pela direita buscando o ângulo e {1} acompanha com o quadril.
+{1} estira los brazos para que {0} no pueda arrimarse. | {1} straightens his arms so {0} can't close in. | {1} estica os braços para {0} não chegar.
+{0} tira hacia abajo de la solapa y obliga a {1} a doblarse. | {0} drags the lapel down and bends {1} over. | {0} puxa a gola para baixo e obriga {1} a se curvar.
+{0} cambia de mano en el agarre. {1} tarda un segundo en verlo. | {0} switches grip hands. {1} takes a second to notice. | {0} troca a mão da pegada. {1} demora um segundo a perceber.
+Se enganchan, giran dos vueltas enteras y ninguno cede. | They lock up, spin two full turns and neither gives. | Agarram-se, dão duas voltas inteiras e ninguém cede.
+{0} finta hacia delante para que {1} empuje de vuelta. | {0} fakes forward to make {1} push back. | {0} finta para a frente para {1} empurrar de volta.
+{1} aprieta los dientes: {0} le tiene bien cogido del cuello de la chaqueta. | {1} grits his teeth: {0} has him tight by the collar. | {1} trinca os dentes: {0} o tem bem preso pela gola.
+{0} sopla y vuelve a por el agarre sin esperar. | {0} blows out a breath and goes straight back to the grip. | {0} solta o ar e volta à pegada sem esperar.
 # contra
 {0} entra corto a proyectar y {1} ya estaba detrás. | {0} comes in short for the throw and {1} is already behind him. | {0} entra curto para projetar e {1} já estava atrás.
 {0} gira un instante antes de tener el agarre. {1} no lo perdona. | {0} turns a beat before he has the grip. {1} doesn't forgive it. | {0} gira um instante antes de ter a pegada. {1} não perdoa.
@@ -35,9 +45,19 @@ Kaeshi. {0} mete la pierna y {1} se la devuelve. | Kaeshi. {0} puts his leg in a
 Ne-waza. {0} intenta sacar la pierna que {1} le tiene atrapada. | Ne-waza. {0} tries to free the leg {1} has trapped. | Ne-waza. {0} tenta tirar a perna que {1} prendeu.
 {0} aprieta la solapa contra el cuello. {1} aguanta con la barbilla pegada al pecho. | {0} tightens the lapel around the neck. {1} holds on, chin to his chest. | {0} aperta a gola no pescoço. {1} resiste com o queixo colado no peito.
 {1} rueda para que no le pongan la espalda en el suelo. {0} rueda con él. | {1} rolls so his back won't be pinned. {0} rolls with him. | {1} rola para não ficar com as costas no chão. {0} rola junto.
+{0} intenta darle la vuelta a {1}, que se aplasta contra el suelo con brazos y piernas. | {0} tries to turn {1} over; {1} flattens himself with arms and legs spread. | {0} tenta virar {1}, que se achata no chão com braços e pernas.
+{0} busca un brazo suelto. {1} los tiene escondidos bajo el pecho. | {0} fishes for a loose arm. {1} has both tucked under his chest. | {0} procura um braço solto. {1} tem os dois escondidos sob o peito.
+{1} protege el cuello y espera a que el árbitro diga mate. | {1} protects his neck and waits for the referee to call mate. | {1} protege o pescoço e espera o árbitro dizer mate.
+{0} carga el peso sobre la espalda de {1} para cansarlo. | {0} leans all his weight on {1}'s back to wear him down. | {0} põe o peso nas costas de {1} para cansá-lo.
+{0} pasa una pierna por encima y {1} la atrapa con las suyas. | {0} slides a leg over and {1} traps it with his own. | {0} passa uma perna por cima e {1} a prende com as dele.
+{1} consigue ponerse de rodillas con {0} colgado encima. | {1} gets up to his knees with {0} still hanging on. | {1} consegue ficar de joelhos com {0} pendurado em cima.
 # enpie
 Mate. En el suelo ya no avanzaba nadie. | Matte. Nobody was making progress on the ground. | Matte. No chão ninguém avançava mais.
 El árbitro los manda levantar. Los dos se recolocan la chaqueta despacio, que también es descansar. | The referee stands them up. Both fix their jackets slowly, which is a rest too. | O árbitro manda levantar. Os dois ajeitam o quimono devagar, que também é descansar.
+El árbitro los levanta: ahí abajo no pasaba nada. | The referee stands them up: nothing was happening down there. | O árbitro os levanta: ali embaixo não acontecia nada.
+{0} consigue ponerse en pie y se arregla la ropa sin prisa. | {0} gets back to his feet and straightens his kit, in no hurry. | {0} consegue ficar de pé e ajeita a roupa sem pressa.
+Los dos se levantan a la vez, resoplando. | They both get up at once, puffing. | Os dois se levantam juntos, bufando.
+Vuelta al centro y a empezar de pie. | Back to the middle to start again standing. | De volta ao centro para recomeçar de pé.
 # falta
 Shido para {0}: demasiado rato sin atacar. | Shido for {0}: too long without attacking. | Shido para {0}: tempo demais sem atacar.
 Shido para {0} por ataque falso. Se tiró al suelo sin intentar nada. | Shido for {0} for a false attack. He dropped without trying anything. | Shido para {0} por falso ataque. Se jogou no chão sem tentar nada.
@@ -136,6 +156,16 @@ Los dos agarrados de las hombreras, frente con frente. | Both holding the should
 Salen del círculo agarrados. Otra vez al centro. | They go out of the circle still gripping. Back to the centre. | Saem do círculo agarrados. De volta ao centro.
 {1} cruza los brazos y no le deja a {0} ni una manga. | {1} crosses his arms and won't give {0} a single sleeve. | {1} cruza os braços e não dá a {0} nem uma manga.
 {0} engancha la pierna por dentro. {1} salta a la pata coja y se suelta. | {0} hooks the leg inside. {1} hops on one foot and gets free. | {0} engancha a perna por dentro. {1} pula num pé só e se solta.
+{0} busca la manga y {1} esconde la mano detrás de la espalda. | {0} hunts for the sleeve and {1} hides the hand behind his back. | {0} busca a manga e {1} esconde a mão atrás das costas.
+Guerra de agarres en el centro. {0} rompe el de {1} de un tirón. | A grip fight in the middle. {0} rips {1}'s hold off. | Guerra de pegadas no centro. {0} arranca a de {1} com um puxão.
+{0} rodea por la derecha buscando el ángulo y {1} le sigue con la cadera. | {0} circles right looking for the angle and {1} follows with his hips. | {0} gira pela direita buscando o ângulo e {1} acompanha com o quadril.
+{1} estira los brazos para que {0} no pueda arrimarse. | {1} straightens his arms so {0} can't close in. | {1} estica os braços para {0} não chegar.
+{0} tira hacia abajo de la solapa y obliga a {1} a doblarse. | {0} drags the lapel down and bends {1} over. | {0} puxa a gola para baixo e obriga {1} a se curvar.
+{0} cambia de mano en el agarre. {1} tarda un segundo en verlo. | {0} switches grip hands. {1} takes a second to notice. | {0} troca a mão da pegada. {1} demora um segundo a perceber.
+Se enganchan, giran dos vueltas enteras y ninguno cede. | They lock up, spin two full turns and neither gives. | Agarram-se, dão duas voltas inteiras e ninguém cede.
+{0} finta hacia delante para que {1} empuje de vuelta. | {0} fakes forward to make {1} push back. | {0} finta para a frente para {1} empurrar de volta.
+{1} aprieta los dientes: {0} le tiene bien cogido del cuello de la chaqueta. | {1} grits his teeth: {0} has him tight by the collar. | {1} trinca os dentes: {0} o tem bem preso pela gola.
+{0} sopla y vuelve a por el agarre sin esperar. | {0} blows out a breath and goes straight back to the grip. | {0} solta o ar e volta à pegada sem esperar.
 # contra
 {0} entra a la pierna con la cabeza baja. {1} le esperaba con el cinturón cogido. | {0} goes for the leg with his head down. {1} was waiting with a grip on the belt. | {0} entra na perna com a cabeça baixa. {1} esperava com a faixa na mão.
 {0} tira hacia atrás un segundo de más y {1} se le echa encima. | {0} pulls back a second too long and {1} is on top of him. | {0} puxa para trás um segundo a mais e {1} vai para cima.
@@ -145,9 +175,19 @@ Salen del círculo agarrados. Otra vez al centro. | They go out of the circle st
 {1} se enrosca para que no le aplasten la espalda. {0} tira de la chaqueta. | {1} curls up so his back won't be flattened. {0} hauls on the jacket. | {1} se enrosca para não ficar com as costas no chão. {0} puxa a jaqueta.
 Los dos con una pierna del otro cogida. Gana quien se siente primero. | Each has hold of the other's leg. Whoever sits up first wins it. | Os dois com uma perna do outro na mão. Ganha quem sentar primeiro.
 {0} pesa sobre el pecho y {1} empuja con la bota. | {0} leans on the chest and {1} pushes with his boot. | {0} pesa sobre o peito e {1} empurra com a bota.
+{0} intenta darle la vuelta a {1}, que se aplasta contra el suelo con brazos y piernas. | {0} tries to turn {1} over; {1} flattens himself with arms and legs spread. | {0} tenta virar {1}, que se achata no chão com braços e pernas.
+{0} busca un brazo suelto. {1} los tiene escondidos bajo el pecho. | {0} fishes for a loose arm. {1} has both tucked under his chest. | {0} procura um braço solto. {1} tem os dois escondidos sob o peito.
+{1} protege el cuello y espera a que el árbitro diga mate. | {1} protects his neck and waits for the referee to call mate. | {1} protege o pescoço e espera o árbitro dizer mate.
+{0} carga el peso sobre la espalda de {1} para cansarlo. | {0} leans all his weight on {1}'s back to wear him down. | {0} põe o peso nas costas de {1} para cansá-lo.
+{0} pasa una pierna por encima y {1} la atrapa con las suyas. | {0} slides a leg over and {1} traps it with his own. | {0} passa uma perna por cima e {1} a prende com as dele.
+{1} consigue ponerse de rodillas con {0} colgado encima. | {1} gets up to his knees with {0} still hanging on. | {1} consegue ficar de joelhos com {0} pendurado em cima.
 # enpie
 Silbato. En el suelo no sale nada: de pie. | Whistle. Nothing doing on the ground: stand up. | Apito. No chão não sai nada: de pé.
 El árbitro da dos palmadas y los levanta. | The referee claps twice and stands them up. | O árbitro bate duas palmas e levanta os dois.
+El árbitro los levanta: ahí abajo no pasaba nada. | The referee stands them up: nothing was happening down there. | O árbitro os levanta: ali embaixo não acontecia nada.
+{0} consigue ponerse en pie y se arregla la ropa sin prisa. | {0} gets back to his feet and straightens his kit, in no hurry. | {0} consegue ficar de pé e ajeita a roupa sem pressa.
+Los dos se levantan a la vez, resoplando. | They both get up at once, puffing. | Os dois se levantam juntos, bufando.
+Vuelta al centro y a empezar de pie. | Back to the middle to start again standing. | De volta ao centro para recomeçar de pé.
 # falta
 Aviso para {0} por no atacar. | Warning for {0} for not attacking. | Aviso para {0} por não atacar.
 Aviso para {0}. Huye del agarre por el borde del círculo. | Warning for {0}. He's running from the grip along the edge of the circle. | Aviso para {0}. Foge da pegada pela borda do círculo.
@@ -231,6 +271,16 @@ Se les giran los cascos a los dos. El árbitro para y se los coloca. | Both helm
 {1} aparta la mano de {0} de su cinturón y sale por el lado. | {1} knocks {0}'s hand off his belt and slides out the side. | {1} tira a mão de {0} da faixa e sai pelo lado.
 Se separan y los dos se tocan la misma ceja. | They break and both touch the same eyebrow. | Eles se separam e os dois tocam a mesma sobrancelha.
 {0} busca la rodilla en el agarre y {1} le aplasta los brazos. | {0} looks for the knee in the clinch and {1} smothers his arms. | {0} busca a joelhada na pegada e {1} esmaga os braços dele.
+{0} busca la manga y {1} esconde la mano detrás de la espalda. | {0} hunts for the sleeve and {1} hides the hand behind his back. | {0} busca a manga e {1} esconde a mão atrás das costas.
+Guerra de agarres en el centro. {0} rompe el de {1} de un tirón. | A grip fight in the middle. {0} rips {1}'s hold off. | Guerra de pegadas no centro. {0} arranca a de {1} com um puxão.
+{0} rodea por la derecha buscando el ángulo y {1} le sigue con la cadera. | {0} circles right looking for the angle and {1} follows with his hips. | {0} gira pela direita buscando o ângulo e {1} acompanha com o quadril.
+{1} estira los brazos para que {0} no pueda arrimarse. | {1} straightens his arms so {0} can't close in. | {1} estica os braços para {0} não chegar.
+{0} tira hacia abajo de la solapa y obliga a {1} a doblarse. | {0} drags the lapel down and bends {1} over. | {0} puxa a gola para baixo e obriga {1} a se curvar.
+{0} cambia de mano en el agarre. {1} tarda un segundo en verlo. | {0} switches grip hands. {1} takes a second to notice. | {0} troca a mão da pegada. {1} demora um segundo a perceber.
+Se enganchan, giran dos vueltas enteras y ninguno cede. | They lock up, spin two full turns and neither gives. | Agarram-se, dão duas voltas inteiras e ninguém cede.
+{0} finta hacia delante para que {1} empuje de vuelta. | {0} fakes forward to make {1} push back. | {0} finta para a frente para {1} empurrar de volta.
+{1} aprieta los dientes: {0} le tiene bien cogido del cuello de la chaqueta. | {1} grits his teeth: {0} has him tight by the collar. | {1} trinca os dentes: {0} o tem bem preso pela gola.
+{0} sopla y vuelve a por el agarre sin esperar. | {0} blows out a breath and goes straight back to the grip. | {0} solta o ar e volta à pegada sem esperar.
 # contra
 {0} entra a golpear y se encuentra la cadera de {1} debajo. | {0} steps in to strike and finds {1}'s hip under him. | {0} entra para bater e encontra o quadril de {1} embaixo.
 {0} baja la mano para agarrar. {1} pega por ese hueco. | {0} drops his hand to grab. {1} hits through that gap. | {0} baixa a mão para agarrar. {1} bate por essa brecha.
@@ -240,9 +290,19 @@ Se separan y los dos se tocan la misma ceja. | They break and both touch the sam
 {1} se agarra a la chaqueta de {0} para que no pueda levantar el brazo. | {1} clings to {0}'s jacket so he can't raise his arm. | {1} se agarra à jaqueta de {0} para ele não levantar o braço.
 {0} mete el antebrazo bajo la barbilla. El casco estorba a los dos. | {0} works the forearm under the chin. The helmet gets in both men's way. | {0} enfia o antebraço sob o queixo. O capacete atrapalha os dois.
 {1} se da la vuelta y {0} le sigue enganchado al cinturón. | {1} turns over and {0} follows, hooked to the belt. | {1} se vira e {0} vai junto, preso à faixa.
+{0} intenta darle la vuelta a {1}, que se aplasta contra el suelo con brazos y piernas. | {0} tries to turn {1} over; {1} flattens himself with arms and legs spread. | {0} tenta virar {1}, que se achata no chão com braços e pernas.
+{0} busca un brazo suelto. {1} los tiene escondidos bajo el pecho. | {0} fishes for a loose arm. {1} has both tucked under his chest. | {0} procura um braço solto. {1} tem os dois escondidos sob o peito.
+{1} protege el cuello y espera a que el árbitro diga mate. | {1} protects his neck and waits for the referee to call mate. | {1} protege o pescoço e espera o árbitro dizer mate.
+{0} carga el peso sobre la espalda de {1} para cansarlo. | {0} leans all his weight on {1}'s back to wear him down. | {0} põe o peso nas costas de {1} para cansá-lo.
+{0} pasa una pierna por encima y {1} la atrapa con las suyas. | {0} slides a leg over and {1} traps it with his own. | {0} passa uma perna por cima e {1} a prende com as dele.
+{1} consigue ponerse de rodillas con {0} colgado encima. | {1} gets up to his knees with {0} still hanging on. | {1} consegue ficar de joelhos com {0} pendurado em cima.
 # enpie
 Silbato. De pie, y a pegar otra vez. | Whistle. Up, and back to striking. | Apito. De pé, e a bater de novo.
 El árbitro los separa en el suelo y les señala el centro. | The referee splits them on the ground and points to the centre. | O árbitro separa os dois no chão e aponta o centro.
+El árbitro los levanta: ahí abajo no pasaba nada. | The referee stands them up: nothing was happening down there. | O árbitro os levanta: ali embaixo não acontecia nada.
+{0} consigue ponerse en pie y se arregla la ropa sin prisa. | {0} gets back to his feet and straightens his kit, in no hurry. | {0} consegue ficar de pé e ajeita a roupa sem pressa.
+Los dos se levantan a la vez, resoplando. | They both get up at once, puffing. | Os dois se levantam juntos, bufando.
+Vuelta al centro y a empezar de pie. | Back to the middle to start again standing. | De volta ao centro para recomeçar de pé.
 # falta
 Aviso para {0} por dar vueltas al círculo. | Warning for {0} for circling away. | Aviso para {0} por ficar rodando no círculo.
 Aviso para {0}: agarra y no hace nada. | Warning for {0}: he grabs and does nothing. | Aviso para {0}: agarra e não faz nada.
@@ -331,6 +391,16 @@ Los dos agachados, agarrados del cuello del kimono. Nadie se sienta el primero. 
 {0} pide un momento para atarse el cinturón. | {0} asks for a moment to tie his belt. | {0} pede um momento para amarrar a faixa.
 {0} salta a la guardia y {1} da un paso atrás. | {0} jumps guard and {1} takes a step back. | {0} pula para a guarda e {1} dá um passo atrás.
 Pelea de mangas. Avanza un centímetro {0}, otro {1}. | Sleeve fighting. An inch for {0}, an inch for {1}. | Briga de mangas. Um centímetro para {0}, outro para {1}.
+{0} busca la manga y {1} esconde la mano detrás de la espalda. | {0} hunts for the sleeve and {1} hides the hand behind his back. | {0} busca a manga e {1} esconde a mão atrás das costas.
+Guerra de agarres en el centro. {0} rompe el de {1} de un tirón. | A grip fight in the middle. {0} rips {1}'s hold off. | Guerra de pegadas no centro. {0} arranca a de {1} com um puxão.
+{0} rodea por la derecha buscando el ángulo y {1} le sigue con la cadera. | {0} circles right looking for the angle and {1} follows with his hips. | {0} gira pela direita buscando o ângulo e {1} acompanha com o quadril.
+{1} estira los brazos para que {0} no pueda arrimarse. | {1} straightens his arms so {0} can't close in. | {1} estica os braços para {0} não chegar.
+{0} tira hacia abajo de la solapa y obliga a {1} a doblarse. | {0} drags the lapel down and bends {1} over. | {0} puxa a gola para baixo e obriga {1} a se curvar.
+{0} cambia de mano en el agarre. {1} tarda un segundo en verlo. | {0} switches grip hands. {1} takes a second to notice. | {0} troca a mão da pegada. {1} demora um segundo a perceber.
+Se enganchan, giran dos vueltas enteras y ninguno cede. | They lock up, spin two full turns and neither gives. | Agarram-se, dão duas voltas inteiras e ninguém cede.
+{0} finta hacia delante para que {1} empuje de vuelta. | {0} fakes forward to make {1} push back. | {0} finta para a frente para {1} empurrar de volta.
+{1} aprieta los dientes: {0} le tiene bien cogido del cuello de la chaqueta. | {1} grits his teeth: {0} has him tight by the collar. | {1} trinca os dentes: {0} o tem bem preso pela gola.
+{0} sopla y vuelve a por el agarre sin esperar. | {0} blows out a breath and goes straight back to the grip. | {0} solta o ar e volta à pegada sem esperar.
 # contra
 {0} se apoya demasiado y {1} le lee el peso. | {0} leans too much and {1} reads his weight. | {0} se apoia demais e {1} lê o peso.
 {0} estira el brazo para pasar. {1} llevaba un rato esperándolo. | {0} reaches out to pass. {1} had been waiting for that arm. | {0} estica o braço para passar. {1} esperava por isso faz tempo.
@@ -342,9 +412,20 @@ Pelea de mangas. Avanza un centímetro {0}, otro {1}. | Sleeve fighting. An inch
 {0} tiene los dos pantalones cogidos y torea a un lado. {1} le sigue con la cadera. | {0} has both pant legs and toreandos to one side. {1} follows with his hips. | {0} segura as duas calças e toureia para um lado. {1} acompanha com o quadril.
 {0} busca la cruz en el cuello. {1} baja la barbilla y espera. | {0} looks for the cross collar. {1} tucks his chin and waits. | {0} busca a cruzada na gola. {1} baixa o queixo e espera.
 {1} se queda de tortuga. {0} le pasea por encima buscando el gancho. | {1} turtles. {0} walks around him looking for the hook. | {1} fica de quatro apoios. {0} passeia por cima buscando o gancho.
+{0} presiona con el pecho y {1} intenta meter la rodilla para hacer hueco. | {0} drives his chest down while {1} tries to wedge a knee in for space. | {0} pressiona com o peito e {1} tenta enfiar o joelho para abrir espaço.
+{1} le controla las mangas y no le deja avanzar ni un centímetro. | {1} holds the grips and won't let him move an inch. | {1} controla a pegada e não o deixa avançar um centímetro.
+{0} trabaja por pasar las piernas. {1} las recoge una y otra vez. | {0} works to get past the legs. {1} keeps bringing them back. | {0} trabalha para passar as pernas. {1} as recolhe de novo e de novo.
+{1} mueve la cadera y consigue recuperar la distancia. | {1} shifts his hips and gets the distance back. | {1} mexe o quadril e recupera a distância.
+{0} se asienta arriba sin prisa, apretando poco a poco. | {0} settles on top in no hurry, tightening bit by bit. | {0} se assenta por cima sem pressa, apertando aos poucos.
+{1} busca un brazo desde abajo y {0} lo retira a tiempo. | {1} reaches for an arm from the bottom and {0} pulls it back in time. | {1} busca um braço por baixo e {0} o tira a tempo.
+{0} intenta aislarle un brazo. {1} junta las manos y aguanta. | {0} tries to isolate an arm. {1} clasps his hands and holds on. | {0} tenta isolar um braço. {1} junta as mãos e aguenta.
 # enpie
 Se salen del área. El árbitro los trae al centro, de pie. | They roll out of bounds. The referee brings them back to the centre, standing. | Saem da área. O árbitro traz os dois ao centro, de pé.
 {0} se levanta y {1} también. Vuelta a empezar. | {0} gets up and so does {1}. Start again. | {0} se levanta e {1} também. Começar de novo.
+El árbitro los levanta: ahí abajo no pasaba nada. | The referee stands them up: nothing was happening down there. | O árbitro os levanta: ali embaixo não acontecia nada.
+{0} consigue ponerse en pie y se arregla la ropa sin prisa. | {0} gets back to his feet and straightens his kit, in no hurry. | {0} consegue ficar de pé e ajeita a roupa sem pressa.
+Los dos se levantan a la vez, resoplando. | They both get up at once, puffing. | Os dois se levantam juntos, bufando.
+Vuelta al centro y a empezar de pie. | Back to the middle to start again standing. | De volta ao centro para recomeçar de pé.
 # falta
 Falta de combatividad de {0}. El árbitro cuenta con los dedos. | Stalling on {0}. The referee counts on his fingers. | Falta de combatividade de {0}. O árbitro conta nos dedos.
 Falta para {0}: lleva veinte segundos abrazado sin moverse. | Penalty on {0}: twenty seconds hugging without moving. | Falta para {0}: vinte segundos abraçado sem se mexer.

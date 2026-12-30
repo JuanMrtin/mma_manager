@@ -386,8 +386,13 @@ class CombateDeTapiz {
     if (arriba != null && rng.nextInt(100) < 45) {
       arriba = null;
       _cuenta(_dice('enpie', va), TipoDeLance.tanteo);
-    } else if (rng.nextInt(100) < 45) {
-      _cuenta(arriba == null ? _dice('tanteo', va) : _dice('suelo', arriba!), TipoDeLance.tanteo);
+    } else {
+      // Aunque no haya puntos, se cuenta lo que hacen: la pelea se sigue entera.
+      // El dado se tira siempre: con la misma semilla, el mismo combate.
+      final bool aVeces = rng.nextInt(100) < 45;
+      if (aVeces || !kRingDeTorneo.containsKey(disciplina.deporte)) {
+        _cuenta(arriba == null ? _dice('tanteo', va) : _dice('suelo', arriba!), TipoDeLance.tanteo);
+      }
     }
   }
 

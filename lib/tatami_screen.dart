@@ -181,7 +181,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
   Size _escena(BuildContext context) {
     final Size s = MediaQuery.sizeOf(context);
     final double hueco = s.height - MediaQuery.paddingOf(context).vertical;
-    return Size(s.width, _en2D ? (hueco - 420).clamp(120.0, 520.0) : _altoDelDibujo(hueco));
+    return Size(s.width, _en2D ? (hueco - 458).clamp(120.0, 520.0) : _altoDelDibujo(hueco));
   }
 
   @override
@@ -998,18 +998,28 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
       texto = l.nota.isEmpty ? traducir(l.texto) : '${traducir(l.texto)}  ${traducir(l.nota)}';
       if (gordo) color = l.lado > 0 ? AppTheme.skin.ink : (l.lado < 0 ? AppTheme.rival : AppColors.gold);
     }
+    // Encima, lo anterior en pequeño: se sigue lo que ha pasado y lo que pasa.
+    final bool conCharla = _charla.isNotEmpty && _charla.last.$1 >= n;
+    final int i = conCharla ? n - 1 : n - 2;
+    final String antes = i >= 0 && i < c.relato.length ? traducir(c.relato[i].texto) : '';
     return SizedBox(
-      height: 46,
+      height: 84,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
-        child: Center(
-          child: Text(texto,
-              key: const Key('pieDel2D'),
-              maxLines: 2,
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text(antes,
+              maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
-              style: AppTheme.body(size: 12.5, color: color, weight: gordo ? FontWeight.w700 : FontWeight.w400, height: 1.3)),
-        ),
+              style: AppTheme.body(size: 11, color: AppColors.muted, height: 1.3)),
+          const SizedBox(height: 3),
+          Text(texto,
+              key: const Key('pieDel2D'),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: AppTheme.body(size: 13.5, color: color, weight: gordo ? FontWeight.w700 : FontWeight.w500, height: 1.25)),
+        ]),
       ),
     );
   }

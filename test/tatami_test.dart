@@ -49,6 +49,24 @@ void main() {
     }
   });
 
+  test('la pelea se sigue entera: muchas líneas y casi ninguna repetida', () {
+    for (final d in Deporte.values) {
+      final x = disciplina(d);
+      // Los de golpeo se pelean en la jaula: aquí solo se resuelven.
+      if (x.formato != Formato.torneo || kRingDeTorneo.containsKey(d)) continue;
+      int lineas = 0, iguales = 0, enteros = 0;
+      for (int i = 0; i < 40; i++) {
+        final c = CombateDeTapiz(x, EnElTapiz(1, 'Uno', 72), EnElTapiz(2, 'Dos', 72), rng: Random(i))..resolver();
+        if (c.forma == FormaDeGanar.final_ || c.forma == FormaDeGanar.faltas) continue;
+        enteros++;
+        lineas += c.lineas.length;
+        iguales += c.lineas.length - c.lineas.toSet().length;
+      }
+      expect(lineas / enteros, greaterThanOrEqualTo(10), reason: '${d.name} se cuenta en poco');
+      expect(iguales / lineas, lessThan(0.15), reason: '${d.name} se repite');
+    }
+  });
+
   test('gana más el mejor, pero no siempre', () {
     final r = Random(9);
     for (final d in tapices) {

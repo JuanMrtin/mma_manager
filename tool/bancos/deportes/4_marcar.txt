@@ -26,6 +26,16 @@ Se tiran a la vez y se cruzan sin tocarse. Yame. | They both go at once and pass
 {1} para la patada de {0} con el antebrazo y sale por el lado. | {1} parries {0}'s kick with his forearm and slides out. | {1} para o chute de {0} com o antebraço e sai pelo lado.
 Una bandera sola en alto. No basta. | A single flag up. Not enough. | Uma bandeira só no alto. Não basta.
 Se agarran un segundo. El árbitro dice yame y los separa. | They grab for a second. The referee says yame and splits them. | Eles se agarram um segundo. O árbitro diz yame e separa.
+{0} cambia de guardia sin dejar de moverse. | {0} switches stance without ever stopping. | {0} troca a guarda sem parar de se mexer.
+{1} espera con el peso atrás a que {0} se lance. | {1} waits with his weight back for {0} to commit. | {1} espera com o peso atrás que {0} se lance.
+{0} finta con la cadera y {1} da un salto hacia atrás. | {0} feints with the hips and {1} hops back. | {0} finta com o quadril e {1} salta para trás.
+Ataque de {0}, parada de {1}. Los árbitros ni se mueven. | {0} attacks, {1} blocks. The officials don't stir. | Ataque de {0}, defesa de {1}. Os árbitros nem se mexem.
+{0} lanza dos seguidas al aire. {1} las ve venir de lejos. | {0} throws two in a row at thin air. {1} saw them coming. | {0} solta duas seguidas no vazio. {1} viu de longe.
+{1} rodea hacia el lado contrario y sale de la línea. | {1} circles the other way and gets off the line. | {1} gira para o outro lado e sai da linha.
+Medio minuto de estudio. La grada pide que se arranquen. | Half a minute of study. The crowd wants someone to go. | Meio minuto de estudo. A torcida pede que alguém ataque.
+{0} acorta de golpe y {1} le frena con el brazo. | {0} closes in all at once and {1} checks him with an arm. | {0} encurta de repente e {1} o freia com o braço.
+{0} grita al entrar, pero el golpe se queda corto. | {0} shouts on the way in, but the strike falls short. | {0} grita ao entrar, mas o golpe fica curto.
+{1} sonríe: ha visto el truco antes. | {1} smiles: he has seen that trick before. | {1} sorri: já viu esse truque.
 # contra
 {0} arranca de lejos y {1} lo ve venir desde la salida. | {0} launches from far and {1} reads it from the start. | {0} arranca de longe e {1} vê desde a saída.
 {0} levanta la rodilla y deja el pecho abierto. | {0} lifts the knee and leaves his chest open. | {0} levanta o joelho e deixa o peito aberto.
@@ -111,6 +121,16 @@ Cuerpo a cuerpo. El árbitro dice kalyeo y los separa. | Chest to chest. The ref
 {1} frena la pierna de {0} con la suya. Suena a espinillera. | {1} jams {0}'s leg with his own. Shin guard on shin guard. | {1} trava a perna de {0} com a dele. Som de caneleira.
 Doble de {0}. La primera, corta; la segunda, al brazo. | Double kick by {0}. The first is short; the second hits the arm. | Duplo de {0}. O primeiro, curto; o segundo, no braço.
 Los dos miran el marcador. No ha cambiado. | Both look at the scoreboard. It hasn't changed. | Os dois olham o placar. Não mudou.
+{0} cambia de guardia sin dejar de moverse. | {0} switches stance without ever stopping. | {0} troca a guarda sem parar de se mexer.
+{1} espera con el peso atrás a que {0} se lance. | {1} waits with his weight back for {0} to commit. | {1} espera com o peso atrás que {0} se lance.
+{0} finta con la cadera y {1} da un salto hacia atrás. | {0} feints with the hips and {1} hops back. | {0} finta com o quadril e {1} salta para trás.
+Ataque de {0}, parada de {1}. Los árbitros ni se mueven. | {0} attacks, {1} blocks. The officials don't stir. | Ataque de {0}, defesa de {1}. Os árbitros nem se mexem.
+{0} lanza dos seguidas al aire. {1} las ve venir de lejos. | {0} throws two in a row at thin air. {1} saw them coming. | {0} solta duas seguidas no vazio. {1} viu de longe.
+{1} rodea hacia el lado contrario y sale de la línea. | {1} circles the other way and gets off the line. | {1} gira para o outro lado e sai da linha.
+Medio minuto de estudio. La grada pide que se arranquen. | Half a minute of study. The crowd wants someone to go. | Meio minuto de estudo. A torcida pede que alguém ataque.
+{0} acorta de golpe y {1} le frena con el brazo. | {0} closes in all at once and {1} checks him with an arm. | {0} encurta de repente e {1} o freia com o braço.
+{0} grita al entrar, pero el golpe se queda corto. | {0} shouts on the way in, but the strike falls short. | {0} grita ao entrar, mas o golpe fica curto.
+{1} sonríe: ha visto el truco antes. | {1} smiles: he has seen that trick before. | {1} sorri: já viu esse truque.
 # contra
 {0} entra con la pierna baja y {1} le espera girando. | {0} steps in with a low leg and {1} is waiting, already turning. | {0} entra com a perna baixa e {1} espera girando.
 {0} falla y se queda de lado. | {0} misses and is left side-on. | {0} erra e fica de lado.
