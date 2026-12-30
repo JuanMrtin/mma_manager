@@ -52,11 +52,11 @@ void main() {
 
   test('el puesto sube con la carrera y arriba cuesta más', () {
     expect(puestoEnLaHistoria(0, 10), isNull);
-    expect(puestoEnLaHistoria(49, 10), isNull);
-    expect(puestoEnLaHistoria(50, 10), 11);
+    expect(puestoEnLaHistoria(kNotaParaLaHistoria - 1, 10), isNull);
+    expect(puestoEnLaHistoria(kNotaParaLaHistoria, 10), 11);
     expect(puestoEnLaHistoria(99, 10), 1);
     int antes = 11;
-    for (int n = 50; n <= 99; n++) {
+    for (int n = kNotaParaLaHistoria; n <= 99; n++) {
       final int p = puestoEnLaHistoria(n, 10)!;
       expect(p, lessThanOrEqualTo(antes));
       antes = p;
@@ -75,6 +75,17 @@ void main() {
     expect(despues, greaterThan(antes));
     expect(puestoEnLaHistoria(despues, kMejoresDeSiempre[Deporte.boxeo]!.length), isNotNull);
     expect(m.tuId, m.idDe(m.currentFighter));
+  });
+
+  test('los cinturones de boxeo no te meten en la historia de la jaula', () async {
+    final m = await _partida();
+    m.losDeportes.fichas.remove(m.idDe(m.currentFighter));
+    final int antes = notaParaLaHistoria(m, null);
+    final f = m.fichaDe(Deporte.boxeo);
+    for (final org in ['bx.consejo', 'bx.asociacion']) {
+      f.titulos.add(TituloDeporte(org, 0, m.mesDeHoy - 30, defensas: 4));
+    }
+    expect(notaParaLaHistoria(m, null), antes);
   });
 
   testWidgets('la pantalla se pinta con cada deporte, sin desbordes, a 360 de ancho', (t) async {

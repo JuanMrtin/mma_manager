@@ -22,7 +22,7 @@ import 'widgets/por_partes.dart';
 import 'widgets/tx.dart';
 
 /// Desde qué nota una carrera entra en la conversación.
-const int kNotaParaLaHistoria = 50;
+const int kNotaParaLaHistoria = 65;
 
 /// El puesto en el que te deja una nota de 0 a 100 en una lista de [cuantos];
 /// [cuantos] + 1, justo detrás del último; null, todavía fuera. Arriba cuesta
@@ -33,11 +33,17 @@ int? puestoEnLaHistoria(int nota, int cuantos) {
   return cuantos + 1 - (f * f * cuantos).round();
 }
 
-/// Lo que dice tu carrera en [d] (null, la jaula), de 0 a 100.
+/// Lo que dice tu carrera en [d] (null, la jaula), de 0 a 100. Cuenta solo lo
+/// de ese deporte: un cinturón de boxeo no te sube en la historia de la jaula.
 int notaParaLaHistoria(Manager m, Deporte? d) {
   if (m.entrenador != null) return 0;
   if (d != null) return m.votosEnElSalon(d);
-  return m.tusMedidas.firstWhere((x) => x.que == Dimension.legado).valor;
+  m.ponerAlDiaLaVitrina();
+  final f = m.currentFighter;
+  final g = loGanado(m.vitrina.de(m.idDe(f)).where((p) => p.disciplina == 'mma'), f.history, sobreCampeones: m.campeonesALosQueGano(f).length);
+  final int nota = enEscala(g.puntos);
+  // Sin haber mandado nunca arriba del todo no se entra en esa lista.
+  return g.mundiales == 0 ? min(nota, kNotaParaLaHistoria - 1) : nota;
 }
 
 /// Si ya tienes tu sitio en el salón de [d].
