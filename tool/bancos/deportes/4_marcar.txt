@@ -261,3 +261,48 @@ Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está
 # esq.ajuste
 Siempre entra igual. Espérale y marca primero. | He comes in the same way every time. Wait and score first. | Ele entra sempre igual. Espera e marca primeiro.
 Al salir baja la guardia. Ahí está. | He drops his guard on the way out. There it is. | Na saída ele baixa a guarda. Está ali.
+# estudio
+{0} se mueve por el centro de la plataforma y {1} vigila el borde. | {0} holds the middle of the platform while {1} watches the edge. | {0} ocupa o centro da plataforma e {1} vigia a borda.
+Se miden con la pierna adelantada, sin comprometerse. | They probe with the lead leg, committing to nothing. | Medem-se com a perna da frente, sem se comprometer.
+{0} amaga abajo para que {1} baje las manos. | {0} fakes low to make {1} drop the hands. | {0} finta embaixo para {1} baixar as mãos.
+{1} no se deja llevar hacia el borde y gira. | {1} won't be walked to the edge and circles away. | {1} não se deixa levar para a borda e gira.
+{0} espera la patada de {1} para atraparla. | {0} waits for {1}'s kick so he can catch it. | {0} espera o chute de {1} para agarrá-lo.
+# cabeza
+Patada alta de {0} que sacude el casco de {1}. | High kick from {0} rattles {1}'s headgear. | Chute alto de {0} sacode o capacete de {1}.
+Directo de {0} a la cara. Limpio. | Straight from {0} to the face. Clean. | Direto de {0} no rosto. Limpo.
+{0} cuela un gancho por fuera de la guardia. | {0} loops a hook around the guard. | {0} encaixa um gancho por fora da guarda.
+Revés de {0} en la sien de {1}. | Back fist from {0} to {1}'s temple. | Golpe de costas de mão de {0} na têmpora de {1}.
+El puño de {0} llega antes que la patada de {1}. | {0}'s punch lands before {1}'s kick. | O soco de {0} chega antes do chute de {1}.
+# combo
+{0} encadena dos puños y una patada lateral. | {0} strings two punches and a side kick. | {0} encadeia dois socos e um chute lateral.
+Puño, puño y patada al peto: {1} retrocede hasta el borde. | Punch, punch and a kick to the chest guard: {1} backs up to the edge. | Soco, soco e chute no colete: {1} recua até a borda.
+Ráfaga de {0} que no deja salir a {1}. | A burst from {0} that {1} can't get out of. | Uma rajada de {0} que {1} não consegue sair.
+{0} entra con las manos y remata arriba con el pie. | {0} comes in with the hands and finishes high with the foot. | {0} entra com as mãos e fecha em cima com o pé.
+# cuerpo
+Patada lateral de {0} en el peto. {1} trastabilla. | Side kick from {0} to the chest guard. {1} stumbles. | Chute lateral de {0} no colete. {1} cambaleia.
+{0} clava el empeine en el costado de {1}. | {0} digs the instep into {1}'s side. | {0} crava o peito do pé no flanco de {1}.
+Puño de {0} al estómago al entrar. | {0} drives a punch to the stomach on the way in. | Soco de {0} no estômago na entrada.
+{0} empuja con la planta del pie y gana medio metro de plataforma. | {0} shoves with the sole and takes half a metre of platform. | {0} empurra com a sola e ganha meio metro de plataforma.
+# cae
+{1} cae sobre la plataforma y el árbitro empieza a contar. | {1} goes down on the platform and the referee starts counting. | {1} cai na plataforma e o árbitro abre a contagem.
+Cuenta para {1} tras el golpe de {0}. | A count on {1} after {0}'s shot. | Contagem para {1} depois do golpe de {0}.
+# final.asalto
+El árbitro corta con el brazo: fin del asalto. | The referee chops his arm down: end of the round. | O árbitro corta com o braço: fim do assalto.
+Se acaba el asalto con {0} apretando. | The round ends with {0} pressing. | Acaba o assalto com {0} pressionando.
+Gong. Cada uno a su esquina de la plataforma. | Gong. Each to his corner of the platform. | Gongo. Cada um para o seu canto da plataforma.
+# ko.higado
+Patada y gancho de {0} al costado. {1} no se levanta. | Kick then hook from {0} to the side. {1} doesn't get up. | Chute e gancho de {0} no flanco. {1} não se levanta.
+# ko.uppercut
+Puño ascendente de {0} en la barbilla. {1} se queda en la plataforma. | Rising punch from {0} to the chin. {1} stays down on the platform. | Soco ascendente de {0} no queixo. {1} fica na plataforma.
+# proyeccion
+{0} atrapa la pierna de {1}, barre la otra y lo tumba. Dos puntos. | {0} catches {1}'s leg, sweeps the other and dumps him. Two points. | {0} agarra a perna de {1}, varre a outra e o derruba. Dois pontos.
+{0} entra por debajo, levanta a {1} y lo deja caer en la plataforma. | {0} gets under, lifts {1} and drops him on the platform. | {0} entra por baixo, levanta {1} e o larga na plataforma.
+Proyección de cadera de {0}. {1} vuela y los dos se levantan. | Hip throw from {0}. {1} goes flying and both get back up. | Projeção de quadril de {0}. {1} voa e os dois se levantam.
+{0} engancha la pierna por detrás y {1} acaba sentado. | {0} hooks the leg from behind and {1} lands sitting. | {0} engancha a perna por trás e {1} acaba sentado.
+{0} aprovecha la patada de {1} para dejarlo sin suelo. | {0} uses {1}'s own kick to take the floor from under him. | {0} aproveita o chute de {1} para tirar o chão dele.
+Agarre corto y {0} lo vuelca sobre su rodilla. Arriba otra vez. | A quick grip and {0} tips him over. Back on their feet. | Pegada curta e {0} o vira. De pé outra vez.
+# proyeccion.no
+{0} busca la pierna y {1} la retira a tiempo. | {0} goes for the leg and {1} pulls it back in time. | {0} busca a perna e {1} a retira a tempo.
+{1} se suelta del agarre antes de que {0} pueda cargarlo. | {1} breaks the grip before {0} can load him. | {1} solta a pegada antes de {0} carregá-lo.
+{0} intenta proyectar y {1} planta los dos pies. | {0} tries the throw and {1} plants both feet. | {0} tenta projetar e {1} finca os dois pés.
+Forcejeo en el borde y el árbitro los separa. | A scuffle at the edge and the referee splits them. | Briga na borda e o árbitro separa.

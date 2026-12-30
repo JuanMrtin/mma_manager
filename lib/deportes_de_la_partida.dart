@@ -1172,6 +1172,85 @@ extension DeportesDeLaPartida on Manager {
       ..draws = x.e;
   }
 
+  /// Los dos que suben al ring en un combate de golpeo del cuadro, que se pelea
+  /// con el motor de la jaula (kRingDeTorneo). Son copias: lo que se lleven en
+  /// este combate no se queda en la ficha.
+  (Fighter, Fighter) paraElRing(CuadroDeTorneo c) {
+    final Deporte d = c.org.deporte;
+    final Fighter yo = comoTePresentas(d), rival = comoRival(c.rivales[c.hechos.length]);
+    final double n = nivelEn(d), h = (losDeportes.siHay(idDe(currentFighter), d)?.hecho ?? 0) / 100;
+    // Lo mismo que hasta la noche de una velada (prepararseParaElDeporte).
+    int con(int tienes, double mira) => tienes + max(0, ((mira - tienes) * h).round());
+    yo
+      ..fightIq = con(yo.fightIq, n)
+      ..power = con(yo.power, n - 6)
+      ..cardio = con(yo.cardio, (n - 2).clamp(70, 92).toDouble())
+      // Las marcas de tu cara van contigo: la ceja se abre igual aquí.
+      ..cicatrices = misCicatrices;
+    if (d == Deporte.sanda) {
+      // Proyectar y que no te proyecten es del deporte, no de la jaula.
+      for (final (f, v) in [(yo, n.round()), (rival, rival.striking)]) {
+        f
+          ..grappling = (v - 4).clamp(20, 97)
+          ..takedownDefense = v.clamp(20, 97);
+      }
+    }
+    return (yo, rival);
+  }
+
+  /// Apunta en el cuadro un combate que se ha peleado en la jaula.
+  void apuntarLoDeLaJaula(CombateDeTapiz c, FightEngine e, Fighter yo, Fighter rival) {
+    final bool deA = e.fightWinner != null ? e.wonBy(yo) : e.sigStrikesA >= e.sigStrikesB;
+    final String metodo = e.winMethod;
+    final int centro = e.jueces.length ~/ 2;
+    c
+      ..acabado = true
+      ..ganador = deA ? c.a : c.b
+      ..periodo = e.asaltoFinal
+      ..forma = metodo == 'DQ'
+          ? FormaDeGanar.faltas
+          : metodo.contains('Toalla')
+              ? FormaDeGanar.abandono
+              : metodo == 'DEC' || metodo == 'DRAW' || metodo == 'NC'
+                  ? FormaDeGanar.arbitro
+                  : FormaDeGanar.final_
+      // Como lo diría el acta: KO o TKO.
+      ..tecnica = metodo.startsWith('TKO') ? 'TKO' : 'KO';
+    // El marcador de cada asalto: cuántos jueces lo vieron de cada uno (con
+    // cinco) o la tarjeta del juez de en medio.
+    for (int r = 0; r < e.roundScoresA.length; r++) {
+      final List<int> x = e.roundScoresA[r], y = e.roundScoresB[r];
+      c.cerrados.add(e.jueces.length == 5
+          ? ([for (int j = 0; j < 5; j++) if (x[j] > y[j]) 1].length, [for (int j = 0; j < 5; j++) if (y[j] > x[j]) 1].length)
+          : (x[centro], y[centro]));
+    }
+    if (e.jueces.length == 5) {
+      for (int j = 0; j < 5; j++) {
+        c.tarjetas[j] = (e.judgeScoresA[j], e.judgeScoresB[j]);
+        final int dif = e.judgeScoresA[j] - e.judgeScoresB[j];
+        if (dif > 0 || (dif == 0 && deA)) {
+          c.a.periodos++;
+        } else {
+          c.b.periodos++;
+        }
+      }
+    }
+    // Golpes limpios y, en sanda, proyecciones; en los demás, caídas.
+    final bool proyecta = c.disciplina.deporte == Deporte.sanda;
+    c.a
+      ..total = e.sigStrikesA
+      ..puntos = e.sigStrikesA
+      ..marcados = proyecta ? e.takedownsA : e.knockdownsA
+      ..faltas = e.faltas.where((f) => f.deA).length
+      ..gas = yo.currentStamina.clamp(0, 100).toDouble();
+    c.b
+      ..total = e.sigStrikesB
+      ..puntos = e.sigStrikesB
+      ..marcados = proyecta ? e.takedownsB : e.knockdownsB
+      ..faltas = e.faltas.where((f) => !f.deA).length
+      ..gas = rival.currentStamina.clamp(0, 100).toDouble();
+  }
+
   /// Lo que toca trabajar después de perder en lo tuyo: lo más flojo de lo que
   /// cuenta ahí.
   String _deberesDe(Disciplina x) {

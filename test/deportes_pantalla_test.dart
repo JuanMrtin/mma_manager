@@ -283,7 +283,8 @@ void main() {
     final m = (await tester.runAsync(_abrir))!;
     setLang('es');
     for (final d in Deporte.values) {
-      if (disciplina(d).formato != Formato.torneo) continue;
+      // Los de golpeo se pelean en la jaula: van en su prueba.
+      if (disciplina(d).formato != Formato.torneo || kRingDeTorneo.containsKey(d)) continue;
       m
         ..scheduledFight = null
         ..injuredWeeks = 0;
@@ -304,6 +305,60 @@ void main() {
         final String s = e.data ?? '';
         expect(ajenaA(d, s), isNull, reason: '${d.name}: «$s»');
       }
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 6));
+    }
+  });
+
+  testWidgets('los torneos de golpeo se pelean en la pantalla de la jaula, y vuelven al cuadro', (tester) async {
+    final m = (await tester.runAsync(_abrir))!;
+    setLang('es');
+    for (final d in kRingDeTorneo.keys) {
+      m
+        ..scheduledFight = null
+        ..injuredWeeks = 0;
+      m.firmarPropuesta(m.queTeLlamen(orgsDe(d).firstWhere((o) => o.nivel == NivelDeOrg.nacional, orElse: () => orgsDe(d).first)));
+      m.scheduledFight!
+        ..targetWeek = m.week
+        ..targetMonth = m.month
+        ..targetYear = m.year;
+      int empezado = 0, cerrado = 0;
+      await _pon(tester, TatamiScreen(key: ValueKey(d), manager: m, alEmpezar: () => empezado++, alCerrar: (_) async => cerrado++), alto: 800);
+      for (int ronda = 0; ronda < 4; ronda++) {
+        if (find.byKey(const Key('salirAlTapiz')).evaluate().isEmpty) break;
+        await _ir(tester, 'salirAlTapiz');
+        await tester.pump(const Duration(seconds: 1));
+        expect(find.byType(FightScreen), findsOneWidget, reason: d.name);
+        await tester.tap(find.text('QUE SUENE LA CAMPANA'));
+        await tester.pump(const Duration(milliseconds: 600));
+        for (int i = 0; i < 80 && find.text('VER EL RESULTADO').evaluate().isEmpty; i++) {
+          if (find.text('AVANZAR').evaluate().isNotEmpty) await tester.tap(find.text('AVANZAR').first);
+          for (int k = 0; k < 4; k++) {
+            await tester.pump(const Duration(milliseconds: 500));
+          }
+          expect(tester.takeException(), isNull, reason: d.name);
+          if (i == 1 && ronda == 0) await _foto(tester, 'ring_${d.name}');
+          for (final e in tester.widgetList<Text>(find.byType(Text))) {
+            final String s = e.data ?? '';
+            expect(ajenaA(d, s), isNull, reason: '${d.name}: «$s»');
+          }
+        }
+        expect(find.text('VER EL RESULTADO'), findsWidgets, reason: d.name);
+        await tester.tap(find.text('VER EL RESULTADO').last);
+        for (int k = 0; k < 4; k++) {
+          await tester.pump(const Duration(milliseconds: 600));
+        }
+        expect(tester.takeException(), isNull, reason: d.name);
+      }
+      expect(find.byKey(const Key('comoQueda')), findsOneWidget, reason: d.name);
+      await _foto(tester, 'ring_${d.name}_final');
+      for (final p in ['pospelea_1', 'pospelea_2']) {
+        await _ir(tester, p);
+        if (d == Deporte.boxeoAmateur) await _foto(tester, 'ring_$p');
+        expect(tester.takeException(), isNull, reason: '${d.name} $p');
+      }
+      expect((empezado, cerrado), (1, 1), reason: d.name);
+      expect(m.scheduledFight, isNull, reason: d.name);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 6));
     }

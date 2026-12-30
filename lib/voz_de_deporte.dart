@@ -26,13 +26,59 @@ class VozDeDeporte {
 
   static List<String> frases(Deporte d, String clave) => kBancoDeportes['${d.name}|$clave'] ?? const [];
 
-  bool tiene(String clave) => frases(deporte, clave).isNotEmpty;
+  bool tiene(String clave) => frases(deporte, clave).isNotEmpty || _prestada(clave) != null;
 
   /// Una frase para [clave], sin repetir las últimas; null si el deporte no tiene
   /// nada de eso. {0} es quien actúa y {1}, el otro.
-  String? di(String clave, [List<String> args = const []]) => tiene(clave)
-      ? fraseDeBanco(_v, kBancoDeportes, kBancoDeportesHuecos, '${deporte.name}|$clave', args)
-      : null;
+  String? di(String clave, [List<String> args = const []]) {
+    if (frases(deporte, clave).isNotEmpty) {
+      return fraseDeBanco(_v, kBancoDeportes, kBancoDeportesHuecos, '${deporte.name}|$clave', args);
+    }
+    final String? k = _prestada(clave);
+    if (k == null) return null;
+    // La del hermano, saltando las que cuentan algo que aquí no se hace.
+    final List<String> l = kBancoDeportes[k]!;
+    for (int n = 0; n < l.length * 2; n++) {
+      final int i = _v.indice(k, l.length);
+      if (_vale(l[i])) return rellenarHuecos(l[i], kBancoDeportesHuecos['$k#$i'], args);
+    }
+    return null;
+  }
+
+  /// Los torneos de golpeo se pelean con el motor de la jaula: lo que se cuenta
+  /// de cada golpe lo toman de su hermano profesional.
+  static const Map<Deporte, Deporte> _hermano = {
+    Deporte.boxeoAmateur: Deporte.boxeo,
+    Deporte.muayAmateur: Deporte.muayThai,
+    Deporte.fullContact: Deporte.kickboxing,
+    Deporte.sanda: Deporte.kickboxing,
+  };
+
+  static const Set<String> _delMotor = {
+    'arbitro', 'cabeza', 'cae', 'clinch', 'combo', 'contra', 'contrako', 'cruce', 'cuerpo', 'estudio', 'falla', 'final.asalto', //
+    'grada', 'nollega', 'paliza', 'piernas', 'sangre', 'tercera', 'tiempo',
+  };
+
+  static final RegExp _sinRodillasNiCodos = RegExp(r'rodill|\bcodo', caseSensitive: false);
+  static final RegExp _sinPatadasBajas = RegExp(r'patada baja|pierna|muslo|espinilla', caseSensitive: false);
+
+  bool _vale(String f) {
+    if (ajenaA(deporte, f) != null) return false;
+    if (deporte == Deporte.fullContact) return !_sinRodillasNiCodos.hasMatch(f) && !_sinPatadasBajas.hasMatch(f);
+    if (deporte == Deporte.sanda) return !_sinRodillasNiCodos.hasMatch(f);
+    return true;
+  }
+
+  /// La clave del banco del hermano de la que tirar; null, no hay.
+  String? _prestada(String clave) {
+    final Deporte? h = _hermano[deporte];
+    if (h == null || !(_delMotor.contains(clave) || clave.startsWith('ko.'))) return null;
+    if (deporte == Deporte.boxeoAmateur && clave == 'piernas') return null;
+    if (deporte == Deporte.fullContact && (clave == 'piernas' || clave == 'clinch' || clave == 'ko.codo' || clave == 'ko.rodilla' || clave == 'ko.patadaBaja')) return null;
+    if (deporte == Deporte.sanda && (clave == 'clinch' || clave == 'ko.codo' || clave == 'ko.rodilla')) return null;
+    final String k = '${h.name}|$clave';
+    return (kBancoDeportes[k]?.any(_vale) ?? false) ? k : null;
+  }
 
   /// Lo que se dice siempre igual: un botón, el nombre de una falta.
   static String? fija(Deporte d, String clave) => frases(d, clave).firstOrNull;

@@ -11,3 +11,11 @@ PT: LIMPOS
 ES: CAÍDAS
 EN: KNOCKDOWNS
 PT: QUEDAS
+
+ES: PROYECCIONES
+EN: THROWS
+PT: PROJEÇÕES
+
+ES: Cada combate del cuadro se pelea como en la jaula, con su pantalla y su dibujo.
+EN: Every bout in the bracket is fought like in the cage, with the same screen and animation.
+PT: Cada luta da chave é disputada como na jaula, com a mesma tela e animação.

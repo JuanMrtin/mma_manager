@@ -4,6 +4,7 @@
 // (test/deportes_pantalla_test.dart)
 import 'package:flutter/material.dart';
 
+import '../disciplinas.dart';
 import '../tatami.dart';
 import '../theme/app_theme.dart';
 import '../traduccion/traducir.dart';
@@ -61,8 +62,14 @@ class _PospeleaDeTatamiState extends State<PospeleaDeTatami> {
         key: Key('datos_$i'),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           _titulo(i, c),
-          if (!c.r.jueces) DuelRow('PUNTOS', c.a.total, c.b.total),
-          DuelRow('ACCIONES', c.a.marcados, c.b.marcados),
+          // Peleado en el ring (sin relato del tapiz): golpes y caídas.
+          if (c.relato.isEmpty && kRingDeTorneo.containsKey(c.disciplina.deporte)) ...[
+            DuelRow('GOLPES LIMPIOS', c.a.total, c.b.total),
+            DuelRow(c.disciplina.deporte == Deporte.sanda ? 'PROYECCIONES' : 'CAÍDAS', c.a.marcados, c.b.marcados),
+          ] else ...[
+            if (!c.r.jueces) DuelRow('PUNTOS', c.a.total, c.b.total),
+            DuelRow('ACCIONES', c.a.marcados, c.b.marcados),
+          ],
           DuelRow('FALTAS', c.a.faltas, c.b.faltas),
           DuelRow('FONDO', c.a.gas.round(), c.b.gas.round(), maximo: 100),
           const SizedBox(height: 6),

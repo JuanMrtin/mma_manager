@@ -9,13 +9,14 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import 'fight_engine.dart' show Tactic;
+import 'fight_engine.dart' show FightEngine, Tactic;
 import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
 import 'dibujo_2d/escena.dart' show Combate2D, SaltaElTramo, prepararEscenaDeTapiz, sinAireDe;
 import 'app_prefs.dart';
 import 'azar.dart';
 import 'cartas.dart';
+import 'cuerpo_de_la_partida.dart';
 import 'main.dart' show FightScreen;
 import 'widgets/momento_tapiz.dart';
 import 'widgets/noche_de_deporte.dart';
@@ -215,7 +216,62 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
   /// Cuántas líneas había al empezar el tramo que se está viendo.
   int _desdeElTramo = 0;
 
+  /// Ya hay un combate subiendo al ring: un toque de más no abre otro.
+  bool _subiendo = false;
+
+  /// Los torneos de golpeo (kRingDeTorneo): el combate es el de la jaula, con su
+  /// pantalla, su motor y su dibujo, y las reglas de su deporte. Al volver, se
+  /// apunta en el cuadro.
+  Future<void> _pelearEnLaJaula(ReglasDeRing r) async {
+    if (_subiendo) return;
+    _subiendo = true;
+    final int antes = _c.hechos.length;
+    final CombateDeTapiz c = m.siguienteCombate(_c);
+    final (Fighter yo, Fighter rival) = m.paraElRing(_c);
+    final Object? fin = await Navigator.of(context).push<Object?>(MaterialPageRoute<Object?>(
+      builder: (_) => FightScreen(
+        playerFighter: yo,
+        opponentFighter: rival,
+        momentosEnVideo: widget.momentosEnVideo,
+        cornerman: m.esquinaDeLaPelea,
+        referee: m.assignedReferee,
+        cartel: '${_c.nombre}  ·  ${_c.ronda(antes)}',
+        asaltos: r.asaltos,
+        minutosPorAsalto: r.minutos,
+        guantes: r.guantes,
+        boxeo: true,
+        kick: r.patadas,
+        deporte: _x.deporte,
+        sinEmpate: true,
+        recinto: _donde,
+        lugar: m.scheduledFight?.sede?.ciudad,
+        pesos: m.pesaje == null ? null : (tu: m.pesaje!.jaula, rival: m.pesaje!.rivalJaula),
+        localia: m.localiaDeLaPelea,
+        // Cada combate del día se lleva algo del anterior.
+        castigoFormaA: antes == 0 ? m.castigoDelVestuario : 0.04 * antes,
+        nerviosA: antes == 0 ? m.nerviosDeTuNoche : 0,
+        factorLesiones: m.opciones.factorLesiones,
+        obediencia: m.obedienciaDelPupilo,
+        entrenador: m.entrenando ? m.entrenador!.nombre : null,
+        salida: antes == 0 ? widget.salida : null,
+        alSonarCampana: () {
+          if (antes == 0) widget.alEmpezar?.call();
+        },
+      ),
+    ));
+    _subiendo = false;
+    if (!mounted || fin is! FightEngine || !fin.isFinished) return;
+    m.apuntarLoDeLaJaula(c, fin, yo, rival);
+    m.dejarCicatrices(fin, yo, rival);
+    _ahora = c;
+    await _seguir();
+  }
+
   void _salir() {
+    if (kRingDeTorneo[_x.deporte] case final ReglasDeRing r) {
+      _pelearEnLaJaula(r);
+      return;
+    }
     if (_c.hechos.isEmpty) widget.alEmpezar?.call();
     sfx(Sfx.bell);
     Haptics.confirma();

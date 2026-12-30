@@ -91,8 +91,11 @@ class FinDeLaPelea2D {
 
 /// Lo que se puede hacer en cada deporte al pegar. Null es MMA.
 class _Armas {
-  const _Armas({this.patadas = true, this.bajas = true, this.rodillas = true, this.codos = true, this.cabeza = false, this.clinch = true, this.suelo = false});
+  const _Armas({this.patadas = true, this.bajas = true, this.rodillas = true, this.codos = true, this.cabeza = false, this.clinch = true, this.suelo = false, this.proyecciones = false});
   final bool patadas, bajas, rodillas, codos, cabeza, clinch, suelo;
+
+  /// Se tumba al otro y no se sigue en el suelo (sanda).
+  final bool proyecciones;
 
   static _Armas de(Deporte? d) => switch (d) {
         null => const _Armas(suelo: true),
@@ -101,7 +104,7 @@ class _Armas {
         Deporte.kickboxing => const _Armas(codos: false),
         Deporte.muayAmateur => const _Armas(),
         Deporte.lethwei => const _Armas(cabeza: true),
-        Deporte.sanda => const _Armas(rodillas: false, codos: false),
+        Deporte.sanda => const _Armas(rodillas: false, codos: false, clinch: false, proyecciones: true),
         _ => const _Armas(),
       };
 }
@@ -220,9 +223,10 @@ Tramo guionDelMinuto({
     for (int q = 0; q < 2; q++)
       min(kFalladosDibujadosPorMinuto, max(0, dif(antes.lanzados, despues.lanzados, q) - golpes[q])),
   ];
-  final List<int> derribos = [for (int q = 0; q < 2; q++) armas.suelo ? dif(antes.derribos, despues.derribos, q) : 0];
+  final bool sePuedeTumbar = armas.suelo || armas.proyecciones;
+  final List<int> derribos = [for (int q = 0; q < 2; q++) sePuedeTumbar ? dif(antes.derribos, despues.derribos, q) : 0];
   final List<int> parados = [
-    for (int q = 0; q < 2; q++) armas.suelo ? max(0, dif(antes.intentos, despues.intentos, q) - derribos[q]) : 0,
+    for (int q = 0; q < 2; q++) sePuedeTumbar ? max(0, dif(antes.intentos, despues.intentos, q) - derribos[q]) : 0,
   ];
   final List<int> llaves = [for (int q = 0; q < 2; q++) armas.suelo ? dif(antes.llaves, despues.llaves, q) : 0];
   final List<int> caidas = [for (int q = 0; q < 2; q++) dif(antes.caidas, despues.caidas, q)];
@@ -377,6 +381,8 @@ Tramo guionDelMinuto({
       if (_enElSueloDe(p)) pasos.add(paso(1 - q, Accion.levantarse, p = FightState.standing));
       pasos.add(paso(q, Accion.derribo, p = FightState.groundGuard, suma: Suma(derribos: derribos[q])));
       arriba = q;
+      // La proyección de sanda: al momento, los dos de pie.
+      if (armas.proyecciones) pasos.add(paso(1 - q, Accion.levantarse, p = FightState.standing));
     }
   }
   if (p != acaba) {

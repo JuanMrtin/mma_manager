@@ -143,6 +143,16 @@ class ReglasDeRing {
   const ReglasDeRing({required this.asaltos, required this.minutos, required this.guantes, required this.patadas, this.suelo = false});
 }
 
+/// Los torneos de golpeo: el cuadro y el récord son los de siempre, pero cada
+/// combate se pelea como en la jaula (motor, pantalla y dibujo), con sus reglas.
+/// Los de agarre y los de puntos se siguen en su tapiz, contados.
+const Map<Deporte, ReglasDeRing> kRingDeTorneo = {
+  Deporte.boxeoAmateur: ReglasDeRing(asaltos: 3, minutos: 3, guantes: 0.4, patadas: false),
+  Deporte.muayAmateur: ReglasDeRing(asaltos: 3, minutos: 3, guantes: 0.45, patadas: true),
+  Deporte.fullContact: ReglasDeRing(asaltos: 3, minutos: 2, guantes: 0.45, patadas: true),
+  Deporte.sanda: ReglasDeRing(asaltos: 3, minutos: 2, guantes: 0.45, patadas: true),
+};
+
 class Disciplina {
   final Deporte deporte;
   final String nombre;

@@ -114,10 +114,11 @@ class Juez {
   /// que pasó, no lo que ha visto nadie.
   double ventaja(ResumenAsalto r) => _efectivo(r.a) - _efectivo(r.b);
 
-  /// Tres jueces distintos para una pelea.
-  static List<Juez> sortear(Random rng) {
+  /// [cuantos] jueces distintos para una pelea: tres, o los cinco del boxeo
+  /// amateur.
+  static List<Juez> sortear(Random rng, [int cuantos = 3]) {
     final copia = List<Juez>.of(plantilla)..shuffle(rng);
-    return copia.sublist(0, 3);
+    return copia.sublist(0, cuantos);
   }
 
   String get apellido => nombre.split(' ').last;
@@ -245,6 +246,11 @@ class Veredicto {
   /// El nombre oficial, de las Reglas Unificadas. `null` es que gana nadie.
   (bool?, String) leer({bool tecnica = false}) {
     final String t = tecnica ? ' Técnica' : '';
+    // Cinco jueces: gana quien convence a más.
+    if (conA + conB + tablas != 3 && conA != conB) {
+      final int mas = max(conA, conB), menos = min(conA, conB);
+      return (conA > conB, 'Decisión$t ${mas == conA + conB + tablas ? 'Unánime' : menos == 0 ? 'Mayoritaria' : 'Dividida'}');
+    }
     if (conA == 3) return (true, 'Decisión$t Unánime');
     if (conB == 3) return (false, 'Decisión$t Unánime');
     if (conA == 2 && conB == 1) return (true, 'Decisión$t Dividida');

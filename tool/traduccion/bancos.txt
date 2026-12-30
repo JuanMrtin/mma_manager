@@ -11684,6 +11684,146 @@ ES: {0} entra corriendo y se come el talón de {1}. Le cuentan hasta diez.
 EN: {0} runs in and eats {1}'s heel. He's counted to ten.
 PT: {0} entra correndo e leva o calcanhar de {1}. Contam até dez.
 
+ES: {0} se mueve por el centro de la plataforma y {1} vigila el borde.
+EN: {0} holds the middle of the platform while {1} watches the edge.
+PT: {0} ocupa o centro da plataforma e {1} vigia a borda.
+
+ES: Se miden con la pierna adelantada, sin comprometerse.
+EN: They probe with the lead leg, committing to nothing.
+PT: Medem-se com a perna da frente, sem se comprometer.
+
+ES: {0} amaga abajo para que {1} baje las manos.
+EN: {0} fakes low to make {1} drop the hands.
+PT: {0} finta embaixo para {1} baixar as mãos.
+
+ES: {0} no se deja llevar hacia el borde y gira.
+EN: {0} won't be walked to the edge and circles away.
+PT: {0} não se deixa levar para a borda e gira.
+
+ES: {0} espera la patada de {1} para atraparla.
+EN: {0} waits for {1}'s kick so he can catch it.
+PT: {0} espera o chute de {1} para agarrá-lo.
+
+ES: Patada alta de {0} que sacude el casco de {1}.
+EN: High kick from {0} rattles {1}'s headgear.
+PT: Chute alto de {0} sacode o capacete de {1}.
+
+ES: Directo de {0} a la cara. Limpio.
+EN: Straight from {0} to the face. Clean.
+PT: Direto de {0} no rosto. Limpo.
+
+ES: {0} cuela un gancho por fuera de la guardia.
+EN: {0} loops a hook around the guard.
+PT: {0} encaixa um gancho por fora da guarda.
+
+ES: Revés de {0} en la sien de {1}.
+EN: Back fist from {0} to {1}'s temple.
+PT: Golpe de costas de mão de {0} na têmpora de {1}.
+
+ES: El puño de {0} llega antes que la patada de {1}.
+EN: {0}'s punch lands before {1}'s kick.
+PT: O soco de {0} chega antes do chute de {1}.
+
+ES: {0} encadena dos puños y una patada lateral.
+EN: {0} strings two punches and a side kick.
+PT: {0} encadeia dois socos e um chute lateral.
+
+ES: Puño, puño y patada al peto: {0} retrocede hasta el borde.
+EN: Punch, punch and a kick to the chest guard: {0} backs up to the edge.
+PT: Soco, soco e chute no colete: {0} recua até a borda.
+
+ES: Ráfaga de {0} que no deja salir a {1}.
+EN: A burst from {0} that {1} can't get out of.
+PT: Uma rajada de {0} que {1} não consegue sair.
+
+ES: {0} entra con las manos y remata arriba con el pie.
+EN: {0} comes in with the hands and finishes high with the foot.
+PT: {0} entra com as mãos e fecha em cima com o pé.
+
+ES: Patada lateral de {0} en el peto. {1} trastabilla.
+EN: Side kick from {0} to the chest guard. {1} stumbles.
+PT: Chute lateral de {0} no colete. {1} cambaleia.
+
+ES: {0} clava el empeine en el costado de {1}.
+EN: {0} digs the instep into {1}'s side.
+PT: {0} crava o peito do pé no flanco de {1}.
+
+ES: Puño de {0} al estómago al entrar.
+EN: {0} drives a punch to the stomach on the way in.
+PT: Soco de {0} no estômago na entrada.
+
+ES: {0} empuja con la planta del pie y gana medio metro de plataforma.
+EN: {0} shoves with the sole and takes half a metre of platform.
+PT: {0} empurra com a sola e ganha meio metro de plataforma.
+
+ES: {0} cae sobre la plataforma y el árbitro empieza a contar.
+EN: {0} goes down on the platform and the referee starts counting.
+PT: {0} cai na plataforma e o árbitro abre a contagem.
+
+ES: Cuenta para {0} tras el golpe de {1}.
+EN: A count on {0} after {1}'s shot.
+PT: Contagem para {0} depois do golpe de {1}.
+
+ES: El árbitro corta con el brazo: fin del asalto.
+EN: The referee chops his arm down: end of the round.
+PT: O árbitro corta com o braço: fim do assalto.
+
+ES: Se acaba el asalto con {0} apretando.
+EN: The round ends with {0} pressing.
+PT: Acaba o assalto com {0} pressionando.
+
+ES: Gong. Cada uno a su esquina de la plataforma.
+EN: Gong. Each to his corner of the platform.
+PT: Gongo. Cada um para o seu canto da plataforma.
+
+ES: Patada y gancho de {0} al costado. {1} no se levanta.
+EN: Kick then hook from {0} to the side. {1} doesn't get up.
+PT: Chute e gancho de {0} no flanco. {1} não se levanta.
+
+ES: Puño ascendente de {0} en la barbilla. {1} se queda en la plataforma.
+EN: Rising punch from {0} to the chin. {1} stays down on the platform.
+PT: Soco ascendente de {0} no queixo. {1} fica na plataforma.
+
+ES: {0} atrapa la pierna de {1}, barre la otra y lo tumba. Dos puntos.
+EN: {0} catches {1}'s leg, sweeps the other and dumps him. Two points.
+PT: {0} agarra a perna de {1}, varre a outra e o derruba. Dois pontos.
+
+ES: {0} entra por debajo, levanta a {1} y lo deja caer en la plataforma.
+EN: {0} gets under, lifts {1} and drops him on the platform.
+PT: {0} entra por baixo, levanta {1} e o larga na plataforma.
+
+ES: Proyección de cadera de {0}. {1} vuela y los dos se levantan.
+EN: Hip throw from {0}. {1} goes flying and both get back up.
+PT: Projeção de quadril de {0}. {1} voa e os dois se levantam.
+
+ES: {0} engancha la pierna por detrás y {1} acaba sentado.
+EN: {0} hooks the leg from behind and {1} lands sitting.
+PT: {0} engancha a perna por trás e {1} acaba sentado.
+
+ES: {0} aprovecha la patada de {1} para dejarlo sin suelo.
+EN: {0} uses {1}'s own kick to take the floor from under him.
+PT: {0} aproveita o chute de {1} para tirar o chão dele.
+
+ES: Agarre corto y {0} lo vuelca sobre su rodilla. Arriba otra vez.
+EN: A quick grip and {0} tips him over. Back on their feet.
+PT: Pegada curta e {0} o vira. De pé outra vez.
+
+ES: {0} busca la pierna y {1} la retira a tiempo.
+EN: {0} goes for the leg and {1} pulls it back in time.
+PT: {0} busca a perna e {1} a retira a tempo.
+
+ES: {0} se suelta del agarre antes de que {1} pueda cargarlo.
+EN: {0} breaks the grip before {1} can load him.
+PT: {0} solta a pegada antes de {1} carregá-lo.
+
+ES: {0} intenta proyectar y {1} planta los dos pies.
+EN: {0} tries the throw and {1} plants both feet.
+PT: {0} tenta projetar e {1} finca os dois pés.
+
+ES: Forcejeo en el borde y el árbitro los separa.
+EN: A scuffle at the edge and the referee splits them.
+PT: Briga na borda e o árbitro separa.
+
 ES: Salir al ring
 EN: Step into the ring
 PT: Entrar no ringue
@@ -12239,6 +12379,126 @@ PT: {0} acerta o chute na cabeça e {1} não ouve a contagem.
 ES: {0} intenta levantarse en el siete y se vuelve a sentar. Gana {1}.
 EN: {0} tries to get up at seven and sits back down. {1} wins.
 PT: {0} tenta levantar no sete e senta de novo. Vence {1}.
+
+ES: {0} mide la distancia con el pie adelantado y {1} no le deja entrar.
+EN: {0} measures the range with the lead foot and {1} won't let him in.
+PT: {0} mede a distância com o pé da frente e {1} não deixa entrar.
+
+ES: Se estudian de lado, saltando en el sitio.
+EN: Side-on, bouncing on the spot, they read each other.
+PT: Estudam-se de lado, saltando no lugar.
+
+ES: {0} amaga con la cadera y {1} muerde el anzuelo.
+EN: {0} feints with the hip and {1} bites.
+PT: {0} finta com o quadril e {1} morde a isca.
+
+ES: {0} da un paso al lado y obliga a {1} a volver a colocarse.
+EN: {0} steps off line and makes {1} set up again.
+PT: {0} dá um passo ao lado e obriga {1} a se reposicionar.
+
+ES: {0} sube la rodilla como si fuera a lanzar y la baja sin tirar nada.
+EN: {0} chambers as if to fire and sets the foot down again.
+PT: {0} levanta o joelho como se fosse soltar e baixa sem lançar nada.
+
+ES: Nadie quiere ser el primero. La grada silba.
+EN: Neither wants to go first. The crowd whistles.
+PT: Ninguém quer ser o primeiro. A torcida assobia.
+
+ES: Patada en gancho de {0} que roza el casco y suma.
+EN: Hook kick from {0} clips the headgear and scores.
+PT: Chute de gancho de {0} raspa o capacete e pontua.
+
+ES: Directo de {0} a la cara, limpio, antes de que {1} levante la guardia.
+EN: Clean straight right from {0} before {1} raises his guard.
+PT: Direto limpo de {0} no rosto antes de {1} subir a guarda.
+
+ES: {0} sube el pie a la sien y {1} lo nota.
+EN: {0} brings the foot up to the temple and {1} feels it.
+PT: {0} sobe o pé na têmpora e {1} sente.
+
+ES: Gancho corto de {0} en la mandíbula al salir del cruce.
+EN: Short hook from {0} to the jaw on the way out.
+PT: Gancho curto de {0} no queixo na saída da troca.
+
+ES: El revés de {0} entra por encima del guante de {1}.
+EN: The back fist from {0} comes over the top of {1}'s glove.
+PT: O golpe de costas de mão de {0} passa por cima da luva de {1}.
+
+ES: {0} suelta tres manos seguidas y remata con una patada arriba.
+EN: {0} rips three punches and finishes with a high kick.
+PT: {0} solta três socos seguidos e fecha com um chute alto.
+
+ES: Jab, directo y patada circular: {0} solo para la primera.
+EN: Jab, cross, roundhouse: {0} only stops the first.
+PT: Jab, direto e chute circular: {0} só defende o primeiro.
+
+ES: {0} encadena a la cara y al costado sin bajar el ritmo.
+EN: {0} goes head then side without slowing down.
+PT: {0} encadeia no rosto e no flanco sem baixar o ritmo.
+
+ES: Ráfaga de {0} que arrincona a {1}.
+EN: A burst from {0} pins {1} back.
+PT: Uma rajada de {0} encurrala {1}.
+
+ES: {0} entra con las manos y sale con una patada lateral.
+EN: {0} comes in with hands and leaves with a side kick.
+PT: {0} entra com as mãos e sai com um chute lateral.
+
+ES: Patada lateral de {0} en las costillas. {1} da un paso atrás.
+EN: Side kick from {0} to the ribs. {1} steps back.
+PT: Chute lateral de {0} nas costelas. {1} dá um passo atrás.
+
+ES: {0} mete la circular en el costado y suena en todo el pabellón.
+EN: {0} slams the roundhouse into the flank and the hall hears it.
+PT: {0} encaixa o circular no flanco e o ginásio inteiro ouve.
+
+ES: Gancho de {0} al hígado bajo el codo de {1}.
+EN: Hook from {0} to the liver under {1}'s arm.
+PT: Gancho de {0} no fígado por baixo do braço de {1}.
+
+ES: {0} frena el avance de {1} con el talón en el estómago.
+EN: {0} stops {1} coming forward with a heel to the stomach.
+PT: {0} freia o avanço de {1} com o calcanhar no estômago.
+
+ES: {0} se va al suelo y el árbitro empieza a contar. Ha sido de {1}.
+EN: {0} goes down and the referee starts the count. {1} did that.
+PT: {0} vai ao chão e o árbitro abre a contagem. Foi {1}.
+
+ES: Cuenta para {0}. {1} espera en la esquina neutral.
+EN: A count on {0}. {1} waits in the neutral corner.
+PT: Contagem para {0}. {1} espera no canto neutro.
+
+ES: Suena la campana y {0} levanta el guante.
+EN: The bell goes and {0} raises a glove.
+PT: Soa o gongo e {0} levanta a luva.
+
+ES: Fin del asalto con los dos en el centro.
+EN: The round ends with both in the middle.
+PT: Fim do assalto com os dois no centro.
+
+ES: Se acaba el asalto y las esquinas saltan a la vez.
+EN: Time, and both corners jump up at once.
+PT: Acaba o assalto e os dois cantos pulam juntos.
+
+ES: Campana. {0} vuelve a su rincón respirando por la boca.
+EN: Bell. {0} walks back breathing through the mouth.
+PT: Gongo. {0} volta ao canto respirando pela boca.
+
+ES: {0} entra sin guardia y {1} lo caza a la contra. No se levanta.
+EN: {0} walks in open and {1} catches him on the counter. He doesn't get up.
+PT: {0} entra sem guarda e {1} o pega no contra-ataque. Não se levanta.
+
+ES: Directo de {0} en la punta de la barbilla. {1} no llega a la cuenta.
+EN: Straight right from {0} on the point of the chin. {1} doesn't beat the count.
+PT: Direto de {0} na ponta do queixo. {1} não vence a contagem.
+
+ES: Gancho de {0} al hígado. {1} dobla la rodilla y se queda ahí.
+EN: Liver hook from {0}. {1} takes a knee and stays there.
+PT: Gancho de {0} no fígado. {1} apoia o joelho e fica ali.
+
+ES: Uppercut de {0} por dentro. {1} cae de espaldas y se acabó.
+EN: Uppercut from {0} up the middle. {1} falls on his back and it's over.
+PT: Uppercut de {0} por dentro. {1} cai de costas e acabou.
 
 ES: {0} toma el centro del ring y {1} gira por fuera, pegado a las cuerdas.
 EN: {0} takes the centre of the ring and {1} circles outside, close to the ropes.

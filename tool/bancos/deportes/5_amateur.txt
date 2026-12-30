@@ -260,3 +260,43 @@ Vas por delante. No te compliques. | You're ahead. Keep it simple. | Você está
 # esq.ajuste
 Baja las manos cuando sale. Ahí está. | He drops his hands on the way out. There it is. | Ele baixa as mãos na saída. Está ali.
 Tira siempre lo mismo para entrar. Cuéntalo y responde. | He opens the same way every time. Count it and answer. | Ele entra sempre com o mesmo. Conta e responde.
+# estudio
+{0} mide la distancia con el pie adelantado y {1} no le deja entrar. | {0} measures the range with the lead foot and {1} won't let him in. | {0} mede a distância com o pé da frente e {1} não deixa entrar.
+Se estudian de lado, saltando en el sitio. | Side-on, bouncing on the spot, they read each other. | Estudam-se de lado, saltando no lugar.
+{0} amaga con la cadera y {1} muerde el anzuelo. | {0} feints with the hip and {1} bites. | {0} finta com o quadril e {1} morde a isca.
+{1} da un paso al lado y obliga a {0} a volver a colocarse. | {1} steps off line and makes {0} set up again. | {1} dá um passo ao lado e obriga {0} a se reposicionar.
+{0} sube la rodilla como si fuera a lanzar y la baja sin tirar nada. | {0} chambers as if to fire and sets the foot down again. | {0} levanta o joelho como se fosse soltar e baixa sem lançar nada.
+Nadie quiere ser el primero. La grada silba. | Neither wants to go first. The crowd whistles. | Ninguém quer ser o primeiro. A torcida assobia.
+# cabeza
+Patada en gancho de {0} que roza el casco y suma. | Hook kick from {0} clips the headgear and scores. | Chute de gancho de {0} raspa o capacete e pontua.
+Directo de {0} a la cara, limpio, antes de que {1} levante la guardia. | Clean straight right from {0} before {1} raises his guard. | Direto limpo de {0} no rosto antes de {1} subir a guarda.
+{0} sube el pie a la sien y {1} lo nota. | {0} brings the foot up to the temple and {1} feels it. | {0} sobe o pé na têmpora e {1} sente.
+Gancho corto de {0} en la mandíbula al salir del cruce. | Short hook from {0} to the jaw on the way out. | Gancho curto de {0} no queixo na saída da troca.
+El revés de {0} entra por encima del guante de {1}. | The back fist from {0} comes over the top of {1}'s glove. | O golpe de costas de mão de {0} passa por cima da luva de {1}.
+# combo
+{0} suelta tres manos seguidas y remata con una patada arriba. | {0} rips three punches and finishes with a high kick. | {0} solta três socos seguidos e fecha com um chute alto.
+Jab, directo y patada circular: {1} solo para la primera. | Jab, cross, roundhouse: {1} only stops the first. | Jab, direto e chute circular: {1} só defende o primeiro.
+{0} encadena a la cara y al costado sin bajar el ritmo. | {0} goes head then side without slowing down. | {0} encadeia no rosto e no flanco sem baixar o ritmo.
+Ráfaga de {0} que arrincona a {1}. | A burst from {0} pins {1} back. | Uma rajada de {0} encurrala {1}.
+{0} entra con las manos y sale con una patada lateral. | {0} comes in with hands and leaves with a side kick. | {0} entra com as mãos e sai com um chute lateral.
+# cuerpo
+Patada lateral de {0} en las costillas. {1} da un paso atrás. | Side kick from {0} to the ribs. {1} steps back. | Chute lateral de {0} nas costelas. {1} dá um passo atrás.
+{0} mete la circular en el costado y suena en todo el pabellón. | {0} slams the roundhouse into the flank and the hall hears it. | {0} encaixa o circular no flanco e o ginásio inteiro ouve.
+Gancho de {0} al hígado bajo el codo de {1}. | Hook from {0} to the liver under {1}'s arm. | Gancho de {0} no fígado por baixo do braço de {1}.
+{0} frena el avance de {1} con el talón en el estómago. | {0} stops {1} coming forward with a heel to the stomach. | {0} freia o avanço de {1} com o calcanhar no estômago.
+# cae
+{1} se va al suelo y el árbitro empieza a contar. Ha sido de {0}. | {1} goes down and the referee starts the count. {0} did that. | {1} vai ao chão e o árbitro abre a contagem. Foi {0}.
+Cuenta para {1}. {0} espera en la esquina neutral. | A count on {1}. {0} waits in the neutral corner. | Contagem para {1}. {0} espera no canto neutro.
+# final.asalto
+Suena la campana y {0} levanta el guante. | The bell goes and {0} raises a glove. | Soa o gongo e {0} levanta a luva.
+Fin del asalto con los dos en el centro. | The round ends with both in the middle. | Fim do assalto com os dois no centro.
+Se acaba el asalto y las esquinas saltan a la vez. | Time, and both corners jump up at once. | Acaba o assalto e os dois cantos pulam juntos.
+Campana. {1} vuelve a su rincón respirando por la boca. | Bell. {1} walks back breathing through the mouth. | Gongo. {1} volta ao canto respirando pela boca.
+# contrako
+{0} entra sin guardia y {1} lo caza a la contra. No se levanta. | {0} walks in open and {1} catches him on the counter. He doesn't get up. | {0} entra sem guarda e {1} o pega no contra-ataque. Não se levanta.
+# ko.cruzado
+Directo de {0} en la punta de la barbilla. {1} no llega a la cuenta. | Straight right from {0} on the point of the chin. {1} doesn't beat the count. | Direto de {0} na ponta do queixo. {1} não vence a contagem.
+# ko.higado
+Gancho de {0} al hígado. {1} dobla la rodilla y se queda ahí. | Liver hook from {0}. {1} takes a knee and stays there. | Gancho de {0} no fígado. {1} apoia o joelho e fica ali.
+# ko.uppercut
+Uppercut de {0} por dentro. {1} cae de espaldas y se acabó. | Uppercut from {0} up the middle. {1} falls on his back and it's over. | Uppercut de {0} por dentro. {1} cai de costas e acabou.

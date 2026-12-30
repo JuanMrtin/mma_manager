@@ -353,11 +353,18 @@ void main() {
         await _pon(tester, TatamiScreen(manager: m, momentosEnVideo: true, alCerrar: (_) async {}));
         await tester.tap(find.byKey(const Key('salirAlTapiz')));
         await tester.pump(const Duration(milliseconds: 600));
+        // Los torneos de golpeo se pelean en la pantalla de la jaula.
+        final bool enLaJaula = kRingDeTorneo.containsKey(d);
+        if (enLaJaula) {
+          await tester.pump(const Duration(seconds: 1));
+          await tester.tap(find.text('QUE SUENE LA CAMPANA'));
+          await tester.pump(const Duration(milliseconds: 600));
+        }
         expect(find.byType(Combate2D), findsOneWidget);
         // Con la pelea corriendo sola, como en el juego.
         FightScreen.correSola = true;
         addTearDown(() => FightScreen.correSola = false);
-        await tester.tap(find.byKey(const Key('siguienteTramo')));
+        await tester.tap(enLaJaula ? find.text('AVANZAR') : find.byKey(const Key('siguienteTramo')));
         for (int k = 0; k < 40; k++) {
           await tester.pump(const Duration(milliseconds: 250));
           expect(tester.takeException(), isNull, reason: d.name);

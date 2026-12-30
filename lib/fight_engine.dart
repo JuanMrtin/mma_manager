@@ -350,10 +350,10 @@ class FightEngine {
   /// suma de las tres, y en un 0,6% de las decisiones el marcador te daba
   /// ganador y el resultado oficial decía derrota.
   int get _juezCentral {
-    final orden = [0, 1, 2]
+    final orden = [for (int i = 0; i < judgeScoresA.length; i++) i]
       ..sort((a, b) => (judgeScoresA[a] - judgeScoresB[a])
           .compareTo(judgeScoresA[b] - judgeScoresB[b]));
-    return orden[1];
+    return orden[orden.length ~/ 2];
   }
 
   int get liveScoreA => judgeScoresA[_juezCentral];
@@ -454,7 +454,10 @@ class FightEngine {
   int _prevSubA = 0, _prevSubB = 0;
 
   /// Los tres jueces de esta pelea.
-  late final List<Juez> jueces = Juez.sortear(rng);
+  late final List<Juez> jueces = Juez.sortear(rng, numJueces);
+
+  /// Cuántos puntúan: cinco en el boxeo amateur.
+  int get numJueces => _suyo == Deporte.boxeoAmateur ? 5 : 3;
   List<String> get judgeNames => [for (final j in jueces) j.nombre];
 
   /// Todos los asaltos que se puntuaron, tal como los vieron los jueces.
@@ -515,8 +518,8 @@ class FightEngine {
 
   List<String> judgesScorecards = [];
   // Puntuación acumulada por juez [juez0, juez1, juez2]
-  List<int> judgeScoresA = [0, 0, 0];
-  List<int> judgeScoresB = [0, 0, 0];
+  late List<int> judgeScoresA = List<int>.filled(numJueces, 0, growable: true);
+  late List<int> judgeScoresB = List<int>.filled(numJueces, 0, growable: true);
   // Historial de puntuaciones por round para cada juez [[r1j0,r1j1,r1j2],[r2j0,...]...]
   List<List<int>> roundScoresA = [];
   List<List<int>> roundScoresB = [];
@@ -598,6 +601,16 @@ class FightEngine {
   /// Solo puños: el boxeo de verdad, no el kickboxing.
   bool get _soloPunos => boxeo && !kick;
 
+  /// Dónde vale el codo.
+  bool get _conCodos => _suyo == Deporte.muayThai || _suyo == Deporte.lethwei || _suyo == Deporte.muayAmateur;
+
+  /// Con qué no se puede acabar en este deporte.
+  bool _vetada(ArmaDeFinal a) => switch (_suyo) {
+        Deporte.fullContact => a == ArmaDeFinal.codo || a == ArmaDeFinal.rodilla || a == ArmaDeFinal.patadaBaja,
+        Deporte.sanda => a == ArmaDeFinal.codo || a == ArmaDeFinal.rodilla,
+        _ => false,
+      };
+
   /// Boxeo: solo puños (también en los vídeos de los momentos).
   bool get soloPunos => _soloPunos;
 
@@ -667,7 +680,7 @@ class FightEngine {
       return punos[rng.nextInt(punos.length)];
     }
     // En kickboxing no hay codos.
-    bool vale(ArmaDeFinal a) => voz?.tiene('ko.${a.name}') ?? true;
+    bool vale(ArmaDeFinal a) => !_vetada(a) && (voz?.tiene('ko.${a.name}') ?? true);
     final ArmaDeFinal? firma = firmaDe(f);
     if (firma != null && firma.esDePie && vale(firma) && rng.nextInt(100) < 45) return firma;
     final List<(ArmaDeFinal, int)> todas = switch (f.fightingStyle) {
@@ -1236,6 +1249,9 @@ class FightEngine {
     if (attTactic == Tactic.takedownHeavy) takedownUrgency += 30;
     if (attacker.currentHeadHealth < 40) takedownUrgency += 20;
 
+    if (_suyo == Deporte.sanda && rng.nextInt(100) < 24) {
+      return _proyeccion(attacker, defender, attTactic, defTactic, attStrkMod, defChin);
+    }
     if (!boxeo && actionRoll < takedownUrgency) {
       return _executeTakedown(
           attacker, defender, attTactic, defTactic, attStrkMod, defChin);
@@ -1368,7 +1384,8 @@ String _executeStriking(
       }
 
       // En boxeo no hay patadas a la pierna: cabeza o cuerpo.
-      int target = rng.nextInt(_soloPunos ? 80 : 100);
+      // En full contact no se patea por debajo de la cintura.
+      int target = rng.nextInt(_soloPunos || _suyo == Deporte.fullContact ? 80 : 100);
       _enZona(aHasInitiative, sigAtacante, target < 55 ? 0 : (target < 80 ? 1 : 2));
       _enZona(!aHasInitiative, sigDefensor);
 
@@ -1658,7 +1675,7 @@ String _executeStriking(
             attacker.currentHeadHealth = 0;
             fightWinner = defender;
             // En muay thai y en lethwei, quien espera lo hace con el codo.
-            armaDelFinal = _suyo == Deporte.muayThai || _suyo == Deporte.lethwei ? ArmaDeFinal.codo : ArmaDeFinal.cruzado;
+            armaDelFinal = _conCodos ? ArmaDeFinal.codo : ArmaDeFinal.cruzado;
             if (_dice('contrako', attacker, defender) case final String f) return f;
             return "KO! ${attacker.name} lanza un ataque y se come un contragolpe fulminante de "
                 "${defender.name}. CAE FULMINADO! KO!";
@@ -1740,11 +1757,36 @@ String _executeStriking(
     if (aHasInitiative) { roundDamageA += damage; } else { roundDamageB += damage; }
 
     // El remate, con su frase: un hueco detrás de otro no se sabría partir al traducir.
-    final bool conCodo = _suyo == null || _suyo == Deporte.muayThai || _suyo == Deporte.lethwei;
+    final bool conCodo = _suyo == null || _conCodos;
     final String otraVez = _esLaDeSiempre(cutLocation, suyas) ? '\nEs la ceja de siempre: iban a por ella.' : '';
     return conCodo && rng.nextBool()
         ? "${attacker.name} abre un corte en la $cutLocation de ${defender.name}. $consequence El codazo fue perfecto.$otraVez"
         : "${attacker.name} abre un corte en la $cutLocation de ${defender.name}. $consequence El golpe rasgó la piel.$otraVez";
+  }
+
+  // ================================================================
+  // PROYECCIONES (sanda): se tumba al otro y los dos se levantan.
+  // ================================================================
+  String _proyeccion(Fighter at, Fighter def, Tactic attTactic, Tactic defTactic, double mod, int defChin) {
+    final double entra = at.grappling * (at.currentStamina / 100) * _formaDe(at) + rng.nextInt(34);
+    final double aguanta = def.takedownDefense * (def.currentStamina / 100) * _formaDe(def) + rng.nextInt(34) + 4;
+    at.currentStamina -= 4.0 * _roundFatigueMult;
+    def.currentStamina -= 2.5 * _roundFatigueMult;
+    final bool deA = aHasInitiative;
+    deA ? derribosIntentadosA++ : derribosIntentadosB++;
+    if (entra > aguanta) {
+      _updateMomentum(deA);
+      if (deA) {
+        takedownsA++;
+        roundControlA += 1;
+      } else {
+        takedownsB++;
+        roundControlB += 1;
+      }
+      return _dice('proyeccion', at, def) ?? "${at.name} proyecta a ${def.name}. Los dos de pie.";
+    }
+    final String fallo = _dice('proyeccion.no', at, def) ?? "${def.name} no se deja proyectar.";
+    return '$fallo ${_executeStriking(at, def, attTactic, defTactic, mod, defChin)}';
   }
 
   // ================================================================
@@ -2710,6 +2752,10 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     Deporte.kickboxing: [TipoFalta.agarrar, TipoFalta.golpeBajo, TipoFalta.codoIlegal, TipoFalta.nuca],
     Deporte.muayThai: [TipoFalta.golpeBajo, TipoFalta.agarrarCuerdas, TipoFalta.cabezazo],
     Deporte.lethwei: [TipoFalta.golpeBajo, TipoFalta.agarrarCuerdas, TipoFalta.nuca],
+    Deporte.boxeoAmateur: [TipoFalta.agarrar, TipoFalta.golpeBajo, TipoFalta.cabezazo, TipoFalta.nuca],
+    Deporte.muayAmateur: [TipoFalta.golpeBajo, TipoFalta.agarrarCuerdas, TipoFalta.cabezazo],
+    Deporte.fullContact: [TipoFalta.golpeBajo, TipoFalta.agarrar, TipoFalta.nuca],
+    Deporte.sanda: [TipoFalta.golpeBajo, TipoFalta.agarrar, TipoFalta.nuca],
   };
 
   TipoFalta _tipoDeFalta() {
@@ -2825,7 +2871,7 @@ String _executeGroundAndPound(Fighter top, Fighter bottom, int botChin) {
     final bool wentToDecision = (winMethod == 'DEC' || winMethod == 'DRAW');
     String scorecardBlock = "";
     if (wentToDecision) {
-      for (int j = 0; j < 3; j++) {
+      for (int j = 0; j < jueces.length; j++) {
         String jWinner = judgeScoresA[j] > judgeScoresB[j]
             ? fA.name.split(' ').first
             : (judgeScoresB[j] > judgeScoresA[j] ? fB.name.split(' ').first : 'EMPATE');

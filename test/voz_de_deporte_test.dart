@@ -32,7 +32,7 @@ final _deTapiz = [for (final d in Deporte.values) if (disciplina(d).tapiz != nul
 /// Un combate de ring entero, contado como en la pantalla: el motor y el
 /// narrador del minuto.
 ({List<String> lineas, FightEngine e}) _noche(Deporte d, int semilla) {
-  final r = disciplina(d).ring!;
+  final r = disciplina(d).ring ?? kRingDeTorneo[d]!;
   final a = _f('Uno', estilo: FightingStyle.values[semilla % FightingStyle.values.length]), b = _f('Dos');
   final e = FightEngine(rng: Random(semilla))
     ..deporte = d
@@ -180,6 +180,41 @@ void main() {
       final double r = _repetidas([for (final n in l) n.lineas], d.name);
       if (r > 25) _mal.add('${d.name} repite el ${r.toStringAsFixed(1)} %');
     }
+    _nada();
+  });
+
+  test('los torneos de golpeo, en la jaula, hablan solo de lo suyo y de sus armas', () {
+    final Map<Deporte, RegExp> noVale = {
+      Deporte.boxeoAmateur: RegExp(r'patad|rodillaz|codazo|muslo|espinilla', caseSensitive: false),
+      Deporte.fullContact: RegExp(r'rodillaz|codazo|patada baja|muslo|espinilla', caseSensitive: false),
+      Deporte.sanda: RegExp(r'rodillaz|codazo', caseSensitive: false),
+    };
+    int proyecciones = 0;
+    for (final d in kRingDeTorneo.keys) {
+      final l = [for (int i = 0; i < 80; i++) _noche(d, i)];
+      for (final n in l) {
+        for (final x in n.lineas) {
+          _mira(d, 'ring', x);
+          if (noVale[d]?.hasMatch(x) ?? false) _mal.add('${d.name} · ring · arma que no vale: «$x»');
+        }
+        expect(n.e.jueces.length, d == Deporte.boxeoAmateur ? 5 : 3);
+        expect(n.e.judgeScoresA.length, n.e.jueces.length);
+        for (final f in n.e.faltas) {
+          expect(FightEngine.kFaltasDeRing[d], contains(f.tipo), reason: d.name);
+        }
+        if (n.e.armaDelFinal case final ArmaDeFinal a) {
+          expect(VozDeDeporte(d).tiene('ko.${a.name}'), isTrue, reason: '${d.name} no se acaba con ${a.nombre}');
+        }
+        if (d == Deporte.sanda) {
+          proyecciones += n.e.takedownsA + n.e.takedownsB;
+        } else {
+          expect(n.e.takedownsA + n.e.takedownsB, 0, reason: d.name);
+        }
+      }
+      final double r = _repetidas([for (final n in l) n.lineas], d.name);
+      if (r > 30) _mal.add('${d.name} repite el ${r.toStringAsFixed(1)} %');
+    }
+    expect(proyecciones, greaterThan(40), reason: 'en sanda casi no se proyecta');
     _nada();
   });
 
