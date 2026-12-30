@@ -17,3 +17,19 @@ PT: Texto e momentos
 ES: Todo en 2D
 EN: All in 2D
 PT: Tudo em 2D
+
+ES: Solo texto
+EN: Text only
+PT: Só texto
+
+ES: La pelea contada en texto, sin dibujos ni vídeos.
+EN: The fight told in text, with no drawings or videos.
+PT: A luta contada em texto, sem desenhos nem vídeos.
+
+ES: Verlas enteras dibujadas en 2D, que es lo normal, o seguirlas por texto.
+EN: Watch them fully drawn in 2D, which is the default, or follow them in text.
+PT: Vê-las inteiras desenhadas em 2D, que é o normal, ou segui-las por texto.
+
+ES: Con solo texto no sale ningún dibujo ni vídeo.
+EN: With text only, no drawing or video appears.
+PT: Com só texto não aparece nenhum desenho nem vídeo.

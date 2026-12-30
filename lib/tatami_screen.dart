@@ -174,6 +174,9 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
   /// aparte.
   late final bool _en2D = AppPrefs.peleaEn2D;
 
+  /// «Solo texto» en Ajustes: ni dibujo ni vídeos.
+  late final bool _soloTexto = !_en2D && AppPrefs.soloTexto;
+
   /// Lo que mide el dibujo: cede sitio en las pantallas bajas para que los
   /// botones quepan siempre enteros.
   static double _altoDelDibujo(double hueco) => (hueco - 470).clamp(150.0, 330.0);
@@ -353,7 +356,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
 
   /// Como en la jaula: la jugada grande se ve primero y se cuenta al cerrarla.
   Future<void> _verSiHayMomento(CombateDeTapiz c, int desde) async {
-    if (_en2D || !widget.momentosEnVideo || !FightScreen.videosDeMomentos || MediaQuery.disableAnimationsOf(context)) return;
+    if (_en2D || _soloTexto || !widget.momentosEnVideo || !FightScreen.videosDeMomentos || MediaQuery.disableAnimationsOf(context)) return;
     final Lance? l = momentoDe(c.relato.skip(desde), _asaltosConMomento);
     if (l == null) return;
     _asaltosConMomento.add(l.periodo);
@@ -955,7 +958,10 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
               Expanded(child: Stack(fit: StackFit.expand, children: [_dibujoDelCombate(c), if (_rotulo case final r?) _vistaRotulo(r, arriba: true)])),
               _pieDel2D(c),
             ] else ...[
-              SizedBox(height: alto, width: double.infinity, child: _dibujoDelCombate(c)),
+              if (_soloTexto)
+                _SoloTexto(key: _dibujo, total: c.relato.length, vistas: _vistas, velocidad: _velocidad, alVer: _alVer)
+              else
+                SizedBox(height: alto, width: double.infinity, child: _dibujoDelCombate(c)),
               Expanded(child: RepaintBoundary(child: _narracion(c))),
             ],
             RepaintBoundary(child: _mandos(c)),
@@ -1061,4 +1067,55 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
           ],
         ),
       ], CtaButton(key: const Key('salirDelTorneo'), label: 'Continuar', siguiente: true, onPressed: () => Navigator.of(context).pop()));
+}
+
+/// Sin dibujo, las líneas van saliendo solas, una detrás de otra.
+class _SoloTexto extends StatefulWidget {
+  const _SoloTexto({super.key, required this.total, required this.vistas, required this.velocidad, required this.alVer});
+
+  final int total, vistas, velocidad;
+  final ValueChanged<int> alVer;
+
+  @override
+  State<_SoloTexto> createState() => _SoloTextoState();
+}
+
+class _SoloTextoState extends State<_SoloTexto> implements SaltaElTramo {
+  Timer? _toca;
+
+  @override
+  void initState() {
+    super.initState();
+    _seguir();
+  }
+
+  @override
+  void didUpdateWidget(_SoloTexto antes) {
+    super.didUpdateWidget(antes);
+    _seguir();
+  }
+
+  void _seguir() {
+    if (_toca != null || widget.vistas >= widget.total) return;
+    _toca = Timer(Duration(milliseconds: 900 ~/ widget.velocidad), () {
+      _toca = null;
+      if (mounted) widget.alVer(widget.vistas + 1);
+    });
+  }
+
+  @override
+  void saltar() {
+    _toca?.cancel();
+    _toca = null;
+    if (widget.vistas < widget.total) widget.alVer(widget.total);
+  }
+
+  @override
+  void dispose() {
+    _toca?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
 }

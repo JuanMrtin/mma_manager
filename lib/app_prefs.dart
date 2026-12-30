@@ -17,6 +17,7 @@ class AppPrefs {
   static const _kVestuario = 'mma_pref_vestuario';
   static const _kPeleas3d = 'mma_pref_peleas_3d';
   static const _kPelea2d = 'mma_pref_pelea_2d';
+  static const _kSoloTexto = 'mma_pref_solo_texto';
   static const _kModoEntrenador = 'mma_modo_entrenador';
   static const _kTutorial = 'mma_tutorial_visto';
   static const _kPase = 'mma_tutorial_pase_';
@@ -32,9 +33,15 @@ class AppPrefs {
   /// Pasar por el vestuario antes de cada pelea (lib/vestuario.dart).
   static bool vestuario = true;
 
-  /// Cómo se ven las peleas: con `false`, el texto y los mejores momentos en
-  /// vídeo; con `true`, la pelea entera en 2D (lib/dibujo_2d).
-  static bool peleaEn2D = false;
+  /// Cómo se ven las peleas: de salida, la pelea entera en 2D (lib/dibujo_2d);
+  /// con `false`, el texto y los mejores momentos en vídeo, y con [soloTexto]
+  /// además sin vídeos ni dibujos.
+  static bool peleaEn2D = true;
+  static bool soloTexto = false;
+
+  /// Lo que vale mientras no se elija. Los tests lo apagan
+  /// (test/flutter_test_config.dart).
+  static bool enteraDeSalida = true;
 
   /// Los momentos en 3D están aparcados hasta una actualización futura (petición
   /// del dueño, 23-12-2026): el juego sale solo con el dibujo, sin la opción de
@@ -70,7 +77,8 @@ class AppPrefs {
       vibracion = p.getBool(_kVibracion) ?? true;
       animaciones = p.getBool(_kAnimaciones) ?? true;
       vestuario = p.getBool(_kVestuario) ?? true;
-      peleaEn2D = p.getBool(_kPelea2d) ?? false;
+      peleaEn2D = p.getBool(_kPelea2d) ?? enteraDeSalida;
+      soloTexto = p.getBool(_kSoloTexto) ?? false;
       peleas3d = p.getBool(_kPeleas3d) ?? true;
       modoEntrenador = p.getBool(_kModoEntrenador) ?? false;
       tutorialVisto = p.getBool(_kTutorial) ?? false;
@@ -150,6 +158,11 @@ class AppPrefs {
   static Future<void> setPeleaEn2D(bool v) async {
     peleaEn2D = v;
     await _guardar(_kPelea2d, v);
+  }
+
+  static Future<void> setSoloTexto(bool v) async {
+    soloTexto = v;
+    await _guardar(_kSoloTexto, v);
   }
 
   static Future<void> setPeleas3d(bool v) async {

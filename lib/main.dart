@@ -3380,7 +3380,7 @@ class _FightScreenState extends State<FightScreen>
         if (mounted) prepararEscenaDeTapiz(_deporte, _escenaEn2D(context), widget.recinto);
       });
     }
-    if (!_en2D && widget.momentosEnVideo && FightScreen.videosDeMomentos) {
+    if (!_en2D && !AppPrefs.soloTexto && widget.momentosEnVideo && FightScreen.videosDeMomentos) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) ResumenAnimado.prepararElFondo(MediaQuery.sizeOf(context));
         _precalentarVideos(1);
@@ -3794,7 +3794,7 @@ class _FightScreenState extends State<FightScreen>
     }
 
     // El momento que se ve antes de contarlo, si lo hay.
-    final MomentoClave? video = !widget.momentosEnVideo || !FightScreen.videosDeMomentos
+    final MomentoClave? video = AppPrefs.soloTexto || !widget.momentosEnVideo || !FightScreen.videosDeMomentos
         ? null
         : _momentoParaVideo(
             isFinish: isFinish,
@@ -4224,7 +4224,7 @@ class _FightScreenState extends State<FightScreen>
           'isHighlight': false,
         });
         _lastKnownRound = newRound;
-        if (widget.momentosEnVideo && FightScreen.videosDeMomentos) _precalentarVideos(newRound);
+        if (!AppPrefs.soloTexto && widget.momentosEnVideo && FightScreen.videosDeMomentos) _precalentarVideos(newRound);
         if (!rotuloPropio) _ponerRotulo(Icons.notifications_active, 'ASALTO $newRound', null, AppColors.gold);
       });
       if (!isFinish && !isKnock) {
@@ -5185,10 +5185,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  /// El texto con los mejores momentos en vídeo, o la pelea entera en 2D.
+  /// La pelea entera en 2D, el texto con los mejores momentos en vídeo, o
+  /// solo el texto.
   Widget _comoVerLasPeleas() {
-    Future<void> elegir(bool en2d) async {
-      if (AppPrefs.peleaEn2D == en2d) return;
+    final bool solo = !AppPrefs.peleaEn2D && AppPrefs.soloTexto;
+    Future<void> elegir(bool en2d, [bool sinDibujos = false]) async {
+      await AppPrefs.setSoloTexto(sinDibujos);
       await AppPrefs.setPeleaEn2D(en2d);
       if (mounted) setState(() {});
     }
@@ -5202,12 +5204,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
         Tx(
             AppPrefs.peleaEn2D
                 ? 'La pelea entera animada en 2D, de principio a fin.'
-                : 'La pelea contada en texto, con los mejores momentos en vídeo.',
+                : solo
+                    ? 'La pelea contada en texto, sin dibujos ni vídeos.'
+                    : 'La pelea contada en texto, con los mejores momentos en vídeo.',
             style: AppTheme.body(size: 12, color: AppColors.muted)),
         const SizedBox(height: 10),
         Wrap(spacing: 8, runSpacing: 8, children: [
-          ChipCinta('Texto y momentos', key: const Key('peleasEnTexto'), icono: Icons.notes, elegida: !AppPrefs.peleaEn2D, onTap: () => elegir(false)),
           ChipCinta('Todo en 2D', key: const Key('peleasEn2D'), icono: Icons.movie_outlined, elegida: AppPrefs.peleaEn2D, onTap: () => elegir(true)),
+          ChipCinta('Texto y momentos', key: const Key('peleasEnTexto'), icono: Icons.ondemand_video, elegida: !AppPrefs.peleaEn2D && !solo, onTap: () => elegir(false)),
+          ChipCinta('Solo texto', key: const Key('peleasSoloTexto'), icono: Icons.notes, elegida: solo, onTap: () => elegir(false, true)),
         ]),
       ]),
     );

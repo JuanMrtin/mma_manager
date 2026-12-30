@@ -318,6 +318,29 @@ void main() {
     });
   }
 
+  testWidgets('con «Solo texto» no hay dibujo y las líneas salen solas', (tester) async {
+    AppPrefs.peleaEn2D = false;
+    AppPrefs.soloTexto = true;
+    addTearDown(() => AppPrefs.soloTexto = false);
+    sembrarAzar(4);
+    final Manager m = (await tester.runAsync(() => _carreraDe(Deporte.judo)))!;
+    await _pon(tester, TatamiScreen(manager: m, momentosEnVideo: true, alCerrar: (_) async {}));
+    await tester.tap(find.byKey(const Key('salirAlTapiz')));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byType(Combate2D), findsNothing);
+    await tester.tap(find.byKey(const Key('siguienteTramo')));
+    final int antes = tester.widgetList<Text>(find.byType(Text)).length;
+    for (int k = 0; k < 8; k++) {
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(tester.takeException(), isNull);
+    }
+    expect(tester.widgetList<Text>(find.byType(Text)).length, greaterThan(antes), reason: 'el relato avanza sin dibujo');
+    expect(find.byType(Combate2D), findsNothing);
+    await _foto(tester, 'solo_texto_judo');
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 6));
+  });
+
   // Los veintidós, dentro del juego: cada uno en su pantalla de verdad, con la
   // pelea dibujada y de la primera acción al resultado.
   for (final Deporte d in Deporte.values) {
@@ -391,5 +414,24 @@ void main() {
     await tester.tap(find.byKey(const Key('peleasEnTexto')));
     await tester.pump(const Duration(milliseconds: 300));
     expect(AppPrefs.peleaEn2D, isFalse);
+    expect(AppPrefs.soloTexto, isFalse);
+    await tester.tap(find.byKey(const Key('peleasSoloTexto')));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(AppPrefs.peleaEn2D, isFalse);
+    expect(AppPrefs.soloTexto, isTrue);
+    AppPrefs.soloTexto = false;
+  });
+
+  test('de salida, la pelea entera; lo elegido se respeta', () async {
+    AppPrefs.enteraDeSalida = true;
+    SharedPreferences.setMockInitialValues({});
+    await AppPrefs.cargar();
+    expect(AppPrefs.peleaEn2D, isTrue);
+    SharedPreferences.setMockInitialValues({'mma_pref_pelea_2d': false, 'mma_pref_solo_texto': true});
+    await AppPrefs.cargar();
+    expect(AppPrefs.peleaEn2D, isFalse);
+    expect(AppPrefs.soloTexto, isTrue);
+    AppPrefs.enteraDeSalida = false;
+    AppPrefs.soloTexto = false;
   });
 }

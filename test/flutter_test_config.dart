@@ -32,6 +32,10 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   // El vestuario va delante de cada pelea: el suyo lo enciende
   // (test/vestuario_test.dart).
   AppPrefs.vestuario = false;
+  // Las pruebas juegan las peleas por texto, que no esperan a ningún dibujo:
+  // la pelea entera en 2D, que es la de salida, va en test/pelea_en_2d_test.dart.
+  AppPrefs.enteraDeSalida = false;
+  AppPrefs.peleaEn2D = false;
   await testMain();
 }
 
