@@ -2771,3 +2771,119 @@ PT: Você não tem vagas. Espere um contrato acabar ou abra outra vaga.
 ES: Lo que firmas dura hasta el final. Hay tres huecos y puedes pagar por abrir hasta tres más.
 EN: What you sign lasts to the end. There are three slots and you can pay to open up to three more.
 PT: O que você assina dura até o fim. Há três vagas e dá para pagar para abrir até mais três.
+
+ES: Cenar fuera los dos
+EN: Dinner out, just you two
+PT: Jantar fora, só os dois
+
+ES: Sin prisa y sin hablar de pesos.
+EN: No rush and no talk about weight cuts.
+PT: Sem pressa e sem falar de peso.
+
+ES: Hablar de lo que pasa
+EN: Talk about what's going on
+PT: Falar sobre o que está acontecendo
+
+ES: Con la casa muy tensa puede acabar en discusión.
+EN: If things at home are very tense it can end in a row.
+PT: Com o clima muito tenso em casa, pode acabar em discussão.
+
+ES: Un fin de semana sin móvil
+EN: A weekend without phones
+PT: Um fim de semana sem celular
+
+ES: Solo vosotros dos.
+EN: Just the two of you.
+PT: Só vocês dois.
+
+ES: Que venga a verte entrenar
+EN: Have her come watch you train
+PT: Que ela venha ver você treinar
+
+ES: Que vea lo que haces cuando no estás.
+EN: So she sees what you do when you're away.
+PT: Para ela ver o que você faz quando não está.
+
+ES: Un detalle
+EN: A little gesture
+PT: Um agrado
+
+ES: Algo que ella mencionó hace semanas.
+EN: Something she mentioned weeks ago.
+PT: Algo que ela comentou semanas atrás.
+
+ES: Hace poco del último.
+EN: You did it too recently.
+PT: Você fez isso há pouco tempo.
+
+ES: Este mes no te quedan tardes.
+EN: You have no free afternoons left this month.
+PT: Este mês não sobram tardes.
+
+ES: No te llega.
+EN: You can't afford it.
+PT: Você não tem dinheiro.
+
+ES: Estás en las montañas.
+EN: You're in the mountains.
+PT: Você está nas montanhas.
+
+ES: Cenáis hasta que recogen las sillas. {0} vuelve del brazo.
+EN: You stay until they stack the chairs. {0} walks home on your arm.
+PT: Vocês ficam até recolherem as cadeiras. {0} volta de braço dado.
+
+ES: Acabáis levantando la voz. Al menos {0} ha dicho lo que llevaba dentro.
+EN: You end up raising your voices. At least {0} said what she had been holding in.
+PT: Vocês acabam levantando a voz. Pelo menos {0} disse o que estava guardando.
+
+ES: Habláis hasta tarde. {0} se duerme más tranquila.
+EN: You talk late into the night. {0} falls asleep calmer.
+PT: Vocês conversam até tarde. {0} dorme mais tranquila.
+
+ES: Dos días con los móviles en un cajón. {0} se ríe como al principio.
+EN: Two days with the phones in a drawer. {0} laughs like at the start.
+PT: Dois dias com os celulares na gaveta. {0} ri como no começo.
+
+ES: {0} se sienta en un banco y no abre la boca. A la salida te dice que ahora entiende el cansancio.
+EN: {0} sits on a bench and doesn't say a word. On the way out she tells you she understands the tiredness now.
+PT: {0} senta num banco e não abre a boca. Na saída diz que agora entende o cansaço.
+
+ES: {0} se acordaba de haberlo dicho. No esperaba que tú también.
+EN: {0} remembered saying it. She didn't expect you to.
+PT: {0} lembrava de ter dito. Não esperava que você também.
+
+ES: Lo dejas con {0}.
+EN: You break up with {0}.
+PT: Você termina com {0}.
+
+ES: Dejarlo
+EN: Break up
+PT: Terminar
+
+ES: Seguir juntos
+EN: Stay together
+PT: Continuar juntos
+
+ES: Dejarlo con {0}
+EN: Break up with {0}
+PT: Terminar com {0}
+
+ES: Estáis casados: habrá reparto de lo que toque y, si hay hijos, habrá que decidir con quién viven.
+EN: You're married: assets will be split and, if there are children, you'll have to decide who they live with.
+PT: Vocês são casados: haverá partilha e, se houver filhos, será preciso decidir com quem moram.
+
+ES: Habrá que decidir con quién viven los hijos.
+EN: You'll have to decide who the children live with.
+PT: Será preciso decidir com quem os filhos moram.
+
+ES: Cada uno seguirá su camino. No se puede deshacer.
+EN: You'll each go your own way. This can't be undone.
+PT: Cada um seguirá seu caminho. Não dá para desfazer.
+
+ES: En Mi vida puedes hacer cosas por tu pareja: cuestan tardes y a veces dinero, y bajan la tensión o suben la confianza.
+EN: In My life you can do things for your partner: they cost afternoons and sometimes money, and they ease tension or build trust.
+PT: Em Minha vida você pode fazer coisas pelo seu par: custam tardes e às vezes dinheiro, e baixam a tensão ou aumentam a confiança.
+
+ES: También puedes dejarlo tú. Si estáis casados o hay hijos, se reparte y se decide igual que si lo deja ella.
+EN: You can also end it yourself. If you're married or have children, things are split and decided just as if she ended it.
+PT: Você também pode terminar. Se forem casados ou houver filhos, tudo é dividido e decidido como se ela terminasse.

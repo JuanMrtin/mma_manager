@@ -77,6 +77,9 @@ class Vida {
   int manutencion;
   int revisada;
 
+  /// El último mes en que tuviste cada gesto con tu pareja (lib/tu_gente.dart).
+  Map<String, int> gestos;
+
   Vida({
     this.estado = EstadoSentimental.soltero,
     this.pareja = '',
@@ -97,8 +100,10 @@ class Vida {
     Map<int, Custodia>? custodia,
     this.manutencion = 0,
     this.revisada = 0,
+    Map<String, int>? gestos,
   })  : nacimientos = nacimientos ?? [],
-        custodia = custodia ?? {};
+        custodia = custodia ?? {},
+        gestos = gestos ?? {};
 
   bool get conPareja => estado != EstadoSentimental.soltero;
 
@@ -115,6 +120,7 @@ class Vida {
         if (custodia.isNotEmpty) 'cu': {for (final e in custodia.entries) '${e.key}': e.value.index},
         if (manutencion > 0) 'mt': manutencion,
         if (revisada > 0) 'mr': revisada,
+        if (gestos.isNotEmpty) 'ge': gestos,
       };
 
   static Vida fromJson(Object? raw) {
@@ -144,6 +150,7 @@ class Vida {
       },
       manutencion: i('mt'),
       revisada: i('mr'),
+      gestos: {for (final e in (raw['ge'] as Map? ?? const {}).entries) '${e.key}': (e.value as num).toInt()},
     );
   }
 }

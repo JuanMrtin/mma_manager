@@ -548,6 +548,8 @@ final List<Capitulo> kCapitulos = [
         'Conocer a alguien, vivir juntos, la boda y los hijos llegan con el tiempo, vivas de pelear, de entrenar o de tus negocios. El primer hijo llega sin avisar; los demás, los decides tú.',
         'Pedir la separación de bienes dice algo de ti. Hay a quien le parece normal, quien firma dolida y quien no se casa así.',
         'La confianza va aparte de la tensión: se gana despacio y se pierde de golpe. Con poca, todo pesa más y una separación acaba en abogados.',
+        'En Mi vida puedes hacer cosas por tu pareja: cuestan tardes y a veces dinero, y bajan la tensión o suben la confianza.',
+        'También puedes dejarlo tú. Si estáis casados o hay hijos, se reparte y se decide igual que si lo deja ella.',
         'Si con separación de bienes dejó su trabajo por la casa, un juez puede reconocérselo.',
         'Si no hay dinero en mano, se vende la casa. Lo que falte se paga a plazos, en unos tres años.',
         'La manutención sale cada mes: un 14 % de lo que ganas por un hijo, un 21 % por dos y un 26 % por tres o más. Con custodia compartida, la mitad.',

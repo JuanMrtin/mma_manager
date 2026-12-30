@@ -22,6 +22,7 @@ import 'memoria.dart';
 import 'random_events.dart' show Efecto;
 import 'realismo_config.dart';
 import 'reputaciones.dart';
+import 'separacion.dart';
 import 'tu_tiempo.dart';
 import 'ultima_pelea.dart';
 import 'vida.dart';
@@ -34,6 +35,21 @@ int topeDeDecisiones(Avisos a) => switch (a) {
       Avisos.todo => 99,
     };
 
+/// Lo que puedes hacer por tu pareja cuando quieras: cada cosa, con su coste en
+/// tardes y en dinero y cada cuántos meses cabe otra vez.
+enum GestoDePareja {
+  cena('Cenar fuera los dos', 'Sin prisa y sin hablar de pesos.', 1, 120, 1),
+  hablar('Hablar de lo que pasa', 'Con la casa muy tensa puede acabar en discusión.', 1, 0, 1),
+  finDeSemana('Un fin de semana sin móvil', 'Solo vosotros dos.', 2, 250, 3),
+  verte('Que venga a verte entrenar', 'Que vea lo que haces cuando no estás.', 1, 0, 2),
+  detalle('Un detalle', 'Algo que ella mencionó hace semanas.', 0, 300, 3);
+
+  const GestoDePareja(this.titulo, this.texto, this.tardes, this.precio, this.cadaMeses);
+
+  final String titulo, texto;
+  final int tardes, precio, cadaMeses;
+}
+
 extension LosTuyosEnLaPartida on Manager {
   bool get conVida => opciones.realismo.activo(Sistema.vida);
   bool get conAgenda => opciones.realismo.activo(Sistema.agenda);
@@ -44,6 +60,76 @@ extension LosTuyosEnLaPartida on Manager {
 
   /// Peleas tú: lo que te pasa se nota en tu cuerpo y no en el de tu pupilo.
   bool get peleasTu => !entrenando && !isRetired;
+
+  // ── Tu pareja ─────────────────────────────────────────────────────────────
+
+  /// Los gestos que caben hoy en tu oficio.
+  List<GestoDePareja> get gestosConTuPareja => [
+        for (final g in GestoDePareja.values)
+          if (g != GestoDePareja.verte || peleasTu || entrenando) g,
+      ];
+
+  /// Por qué no se puede hoy, o null si se puede.
+  String? porQueNoElGesto(GestoDePareja g) {
+    if (!vida.conPareja) return 'Para eso hace falta pareja.';
+    if (fuera != null) return 'Estás en las montañas.';
+    final int? ultima = vida.gestos[g.name];
+    if (ultima != null && mesDeHoy - ultima < g.cadaMeses) return 'Hace poco del último.';
+    if (tardesSueltas < g.tardes) return 'Este mes no te quedan tardes.';
+    if (money < g.precio) return 'No te llega.';
+    return null;
+  }
+
+  String gestoConTuPareja(GestoDePareja g) {
+    final String? no = porQueNoElGesto(g);
+    if (no != null) return no;
+    final String ella = vida.pareja;
+    vida.gestos[g.name] = mesDeHoy;
+    if (g.tardes > 0) casa.reparto.gastar(g.tardes, mesDeHoy);
+    if (g.precio > 0) apuntar('Tu gente', -g.precio);
+    void tension(int n) => vida.tension = (vida.tension + n).clamp(0, 100);
+    void confianza(int n) => vida.confianza = (vida.confianza + n).clamp(0, 100);
+    switch (g) {
+      case GestoDePareja.cena:
+        tension(-7);
+        confianza(1);
+        return 'Cenáis hasta que recogen las sillas. $ella vuelve del brazo.';
+      case GestoDePareja.hablar:
+        final bool mal = vida.tension >= 70 && azarDeHistorias.nextInt(100) < 45;
+        if (mal) {
+          tension(5);
+          confianza(1);
+          return 'Acabáis levantando la voz. Al menos $ella ha dicho lo que llevaba dentro.';
+        }
+        tension(vida.tension >= 70 ? -12 : -5);
+        confianza(3);
+        return 'Habláis hasta tarde. $ella se duerme más tranquila.';
+      case GestoDePareja.finDeSemana:
+        tension(-14);
+        confianza(2);
+        fatigue = (fatigue - 6).clamp(0.0, 100.0);
+        return 'Dos días con los móviles en un cajón. $ella se ríe como al principio.';
+      case GestoDePareja.verte:
+        confianza(3);
+        tension(-3);
+        return '$ella se sienta en un banco y no abre la boca. A la salida te dice que ahora entiende el cansancio.';
+      case GestoDePareja.detalle:
+        tension(-8);
+        return '$ella se acordaba de haberlo dicho. No esperaba que tú también.';
+    }
+  }
+
+  /// Lo dejas tú. Con lo que cueste: reparto, hijos y el ánimo.
+  String dejarATuPareja() {
+    if (!vida.conPareja) return '';
+    final String ella = vida.pareja;
+    final bool hartos = vida.tension >= 70 || vida.confianza < 35;
+    final String reparto = separarse();
+    vida.gestos.clear();
+    if (peleasTu) currentFighter.morale = (currentFighter.morale - (hartos ? 2 : 7)).clamp(0, 100);
+    asegurarLosTuyos();
+    return ['Lo dejas con $ella.', if (reparto.isNotEmpty) reparto].join('\n');
+  }
 
   // ── Quiénes son ───────────────────────────────────────────────────────────
 

@@ -21,7 +21,8 @@ import 'separacion.dart';
 import 'tu_gente.dart';
 import 'tu_tiempo.dart';
 import 'widgets/anim.dart';
-import 'vida.dart' show Vida;
+import 'vida.dart' show EstadoSentimental, Vida;
+import 'widgets/aviso_movil.dart';
 import 'vivir_del_deporte.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/desplazar.dart';
@@ -222,6 +223,7 @@ class _MiVidaState extends State<MiVida> {
           if (ultimo.isNotEmpty) _linea(Icons.history, ultimo),
           if (_con == c.clave && _tarde.isNotEmpty)
             AlAparecer(child: _linea(Icons.local_cafe, _tarde, color: AppColors.gold)),
+          if (c.esta && c.papel == Papel.pareja && m.vida.conPareja) ..._conTuPareja(c),
           if (c.esta && c.papel != Papel.pareja && _con != c.clave) ...[
             const SizedBox(height: 10),
             GhostButton(
@@ -240,6 +242,79 @@ class _MiVidaState extends State<MiVida> {
           ],
         ]),
     );
+  }
+
+  /// Lo que puedes hacer por tu pareja, y dejarlo.
+  List<Widget> _conTuPareja(Cercano c) => [
+        const SizedBox(height: 10),
+        for (final g in m.gestosConTuPareja) ...[
+          GhostButton(
+            key: Key('gesto_${g.name}'),
+            label: g.precio > 0 ? '${traducir(g.titulo)} · ${fmtDinero(g.precio)}' : g.titulo,
+            icon: _iconoDelGesto(g),
+            height: 42,
+            onPressed: m.porQueNoElGesto(g) != null
+                ? null
+                : () => _cambia(() {
+                      _con = c.clave;
+                      _tarde = m.gestoConTuPareja(g);
+                      sfx(Sfx.success);
+                    }),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 3, 4, 8),
+            child: _texto(m.porQueNoElGesto(g) ?? g.texto, tam: 11.5, color: AppColors.muted),
+          ),
+        ],
+        GhostButton(
+          key: const Key('dejarlo'),
+          label: 'Dejarlo',
+          icon: Icons.heart_broken,
+          height: 42,
+          color: AppColors.danger,
+          onPressed: _preguntarSiLoDejas,
+        ),
+      ];
+
+  IconData _iconoDelGesto(GestoDePareja g) => switch (g) {
+        GestoDePareja.cena => Icons.restaurant,
+        GestoDePareja.hablar => Icons.forum,
+        GestoDePareja.finDeSemana => Icons.phonelink_off,
+        GestoDePareja.verte => Icons.visibility,
+        GestoDePareja.detalle => Icons.card_giftcard,
+      };
+
+  Future<void> _preguntarSiLoDejas() async {
+    final bool casados = m.vida.estado == EstadoSentimental.casado;
+    final bool? si = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.surface,
+        title: Tx('Dejarlo con ${m.vida.pareja}', style: AppTheme.display(size: 18)),
+        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          _texto(casados
+              ? 'Estáis casados: habrá reparto de lo que toque y, si hay hijos, habrá que decidir con quién viven.'
+              : (m.vida.hijos > 0 ? 'Habrá que decidir con quién viven los hijos.' : 'Cada uno seguirá su camino. No se puede deshacer.')),
+          const SizedBox(height: 14),
+          BotonesDeDialogo(
+            si: 'Dejarlo',
+            no: 'Seguir juntos',
+            peligro: true,
+            claveSi: const Key('siDejarlo'),
+            alSi: () => Navigator.pop(ctx, true),
+            alNo: () => Navigator.pop(ctx, false),
+          ),
+        ]),
+      ),
+    );
+    if (si != true || !mounted) return;
+    String dicho = '';
+    _cambia(() {
+      dicho = m.dejarATuPareja();
+      _con = '';
+      _tarde = '';
+    });
+    avisar(context, dicho);
   }
 
   Widget _linea(IconData i, String t, {Color? color}) => Padding(
