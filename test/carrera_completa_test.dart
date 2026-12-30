@@ -202,6 +202,7 @@ _Balance _simular(int carreras) {
       final bool eraCampeon = yo.rank == 0 && m.ligaDelJugador != null;
       final int lesion = m.injuredWeeks;
       final pelea = m.scheduledFight;
+      final String? ligaDeAntes = m.ligaDelJugador?.acronym;
 
       if (pelea != null && m.weeksUntilFight() <= 0 && m.injuredWeeks <= 0) {
         _pelear(m, pelea, b);
@@ -220,7 +221,9 @@ _Balance _simular(int carreras) {
 
       final bool peleo = pelea != null && !identical(m.scheduledFight, pelea);
       if (eraCampeon && yo.rank != 0 && !peleo) {
-        b.fallos.add('cinturón perdido sin pelear en ${m.year}');
+        b.fallos.add('cinturón perdido sin pelear en ${m.year} (carrera $c, paso $paso): $ligaDeAntes -> '
+            '${m.ligaDelJugador?.acronym} puesto ${yo.rank}, firmada ${pelea?.opponent.name}, edad ${yo.age}, '
+            'noticias ${m.socialNewsFeed.take(6).join(' | ')}');
       }
       if (paso % 25 == 0) _comprobarCoronas(m, b);
     }

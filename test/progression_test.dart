@@ -196,6 +196,8 @@ void main() {
         for (int i = 0; i < 2000; i++) {
           m.fatigue = 0;
           m.injuredWeeks = 0;
+          // Se mide solo el freno: el techo vivo sube con un año de trabajo.
+          m.currentFighter.potentialCap = cap;
           m.currentFighter.subSkills[kJab] = nivel;
           m.currentFighter.subSkills[kCruzado] = nivel;
           m.trainSubSkills([kJab, kCruzado]);
