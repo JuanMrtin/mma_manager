@@ -3115,3 +3115,7 @@ PT: Fica uma matéria séria, das que a imprensa lembra na hora de tomar partido
 ES: Lo que quedas por Mensajes pasa de verdad: la entrevista sale en Prensa y el sparring o el viaje te quitan días de entreno.
 EN: What you agree to in Messages really happens: the interview appears in the Press, and sparring or travelling costs you training days.
 PT: O que você combina nas Mensagens acontece de verdade: a entrevista sai na Imprensa e o sparring ou a viagem tiram dias de treino.
+
+ES: PÓDCAST
+EN: PODCAST
+PT: PODCAST

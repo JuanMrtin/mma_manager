@@ -15825,6 +15825,7 @@ const Map<String, String> kEsEn = {
   'Puños, patadas y proyecciones. En el suelo no se pelea. Sacar al otro de la plataforma vale dos. Al mejor de tres asaltos; con doce de ventaja en uno se acaba.': 'Punches, kicks and throws. No fighting on the ground. Putting the other man off the platform is worth two. Best of three rounds; a twelve-point lead in one ends it.',
   'Puños, patadas y una rodilla por agarre. Sin codos, sin derribos. Tres asaltos, o cinco si hay un cinturón: no hay tiempo de estudiar.': 'Punches, kicks and one knee per clinch. No elbows, no takedowns. Three rounds, or five if there\'s a belt: no time to study anyone.',
   'Puños, patadas y una rodilla por agarre. Sin codos, sin derribos. Tres asaltos: no hay tiempo de estudiar.': 'Punches, kicks and one knee per clinch. No elbows, no takedowns. Three rounds: no time to study.',
+  'PÓDCAST': 'PODCAST',
   'Página {0} de {1}': 'Page {0} of {1}',
   'Pásame los números.': 'Send me the numbers.',
   'Pérdidas': 'Loss',

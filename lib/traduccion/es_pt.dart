@@ -15825,6 +15825,7 @@ const Map<String, String> kEsPt = {
   'Puños, patadas y proyecciones. En el suelo no se pelea. Sacar al otro de la plataforma vale dos. Al mejor de tres asaltos; con doce de ventaja en uno se acaba.': 'Socos, chutes e projeções. No chão não se luta. Tirar o outro da plataforma vale dois. Melhor de três rounds; com doze de vantagem em um, acaba.',
   'Puños, patadas y una rodilla por agarre. Sin codos, sin derribos. Tres asaltos, o cinco si hay un cinturón: no hay tiempo de estudiar.': 'Socos, chutes e uma joelhada por clinch. Sem cotovelos, sem quedas. Três rounds, ou cinco se houver cinturão: não dá tempo de estudar.',
   'Puños, patadas y una rodilla por agarre. Sin codos, sin derribos. Tres asaltos: no hay tiempo de estudiar.': 'Punhos, pontapés e um joelho por agarre. Sem cotovelos, sem quedas. Três assaltos: não há tempo para estudar.',
+  'PÓDCAST': 'PODCAST',
   'Página {0} de {1}': 'Página {0} de {1}',
   'Pásame los números.': 'Me passa os números.',
   'Pérdidas': 'Prejuízo',
