@@ -602,6 +602,11 @@ void _pruebas() {
         await t.pumpAndSettle();
         await _sinDesbordes(t, 'academia pestaña $pestana');
         final abrir = find.byKey(Key('academia-$bloque'));
+        // La lista solo monta lo que se ve: se baja hasta que aparezca.
+        for (int i = 0; i < 25 && abrir.evaluate().isEmpty; i++) {
+          await t.dragFrom(const Offset(180, 500), const Offset(0, -250));
+          await t.pump(const Duration(milliseconds: 100));
+        }
         await t.ensureVisible(abrir);
         await t.pumpAndSettle();
         await t.tap(abrir);

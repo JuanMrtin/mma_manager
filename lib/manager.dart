@@ -18436,6 +18436,11 @@ Manager({
         .toList()
       ..sort((a, b) => a.rank.compareTo(b.rank));
     despojado.rank = 1;
+    // Delante, los que pueden optar (vienen de ganar y no acaban de perder por él).
+    final List<Fighter> quePueden = [for (final f in aspirantes) if (puedeOptar(f, year, month)) f];
+    if (quePueden.length >= 2) aspirantes
+      ..clear()
+      ..addAll(quePueden);
     if (aspirantes.length < 2) return;
     final Random rng = nuevoAzar();
     final PeleaRapida pr = pelearRapido(aspirantes[0], aspirantes[1], rng, asaltos: 5, ano: year, mes: month);
@@ -21732,7 +21737,7 @@ Manager({
     return [
       for (final f in getLeagueRanking(liga))
         if (f.name != currentFighter.name && f.name != campeon && f.name != ofrecido && f.rank >= 1 && f.rank <= 10 &&
-            !firmados.contains(f.name) && !_enLaAgenda(f.name) && puedePelear(f, year, month))
+            !firmados.contains(f.name) && !_enLaAgenda(f.name) && puedeOptar(f, year, month))
           f,
     ]..sort((a, b) => a.rank.compareTo(b.rank));
   }
