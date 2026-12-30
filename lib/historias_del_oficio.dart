@@ -1730,11 +1730,11 @@ extension EscenasDelOficio on Manager {
         'Echarle y no darle nada',
         (_) {
           seVaDelGimnasio(f, 60);
-          prometerPelea(el);
+          final String queda = pactarPelea(el);
           calentar(el, 30);
           consecuencias.sabeTuPlan = h.quien;
           acabarHistoria(h, Desenlace.reavivada);
-          return 'Tú también has visto lo suyo. Pero la libreta la tiene él.\n${_deja(this, seguidores: 8000, moral: 4)}';
+          return 'Tú también has visto lo suyo. Pero la libreta la tiene él.\n$queda\n${_deja(this, seguidores: 8000, moral: 4)}';
         },
         (_) {
           seVaDelGimnasio(f, 60);

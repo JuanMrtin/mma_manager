@@ -27,3 +27,15 @@ PT: {0} projeta {1}. Os dois de pé.
 ES: {0} no se deja proyectar.
 EN: {0} will not be thrown.
 PT: {0} não se deixa projetar.
+
+ES: La pelea está firmada.
+EN: The fight is signed.
+PT: A luta está assinada.
+
+ES: Será tu próxima pelea.
+EN: It will be your next fight.
+PT: Será a sua próxima luta.
+
+ES: Le dices a la promotora que adelante.
+EN: You tell the promotion to go ahead.
+PT: Você diz à organização para seguir em frente.

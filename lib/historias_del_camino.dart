@@ -782,19 +782,19 @@ extension EscenasDelCamino on Manager {
       'Pelear contra ${facil.name}',
       'Pelear contra $el',
       (_) {
-        prometerPelea(facil.name);
+        final String queda = pactarPelea(facil.name);
         asi(Rasgo.prudencia, 4);
         gestoAnte(Mirada.aficion, -7);
         acabarHistoria(h, Desenlace.pasado);
-        return 'La gente se entera antes que tú. No hacen falta los comentarios.\n'
+        return 'La gente se entera antes que tú. No hacen falta los comentarios.\n$queda\n'
             '${_deja(this, dinero: _pago(0.15, 500, 60000), promotora: 5, ritmo: -12, meses: 4, porque: 'Prepararte para alguien peor')}';
       },
       (_) {
-        prometerPelea(el);
+        final String queda = pactarPelea(el);
         asi(Rasgo.impulsividad, 5);
         gestoAnte(Mirada.aficion, 8);
         acabarHistoria(h, Desenlace.reavivada);
-        return 'Tu esquina se sienta. Luego empieza a escribir.\n'
+        return 'Tu esquina se sienta. Luego empieza a escribir.\n$queda\n'
             '${_deja(this, seguidores: 7000, moral: 3, ritmo: 14, meses: 4, porque: 'Prepararte para alguien mejor')}';
       },
     );

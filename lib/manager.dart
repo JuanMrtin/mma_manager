@@ -15498,6 +15498,27 @@ Manager({
     acceptOffer();
   }
 
+  /// Has dicho que sí a una pelea contra [el]: queda firmada en el acto. Si
+  /// ahora no puede ser (ya tienes una, o él no está para pelear), será tu
+  /// próxima oferta. Devuelve la frase que lo cuenta.
+  String pactarPelea(String el) {
+    final Fighter? x = delMundo(el);
+    final League? l = currentLeague;
+    // Lo que impide firmar hoy (una baja, un torneo, un cinturón por medio).
+    final bool libre = scheduledFight == null && injuredWeeks <= 0 && parado == null && !suspendido && reality == null &&
+        nacional == null && !enGrandPrix && !isInKots && !viveDeOtroDeporte && fightsLeftOnContract > 0 &&
+        !const {'DWC', 'IMAF'}.contains(l?.acronym) && revanchaPorElTitulo == null && !vaPorElDobleCinturon;
+    if (libre && x != null && l != null && _ligaDe(x)?.acronym == l.acronym && x.weightClass == currentFighter.weightClass &&
+        puedePelear(x, year, month) && !rivalesFirmados.contains(el)) {
+      consecuencias.prometida = null;
+      rivalPedido = null;
+      firmarPelea(x, avances: 18);
+      return 'La pelea está firmada.';
+    }
+    prometerPelea(el);
+    return 'Será tu próxima pelea.';
+  }
+
   /// Una ciudad al otro lado del mundo.
   Sede sedeLejana() {
     final List<Sede> l = [for (final s in sedesDelMundo) if (horasDeDiferencia(s, paisDeBase) >= 7) s];

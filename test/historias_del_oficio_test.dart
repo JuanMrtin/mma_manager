@@ -308,6 +308,35 @@ void main() {
     expect(m.castigoFormaJugador, closeTo(limpio + kCastigoPorPlanFiltrado, 0.0001));
   });
 
+  test('si al elegir entre dos rivales aceptas uno, la pelea queda firmada', () async {
+    for (final bool facil in [true, false]) {
+      final m = await abrir();
+      bool sale = false;
+      for (int n = 1; n < 30 && !sale; n++) {
+        preparar(m, TipoDeHistoria.victoriaFacil, n);
+        sale = m.empezarHistoria(TipoDeHistoria.victoriaFacil);
+      }
+      expect(sale, isTrue);
+      final ev = m.pendingEvent!;
+      final String boton = facil ? ev.optionA : ev.optionB;
+      final String frase = m.resolveEvent(optionA: facil);
+      expect(m.scheduledFight, isNotNull, reason: 'se eligió «$boton» y no hay pelea');
+      expect(boton, 'Pelear contra ${m.scheduledFight!.opponent.name}');
+      expect(frase, contains('La pelea está firmada.'));
+    }
+  });
+
+  test('con una baja no se firma: queda para la próxima oferta, y se dice', () async {
+    final m = await abrir();
+    preparar(m, TipoDeHistoria.victoriaFacil, 1);
+    final String el = rivalDe(m, 3).name;
+    m.injuredWeeks = 4;
+    expect(m.pactarPelea(el), 'Será tu próxima pelea.');
+    expect(m.scheduledFight, isNull);
+    expect(m.rivalPedido, el);
+    expect(m.peleaHablada(el), isTrue);
+  });
+
   test('los sueldos y las consecuencias aguantan un guardado raro', () {
     expect(Consecuencias.fromJson(null).pagos, isEmpty);
     expect(Consecuencias.fromJson({'pagos': [1, 'x'], 'vetado': 3, 'gimnasio': 'x', 'techo': [[1, 2]]}).techo, isEmpty);

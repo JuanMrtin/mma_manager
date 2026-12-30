@@ -1592,10 +1592,10 @@ extension EscenasDeCasa on Manager {
       'Aceptar la pelea',
       'Decir que contra $el, no',
       (m) {
-        m.prometerPelea(el);
+        final String queda = m.pactarPelea(el);
         m.asi(Rasgo.ambicion, 6);
         m._sigue(h, 4, 4, {'fue': 1});
-        return 'La promotora ya tiene los dos nombres.\nAl día siguiente hay dos turnos de entrenamiento: el tuyo y el suyo.\n${_deja(m, seguidores: 7000, moral: -4, iq: -1)}';
+        return '$queda\nAl día siguiente hay dos turnos de entrenamiento: el tuyo y el suyo.\n${_deja(m, seguidores: 7000, moral: -4, iq: -1)}';
       },
       (m) {
         m.asi(Rasgo.lealtad, 7);

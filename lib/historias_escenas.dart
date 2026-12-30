@@ -353,11 +353,11 @@ extension EscenasDeHistoria on Manager {
         'Aceptar el reto',
         'Contar cómo fueron los asaltos',
         (m) {
-          m.prometerPelea(el);
+          final String queda = m.pactarPelea(el);
           m.calentar(el, 20);
           m.acabarHistoria(h, Desenlace.reavivada);
           m.addSocialNews('$el y ${m.currentFighter.name} entrenaron juntos. Ahora quieren pelear.');
-          return 'Le dices a la promotora que adelante. Ya tienen los dos nombres encima de la mesa.\n'
+          return 'Le dices a la promotora que adelante.\n$queda\n'
               '${Efecto(m).seguidores(6000).deHoy}';
         },
         (m) {
@@ -634,9 +634,9 @@ extension EscenasDeHistoria on Manager {
         'Decir que sí',
         'Esperar a estar mejor',
         (m) {
-          m.prometerPelea(el);
+          final String queda = m.pactarPelea(el);
           m.acabarHistoria(h, Desenlace.reavivada);
-          return 'Los dos nombres ya están encima de la mesa para la próxima oferta.\n${Efecto(m).moral(6).deHoy}';
+          return '$queda\n${Efecto(m).moral(6).deHoy}';
         },
         (m) {
           m._sigue(h, 45, 25, {'fue': 3});
