@@ -804,15 +804,15 @@ const _dep = Acceso.deportiva, _abi = Acceso.abierta, _taq = Acceso.taquilla, _s
 const List<OrgDeporte> kOrgsDeDeporte = [
   // Boxeo
   OrgDeporte('bx.barrio', Deporte.boxeo, 'Guantes de Barrio', _l, _abi, '', '', 0, 700, tipo: TipoDeOrg.abierto),
-  OrgDeporte('bx.plata', Deporte.boxeo, 'Cinturón de Plata', _n, _dep, '', '', 0, 6000, caracter: Caracter.cantera),
+  OrgDeporte('bx.plata', Deporte.boxeo, 'WBK Silver', _n, _dep, '', '', 0, 6000, caracter: Caracter.cantera),
   OrgDeporte('bx.meridiano', Deporte.boxeo, 'Matchrun Boxing', _i, _dep, 'Londres', 'Reino Unido', 0, 60000, caracter: Caracter.estrellas),
-  OrgDeporte('bx.nopal', Deporte.boxeo, 'Golden Kid Promotions', _i, _dep, 'Los Ángeles', 'EE.UU.', -8, 45000, caracter: Caracter.cantera),
+  OrgDeporte('bx.nopal', Deporte.boxeo, 'Golden Boyz Promotions', _i, _dep, 'Los Ángeles', 'EE.UU.', -8, 45000, caracter: Caracter.cantera),
   OrgDeporte('bx.consejo', Deporte.boxeo, 'Consejo Mundial WBK', _m, _dep, 'Ciudad de México', 'México', -6, 900000, tipo: TipoDeOrg.organismo, caracter: Caracter.tradicion),
   OrgDeporte('bx.gigantes', Deporte.boxeo, 'Riyad Fight Season', _m, _taq, 'Riad', 'Arabia Saudí', 3, 1800000, caracter: Caracter.espectaculo),
   // Sin guantes
   OrgDeporte('sg.nudillo', Deporte.sinGuantes, 'Nudillo Viejo', _r, _abi, '', '', 0, 1200, tipo: TipoDeOrg.abierto),
   OrgDeporte('sg.hierro', Deporte.sinGuantes, 'BKR Bareknuckle', _i, _dep, 'Newcastle', 'Reino Unido', 0, 14000, caracter: Caracter.tradicion),
-  OrgDeporte('sg.escuela', Deporte.sinGuantes, 'Bare Knuckle Fight Kings', _m, _taq, 'Filadelfia', 'EE.UU.', -5, 80000, caracter: Caracter.espectaculo),
+  OrgDeporte('sg.escuela', Deporte.sinGuantes, 'Bare Knuckle Fighting Champions', _m, _taq, 'Filadelfia', 'EE.UU.', -5, 80000, caracter: Caracter.espectaculo),
   // Kickboxing
   OrgDeporte('kb.limpio', Deporte.kickboxing, 'Golpe Limpio', _l, _abi, '', '', 0, 500, tipo: TipoDeOrg.abierto),
   OrgDeporte('kb.pabellones', Deporte.kickboxing, 'Liga de los Pabellones', _n, _dep, '', '', 0, 3500, caracter: Caracter.cantera),
@@ -836,13 +836,13 @@ const List<OrgDeporte> kOrgsDeDeporte = [
   // Grappling
   OrgDeporte('gr.open', Deporte.sinGi, 'Grappling Factories', _l, _abi, '', '', 0, 400, meses: [1, 3, 5, 8, 10], tipo: TipoDeOrg.abierto),
   OrgDeporte('gr.nacional', Deporte.sinGi, 'Clasificatorio Nacional ADKC', _n, _abi, '', '', 0, 2500, meses: [4, 11], tipo: TipoDeOrg.circuito),
-  OrgDeporte('gr.pulso', Deporte.sinGi, 'Who Is First', _i, _taq, 'Austin', 'EE.UU.', -6, 30000, meses: [2, 5, 9, 12], caracter: Caracter.espectaculo),
+  OrgDeporte('gr.pulso', Deporte.sinGi, 'Who\'s Number Uno', _i, _taq, 'Austin', 'EE.UU.', -6, 30000, meses: [2, 5, 9, 12], caracter: Caracter.espectaculo),
   OrgDeporte('gr.mundial', Deporte.sinGi, 'Mundial ADKC', _m, _sel, 'Las Vegas', 'EE.UU.', -8, 60000, meses: [9], cada: 2, tipo: TipoDeOrg.circuito),
   // Lucha libre
   OrgDeporte('lb.comarca', Deporte.libre, 'Torneo de las Comarcas', _l, _abi, '', '', 0, 150, meses: [2, 5, 10], tipo: TipoDeOrg.abierto),
   OrgDeporte('lb.nacional', Deporte.libre, 'Nacional de Lucha Libre', _n, _abi, '', '', 0, 900, meses: [3, 12], tipo: TipoDeOrg.federacion),
   OrgDeporte('lb.continental', Deporte.libre, 'Continental UWV de Lucha Libre', _i, _sel, 'Budapest', 'Hungría', 1, 6000, meses: [4], tipo: TipoDeOrg.federacion),
-  OrgDeporte('lb.tapiz', Deporte.libre, 'Real Freestyle League', _i, _taq, 'Cleveland', 'EE.UU.', -5, 40000, meses: [2, 6, 11], caracter: Caracter.espectaculo),
+  OrgDeporte('lb.tapiz', Deporte.libre, 'Real Americana Freestyle', _i, _taq, 'Cleveland', 'EE.UU.', -5, 40000, meses: [2, 6, 11], caracter: Caracter.espectaculo),
   OrgDeporte('lb.mundial', Deporte.libre, 'Mundial UWV de Lucha Libre', _m, _sel, 'Belgrado', 'Serbia', 1, 35000, meses: [9], tipo: TipoDeOrg.federacion),
   // Grecorromana
   OrgDeporte('gc.nacional', Deporte.greco, 'Nacional de Grecorromana', _n, _abi, '', '', 0, 700, meses: [3, 12], tipo: TipoDeOrg.federacion),
@@ -878,7 +878,7 @@ const List<OrgDeporte> kOrgsDeDeporte = [
   OrgDeporte('bx.federacion', Deporte.boxeo, 'Federación Internacional IBV', _m, _dep, 'Nueva Jersey', 'EE.UU.', -5, 650000, tipo: TipoDeOrg.organismo),
   OrgDeporte('bx.organizacion', Deporte.boxeo, 'Organización Mundial WBQ', _m, _dep, 'San Juan', 'Puerto Rico', -4, 650000, tipo: TipoDeOrg.organismo),
   OrgDeporte('bx.cima', Deporte.boxeo, 'Top Rink', _i, _dep, 'Las Vegas', 'EE.UU.', -8, 70000),
-  OrgDeporte('bx.reina', Deporte.boxeo, 'Queensbridge Promotions', _i, _dep, 'Londres', 'Reino Unido', 0, 50000, caracter: Caracter.cantera),
+  OrgDeporte('bx.reina', Deporte.boxeo, 'Queensberg Promotions', _i, _dep, 'Londres', 'Reino Unido', 0, 50000, caracter: Caracter.cantera),
   // Kickboxing
   OrgDeporte('kb.alba', Deporte.kickboxing, 'RISER', _i, _dep, 'Tokio', 'Japón', 9, 20000, caracter: Caracter.cantera),
   OrgDeporte('kb.cordillera', Deporte.kickboxing, 'Kunlan Fight', _i, _dep, 'Pekín', 'China', 8, 22000, caracter: Caracter.espectaculo),
@@ -913,7 +913,7 @@ const List<OrgDeporte> kOrgsDeDeporte = [
   // Lethwei
   OrgDeporte('lw.nueve', Deporte.lethwei, 'Nueve Armas', _r, _abi, '', '', 0, 500, tipo: TipoDeOrg.abierto),
   OrgDeporte('lw.estadio', Deporte.lethwei, 'Estadio Thein Phyo', _i, _dep, 'Rangún', 'Birmania', 6, 4000, tipo: TipoDeOrg.estadio, caracter: Caracter.tradicion),
-  OrgDeporte('lw.mundial', Deporte.lethwei, 'World Lethwei Kings', _m, _dep, 'Rangún', 'Birmania', 6, 25000, caracter: Caracter.espectaculo),
+  OrgDeporte('lw.mundial', Deporte.lethwei, 'World Lethwei Champions', _m, _dep, 'Rangún', 'Birmania', 6, 25000, caracter: Caracter.espectaculo),
   // Lucha universitaria
   OrgDeporte('un.dual', Deporte.universitaria, 'Liga de Facultades', _r, _abi, 'Iowa City', 'EE.UU.', -6, 0, meses: [1, 2, 11, 12], tipo: TipoDeOrg.universidad, caracter: Caracter.cantera),
   OrgDeporte('un.conferencia', Deporte.universitaria, 'Torneo de Conferencia', _n, _abi, 'State College', 'EE.UU.', -5, 0, meses: [3], tipo: TipoDeOrg.universidad),
@@ -934,7 +934,7 @@ const List<OrgDeporte> kOrgsDeDeporte = [
   OrgDeporte('bx.continental', Deporte.boxeo, 'Título Continental de Boxeo', _i, _dep, 'Bruselas', 'Bélgica', 1, 50000, tipo: TipoDeOrg.organismo, deQuien: DeQuien.continente, caracter: Caracter.tradicion),
   OrgDeporte('bx.internacional', Deporte.boxeo, 'Título Internacional WBK', _i, _dep, 'Ciudad de México', 'México', -6, 65000, tipo: TipoDeOrg.organismo, deQuien: DeQuien.mundo),
   OrgDeporte('bx.ibq', Deporte.boxeo, 'Organización Internacional IBQ', _m, _dep, 'Miami', 'EE.UU.', -5, 350000, tipo: TipoDeOrg.organismo, deQuien: DeQuien.mundo),
-  OrgDeporte('bx.lona', Deporte.boxeo, 'Cinturón de la Lona', _m, _dep, 'Nueva York', 'EE.UU.', -5, 1000000, tipo: TipoDeOrg.organismo, deQuien: DeQuien.mundo, caracter: Caracter.tradicion),
+  OrgDeporte('bx.lona', Deporte.boxeo, 'Cinturón The Rink', _m, _dep, 'Nueva York', 'EE.UU.', -5, 1000000, tipo: TipoDeOrg.organismo, deQuien: DeQuien.mundo, caracter: Caracter.tradicion),
   // Sin guantes
   OrgDeporte('sg.nacional', Deporte.sinGuantes, 'Título Nacional sin Guantes', _n, _dep, '', '', 0, 4000, tipo: TipoDeOrg.organismo, deQuien: DeQuien.pais),
   OrgDeporte('sg.continental', Deporte.sinGuantes, 'Título Continental BKR', _i, _dep, 'Londres', 'Reino Unido', 0, 16000, tipo: TipoDeOrg.organismo, deQuien: DeQuien.continente),
@@ -967,7 +967,7 @@ const List<OrgDeporte> kOrgsDeDeporte = [
   OrgDeporte('gr.continental', Deporte.sinGi, 'Clasificatorio Continental ADKC', _i, _sel, 'Varsovia', 'Polonia', 1, 9000, meses: [3, 10], tipo: TipoDeOrg.circuito, deQuien: DeQuien.continente),
   OrgDeporte('gr.sinkimono', Deporte.sinGi, 'Mundial IBJJK sin Kimono', _m, _dep, 'Las Vegas', 'EE.UU.', -8, 25000, meses: [12], tipo: TipoDeOrg.federacion, deQuien: DeQuien.mundo),
   OrgDeporte('gr.lucha', Deporte.sinGi, 'Mundial UWV de Grappling', _m, _dep, 'Novi Sad', 'Serbia', 1, 15000, meses: [10], tipo: TipoDeOrg.federacion, deQuien: DeQuien.mundo),
-  OrgDeporte('gr.millon', Deporte.sinGi, 'Invitacional del Millón', _m, _taq, 'Las Vegas', 'EE.UU.', -8, 200000, meses: [7], deQuien: DeQuien.mundo, caracter: Caracter.espectaculo),
+  OrgDeporte('gr.millon', Deporte.sinGi, 'CJY Invitational', _m, _taq, 'Las Vegas', 'EE.UU.', -8, 200000, meses: [7], deQuien: DeQuien.mundo, caracter: Caracter.espectaculo),
   // Lucha libre
   OrgDeporte('lb.memorial', Deporte.libre, 'Memorial Yarigan', _i, _dep, 'Krasnoyarsk', 'Rusia', 7, 6000, meses: [1], tipo: TipoDeOrg.circuito, deQuien: DeQuien.mundo, caracter: Caracter.tradicion),
   OrgDeporte('lb.copa', Deporte.libre, 'Copa del Mundo UWV de Lucha Libre', _m, _dep, 'Teherán', 'Irán', 3, 15000, meses: [12], tipo: TipoDeOrg.circuito, deQuien: DeQuien.mundo),
@@ -1016,7 +1016,7 @@ const List<OrgDeporte> kOrgsDeDeporte = [
   OrgDeporte('gr.oni', Deporte.sinGi, 'ONI Grappling', _m, _dep, 'Singapur', 'Singapur', 8, 80000, meses: [2, 5, 7, 11], caracter: Caracter.espectaculo),
   OrgDeporte('gr.estrellas', Deporte.sinGi, 'BJJ Starz', _i, _taq, 'São Paulo', 'Brasil', -3, 25000, meses: [2, 4, 6, 9, 11], caracter: Caracter.espectaculo),
   OrgDeporte('bx.zufa', Deporte.boxeo, 'Zufa Boxing', _i, _taq, 'Las Vegas', 'EE.UU.', -8, 80000, caracter: Caracter.espectaculo),
-  OrgDeporte('bx.reyes', Deporte.boxeo, 'Premier Boxing Kings', _i, _dep, 'Las Vegas', 'EE.UU.', -8, 90000, caracter: Caracter.estrellas),
+  OrgDeporte('bx.reyes', Deporte.boxeo, 'Premier Boxing Champs', _i, _dep, 'Las Vegas', 'EE.UU.', -8, 90000, caracter: Caracter.estrellas),
   OrgDeporte('kb.krash', Deporte.kickboxing, 'Krash', _n, _dep, 'Tokio', 'Japón', 9, 8000, caracter: Caracter.cantera),
   OrgDeporte('sg.trueno', Deporte.sinGuantes, 'Gromada', _i, _taq, 'Varsovia', 'Polonia', 1, 13000, caracter: Caracter.espectaculo),
   OrgDeporte('sg.patio', Deporte.sinGuantes, 'Top Dogs', _i, _dep, 'Moscú', 'Rusia', 3, 12000, caracter: Caracter.espectaculo),

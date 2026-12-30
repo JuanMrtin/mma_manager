@@ -3607,9 +3607,9 @@ ES: Guantes de Barrio
 EN: Neighbourhood Gloves
 PT: Luvas de Bairro
 
-ES: Cinturón de Plata
-EN: Silver Belt
-PT: Cinturão de Prata
+ES: WBK Silver
+EN: WBK Silver
+PT: WBK Silver
 
 ES: Meridiano Boxing
 EN: Meridiano Boxing
@@ -9211,9 +9211,9 @@ ES: Matchrun Boxing
 EN: =
 PT: =
 
-ES: Golden Kid Promotions
-EN: =
-PT: =
+ES: Golden Boyz Promotions
+EN: Golden Boyz Promotions
+PT: Golden Boyz Promotions
 
 ES: Consejo Mundial WBK
 EN: WBK World Council
@@ -9227,9 +9227,9 @@ ES: BKR Bareknuckle
 EN: =
 PT: =
 
-ES: Bare Knuckle Fight Kings
-EN: =
-PT: =
+ES: Bare Knuckle Fighting Champions
+EN: Bare Knuckle Fighting Champions
+PT: Bare Knuckle Fighting Champions
 
 ES: Filadelfia
 EN: Philadelphia
@@ -9283,9 +9283,9 @@ ES: Clasificatorio Nacional ADKC
 EN: ADKC National Trials
 PT: Seletiva Nacional ADKC
 
-ES: Who Is First
-EN: =
-PT: =
+ES: Who's Number Uno
+EN: Who's Number Uno
+PT: Who's Number Uno
 
 ES: Mundial ADKC
 EN: ADKC World Championship
@@ -9295,9 +9295,9 @@ ES: Continental UWV de Lucha Libre
 EN: UWV Freestyle Continental
 PT: Continental UWV de Luta Livre
 
-ES: Real Freestyle League
-EN: =
-PT: =
+ES: Real Americana Freestyle
+EN: Real Americana Freestyle
+PT: Real Americana Freestyle
 
 ES: Mundial UWV de Lucha Libre
 EN: UWV Freestyle World Championship
@@ -9375,9 +9375,9 @@ ES: Top Rink
 EN: =
 PT: =
 
-ES: Queensbridge Promotions
-EN: =
-PT: =
+ES: Queensberg Promotions
+EN: Queensberg Promotions
+PT: Queensberg Promotions
 
 ES: Kunlan Fight
 EN: =
@@ -9503,9 +9503,9 @@ ES: Rangún
 EN: Yangon
 PT: Yangon
 
-ES: World Lethwei Kings
-EN: =
-PT: =
+ES: World Lethwei Champions
+EN: World Lethwei Champions
+PT: World Lethwei Champions
 
 ES: Liga de Facultades
 EN: College League
@@ -10323,9 +10323,9 @@ ES: Organización Internacional IBQ
 EN: IBQ International Organisation
 PT: Organização Internacional IBQ
 
-ES: Cinturón de la Lona
-EN: The Canvas Belt
-PT: Cinturão da Lona
+ES: Cinturón The Rink
+EN: Cinturón The Rink
+PT: Cinturón The Rink
 
 ES: Título Nacional sin Guantes
 EN: National Bare-Knuckle Title
@@ -10451,9 +10451,9 @@ ES: Novi Sad
 EN: =
 PT: =
 
-ES: Invitacional del Millón
-EN: The Million Invitational
-PT: Invitational do Milhão
+ES: CJY Invitational
+EN: CJY Invitational
+PT: CJY Invitational
 
 ES: Memorial Yarigan
 EN: Yarigan Memorial
@@ -18148,9 +18148,9 @@ ES: Zufa Boxing
 EN: =
 PT: =
 
-ES: Premier Boxing Kings
-EN: =
-PT: =
+ES: Premier Boxing Champs
+EN: Premier Boxing Champs
+PT: Premier Boxing Champs
 
 ES: Krash
 EN: =
