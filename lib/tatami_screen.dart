@@ -175,7 +175,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
 
   /// Lo que mide el dibujo: cede sitio en las pantallas bajas para que los
   /// botones quepan siempre enteros.
-  static double _altoDelDibujo(double hueco) => (hueco - 540).clamp(90.0, 260.0);
+  static double _altoDelDibujo(double hueco) => (hueco - 470).clamp(150.0, 330.0);
 
   Size _escena(BuildContext context) {
     final Size s = MediaQuery.sizeOf(context);
@@ -923,6 +923,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
         rival: c.b.nombre,
         velocidad: _velocidad == 2 ? 2.2 : 1,
         alVer: _alVer,
+        lleno: true,
         recinto: _donde,
         cansancio: [sinAireDe(c.a.gas), sinAireDe(c.b.gas)],
       );

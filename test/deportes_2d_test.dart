@@ -285,4 +285,47 @@ void main() {
       expect(vistas, lances.length, reason: '$d no llegó al final');
     }
   });
+
+  // Un combate entero no se queda quieto entre frase y frase: se sigue peleando
+  // el agarre, se prueba y se defiende.
+  testWidgets('el combate lleno dura más y llega entero en todos los de tapiz', (tester) async {
+    final List<Lance> lances = [
+      const Lance('Saludo', TipoDeLance.ambiente, 0, 1, 0, ''),
+      const Lance('Se buscan', TipoDeLance.tanteo, 1, 1, 40, ''),
+      const Lance('Punto', TipoDeLance.marca, 1, 1, 80, ''),
+    ];
+    Future<int> dura(Deporte d, bool lleno) async {
+      int vistas = 0;
+      await tester.pumpWidget(MaterialApp(
+        home: RepaintBoundary(
+          key: _marco,
+          child: Combate2D(key: ValueKey('$d $lleno'), deporte: d, lances: lances, yo: 'Juan Prueba', rival: 'Otro Rival', lleno: lleno, alVer: (n) => vistas = n),
+        ),
+      ));
+      int ms = 0;
+      while (vistas < lances.length && ms < 60000) {
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(tester.takeException(), isNull, reason: '$d');
+        ms += 100;
+        if (lleno && d == Deporte.judo && Platform.environment['CAPTURAS'] == '1' && ms % 900 == 0) {
+          await tester.runAsync(() async {
+            final ro = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+            final ui.Image im = await ro.toImage(pixelRatio: 1);
+            final data = await im.toByteData(format: ui.ImageByteFormat.png);
+            Directory('test/capturas_2d').createSync(recursive: true);
+            File('test/capturas_2d/lleno_judo_${(ms ~/ 900).toString().padLeft(2, '0')}.png').writeAsBytesSync(data!.buffer.asUint8List());
+            im.dispose();
+          });
+        }
+      }
+      expect(vistas, lances.length, reason: '$d');
+      await tester.pumpWidget(const SizedBox());
+      return ms;
+    }
+
+    for (final d in Deporte.values) {
+      if (disciplina(d).formato != Formato.torneo) continue;
+      expect(await dura(d, true), greaterThan(await dura(d, false) + 2500), reason: '$d');
+    }
+  });
 }

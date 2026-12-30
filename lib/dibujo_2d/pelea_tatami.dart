@@ -26,6 +26,7 @@ class Combate2D extends StatefulWidget {
     this.alResolver,
     this.velocidad = 1,
     this.saludo = true,
+    this.lleno = false,
     this.recinto = Recinto.deSiempre,
     this.cansancio = const [0, 0],
     this.sangra = const [false, false],
@@ -72,6 +73,10 @@ class Combate2D extends StatefulWidget {
 
   /// Empezar saludándose. Sin él, para repetir una jugada suelta.
   final bool saludo;
+
+  /// El combate entero: entre frase y frase se sigue peleando el agarre, se
+  /// prueba y se defiende, como en la jaula. Sin él, solo lo que se cuenta.
+  final bool lleno;
 
   @override
   State<Combate2D> createState() => _Combate2DState();
@@ -232,8 +237,40 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       }
     }
 
+    // Lo que se hace mientras no se marca: se pelea el agarre o la distancia,
+    // se prueba y se defiende. Cada vez lo mismo para el mismo combate.
+    final _Relleno relleno = _Relleno.de(estilo);
+    void rellena(int i, int cuantos) {
+      final Random azar = Random(Object.hash(widget.rival, i, 7));
+      Gesto? antes;
+      for (int k = 0; k < cuantos; k++) {
+        final bool suelo = _estado.sitio == _Sitio.suelo;
+        final List<Gesto> de = suelo ? relleno.suelo : relleno.pie;
+        final int quien = azar.nextInt(2);
+        // De pie, de vez en cuando, algo que sí se intenta y no entra.
+        if (!suelo && k == cuantos - 1 && azar.nextInt(3) > 0) {
+          if (estilo.agarra) {
+            pon(Suceso(ms, quien, Accion.derriboParado, lance: i));
+          } else {
+            for (int g = 0; g < 2; g++) {
+              pon(Suceso(ms, quien, relleno.golpes[azar.nextInt(relleno.golpes.length)],
+                  zona: Zona.values[azar.nextInt(2)], acierta: false, lance: i));
+            }
+          }
+          continue;
+        }
+        if (de.isEmpty) continue;
+        Gesto g = de[azar.nextInt(de.length)];
+        if (g == antes) g = de[(de.indexOf(g) + 1) % de.length];
+        antes = g;
+        pon(Suceso(ms, suelo ? _estado.arriba : quien, g.accion,
+            posicion: suelo ? _estado.posSuelo : FightState.standing, gesto: g, lance: i));
+      }
+    }
+
     // El combate empieza saludándose.
     if (desde == 0 && widget.saludo && widget.lances.isNotEmpty) pon(Suceso(ms, 0, Accion.saludo, lance: 0));
+    bool primero = true;
 
     for (int i = desde; i < widget.lances.length; i++) {
       final Lance x = widget.lances[i];
@@ -250,6 +287,11 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
           ms = max(ms, (p.ms + p.dura * p.momento).ceil() + _kMsDeLectura);
           break;
         }
+      }
+      if (widget.lleno &&
+          (x.tipo == TipoDeLance.tanteo || x.tipo == TipoDeLance.marca || x.tipo == TipoDeLance.final_)) {
+        rellena(i, primero ? 3 : 2);
+        primero = false;
       }
       if (x.tecnica.isNotEmpty) {
         final d = dibujoDe(x.tecnica);
@@ -876,4 +918,47 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       ),
     );
   }
+}
+
+/// Con qué se llena un combate de tapiz entre lo que se marca.
+class _Relleno {
+  const _Relleno(this.pie, this.suelo, [this.golpes = const []]);
+
+  final List<Gesto> pie, suelo;
+  final List<Accion> golpes;
+
+  static _Relleno de(Estilo2D estilo) => switch (estilo) {
+        Estilo2D.judo => const _Relleno([
+            Gesto.agarres, Gesto.frenteAFrente, Gesto.amagoDePie, Gesto.tiraYNoMueve, Gesto.frenaConLaCadera,
+            Gesto.saltaElBarrido, Gesto.esquivaLaPierna, Gesto.leAplastaLaEntrada, Gesto.tiraDelBrazo, Gesto.cambianDeSitio,
+          ], [
+            Gesto.tortuga, Gesto.planchado, Gesto.casiSeLevanta, Gesto.pesaEncima, Gesto.leSujetaElBrazo,
+            Gesto.ruedanJuntos, Gesto.piernasEnredadas,
+          ]),
+        Estilo2D.lucha => const _Relleno([
+            Gesto.agarres, Gesto.frenteAFrente, Gesto.amagoDePie, Gesto.agachaLaCabeza, Gesto.porLaCintura,
+            Gesto.tiraDelBrazo, Gesto.leAplastaLaEntrada, Gesto.cambianDeSitio, Gesto.seCruzan,
+          ], [
+            Gesto.tortuga, Gesto.planchado, Gesto.levantaUnPalmo, Gesto.pesaEncima, Gesto.casiSeLevanta,
+          ]),
+        Estilo2D.jiujitsu || Estilo2D.sinKimono => const _Relleno([
+            Gesto.agarres, Gesto.frenteAFrente, Gesto.amagoDePie, Gesto.porDebajoYFuera, Gesto.saltaALaGuardia,
+            Gesto.seSienta, Gesto.deRodillas, Gesto.porLaCintura, Gesto.cambianDeSitio,
+          ], [
+            Gesto.levantaLaCadera, Gesto.tiraDeLaPierna, Gesto.aprietaElCuello, Gesto.piernasEnredadas,
+            Gesto.leSujetaElBrazo, Gesto.ruedanJuntos, Gesto.pesaEncima, Gesto.tortuga,
+          ]),
+        Estilo2D.karate => const _Relleno([
+            Gesto.botando, Gesto.amagoDeMano, Gesto.cambianDeSitio, Gesto.jabAlAire, Gesto.seCruzan,
+            Gesto.frenaLaPatada,
+          ], [], [Accion.directo, Accion.jab, Accion.patadaCuerpo, Accion.patadaAlta]),
+        Estilo2D.taekwondo => const _Relleno([
+            Gesto.botando, Gesto.teepAlAire, Gesto.patadaQuePasa, Gesto.frenaLaPatada, Gesto.giroQuePasa,
+            Gesto.cambianDeSitio,
+          ], [], [Accion.patadaCuerpo, Accion.patadaAlta]),
+        Estilo2D.kick || Estilo2D.boxeo => const _Relleno([
+            Gesto.amagoDeMano, Gesto.jabAlAire, Gesto.cambianDeSitio, Gesto.teepAlAire, Gesto.seCruzan,
+            Gesto.frenaLaPatada,
+          ], [], [Accion.jab, Accion.directo, Accion.patadaBaja, Accion.patadaCuerpo]),
+      };
 }
