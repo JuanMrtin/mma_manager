@@ -59,9 +59,13 @@ MeritoDeLlegada meritoDeLlegada({
   required double nivelTop15,
   required int edad,
   required int techo,
+  int puntosDeFuera = 0,
+  String? tituloDeFuera,
 }) {
   final motivos = <String>[];
-  int puntos = 0;
+  int puntos = puntosDeFuera;
+  // Lo ganado en otro deporte también se anuncia.
+  if (tituloDeFuera != null) motivos.add(tituloDeFuera);
 
   // Cinturones: cuenta el mejor, y uno más si hay más de uno con algo de nombre.
   String? mejor;
@@ -113,7 +117,7 @@ MeritoDeLlegada meritoDeLlegada({
   if (esLaUfa) {
     // Hasta cinco (rivales del 10 al 15); seis, del 7 al 15, solo con un
     // cinturón de las grandes.
-    credito = (puntos - 2).clamp(0, deCinturones >= 6 ? 6 : 5);
+    credito = (puntos - 2).clamp(0, deCinturones >= 6 || puntosDeFuera >= 7 ? 6 : 5);
   } else if (prestigioDestino >= 80) {
     credito = (puntos - 2).clamp(0, 3);
   } else if (prestigioDestino >= 40) {

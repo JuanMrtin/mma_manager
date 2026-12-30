@@ -51,3 +51,63 @@ PT: A proposta está no app Esportes.
 ES: «¿Seguro?», preguntan. Te ponen a {0}, el primero de la lista.
 EN: “Are you sure?”, they ask. They book you against {0}, top of the list.
 PT: “Tem certeza?”, perguntam. Colocam você contra {0}, o primeiro da lista.
+
+ES: campeón olímpico de {0}
+EN: Olympic champion in {0}
+PT: campeão olímpico de {0}
+
+ES: campeón unificado de {0}
+EN: unified {0} champion
+PT: campeão unificado de {0}
+
+ES: excampeón unificado de {0}
+EN: former unified {0} champion
+PT: ex-campeão unificado de {0}
+
+ES: campeón del mundo de {0}
+EN: {0} world champion
+PT: campeão mundial de {0}
+
+ES: excampeón del mundo de {0}
+EN: former {0} world champion
+PT: ex-campeão mundial de {0}
+
+ES: campeón internacional de {0}
+EN: {0} international champion
+PT: campeão internacional de {0}
+
+ES: campeón nacional de {0}
+EN: {0} national champion
+PT: campeão nacional de {0}
+
+ES: campeón de la {0}
+EN: {0} champion
+PT: campeão da {0}
+
+ES: Saben quién eres: {0}.
+EN: They know who you are: {0}.
+PT: Sabem quem você é: {0}.
+
+ES: {0}, {1}, firma con {2}. No es un debut cualquiera.
+EN: {0}, {1}, signs with {2}. This is no ordinary debut.
+PT: {0}, {1}, assina com {2}. Não é uma estreia qualquer.
+
+ES: Te anunciamos como lo que eres: {0}. La noche de tu debut va a mirar mucha gente.
+EN: We're announcing you as what you are: {0}. A lot of people will be watching your debut.
+PT: Vamos te anunciar como o que você é: {0}. Muita gente vai assistir à sua estreia.
+
+ES: {0}, {1}, prueba suerte en {2}.
+EN: {0}, {1}, tries their luck in {2}.
+PT: {0}, {1}, tenta a sorte em {2}.
+
+ES: Llegas como {0}: las grandes noches no se hacen esperar, pero los rivales tampoco te van a regalar nada.
+EN: You arrive as {0}: the big nights won't be long coming, but the opponents won't give you anything either.
+PT: Você chega como {0}: as grandes noites não demoram, mas os adversários também não vão te dar nada de graça.
+
+ES: Un historial en {0}, o un nombre hecho fuera
+EN: A record in {0}, or a name made elsewhere
+PT: Um histórico em {0}, ou um nome feito fora
+
+ES: Con un título grande (campeón del mundo u olímpico) no llegas como uno nuevo: se te abren las casas grandes, cobras más, los rivales son más duros y se anuncia. Dura hasta que tu récord allí hable por ti.
+EN: With a big title (world or Olympic champion) you don't arrive as a newcomer: the big promotions open up, you earn more, the opponents are tougher and it gets announced. It lasts until your record there speaks for you.
+PT: Com um título grande (campeão mundial ou olímpico) você não chega como um novato: as grandes organizações se abrem, você ganha mais, os adversários são mais duros e isso é anunciado. Dura até o seu cartel lá falar por você.

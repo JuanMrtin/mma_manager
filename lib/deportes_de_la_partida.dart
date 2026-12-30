@@ -16,6 +16,7 @@ import 'dart:math';
 import 'archivo.dart';
 import 'boxeo.dart';
 import 'caracter.dart';
+import 'cambio_de_deporte.dart';
 import 'carrera_deportes.dart';
 import 'casas.dart';
 import 'comision.dart';
@@ -481,7 +482,7 @@ extension DeportesDeLaPartida on Manager {
       : switch (o.nivel) { NivelDeOrg.mundial => 16, NivelDeOrg.internacional => 10, _ => 5 } * (o.deporte == Deporte.boxeo ? 10 : 6) ~/ 10;
 
   bool tienesCartel(OrgDeporte o) {
-    if (o.tipo != TipoDeOrg.organismo || _nombreEnLaJaula || esDeTuCasa(o)) return true;
+    if (o.tipo != TipoDeOrg.organismo || _conNombrePara(o) || esDeTuCasa(o)) return true;
     final f = losDeportes.siHay(idDe(currentFighter), o.deporte);
     if (f == null) return false;
     // Los combates de antes de los cinturones también cuentan.
@@ -505,7 +506,7 @@ extension DeportesDeLaPartida on Manager {
         if (o.tipo == TipoDeOrg.organismo)
           (que: '${victoriasPara(o)} victorias, o haber tenido un cinturón del escalón de abajo', tienes: tienesCartel(o))
         else if (o.nivel.index >= NivelDeOrg.internacional.index)
-          (que: 'Un historial en ${x.nombre.toLowerCase()}, o un nombre en la jaula', tienes: (f?.total ?? 0) >= 4 || _nombreEnLaJaula || esDeTuCasa(o)),
+          (que: 'Un historial en ${x.nombre.toLowerCase()}, o un nombre hecho fuera', tienes: (f?.total ?? 0) >= 4 || _conNombrePara(o) || esDeTuCasa(o)),
       ],
       if (o.criterio != Acceso.taquilla && o.nivel.index >= NivelDeOrg.internacional.index)
         (que: 'No pasar de ${x.declive + 3} años', tienes: currentFighter.age <= x.declive + 3),
@@ -515,6 +516,10 @@ extension DeportesDeLaPartida on Manager {
   }
 
   bool get _nombreEnLaJaula => (currentLeague?.prestige ?? 0) >= 60 && currentFighter.rank <= 10;
+
+  /// Un nombre en la jaula, o un título gordo de otro deporte: llegas con
+  /// cartel, no como un desconocido.
+  bool _conNombrePara(OrgDeporte o) => _nombreEnLaJaula || cartelDeFueraPara(o.deporte).sonado;
 
   /// Por qué ahora mismo no puedes ni preguntar; null, puedes.
   String? trabaPara(OrgDeporte o) {
@@ -598,7 +603,7 @@ extension DeportesDeLaPartida on Manager {
     final f = fichaDe(o.deporte);
     final Fighter yo = currentFighter;
     final int cat = x.categoriaPara(yo.weightClass);
-    if (s.via == Via.tu && !_nombreEnLaJaula && o.nivel.index >= NivelDeOrg.internacional.index && r.nextInt(100) < 16) return _no(s, PorQueNo.silencio);
+    if (s.via == Via.tu && !_conNombrePara(o) && o.nivel.index >= NivelDeOrg.internacional.index && r.nextInt(100) < 16) return _no(s, PorQueNo.silencio);
     if (f.contrato != null && f.contrato!.exclusiva && f.contrato!.org != o.clave && o.tipo != TipoDeOrg.organismo) return _no(s, PorQueNo.exclusiva);
     // Lo primero que hacen es llamar a tu promotora.
     if (s.via != Via.ellos && loQueDiceTuPromotora(o) != null) return _no(s, PorQueNo.permiso);
@@ -616,11 +621,12 @@ extension DeportesDeLaPartida on Manager {
     // Lo que se ve desde fuera no es exacto.
     final double visto = nivelEn(o.deporte) + (s.via == Via.contacto ? 3 : 0) + (_nombreEnLaJaula ? 4 : 0) + r.nextInt(7) - 3;
     final double dif = visto - (o.liston - 9);
-    s.interes = (50 + dif * 2.4 + min(12, f.v)).round().clamp(10, 95);
+    // Un campeón de otra cosa vende entradas aunque sus reglas las aprenda allí.
+    s.interes = (50 + dif * 2.4 + min(12, f.v) + (cartelDeFueraPara(o.deporte).sonado ? 18 : 0)).round().clamp(10, 95);
     if (o.criterio == Acceso.deportiva && s.via != Via.ellos) {
       if (vienesDeCaer(o)) return _no(s, PorQueNo.racha);
       if (!tienesCartel(o)) return _no(s, PorQueNo.verde);
-      if (dif < -7 || (o.nivel.index >= NivelDeOrg.internacional.index && f.total < 4 && !_nombreEnLaJaula)) return _no(s, PorQueNo.verde);
+      if (dif < -7 || (o.nivel.index >= NivelDeOrg.internacional.index && f.total < 4 && !_conNombrePara(o))) return _no(s, PorQueNo.verde);
       if (r.nextInt(100) < 9) return _no(s, PorQueNo.hueco);
       if (dif < 1 || f.total == 0) {
         s
@@ -744,8 +750,9 @@ extension DeportesDeLaPartida on Manager {
     if (!o.porVeladas && o.criterio == Acceso.taquilla) {
       // Los que venden entradas no montan un cuadro: te buscan a uno.
       final l = [for (final a in mundoDeDeportes.ranking(o.clave, cat)) if (a.id != yo) a];
-      final Atleta rival = l.isEmpty ? mundoDeDeportes.gente[o.deporte]!.first : _unoParaTi(l, nivelEn(o.deporte), f.combates.where((c) => c.org == o.clave && c.salio == Salio.gana).length, r);
-      final int bolsa = _redondo((o.paga * (0.3 + currentFighter.socialMediaFollowers / seguidoresPara(o) * 0.15).clamp(0.3, 2.5) * (0.85 + s.interes / 300)).round());
+      final CartelDeFuera cartel = cartelDeFueraPara(o.deporte);
+      final Atleta rival = l.isEmpty ? mundoDeDeportes.gente[o.deporte]!.first : _unoParaTi(l, nivelEn(o.deporte), f.combates.where((c) => c.org == o.clave && c.salio == Salio.gana).length + (cartel.sonado ? 3 : 0), r);
+      final int bolsa = _redondo((o.paga * (0.3 + currentFighter.socialMediaFollowers / seguidoresPara(o) * 0.15).clamp(0.3, 2.5) * (0.85 + s.interes / 300) * extraPorCartel(cartel)).round());
       p = PropuestaDeporte(rivalId: rival.id, rival: rival.nombre, bolsa: bolsa, prima: _redondo(bolsa ~/ 2), dentroDe: _hastaElTorneo(o));
     } else if (!o.porVeladas) {
       p = PropuestaDeporte(bolsa: o.paga, dentroDe: _hastaElTorneo(o), titulo: true);
@@ -761,10 +768,10 @@ extension DeportesDeLaPartida on Manager {
           ? _deTuPeso(o, cat)
           : titulo
               ? (campeon ? _paraDefender(o, cat, l, r) : l.first)
-              : _unoParaTi(l, nivelEn(o.deporte), aqui, r);
+              : _unoParaTi(l, nivelEn(o.deporte), aqui + (cartelDeFueraPara(o.deporte).sonado ? 3 : 0), r);
       final double puesto = titulo ? 1.6 : (0.55 + aqui * 0.12).clamp(0.55, 1.1);
       int bolsa = o.criterio == Acceso.taquilla ? (o.paga * (0.35 + currentFighter.socialMediaFollowers / seguidoresPara(o) * 0.18)).round() : (o.paga * puesto * _famaPara).round();
-      bolsa = _redondo((bolsa * (0.85 + s.interes / 300)).round().clamp(100, 25000000));
+      bolsa = _redondo((bolsa * (0.85 + s.interes / 300) * extraPorCartel(cartelDeFueraPara(o.deporte))).round().clamp(100, 25000000));
       // Lo firmado es lo que se cobra; por el cinturón, algo más.
       final ContratoDeporte? mio = f.contrato;
       if (mio != null && mio.org == o.clave) bolsa = titulo ? max(mio.bolsa, _redondo((mio.bolsa * 1.4).round())) : mio.bolsa;

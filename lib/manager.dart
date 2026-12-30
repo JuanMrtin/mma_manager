@@ -79,6 +79,7 @@ import 'estadisticas.dart';
 import 'grand_prix.dart';
 import 'reality.dart';
 import 'boxeo.dart';
+import 'cambio_de_deporte.dart';
 import 'carrera_deportes.dart';
 import 'deportes_de_la_partida.dart';
 import 'disciplinas.dart';
@@ -18835,6 +18836,8 @@ Manager({
   /// de la primera derrota allí y de cuatro después de la segunda.
   bool get puedeIrALaContender {
     final f = currentFighter;
+    // Un campeón del mundo de otra cosa no es un aspirante a contrato.
+    if (cartelDeFueraPara(null).sonado) return false;
     // Ni para quien ya ha peleado en una de las grandes: no es un prospecto.
     if (ganasteLaContender || estuvisteEnLaUfa || _mejorPrestigioCompetido >= 75) return false;
     final int racha = switch (contendersPerdidas) { 0 => 2, 1 => 3, _ => 4 };
@@ -18876,7 +18879,9 @@ Manager({
     else if (netWins >= 5) recordBonus = 30;
     else if (netWins >= 2) recordBonus = 10;
 
-    final int myRep = currentFighter.reputation + currentAgent.reputationBonus + (currentFighter.winStreak * 4) + recordBonus +
+    // Lo de fuera abre puertas mientras tu récord de aquí todavía dice poco.
+    final CartelDeFuera cartel = cartelDeFueraPara(null);
+    final int myRep = currentFighter.reputation + currentAgent.reputationBonus + (currentFighter.winStreak * 4) + recordBonus + cartel.puntos * 8 +
         ((empujeDelAgente(Encargo.ligaMayor) - 1) * 14).round();
     final int myTier = _currentTier;
     final int avgStats = _playerStatAvg;
@@ -18911,12 +18916,12 @@ Manager({
           || (netWins >= 12 && l.prestige <= 95)
           || (netWins >= 8  && l.prestige <= 82)  // ya no incluye DWCS (85) ni PFL (88)
           || (netWins >= 5  && avgStats >= 60 && l.prestige <= 75);
-      if (!meetsRep) return false;
+      if (!meetsRep && !cartel.sonado) return false;
 
       // DWCS/PFL/RISING: incluso con bypass, se exige un mínimo de stats reales
-      if (l.prestige >= 82 && l.prestige < 95 && avgStats < 62) return false;
+      if (l.prestige >= 82 && l.prestige < 95 && avgStats < 62 && !cartel.sonado) return false;
       
-      if (!leConocen && !_playerFitsLeague(l)) return false;
+      if (!leConocen && !cartel.sonado && !_playerFitsLeague(l)) return false;
 
       final int lt = _leagueTier(l);
 
@@ -18955,6 +18960,7 @@ Manager({
       // todo. Es raro, pero pasa: hay quien llega a lo más alto sin haber
       // pisado una liga intermedia.
       if (netWins >= 14 && avgStats >= 78) maxJump = 5;
+      if (cartel.sonado) maxJump = 5;
 
       if (lt > myTier + maxJump) return false;
 
@@ -19022,7 +19028,7 @@ Manager({
     final double estrella = ((myRep - chosen.minReputation).clamp(0, 100)) / 100;
     final int purse = bolsaDeVuelta(chosen,
         (chosen.basePurse * (0.92 + rng.nextDouble() * 0.16) * (1 + 0.5 * estrella) * empujonDe(Mirada.promotores) * bolsaPorHistoria(chosen) *
-            loQuePagaHoy(chosen) * (prometida != null ? 1.15 : 1)).toInt());
+            loQuePagaHoy(chosen) * (prometida != null ? 1.15 : 1) * extraPorCartel(cartel)).toInt());
 
     // Aviso del jugador: "en la DWCS que no te deje rechazar, que en la oferta
     // de contrato ya te pongan el rival y aceptes o no".
@@ -19042,7 +19048,7 @@ Manager({
                 l.acronym == 'UFA' ? rng.nextInt(4) + 2 : rng.nextInt(3) + 1,
                 bolsaDeVuelta(l, (l.basePurse *
                         (0.92 + rng.nextDouble() * 0.16) *
-                        (1 + 0.5 * ((myRep - l.minReputation).clamp(0, 100)) / 100) * loQuePagaHoy(l))
+                        (1 + 0.5 * ((myRep - l.minReputation).clamp(0, 100)) / 100) * loQuePagaHoy(l) * extraPorCartel(cartel))
                     .toInt())),
       ]..shuffle(rng);
       currentLeagueOffer!.otras = otras.take(2).toList();
@@ -20252,6 +20258,7 @@ Manager({
               ? "¡CONTRATO PROFESIONAL firmado con ${currentLeague!.name}! Empiezas sin ranking. Gana peleas para subirte al top."
               : "¡CONTRATO PROFESIONAL firmado con ${currentLeague!.name}! Llegas con nombre de una liga mejor: entras en el #$entrada.");
           _ponerCreditoDeLlegada(currentLeague!);
+          _anunciarElCartel(currentLeague!);
           if (currentLeague!.acronym != 'DWC') {
             _publicar(fichaje(
               yo: currentFighter.name,
@@ -20364,7 +20371,10 @@ Manager({
         getLeagueRanking(l).where((x) => x.name != f.name && x.weightClass == f.weightClass).toList();
     double media(Iterable<Fighter> xs) =>
         xs.isEmpty ? 0 : xs.map(nivelDe).reduce((a, b) => a + b) / xs.length;
+    final CartelDeFuera fuera = cartelDeFueraPara(null);
     return meritoDeLlegada(
+      puntosDeFuera: fuera.puntos,
+      tituloDeFuera: fuera.titulo,
       prestigioDestino: l.prestige,
       esLaUfa: l.acronym == 'UFA',
       cinturones: cinturones,
@@ -20390,6 +20400,17 @@ Manager({
     _addSocialNews(contraUnClasificado
         ? '${currentFighter.name} llega a ${l.name} con cartel: su primera pelea será contra alguien del ranking.'
         : '${currentFighter.name} llega a ${l.name} con cartel: le ahorran los rivales más flojos.');
+  }
+
+  /// Quien llega siendo alguien en otro deporte no llega como un debutante.
+  void _anunciarElCartel(League l) {
+    final CartelDeFuera c = cartelDeFueraPara(null);
+    if (!c.sonado || currentFighter.wins + currentFighter.losses + currentFighter.draws > 0) return;
+    final f = currentFighter;
+    _addSocialNews('${f.name}, ${c.titulo}, firma con ${l.name}. No es un debut cualquiera.');
+    alBuzon(l.siglas, 'Te anunciamos como lo que eres: ${c.titulo}. La noche de tu debut va a mirar mucha gente.');
+    f.gainFollowers(f.socialMediaFollowers * c.puntos ~/ 40);
+    promoterSatisfaction = (promoterSatisfaction + c.puntos * 3).clamp(0, 100);
   }
 
   /// Victorias en la liga de ahora más las que te da por hechas tu cartel.

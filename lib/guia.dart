@@ -619,6 +619,7 @@ final List<Capitulo> kCapitulos = [
         'Lo que sirve sale de las reglas: un luchador llega a la jaula sabiendo decidir dónde se pelea; un boxeador, no.',
         'Se empieza por encima de cero y por debajo de lo que eras. Los primeros meses se nota.',
         'Te llaman si has ganado algo, si te ven aptitudes o si arrastras gente. Cada una de esas puertas paga distinto.',
+        'Con un título grande (campeón del mundo u olímpico) no llegas como uno nuevo: se te abren las casas grandes, cobras más, los rivales son más duros y se anuncia. Dura hasta que tu récord allí hable por ti.',
         'Se puede volver. Lo que ya supiste vuelve antes que la primera vez.',
       ],
       decides: ['Irte de campeón, o cuando ya no te queda nada allí.', 'Prepararte antes de saltar.', 'Empezar por abajo o aceptar un contrato grande sin estar listo.'],
