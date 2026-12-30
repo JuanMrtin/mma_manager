@@ -243,7 +243,8 @@ void main() {
     expect(b.fallos, isEmpty);
     expect(b.cinturones, greaterThan(0), reason: 'la muestra tiene que llegar al título');
     expect(b.lesiones / b.anos, lessThan(2.5), reason: '${b.lesiones} en ${b.anos} años');
-    expect(b.kots, lessThanOrEqualTo(3), reason: 'KOTS tiene que ser muy poco frecuente');
+    // Sale algo más que antes (lo pidió el dueño), pero sigue siendo cosa rara.
+    expect(b.kots, lessThanOrEqualTo(7), reason: 'KOTS tiene que ser poco frecuente');
     expect(b.rivalesSinRanking, lessThanOrEqualTo(b.peleasUfaTop5 ~/ 20 + 1),
         reason: '${b.rivalesSinRanking} de ${b.peleasUfaTop5} peleas en el top 5 de la UFA');
     expect(b.mejorPatrocinio, greaterThan(50000), reason: 'una estrella cobra como tal');

@@ -576,7 +576,7 @@ const Map<Deporte, Disciplina> kDisciplinas = {
     reglas: 'En la calle, sin jaula y sin guantes. Valen puños, patadas, derribos y suelo. Tres asaltos de tres minutos; quien no puede seguir o se rinde, pierde.',
     equipo: 'Vendas en las manos y pantalón corto.',
     ring: ReglasDeRing(asaltos: 3, minutos: 3, guantes: 1.2, patadas: true, suelo: true),
-    cuenta: {'striking': 0.22, 'power': 0.18, 'chin': 0.18, 'grappling': 0.14, 'submissions': 0.08, 'cardio': 0.10, 'fightIq': 0.10},
+    cuenta: {kCruzado: 0.14, kGancho: 0.12, kDerribo: 0.10, kControlSuelo: 0.07, kDefSub: 0.05, 'power': 0.18, 'chin': 0.16, 'cardio': 0.10, 'fightIq': 0.08},
     traslado: 0.92, ensena: [kCruzado, kGancho, kDerribo], declive: 32,
     paises: ['Suecia', 'Polonia', 'España', 'Reino Unido', 'EE.UU.', 'Rusia', 'Países Bajos', 'México'],
   ),
