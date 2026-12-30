@@ -86,7 +86,8 @@ void main() {
     await t.tap(find.byKey(const Key('academia-Entrenadores')));
     await _esperar(t, 14);
     await foto(t, 'gimnasio', '5_contratar');
-    await t.tap(find.text('CONTRATAR').first);
+    // El botón de la cabecera de detrás dice lo mismo: el del diálogo.
+    await t.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('CONTRATAR')).first);
     await _esperar(t, 14);
     expect(m.playerGym!.coaches, hasLength(1));
     if (find.byType(AlertDialog).evaluate().isNotEmpty) {
