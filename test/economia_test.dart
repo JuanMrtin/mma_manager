@@ -46,12 +46,19 @@ Manager _nuevaCarrera() {
 void _decidir(Manager m, Random rng) {
   final yo = m.currentFighter;
   if (m.pendingEvent != null) m.resolveEvent(optionA: rng.nextBool());
+  // Un campeón regional que ya lo ha defendido dos veces busca algo más: no
+  // renueva. Sin esto, se quedaba años arrasando en una liga pequeña, que solo
+  // pasa si el jugador quiere.
+  final bool quiereSubir = yo.titleDefenses >= 2 && m.currentLeague?.acronym != 'UFA';
+  if (m.clausulaPendiente) {
+    quiereSubir ? m.dejarElCinturonEIrte() : m.aceptarClausulaDeCampeon();
+  }
   final oferta = m.currentLeagueOffer;
   if (oferta != null) {
     final bool dominaAbajo = oferta.isRenewal &&
         oferta.league.acronym != 'UFA' &&
         yo.wins - yo.losses >= 3 &&
-        yo.rank != 0;
+        (yo.rank != 0 || yo.titleDefenses >= 2);
     if (dominaAbajo) {
       m.declineLeagueOffer();
     } else {
