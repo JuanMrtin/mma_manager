@@ -22015,7 +22015,8 @@ Manager({
         return f != null && enLaDivision(f) ? f : null;
       }
 
-      if (enJuego(i.campeon) != null && enJuego(reg.fighterName) != null) {
+      // Si el nuevo campeón eres tú, da igual dónde haya ido a parar el otro.
+      if (enJuego(reg.fighterName) != null && (enJuego(i.campeon) != null || reg.fighterName == yo)) {
         i.campeon = reg.fighterName;
         i.vuelve = mesDeHoy;
         campeonTu = i.campeon == yo;
@@ -22124,6 +22125,12 @@ Manager({
     final Fighter? x = tu ? currentFighter : delMundo(nombre);
     if (x == null) return;
     final String clave = '${liga.acronym}_$peso';
+    // Tu cinturón solo se pierde peleando (o yéndote): nadie lo hereda.
+    if (!tu && leagueChampions[clave]?.fighterName == currentFighter.name && currentFighter.weightClass == peso &&
+        (ligaDeEtiqueta(currentFighter.leagueTag) == liga.acronym || _ligaDelJugador?.acronym == liga.acronym)) {
+      x.cinturonPorUnificar = '';
+      return;
+    }
     final List<Fighter> gente = clasificadosPorDivision(_globalFighters)['${liga.acronym}|$peso'] ?? const [];
     for (final f in [...gente, currentFighter]) {
       if (!identical(f, x) && f.rank == 0 && f.weightClass == peso) f.rank = 1;

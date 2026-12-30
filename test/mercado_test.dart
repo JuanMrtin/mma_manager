@@ -134,7 +134,9 @@ void main() {
       m.pendingEvent = null;
       m.advanceWeek();
     }
-    expect(m.currentOffer?.opponent.name, otro);
+    expect(m.currentOffer?.opponent.name, otro,
+        reason: 'pelea ${m.scheduledFight?.opponent.name}, baja ${m.injuredWeeks}, suspensión ${m.suspensionMedica}, '
+            'peleas de contrato ${m.fightsLeftOnContract}, liga ${m.currentLeague?.acronym}, puesto ${m.currentFighter.rank}');
     expect(m.unificacionContra(m.currentOffer!.opponent), _liga('MPL').siglas);
     expect(m.delMundo(otro!)!.rankString, 'CAMPEÓN DE ${_liga('MPL').siglas}');
   });

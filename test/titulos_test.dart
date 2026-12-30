@@ -98,6 +98,32 @@ void main() {
     }
   });
 
+  test('si el campeón al que ganaste ya no está en la división, el interino no te quita el cinturón', () {
+    final m = _en(_lw, rank: 1);
+    final Fighter campeon = m.delMundo(m.getChampion('UFA', _lw)!.fighterName)!;
+    final Fighter interino =
+        m.getLeagueRanking(m.currentLeague!).firstWhere((f) => f.weightClass == _lw && f.rank == 2);
+    m.scheduledFight = ScheduledFight(campeon, m.week, m.month, m.year, 100000);
+    m.resolveProfessionalFight(
+        opponent: campeon, playerWon: true, isDraw: false, winMethod: 'KO', round: 2,
+        finalPurse: 100000, originalContractSize: 8);
+    expect(m.leagueChampions[_clave]!.fighterName, 'Yo');
+    // Quedaba un interino colgando del campeón de antes, que se ha ido.
+    campeon.leagueTag = '';
+    interino.cinturonPorUnificar = kInterino;
+    m.interinosDeLiga[_clave] =
+        Interino(campeon: campeon.name, vuelve: m.mesDeHoy, plazo: m.mesDeHoy, nombre: interino.name);
+
+    for (int g = 0; g < 8; g++) {
+      m.pendingEvent = null;
+      m.historias.abiertas.clear();
+      m.currentOffer = null;
+      m.advanceWeek();
+      expect(m.leagueChampions[_clave]!.fighterName, 'Yo', reason: 'no se pierde sin pelear');
+      expect(m.currentFighter.rank, 0);
+    }
+  });
+
   test('si eres de los dos primeros, te lo ofrecen; ganarlo te hace campeón interino', () {
     final m = _en(_lw, rank: 1);
     final String campeon = m.getChampion('UFA', _lw)!.fighterName;

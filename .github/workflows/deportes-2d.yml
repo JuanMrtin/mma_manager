@@ -25,6 +25,8 @@ jobs:
           CAPTURAS: '1'
       - name: Guardar las capturas
         if: always()
+        # Dos ejecuciones a la vez se pisan al subir: eso no puede dejar sin pasar las pruebas.
+        continue-on-error: true
         run: |
           ls test/capturas_2d/*.png >/dev/null 2>&1 || exit 0
           mkdir /tmp/c && cp test/capturas_2d/*.png /tmp/c/
