@@ -694,19 +694,10 @@ bool codigoValido(String codigo) =>
 String codigoFormateado(String codigo) =>
     codigo.length == 7 ? '${codigo.substring(0, 3)}-${codigo.substring(3)}' : codigo;
 
-/// La ficha del juego en Google Play. Con `referrer`, Google Play se lo pasa
-/// al juego cuando se instala desde el enlace (Install Referrer); hoy el juego
-/// no lo lee: el amigo escribe el código.
-const String kFichaDelJuego = 'https://play.google.com/store/apps/details?id=com.bestar.mma';
-
-/// En un iPhone no se habla de la tienda de Android (norma 2.3.10 de la App
-/// Store): se comparte el código, sin el enlace.
-bool get enIos => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
-
-String enlaceDeInvitacion(String codigo) => '$kFichaDelJuego&referrer=${Uri.encodeQueryComponent('inv=$codigo')}';
-
-/// El código de invitación que haya en un texto: el código a secas, un
-/// enlace de invitación o un perfil entero. null si no hay ninguno válido.
+/// El código de invitación que haya en un texto: el código a secas, el mensaje
+/// en el que va, un perfil entero o un enlace de los de antes (`inv=`). null si
+/// no hay ninguno válido. Invitar va solo por código: no hay enlace a ninguna
+/// tienda (el jugador: «lleva a una página rara y no va»).
 String? leerCodigoDeInvitacion(String texto) {
   final PerfilPublico? p = leerPerfil(texto);
   if (p != null) return codigoValido(p.codigo) ? p.codigo : null;
@@ -840,11 +831,9 @@ String codificarPerfil(PerfilPublico p) {
   return '$kPrefijoDePerfil.$datos.${_suma(datos)}';
 }
 
-/// Lo que lleva el QR del perfil: la ficha del juego en Google Play con el
-/// perfil dentro. Quien no tiene el juego llega a la ficha; quien lo tiene lo
-/// escanea desde Mi perfil.
-String qrDelPerfil(PerfilPublico p) =>
-    enIos ? codificarPerfil(p) : '$kFichaDelJuego&referrer=${Uri.encodeQueryComponent(codificarPerfil(p))}';
+/// Lo que lleva el QR del perfil: el perfil y nada más. Solo sirve para
+/// compararse desde el juego (y que quien invitó reciba su premio).
+String qrDelPerfil(PerfilPublico p) => codificarPerfil(p);
 
 /// El perfil que haya en un texto (el código, un enlace o lo que lee el
 /// escáner). null si no hay ninguno o la suma no cuadra.

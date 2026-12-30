@@ -319,6 +319,17 @@ void main() {
           ..consecuencias.pausa = null
           ..revanchaPorElTitulo = null
           ..vaPorElDobleCinturon = false;
+        // Ni el mejor de la liga ni el peor: tiene que haber uno más flojo y
+        // otro más duro entre los que elegir.
+        m.currentFighter
+          ..striking = 80
+          ..grappling = 80
+          ..submissions = 80
+          ..takedownDefense = 80
+          ..power = 80
+          ..cardio = 80
+          ..chin = 80
+          ..fightIq = 80;
         sale = m.empezarHistoria(TipoDeHistoria.victoriaFacil);
       }
       expect(sale, isTrue,

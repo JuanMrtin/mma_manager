@@ -157,6 +157,11 @@ class Consecuencias {
   /// Cuánto movió el techo cómo te estrenaste (null: aún se está formando).
   int? formacion;
 
+  /// El techo con el que empezó la carrera (null en las partidas de antes), y
+  /// lo que van sumando las finalizaciones hacia romperlo.
+  int? salida;
+  int rotura = 0;
+
   /// El repaso de cada año (cuándo y con cuántas sesiones), las veces que
   /// entrenaste reventado desde entonces y la última noche que movió el techo.
   int repaso = 0, sesionesEnElRepaso = 0, alLimite = 0, ultimaGranNoche = -1;
@@ -198,6 +203,8 @@ class Consecuencias {
         if (lejosDeAqui.isNotEmpty) 'lejosDeAqui': {...lejosDeAqui},
         if (techo.isNotEmpty) 'techo': [for (final t in techo) [t.mes, t.cuanto, t.porque]],
         if (formacion != null) 'formacion': formacion,
+        if (salida != null) 'salida': salida,
+        if (rotura != 0) 'rotura': rotura,
         if (repaso != 0) 'repaso': [repaso, sesionesEnElRepaso],
         if (alLimite != 0) 'alLimite': alLimite,
         if (ultimaGranNoche >= 0) 'granNoche': ultimaGranNoche,
@@ -264,6 +271,8 @@ class Consecuencias {
       if (l[0] is num && l[1] is num) c.techo.add(CambioDeTecho((l[0] as num).toInt(), (l[1] as num).toInt(), '${l[2]}'));
     }
     c.formacion = (raw['formacion'] as num?)?.toInt();
+    c.salida = (raw['salida'] as num?)?.toInt();
+    c.rotura = (raw['rotura'] as num?)?.toInt() ?? 0;
     if (raw['repaso'] case [final num cuando, final num sesiones]) {
       c
         ..repaso = cuando.toInt()

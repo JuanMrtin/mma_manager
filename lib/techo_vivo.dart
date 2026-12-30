@@ -1,11 +1,13 @@
-// Tu techo no está escrito: tarda en verse (hacen falta peleas y trabajo) y se
-// mueve con cómo te estrenas, con las grandes noches y con cómo entrenas cada
-// año. Sin interfaz (test/techo_vivo_test.dart).
+// Tu techo no está escrito ni se sortea: sale de tus primeras peleas, de lo que
+// entrenas y de cómo te cuidas (`cuentasDelTecho`), y después se mueve con las
+// grandes noches y con cada año de trabajo. Sin interfaz
+// (test/techo_vivo_test.dart).
 import 'dart:math';
 
 import 'carrera_deportes.dart' show Salio;
 import 'consecuencias.dart';
 import 'fighter.dart';
+import 'huevos.dart';
 import 'manager.dart';
 import 'tu_gente.dart';
 
@@ -13,8 +15,8 @@ import 'tu_gente.dart';
 /// para saber hasta dónde puedes llegar.
 const int kPeleasParaElTecho = 8, kSesionesParaElTecho = 80;
 
-/// Lo que más puede mover el techo cómo te estrenas.
-const int kTopeDeLaFormacion = 4;
+/// De dónde parte la cuenta del techo, y entre qué y qué sale.
+const int kTechoBase = 77, kTechoMinimo = 70, kTechoMaximo = 96;
 
 extension TechoVivo on Manager {
   int get peleasParaTuTecho {
@@ -29,26 +31,15 @@ extension TechoVivo on Manager {
 
   bool get techoConocido => consecuencias.formacion != null;
 
-  /// Antes de saberlo, entre qué y qué se cree que está (null: ni eso).
-  (int, int)? get techoEnRango {
-    if (techoConocido || trainingSessions < 20) return null;
-    final double p = (min(1.0, peleasParaTuTecho / kPeleasParaElTecho) + min(1.0, trainingSessions / kSesionesParaElTecho)) / 2;
-    final int margen = (8 * (1 - p)).round() + 2;
-    // El de verdad no está siempre en medio: cada uno, con su desvío.
-    final int desvio = (idDe(currentFighter) * 7 + 3) % (margen + 1) - margen ~/ 2;
-    final int centro = currentFighter.potentialCap + desvio;
-    return ((centro - margen).clamp(50, 99), (centro + margen).clamp(50, 99));
-  }
-
-  /// Al juntar peleas y trabajo, el techo se forma: cómo te ha ido lo sube o lo
-  /// baja, y desde entonces se conoce.
-  void formarElTecho() {
-    final c = consecuencias;
-    if (!peleasTu || c.formacion != null) return;
-    if (peleasParaTuTecho < kPeleasParaElTecho || trainingSessions < kSesionesParaElTecho) return;
+  /// Lo que está contando para tu techo, cada cosa con sus puntos. Nada de
+  /// azar: con lo mismo sale lo mismo.
+  List<(String, int)> get cuentasDelTecho {
     final f = currentFighter;
+    final c = consecuencias;
+
+    // Cómo te ha ido: ganar o perder antes del límite pesa más.
     double nota = 0;
-    int n = 0;
+    int n = 0, cinturones = 0;
     void cuenta(bool? gano, bool antes) {
       n++;
       if (gano == null) return;
@@ -59,23 +50,103 @@ extension TechoVivo on Manager {
       if (r.result == 'NC') continue;
       final bool antes = isKoMethod(r.method) || r.method.toUpperCase().contains('SUB');
       cuenta(r.result == 'W' ? true : (r.result == 'L' ? false : null), antes);
+      if (r.porTitulo && r.result == 'W') cinturones++;
     }
     for (final d in (losDeportes.fichas[idDe(f)] ?? const {}).values) {
       for (final x in d.combates) {
         if (x.salio != Salio.nulo) cuenta(x.salio == Salio.gana ? true : (x.salio == Salio.pierde ? false : null), false);
       }
     }
-    final int delta = ((n == 0 ? 0 : (nota / n * 3).round()) + (f.discipline >= 75 ? 1 : (f.discipline < 45 ? -1 : 0)) - (c.alLimite >= 20 ? 1 : 0))
-        .clamp(-kTopeDeLaFormacion, kTopeDeLaFormacion);
-    final int nuevo = (f.potentialCap + delta).clamp(min(f.potentialCap, max(55, f.mediaGeneral)), max(f.potentialCap, 97));
-    c.formacion = nuevo - f.potentialCap;
+    // Quien llega con récord pero sin sus peleas apuntadas, por el récord.
+    if (n == 0 && f.wins + f.losses > 0) {
+      nota = 1.2 * (f.wins - f.losses);
+      n = f.wins + f.losses + f.draws;
+    }
+
+    // Lo que te queda por crecer depende de cuándo llegas.
+    final int edad = f.age <= 21 ? 4 : f.age <= 23 ? 3 : f.age <= 25 ? 2 : f.age <= 27 ? 0 : f.age <= 30 ? -2 : -4;
+
+    // Cuánto entrenas entre pelea y pelea.
+    final double porPelea = trainingSessions / max(1, peleasParaTuTecho);
+    final int trabajo = porPelea >= 15 ? 2 : porPelea >= 12 ? 1 : porPelea < 8 ? -2 : porPelea < 10 ? -1 : 0;
+
+    final int disciplina = f.discipline >= 85 ? 3 : f.discipline >= 75 ? 2 : f.discipline >= 65 ? 1 : f.discipline < 45 ? -3 : f.discipline < 55 ? -1 : 0;
+
+    final int sala = playerGym != null ? 3 : (currentGym?.qualityMultiplier ?? 1);
+    final int gimnasio = sala >= 4 ? 2 : sala == 3 ? 1 : 0;
+
+    // Un juego sin agujeros llega más lejos que una sola arma.
+    final l = [f.striking, f.grappling, f.submissions, f.takedownDefense];
+    final int hueco = l.reduce(max) - l.reduce(min);
+    final int completo = hueco <= 8 ? 2 : hueco <= 14 ? 1 : hueco >= 25 ? -1 : 0;
+
+    final int cuerpo = -(c.alLimite >= 20 ? 2 : c.alLimite >= 10 ? 1 : 0) - min(3, f.chronicInjuries.length);
+
+    final int nivel = f.mediaGeneral >= 76 ? 2 : f.mediaGeneral >= 70 ? 1 : 0;
+
+    return [
+      ('Tus primeras peleas', n == 0 ? 0 : (nota / n * 6).round().clamp(-8, 8)),
+      ('Cinturones ganados', min(2, cinturones)),
+      ('La edad a la que llegas', edad),
+      ('Lo que entrenas', trabajo),
+      ('Tu disciplina', disciplina),
+      ('Tu gimnasio', gimnasio),
+      ('Un juego completo', completo),
+      ('Cómo te cuidas', cuerpo),
+      ('Tu nivel ahora', nivel),
+    ];
+  }
+
+  /// El techo que sale hoy de esas cuentas.
+  int get techoPorMeritos => (kTechoBase + cuentasDelTecho.fold(0, (a, x) => a + x.$2)).clamp(kTechoMinimo, kTechoMaximo);
+
+  /// Con qué techo empezó la carrera. En las partidas de antes, que lo tenían
+  /// sorteado, lo que han movido tus decisiones es lo único que se respeta.
+  int get _salidaDelTecho =>
+      consecuencias.salida ?? currentFighter.potentialCap - consecuencias.techo.fold<int>(0, (a, t) => a + t.cuanto);
+
+  /// El techo que quedaría si se supiera hoy: el de tus méritos más lo que
+  /// hayan movido las noches y las decisiones por el camino.
+  int get _techoDeHoy {
+    final f = currentFighter;
+    final int suelo = min(97, max(55, f.mediaGeneral + 2));
+    return (techoPorMeritos + f.potentialCap - _salidaDelTecho).clamp(suelo, 97);
+  }
+
+  /// Antes de saberlo, entre qué y qué apunta (null: ni eso).
+  (int, int)? get techoEnRango {
+    if (techoConocido || trainingSessions < 20) return null;
+    final double p = (min(1.0, peleasParaTuTecho / kPeleasParaElTecho) + min(1.0, trainingSessions / kSesionesParaElTecho)) / 2;
+    final int margen = (6 * (1 - p)).round() + 2;
+    final int centro = _techoDeHoy;
+    return ((centro - margen).clamp(50, 99), (centro + margen).clamp(50, 99));
+  }
+
+  /// Al juntar peleas y trabajo, el techo se calcula, y con él tu talento y el
+  /// cuerpo que te has hecho. Desde entonces se conoce.
+  void formarElTecho() {
+    final c = consecuencias;
+    if (!peleasTu || c.formacion != null) return;
+    if (peleasParaTuTecho < kPeleasParaElTecho || trainingSessions < kSesionesParaElTecho) return;
+    final f = currentFighter;
+    final int meritos = techoPorMeritos;
+    final int salida = _salidaDelTecho;
+    final int nuevo = _techoDeHoy;
+    c
+      ..formacion = nuevo - salida
+      ..salida = salida;
     f.potentialCap = nuevo;
+    final int talento = (kTalentoDeSalida + (meritos - kTechoDePartida) * 2).clamp(25, 95);
+    f.talent = apodoEspecial(f.nickname) == Apodo.theGreat ? max(f.talent, talento) : talento;
+    // El cuerpo: quien no se revienta aguanta más años.
+    final int cuidado = c.alLimite == 0 && f.chronicInjuries.isEmpty ? 10 : (c.alLimite >= 20 ? -12 : 0);
+    f.injuryProneness = (f.injuryProneness + cuidado).clamp(45, 85);
     alBuzon(
         'Tu cuerpo técnico',
-        c.formacion! > 0
-            ? 'Ya sabemos hasta dónde puedes llegar, y es más de lo que parecía al principio. Tus primeras peleas lo han dicho.'
-            : (c.formacion! < 0
-                ? 'Ya sabemos hasta dónde puedes llegar. Tus primeras peleas han sido duras y se nota: toca trabajar el doble.'
+        nuevo >= 87
+            ? 'Ya sabemos hasta dónde puedes llegar, y es muy arriba. Te lo has ganado con tus primeras peleas y con el trabajo.'
+            : (nuevo < 81
+                ? 'Ya sabemos hasta dónde puedes llegar. Con lo hecho hasta ahora se queda corto: toca trabajar el doble.'
                 : 'Ya sabemos hasta dónde puedes llegar. Está en tu ficha, en el centro de desarrollo.'),
         importante: true);
   }

@@ -97,7 +97,9 @@ void main() {
   test('superpelea: al campeón que defiende le ofrecen al de otra grande, sin cinturón en juego', () {
     FightOffer? o;
     Manager? m;
-    for (int intento = 0; intento < 25 && o?.superpelea != true; intento++) {
+    // Sale una de cada cinco veces y depende de cómo se lleven: con pocos
+    // intentos la prueba fallaba de vez en cuando sin que pasara nada.
+    for (int intento = 0; intento < 80 && o?.superpelea != true; intento++) {
       m = _en('UFA', rank: 0);
       m.leagueChampions['UFA_$_peso'] = LeagueChampion('UFA', _peso, 'Yo', defenses: 2);
       o = _esperarOferta(m);

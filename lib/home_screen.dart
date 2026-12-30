@@ -2222,87 +2222,59 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
 
   // ==========================================================================
   // --- INFORME DE OJEADORES ---
-  // El talento de la carrera está sorteado y oculto. No se enseña el número:
-  // se va revelando a medida que el peleador acumula sesiones de trabajo, que
-  // es cuando en la vida real un gimnasio empieza a saber lo que tiene entre
-  // manos. Antes de eso el informe es honestamente vago.
+  // El techo no se sortea: sale de las primeras peleas, de lo que se entrena y
+  // de cómo se cuida uno (lib/techo_vivo.dart). Hasta que se sabe, se enseña
+  // cuánto falta y qué está contando ahora mismo.
   // ==========================================================================
   Widget _buildScoutingCard() {
     final m = widget.manager;
     final f = m.currentFighter;
-    final int sesiones = m.trainingSessions;
-    const int kVago = 20;   // por debajo: nadie se moja
-    const int kClaro = 55;  // por encima: veredicto firme
+    final bool sabido = m.techoConocido;
 
-    final bool revelado = sesiones >= kVago;
-    final bool firme = sesiones >= kClaro;
-
-    final Color accent = !revelado
-        ? AppColors.muted
+    final Color accent = !sabido
+        ? AppColors.gold
         : f.talent >= 72
             ? AppColors.gold
             : f.talent >= 42
                 ? AppColors.success
                 : AppColors.warning;
 
-    final String veredicto = !revelado
-        ? 'EVALUANDO'
-        : firme
-            ? f.talentGrade
-            : '${f.talentGrade} (provisional)';
-
-    final String texto = !revelado
-        ? 'Llevas $sesiones ${sesiones == 1 ? "sesión" : "sesiones"} de trabajo. '
-            'Aún es pronto para que nadie se moje sobre tu techo. '
-            'Entrena ${kVago - sesiones} más y los entrenadores empezarán a opinar.'
-        : firme
-            ? 'Tras $sesiones sesiones, en el gimnasio lo tienen claro: tu '
-                'capacidad de asimilar trabajo es ${f.talentGrade.toLowerCase()}. '
-                'Cada carrera reparte una mano distinta, y esta es la tuya.'
-            : 'Con $sesiones sesiones ya se intuye algo, pero es pronto para '
-                'firmarlo. Sigue trabajando y el informe se cerrará.';
+    Widget marcha(String que, int llevas, int hacen) => Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              Expanded(child: Tx(que, style: AppTheme.body(size: 11.5, color: AppColors.silver))),
+              Text('${min(llevas, hacen)}/$hacen', style: AppTheme.stat(size: 12, color: AppColors.chalk)),
+            ]),
+            const SizedBox(height: 4),
+            GlowBar(value: (llevas / hacen).clamp(0.0, 1.0), color: AppColors.gold, height: 6),
+          ]),
+        );
 
     return PanelCard(
       etiqueta: 'Informe',
       icono: Icons.auto_awesome,
-      acento: revelado ? accent : AppColors.gold,
+      acento: accent,
       margin: const EdgeInsets.only(bottom: 12),
-      trailing: TagChip(veredicto, color: accent),
+      trailing: TagChip(sabido ? f.talentGrade : 'Por ver', color: sabido ? accent : AppColors.muted),
       children: [
-        Tx(texto, style: AppTheme.body(size: 12.5, color: AppColors.silver, height: 1.45)),
-        // Hasta que el informe se cierra, cuánto le queda: primero opinan,
-        // luego lo firman.
-        if (!firme) ...[
-          const SizedBox(height: 10),
-          Row(children: [
-            Expanded(
-              child: GlowBar(
-                value: (sesiones / kClaro).clamp(0.0, 1.0),
-                color: revelado ? accent : AppColors.gold,
-                height: 6,
-                mark: kVago / kClaro,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Text('$sesiones/$kClaro', style: AppTheme.stat(size: 12, color: AppColors.chalk)),
+        Tx(
+            sabido
+                ? 'Techo natural en torno a ${f.potentialCap}. Las grandes noches y los años de trabajo todavía pueden moverlo.'
+                : 'Tu techo no se sortea: sale de tus primeras peleas, de lo que entrenas y de cómo te cuidas.',
+            style: AppTheme.body(size: 12.5, color: AppColors.silver, height: 1.45)),
+        if (!sabido) ...[
+          marcha('Peleas, de cualquier deporte', m.peleasParaTuTecho, kPeleasParaElTecho),
+          marcha('Sesiones de trabajo', m.trainingSessions, kSesionesParaElTecho),
+          const SizedBox(height: 12),
+          Tx('Lo que está contando', style: AppTheme.label(size: 10)),
+          const SizedBox(height: 6),
+          Wrap(spacing: 6, runSpacing: 6, children: [
+            for (final (String que, int puntos) in m.cuentasDelTecho)
+              TagChip('${traducir(que)} ${puntos > 0 ? '+$puntos' : '$puntos'}',
+                  color: puntos > 0 ? AppColors.success : (puntos < 0 ? AppColors.warning : AppColors.muted)),
           ]),
-          const SizedBox(height: 4),
-          Tx(revelado ? 'Sesiones para cerrar el informe' : 'La marca: cuando empiezan a opinar',
-              style: AppTheme.body(size: 10.5, color: AppColors.muted)),
         ],
-        const SizedBox(height: 10),
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(m.techoConocido ? Icons.trending_up : Icons.hourglass_bottom, color: m.techoConocido ? accent : AppColors.muted, size: 14),
-          const SizedBox(width: 7),
-          Expanded(
-            child: Tx(
-              m.techoConocido
-                  ? 'Techo natural en torno a ${f.potentialCap}. Las grandes noches y los años de trabajo todavía pueden moverlo.'
-                  : 'Tu techo aún se está formando: hacen falta $kPeleasParaElTecho peleas (llevas ${m.peleasParaTuTecho}) y $kSesionesParaElTecho sesiones (llevas $sesiones). Cómo te vaya en ellas también lo mueve.',
-              style: AppTheme.body(size: 11.5, color: AppColors.muted, height: 1.35),
-            ),
-          ),
-        ]),
       ],
     );
   }
@@ -4138,7 +4110,7 @@ class _TutorialSheetState extends State<_TutorialSheet> {
       'title': 'EL FINAL',
       'items': [
         ('Las carreras terminan', 'Por edad, por daño acumulado tras varios nocauts, o porque encadenas derrotas y dejan de llamarte. Cada carrera acaba a su manera.'),
-        ('El cuerpo que te toca', 'Unos aguantan hasta los 37 y otros se rompen a los 33. Se sortea al empezar y no se ve: se nota.'),
+        ('Cómo aguanta tu cuerpo', 'Unos aguantan hasta los 37 y otros se rompen a los 33. Depende de cómo te cuidas: entrenar reventado y las lesiones se pagan.'),
         ('Colgar los guantes', 'También puedes retirarte tú, desde la pestaña Peleador, cuando creas que es el momento.'),
         ('Después de la jaula', 'Al retirarte puedes entrenar, sentarte en la mesa de comentaristas, montar tu propia promotora y ser mánager de otros, todo a la vez. O esperar a que alguien te llame para volver.'),
         ('Tu promotora', 'Es una empresa con su caja: de ella salen bolsas, recinto, producción, oficina, tu equipo y tu sueldo. Montas tú los carteles o contratas a un matchmaker que los propone u organiza solo. Tu establo y tus representados pueden pelear en ella.'),
@@ -4158,7 +4130,7 @@ class _TutorialSheetState extends State<_TutorialSheet> {
         ('Fight IQ: la clave de todo', 'Sale de Movimiento, Trabajo de Guardia, Def. Sumisión y Def. Clinch. Y no es un stat más: cuanta más visión de pelea tienes, más rápido aprendes todo lo demás.'),
         ('Gimnasio', 'El gimnasio multiplica la velocidad de mejora. El Gimnasio Local es lento. El American Elite Team es el más rápido pero carísimo.'),
         ('La fatiga se paga', 'Entrenar reventado rinde mucho menos: al 50% de fatiga pierdes casi el 40% de lo que sacarías fresco. Y llegar cansado a la pelea, también se paga.'),
-        ('Tu techo', 'Cada carrera nace con un talento y un límite distintos. Se descubre jugando, en el informe de los ojeadores.'),
+        ('Tu techo', 'No se sortea: sale de tus primeras peleas, de lo que entrenas y de cómo te cuidas. Se ve en el informe de los ojeadores.'),
       ],
     },
     {

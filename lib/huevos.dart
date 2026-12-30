@@ -19,7 +19,7 @@ import 'fighter.dart';
 
 /// Los apodos con premio.
 enum Apodo {
-  /// Generacional seguro (el de Volkanovski). Ver `rollCareerPotential`.
+  /// Generacional seguro (el de Volkanovski). Ver `aplicarHuevosDeCreacion`.
   theGreat,
 
   /// Más pegada, y la prensa te compara con el otro Matador.
@@ -61,9 +61,7 @@ bool esCobraKai(String? gimnasio) => gimnasio != null && _limpio(gimnasio) == 'c
 /// El lema que se ve en la ficha del gimnasio Cobra Kai.
 const String kLemaCobraKai = 'Golpea primero.';
 
-/// Lo que cambia al crear la carrera, después de repartir el talento. El de
-/// "The Great" se aplica dentro de `rollCareerPotential`, que es donde se
-/// tira el talento.
+/// Lo que cambia al crear la carrera, después de `empezarCarrera`.
 void aplicarHuevosDeCreacion(Fighter f) {
   int sube(int v, int d) => (v + d).clamp(1, 99);
   switch (apodoEspecial(f.nickname)) {
@@ -93,6 +91,10 @@ void aplicarHuevosDeCreacion(Fighter f) {
       f.chin = sube(f.chin, 6);
       f.power = sube(f.power, 3);
     case Apodo.theGreat:
+      // Generacional de salida: más base, más talento y más techo.
+      f.talent = 90;
+      f.subirLaBase(6);
+      f.potentialCap = (f.potentialCap + 6).clamp(0, 97);
     case null:
       break;
   }

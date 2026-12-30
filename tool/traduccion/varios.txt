@@ -11028,3 +11028,75 @@ PT: {0} manda a cotovelada.
 ES: {0} pega en el suelo.
 EN: {0} strikes on the ground.
 PT: {0} bate no chão.
+
+ES: Tu techo no se sortea: sale de tus primeras peleas, de lo que entrenas y de cómo te cuidas.
+EN: Your ceiling isn't drawn by lot: it comes from your first fights, your training and how you look after yourself.
+PT: Seu teto não é sorteado: sai das suas primeiras lutas, do que você treina e de como se cuida.
+
+ES: Peleas, de cualquier deporte
+EN: Fights, in any sport
+PT: Lutas, de qualquer esporte
+
+ES: Sesiones de trabajo
+EN: Training sessions
+PT: Sessões de treino
+
+ES: Lo que está contando
+EN: What is counting
+PT: O que está contando
+
+ES: Tus primeras peleas
+EN: Your first fights
+PT: Suas primeiras lutas
+
+ES: Cinturones ganados
+EN: Belts won
+PT: Cinturões conquistados
+
+ES: La edad a la que llegas
+EN: The age you get there
+PT: A idade em que você chega
+
+ES: Lo que entrenas
+EN: How much you train
+PT: O quanto você treina
+
+ES: Un juego completo
+EN: A complete game
+PT: Um jogo completo
+
+ES: Cómo te cuidas
+EN: How you look after yourself
+PT: Como você se cuida
+
+ES: Tu nivel ahora
+EN: Your level now
+PT: Seu nível agora
+
+ES: Cómo aguanta tu cuerpo
+EN: How your body holds up
+PT: Como seu corpo aguenta
+
+ES: Unos aguantan hasta los 37 y otros se rompen a los 33. Depende de cómo te cuidas: entrenar reventado y las lesiones se pagan.
+EN: Some last until 37 and others break down at 33. It depends on how you look after yourself: training exhausted and injuries take their toll.
+PT: Uns aguentam até os 37 e outros quebram aos 33. Depende de como você se cuida: treinar esgotado e as lesões cobram a conta.
+
+ES: No se sortea: sale de tus primeras peleas, de lo que entrenas y de cómo te cuidas. Se ve en el informe de los ojeadores.
+EN: It isn't drawn by lot: it comes from your first fights, your training and how you look after yourself. You see it in the scouts' report.
+PT: Não é sorteado: sai das suas primeiras lutas, do que você treina e de como se cuida. Aparece no relatório dos olheiros.
+
+ES: Tu techo no se sortea: lo marca lo que haces. Cerca de él se aprende mucho más despacio.
+EN: Your ceiling isn't drawn by lot: what you do sets it. Close to it you learn much more slowly.
+PT: Seu teto não é sorteado: quem define é o que você faz. Perto dele se aprende muito mais devagar.
+
+ES: Al principio no se sabe: se calcula con tus primeras ocho peleas, amateur incluido, y ochenta sesiones de trabajo. Cuentan cómo te vaya, la edad, lo que entrenas, tu disciplina, tu gimnasio, lo completo que seas y cómo te cuides.
+EN: At first nobody knows: it's worked out from your first eight fights, amateur included, and eighty training sessions. Your results, age, training, discipline, gym, how complete you are and how you look after yourself all count.
+PT: No começo não se sabe: é calculado com suas primeiras oito lutas, amador incluído, e oitenta sessões de treino. Contam seus resultados, a idade, o que você treina, sua disciplina, sua academia, o quanto você é completo e como se cuida.
+
+ES: Ya sabemos hasta dónde puedes llegar, y es muy arriba. Te lo has ganado con tus primeras peleas y con el trabajo.
+EN: We now know how far you can go, and it's very high. You've earned it with your first fights and your work.
+PT: Já sabemos até onde você pode chegar, e é muito alto. Você conquistou isso com suas primeiras lutas e com trabalho.
+
+ES: Ya sabemos hasta dónde puedes llegar. Con lo hecho hasta ahora se queda corto: toca trabajar el doble.
+EN: We now know how far you can go. With what you've done so far it falls short: time to work twice as hard.
+PT: Já sabemos até onde você pode chegar. Com o que fez até agora fica curto: é hora de trabalhar em dobro.

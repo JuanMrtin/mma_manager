@@ -131,30 +131,13 @@ void main() {
   });
 
   group('talento por carrera', () {
-    test('el sorteo reparte perfiles variados, con los cracks escasos', () {
-      final rng = Random(7); // semilla fija: test determinista
-      final cuenta = <String, int>{};
-      for (int i = 0; i < 3000; i++) {
-        final f = _mgr().currentFighter..rollCareerPotential(rng);
-        cuenta[f.talentGrade] = (cuenta[f.talentGrade] ?? 0) + 1;
-      }
-      expect(cuenta.length, greaterThanOrEqualTo(5),
-          reason: 'deben salir perfiles muy distintos entre carreras');
-      final generacional = (cuenta['GENERACIONAL'] ?? 0) / 3000;
-      expect(generacional, greaterThan(0.01),
-          reason: 'un prospecto generacional tiene que ser posible');
-      expect(generacional, lessThan(0.14),
-          reason: 'pero raro: si sale a menudo deja de significar nada');
-      // El jugador: "que salir como gran prospecto sea un poco más probable,
-      // pero difícil", y luego "que salga más, que la gente se pique".
-      // Y "más generoso". Generacional y gran prospecto, en torno al 37%.
-      final cracks = generacional + (cuenta['GRAN PROSPECTO'] ?? 0) / 3000;
-      expect(cracks, inInclusiveRange(0.33, 0.41), reason: '$cuenta');
-      // De prometedor para arriba, dos de cada tres; los malos siguen saliendo.
-      final buenos = cracks + (cuenta['PROMETEDOR'] ?? 0) / 3000;
-      expect(buenos, inInclusiveRange(0.60, 0.70), reason: '$cuenta');
-      final malos = ((cuenta['LIMITADO'] ?? 0) + (cuenta['DE OFICIO'] ?? 0)) / 3000;
-      expect(malos, inInclusiveRange(0.11, 0.19), reason: '$cuenta');
+    test('no hay sorteo: toda carrera nueva sale igual', () {
+      final a = _mgr().currentFighter..empezarCarrera();
+      final b = _mgr().currentFighter..empezarCarrera();
+      expect([a.talent, a.potentialCap, a.injuryProneness, a.finisherGene, a.striking],
+          [b.talent, b.potentialCap, b.injuryProneness, b.finisherGene, b.striking]);
+      expect(a.talent, kTalentoDeSalida);
+      expect(a.potentialCap, kTechoDePartida);
     });
 
     test('el talento cambia de verdad el ritmo de progreso', () {
@@ -290,9 +273,7 @@ void main() {
         }
         if (f.potentialCap >= 90) llegaron++;
       }
-      // No se exige 0 clavado: el sistema tiene un componente de suerte a
-      // propósito y una carrera del montón puede dar la campanada muy de
-      // vez en cuando. Lo que no puede es ser lo normal.
+      // Sin suerte: cada finalización suma, y con tan pocas no se llega.
       expect(llegaron / 200, lessThan(0.04),
           reason: 'si vas de decisión en decisión llegas a la élite con 80 '
               'de media, que es justo lo que debe doler');

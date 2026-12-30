@@ -83,7 +83,9 @@ void main() {
     test('con el apodo "The Great" la carrera sale siempre generacional', () {
       for (final apodo in ['The Great', 'the great', '  THE GREAT ', '"The Great"']) {
         for (int i = 0; i < 20; i++) {
-          expect((_f(apodo)..rollCareerPotential()).talentGrade, 'GENERACIONAL', reason: apodo);
+          final f = _f(apodo)..empezarCarrera();
+          aplicarHuevosDeCreacion(f);
+          expect(f.talentGrade, 'GENERACIONAL', reason: apodo);
         }
       }
     });
@@ -101,11 +103,11 @@ void main() {
     });
 
     test('El Matador pega más, y The Iceman encaja mejor', () {
-      final matador = _f('El Matador')..rollCareerPotential(Random(1));
-      final normal = _f('')..rollCareerPotential(Random(1));
+      final matador = _f('El Matador')..empezarCarrera();
+      final normal = _f('')..empezarCarrera();
       aplicarHuevosDeCreacion(matador);
       expect(matador.power, normal.power + 6);
-      final ice = _f('The Iceman')..rollCareerPotential(Random(1));
+      final ice = _f('The Iceman')..empezarCarrera();
       aplicarHuevosDeCreacion(ice);
       expect(ice.chin, normal.chin + 6);
       expect(ice.power, normal.power + 3);
@@ -123,8 +125,8 @@ void main() {
     });
 
     test('Rocky sale peor y llega más lejos', () {
-      final rocky = _f('Rocky')..rollCareerPotential(Random(3));
-      final normal = _f('')..rollCareerPotential(Random(3));
+      final rocky = _f('Rocky')..empezarCarrera();
+      final normal = _f('')..empezarCarrera();
       aplicarHuevosDeCreacion(rocky);
       expect(rocky.striking, normal.striking - 5);
       expect(rocky.cardio, normal.cardio - 5);

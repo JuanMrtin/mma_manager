@@ -1058,3 +1058,15 @@ PT: Mais um amigo: você ganhou três segundas chances.
 ES: Tú, por cada amigo que lo canjee (hasta diez): tres segundas oportunidades y una ventaja de salida. Con el primero, el marco Amistad; con tres, el título Embajador; con diez, Capitán del vestuario.
 EN: You, for each friend who redeems it (up to ten): three second chances and a head start. With the first, the Friendship frame; with three, the Ambassador title; with ten, Locker Room Captain.
 PT: Você, por cada amigo que resgatar (até dez): três segundas chances e uma vantagem inicial. Com o primeiro, a moldura Amizade; com três, o título Embaixador; com dez, Capitão do vestiário.
+
+ES: El código de invitación de un amigo. Solo se puede canjear uno.
+EN: A friend's invite code. You can only redeem one.
+PT: O código de convite de um amigo. Só dá para resgatar um.
+
+ES: ¡Código canjeado! Tienes una ventaja de salida, el título Recomendado y el marco Amistad. Enséñale tu QR en Comparar para que reciba su premio.
+EN: Code redeemed! You get a head start, the Referred title and the Friendship frame. Show your friend your QR in Compare so they get their reward.
+PT: Código resgatado! Você ganhou uma vantagem inicial, o título Indicado e a moldura Amizade. Mostre seu QR em Comparar para seu amigo receber o prêmio.
+
+ES: Comparar y recibir mi premio
+EN: Compare and get my reward
+PT: Comparar e receber meu prêmio

@@ -1612,14 +1612,14 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
       cardio: s['cardio']!,
       chin: s['chin']!,
       discipline: s['discipline']!,
-      injuryProneness: 60, // lo sobrescribe rollCareerPotential()
+      injuryProneness: kCuerpoDeSalida,
       fightIq: s['fightIq']!,
       charisma: 60,
     )..estaturaCm = estaturaMediaDe(_weightClass) + _difEstatura;
     fighter.aspecto = _aspecto;
-    // Cada carrera reparte un talento y un techo distintos. El jugador no ve
-    // el número: lo descubre entrenando y en el informe de ojeadores.
-    fighter.rollCareerPotential();
+    // Sin sorteo: el techo y el talento los dicen las primeras peleas y el
+    // trabajo (lib/techo_vivo.dart).
+    fighter.empezarCarrera();
     // Un amateur que empieza: la familia, el gimnasio y los amigos del barrio.
     fighter.socialMediaFollowers = 300 + nuevoAzar().nextInt(400);
     // Los apodos con premio (ver huevos.dart). Sin pistas en la creación.
@@ -1636,6 +1636,8 @@ class _CharacterCreationScreenState extends State<CharacterCreationScreen> {
 
     final manager = Manager(name: 'Tú (Mánager)', currentFighter: fighter)
       ..usuarioDeRedes = Manager.normalizarUsuario(_usuarioCtrl.text);
+    // Desde dónde sale: lo que se mueva de aquí a saber tu techo, se respeta.
+    manager.consecuencias.salida = kTechoDePartida;
     // Aplicar multiplicador de dificultad al crecimiento de stats
     manager.difficultyGrowthMult = _difficulty == 'dificil' ? 0.60
         : (_difficulty == 'normal' ? 0.85 : 1.0);

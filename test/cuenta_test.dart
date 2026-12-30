@@ -62,7 +62,8 @@ void main() {
         expect(codigoValido(c), isTrue, reason: c);
         expect(leerCodigoDeInvitacion(codigoFormateado(c).toLowerCase()), c);
         expect(leerCodigoDeInvitacion(' ${codigoFormateado(c)} '), c);
-        expect(leerCodigoDeInvitacion(enlaceDeInvitacion(c)), c);
+        // Un enlace de los de antes, de un mensaje viejo, aún se entiende.
+        expect(leerCodigoDeInvitacion('https://play.google.com/store/apps/details?id=com.bestar.mma&referrer=inv%3D$c'), c);
       }
     });
 
@@ -92,8 +93,9 @@ void main() {
         expect(l.mejorNombre, 'Peleador a');
         expect(l.mejorRecord, '10-2');
       }
-      // El QR lleva a la ficha del juego.
-      expect(qrDelPerfil(p), startsWith(kFichaDelJuego));
+      // El QR es solo para comparar: ni enlaces ni tiendas.
+      expect(qrDelPerfil(p), isNot(contains('http')));
+      expect(qrDelPerfil(p), startsWith(kPrefijoDePerfil));
       // Y del perfil sale su código de invitación.
       expect(leerCodigoDeInvitacion(qrDelPerfil(p)), e.codigo);
     });

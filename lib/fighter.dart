@@ -48,6 +48,9 @@ extension FightingStyleExt on FightingStyle {
   }
 }
 
+/// Con lo que empieza toda carrera nueva: nada de esto se sortea.
+const int kTechoDePartida = 84, kTalentoDeSalida = 65, kBaseDeSalida = 3, kCuerpoDeSalida = 65;
+
 class FightRecord {
   String opponentName;
   String result; 
@@ -693,7 +696,7 @@ class Fighter {
   int maxPower = 100;
 
   // ── TALENTO: lo que hace que cada carrera sea distinta ────────────────
-  // Se sortea una vez al crear el peleador y no cambia nunca. Dos carreras
+  // El del jugador sale de lo que hace (lib/techo_vivo.dart), sin sorteo. Dos carreras
   // con los mismos stats iniciales pueden ir a velocidades muy distintas,
   // igual que en la realidad.
   //
@@ -727,7 +730,7 @@ class Fighter {
   // Sin esto la probabilidad de finalizar salía de constantes iguales para
   // todos, y en la vida real hay peleadores que finalizan casi siempre.
   //
-  // Para el peleador del jugador lo reparte rollCareerPotential(). Para los de
+  // Para el peleador del jugador queda sin asignar y sale de su récord. Para los de
   // la base de datos se deduce de SU PROPIO HISTORIAL: si alguien lleva 24 KO
   // en 37 victorias, es un finalizador, y el motor lo va a tratar como tal.
   int finisherGene = -1; // -1 = sin asignar: se deduce del récord
@@ -817,80 +820,32 @@ class Fighter {
     return 'DE OFICIO';
   }
 
-  /// Sortea talento y techo para una carrera nueva. La mayoría son del montón;
-  /// un prospecto generacional es raro, como debe ser.
-  void rollCareerPotential([Random? rng]) {
-    final r = rng ?? nuevoAzar();
-    // Huevo de Pascua: con el apodo "The Great" (el de Volkanovski) la carrera
-    // sale siempre generacional. Sin pistas en la creación.
-    final roll = apodoEspecial(nickname) == Apodo.theGreat ? 0 : r.nextInt(100);
-    // El jugador (noviembre de 2026): "que salir como gran prospecto sea un
-    // poco más probable; me gusta que sea difícil, pero que salgan un poco
-    // más". Era un 4% y un 13%; ahora un 6% y un 17%, a costa del montón.
-    // Y en diciembre de 2026: "que salga más, que la gente se pique y quiera
-    // hacer más carreras, que no se aburra", y luego "más generoso". Más de
-    // una de cada tres carreras sale crack (10% + 27%) y dos de cada tres, de
-    // prometedor para arriba; el generacional sigue siendo una de cada diez
-    // para que valga algo. Lo malo no desaparece: un 15% sale limitado o de
-    // oficio, el reto.
-    if (roll < 10) {          // 10% — generacional
-      talent = 88 + r.nextInt(10);
-      potentialCap = 92 + r.nextInt(6);
-    } else if (roll < 37) {   // 27% — gran prospecto
-      talent = 72 + r.nextInt(16);
-      potentialCap = 87 + r.nextInt(5);
-    } else if (roll < 65) {   // 28% — prometedor
-      talent = 58 + r.nextInt(14);
-      potentialCap = 83 + r.nextInt(4);
-    } else if (roll < 85) {   // 20% — correcto
-      talent = 42 + r.nextInt(16);
-      potentialCap = 79 + r.nextInt(4);
-    } else if (roll < 96) {   // 11% — limitado
-      talent = 28 + r.nextInt(14);
-      potentialCap = 75 + r.nextInt(4);
-    } else {                  // 4% — de oficio
-      talent = 15 + r.nextInt(13);
-      potentialCap = 71 + r.nextInt(4);
-    }
-    // ── LA BASE CON LA QUE LLEGAS ────────────────────────────────────────
-    // Un prospecto irrepetible no empieza siendo del montón: a los 21 ya lleva
-    // media vida entrenando y se le nota. Sin esto, llegar a la UFC a los 22
-    // exigía subir 18 puntos de media en un solo año, que no hay curva de
-    // aprendizaje sana que lo permita sin acelerar también a todo el mundo.
-    //
-    // El regalo es proporcional al talento y solo se nota de verdad en la cola
-    // alta: talento 95 arranca +9, talento 50 solo +1, y un limitado nada.
-    final int ventaja = talent >= 88
-        ? 9
-        : talent >= 72
-            ? 6
-            : talent >= 58
-                ? 3
-                : talent >= 42
-                    ? 1
-                    : 0;
-    if (ventaja > 0) {
-      striking = (striking + ventaja).clamp(1, 99);
-      grappling = (grappling + ventaja).clamp(1, 99);
-      submissions = (submissions + ventaja).clamp(1, 99);
-      takedownDefense = (takedownDefense + ventaja).clamp(1, 99);
-      power = (power + ventaja).clamp(1, 99);
-      cardio = (cardio + ventaja).clamp(1, 99);
-      chin = (chin + ventaja).clamp(1, 99);
-      fightIq = (fightIq + ventaja).clamp(1, 99);
-      for (final k in subSkills.keys.toList()) {
-        subSkills[k] = ((subSkills[k] ?? 60) + ventaja).clamp(1, 99);
-      }
-    }
+  /// Una carrera nueva. Sin sorteo (el jugador, diciembre de 2026: "nada de
+  /// suerte"): todos salen igual, y el techo, el talento y el cuerpo los dicen
+  /// después las primeras peleas, el trabajo y cómo te cuidas
+  /// (lib/techo_vivo.dart). El instinto de finalizar sale de tu récord.
+  void empezarCarrera() {
+    talent = kTalentoDeSalida;
+    potentialCap = kTechoDePartida;
+    subirLaBase(kBaseDeSalida);
+    injuryProneness = kCuerpoDeSalida;
+    finisherGene = -1;
+  }
 
-    // El cuerpo también sale distinto en cada carrera: unos aguantan y otros
-    // son de cristal. Antes era siempre 60 clavado.
-    injuryProneness = 45 + r.nextInt(41); // 45-85 (funciona como resistencia)
-
-    // Instinto finalizador: hay carreras de asesino y carreras de puntos.
-    // Sesgado hacia el medio, con colas en los dos extremos.
-    final int g = (r.nextInt(60) + r.nextInt(60)); // 0-118, campana
-    finisherGene = (g * 100 / 118).round().clamp(0, 100);
+  /// [n] puntos más en todo lo que traes de casa.
+  void subirLaBase(int n) {
+    int sube(int v) => (v + n).clamp(1, 99);
+    striking = sube(striking);
+    grappling = sube(grappling);
+    submissions = sube(submissions);
+    takedownDefense = sube(takedownDefense);
+    power = sube(power);
+    cardio = sube(cardio);
+    chin = sube(chin);
+    fightIq = sube(fightIq);
+    for (final k in subSkills.keys.toList()) {
+      subSkills[k] = sube(subSkills[k] ?? 60);
+    }
   }
 
   int striking;          
@@ -1117,8 +1072,8 @@ class Fighter {
   /// convertía el final de la carrera en un reloj: medido, las 20 carreras
   /// simuladas se retiraban por desgaste a los 41-42 sin excepción.
   ///
-  /// Ahora depende del cuerpo que te haya tocado. `injuryProneness` es
-  /// RESISTENCIA (45-85, se sortea al empezar): un cuerpo de cristal empieza a
+  /// Ahora depende de cómo esté tu cuerpo. `injuryProneness` es
+  /// RESISTENCIA (45-85; la tuya sale de cómo te cuidas): un cuerpo de cristal empieza a
   /// romperse a los 31 y se desgasta el doble de rápido; uno de hierro aguanta
   /// hasta los 36 y se deteriora despacio. Dos carreras ya no acaban igual.
   /// La edad a la que la edad empieza a cobrarse el físico: más tarde cuanto

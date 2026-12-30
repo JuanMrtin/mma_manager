@@ -22,25 +22,57 @@ FightRecord _r(String result, [String method = 'Decision']) =>
     FightRecord(opponentName: 'X', result: result, method: method, round: 1, leagueName: '', ano: 1, mes: 1, media: 60);
 
 void main() {
-  test('no se sabe hasta juntar peleas y trabajo, y ganar lo sube', () {
+  test('no se sabe hasta juntar peleas y trabajo, y ganarlas lo sube', () {
     final m = _mgr()..trainingSessions = 100;
     m.formarElTecho();
     expect(m.techoConocido, isFalse);
-    expect(m.techoEnRango, isNotNull);
     final (int a, int b) = m.techoEnRango!;
-    expect(85, inInclusiveRange(a, b));
+    expect(m.techoPorMeritos, inInclusiveRange(a, b));
     m.amateurHistory.addAll([for (int i = 0; i < 8; i++) _r('W', 'KO')]);
+    final int sale = m.techoPorMeritos;
     m.formarElTecho();
     expect(m.techoConocido, isTrue);
-    expect(m.currentFighter.potentialCap, 85 + kTopeDeLaFormacion);
+    expect(m.currentFighter.potentialCap, sale);
+    expect(sale, greaterThan(86));
+    expect(m.currentFighter.talent, greaterThan(kTalentoDeSalida));
     expect(m.techoEnRango, isNull);
   });
 
-  test('estrenarse perdiendo lo baja', () {
+  test('estrenarse perdiendo lo deja corto', () {
     final m = _mgr()..trainingSessions = 100;
     m.amateurHistory.addAll([for (int i = 0; i < 8; i++) _r('L', 'KO')]);
     m.formarElTecho();
-    expect(m.currentFighter.potentialCap, 85 - kTopeDeLaFormacion);
+    expect(m.currentFighter.potentialCap, lessThan(80));
+    expect(m.currentFighter.talent, lessThan(kTalentoDeSalida));
+  });
+
+  test('sin azar: con lo mismo sale lo mismo, y cada cosa cuenta', () {
+    Manager uno({int edad = 23, int disciplina = 60, int sesiones = 100}) {
+      final m = _mgr()..trainingSessions = sesiones;
+      m.currentFighter
+        ..age = edad
+        ..discipline = disciplina;
+      m.amateurHistory.addAll([for (int i = 0; i < 8; i++) _r(i < 5 ? 'W' : 'L')]);
+      return m..formarElTecho();
+    }
+
+    final int base = uno().currentFighter.potentialCap;
+    expect(uno().currentFighter.potentialCap, base);
+    expect(uno(disciplina: 90).currentFighter.potentialCap, greaterThan(base));
+    expect(uno(edad: 31).currentFighter.potentialCap, lessThan(base));
+    expect(uno(sesiones: 150).currentFighter.potentialCap, greaterThan(base));
+  });
+
+  test('lo que hayan movido las decisiones por el camino se respeta', () {
+    Manager uno(int mas) {
+      final m = _mgr()..trainingSessions = 100;
+      m.consecuencias.salida = kTechoDePartida;
+      m.currentFighter.potentialCap = kTechoDePartida + mas;
+      m.amateurHistory.addAll([for (int i = 0; i < 8; i++) _r(i < 4 ? 'W' : 'L')]);
+      return m..formarElTecho();
+    }
+
+    expect(uno(3).currentFighter.potentialCap, uno(0).currentFighter.potentialCap + 3);
   });
 
   test('las grandes noches suben con tope al año', () {
@@ -68,8 +100,12 @@ void main() {
   test('se guarda, y una partida de antes que ya lo sabía lo sigue sabiendo', () async {
     SharedPreferences.setMockInitialValues({});
     final m = _mgr();
-    m.consecuencias.formacion = 2;
+    m.consecuencias
+      ..formacion = 2
+      ..salida = 84
+      ..rotura = 40;
     await SaveGame.save(m);
-    expect((await SaveGame.load())?.consecuencias.formacion, 2);
+    final c = (await SaveGame.load())!.consecuencias;
+    expect((c.formacion, c.salida, c.rotura), (2, 84, 40));
   });
 }

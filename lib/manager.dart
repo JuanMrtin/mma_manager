@@ -12681,13 +12681,15 @@ Manager({
   Fighter _sinElCinturon(Fighter rival, List<Fighter> roster, Random rng) {
     if (!sinTituloPorPeso || rival.rank != 0) return rival;
     final Fighter yo = currentFighter;
-    final List<Fighter> otros = [
+    final List<Fighter> clasificados = [
       for (final x in roster)
-        if (x.rank >= 1 && x.rank <= 10 && x.weightClass == yo.weightClass && x.name != yo.name &&
-            puedePelear(x, year, month))
-          x,
+        if (x.rank >= 1 && x.rank <= 15 && x.weightClass == yo.weightClass && x.name != yo.name) x,
     ]..sort((a, b) => a.rank.compareTo(b.rank));
-    return otros.firstOrNull ?? _generateLeagueLevelFighter(yo, currentLeague!, rng);
+    // Primero los que están libres; si no hay, otro del ranking antes que un
+    // desconocido.
+    return clasificados.where((x) => x.rank <= 10 && puedePelear(x, year, month)).firstOrNull ??
+        clasificados.firstOrNull ??
+        _generateLeagueLevelFighter(yo, currentLeague!, rng);
   }
 
   // ── El peleador: la ropa de las grandes ──
@@ -22219,7 +22221,12 @@ Manager({
     }
     final bool excluido = (fuera && elegido.name == i.campeon) || (i.nombre.isNotEmpty && elegido.name == i.nombre);
     if (!excluido) return (elegido, false);
-    final List<Fighter> cerca = [...aspirantes]..sort((a, b) => (a.rank - yo.rank).abs().compareTo((b.rank - yo.rank).abs()));
+    // Si ninguno de los diez está libre ya, sigue siendo alguien del ranking:
+    // la fecha es de aquí a semanas. A un top no le traen a un desconocido.
+    final List<Fighter> cerca = aspirantes.isNotEmpty
+        ? [...aspirantes]
+        : [for (final f in todos) if (vale(f) && f.rank >= 1 && f.rank <= 15 && f.name != i.nombre) f];
+    cerca.sort((a, b) => (a.rank - yo.rank).abs().compareTo((b.rank - yo.rank).abs()));
     return (cerca.firstOrNull ?? _generateLeagueLevelFighter(yo, currentLeague!, nuevoAzar()), false);
   }
 
@@ -24055,15 +24062,13 @@ Manager({
   // Probabilidad de mejora con retornos decrecientes
   // ========================================================================
   // --- RUPTURA DE TECHO: LAS PELEAS TAMBIÉN TE HACEN ---
-  // El talento se sortea al empezar, pero no puede ser una condena: si eres
-  // joven, finalizas una y otra vez, lo haces contra rivales por encima de ti
-  // y encima tienes suerte, tu techo natural sube. Es la única vía para
-  // plantarse en +90 siendo joven en vez de llegar a la élite con 80 de media
-  // y que te pasen por encima.
+  // Si eres joven y finalizas una y otra vez a rivales por encima de ti, tu
+  // techo sube. Sin suerte: cada finalización suma lo que vale, y al juntar
+  // 100 el techo se rompe.
   //
-  // Las cuatro condiciones son acumulativas a propósito: ganar por decisión no
-  // vale, hacerlo pasados los 30 no vale, y finalizar a un tomate cuenta mucho
-  // menos que finalizar a alguien mejor que tú.
+  // Las condiciones son acumulativas a propósito: ganar por decisión no vale,
+  // hacerlo pasados los 30 no vale, y finalizar a un tomate cuenta mucho menos
+  // que finalizar a alguien mejor que tú.
   // ========================================================================
 
   /// Techo máximo que puede alcanzar cualquier peleador del juego.
@@ -24100,12 +24105,11 @@ Manager({
         (27.0 * youth * (0.20 + quality) * (0.25 + finishRate * 0.95))
             .clamp(0.0, 34.0);
 
-    final rng = nuevoAzar();
-    if (rng.nextDouble() * 100 >= chance) return null;
-
-    // Y aquí entra la suerte: casi siempre 1 punto, a veces un salto de verdad
-    final int roll = rng.nextInt(100);
-    final int gain = roll < 12 ? 3 : (roll < 45 ? 2 : 1);
+    consecuencias.rotura += chance.round();
+    if (consecuencias.rotura < 100) return null;
+    consecuencias.rotura -= 100;
+    // Romperlo contra alguien claramente mejor es un salto de verdad.
+    final int gain = quality >= 1.2 ? 2 : 1;
     f.potentialCap = (f.potentialCap + gain).clamp(1, kHardPotentialCap);
 
     _addSocialNews('🚀 ${f.name} está rompiendo su propio techo. '

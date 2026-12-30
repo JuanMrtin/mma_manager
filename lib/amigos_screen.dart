@@ -1,11 +1,11 @@
 // ============================================================================
-// AMIGOS — invitar con enlace y QR, canjear un código y comparar perfiles
+// AMIGOS — invitar con un código, canjearlo y comparar perfiles
 //
-// Sin servidor: tu QR lleva la ficha del juego en Google Play con tu perfil
-// dentro (`qrDelPerfil`). Quien no tiene el juego llega a la ficha; quien lo
-// tiene lo escanea desde Comparar y ve los dos perfiles lado a lado. Un amigo
-// cuenta como invitado cuando, después de canjear tu código, os comparáis: su
-// perfil dice qué código canjeó. La lógica, en lib/cuenta.dart.
+// Sin servidor y sin enlaces: se invita mandando el código. El QR es solo para
+// comparar: lleva tu perfil (`qrDelPerfil`) y se escanea desde Comparar. Un
+// amigo cuenta como invitado cuando, después de canjear tu código, os
+// comparáis: su perfil dice qué código canjeó, y ahí llega el premio. La
+// lógica, en lib/cuenta.dart.
 // ============================================================================
 import 'dart:async';
 import 'dart:math';
@@ -67,9 +67,8 @@ Future<void> _compartir(BuildContext context, String texto, {required String asu
 }
 
 /// Lo que se dice al compartir la invitación.
-String textoDeInvitacion(String codigo) => traducir(enIos
-    ? '¡Juega a BeStar MMA conmigo! Canjea mi código ${codigoFormateado(codigo)} en Mi perfil y empezarás con ventaja.'
-    : '¡Juega a BeStar MMA conmigo! Canjea mi código ${codigoFormateado(codigo)} en Mi perfil y empezarás con ventaja: ${enlaceDeInvitacion(codigo)}');
+String textoDeInvitacion(String codigo) => traducir(
+    '¡Juega a BeStar MMA conmigo! Canjea mi código ${codigoFormateado(codigo)} en Mi perfil y empezarás con ventaja.');
 
 /// Lo que se dice al compartir el perfil.
 String textoDelPerfil(PerfilPublico p) => traducir(
@@ -84,7 +83,7 @@ Future<void> canjearCodigo(BuildContext context, {String inicial = ''}) async {
       title: Tx('Canjear un código'.toUpperCase(), style: AppTheme.display(size: 20)),
       content: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Tx('El código de invitación de un amigo, o su enlace. Solo se puede canjear uno.',
+          Tx('El código de invitación de un amigo. Solo se puede canjear uno.',
               style: AppTheme.body(size: 12.5, color: AppColors.silver, height: 1.35)),
           const SizedBox(height: 8),
           TextField(
@@ -132,7 +131,7 @@ Future<void> canjearCodigo(BuildContext context, {String inicial = ''}) async {
     context,
     switch (r) {
       ResultadoDelCanje.hecho =>
-        traducir('¡Código canjeado! Tienes una ventaja de salida, el título Recomendado y el marco Amistad.'),
+        traducir('¡Código canjeado! Tienes una ventaja de salida, el título Recomendado y el marco Amistad. Enséñale tu QR en Comparar para que reciba su premio.'),
       ResultadoDelCanje.yaCanjeaste => traducir('Ya canjeaste un código: solo se puede una vez.'),
       ResultadoDelCanje.esElTuyo => traducir('Ese es tu propio código.'),
       ResultadoDelCanje.noValido => traducir('Ese código no vale. Revisa que esté bien copiado.'),
@@ -273,15 +272,16 @@ class _InvitarScreenState extends State<InvitarScreen> with _ConLaCuenta {
                     onPressed: () => _compartir(context, textoDeInvitacion(e.codigo), asunto: 'BeStar MMA'),
                   ),
                   const SizedBox(height: 16),
-                  TarjetaDelQr(perfil: e.perfilPublico(Cuenta.hoy)),
-                  const SizedBox(height: 8),
-                  Tx(enIos
-                      ? 'Que tu amigo lo escanee desde Mi perfil, Comparar.'
-                      : 'Si tu amigo no tiene el juego, este QR le lleva a Google Play. Si ya lo tiene, que lo escanee desde Mi perfil, Comparar.',
-                      textAlign: TextAlign.center, style: AppTheme.body(size: 12, color: AppColors.silver, height: 1.35)),
-                  const SizedBox(height: 16),
                   _recompensas(e),
                   _comoCuenta(),
+                  GhostButton(
+                    key: const Key('compararDesdeInvitar'),
+                    label: 'Comparar y recibir mi premio',
+                    icon: Icons.qr_code_scanner,
+                    height: 46,
+                    onPressed: () => abrirComparar(context),
+                  ),
+                  const SizedBox(height: 10),
                   if (e.invitadoPor.isEmpty)
                     GhostButton(
                       key: const Key('canjearDesdeInvitar'),

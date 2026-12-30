@@ -945,7 +945,7 @@ Manager crear(String comienzo, int s) {
   }
 
   final int edad = d == null ? 18 + r.nextInt(8) : max(edadMinimaEn(d), 14 + r.nextInt(14));
-  final Fighter yo0 = nuevo(edad)..rollCareerPotential();
+  final Fighter yo0 = nuevo(edad)..empezarCarrera();
   yo0.socialMediaFollowers = 300 + r.nextInt(400);
   final Manager m = Manager(name: 'Tú (Mánager)', currentFighter: yo0)
     ..opciones = opciones(r)
