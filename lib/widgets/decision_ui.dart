@@ -1,5 +1,6 @@
-// La tarjeta de una decisión: la foto de lo que pasa con el título encima, lo
-// que te cuentan y las opciones. La usan el Inicio y la hoja de Mi vida.
+// Las tarjetas grandes con portada (la foto con el título encima) y la de una
+// decisión: lo que te cuentan y las opciones. La usan el Inicio, la hoja de Mi
+// vida y tu gimnasio.
 // (test/botones_de_decision_test.dart)
 import 'package:flutter/material.dart';
 
@@ -29,67 +30,32 @@ const List<(String, Escena)> _kDeQueVa = [
   ('RETIR|GUANTES|CASA|FAMILIA|HIJ|PADRE|MADRE', Escena.historia),
 ];
 
-class TarjetaDeDecision extends StatelessWidget {
-  final String etiqueta, titulo, texto;
+/// La foto, la etiqueta arriba y el título abajo, sobre un velo que funde la
+/// foto con la tarjeta.
+class PortadaDeTarjeta extends StatelessWidget {
+  final String etiqueta, titulo;
   final IconData icono;
+  final Escena foto;
+  final Object clave;
   final Color acento;
-  final Widget? consejo;
 
-  /// Los botones, ya hechos.
-  final List<Widget> opciones;
+  /// Cuánta foto se ve entre la etiqueta y el título.
+  final double aire;
 
-  /// Con una sola respuesta no se pregunta nada.
-  final bool pregunta;
-  final EdgeInsetsGeometry margin;
-
-  const TarjetaDeDecision({
+  const PortadaDeTarjeta({
     super.key,
     required this.etiqueta,
     required this.icono,
     required this.titulo,
-    required this.texto,
-    required this.opciones,
+    required this.foto,
+    required this.clave,
     this.acento = AppColors.gold,
-    this.consejo,
-    this.pregunta = true,
-    this.margin = const EdgeInsets.only(bottom: AppSpace.md),
+    this.aire = 44,
   });
 
   @override
-  Widget build(BuildContext context) {
-    final OutlinedBorder forma = CorteBorder(cut: AppCut.card, side: BorderSide(color: acento.withValues(alpha: 0.75), width: 1.5));
-    return Padding(
-      padding: margin,
-      child: ClipPath(
-        clipper: ShapeBorderClipper(shape: forma),
-        child: DecoratedBox(
-          position: DecorationPosition.foreground,
-          decoration: ShapeDecoration(shape: forma),
-          child: ColoredBox(
-            color: AppColors.card,
-            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              _cabecera(),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(14, 12, 14, 16),
-                child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Tx(texto, style: AppTheme.body(size: 15.5, color: AppColors.text, height: 1.5)),
-                  if (consejo case final Widget c) ...[const SizedBox(height: 10), c],
-                  const SizedBox(height: 16),
-                  if (pregunta) ...[_queHaces(), const SizedBox(height: 12)],
-                  ...opciones,
-                ]),
-              ),
-            ]),
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// La foto, la etiqueta arriba y el título abajo, sobre un velo que funde la
-  /// foto con la tarjeta.
-  Widget _cabecera() => Stack(children: [
-        Positioned.fill(child: FotoDeEscena(escenaDeDecision(titulo), titulo, alignment: const Alignment(0, -0.4))),
+  Widget build(BuildContext context) => Stack(children: [
+        Positioned.fill(child: FotoDeEscena(foto, clave, alignment: const Alignment(0, -0.4))),
         const Positioned.fill(
           child: DecoratedBox(
             decoration: BoxDecoration(
@@ -122,13 +88,100 @@ class TarjetaDeDecision extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 44),
+            SizedBox(height: aire),
             Tx(titulo,
                 style: AppTheme.display(size: 24).copyWith(
                     height: 1.12, shadows: const [Shadow(color: Color(0xF2000000), offset: Offset(1.5, 2))])),
           ]),
         ),
       ]);
+}
+
+/// Una tarjeta grande con su portada: el borde del color de lo que cuenta.
+class TarjetaConPortada extends StatelessWidget {
+  final PortadaDeTarjeta portada;
+  final List<Widget> children;
+  final EdgeInsetsGeometry margin;
+
+  const TarjetaConPortada({
+    super.key,
+    required this.portada,
+    required this.children,
+    this.margin = const EdgeInsets.only(bottom: AppSpace.md),
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final OutlinedBorder forma =
+        CorteBorder(cut: AppCut.card, side: BorderSide(color: portada.acento.withValues(alpha: 0.75), width: 1.5));
+    return Padding(
+      padding: margin,
+      child: ClipPath(
+        clipper: ShapeBorderClipper(shape: forma),
+        child: DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: ShapeDecoration(shape: forma),
+          child: ColoredBox(
+            color: AppColors.card,
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              portada,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 16),
+                child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+              ),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class TarjetaDeDecision extends StatelessWidget {
+  final String etiqueta, titulo, texto;
+  final IconData icono;
+  final Color acento;
+  final Widget? consejo;
+
+  /// Los botones, ya hechos.
+  final List<Widget> opciones;
+
+  /// Con una sola respuesta no se pregunta nada.
+  final bool pregunta;
+  final EdgeInsetsGeometry margin;
+
+  const TarjetaDeDecision({
+    super.key,
+    required this.etiqueta,
+    required this.icono,
+    required this.titulo,
+    required this.texto,
+    required this.opciones,
+    this.acento = AppColors.gold,
+    this.consejo,
+    this.pregunta = true,
+    this.margin = const EdgeInsets.only(bottom: AppSpace.md),
+  });
+
+  @override
+  Widget build(BuildContext context) => TarjetaConPortada(
+        margin: margin,
+        portada: PortadaDeTarjeta(
+          etiqueta: etiqueta,
+          icono: icono,
+          titulo: titulo,
+          foto: escenaDeDecision(titulo),
+          clave: titulo,
+          acento: acento,
+        ),
+        children: [
+          Tx(texto, style: AppTheme.body(size: 15.5, color: AppColors.text, height: 1.5)),
+          if (consejo case final Widget c) ...[const SizedBox(height: 10), c],
+          const SizedBox(height: 16),
+          if (pregunta) ...[_queHaces(), const SizedBox(height: 12)],
+          ...opciones,
+        ],
+      );
 
   Widget _queHaces() {
     Widget raya() => Expanded(child: SizedBox(height: 1.5, child: ColoredBox(color: acento.withValues(alpha: 0.4))));

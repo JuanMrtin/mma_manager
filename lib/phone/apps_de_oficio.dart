@@ -54,22 +54,30 @@ abstract class _EstadoDeApp<T extends _AppDeOficio> extends State<T> {
         children: hijos,
       );
 
-  Widget linea(String titulo, String detalle, {Widget? trailing}) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
+  /// Una cosa que se puede hacer: su nombre, en qué consiste y, a la derecha,
+  /// el botón. Cada una en su caja, para que se vea dónde empieza y dónde acaba.
+  Widget linea(String titulo, String detalle, {Widget? trailing}) => Container(
+        margin: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.fromLTRB(11, 9, 9, 9),
+        decoration: ShapeDecoration(
+          color: AppColors.surface,
+          shape: const CorteBorder(cut: 8, side: BorderSide(color: AppColors.border)),
+        ),
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Tx(titulo, style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
-              Tx(detalle, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+              Tx(titulo, style: AppTheme.body(size: 13.5, color: AppColors.text, weight: FontWeight.w700, height: 1.25)),
+              const SizedBox(height: 2),
+              Tx(detalle, style: AppTheme.body(size: 12.5, color: AppColors.silver, height: 1.35)),
             ]),
           ),
-          if (trailing != null) ...[const SizedBox(width: 8), trailing],
+          if (trailing != null) ...[const SizedBox(width: 10), trailing],
         ]),
       );
 
   Widget boton(String texto, VoidCallback? accion, {Key? key, Color? color, double ancho = 104}) => SizedBox(
         width: ancho,
-        child: GhostButton(key: key, label: texto, height: 32, color: color, onPressed: accion),
+        child: GhostButton(key: key, label: texto, height: 40, color: color ?? AppColors.gold, onPressed: accion),
       );
 }
 
@@ -528,19 +536,54 @@ class _AppCuentasState extends _EstadoDeApp<AppCuentas> {
       icono: icono,
       extra: fmtDinero(total),
       children: [
-        if (l.isEmpty) Tx('Sin movimientos este año.', style: AppTheme.body(size: 12, color: AppColors.muted)),
-        for (final e in l)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 2),
-            child: Row(children: [
-              Expanded(child: Tx(e.key, style: AppTheme.body(size: 12, color: AppColors.text))),
-              Tx(fmtDinero(e.value),
-                  style: AppTheme.stat(size: 13, color: e.value >= 0 ? AppColors.success : AppColors.danger)),
-            ]),
-          ),
+        if (l.isEmpty)
+          Tx('Sin movimientos este año.', style: AppTheme.body(size: 13, color: AppColors.muted))
+        else ...[
+          // Lo que entra y lo que sale, con una barra que compara cada concepto.
+          Row(children: [
+            Expanded(child: _total('Entra', cuentas.values.where((v) => v > 0), AppColors.success)),
+            const SizedBox(width: 8),
+            Expanded(child: _total('Sale', cuentas.values.where((v) => v < 0), AppColors.danger)),
+          ]),
+          const SizedBox(height: 10),
+          for (final e in l)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Row(children: [
+                  Expanded(child: Tx(e.key, style: AppTheme.body(size: 13.5, color: AppColors.text))),
+                  Tx(fmtDinero(e.value),
+                      style: AppTheme.stat(size: 16, color: e.value >= 0 ? AppColors.success : AppColors.danger)),
+                ]),
+                const SizedBox(height: 3),
+                Container(
+                  height: 5,
+                  color: AppColors.surface,
+                  alignment: Alignment.centerLeft,
+                  child: FractionallySizedBox(
+                    widthFactor: e.value.abs() / l.fold<int>(1, (a, x) => x.value.abs() > a ? x.value.abs() : a),
+                    heightFactor: 1,
+                    child: ColoredBox(color: e.value >= 0 ? AppColors.success : AppColors.danger),
+                  ),
+                ),
+              ]),
+            ),
+        ],
       ],
     );
   }
+
+  Widget _total(String rotulo, Iterable<int> cifras, Color color) => Container(
+        padding: const EdgeInsets.fromLTRB(10, 7, 10, 7),
+        decoration: ShapeDecoration(
+          color: color.withValues(alpha: 0.1),
+          shape: CorteBorder(cut: 8, side: BorderSide(color: color.withValues(alpha: 0.4))),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Tx(rotulo.toUpperCase(), style: AppTheme.label(size: 10)),
+          Tx(fmtDinero(cifras.fold(0, (a, x) => a + x)), maxLines: 1, style: AppTheme.stat(size: 17, color: color)),
+        ]),
+      );
 
   @override
   Widget build(BuildContext context) {

@@ -55,20 +55,6 @@ extension _TuGimnasio on _HomeScreenState {
                                 children: switch (p) {
                                   _PaginaTuGimnasio.gente => _paginaGente(gym),
                                   _PaginaTuGimnasio.local => [
-                                      // Lo que da subir: nueve puntos de atractivo por nivel.
-                                      if (!gym.isMaxLevel && widget.manager.entrenador == null)
-                                        Padding(
-                                          padding: const EdgeInsets.only(bottom: 10),
-                                          child: Row(children: [
-                                            const Icon(Icons.trending_up, size: 16, color: AppColors.gold),
-                                            const SizedBox(width: 8),
-                                            Expanded(
-                                              child: Tx(
-                                                  'Nivel ${gym.level + 1}: +9 de atractivo. Más gente, y mejor, querrá entrenar aquí.',
-                                                  style: AppTheme.body(size: 12, color: AppColors.gold)),
-                                            ),
-                                          ]),
-                                        ),
                                       ..._mejorarTuGimnasio(gym),
                                       ..._instalacionesDeTuGimnasio(gym),
                                     ],

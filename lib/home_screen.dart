@@ -21,6 +21,7 @@ import 'azar.dart';
 import 'consecuencias.dart';
 import 'bolsillo_screen.dart';
 import 'inversiones_screen.dart';
+import 'widgets/academia_ui.dart';
 import 'widgets/decision_ui.dart';
 import 'economia.dart';
 import 'economia_de_la_partida.dart';
@@ -3553,47 +3554,58 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
   /// Sin gimnasio: lo que cuesta y el botón de construirlo.
   Widget _construirTuGimnasio() {
     final m = widget.manager;
-    final bool llega = m.money >= Manager.playerGymBuildCost;
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: AppTheme.panel(
-        color: Color.alphaBlend(AppColors.gold.withValues(alpha: 0.06), AppColors.card),
-        border: AppColors.gold.withValues(alpha: 0.4),
+    const int cuesta = Manager.playerGymBuildCost;
+    final bool llega = m.money >= cuesta;
+    final bool entrenando = m.entrenador != null;
+    return TarjetaConPortada(
+      key: const Key('construirTuGimnasio'),
+      portada: PortadaDeTarjeta(
+        etiqueta: 'Tu próximo paso',
+        icono: Icons.home_work,
+        titulo: t('myOwnGym'),
+        foto: Escena.entreno,
+        clave: m.currentFighter.name,
+        aire: 72,
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(children: [
-          Container(
-            width: 40,
-            height: 40,
-            alignment: Alignment.center,
-            decoration: ShapeDecoration(
-              gradient: Marca.metal,
-              shape: OctagonBorder(cut: 12, side: const BorderSide(color: Marca.tinta, width: 1.5)),
-            ),
-            child: const Icon(Icons.home_work, color: Marca.tinta, size: 19),
+      children: [
+        Tx('Construye tu propio centro de entrenamiento. Contrata entrenadores, instala equipamiento de élite y crea las mejores condiciones posibles.',
+            style: AppTheme.body(size: 15, color: AppColors.text, height: 1.5)),
+        const SizedBox(height: 16),
+        const VentajaDeAcademia(
+          icono: Icons.sports_kabaddi,
+          titulo: 'Tus técnicos',
+          detalle: 'Contratas a quien quieras: cada uno mejora lo suyo.',
+        ),
+        const VentajaDeAcademia(
+          icono: Icons.fitness_center,
+          titulo: 'Tu equipamiento',
+          detalle: 'Instalas lo que te falte y subes el local de nivel.',
+        ),
+        if (entrenando)
+          const VentajaDeAcademia(
+            icono: Icons.groups,
+            titulo: 'La casa de tu establo',
+            detalle: 'Tu establo entrena aquí.',
+          )
+        else
+          const VentajaDeAcademia(
+            icono: Icons.groups,
+            titulo: 'Gente que viene a ti',
+            detalle: 'Compañeros y sparring sin pagar: cuanto mejor el local y mejor tú, más y mejores.',
           ),
-          const SizedBox(width: 11),
-          Expanded(child: Tx(t('myOwnGym'), style: AppTheme.display(size: 17, color: AppColors.gold))),
-        ]),
-        const SizedBox(height: 10),
-        const Tx('Construye tu propio centro de entrenamiento. Contrata entrenadores, instala equipamiento de élite y crea las mejores condiciones posibles.',
-            style: TextStyle(color: AppColors.silver, fontSize: 12.5, height: 1.45)),
-        const SizedBox(height: 12),
-        Row(children: [
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Tx('Inversión'.toUpperCase(), style: AppTheme.label(size: 9)),
-              Text(fmtDinero(Manager.playerGymBuildCost), style: AppTheme.stat(size: 20, color: AppColors.gold)),
-            ]),
-          ),
-          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Tx('Tienes'.toUpperCase(), style: AppTheme.label(size: 9)),
-            Text(fmtDinero(m.money), style: AppTheme.stat(size: 20, color: llega ? AppColors.success : AppColors.danger)),
-          ]),
-        ]),
-        const SizedBox(height: 12),
+        const SizedBox(height: 4),
+        BarraDeAhorro(
+          llevas: m.money,
+          cuesta: cuesta,
+          textoLlevas: fmtDinero(m.money),
+          textoCuesta: fmtDinero(cuesta),
+          pie: llega
+              ? 'Ya puedes construirlo. Mantenerlo cuesta desde ${fmtDinero(2000)} al mes.'
+              : 'Te faltan ${fmtDinero(cuesta - m.money)}. Mantenerlo cuesta desde ${fmtDinero(2000)} al mes.',
+        ),
+        const SizedBox(height: 14),
         CtaButton(label: t('buildGym'), icon: Icons.construction, onPressed: llega ? () => _showBuildGymDialog(m) : null),
-      ]),
+      ],
     );
   }
 
@@ -3675,7 +3687,30 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
         Builder(builder: (ctx) {
           final fullCost = gym.upgradeCost ?? 0;
           final discCost = (fullCost * 0.80).toInt(); // 20% descuento
-          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          final PlayerGym siguiente = PlayerGym(name: gym.name, level: gym.level + 1);
+          return TarjetaConPortada(
+            key: const Key('mejoraDeTuGimnasio'),
+            portada: PortadaDeTarjeta(
+              etiqueta: 'Siguiente nivel',
+              icono: Icons.upgrade,
+              titulo: siguiente.levelLabel,
+              foto: Escena.pabellon,
+              clave: '${gym.name} ${siguiente.level}',
+              aire: 24,
+            ),
+            children: [
+              // Lo que da subir: nueve puntos de atractivo por nivel.
+              if (m.entrenador == null)
+                VentajaDeAcademia(
+                  icono: Icons.trending_up,
+                  titulo: 'Más atractivo',
+                  detalle: 'Nivel ${siguiente.level}: +9 de atractivo. Más gente, y mejor, querrá entrenar aquí.',
+                ),
+              VentajaDeAcademia(
+                icono: Icons.receipt_long,
+                titulo: 'Más gasto fijo',
+                detalle: 'El local costará ${fmtDinero(2000 * gym.level)} más al mes.',
+              ),
             // Botón normal — precio completo
             CtaButton(label: 'MEJORAR GYM — \$$fullCost', icon: Icons.upgrade, onPressed: m.money >= fullCost ? () => setState(() {
                 final msg = m.upgradePlayerGym();
@@ -3723,42 +3758,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       if (gym.coaches.isEmpty)
         EmptyNote(icono: Icons.sports_kabaddi, texto: t('noCoaches'))
       else
-        ...gym.coaches.map((coach) => Container(
-          margin: const EdgeInsets.only(bottom: 7),
-          padding: const EdgeInsets.fromLTRB(10, 8, 4, 8),
-          decoration: AppTheme.panel(color: AppColors.card, cut: AppCut.chip),
-          child: Row(children: [
-            Container(
-              width: 32,
-              height: 32,
-              alignment: Alignment.center,
-              decoration: ShapeDecoration(
-                color: Marca.tinta,
-                shape: OctagonBorder(cut: 9.5, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.4), width: 1.2)),
-              ),
-              child: Icon(Icons.person, color: AppColors.gold.withValues(alpha: 0.85), size: 16),
-            ),
-            const SizedBox(width: 10),
-            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Tx(coach.name, maxLines: 1, overflow: TextOverflow.ellipsis,
-                  style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
-              Row(children: [
-                Flexible(
-                  child: Tx(coach.role, maxLines: 1, overflow: TextOverflow.ellipsis,
-                      style: AppTheme.body(size: 11, color: AppColors.muted)),
-                ),
-                const SizedBox(width: 6),
-                _estrellasDeCoach(coach.quality),
-              ]),
-            ])),
-            Tx(m.textoDeLaPaga(coach.name), style: AppTheme.stat(size: 12, color: AppColors.chalk)),
-            IconButton(
-              tooltip: traducir('Despedir'),
-              icon: const Icon(Icons.person_remove, color: AppColors.danger, size: 18),
+        for (final coach in gym.coaches)
+          FichaDeAcademia(
+            icono: Icons.sports_kabaddi,
+            tuyo: true,
+            titulo: coach.name,
+            junto: _puestoDeCoach(coach),
+            detalle: coach.description,
+            precio: traducir(m.textoDeLaPaga(coach.name)),
+            boton: GhostButton(
+              key: Key('despedir-${coach.name}'),
+              label: 'Despedir',
+              height: 40,
+              color: AppColors.danger,
               onPressed: () => setState(() { m.fireCoach(coach.name); }),
             ),
-          ]),
-        )),
+          ),
     ];
   }
 
@@ -3771,20 +3786,27 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       if (gym.facilities.isEmpty)
         EmptyNote(icono: Icons.fitness_center, texto: t('noGear'))
       else
-        Wrap(spacing: 6, runSpacing: 6, children: gym.facilities.map((f) => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: ShapeDecoration(
-            color: AppColors.gold.withValues(alpha: 0.08),
-            shape: CintaBorder(caida: 6, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.35))),
+        for (final f in gym.facilities)
+          FichaDeAcademia(
+            icono: facilityIconData(f.icon),
+            tuyo: true,
+            titulo: f.name,
+            detalle: f.description,
+            precio: '${fmtDinero(f.monthlyMaintenance)}/${traducir('mes')}',
+            notaDelPrecio: 'mantenimiento',
           ),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Icon(facilityIconData(f.icon), color: AppColors.gold, size: 13),
-            const SizedBox(width: 5),
-            Flexible(child: Tx(f.name, style: AppTheme.body(size: 11.5, color: AppColors.chalk, weight: FontWeight.w600))),
-          ]),
-        )).toList()),
     ];
   }
+
+  /// El puesto y las estrellas de un técnico, debajo de su nombre.
+  Widget _puestoDeCoach(Coach c) => Row(children: [
+        Flexible(
+          child: Tx(c.role, maxLines: 1, overflow: TextOverflow.ellipsis,
+              style: AppTheme.body(size: 12, color: AppColors.silver)),
+        ),
+        const SizedBox(width: 6),
+        _estrellasDeCoach(c.quality),
+      ]);
 
   /// Una fila de lo que se puede añadir a la academia: emblema, nombre,
   /// detalle, precio y su botón.
@@ -3797,80 +3819,79 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     String? notaDelPrecio,
     required String boton,
     required VoidCallback? alPulsar,
-  }) {
-    final bool puede = alPulsar != null;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
-      decoration: AppTheme.panel(color: AppColors.surface, cut: AppCut.chip),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(children: [
-          Container(
-            width: 32,
-            height: 32,
-            alignment: Alignment.center,
-            decoration: ShapeDecoration(
-              color: Marca.tinta,
-              shape: OctagonBorder(cut: 9.5, side: BorderSide(color: AppColors.gold.withValues(alpha: 0.4), width: 1.2)),
-            ),
-            child: Icon(icono, color: AppColors.gold.withValues(alpha: 0.85), size: 16),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Tx(titulo, maxLines: 2, overflow: TextOverflow.ellipsis,
-                  style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
-              if (junto != null) ...[const SizedBox(height: 2), junto],
-            ]),
-          ),
-        ]),
-        const SizedBox(height: 6),
-        Tx(detalle, style: AppTheme.body(size: 11.5, color: AppColors.muted, height: 1.35)),
-        const SizedBox(height: 8),
-        Row(children: [
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Tx(precio, style: AppTheme.stat(size: 14, color: puede ? AppColors.gold : AppColors.danger)),
-              if (notaDelPrecio != null) Tx(notaDelPrecio, style: AppTheme.body(size: 10.5, color: AppColors.muted)),
-            ]),
-          ),
-          SizedBox(
-            width: 128,
-            child: GhostButton(label: boton, height: 36, color: puede ? AppColors.gold : null, onPressed: alPulsar),
-          ),
-        ]),
-      ]),
-    );
-  }
+  }) =>
+      FichaDeAcademia(
+        icono: icono,
+        titulo: titulo,
+        junto: junto,
+        detalle: detalle,
+        precio: precio,
+        notaDelPrecio: notaDelPrecio,
+        llega: alPulsar != null,
+        boton: GhostButton(label: boton, height: 40, color: alPulsar != null ? AppColors.gold : null, onPressed: alPulsar),
+      );
 
   void _showBuildGymDialog(Manager m, {VoidCallback? onChanged}) {
-    final ctrl = TextEditingController(text: '${m.currentFighter.name} MMA Academy');
-    showDialog(context: context, builder: (ctx) => AlertDialog(
-      title: Tx(t('buildMyGym'), style: AppTheme.display(size: 20, color: AppColors.gold)),
-      content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Tx(t('gymNameAsk'), style: AppTheme.body(size: 13, color: AppColors.silver)),
-        const SizedBox(height: 12),
-        TextField(
-          controller: ctrl,
-          style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w600),
-          decoration: InputDecoration(hintText: t('gymNameLabel')),
+    final String nombre = m.currentFighter.name;
+    final String apellido = nombre.split(' ').last;
+    final ctrl = TextEditingController(text: '$nombre MMA Academy');
+    showDialog(context: context, builder: (ctx) => Dialog(
+      key: const Key('dialogoDeConstruir'),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
+      backgroundColor: Colors.transparent,
+      child: SingleChildScrollView(
+        child: TarjetaConPortada(
+          margin: EdgeInsets.zero,
+          portada: PortadaDeTarjeta(
+            etiqueta: 'Obra nueva',
+            icono: Icons.construction,
+            titulo: t('buildMyGym'),
+            foto: Escena.entreno,
+            clave: nombre,
+          ),
+          children: [
+            Tx(t('gymNameAsk'), style: AppTheme.body(size: 14.5, color: AppColors.text)),
+            const SizedBox(height: 10),
+            TextField(
+              controller: ctrl,
+              style: AppTheme.body(size: 16, color: AppColors.text, weight: FontWeight.w700),
+              decoration: InputDecoration(hintText: t('gymNameLabel')),
+            ),
+            const SizedBox(height: 10),
+            Wrap(spacing: 6, runSpacing: 6, children: [
+              for (final (int i, String idea) in [
+                '$apellido Team',
+                '$apellido Fight Club',
+                '$nombre MMA Academy',
+              ].indexed)
+                ChipCinta(idea, key: Key('nombreDeGimnasio_$i'), elegida: false, onTap: () => ctrl.text = idea),
+            ]),
+            const SizedBox(height: 14),
+            Row(children: [
+              Expanded(child: Tx('Pagas', style: AppTheme.body(size: 14, color: AppColors.silver))),
+              Tx(fmtDinero(Manager.playerGymBuildCost), style: AppTheme.stat(size: 19, color: AppColors.gold)),
+            ]),
+            Row(children: [
+              Expanded(child: Tx('Te quedan', style: AppTheme.body(size: 14, color: AppColors.silver))),
+              Tx(fmtDinero(m.money - Manager.playerGymBuildCost), style: AppTheme.stat(size: 19, color: AppColors.text)),
+            ]),
+            const SizedBox(height: 16),
+            BotonesDeDialogo(
+              no: 'CANCELAR',
+              alNo: () => Navigator.pop(ctx),
+              si: 'CONSTRUIR',
+              alSi: () {
+                Navigator.pop(ctx);
+                setState(() {
+                  final msg = m.buildPlayerGym(ctrl.text.trim().isEmpty ? '$nombre Academy' : ctrl.text.trim());
+                  avisar(context, msg, color: AppColors.gold);
+                });
+                onChanged?.call();
+              },
+            ),
+          ],
         ),
-      ]),
-      actions: [
-        BotonesDeDialogo(
-          no: 'CANCELAR',
-          alNo: () => Navigator.pop(ctx),
-          si: 'CONSTRUIR',
-          alSi: () {
-            Navigator.pop(ctx);
-            setState(() {
-              final msg = m.buildPlayerGym(ctrl.text.trim().isEmpty ? '${m.currentFighter.name} Academy' : ctrl.text.trim());
-              avisar(context, msg, color: AppColors.gold);
-            });
-            onChanged?.call();
-          },
-        ),
-      ],
+      ),
     ));
   }
 
@@ -3879,6 +3900,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     final eligible = availableCoaches.where((c) =>
         rep >= c.minReputation && !m.noVolveria(c.name) && (m.playerGym?.coaches.every((e) => e.name != c.name) ?? true)).toList();
     showDialog(context: context, builder: (ctx) => AlertDialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      contentPadding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
       title: Tx(t('hireCoach'), style: AppTheme.display(size: 20, color: AppColors.gold)),
       content: SizedBox(width: double.maxFinite,
         child: eligible.isEmpty
@@ -3927,6 +3950,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     showDialog(context: context, builder: (ctx) => StatefulBuilder(builder: (ctx2, setSt) {
       final filtered = available.where((f) => f.category == cats[catIdx]).toList();
       return AlertDialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+        contentPadding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
         title: Tx(t('installGear'), style: AppTheme.display(size: 20, color: AppColors.gold)),
         content: SizedBox(width: double.maxFinite, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           SingleChildScrollView(
@@ -3945,7 +3970,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
             ]),
           ),
           const SizedBox(height: 12),
-          ConstrainedBox(constraints: const BoxConstraints(maxHeight: 320), child: filtered.isEmpty
+          ConstrainedBox(constraints: const BoxConstraints(maxHeight: 420), child: filtered.isEmpty
               ? EmptyNote(icono: Icons.check_circle_outline, texto: t('allInstalled'))
               : ListView.builder(shrinkWrap: true, itemCount: filtered.length, itemBuilder: (_, i) {
                   final f = filtered[i];

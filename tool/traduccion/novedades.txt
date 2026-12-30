@@ -2555,3 +2555,83 @@ PT: Vale {0}% a mais desde que você entrou
 ES: Desde que entraste vale un {0}% menos
 EN: Down {0}% since you bought in
 PT: Vale {0}% a menos desde que você entrou
+
+ES: Tu próximo paso
+EN: Your next step
+PT: Seu próximo passo
+
+ES: Tus técnicos
+EN: Your coaches
+PT: Seus técnicos
+
+ES: Contratas a quien quieras: cada uno mejora lo suyo.
+EN: You hire whoever you want: each one improves their own area.
+PT: Você contrata quem quiser: cada um melhora a sua área.
+
+ES: Tu equipamiento
+EN: Your equipment
+PT: Seu equipamento
+
+ES: Instalas lo que te falte y subes el local de nivel.
+EN: You install what you are missing and level up the facility.
+PT: Você instala o que faltar e sobe o nível do local.
+
+ES: La casa de tu establo
+EN: Home for your stable
+PT: A casa da sua equipe
+
+ES: Tu establo entrena aquí.
+EN: Your stable trains here.
+PT: Sua equipe treina aqui.
+
+ES: Gente que viene a ti
+EN: People come to you
+PT: Gente que vem até você
+
+ES: Compañeros y sparring sin pagar: cuanto mejor el local y mejor tú, más y mejores.
+EN: Teammates and sparring at no cost: the better the gym and the better you are, the more and better they come.
+PT: Parceiros e sparring sem pagar: quanto melhor o local e melhor você, mais e melhores.
+
+ES: Ya puedes construirlo. Mantenerlo cuesta desde {0} al mes.
+EN: You can build it now. Upkeep starts at {0} a month.
+PT: Você já pode construir. Manter custa a partir de {0} por mês.
+
+ES: Te faltan {0}. Mantenerlo cuesta desde {1} al mes.
+EN: You are {0} short. Upkeep starts at {1} a month.
+PT: Faltam {0}. Manter custa a partir de {1} por mês.
+
+ES: Siguiente nivel
+EN: Next level
+PT: Próximo nível
+
+ES: Más atractivo
+EN: More appeal
+PT: Mais atrativo
+
+ES: Nivel {0}: +9 de atractivo. Más gente, y mejor, querrá entrenar aquí.
+EN: Level {0}: +9 appeal. More people, and better ones, will want to train here.
+PT: Nível {0}: +9 de atrativo. Mais gente, e melhor, vai querer treinar aqui.
+
+ES: Más gasto fijo
+EN: Higher running costs
+PT: Mais despesa fixa
+
+ES: El local costará {0} más al mes.
+EN: The facility will cost {0} more a month.
+PT: O local vai custar {0} a mais por mês.
+
+ES: Obra nueva
+EN: New build
+PT: Obra nova
+
+ES: Pagas
+EN: You pay
+PT: Você paga
+
+ES: {0} Team
+EN: {0} Team
+PT: {0} Team
+
+ES: {0} Fight Club
+EN: {0} Fight Club
+PT: {0} Fight Club
