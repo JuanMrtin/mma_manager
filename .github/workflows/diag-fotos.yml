@@ -1,0 +1,34 @@
+# Fotos de todas las pantallas, para revisar el diseño. Solo en la rama diag-fotos.
+name: Diag fotos
+
+on:
+  push:
+    branches: [diag-fotos]
+
+permissions:
+  contents: write
+
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: timeout 1500 flutter test --reporter compact test/capturas_test.dart test/apps_de_oficio_test.dart test/pantallas_realismo_test.dart test/movil_apps_test.dart test/noche_test.dart test/compras_test.dart test/salon_de_la_fama_test.dart test/oficios_pantalla_test.dart test/universo_pantalla_test.dart test/bolsillo_pantalla_test.dart test/gimnasios_pantalla_test.dart test/historia_pantalla_test.dart test/promotoras_pantalla_test.dart test/representantes_pantalla_test.dart test/tecnicos_pantallas_test.dart test/realismo_pantalla_test.dart test/aficion_pantalla_test.dart test/casas_pantalla_test.dart test/chat_y_prensa_test.dart
+        env:
+          CAPTURAS: '1'
+        continue-on-error: true
+      - name: Guardar las capturas
+        if: always()
+        run: |
+          mkdir /tmp/c
+          cd build/capturas
+          find . -name '*.png' | while read f; do n=$(echo "${f#./}" | tr / _); cp "$f" "/tmp/c/$n"; done
+          cd /tmp/c && git init -q && git add .
+          git -c user.name=CI -c user.email=ci@users.noreply.github.com commit -qm capturas
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:diag-capturas
