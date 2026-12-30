@@ -356,7 +356,11 @@ const Map<String, List<String>> kBancoMensajes = {
     'Hola, {0}. ¿Tendrías un hueco esta semana para una entrevista larga?',
     'Estoy preparando un reportaje sobre tu peso. ¿Te puedo hacer unas preguntas?',
     'Me han dicho que hay movimiento con tu próxima pelea. ¿Algo que contar?',
+  ],
+  'periodista.podcast': [
     'El pódcast quiere tenerte de invitado. Una hora, charla tranquila.',
+    '{0}, grabamos pódcast esta semana y me falta un invitado con cosas que contar. ¿Te apuntas?',
+    'Tengo un hueco en el pódcast. Sin guion y sin prisas. ¿Quieres venir?',
   ],
   'periodista.resp': [
     'Perfecto, sale mañana a primera hora.',
@@ -545,14 +549,25 @@ const Map<String, List<String>> kBancoMensajes = {
     'Retírate ya, que da pena verte.',
     'Cuánto postureo y qué poco competir.',
   ],
+  'fan.colegio': [
+    'Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo.',
+    'Organizamos una charla en el instituto sobre deporte y disciplina. ¿Te animas a venir?',
+  ],
+  'fan.colegio.resp': [
+    '¡Qué alegría! Te paso la hora.',
+    'Los chavales no se lo van a creer.',
+  ],
   'pareja.plan': [
     '¿Cenamos fuera esta noche? Te echo de menos.',
     'Hace semanas que no hacemos nada juntos. ¿Este finde?',
     'Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías.',
-    'He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea?',
     'Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto?',
     '¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí.',
     'Estoy viendo la serie sin ti. Lo siento, no he podido aguantar.',
+  ],
+  'pareja.escapada': [
+    'He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea?',
+    'Cuando pelees, nos vamos tres días donde no haya cobertura. ¿Trato?',
   ],
   'pareja.resp.si': [
     'Te quiero. Reserva tú, que eliges mejor.',
@@ -623,6 +638,19 @@ const Map<String, List<String>> kBancoMensajes = {
   'sparring.resp.no': [
     'Lo entiendo. Suerte en lo tuyo.',
     'Nada, otra vez será.',
+  ],
+  'viaje.pide': [
+    'Peleo fuera la semana que viene y me falta alguien de confianza en la esquina. ¿Te vienes?',
+    'Oye, ¿me acompañas a la pelea? El viaje lo pago yo. Me vendría muy bien tenerte allí.',
+    'Es la pelea más importante de mi vida y quiero a alguien que me conozca. ¿Puedes viajar conmigo?',
+  ],
+  'viaje.resp.si': [
+    'Sabía que podía contar contigo. Gracias.',
+    'Te debo una muy grande. Salimos el jueves.',
+  ],
+  'viaje.resp.no': [
+    'Lo entiendo. Cada uno tiene lo suyo.',
+    'Vale. Mira la pelea si puedes.',
   ],
   'pupilo.gana': [
     '¡Coach! Lo que trabajamos salió tal cual. Gracias por todo.',
@@ -739,8 +767,12 @@ const Map<String, List<OpcionDeBanco>> kOpcionesMensajes = {
     OpcionDeBanco('prensa:-1', 'periodista.resp.nada', ['Sin comentarios por ahora.', 'Hoy no, Gonzalo.']),
   ],
   'periodista.random': [
-    OpcionDeBanco('prensa:2,fatiga:2', 'periodista.resp', ['Sí, el jueves me viene bien.', 'Vale. Llámame mañana y lo cerramos.']),
+    OpcionDeBanco('!cita:entrevista', 'periodista.resp', ['Sí, el jueves me viene bien.', 'Vale. Llámame mañana y lo cerramos.']),
     OpcionDeBanco('prensa:-1', 'periodista.resp.nada', ['Ahora mismo, solo entrenar.', 'Este mes no puedo, lo siento.']),
+  ],
+  'periodista.podcast': [
+    OpcionDeBanco('!cita:podcast', 'periodista.resp', ['Me apunto. Dime día y hora.', 'Venga, allí estaré.']),
+    OpcionDeBanco('prensa:-1', 'periodista.resp.nada', ['Ahora mismo, solo entrenar.', 'Otro mes, con más calma.']),
   ],
   'agente': [
     OpcionDeBanco('', 'agente.resp.numeros', ['Pásame los números.', '¿Cuánto pagan?']),
@@ -763,7 +795,7 @@ const Map<String, List<OpcionDeBanco>> kOpcionesMensajes = {
   ],
   'hater': [
     OpcionDeBanco('!bloquear', '', ['Bloquear']),
-    OpcionDeBanco('tiron:1,rep:-1', 'hater.resp', ['Ya nos veremos, valiente.', 'Ven al gimnasio y me lo dices a la cara.']),
+    OpcionDeBanco('tiron:1,rep:-1,!cita:hater', 'hater.resp', ['Ya nos veremos, valiente.', 'Ven al gimnasio y me lo dices a la cara.']),
     OpcionDeBanco('!visto', '', ['Ignorarlo']),
   ],
   'primo.entradas@torneo': [
@@ -773,8 +805,16 @@ const Map<String, List<OpcionDeBanco>> kOpcionesMensajes = {
   ],
   'hater@otro': [
     OpcionDeBanco('!bloquear', '', ['Bloquear']),
-    OpcionDeBanco('tiron:1,rep:-1', 'hater.resp', ['Cuando quieras, valiente.', 'Ven al gimnasio y me lo dices a la cara.']),
+    OpcionDeBanco('tiron:1,rep:-1,!cita:hater', 'hater.resp', ['Cuando quieras, valiente.', 'Ven al gimnasio y me lo dices a la cara.']),
     OpcionDeBanco('!visto', '', ['Ignorarlo']),
+  ],
+  'fan.colegio': [
+    OpcionDeBanco('!cita:colegio', 'fan.colegio.resp', ['Allí estaré.', 'Claro, cuenta conmigo.']),
+    OpcionDeBanco('', 'periodista.resp.nada', ['Ahora no puedo, lo siento.']),
+  ],
+  'pareja.escapada': [
+    OpcionDeBanco('!cita:escapada', 'pareja.resp.si', ['Trato hecho.', 'Reserva. Me lo merezco.']),
+    OpcionDeBanco('tension:3', 'pareja.resp.no', ['No prometo nada, ya veremos.']),
   ],
   'pareja.plan': [
     OpcionDeBanco('tension:-6,dinero:-80,fatiga:2', 'pareja.resp.si', ['Claro. Reservo yo.', 'Me encanta la idea.']),
@@ -793,8 +833,12 @@ const Map<String, List<OpcionDeBanco>> kOpcionesMensajes = {
     OpcionDeBanco('dudas:-1', 'cumple.resp', ['¡Gracias a todos!', 'Gracias, de verdad. Sois lo mejor.']),
   ],
   'sparring': [
-    OpcionDeBanco('fatiga:5,rep:1', 'sparring.resp.si', ['Claro. El jueves a las seis.', 'Cuenta conmigo.']),
+    OpcionDeBanco('!cita:sparring,rep:1', 'sparring.resp.si', ['Claro. El jueves a las seis.', 'Cuenta conmigo.']),
     OpcionDeBanco('', 'sparring.resp.no', ['Esta vez no puedo, estoy hasta arriba.', 'Ahora no, lo siento.']),
+  ],
+  'viaje': [
+    OpcionDeBanco('!cita:viaje', 'viaje.resp.si', ['Cuenta conmigo. Hacemos la maleta.', 'Voy. No te dejo solo.']),
+    OpcionDeBanco('', 'viaje.resp.no', ['No puedo parar de entrenar ahora.', 'Esta vez no llego, lo siento.']),
   ],
   'pupilo.tras': [
     OpcionDeBanco('animo:8', 'pupilo.resp.bien', ['Orgulloso de ti.', 'Lo has hecho genial. Disfrútalo.']),

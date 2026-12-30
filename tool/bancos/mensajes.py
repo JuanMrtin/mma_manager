@@ -365,8 +365,11 @@ b('periodista.tras',
 b('periodista.random',
   ('Hola, {0}. ¿Tendrías un hueco esta semana para una entrevista larga?', 'Hi, {0}. Got a slot this week for a long interview?', 'Oi, {0}. Teria um horário esta semana para uma entrevista longa?'),
   ('Estoy preparando un reportaje sobre tu peso. ¿Te puedo hacer unas preguntas?', 'I\'m preparing a feature on your division. Can I ask you a few questions?', 'Estou preparando uma reportagem sobre sua categoria. Posso fazer umas perguntas?'),
-  ('Me han dicho que hay movimiento con tu próxima pelea. ¿Algo que contar?', 'I hear there\'s movement on your next fight. Anything to share?', 'Me disseram que há movimento na sua próxima luta. Algo para contar?'),
-  ('El pódcast quiere tenerte de invitado. Una hora, charla tranquila.', 'The podcast wants you as a guest. One hour, relaxed chat.', 'O podcast quer você como convidado. Uma hora, conversa tranquila.'))
+  ('Me han dicho que hay movimiento con tu próxima pelea. ¿Algo que contar?', 'I hear there\'s movement on your next fight. Anything to share?', 'Me disseram que há movimento na sua próxima luta. Algo para contar?'))
+b('periodista.podcast',
+  ('El pódcast quiere tenerte de invitado. Una hora, charla tranquila.', 'The podcast wants you as a guest. One hour, relaxed chat.', 'O podcast quer você como convidado. Uma hora, conversa tranquila.'),
+  ('{0}, grabamos pódcast esta semana y me falta un invitado con cosas que contar. ¿Te apuntas?', '{0}, we record the podcast this week and I need a guest with something to say. Are you in?', '{0}, gravamos o podcast esta semana e falta um convidado com o que contar. Topa?'),
+  ('Tengo un hueco en el pódcast. Sin guion y sin prisas. ¿Quieres venir?', 'I have a slot on the podcast. No script, no rush. Want to come?', 'Tenho uma vaga no podcast. Sem roteiro e sem pressa. Quer vir?'))
 b('periodista.resp',
   ('Perfecto, sale mañana a primera hora.', 'Perfect, it goes out first thing tomorrow.', 'Perfeito, sai amanhã cedo.'),
   ('Eso vende. Gracias, {0}.', 'That sells. Thanks, {0}.', 'Isso vende. Obrigado, {0}.'),
@@ -379,8 +382,12 @@ o('periodista.tras',
   ('prensa:1,!exclusiva:calma', 'periodista.resp', [('Primero, descansar. Luego hablamos de futuro.', 'First, rest. Then we talk about the future.', 'Primeiro, descansar. Depois falamos de futuro.'), ('Gracias a mi equipo. Lo demás, ya se verá.', 'Thanks to my team. The rest, we\'ll see.', 'Obrigado à minha equipe. O resto, vamos ver.')]),
   ('prensa:-1', 'periodista.resp.nada', [('Sin comentarios por ahora.', 'No comment for now.', 'Sem comentários por enquanto.'), ('Hoy no, Gonzalo.', 'Not today, Gonzalo.', 'Hoje não, Gonzalo.')]))
 o('periodista.random',
-  ('prensa:2,fatiga:2', 'periodista.resp', [('Sí, el jueves me viene bien.', 'Yes, Thursday works.', 'Sim, quinta está bom.'), ('Vale. Llámame mañana y lo cerramos.', 'Okay. Call me tomorrow and we\'ll set it up.', 'Tá. Me liga amanhã e fechamos.')]),
+  ('!cita:entrevista', 'periodista.resp', [('Sí, el jueves me viene bien.', 'Yes, Thursday works.', 'Sim, quinta está bom.'), ('Vale. Llámame mañana y lo cerramos.', 'Okay. Call me tomorrow and we\'ll set it up.', 'Tá. Me liga amanhã e fechamos.')]),
   ('prensa:-1', 'periodista.resp.nada', [('Ahora mismo, solo entrenar.', 'Right now, just training.', 'Agora, só treinar.'), ('Este mes no puedo, lo siento.', 'Can\'t this month, sorry.', 'Este mês não posso, desculpa.')]))
+
+o('periodista.podcast',
+  ('!cita:podcast', 'periodista.resp', [('Me apunto. Dime día y hora.', 'I\'m in. Give me day and time.', 'Topo. Me diz dia e hora.'), ('Venga, allí estaré.', 'Go on, I\'ll be there.', 'Bora, estarei lá.')]),
+  ('prensa:-1', 'periodista.resp.nada', [('Ahora mismo, solo entrenar.', 'Right now, just training.', 'Agora, só treinar.'), ('Otro mes, con más calma.', 'Another month, when things are calmer.', 'Outro mês, com mais calma.')]))
 
 # ── TU AGENTE ──────────────────────────────────────────────────────────────
 # {0}: el rival; {1}: la promotora.
@@ -488,7 +495,7 @@ b('hater.resp',
   ('Ya veremos.', 'We\'ll see.', 'Veremos.'))
 o('hater',
   ('!bloquear', '', [('Bloquear', 'Block', 'Bloquear')]),
-  ('tiron:1,rep:-1', 'hater.resp', [('Ya nos veremos, valiente.', 'We will see each other, tough guy.', 'A gente se vê, valentão.'), ('Ven al gimnasio y me lo dices a la cara.', 'Come to the gym and say it to my face.', 'Vem na academia e fala na minha cara.')]),
+  ('tiron:1,rep:-1,!cita:hater', 'hater.resp', [('Ya nos veremos, valiente.', 'We will see each other, tough guy.', 'A gente se vê, valentão.'), ('Ven al gimnasio y me lo dices a la cara.', 'Come to the gym and say it to my face.', 'Vem na academia e fala na minha cara.')]),
   ('!visto', '', [('Ignorarlo', 'Ignore it', 'Ignorar')]))
 
 # ── QUIEN VIVE DE OTRO DEPORTE ─────────────────────────────────────────────
@@ -568,18 +575,33 @@ b('hater@tapiz',
   ('Cuánto postureo y qué poco competir.', 'So much posing and so little competing.', 'Quanta pose e quão pouco competir.'))
 o('hater@otro',
   ('!bloquear', '', [('Bloquear', 'Block', 'Bloquear')]),
-  ('tiron:1,rep:-1', 'hater.resp', [('Cuando quieras, valiente.', 'Whenever you like, tough guy.', 'Quando quiser, valentão.'), ('Ven al gimnasio y me lo dices a la cara.', 'Come to the gym and say it to my face.', 'Vem na academia e fala na minha cara.')]),
+  ('tiron:1,rep:-1,!cita:hater', 'hater.resp', [('Cuando quieras, valiente.', 'Whenever you like, tough guy.', 'Quando quiser, valentão.'), ('Ven al gimnasio y me lo dices a la cara.', 'Come to the gym and say it to my face.', 'Vem na academia e fala na minha cara.')]),
   ('!visto', '', [('Ignorarlo', 'Ignore it', 'Ignorar')]))
+
+b('fan.colegio',
+  ('Soy profe de educación física. ¿Vendrías a dar una charla al colegio? Los chavales flipan contigo.', 'I\'m a PE teacher. Would you come give a talk at the school? The kids are crazy about you.', 'Sou professor de educação física. Você viria dar uma palestra na escola? A garotada te adora.'),
+  ('Organizamos una charla en el instituto sobre deporte y disciplina. ¿Te animas a venir?', 'We\'re running a talk at the high school about sport and discipline. Would you like to come?', 'Vamos fazer uma conversa no colégio sobre esporte e disciplina. Anima vir?'))
+b('fan.colegio.resp',
+  ('¡Qué alegría! Te paso la hora.', 'That\'s wonderful! I\'ll send you the time.', 'Que alegria! Te mando o horário.'),
+  ('Los chavales no se lo van a creer.', 'The kids won\'t believe it.', 'A garotada não vai acreditar.'))
+o('fan.colegio',
+  ('!cita:colegio', 'fan.colegio.resp', [('Allí estaré.', 'I\'ll be there.', 'Estarei lá.'), ('Claro, cuenta conmigo.', 'Sure, count me in.', 'Claro, conta comigo.')]),
+  ('', 'periodista.resp.nada', [('Ahora no puedo, lo siento.', 'I can\'t right now, sorry.', 'Agora não posso, desculpa.')]))
 
 # ── LA PAREJA ──────────────────────────────────────────────────────────────
 b('pareja.plan',
   ('¿Cenamos fuera esta noche? Te echo de menos.', 'Dinner out tonight? I miss you.', 'Jantamos fora hoje? Estou com saudade.'),
   ('Hace semanas que no hacemos nada juntos. ¿Este finde?', 'We haven\'t done anything together in weeks. This weekend?', 'Faz semanas que não fazemos nada juntos. Este fim de semana?'),
   ('Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías.', 'My parents are asking when you\'re coming for lunch. I said you\'d tell me.', 'Meus pais perguntam quando você vem almoçar. Disse que você me falaria.'),
-  ('He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea?', 'I found a little cabin in the mountains for two nights. Shall we escape after the fight?', 'Vi uma casinha na serra por duas noites. Fugimos depois da luta?'),
   ('Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto?', 'Today was a horrible day at work. Coming home early?', 'Hoje foi um dia horrível no trabalho. Vem cedo?'),
   ('¿Te acuerdas de que mañana es la cena con mis amigas? Dime que sí.', 'Remember tomorrow\'s dinner with my friends? Tell me you do.', 'Lembra que amanhã é o jantar com minhas amigas? Diz que sim.'),
   ('Estoy viendo la serie sin ti. Lo siento, no he podido aguantar.', 'I\'m watching the show without you. Sorry, couldn\'t wait.', 'Estou vendo a série sem você. Desculpa, não aguentei.'))
+b('pareja.escapada',
+  ('He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea?', 'I found a little cabin in the mountains for two nights. Shall we escape after the fight?', 'Vi uma casinha na serra por duas noites. Fugimos depois da luta?'),
+  ('Cuando pelees, nos vamos tres días donde no haya cobertura. ¿Trato?', 'After your fight, we go three days somewhere with no signal. Deal?', 'Depois da luta, vamos três dias para um lugar sem sinal. Fechado?'))
+o('pareja.escapada',
+  ('!cita:escapada', 'pareja.resp.si', [('Trato hecho.', 'Deal.', 'Fechado.'), ('Reserva. Me lo merezco.', 'Book it. I\'ve earned it.', 'Reserva. Eu mereço.')]),
+  ('tension:3', 'pareja.resp.no', [('No prometo nada, ya veremos.', 'No promises, we\'ll see.', 'Não prometo nada, vamos ver.')]))
 b('pareja.resp.si',
   ('Te quiero. Reserva tú, que eliges mejor.', 'Love you. You book, you choose better.', 'Te amo. Você reserva, que escolhe melhor.'),
   ('Así me gusta. Me pongo guapa.', 'That\'s what I like. I\'ll get dressed up.', 'Assim que eu gosto. Vou me arrumar.'),
@@ -659,8 +681,23 @@ b('sparring.resp.no',
   ('Lo entiendo. Suerte en lo tuyo.', 'I understand. Good luck with yours.', 'Entendo. Boa sorte no seu.'),
   ('Nada, otra vez será.', 'No worries, another time.', 'Tranquilo, fica para a próxima.'))
 o('sparring',
-  ('fatiga:5,rep:1', 'sparring.resp.si', [('Claro. El jueves a las seis.', 'Sure. Thursday at six.', 'Claro. Quinta às seis.'), ('Cuenta conmigo.', 'Count on me.', 'Conta comigo.')]),
+  ('!cita:sparring,rep:1', 'sparring.resp.si', [('Claro. El jueves a las seis.', 'Sure. Thursday at six.', 'Claro. Quinta às seis.'), ('Cuenta conmigo.', 'Count on me.', 'Conta comigo.')]),
   ('', 'sparring.resp.no', [('Esta vez no puedo, estoy hasta arriba.', 'Can\'t this time, I\'m swamped.', 'Desta vez não posso, estou atolado.'), ('Ahora no, lo siento.', 'Not now, sorry.', 'Agora não, desculpa.')]))
+
+# ── EL COMPAÑERO QUE TE PIDE QUE VAYAS CON ÉL ─────────────────────────────
+b('viaje.pide',
+  ('Peleo fuera la semana que viene y me falta alguien de confianza en la esquina. ¿Te vienes?', 'I fight away next week and I need someone I trust in my corner. Will you come?', 'Luto fora semana que vem e preciso de alguém de confiança no córner. Vem comigo?'),
+  ('Oye, ¿me acompañas a la pelea? El viaje lo pago yo. Me vendría muy bien tenerte allí.', 'Hey, will you come to my fight? I\'ll pay the trip. It would really help to have you there.', 'Ei, vem comigo na luta? Eu pago a viagem. Ia me ajudar muito ter você lá.'),
+  ('Es la pelea más importante de mi vida y quiero a alguien que me conozca. ¿Puedes viajar conmigo?', 'It\'s the biggest fight of my life and I want someone who knows me. Can you travel with me?', 'É a luta mais importante da minha vida e quero alguém que me conheça. Pode viajar comigo?'))
+b('viaje.resp.si',
+  ('Sabía que podía contar contigo. Gracias.', 'I knew I could count on you. Thank you.', 'Sabia que podia contar com você. Obrigado.'),
+  ('Te debo una muy grande. Salimos el jueves.', 'I owe you a big one. We leave on Thursday.', 'Te devo uma muito grande. Saímos quinta.'))
+b('viaje.resp.no',
+  ('Lo entiendo. Cada uno tiene lo suyo.', 'I get it. Everyone has their own thing.', 'Entendo. Cada um tem suas coisas.'),
+  ('Vale. Mira la pelea si puedes.', 'Okay. Watch the fight if you can.', 'Tá. Vê a luta se puder.'))
+o('viaje',
+  ('!cita:viaje', 'viaje.resp.si', [('Cuenta conmigo. Hacemos la maleta.', 'Count on me. Let\'s pack.', 'Conta comigo. Vamos fazer as malas.'), ('Voy. No te dejo solo.', 'I\'m coming. I won\'t leave you alone.', 'Vou. Não vou te deixar sozinho.')]),
+  ('', 'viaje.resp.no', [('No puedo parar de entrenar ahora.', 'I can\'t stop training now.', 'Não posso parar de treinar agora.'), ('Esta vez no llego, lo siento.', 'Can\'t make it this time, sorry.', 'Desta vez não dá, desculpa.')]))
 
 # ── TU PUPILO Y EL ESTABLO (modo entrenador) ───────────────────────────────
 b('pupilo.gana',

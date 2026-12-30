@@ -23,7 +23,8 @@ extension TechoVivo on Manager {
     for (final d in (losDeportes.fichas[idDe(f)] ?? const {}).values) {
       deOtros += d.combates.length;
     }
-    return amateurHistory.length + max(f.history.length, f.wins + f.losses + f.draws) + deOtros;
+    final int deLaJaula = max(f.history.length, f.wins + f.losses + f.draws);
+    return amateurHistory.length + deLaJaula + deOtros;
   }
 
   bool get techoConocido => consecuencias.formacion != null;

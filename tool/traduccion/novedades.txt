@@ -2987,3 +2987,131 @@ PT: No começo ninguém sabe: ele se forma nas suas oito primeiras lutas, amador
 ES: Después, una noche grande (un cinturón, ganar a alguien mejor, una actuación de época) puede subirlo. Un año serio de trabajo también. Un año sin entrenar o entrenando reventado, lo baja.
 EN: Later, a big night (a belt, beating someone better, a performance for the ages) can raise it. So can a serious year of work. A year without training, or training exhausted, lowers it.
 PT: Depois, uma grande noite (um cinturão, vencer alguém melhor, uma atuação histórica) pode subi-lo. Um ano sério de trabalho também. Um ano sem treinar ou treinando esgotado o diminui.
+
+ES: La entrevista
+EN: The interview
+PT: A entrevista
+
+ES: El pódcast
+EN: The podcast
+PT: O podcast
+
+ES: Una hora con {0}, sin prisas. Al final pregunta lo que pregunta siempre. ¿Qué quieres que se lleve la gente?
+EN: An hour with {0}, no rush. At the end comes the question that always comes. What do you want people to take away?
+PT: Uma hora com {0}, sem pressa. No fim vem a pergunta de sempre. O que você quer que as pessoas levem?
+
+ES: {0} enciende la grabadora. ¿Qué quieres que se lleve la gente?
+EN: {0} switches on the recorder. What do you want people to take away?
+PT: {0} liga o gravador. O que você quer que as pessoas levem?
+
+ES: Hablar con calma
+EN: Speak calmly
+PT: Falar com calma
+
+ES: Soltarlo sin filtro
+EN: Say it unfiltered
+PT: Falar sem filtro
+
+ES: Contar algo tuyo
+EN: Share something personal
+PT: Contar algo seu
+
+ES: Al final no puedes ir a hacer de sparring. Otra vez será.
+EN: In the end you can't go and spar. Another time.
+PT: No fim você não pode ir fazer sparring. Fica para a próxima.
+
+ES: Hoy toca el sparring que quedasteis: en Inicio decides cómo te lo tomas. No es un día de entrenar lo tuyo.
+EN: Today is the sparring you agreed: on Home you decide how to take it. It is not a day for your own training.
+PT: Hoje é o sparring combinado: no Início você decide como encarar. Não é um dia do seu treino.
+
+ES: Al final no puedes viajar. Se lo dices y lo entiende.
+EN: In the end you can't travel. You tell him and he understands.
+PT: No fim você não pode viajar. Você avisa e ele entende.
+
+ES: De viaje con {0} para su pelea
+EN: Away with {0} for his fight
+PT: Viajando com {0} para a luta dele
+
+ES: Os vais a su pelea. Seis días sin entrenar lo tuyo.
+EN: You head off to his fight. Six days without your own training.
+PT: Vocês vão para a luta dele. Seis dias sem o seu treino.
+
+ES: Ha ganado. Lo primero que hace al bajar es abrazarte.
+EN: He won. The first thing he does coming down is hug you.
+PT: Ele venceu. A primeira coisa que faz ao descer é te abraçar.
+
+ES: Ha perdido. Volvéis callados, pero no se le olvidará que estabas.
+EN: He lost. You come back quiet, but he won't forget you were there.
+PT: Ele perdeu. Vocês voltam calados, mas ele não vai esquecer que você estava lá.
+
+ES: BARRIO
+EN: NEIGHBOURHOOD
+PT: BAIRRO
+
+ES: Das la charla en el colegio. Los críos no querían que te fueras.
+EN: You give the talk at the school. The kids didn't want you to leave.
+PT: Você dá a palestra na escola. As crianças não queriam que você fosse embora.
+
+ES: El del mensaje no aparece. Mucho teclado y poco más.
+EN: The one from the message doesn't show up. All keyboard, little else.
+PT: O da mensagem não aparece. Muito teclado e pouco mais.
+
+ES: Tu gimnasio
+EN: Your gym
+PT: Sua academia
+
+ES: El del móvil, en la puerta
+EN: The phone guy, at the door
+PT: O do celular, na porta
+
+ES: El que te escribía está en la puerta del gimnasio, con el móvil grabando.
+EN: The one who was messaging you is at the gym door, filming with his phone.
+PT: Quem te escrevia está na porta da academia, gravando com o celular.
+
+ES: Invitarle a entrenar
+EN: Invite him to train
+PT: Convidá-lo para treinar
+
+ES: Pasar de largo
+EN: Walk past
+PT: Passar direto
+
+ES: Encararte
+EN: Get in his face
+PT: Encarar
+
+ES: Acaba la clase sin aliento y pidiendo una foto. El vídeo se comparte solo.
+EN: He finishes the class out of breath and asking for a photo. The video shares itself.
+PT: Ele termina a aula sem fôlego e pedindo uma foto. O vídeo se espalha sozinho.
+
+ES: Le oyes gritar hasta que cierras la puerta.
+EN: You hear him shouting until you close the door.
+PT: Você o ouve gritar até fechar a porta.
+
+ES: POLÉMICA
+EN: CONTROVERSY
+PT: POLÊMICA
+
+ES: Os separan los compañeros. Por la tarde ya está en todas partes.
+EN: Your teammates pull you apart. By the afternoon it's everywhere.
+PT: Os companheiros separam vocês. À tarde já está em todo lugar.
+
+ES: La escapada que quedasteis. Tres días sin mirar el móvil y ni una discusión.
+EN: The getaway you agreed on. Three days without looking at your phones and not one argument.
+PT: A escapada combinada. Três dias sem olhar o celular e nenhuma discussão.
+
+ES: Lo que has dicho ya circula recortado. Unos te adoran y otros te esperan.
+EN: What you said is already going around in clips. Some love you and others are waiting for you.
+PT: O que você disse já circula em cortes. Uns te adoram e outros te esperam.
+
+ES: Te escriben padres, críos y un antiguo profesor. Sale en prensa esta misma semana.
+EN: Parents, kids and an old teacher write to you. It's in the press this very week.
+PT: Pais, crianças e um antigo professor te escrevem. Sai na imprensa nesta mesma semana.
+
+ES: Queda una pieza seria, de las que la prensa recuerda cuando te toca elegir bando.
+EN: It makes a serious piece, the kind the press remembers when sides are taken.
+PT: Fica uma matéria séria, das que a imprensa lembra na hora de tomar partido.
+
+ES: Lo que quedas por Mensajes pasa de verdad: la entrevista sale en Prensa y el sparring o el viaje te quitan días de entreno.
+EN: What you agree to in Messages really happens: the interview appears in the Press, and sparring or travelling costs you training days.
+PT: O que você combina nas Mensagens acontece de verdade: a entrevista sai na Imprensa e o sparring ou a viagem tiram dias de treino.

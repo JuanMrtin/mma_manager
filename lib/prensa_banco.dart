@@ -533,6 +533,24 @@ const Map<String, List<String>> kBancoPrensa = {
     '{0}, tras la pelea: «Primero, descansar»',
     '{0} agradece el trabajo de su equipo en una exclusiva',
   ],
+  'cita.calma': [
+    '{0}, sin prisas: «Cada pelea, a su tiempo»',
+    '{0} repasa su momento con calma en una entrevista',
+  ],
+  'cita.fuerte': [
+    '{0} no se calla nada: «No hay nadie en mi peso que me asuste»',
+    'Las declaraciones de {0} que ya están dando vueltas',
+  ],
+  'cita.personal': [
+    '{0} cuenta lo que no se ve: madrugones, dudas y familia',
+    'El lado de {0} que pocos conocían',
+  ],
+  'cita.colegio': [
+    '{0} llena un salón de actos para hablar de disciplina',
+  ],
+  'cita.bronca': [
+    '{0} se encara con un aficionado a la puerta del gimnasio',
+  ],
 };
 
 /// Qué argumento va en cada hueco cuando no es el orden de aparición.

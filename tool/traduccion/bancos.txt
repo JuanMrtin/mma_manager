@@ -972,6 +972,14 @@ ES: El pódcast quiere tenerte de invitado. Una hora, charla tranquila.
 EN: The podcast wants you as a guest. One hour, relaxed chat.
 PT: O podcast quer você como convidado. Uma hora, conversa tranquila.
 
+ES: {0}, grabamos pódcast esta semana y me falta un invitado con cosas que contar. ¿Te apuntas?
+EN: {0}, we record the podcast this week and I need a guest with something to say. Are you in?
+PT: {0}, gravamos o podcast esta semana e falta um convidado com o que contar. Topa?
+
+ES: Tengo un hueco en el pódcast. Sin guion y sin prisas. ¿Quieres venir?
+EN: I have a slot on the podcast. No script, no rush. Want to come?
+PT: Tenho uma vaga no podcast. Sem roteiro e sem pressa. Quer vir?
+
 ES: Perfecto, sale mañana a primera hora.
 EN: Perfect, it goes out first thing tomorrow.
 PT: Perfeito, sai amanhã cedo.
@@ -1384,6 +1392,18 @@ ES: Cuánto postureo y qué poco competir.
 EN: So much posing and so little competing.
 PT: Quanta pose e quão pouco competir.
 
+ES: Organizamos una charla en el instituto sobre deporte y disciplina. ¿Te animas a venir?
+EN: We're running a talk at the high school about sport and discipline. Would you like to come?
+PT: Vamos fazer uma conversa no colégio sobre esporte e disciplina. Anima vir?
+
+ES: ¡Qué alegría! Te paso la hora.
+EN: That's wonderful! I'll send you the time.
+PT: Que alegria! Te mando o horário.
+
+ES: Los chavales no se lo van a creer.
+EN: The kids won't believe it.
+PT: A garotada não vai acreditar.
+
 ES: ¿Cenamos fuera esta noche? Te echo de menos.
 EN: Dinner out tonight? I miss you.
 PT: Jantamos fora hoje? Estou com saudade.
@@ -1396,10 +1416,6 @@ ES: Mis padres preguntan cuándo vienes a comer. Les he dicho que tú me dirías
 EN: My parents are asking when you're coming for lunch. I said you'd tell me.
 PT: Meus pais perguntam quando você vem almoçar. Disse que você me falaria.
 
-ES: He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea?
-EN: I found a little cabin in the mountains for two nights. Shall we escape after the fight?
-PT: Vi uma casinha na serra por duas noites. Fugimos depois da luta?
-
 ES: Hoy ha sido un día horrible en el trabajo. ¿Vienes pronto?
 EN: Today was a horrible day at work. Coming home early?
 PT: Hoje foi um dia horrível no trabalho. Vem cedo?
@@ -1411,6 +1427,14 @@ PT: Lembra que amanhã é o jantar com minhas amigas? Diz que sim.
 ES: Estoy viendo la serie sin ti. Lo siento, no he podido aguantar.
 EN: I'm watching the show without you. Sorry, couldn't wait.
 PT: Estou vendo a série sem você. Desculpa, não aguentei.
+
+ES: He visto una casita en la sierra para dos noches. ¿Nos escapamos después de la pelea?
+EN: I found a little cabin in the mountains for two nights. Shall we escape after the fight?
+PT: Vi uma casinha na serra por duas noites. Fugimos depois da luta?
+
+ES: Cuando pelees, nos vamos tres días donde no haya cobertura. ¿Trato?
+EN: After your fight, we go three days somewhere with no signal. Deal?
+PT: Depois da luta, vamos três dias para um lugar sem sinal. Fechado?
 
 ES: Te quiero. Reserva tú, que eliges mejor.
 EN: Love you. You book, you choose better.
@@ -1571,6 +1595,34 @@ PT: Entendo. Boa sorte no seu.
 ES: Nada, otra vez será.
 EN: No worries, another time.
 PT: Tranquilo, fica para a próxima.
+
+ES: Peleo fuera la semana que viene y me falta alguien de confianza en la esquina. ¿Te vienes?
+EN: I fight away next week and I need someone I trust in my corner. Will you come?
+PT: Luto fora semana que vem e preciso de alguém de confiança no córner. Vem comigo?
+
+ES: Oye, ¿me acompañas a la pelea? El viaje lo pago yo. Me vendría muy bien tenerte allí.
+EN: Hey, will you come to my fight? I'll pay the trip. It would really help to have you there.
+PT: Ei, vem comigo na luta? Eu pago a viagem. Ia me ajudar muito ter você lá.
+
+ES: Es la pelea más importante de mi vida y quiero a alguien que me conozca. ¿Puedes viajar conmigo?
+EN: It's the biggest fight of my life and I want someone who knows me. Can you travel with me?
+PT: É a luta mais importante da minha vida e quero alguém que me conheça. Pode viajar comigo?
+
+ES: Sabía que podía contar contigo. Gracias.
+EN: I knew I could count on you. Thank you.
+PT: Sabia que podia contar com você. Obrigado.
+
+ES: Te debo una muy grande. Salimos el jueves.
+EN: I owe you a big one. We leave on Thursday.
+PT: Te devo uma muito grande. Saímos quinta.
+
+ES: Lo entiendo. Cada uno tiene lo suyo.
+EN: I get it. Everyone has their own thing.
+PT: Entendo. Cada um tem suas coisas.
+
+ES: Vale. Mira la pelea si puedes.
+EN: Okay. Watch the fight if you can.
+PT: Tá. Vê a luta se puder.
 
 ES: ¡Coach! Lo que trabajamos salió tal cual. Gracias por todo.
 EN: Coach! What we worked on came out exactly. Thanks for everything.
@@ -2987,6 +3039,38 @@ PT: {0}, depois da luta: "Primeiro, descansar"
 ES: {0} agradece el trabajo de su equipo en una exclusiva
 EN: {0} thanks his team in an exclusive
 PT: {0} agradece o trabalho da equipe numa exclusiva
+
+ES: {0}, sin prisas: «Cada pelea, a su tiempo»
+EN: {0}, in no hurry: "Every fight in its own time"
+PT: {0}, sem pressa: "Cada luta no seu tempo"
+
+ES: {0} repasa su momento con calma en una entrevista
+EN: {0} calmly goes over where he stands in an interview
+PT: {0} fala com calma do seu momento numa entrevista
+
+ES: {0} no se calla nada: «No hay nadie en mi peso que me asuste»
+EN: {0} holds nothing back: "Nobody at my weight scares me"
+PT: {0} não se cala: "Ninguém no meu peso me assusta"
+
+ES: Las declaraciones de {0} que ya están dando vueltas
+EN: The {0} quotes that are already going around
+PT: As declarações de {0} que já estão rodando
+
+ES: {0} cuenta lo que no se ve: madrugones, dudas y familia
+EN: {0} shares what nobody sees: early mornings, doubts and family
+PT: {0} conta o que não se vê: madrugadas, dúvidas e família
+
+ES: El lado de {0} que pocos conocían
+EN: The side of {0} few people knew
+PT: O lado de {0} que poucos conheciam
+
+ES: {0} llena un salón de actos para hablar de disciplina
+EN: {0} packs a school hall to talk about discipline
+PT: {0} lota um auditório para falar de disciplina
+
+ES: {0} se encara con un aficionado a la puerta del gimnasio
+EN: {0} squares up to a fan outside the gym
+PT: {0} encara um torcedor na porta da academia
 
 ES: {0} DURMIÓ a {1} | Reacción
 EN: {0} PUT {1} TO SLEEP | Reaction
@@ -13956,6 +14040,18 @@ ES: Este mes no puedo, lo siento.
 EN: Can't this month, sorry.
 PT: Este mês não posso, desculpa.
 
+ES: Me apunto. Dime día y hora.
+EN: I'm in. Give me day and time.
+PT: Topo. Me diz dia e hora.
+
+ES: Venga, allí estaré.
+EN: Go on, I'll be there.
+PT: Bora, estarei lá.
+
+ES: Otro mes, con más calma.
+EN: Another month, when things are calmer.
+PT: Outro mês, com mais calma.
+
 ES: Pásame los números.
 EN: Send me the numbers.
 PT: Me passa os números.
@@ -14080,6 +14176,26 @@ ES: Cuando quieras, valiente.
 EN: Whenever you like, tough guy.
 PT: Quando quiser, valentão.
 
+ES: Allí estaré.
+EN: I'll be there.
+PT: Estarei lá.
+
+ES: Claro, cuenta conmigo.
+EN: Sure, count me in.
+PT: Claro, conta comigo.
+
+ES: Trato hecho.
+EN: Deal.
+PT: Fechado.
+
+ES: Reserva. Me lo merezco.
+EN: Book it. I've earned it.
+PT: Reserva. Eu mereço.
+
+ES: No prometo nada, ya veremos.
+EN: No promises, we'll see.
+PT: Não prometo nada, vamos ver.
+
 ES: Claro. Reservo yo.
 EN: Of course. I'll book.
 PT: Claro. Eu reservo.
@@ -14160,6 +14276,22 @@ ES: Ahora no, lo siento.
 EN: Not now, sorry.
 PT: Agora não, desculpa.
 
+ES: Cuenta conmigo. Hacemos la maleta.
+EN: Count on me. Let's pack.
+PT: Conta comigo. Vamos fazer as malas.
+
+ES: Voy. No te dejo solo.
+EN: I'm coming. I won't leave you alone.
+PT: Vou. Não vou te deixar sozinho.
+
+ES: No puedo parar de entrenar ahora.
+EN: I can't stop training now.
+PT: Não posso parar de treinar agora.
+
+ES: Esta vez no llego, lo siento.
+EN: Can't make it this time, sorry.
+PT: Desta vez não dá, desculpa.
+
 ES: Orgulloso de ti.
 EN: Proud of you.
 PT: Orgulhoso de você.
@@ -14215,10 +14347,6 @@ PT: Ainda não. Paciência.
 ES: Primero, dos peleas más.
 EN: First, two more fights.
 PT: Primeiro, mais duas lutas.
-
-ES: Allí estaré.
-EN: I'll be there.
-PT: Estarei lá.
 
 ES: Me gusta esa hambre. Vale.
 EN: I like that hunger. Okay.

@@ -23,6 +23,7 @@ import 'buzon.dart';
 import 'arbitros.dart';
 import 'cartas.dart';
 import 'ultima_pelea.dart';
+import 'citas.dart';
 import 'consecuencias.dart';
 import 'manager.dart';
 import 'titulos.dart';
@@ -1202,6 +1203,7 @@ class SaveGame {
     if (m.nocheEnCurso != null) 'nocheEnCurso': m.nocheEnCurso!.toJson(),
     if (m.ultimaNoche != null) 'ultimaNoche': m.ultimaNoche!.toJson(),
     'chatsBloqueados': [...m.chatsBloqueados],
+    'citas': [for (final c in m.citas) c.toRow()],
     'chatsSilenciados': [...m.chatsSilenciados],
     'amigoDeSiempre': m.amigoDeSiempre,
     'charlasRecientes': m.charlasRecientes,
@@ -1871,6 +1873,7 @@ class SaveGame {
     m.nocheEnCurso = NocheEnCurso.fromJson(d['nocheEnCurso']);
     m.ultimaNoche = NocheDelEvento.fromJson(d['ultimaNoche']);
     m.chatsBloqueados = {for (final x in (d['chatsBloqueados'] as List? ?? const [])) '$x'};
+    m.citas = [for (final x in (d['citas'] as List? ?? const [])) ?Cita.fromRow(x)];
     m.chatsSilenciados = {for (final x in (d['chatsSilenciados'] as List? ?? const [])) '$x'};
     m.amigoDeSiempre = d['amigoDeSiempre'] as String? ?? '';
     m.charlasRecientes = [for (final x in (d['charlasRecientes'] as List? ?? const [])) '$x'];

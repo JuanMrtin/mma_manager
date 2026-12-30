@@ -434,6 +434,22 @@ b('exclusiva.calma',
   ('{0}, tras la pelea: «Primero, descansar»', '{0} after the fight: "First, rest"', '{0}, depois da luta: "Primeiro, descansar"'),
   ('{0} agradece el trabajo de su equipo en una exclusiva', '{0} thanks his team in an exclusive', '{0} agradece o trabalho da equipe numa exclusiva'))
 
+# ── LO QUE QUEDAS POR EL MÓVIL Y SALE EN PRENSA ────────────────────────────
+# {0}: tú.
+b('cita.calma',
+  ('{0}, sin prisas: «Cada pelea, a su tiempo»', '{0}, in no hurry: "Every fight in its own time"', '{0}, sem pressa: "Cada luta no seu tempo"'),
+  ('{0} repasa su momento con calma en una entrevista', '{0} calmly goes over where he stands in an interview', '{0} fala com calma do seu momento numa entrevista'))
+b('cita.fuerte',
+  ('{0} no se calla nada: «No hay nadie en mi peso que me asuste»', '{0} holds nothing back: "Nobody at my weight scares me"', '{0} não se cala: "Ninguém no meu peso me assusta"'),
+  ('Las declaraciones de {0} que ya están dando vueltas', 'The {0} quotes that are already going around', 'As declarações de {0} que já estão rodando'))
+b('cita.personal',
+  ('{0} cuenta lo que no se ve: madrugones, dudas y familia', '{0} shares what nobody sees: early mornings, doubts and family', '{0} conta o que não se vê: madrugadas, dúvidas e família'),
+  ('El lado de {0} que pocos conocían', 'The side of {0} few people knew', 'O lado de {0} que poucos conheciam'))
+b('cita.colegio',
+  ('{0} llena un salón de actos para hablar de disciplina', '{0} packs a school hall to talk about discipline', '{0} lota um auditório para falar de disciplina'))
+b('cita.bronca',
+  ('{0} se encara con un aficionado a la puerta del gimnasio', '{0} squares up to a fan outside the gym', '{0} encara um torcedor na porta da academia'))
+
 ROTULOS = [
     ('Llegan con {0} y {1} como profesionales.', 'They arrive at {0} and {1} as professionals.', 'Chegam com {0} e {1} como profissionais.'),
     ('{0} tiene {1} años menos que su rival: juventud contra oficio.', '{0} is {1} years younger than his opponent: youth against craft.', '{0} tem {1} anos a menos que o rival: juventude contra experiência.'),

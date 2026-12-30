@@ -58,6 +58,7 @@ import 'cuerpo.dart';
 import 'campamento_de_elite.dart';
 import 'arbitros.dart';
 import 'cartas.dart';
+import 'citas.dart';
 import 'consecuencias.dart';
 import 'techo_vivo.dart';
 import 'comision.dart';
@@ -1780,7 +1781,10 @@ Manager({
     
     if (injuredWeeks > 0) injuredWeeks--;
     _tickComision();
-    if (consecuencias.fuera == null) _mensajesDeLaSemana();
+    if (consecuencias.fuera == null) {
+      _mensajesDeLaSemana();
+      citasDeHoy();
+    }
     _diaDeLaPromotora();
     final ScheduledFight? conPlan = scheduledFight;
     if (conPlan != null && conPlan.plan >= 0) conPlan.avancesConPlan++;
@@ -8403,6 +8407,7 @@ Manager({
     rivalryFights.clear();
     palmares.clear();
     amateurHistory.clear();
+    citas.clear();
     isProfessional = true;
     injuredWeeks = 0;
     weeksSinceLastFight = 15;
@@ -9721,7 +9726,7 @@ Manager({
     final int hora = min(1439, x.hora + 1 + _rng.nextInt(12));
     mensajes.insert(0, Mensaje(
         de: kYo, chat: x.chat, partes: [r.texto], ano: x.ano, mes: x.mes, dia: x.dia, hora: hora, leido: true, mio: true, tipo: x.tipo));
-    _efectoDeRespuesta(r);
+    _efectoDeRespuesta(r, x.de);
     if (r.contestacion.isEmpty) return null;
     // En un grupo contesta alguien que ya había escrito en él.
     String quien = x.de;
@@ -9745,7 +9750,7 @@ Manager({
   }
 
   /// Lo que cambia en la partida con una respuesta.
-  void _efectoDeRespuesta(Respuesta r) {
+  void _efectoDeRespuesta(Respuesta r, String de) {
     final Fighter yo = currentFighter;
     final EstadoEnElGimnasio? suyo =
         r.objetivo.isNotEmpty && r.objetivo != yo.name && esCompanero(r.objetivo) ? estadoEnElGimnasio(r.objetivo) : null;
@@ -9754,6 +9759,11 @@ Manager({
       if (kv.length != 2) continue;
       if (kv[0] == '!exclusiva') {
         _exclusiva(kv[1]);
+        continue;
+      }
+      // Lo que quedas pasa de verdad (lib/citas.dart).
+      if (kv[0] == '!cita') {
+        quedar(kv[1], de);
         continue;
       }
       final double n = double.tryParse(kv[1]) ?? 0;
@@ -9809,6 +9819,28 @@ Manager({
     ));
   }
 
+  /// Una noticia sobre ti que sale de algo que hiciste (lib/citas.dart).
+  void publicarSobreTi(String clave, {String antetitulo = 'ENTREVISTA'}) {
+    if ((kBancoPrensa[clave] ?? const []).isEmpty) return;
+    final String yo = currentFighter.name;
+    _publicar(Noticia(
+      numero: ++contadorNoticias,
+      medio: 'gonzalocampos',
+      firma: kPeriodista,
+      tipo: 'exclusiva',
+      importancia: 2,
+      antetitulo: antetitulo,
+      quien: [yo],
+      titular: fraseDeBanco(variador, kBancoPrensa, kBancoPrensaHuecos, clave, [yo]),
+      dia: _diaDelMes,
+      mes: month,
+      ano: year,
+    ));
+  }
+
+  /// Lo que tienes quedado y aún no ha pasado (lib/citas.dart).
+  List<Cita> citas = [];
+
   /// Los mensajes de cada semana: la semana de pelea y la vida, que sigue.
   void _mensajesDeLaSemana() {
     if (isRetired && !entrenando) return;
@@ -9848,7 +9880,8 @@ Manager({
       Charla.vestuario,
       Charla.mama,
       Charla.papa,
-      Charla.sparring,
+      if (companeros.isNotEmpty) Charla.sparring,
+      if (companeros.isNotEmpty && s == null) Charla.viaje,
       if (s != null) Charla.primo,
       if (currentFighter.socialMediaFollowers > 20000) Charla.hater,
       if (pressRating >= 35) Charla.periodista,
@@ -16130,7 +16163,12 @@ Manager({
   }
 
   /// Un gimnasio pasa a llamarse [nombre], en todas partes.
-  void renombrarGimnasio(String clave, String nombre) => nombresCambiados[clave] = nombre;
+  void renombrarGimnasio(String clave, String nombre) {
+    // La gente del gimnasio es la misma: no se forma un equipo nuevo.
+    final bool suyos = currentGym?.clave == clave && gimnasioDeLosCompaneros == currentGym?.name;
+    nombresCambiados[clave] = nombre;
+    if (suyos) gimnasioDeLosCompaneros = nombre;
+  }
 
   // ── Se vive donde se entrena ─────────────────────────────────────────────
 

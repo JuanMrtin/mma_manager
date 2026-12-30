@@ -302,7 +302,7 @@ Envio agenteConOferta(Variador v, {required String agente, required String rival
 // ── LA VIDA, ENTRE SEMANA ──────────────────────────────────────────────────
 
 /// Lo que puede pasar una semana cualquiera.
-enum Charla { amigo, primo, fan, hater, periodista, pareja, papa, mama, vestuario, sparring }
+enum Charla { amigo, primo, fan, hater, periodista, pareja, papa, mama, vestuario, sparring, viaje }
 
 /// Un número de móvil inventado (español) para quien no está en tus contactos.
 String numeroDesconocido(Random r) {
@@ -320,17 +320,22 @@ List<Envio> charla(Variador v, Charla c,
       return [Envio('Primo Luis', 'Primo Luis', TipoDeChat.familia, [frase(v, 'primo.entradas')], opciones: 'primo.entradas')];
     case Charla.fan:
       final String n = numeroDesconocido(v.r);
+      if (v.r.nextInt(4) == 0) return [Envio(n, n, TipoDeChat.desconocido, [frase(v, 'fan.colegio')], opciones: 'fan.colegio')];
       return [Envio(n, n, TipoDeChat.desconocido, [frase(v, 'fan.firma')], opciones: 'fan')];
     case Charla.hater:
       final String n = numeroDesconocido(v.r);
       return [Envio(n, n, TipoDeChat.desconocido, [frase(v, 'hater')], opciones: 'hater')];
     case Charla.periodista:
+      if (v.r.nextInt(3) == 0) {
+        return [Envio(kPeriodista, kPeriodista, TipoDeChat.periodista, [frase(v, 'periodista.podcast', [_nombreDePila(yo)])], opciones: 'periodista.podcast')];
+      }
       return [
         Envio(kPeriodista, kPeriodista, TipoDeChat.periodista, [frase(v, 'periodista.random', [_nombreDePila(yo)])],
             opciones: 'periodista.random'),
       ];
     case Charla.pareja:
-      return [Envio(pareja, pareja, TipoDeChat.pareja, [frase(v, 'pareja.plan')], opciones: 'pareja.plan')];
+      final String que = v.r.nextInt(5) == 0 ? 'pareja.escapada' : 'pareja.plan';
+      return [Envio(pareja, pareja, TipoDeChat.pareja, [frase(v, que)], opciones: que)];
     case Charla.papa:
       return [Envio(kPapa, kPapa, TipoDeChat.familia, [frase(v, 'papa.random')], opciones: 'papa.random')];
     case Charla.mama:
@@ -342,9 +347,13 @@ List<Envio> charla(Variador v, Charla c,
             opciones: 'vestuario.random'),
       ];
     case Charla.sparring:
-      final List<String> miembros = kBancoMensajes['vestuario.miembros'] ?? const ['Kike'];
+      // Un compañero de verdad si lo tienes: con él se queda y con él se entrena.
+      final List<String> miembros = companeros.isNotEmpty ? companeros : (kBancoMensajes['vestuario.miembros'] ?? const ['Kike']);
       final String quien = v.elige('sparring.quien', miembros);
       return [Envio(quien, quien, TipoDeChat.amigo, [frase(v, 'sparring.pide')], opciones: 'sparring')];
+    case Charla.viaje:
+      final String quien = v.elige('viaje.quien', companeros);
+      return [Envio(quien, quien, TipoDeChat.amigo, [frase(v, 'viaje.pide')], opciones: 'viaje')];
   }
 }
 

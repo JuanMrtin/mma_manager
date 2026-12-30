@@ -494,6 +494,7 @@ final List<Capitulo> kCapitulos = [
         'Los seguidores suben con victorias, finales vistosos, polémicas y televisión.',
         'La afición de verdad es otra cosa: se queda cuando pierdes.',
         'En la rueda de prensa y en la entrevista decides qué imagen das.',
+        'Lo que quedas por Mensajes pasa de verdad: la entrevista sale en Prensa y el sparring o el viaje te quitan días de entreno.',
         'Hay campeones a los que nadie para por la calle y famosos que nunca han ganado nada.',
       ],
       decides: ['Vender la pelea o respetar al rival.', 'Aceptar una entrevista incómoda.'],
