@@ -68,11 +68,50 @@ BaseDeOperaciones baseDeCasa(String pais) =>
     kBases.where((b) => b.pais == pais).firstOrNull ??
     BaseDeOperaciones('casa', 'Tu ciudad', pais, impuestosDe(pais), 1500, '', 0, 'Donde empezó todo.');
 
-BaseDeOperaciones? basePorId(String? id) => kBases.where((b) => b.id == id).firstOrNull;
+/// En qué país está cada ciudad con gimnasio (lib/gimnasios_del_mundo.dart).
+const Map<String, String> kPaisDeLaCiudad = {
+  'Bilbao': 'España', 'Madrid': 'España', 'Valencia': 'España', 'Sevilla': 'España', 'Zaragoza': 'España',
+  'Málaga': 'España', 'Barcelona': 'España', 'Vigo': 'España', 'Alicante': 'España',
+  'Phuket': 'Tailandia', 'Bangkok': 'Tailandia',
+  'São Paulo': 'Brasil', 'Río de Janeiro': 'Brasil', 'Curitiba': 'Brasil', 'Belo Horizonte': 'Brasil',
+  'Shanghái': 'China', 'Pekín': 'China',
+  'Guadalajara': 'México', 'Tijuana': 'México', 'Monterrey': 'México',
+  'Florida': 'EE.UU.', 'San José': 'EE.UU.', 'Albuquerque': 'EE.UU.', 'Las Vegas': 'EE.UU.', 'Ohio': 'EE.UU.',
+  'Chicago': 'EE.UU.', 'Denver': 'EE.UU.', 'Dallas': 'EE.UU.', 'Phoenix': 'EE.UU.', 'Boston': 'EE.UU.',
+  'Atlanta': 'EE.UU.', 'Seattle': 'EE.UU.', 'Detroit': 'EE.UU.',
+  'Montreal': 'Canadá', 'Quebec': 'Canadá', 'Toronto': 'Canadá', 'Vancouver': 'Canadá', 'Calgary': 'Canadá',
+  'Ottawa': 'Canadá',
+  'Ekaterimburgo': 'Rusia', 'Majachkalá': 'Rusia', 'Grozni': 'Rusia',
+  'Osaka': 'Japón', 'Tokio': 'Japón', 'Seúl': 'Corea del Sur', 'Singapur': 'Singapur', 'Manila': 'Filipinas',
+  'Bogotá': 'Colombia', 'Buenos Aires': 'Argentina', 'Lima': 'Perú', 'Santiago': 'Chile',
+  'Almaty': 'Kazajistán', 'Tiflis': 'Georgia', 'Bakú': 'Azerbaiyán',
+};
+
+const String _kPrefijoDeCiudad = 'ciudad:';
+
+/// La base de una ciudad con gimnasio: la de [kBases] si es una de ellas, y si
+/// no, una hecha con los impuestos de su país.
+BaseDeOperaciones baseDeCiudad(String ciudad, {required String paisDelJugador}) {
+  final BaseDeOperaciones? fija = kBases.where((b) => b.ciudad == ciudad).firstOrNull;
+  if (fija != null) return fija;
+  final String pais = kPaisDeLaCiudad[ciudad] ?? paisDelJugador;
+  final int coste = pais == paisDelJugador ? baseDeCasa(paisDelJugador).costeDeVida : 1800;
+  return BaseDeOperaciones(
+      '$_kPrefijoDeCiudad$ciudad', ciudad, pais, impuestosDe(pais), coste, '', 0, 'Donde está tu gimnasio.');
+}
+
+BaseDeOperaciones? basePorId(String? id, {String paisDelJugador = 'España'}) {
+  if (id != null && id.startsWith(_kPrefijoDeCiudad)) {
+    return baseDeCiudad(id.substring(_kPrefijoDeCiudad.length), paisDelJugador: paisDelJugador);
+  }
+  return kBases.where((b) => b.id == id).firstOrNull;
+}
 
 /// Lo que cuesta mudarse: la fianza, el viaje y el primer mes; más si
-/// mudas un gimnasio entero.
-int costeDeMudanza(BaseDeOperaciones b, {bool entrenando = false}) => (entrenando ? 15000 : 3000) + b.costeDeVida;
+/// mudas un gimnasio entero, y menos sin salir del país.
+int costeDeMudanza(BaseDeOperaciones b, {bool entrenando = false, String? desde}) => b.pais == desde
+    ? (entrenando ? 6000 : 1000)
+    : (entrenando ? 15000 : 3000) + b.costeDeVida;
 
 /// Meses en un sitio para que su público te sienta de casa.
 const int kMesesParaAdoptarte = 12;

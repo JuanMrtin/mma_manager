@@ -5,6 +5,7 @@
 import 'dart:math';
 
 import 'archivo.dart';
+import 'base.dart';
 import 'caracter.dart';
 import 'consecuencias.dart';
 import 'entrenadores_rivales.dart';
@@ -115,10 +116,20 @@ extension GimnasiosDeLaPartida on Manager {
 
   static final Map<String, Gym> _hechos = {};
 
-  /// Cambias de gimnasio porque quieres.
-  void entrenarEn(Gym g) {
+  /// Cambias de gimnasio porque quieres: si está en otra ciudad, te mudas.
+  /// Devuelve lo que ha pasado, o por qué no se puede.
+  String entrenarEn(Gym g) {
+    final String? no = porQueNoPuedesIr(g);
+    if (no != null) return no;
+    final int coste = costeDeIrA(g);
+    final BaseDeOperaciones? allí = teMudasPor(g) ? baseDelGimnasio(g) : null;
+    if (allí != null) {
+      apuntar('Mudanza', -coste);
+      mudarteConElGimnasio(g);
+    }
     currentGym = g;
     cerrarLaCharlaSiYaNoEsTuyo();
+    return allí == null ? 'Entrenas en ${g.name}.' : 'Entrenas en ${g.name} y te mudas a ${allí.ciudad}.';
   }
 
   String siglasDeLaLiga(String? acr) => availableLeagues.where((l) => l.acronym == acr).firstOrNull?.siglas ?? '';

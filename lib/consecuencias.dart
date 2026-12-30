@@ -554,6 +554,7 @@ extension LoQueDejaCadaDecision on Manager {
     final t = entrenadorPrincipal;
     if (conTuEntrenador && t != null && estadoDe(t.nombre).lealtad >= 60) llevarA(t, g.clave);
     currentGym = g;
+    mudarteConElGimnasio(g);
     consecuencias
       ..gimnasio = g.clave
       ..gimnasioDesde = mesDeHoy;

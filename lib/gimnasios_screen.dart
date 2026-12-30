@@ -17,6 +17,7 @@ import 'sfx_service.dart';
 import 'tecnico.dart';
 import 'theme/app_theme.dart';
 import 'traduccion/traducir.dart';
+import 'widgets/aviso_movil.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
@@ -421,7 +422,14 @@ class _FichaDeGimnasioState extends State<FichaDeGimnasio> {
     if (m.quedaLejos(gym)) return no('Queda a horas de tu casa.');
     if (m.currentFighter.reputation < gym.minReputation) return no('Aún no te abren la puerta: les falta oír hablar de ti.');
     final int cuota = m.cuotaDe(gym);
+    final String? noTeMudas = m.porQueNoPuedesIr(gym);
+    if (noTeMudas != null) return no(noTeMudas);
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (m.teMudasPor(gym))
+        Padding(
+          padding: const EdgeInsets.only(bottom: 6),
+          child: no('Te mudarás a ${m.baseDelGimnasio(gym)!.ciudad}. Mudanza: ${fmtDinero(m.costeDeIrA(gym))}'),
+        ),
       CtaButton(
         key: const Key('entrenarAqui'),
         label: 'ENTRENAR AQUÍ',
@@ -429,7 +437,9 @@ class _FichaDeGimnasioState extends State<FichaDeGimnasio> {
         height: 52,
         onPressed: () {
           sfx(Sfx.confirm);
-          setState(() => m.entrenarEn(gym));
+          String dicho = '';
+          setState(() => dicho = m.entrenarEn(gym));
+          avisar(context, dicho);
         },
       ),
       const SizedBox(height: 5),

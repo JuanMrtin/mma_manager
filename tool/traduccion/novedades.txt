@@ -2887,3 +2887,23 @@ PT: Em Minha vida você pode fazer coisas pelo seu par: custam tardes e às veze
 ES: También puedes dejarlo tú. Si estáis casados o hay hijos, se reparte y se decide igual que si lo deja ella.
 EN: You can also end it yourself. If you're married or have children, things are split and decided just as if she ended it.
 PT: Você também pode terminar. Se forem casados ou houver filhos, tudo é dividido e decidido como se ela terminasse.
+
+ES: Entrenas en {0}.
+EN: You now train at {0}.
+PT: Agora você treina na {0}.
+
+ES: Entrenas en {0} y te mudas a {1}.
+EN: You now train at {0} and move to {1}.
+PT: Agora você treina na {0} e se muda para {1}.
+
+ES: Donde está tu gimnasio.
+EN: Where your gym is.
+PT: Onde fica sua academia.
+
+ES: Te mudarás a {0}. Mudanza: {1}
+EN: You'll move to {0}. Moving cost: {1}
+PT: Você vai se mudar para {0}. Mudança: {1}
+
+ES: entrenas en {0}
+EN: you now train at {0}
+PT: agora você treina na {0}

@@ -3428,9 +3428,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       valor: valor,
       opciones: abiertos.isEmpty ? [valor] : abiertos,
       titulo: (g) => g.name,
-      detalle: (g) => g.description,
+      detalle: (g) => m.porQueNoPuedesIr(g) ??
+          (m.teMudasPor(g)
+              ? 'Te mudarás a ${m.baseDelGimnasio(g)!.ciudad}. Mudanza: ${fmtDinero(m.costeDeIrA(g))}'
+              : g.description),
       precio: (g) => m.cuotaDe(g) > 0 ? '${fmtDinero(m.cuotaDe(g))}/mes' : 'Sin cuota',
-      alElegir: (g) => setState(() => m.entrenarEn(g)),
+      alElegir: (g) {
+        final bool cambiaDeCiudad = m.teMudasPor(g);
+        String dicho = '';
+        setState(() => dicho = m.entrenarEn(g));
+        if (cambiaDeCiudad) avisar(context, dicho);
+      },
     );
     // Los que ya no: primero los que tienen que ver contigo.
     final List<Gym> contigo = [

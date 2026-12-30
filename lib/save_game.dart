@@ -2244,6 +2244,12 @@ class SaveGame {
     if ((m.currentLeague != null && m.isProfessional) || ahora.wins + ahora.losses + ahora.draws > 0) m.firstLeagueOfferSent = true;
     m.sinLaJaula();
     m.sinElMundialAmateur();
+    // Una partida de antes podía tenerte viviendo en una punta del mundo y
+    // entrenando en la otra: la casa va donde está el gimnasio.
+    final Gym? gimnasio = m.currentGym;
+    if (m.playerGym == null && gimnasio != null && m.teMudasPor(gimnasio)) {
+      m.ciudadBase = m.baseDelGimnasio(gimnasio)!.id;
+    }
     return m;
   }
 

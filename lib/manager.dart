@@ -8851,6 +8851,7 @@ Manager({
             'Quedarme donde estoy',
             (m) {
               m.currentGym = gym;
+              m.mudarteConElGimnasio(gym);
               m.entrenador!.sueldoExtra += 1500;
               m._addSocialNews('${m.entrenador!.nombre} ficha como entrenador jefe de ${gym.name}.');
               return 'Eres el entrenador jefe de ${gym.name}. +\$1500 al mes, y tu gente contigo.';
@@ -16051,7 +16052,7 @@ Manager({
   int mesesEnLaBase = 0;
 
   /// Tu base: la de fuera, o la de casa.
-  BaseDeOperaciones get base => basePorId(ciudadBase) ?? baseDeCasa(paisDelJugador);
+  BaseDeOperaciones get base => basePorId(ciudadBase, paisDelJugador: paisDelJugador) ?? baseDeCasa(paisDelJugador);
 
   bool get vivesFuera => base.pais != paisDelJugador;
 
@@ -16071,33 +16072,105 @@ Manager({
     if (destino.id == base.id) return 'Ya vives en ${destino.ciudad}.';
     if (consecuencias.fuera != null) return 'Estás en las montañas: cuando vuelvas.';
     if (!puedesMudarte) return 'Con una pelea firmada no es momento de mudarse.';
-    final int coste = costeDeMudanza(destino, entrenando: entrenando);
+    final int coste = costeDeMudanza(destino, entrenando: entrenando, desde: base.pais);
     if (money < coste) return 'La mudanza cuesta \$$coste y no te llega.';
-    apuntar('Mudanza', -coste);
-    ciudadBase = nueva?.id;
+    final List<String> partes = _mudar(destino, coste: coste);
+    // Y con la casa, el gimnasio: nadie entrena a miles de kilómetros de donde
+    // duerme. El tuyo propio se muda contigo.
+    final Gym? actual = currentGym;
+    if (playerGym == null && !entrenando && actual != null) {
+      final BaseDeOperaciones? suya = baseDelGimnasio(actual);
+      if (suya != null && suya.ciudad != destino.ciudad) {
+        final Gym nuevoGym = mejorGimnasioEn(destino);
+        currentGym = nuevoGym;
+        cerrarLaCharlaSiYaNoEsTuyo();
+        partes.add('entrenas en ${nuevoGym.name}');
+      }
+    }
+    return 'Te mudas a ${destino.ciudad}: ${partes.join(' · ')}.';
+  }
+
+  /// La mudanza en sí, pagada o no: lo que pesa en casa y en el gimnasio.
+  List<String> _mudar(BaseDeOperaciones destino, {int coste = 0}) {
+    final BaseDeOperaciones casa = baseDeCasa(paisDelJugador);
+    final BaseDeOperaciones antes = base;
+    final bool aCasa = destino.id == casa.id;
+    final bool lejos = destino.pais != antes.pais;
+    if (coste > 0) apuntar('Mudanza', -coste);
+    ciudadBase = aCasa ? null : destino.id;
     mesesEnLaBase = 0;
-    fatigue = (fatigue + 10).clamp(0.0, 100.0);
-    final List<String> partes = ['-\$$coste de mudanza'];
+    fatigue = (fatigue + (lejos ? 10 : 4)).clamp(0.0, 100.0);
+    final List<String> partes = [if (coste > 0) '-\$$coste de mudanza'];
     // La pareja: irse lejos pesa en casa; volver, alivia.
     if (vida.conPareja) {
-      vida.tension = (vida.tension + (nueva == null ? -15 : 15)).clamp(0, 100);
-      partes.add(nueva == null ? 'en casa respiran' : '${vida.pareja} no lo lleva bien');
+      vida.tension = (vida.tension + (aCasa ? -15 : (lejos ? 15 : 4))).clamp(0, 100);
+      if (lejos || aCasa) partes.add(aCasa ? 'en casa respiran' : '${vida.pareja} no lo lleva bien');
     }
     // El gimnasio se muda: no todo el establo te sigue.
-    if (entrenando && nueva != null && companeros.isNotEmpty) {
+    if (entrenando && !aCasa && companeros.isNotEmpty) {
       final List<String> quedan = [...companeros]..shuffle(_rng);
       final int seVan = (companeros.length / 3).ceil();
       final List<String> fuera = quedan.take(seVan).toList();
       companeros.removeWhere(fuera.contains);
       partes.add('${fuera.join(', ')} ${fuera.length == 1 ? 'no se muda' : 'no se mudan'} contigo');
     }
-    _addSocialNews(nueva == null
-        ? '${currentFighter.name} vuelve a casa: deja ${base.ciudad} y entrena otra vez donde empezó.'
+    _addSocialNews(aCasa
+        ? '${currentFighter.name} vuelve a casa: deja ${antes.ciudad} y entrena otra vez donde empezó.'
         : (entrenando
             ? '${entrenador!.nombre} abre su gimnasio en ${destino.ciudad} y se lleva a ${currentFighter.name}.'
             : '${currentFighter.name} se muda a ${destino.ciudad} para preparar sus peleas.'));
-    _hito(TipoHito.vida, nueva == null ? 'Vuelves a casa' : 'Te mudas a ${destino.ciudad}', detalle: destino.descripcion);
-    return 'Te mudas a ${destino.ciudad}: ${partes.join(' · ')}.';
+    _hito(TipoHito.vida, aCasa ? 'Vuelves a casa' : 'Te mudas a ${destino.ciudad}', detalle: destino.descripcion);
+    return partes;
+  }
+
+  // ── Se vive donde se entrena ─────────────────────────────────────────────
+
+  /// La base de un gimnasio, o null si es el de tu barrio (o las montañas, que
+  /// van aparte): ese está donde estés.
+  BaseDeOperaciones? baseDelGimnasio(Gym g) {
+    if (g.clave == 'gimnasio.barrio' || g.clave == kEscuelaDeLasMontanas.clave) return null;
+    final String? ciudad = gimnasios.casas[g.clave]?.ciudad ??
+        kCasasDeSiempre.where((c) => c.clave == g.clave).firstOrNull?.ciudad;
+    if (ciudad == null) return null;
+    return baseDeCiudad(ciudad, paisDelJugador: paisDelJugador);
+  }
+
+  bool teMudasPor(Gym g) {
+    final BaseDeOperaciones? b = baseDelGimnasio(g);
+    return b != null && b.ciudad != base.ciudad;
+  }
+
+  int costeDeIrA(Gym g) =>
+      teMudasPor(g) ? costeDeMudanza(baseDelGimnasio(g)!, entrenando: entrenando, desde: base.pais) : 0;
+
+  /// Por qué hoy no puedes mudarte a entrenar allí, o null si sí.
+  String? porQueNoPuedesIr(Gym g) {
+    if (!teMudasPor(g)) return null;
+    if (!puedesMudarte) return 'Con una pelea firmada no es momento de mudarse.';
+    final int coste = costeDeIrA(g);
+    if (money < coste) return 'La mudanza cuesta \$$coste y no te llega.';
+    return null;
+  }
+
+  /// Cuando algo te cambia de gimnasio (una historia, tu entrenador): te vas
+  /// a vivir allí. La mudanza va dentro de lo que ha pasado.
+  void mudarteConElGimnasio(Gym g) {
+    if (playerGym != null || !teMudasPor(g)) return;
+    _mudar(baseDelGimnasio(g)!);
+  }
+
+  /// El mejor gimnasio de [destino] que te abre la puerta; si no hay ninguno,
+  /// el del barrio.
+  Gym mejorGimnasioEn(BaseDeOperaciones destino) {
+    final List<Gym> alli = [
+      for (final g in todosLosGimnasios)
+        if (baseDelGimnasio(g)?.ciudad == destino.ciudad &&
+            sePuedeEntrenarEn(g) &&
+            currentFighter.reputation >= g.minReputation &&
+            money >= cuotaDe(g))
+          g,
+    ]..sort((a, b) => b.tier.index.compareTo(a.tier.index));
+    return alli.firstOrNull ?? starterGym;
   }
 
   /// Cada mes en la base: lo que cuesta vivir allí respecto a casa, la

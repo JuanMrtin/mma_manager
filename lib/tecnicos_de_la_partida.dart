@@ -1057,6 +1057,7 @@ extension TecnicosDeLaPartida on Manager {
     final List<String> dejas = [for (final f in equipo.take(2)) f.name];
     llevarA(t, g.clave);
     currentGym = g;
+    mudarteConElGimnasio(g);
     tecnicos.oferta = null;
     cambiarLealtad(o.quien, 22);
     estadoDe(o.quien).quejas.clear();
