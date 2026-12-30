@@ -249,7 +249,14 @@ class Veredicto {
     // Cinco jueces: gana quien convence a más.
     if (conA + conB + tablas != 3 && conA != conB) {
       final int mas = max(conA, conB), menos = min(conA, conB);
-      return (conA > conB, 'Decisión$t ${mas == conA + conB + tablas ? 'Unánime' : menos == 0 ? 'Mayoritaria' : 'Dividida'}');
+      return (
+        conA > conB,
+        mas == conA + conB + tablas
+            ? 'Decisión$t Unánime'
+            : menos == 0
+                ? 'Decisión$t Mayoritaria'
+                : 'Decisión$t Dividida'
+      );
     }
     if (conA == 3) return (true, 'Decisión$t Unánime');
     if (conB == 3) return (false, 'Decisión$t Unánime');

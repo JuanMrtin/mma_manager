@@ -19,3 +19,11 @@ PT: PROJEÇÕES
 ES: Cada combate del cuadro se pelea como en la jaula, con su pantalla y su dibujo.
 EN: Every bout in the bracket is fought like in the cage, with the same screen and animation.
 PT: Cada luta da chave é disputada como na jaula, com a mesma tela e animação.
+
+ES: {0} proyecta a {1}. Los dos de pie.
+EN: {0} throws {1}. Both on their feet.
+PT: {0} projeta {1}. Os dois de pé.
+
+ES: {0} no se deja proyectar.
+EN: {0} will not be thrown.
+PT: {0} não se deixa projetar.
