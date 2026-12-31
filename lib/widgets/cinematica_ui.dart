@@ -1201,15 +1201,13 @@ class _Pintor extends CustomPainter {
         andando ? e._rincon[(fase * 8 + 3).floor() % e._rincon.length] : e._rinconQuieto;
     if (l == null) return;
     final double alto = a * 0.92;
-    final Offset pies = tuyos + Offset(-a * (bandera ? 0.64 : 0.46), -s.height * 0.006);
+    final Offset pies = tuyos + Offset(-a * (bandera ? 0.62 : 0.46), -s.height * 0.006);
     _pon(canvas, l, pies, alto, luz: 0.25 + 0.65 * _suave(0.9, 2.3, t), contra: const Color(0x80FFC866));
     if (!bandera) return;
     final Offset una = _enPantalla(l, l.manoD, pies, alto), otra = _enPantalla(l, l.manoT, pies, alto);
-    // Cuelga justo por debajo de los puños, que se quedan agarrando las esquinas.
-    final Offset bajo = Offset(0, alto * 0.015);
+    // Las esquinas, en mitad de cada puño: se ve que la agarra.
     final bool alReves = una.dx > otra.dx;
-    pintarBanderaEnManos(canvas, e.c.bandera, (alReves ? otra : una) + bajo, (alReves ? una : otra) + bajo, t,
-        alfa: _suave(0.3, 0.9, t));
+    pintarBanderaEnManos(canvas, e.c.bandera, alReves ? otra : una, alReves ? una : otra, t, alfa: _suave(0.3, 0.9, t));
   }
 
   /// Las luces que corren por los dos bordes de la pasarela.
@@ -1271,8 +1269,9 @@ class _Pintor extends CustomPainter {
       case EfectoDeSalida.fuego:
         for (int i = 0; i < 2; i++) {
           final double x = w * (i == 0 ? 0.08 : 0.92);
-          final double sube = (t * 0.95 + i * 0.08) % 1.0;
-          _llamarada(canvas, s, t, x, piso - h * 0.016, alto * 1.15, sin(min(1.0, sube * 1.5) * pi), min(1.0, sube * 2.4), i);
+          // Siempre encendidas, con un golpe de gas cada poco.
+          final double gas = max(0.0, sin(t * 3.4 + i * 0.7));
+          _llamarada(canvas, s, t, x, piso - h * 0.016, alto * (0.55 + 0.65 * gas), _suave(0.2, 0.7, t), 1, i);
         }
         _brillo(canvas, Offset(w * 0.5, piso), w * 0.75, h * 0.06, 0xFFFF7A1E, 0.45, BlendMode.plus);
     }
@@ -1280,6 +1279,9 @@ class _Pintor extends CustomPainter {
 
   /// Un chorro de fuego desde [base], sumando luz.
   void _llamarada(Canvas canvas, Size s, double t, double x, double base, double alto, double fuerza, double sube, int cual) {
+    // El quemador del que sale.
+    canvas.drawRect(Rect.fromCenter(center: Offset(x, base), width: s.width * 0.085, height: s.height * 0.014),
+        Paint()..color = const Color(0xFF26222E));
     if (fuerza <= 0.02) return;
     final double w = s.width;
     for (int k = 0; k < 11; k++) {
@@ -1295,7 +1297,7 @@ class _Pintor extends CustomPainter {
   /// sigue, más se ven.
   void _tuGente(Canvas canvas, Size s, double t) {
     final double w = s.width, h = s.height;
-    final Color tela = Color.lerp(kColoresDeRopa[e.c.camiseta.clamp(0, kColoresDeRopa.length - 1)], Marca.tinta, 0.18)!;
+    final Color tela = Color.lerp(kColoresDeRopa[e.c.camiseta.clamp(0, kColoresDeRopa.length - 1)], Marca.tinta, 0.40)!;
     final int n = (e.c.publico * 12).round().clamp(0, 12);
     if (n == 0) return;
     final double r = w * 0.021;
@@ -1341,7 +1343,7 @@ class _Pintor extends CustomPainter {
           final double borde = 0.02 + col * 0.068 + (fila.isOdd ? 0.034 : 0) + 0.012 * _azar(k, izq ? 71 : 72);
           final double x = w * (izq ? borde : 1 - borde);
           final double y = h * (0.79 + 0.048 * fila) + sin(t * 6 + j * 1.7) * r * 0.25;
-          final Color piel = Color.lerp(kColoresDePiel[(k * 3 + (izq ? 0 : 1)) % kColoresDePiel.length], Marca.tinta, 0.15)!;
+          final Color piel = Color.lerp(kColoresDePiel[(k * 3 + (izq ? 0 : 1)) % kColoresDePiel.length], Marca.tinta, 0.34)!;
           canvas.save();
           canvas.translate(x, y);
           canvas.scale(1 + 0.1 * fila);
