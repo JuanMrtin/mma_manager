@@ -503,5 +503,5 @@ extension CambioDeDeporte on Manager {
           m._dejaHuella(Deporte.universitaria, null);
           return 'Hay un gimnasio a dos calles del campus donde preguntan por ti desde el año pasado.\nEl primer día te pegan en la cara y te ríes de los nervios. El segundo, ya no.';
         },
-      );
+      )..viviendoDe = Deporte.universitaria.name;
 }
