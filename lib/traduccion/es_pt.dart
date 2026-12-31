@@ -10498,7 +10498,7 @@ const Map<String, String> kEsPt = {
   'La sala de vídeo. En la pantalla, parada, tu última pelea.': 'A sala de vídeo. Na tela, pausada, a sua última luta.',
   'La sala está en silencio. El primero en hablar marca el tono de la pelea.': 'A sala está em silêncio. Quem falar primeiro dá o tom da luta.',
   'La sala se queda sin aire. Lo cuentas todo, con fechas.': 'A sala fica sem ar. Contas tudo, com datas.',
-  'La salida a la jaula, el cinturón y los momentos grandes, como una escena.': 'A entrada na jaula, o cinturão e os grandes momentos, como uma cena.',
+  'La salida, el cinturón y los momentos grandes, como una escena.': 'A entrada, o cinturão e os grandes momentos, como uma cena.',
   'La salud de los peleadores es lo primero, insisten desde el organismo.': 'A saúde dos lutadores vem em primeiro lugar, insiste o órgão.',
   'La salud de quien compite es lo primero, insisten desde el organismo.': 'A saúde de quem compete vem em primeiro lugar, insiste o órgão.',
   'La sanción de la comisión': 'A suspensão da comissão',

@@ -5458,7 +5458,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               await AppPrefs.setAnimaciones(v);
               if (mounted) setState(() {});
             }),
-            _interruptor('Cinemáticas', 'La salida a la jaula, el cinturón y los momentos grandes, como una escena.',
+            _interruptor('Cinemáticas', 'La salida, el cinturón y los momentos grandes, como una escena.',
                 AppPrefs.cinematicas, (v) async {
               await AppPrefs.setCinematicas(v);
               if (mounted) setState(() {});

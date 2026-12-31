@@ -10498,7 +10498,7 @@ const Map<String, String> kEsEn = {
   'La sala de vídeo. En la pantalla, parada, tu última pelea.': 'The video room. On the screen, paused, your last fight.',
   'La sala está en silencio. El primero en hablar marca el tono de la pelea.': 'The room is silent. Whoever speaks first sets the tone of the fight.',
   'La sala se queda sin aire. Lo cuentas todo, con fechas.': 'The air goes out of the room. You tell it all, with dates.',
-  'La salida a la jaula, el cinturón y los momentos grandes, como una escena.': 'The cage walk, the belt and the big moments, as a scene.',
+  'La salida, el cinturón y los momentos grandes, como una escena.': 'The walkout, the belt and the big moments, as a scene.',
   'La salud de los peleadores es lo primero, insisten desde el organismo.': 'Fighters\' health comes first, the body insists.',
   'La salud de quien compite es lo primero, insisten desde el organismo.': 'The health of competitors comes first, the body insists.',
   'La sanción de la comisión': 'The commission\'s suspension',
