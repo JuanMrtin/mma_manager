@@ -73,7 +73,7 @@ Map<String, (double, String)> medirElMovimiento2D(int peleas, {int semilla = 1})
         total = max(total, s.fin);
       }
       total += _kMsDeCola;
-      final _Montador m = _Montador(total, Estilo2D.mma)
+      final _Montador m = _Montador(total, Estilo2D.kick)
         ..sitio = tramo.posicion == FightState.standing
             ? _Sitio.pie
             : tramo.posicion == FightState.clinch
