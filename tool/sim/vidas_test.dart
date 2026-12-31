@@ -147,7 +147,7 @@ class Vida {
       final List<String> propios = [
         for (final g in availableGyms) g.name,
         for (final g in m.gimnasiosDelMundo.casas.values) ...[g.nombre, g.nombre.split(' (').first],
-        for (final x in m.availableSponsors) ...[x.name, x.description],
+        for (final x in m.pendingRenewalOffers) ...[x.sponsor.name, x.sponsor.description],
         for (final o in kOrgsDeDeporte) o.nombre,
         for (final a in availableAgents) a.name,
         for (final Sponsor x in [for (final c in m.activeSponsors) c.sponsor, if (m.pendingSponsorOffer != null) m.pendingSponsorOffer!.sponsor]) ...[x.name, x.description],

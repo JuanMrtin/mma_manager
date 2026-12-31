@@ -26,6 +26,7 @@ jobs:
       - run: flutter pub get
       - name: Cambiar
         run: |
+          set -o pipefail
           mkdir -p build/vidas
           DESDE=${{ matrix.desde }} SEMILLA=7 MINUTOS=45 SALIDA=build/vidas/t-${{ matrix.desde }}.txt \
             flutter test tool/sim/transiciones_test.dart 2>&1 | tail -40

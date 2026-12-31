@@ -37,6 +37,7 @@ jobs:
       - run: flutter pub get
       - name: Jugar
         run: |
+          set -o pipefail
           mkdir -p build/vidas
           COMIENZO='${{ matrix.comienzo }}' SEMILLA=${{ matrix.semilla }} CUANTAS=40 ANOS=16 MINUTOS=75 \
             SALIDA=build/vidas/${{ strategy.job-index }}.txt flutter test tool/sim/vidas_test.dart 2>&1 | tail -40
@@ -66,6 +67,7 @@ jobs:
       - run: flutter pub get
       - name: Tocar
         run: |
+          set -o pipefail
           mkdir -p build/vidas
           COMIENZO='${{ matrix.comienzo }}' SEMILLA=${{ strategy.job-index }} CUANTAS=12 TOQUES=500 MINUTOS=28 \
             SALIDA=build/vidas/dedos${{ strategy.job-index }}.txt flutter test tool/sim/dedos_test.dart 2>&1 | grep -v "^\s*#" | tail -60
