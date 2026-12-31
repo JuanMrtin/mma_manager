@@ -8,9 +8,10 @@ part of 'escena.dart';
 Map<String, (double, String)> medirElMovimiento2D(int peleas, {int semilla = 1}) {
   final Map<String, (double, String)> peor = {};
   final Random r = Random(semilla);
+  int detalles = 0;
   const double paso = 16;
   for (int pelea = 0; pelea < peleas; pelea++) {
-    int reloj = 0, arriba = 0, pared = 0;
+    int reloj = 0, pared = 0;
     double rumbo = 0, corre = 0;
     FightState posSuelo = FightState.groundGuard;
     final Map<Object, int> veces = {};
@@ -118,7 +119,6 @@ Map<String, (double, String)> medirElMovimiento2D(int peleas, {int semilla = 1})
         m.clave(total, m.neutro());
         m.plano(total);
       }
-      arriba = m.arriba;
       posSuelo = m.posSuelo;
       rumbo = m.rumbo;
       pared = m.pared;
@@ -143,6 +143,7 @@ Map<String, (double, String)> medirElMovimiento2D(int peleas, {int semilla = 1})
       );
       final _Movimiento mov = _Movimiento.alPaso(g);
       List<_Huesos?> antesH = [null, null, null];
+      List<_Postura?> antesP = [null, null, null];
       for (double ms = 0; ms <= total; ms += paso) {
         final (_Postura a, _Postura b, _Postura? arb) = mov.en(ms / total);
         String donde = 'entre';
@@ -174,8 +175,22 @@ Map<String, (double, String)> medirElMovimiento2D(int peleas, {int semilla = 1})
           final String de = q == 2 ? 'arbitro' : 'luchador';
           anota('$de cadera', (h.cadera - p.cadera).distance / paso * 1000);
           anota('$de cabeza', (h.cabeza - p.cabeza).distance / paso * 1000);
+          final double salto = max((h.cadera - p.cadera).distance, (h.cabeza - p.cabeza).distance) / paso * 1000;
+          final _Postura? pp = antesP[q];
+          if (q < 2 && salto > 7 && pp != null && detalles < 14) {
+            detalles++;
+            String f(_Postura o) => 'x${o.x.toStringAsFixed(2)} h${o.alto.toStringAsFixed(2)} m${o.mira.toStringAsFixed(2)} '
+                't${o.tronco.round()} c${o.cabeza.round()}';
+            final String claves = [
+              for (final c in m.claves)
+                if ((c.t * total - ms).abs() < 260)
+                  '[${(c.t * total).round()} a:${f(c.a)} / r:${f(c.r)} ${c.capas.name}]'
+            ].join(' ');
+            peor['detalle $detalles $caso q$q'] = (salto, '${f(pp)} -> ${f(po)} claves $claves');
+          }
         }
         antesH = ahora;
+        antesP = [a, b, arb];
       }
     }
   }
