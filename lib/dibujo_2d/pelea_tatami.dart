@@ -97,6 +97,9 @@ class _Seguimos {
 
   /// Qué golpes y qué llaves se llevan vistos, para seguir el turno.
   final Map<Object, int> veces = {};
+
+  /// Lo que se lleva dibujado: por ahí va el árbitro en su ronda.
+  int reloj = 0;
 }
 
 /// Cuánto se le nota el cansancio con este cardio (0-100): nada hasta que
@@ -631,9 +634,15 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       ..plante0 = _semillaDeLaPelea('${widget.yo}|${widget.rival}|a') % 5
       ..plante1 = _semillaDeLaPelea('${widget.yo}|${widget.rival}|b') % 5
       ..desfase = _semillaDeLaPelea('${widget.rival}|${widget.yo}') % 28
-      ..arbitro = _arbitroFuera
+      ..msAntes = _estado.reloj
+      ..deRing = _lugarDe2D(widget.deporte) == LugarDelVideo.ring
       ..veces = _estado.veces;
+    // Cada asalto lo abre el árbitro en medio, y se aparta.
+    if (tramo != null && tramo.nuevoAsalto && !(sucesos.isNotEmpty && sucesos.first.accion == Accion.saludo)) {
+      m.arbitro = _esperaP.con(tronco: 14, hD: 80, cD: 70).en(0, -1);
+    }
     m.clave(0, m.neutro());
+    m.arbitro = null;
     m.plano(0);
     double libre = 0;
     for (int i = 0; i < sucesos.length; i++) {
@@ -675,7 +684,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         ..posSuelo = m.posSuelo
         ..rumbo = m.rumbo
         ..pared = m.pared
-        ..corre = m.corre;
+        ..corre = m.corre
+        ..reloj = _estado.reloj + total;
     }
     m.cerrarElBorde();
     m.planos.sort((a, b) => a.t.compareTo(b.t));

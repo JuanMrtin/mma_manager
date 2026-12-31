@@ -20,7 +20,7 @@ enum Accion {
   separacion(800),
   levantarse(1000),
   pase(950),
-  finDeLaPelea(2500),
+  finDeLaPelea(4200),
   alSuelo(900),
   /// Aguantarlo contra el tapiz.
   inmovilizacion(1800),

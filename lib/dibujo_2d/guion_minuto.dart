@@ -31,6 +31,7 @@ class CuentasDePelea {
         llaves = [e.subAttemptsA, e.subAttemptsB],
         caidas = [e.knockdownsA, e.knockdownsB],
         faltas = e.faltas.length,
+        dePie = e.levantadosPorElArbitro,
         estado = e.currentState,
         mandaA = e.aHasInitiative,
         asalto = e.currentRound,
@@ -49,6 +50,7 @@ class CuentasDePelea {
     this.llaves = const [0, 0],
     this.caidas = const [0, 0],
     this.faltas = 0,
+    this.dePie = 0,
     this.estado = FightState.standing,
     this.mandaA = true,
     this.asalto = 1,
@@ -60,6 +62,9 @@ class CuentasDePelea {
   final List<int> golpes, lanzados, intentos, derribos, llaves, caidas;
   final List<List<int>> zonas;
   final int faltas, asalto, minuto;
+
+  /// Las veces que el árbitro los ha puesto de pie por no hacer nada.
+  final int dePie;
   final FightState estado;
   final bool mandaA;
 }
@@ -308,6 +313,10 @@ Tramo guionDelMinuto({
   int arriba = empiezaArriba;
   final int manda = despues.mandaA ? 0 : 1;
   final List<_Paso2D> pasos = [];
+  // El árbitro los pone de pie: se ve que es cosa suya.
+  if (despues.dePie > antes.dePie && _enElSueloDe(p)) {
+    pasos.add(paso(1 - arriba, Accion.levantarse, p = FightState.standing, variante: 9, ritmo: 2.6));
+  }
   // Si ha cambiado quién manda sin salir del suelo, primero lo raspa: lo que
   // pega desde arriba es del nuevo.
   if (_enElSueloDe(p) && _enElSueloDe(acaba) && arriba != manda) {
@@ -372,6 +381,8 @@ Tramo guionDelMinuto({
     for (int i = 0; i < min(2, caidas[q]); i++) {
       if (_enElSueloDe(p)) pasos.add(paso(1 - q, Accion.levantarse, p = FightState.standing));
       pasos.add(paso(q, Accion.caida, p,
+          // En el ring hay cuenta: necesita su tiempo.
+          ritmo: armas.suelo ? 1 : 2.6,
           suma: i == 0 && conGolpeLaCaida[q]
               ? Suma(golpes: 1, limpios: 1, caidas: min(2, caidas[q]) == 1 ? caidas[q] : 1)
               : Suma(caidas: i == 0 ? 1 : caidas[q] - 1)));
@@ -447,7 +458,7 @@ Tramo guionDelMinuto({
     } else {
       // Lo paran el médico, la esquina o las reglas: sin golpe final, el árbitro
       // se mete con quien no sigue.
-      pasos.add(paso(1 - gana, Accion.amonestacion, p));
+      pasos.add(paso(1 - gana, Accion.amonestacion, p, variante: 5));
     }
   }
 

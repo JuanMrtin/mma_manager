@@ -462,6 +462,9 @@ class FightEngine {
   final List<String> todosLosCortesA = [], todosLosCortesB = [];
   int minutosEnElSuelo = 0;
 
+  /// Las veces que el árbitro los ha puesto de pie (para verlo en la pelea).
+  int levantadosPorElArbitro = 0;
+
   /// Lo que lleva encima cada uno. Sin ponerlo, no cambia nada.
   Senales? senalesA, senalesB;
   void ponerSenales(Fighter a, Fighter b) {
@@ -1066,6 +1069,7 @@ class FightEngine {
         currentState = FightState.standing;
         isFightOnGround = false;
         _groundStaleMinutes = 0;
+        levantadosPorElArbitro++;
         String timeInfo = "[R$currentRound | 0$currentMinute:00] ";
         _advanceClock(fighterA, fighterB);
         return "${timeInfo}El árbitro interrumpe: no hay acción en el suelo. Los pone de pie en el centro.";
