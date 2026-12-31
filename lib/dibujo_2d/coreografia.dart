@@ -1572,8 +1572,12 @@ class _Montador {
       arbitro = juez(_separaP, 0.02);
       pon(0.30, _esperaP.en(-0.52), queda.en(0.42, -1));
     }
-    // El que gana espera apartado; el árbitro se acerca a mirarle.
-    arbitro = juez(_juezInclinadoP.con(cabeza: 6, hD: 50, cD: 66, hT: 36, cT: 56), 0.14, 1);
+    // El que gana espera apartado; el árbitro se acerca a mirarle. Solo se
+    // agacha si el otro está abajo: a uno de pie se le mira de pie.
+    final _Postura mira = queda.alto < 0.36
+        ? _juezInclinadoP.con(cabeza: 6, hD: 50, cD: 66, hT: 36, cT: 56)
+        : _juezAtentoP.con(tronco: 12, cabeza: 6, hD: 40, cD: 80);
+    arbitro = juez(mira, 0.14, 1);
     pon(0.40, _esperaP.en(-0.62), queda.en(0.44, -1));
     pon(0.48, _esperaP.en(-0.64), queda.con(cabeza: queda.cabeza - 14).en(0.44, -1));
     pon(0.55, _esperaP.en(-0.64), queda.con(cabeza: queda.cabeza + 6).en(0.44, -1));
@@ -1585,7 +1589,7 @@ class _Montador {
     }
     sonido(ini + d * 0.62, Sfx.bellEnd);
     // El que gana levanta los brazos; el árbitro vuelve con el otro.
-    arbitro = juez(_juezInclinadoP.con(cabeza: 6, hD: 56, cD: 72, hT: 40, cT: 60), 0.16, 1);
+    arbitro = juez(mira, 0.16, 1);
     pon(0.76, _victoriaP.en(-0.52), queda.en(0.44, -1));
     sonido(ini + d * 0.76, Sfx.crowd, vibra: true);
     // Se levanta como puede y el árbitro le alza la mano al que gana.
