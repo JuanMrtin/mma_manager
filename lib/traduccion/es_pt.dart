@@ -22903,6 +22903,7 @@ const Map<String, String> kEsPt = {
   'se fue a otro gimnasio': 'foi para outra academia',
   'se fue su entrenador': 'o treinador foi embora',
   'se fue su figura y con ella la gente': 'o astro foi embora e o público foi junto',
+  'se hace peleador': 'vira lutador',
   'se le quedaba pequeño': 'tinha ficado pequena',
   'se lesiona el hombro': 'machuca o ombro',
   'se lesiona el pie': 'machuca o pé',

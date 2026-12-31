@@ -125,3 +125,7 @@ PT: Você casa com
 ES: Nace
 EN: Born
 PT: Nasce
+
+ES: se hace peleador
+EN: becomes a fighter
+PT: vira lutador

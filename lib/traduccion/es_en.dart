@@ -22903,6 +22903,7 @@ const Map<String, String> kEsEn = {
   'se fue a otro gimnasio': 'left for another gym',
   'se fue su entrenador': 'the coach left',
   'se fue su figura y con ella la gente': 'its star left and people followed',
+  'se hace peleador': 'becomes a fighter',
   'se le quedaba pequeño': 'had outgrown it',
   'se lesiona el hombro': 'hurts his shoulder',
   'se lesiona el pie': 'hurts his foot',
