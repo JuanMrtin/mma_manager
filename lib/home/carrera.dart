@@ -68,6 +68,14 @@ extension _Carrera on _HomeScreenState {
     final m = widget.manager;
     final Fighter f = m.currentFighter;
     return [
+      FilaLinea(
+        key: const Key('entradaTarjeta'),
+        titulo: m.entrenando ? 'Su tarjeta' : 'Tu tarjeta',
+        detalle: 'Una imagen con el récord y el cinturón, para compartir',
+        icono: Icons.ios_share,
+        margin: const EdgeInsets.only(bottom: AppSpace.md),
+        onTap: () => abrirTarjetaDePeleador(context, DatosDeTarjeta.de(m)),
+      ),
       if (_miDeporte case final Deporte d?) ...[
         _historialDeTuDeporte(d),
         if (f.history.isNotEmpty) _loDeLaJaula(f),
