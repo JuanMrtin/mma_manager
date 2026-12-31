@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        desde: [mma, boxeo, sinGuantes, kickboxing, muayThai, sanda, jiujitsu, sinGi, libre, greco, judo, sambo, combatSambo, karate, taekwondo, boxeoAmateur, muayAmateur, fullContact, lethwei, universitaria, soloSumision, combateDeSuelo, peleaCallejera]
+        desde: [mma, boxeo, sinGuantes, kickboxing, muayThai, sanda, jiujitsu, sinGi, libre, greco, judo, sambo, combatSambo, karate, taekwondo, boxeoAmateur, muayAmateur, fullContact, lethwei, universitaria, soloSumision, combateDeSuelo, callejera]
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
