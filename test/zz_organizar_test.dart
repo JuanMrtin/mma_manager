@@ -88,6 +88,14 @@ void main() {
     await clave('desarrollo_cuerpo');
     await foto(t, 'organizar', '13_desarrollo_cuerpo');
     await clave('cerrarDesarrollo');
+    await foto(t, 'organizar', '15_peleador_despues');
+    await clave('entradaCarrera');
+    await foto(t, 'organizar', '16_carrera_peleas');
+    await clave('carrera_publico');
+    await foto(t, 'organizar', '17_carrera_publico');
+    await clave('carrera_historia');
+    await foto(t, 'organizar', '18_carrera_historia');
+    await clave('cerrarCarrera');
     await toca(find.text('GIMNASIO').last);
     final entrada = find.byKey(const Key('entradaPeso'));
     for (int i = 0; i < 30 && entrada.evaluate().isEmpty; i++) {

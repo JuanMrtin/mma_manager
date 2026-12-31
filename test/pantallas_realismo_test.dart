@@ -170,6 +170,25 @@ Future<void> _foto(WidgetTester t, String nombre) async {
   });
 }
 
+/// «Tu carrera», desde la ficha, en la página que se pida.
+Future<void> _carrera(WidgetTester t, [String? pagina]) async {
+  await _pestana(t, 'PELEADOR');
+  final entrada = find.byKey(const Key('entradaCarrera'));
+  await t.scrollUntilVisible(entrada, 300, scrollable: find.byType(Scrollable).last);
+  await Scrollable.ensureVisible(t.element(entrada), alignment: 0.5);
+  await t.pump(const Duration(milliseconds: 300));
+  await t.tap(entrada);
+  for (int i = 0; i < 8; i++) {
+    await t.pump(const Duration(milliseconds: 100));
+  }
+  if (pagina != null) {
+    await t.tap(find.byKey(Key('carrera_$pagina')));
+    for (int i = 0; i < 8; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+  }
+}
+
 Future<void> _pestana(WidgetTester t, String nombre) async {
   await t.tap(find.text(nombre).last);
   await t.pump(const Duration(milliseconds: 500));
@@ -282,7 +301,7 @@ void main() {
     );
     m.currentFighter.history.insert(0, FightRecord(opponentName: 'Rival Fuerte', result: 'W', method: 'DEC', round: 3, leagueName: 'UFA', ano: 2026, mes: 3, stats: s, segundos: 900));
     await _montar(t, m);
-    await _pestana(t, 'PELEADOR');
+    await _carrera(t);
     await t.scrollUntilVisible(find.textContaining('con estadísticas oficiales'), 300,
         scrollable: find.byType(Scrollable).last);
     await t.pump(const Duration(milliseconds: 300));
@@ -891,7 +910,7 @@ void main() {
         ..nota = 6.7,
     ]);
     await _montar(t, m);
-    await _pestana(t, 'PELEADOR');
+    await _carrera(t, 'publico');
     await t.scrollUntilVisible(find.text('TIENE PÚBLICO'), 300, scrollable: find.byType(Scrollable).last);
     await t.pump(const Duration(milliseconds: 300));
     await _foto(t, 'tanda6_3_tiron');
@@ -1183,15 +1202,9 @@ void main() {
     // Tu historia.
     await t.pumpWidget(const SizedBox());
     await _montar(t, m);
-    await _pestana(t, 'PELEADOR');
-    await t.scrollUntilVisible(find.text('TU HISTORIA'), 300, scrollable: find.byType(Scrollable).last);
-    await t.pump(const Duration(milliseconds: 300));
+    await _carrera(t, 'historia');
+    expect(find.text('TU CARRERA'), findsOneWidget);
     await _foto(t, 'tanda8_4_historia');
-    await t.tap(find.text('TU HISTORIA'));
-    for (int i = 0; i < 8; i++) {
-      await t.pump(const Duration(milliseconds: 200));
-    }
-    await _foto(t, 'tanda8_5_historia_entera');
   });
 
   testWidgets('tanda 9: la vida fuera de la jaula', (t) async {
