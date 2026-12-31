@@ -183,7 +183,7 @@ extension ElVestuario on Manager {
   /// Hay vestuario: una noche de verdad, en la jaula o en un ring.
   bool get hayVestuario {
     final ScheduledFight? s = scheduledFight;
-    return s != null && isProfessional && !s.isKotsFight && !s.reality && !esDiaDeTorneo && s.opponent.name.isNotEmpty;
+    return s != null && isProfessional && !s.isKotsFight && !s.reality && !esNocheDeTapiz && s.opponent.name.isNotEmpty;
   }
 
   /// Lo mismo cada vez que entras esa noche.

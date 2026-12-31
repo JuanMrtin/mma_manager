@@ -177,7 +177,14 @@ void main() {
     t.view.physicalSize = const Size(720, 1280);
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);
-    for (final (juego, nombre) in const [(Minijuego.comba, 'comba'), (Minijuego.suelo, 'suelo')]) {
+    for (final (juego, nombre) in const [
+      (Minijuego.comba, 'comba'),
+      (Minijuego.suelo, 'suelo'),
+      (Minijuego.manoplas, 'manoplas'),
+      (Minijuego.saco, 'saco'),
+      (Minijuego.entrada, 'entrada'),
+      (Minijuego.esquiva, 'esquiva'),
+    ]) {
       await t.pumpWidget(MaterialApp(
         theme: AppTheme.theme,
         builder: enmarcada,
@@ -196,8 +203,16 @@ void main() {
       await t.tap(find.text('EMPEZAR'));
       await t.pump();
       await t.pump(const Duration(milliseconds: 360));
-      expect(t.takeException(), isNull);
+      final Object? roto = t.takeException();
+      expect(roto, isNull, reason: '$nombre ${roto is FlutterError ? roto.toStringDeep() : ''}');
       await foto(t, 'minijuegos', nombre);
+      // La comba y el suelo se mueven: otras dos fotos a media vuelta.
+      if (juego == Minijuego.comba || juego == Minijuego.suelo) {
+        for (final String otra in const ['b', 'c']) {
+          await t.pump(const Duration(milliseconds: 230));
+          await foto(t, 'minijuegos', '${nombre}_$otra');
+        }
+      }
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 1));
     }

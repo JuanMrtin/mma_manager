@@ -5767,6 +5767,9 @@ _Postura _pasoDeCine(double fase) {
     1 => _victoriaDeCine,
     2 => _esperaP,
     3 => _pasoDeCine(fase),
+    // Quien lleva tu bandera, andando y plantado.
+    4 => _pasoDeCine(fase).con(tronco: 1, cabeza: -5, hD: 90, cD: 108, hT: 270, cT: 252),
+    5 => _esperaP.con(tronco: 1, cabeza: -5, hD: 90, cD: 108, hT: 270, cT: 252),
     _ => _guardia(0, 1, 0.3),
   });
   final _Escena e = _Escena(_Fotograma(

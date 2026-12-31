@@ -191,12 +191,19 @@ void main() {
               publico: 0.4));
       await t.pump();
       await t.pump(const Duration(milliseconds: 500));
-      for (int k = 0; k < 25; k++) {
-        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+      // La salida dibuja a todos antes de empezar: de uno en uno.
+      for (int k = 0; k < 70; k++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
         await t.pump(const Duration(milliseconds: 1));
       }
-      await _esperar(t, 14);
-      await foto(t, 'estilo', 'salida_${efecto.name}');
+      await _esperar(t, 6);
+      await foto(t, 'estilo', 'salida_${efecto.name}_a');
+      await _esperar(t, 20);
+      await foto(t, 'estilo', 'salida_${efecto.name}_b');
+      if (efecto == EfectoDeSalida.deSiempre) {
+        await _esperar(t, 22);
+        await foto(t, 'estilo', 'salida_${efecto.name}_c');
+      }
       expect(t.takeException(), isNull, reason: efecto.name);
       await _esperar(t, 70);
       await t.pumpWidget(const SizedBox());

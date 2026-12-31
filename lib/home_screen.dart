@@ -801,7 +801,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     final m = widget.manager;
     if (m.scheduledFight == null) return;
     if (_paraEnElMomentoClave(antesDeTuPelea: true)) return;
-    if (m.esDiaDeTorneo) {
+    if (m.esNocheDeTapiz) {
       if (m.scheduledFight!.atleta > 0 && _porElVestuario(salida, _launchFight)) return;
       _diaDeTorneo(salida: salida);
       return;
@@ -1103,7 +1103,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     final Fighter rival = pelea.opponent;
 
     // La noche de boxeo se resuelve sola, con el mismo motor.
-    if (m.esDiaDeTorneo) {
+    if (m.esNocheDeTapiz) {
       await _diaDeTorneo(jugado: m.jugarElTorneoSolo());
       return;
     }

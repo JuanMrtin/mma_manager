@@ -311,13 +311,28 @@ class _PistaPainter extends CustomPainter {
     // La manopla.
     final Offset c = Offset(xDe(posicion), h / 2);
     final Color color = golpeado == null ? tinta : _colorVeredicto(golpeado!);
-    canvas.drawCircle(c, h * 0.2, Paint()..color = color);
-    canvas.drawCircle(c, h * 0.2,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 3
-          ..color = AppColors.bg);
-    canvas.drawCircle(c, h * 0.07, Paint()..color = AppColors.bg.withValues(alpha: 0.6));
+    final double r = h * 0.22;
+    final Paint borde = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5
+      ..color = const Color(0xFF111113);
+    canvas.drawOval(Rect.fromCenter(center: c + Offset(0, r * 1.45), width: r * 1.6, height: r * 0.34),
+        Paint()..color = const Color(0x66000000));
+    // La muñeca y la almohadilla.
+    final RRect muneca = RRect.fromRectAndRadius(Rect.fromCenter(center: c + Offset(0, r), width: r * 1.0, height: r * 0.8),
+        Radius.circular(r * 0.2));
+    canvas.drawRRect(muneca, Paint()..color = const Color(0xFF2A2830));
+    canvas.drawRRect(muneca, borde);
+    final Rect cuerpo = Rect.fromCenter(center: c, width: r * 2.0, height: r * 2.1);
+    canvas.drawOval(cuerpo, Paint()..color = color);
+    canvas.drawOval(cuerpo, borde);
+    canvas.drawOval(cuerpo.deflate(r * 0.3), Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..color = const Color(0x8C111113));
+    canvas.drawCircle(c, r * 0.34, Paint()..color = const Color(0xFFF4F2EC));
+    canvas.drawCircle(c, r * 0.15, Paint()..color = color);
+    canvas.drawCircle(c + Offset(-r * 0.45, -r * 0.55), r * 0.16, Paint()..color = const Color(0x59FFFFFF));
   }
 
   @override
@@ -410,7 +425,25 @@ class _BarraPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final double w = size.width, h = size.height;
-    final Rect barra = Rect.fromLTRB(w * 0.4, h * 0.1, w * 0.6, h * 0.9);
+    // El saco, que se balancea más cuanta más carga llevas.
+    canvas.save();
+    canvas.translate(w * 0.18, 0);
+    canvas.rotate(valor * 0.32);
+    final Paint cadena = Paint()
+      ..strokeWidth = 2
+      ..color = AppColors.silver;
+    canvas.drawLine(Offset.zero, Offset(-w * 0.045, h * 0.22), cadena);
+    canvas.drawLine(Offset.zero, Offset(w * 0.045, h * 0.22), cadena);
+    final RRect saco = RRect.fromRectAndRadius(Rect.fromLTRB(-w * 0.055, h * 0.22, w * 0.055, h * 0.84), Radius.circular(w * 0.035));
+    canvas.drawRRect(saco, Paint()..color = const Color(0xFF7A2326));
+    canvas.drawRect(Rect.fromLTRB(-w * 0.055, h * 0.34, w * 0.055, h * 0.40), Paint()..color = const Color(0xFF111113));
+    canvas.drawRect(Rect.fromLTRB(-w * 0.038, h * 0.42, -w * 0.018, h * 0.76), Paint()..color = const Color(0x40FFFFFF));
+    canvas.drawRRect(saco, Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5
+      ..color = const Color(0xFF111113));
+    canvas.restore();
+    final Rect barra = Rect.fromLTRB(w * 0.44, h * 0.1, w * 0.62, h * 0.9);
     canvas.drawRect(barra, Paint()..color = AppColors.bg);
     double yDe(double v) => barra.bottom - barra.height * v;
     canvas.drawRect(Rect.fromLTRB(barra.left, yDe(objetivo + 0.05), barra.right, yDe(objetivo - 0.05)),
@@ -507,15 +540,204 @@ class _EntradaGameState extends State<EntradaGame> with SingleTickerProviderStat
           color: _abierto && _resultado == null ? tinta.withValues(alpha: 0.28) : Colors.transparent,
           alignment: Alignment.center,
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(_abierto ? Icons.sports_kabaddi : Icons.shield, size: 48,
-                color: _abierto ? tinta : AppColors.muted),
-            const SizedBox(height: 8),
+            SizedBox(
+              width: 120,
+              height: 92,
+              child: CustomPaint(painter: _RivalPainter(abierto: _abierto, tinta: tinta, color: AppTheme.rival)),
+            ),
+            const SizedBox(height: 4),
             Tx(texto.toUpperCase(),
-                style: AppTheme.display(size: 22, color: _abierto ? AppColors.text : AppColors.muted)),
+                style: AppTheme.display(size: 20, color: _abierto ? AppColors.text : AppColors.muted)),
           ]),
         ),
       ),
     );
+  }
+}
+
+/// El rival que tienes delante: con la guardia arriba o con ella ya abajo y el
+/// hueco marcado.
+class _RivalPainter extends CustomPainter {
+  final bool abierto;
+  final Color tinta, color;
+  const _RivalPainter({required this.abierto, required this.tinta, required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double h = size.height * 0.98;
+    final Offset pies = Offset(size.width / 2, size.height - 2);
+    _lona(canvas, pies, h * 0.55, 0);
+    _figura(canvas, pies, h, pantalon: color, guardia: abierto ? 0 : 1, doblado: abierto ? 0.2 : 1);
+    if (!abierto) return;
+    final Offset diana = pies + Offset(0, -h * 0.36);
+    final Paint aro = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3
+      ..color = tinta;
+    canvas.drawCircle(diana, h * 0.14, aro);
+    canvas.drawCircle(diana, h * 0.07, aro);
+  }
+
+  @override
+  bool shouldRepaint(covariant _RivalPainter old) => old.abierto != abierto || old.tinta != tinta || old.color != color;
+}
+
+/// La lona bajo los pies, con la sombra que encoge al despegar ([alto] de 0 a 1).
+void _lona(Canvas canvas, Offset centro, double ancho, double alto) {
+  canvas.drawOval(Rect.fromCenter(center: centro, width: ancho * 2, height: ancho * 0.30),
+      Paint()..color = const Color(0x14FFFFFF));
+  canvas.drawOval(
+      Rect.fromCenter(center: centro, width: ancho * (1.0 - 0.35 * alto), height: ancho * 0.16 * (1.0 - 0.35 * alto)),
+      Paint()..color = Color.fromRGBO(0, 0, 0, 0.55 - 0.25 * alto));
+}
+
+/// El suelo, de lado: el rival boca arriba y tú montado encima. [inclina] te
+/// echa el tronco a un lado o a otro.
+void _montada(Canvas canvas, Offset base, double u, {required Color pantalon, required Color rival, required double inclina}) {
+  Offset p(double x, double y) => base + Offset(x * u, y * u);
+  void miembro(List<Offset> puntos, double grosor, Color color) {
+    final Path via = Path()..moveTo(puntos.first.dx, puntos.first.dy);
+    for (final Offset o in puntos.skip(1)) {
+      via.lineTo(o.dx, o.dy);
+    }
+    final Paint linea = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas.drawPath(via, linea
+      ..strokeWidth = grosor * u + 3
+      ..color = _kTinta);
+    canvas.drawPath(via, linea
+      ..strokeWidth = grosor * u
+      ..color = color);
+  }
+
+  void bola(Offset centro, double radio, Color color) {
+    canvas.drawCircle(centro, radio * u + 1.5, Paint()..color = _kTinta);
+    canvas.drawCircle(centro, radio * u, Paint()..color = color);
+  }
+
+  void cabeza(Offset centro) {
+    bola(centro, 0.15, _kPiel);
+    canvas.drawArc(Rect.fromCircle(center: centro, radius: u * 0.15), pi * 1.02, pi * 0.96, false, Paint()..color = _kPelo);
+  }
+
+  const Color suPiel = Color(0xFF8E6244), suSombra = Color(0xFF6E4A33);
+  _lona(canvas, base + const Offset(0, 4), u * 1.15, 0);
+  // El rival, boca arriba y de lado a lado, con las rodillas levantadas.
+  miembro([p(0.44, -0.14), p(0.76, -0.44), p(1.02, -0.07)], 0.15, suSombra);
+  miembro([p(-0.62, -0.13), p(0.24, -0.12)], 0.24, suPiel);
+  miembro([p(0.22, -0.12), p(0.46, -0.13)], 0.26, rival);
+  miembro([p(0.46, -0.13), p(0.84, -0.36), p(1.12, -0.04)], 0.15, suPiel);
+  bola(p(-0.88, -0.15), 0.15, suPiel);
+  // Tú: la pierna de atrás, el tronco y la cabeza.
+  final Offset cadera = p(-0.04, -0.42), hombro = p(-0.14 + 0.36 * inclina, -0.92), rodilla = p(0.14, -0.01);
+  miembro([cadera, p(0.3, -0.2), p(0.52, -0.06)], 0.15, _kSombra);
+  miembro([cadera, hombro], 0.28, _kPiel);
+  cabeza(hombro + Offset(-u * 0.07, -u * 0.22));
+  // La de delante, clavada en la lona a su lado, con tu pantalón.
+  miembro([cadera, rodilla, p(0.5, 0.01)], 0.17, _kPiel);
+  miembro([cadera, Offset.lerp(cadera, rodilla, 0.6)!], 0.24, pantalon);
+  // El brazo que le controla el pecho.
+  final Offset mano = p(-0.5, -0.28);
+  miembro([hombro + Offset(0, u * 0.03), Offset.lerp(hombro, mano, 0.5)! + Offset(-u * 0.14, 0), mano], 0.12, _kPiel);
+  bola(mano, 0.095, pantalon);
+}
+
+const Color _kPiel = Color(0xFFC9936B), _kSombra = Color(0xFFA9754F), _kTinta = Color(0xFF111113), _kPelo = Color(0xFF2A1D16);
+
+/// Un peleador de frente, por piezas y con su contorno: [guardia] de 0 (brazos
+/// caídos) a 1 (tapado), [doblado] flexiona las piernas, [inclina] ladea el
+/// tronco y [manos] las pone donde se diga.
+void _figura(Canvas canvas, Offset pies, double h,
+    {required Color pantalon, double guardia = 1, double doblado = 0, double inclina = 0, (Offset, Offset)? manos, bool guantes = true}) {
+  const Color piel = _kPiel, sombra = _kSombra, tinta = _kTinta, pelo = _kPelo;
+  final double baja = h * 0.05 * doblado;
+  final double dx = inclina * h * 0.16;
+  Offset p(double x, double y) => pies + Offset(x * h, y * h);
+  Offset arriba(double x, double y) => pies + Offset(x * h + dx, y * h + baja);
+  void miembro(Offset a, Offset b, Offset c, double grosor, Color color) {
+    final Path via = Path()
+      ..moveTo(a.dx, a.dy)
+      ..lineTo(b.dx, b.dy)
+      ..lineTo(c.dx, c.dy);
+    final Paint linea = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas.drawPath(via, linea
+      ..strokeWidth = grosor * h + 3
+      ..color = tinta);
+    canvas.drawPath(via, linea
+      ..strokeWidth = grosor * h
+      ..color = color);
+  }
+
+  // Piernas.
+  for (final double l in const [-1.0, 1.0]) {
+    miembro(p(l * 0.065, -0.46) + Offset(dx * 0.4, baja), p(l * (0.10 + 0.03 * doblado), -0.24) + Offset(0, baja * 0.5),
+        p(l * 0.12, -0.02), 0.085, piel);
+  }
+  // Tronco.
+  final Path tronco = Path()
+    ..moveTo(arriba(-0.15, -0.74).dx, arriba(-0.15, -0.74).dy)
+    ..quadraticBezierTo(arriba(0, -0.80).dx, arriba(0, -0.80).dy, arriba(0.15, -0.74).dx, arriba(0.15, -0.74).dy)
+    ..lineTo(arriba(0.085, -0.47).dx - dx * 0.6, arriba(0.085, -0.47).dy)
+    ..lineTo(arriba(-0.085, -0.47).dx - dx * 0.6, arriba(-0.085, -0.47).dy)
+    ..close();
+  canvas.drawPath(tronco, Paint()..color = piel);
+  canvas.drawPath(tronco, Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 2
+    ..strokeJoin = StrokeJoin.round
+    ..color = tinta);
+  canvas.drawLine(arriba(0, -0.70), arriba(0, -0.52) - Offset(dx * 0.5, 0), Paint()
+    ..strokeWidth = 1.5
+    ..color = sombra);
+  // El pantalón, con su cinturilla.
+  final Offset cad = Offset(dx * 0.4, baja);
+  final Path corto = Path()
+    ..moveTo(p(-0.095, -0.50).dx + cad.dx, p(-0.095, -0.50).dy + cad.dy)
+    ..lineTo(p(0.095, -0.50).dx + cad.dx, p(0.095, -0.50).dy + cad.dy)
+    ..lineTo(p(0.145, -0.31).dx + cad.dx, p(0.145, -0.31).dy + cad.dy)
+    ..lineTo(p(0.025, -0.30).dx + cad.dx, p(0.025, -0.30).dy + cad.dy)
+    ..lineTo(p(0, -0.39).dx + cad.dx, p(0, -0.39).dy + cad.dy)
+    ..lineTo(p(-0.025, -0.30).dx + cad.dx, p(-0.025, -0.30).dy + cad.dy)
+    ..lineTo(p(-0.145, -0.31).dx + cad.dx, p(-0.145, -0.31).dy + cad.dy)
+    ..close();
+  canvas.drawPath(corto, Paint()..color = pantalon);
+  canvas.drawPath(corto, Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 2
+    ..strokeJoin = StrokeJoin.round
+    ..color = tinta);
+  canvas.drawLine(p(-0.095, -0.48) + cad, p(0.095, -0.48) + cad, Paint()
+    ..strokeWidth = h * 0.03
+    ..color = tinta);
+  // Cabeza.
+  final Offset cabeza = arriba(0, -0.885) + Offset(dx * 0.25, 0);
+  final double r = h * 0.095;
+  canvas.drawCircle(cabeza, r + 1.5, Paint()..color = tinta);
+  canvas.drawCircle(cabeza, r, Paint()..color = piel);
+  canvas.drawArc(Rect.fromCircle(center: cabeza, radius: r), pi * 1.02, pi * 0.96, false, Paint()..color = pelo);
+  final Paint ojo = Paint()..color = tinta;
+  canvas.drawCircle(cabeza + Offset(-r * 0.36, r * 0.08), r * 0.11, ojo);
+  canvas.drawCircle(cabeza + Offset(r * 0.36, r * 0.08), r * 0.11, ojo);
+  // Brazos y guantes, por delante.
+  final double g = guardia.clamp(0.0, 1.0);
+  final List<Offset> puntas = manos != null
+      ? [manos.$1, manos.$2]
+      : [
+          for (final double l in const [-1.0, 1.0]) Offset.lerp(arriba(l * 0.19, -0.43), arriba(l * 0.075, -0.79), g)!,
+        ];
+  for (int i = 0; i < 2; i++) {
+    final double l = i == 0 ? -1 : 1;
+    final Offset codo = Offset.lerp(arriba(l * 0.21, -0.58), arriba(l * 0.17, -0.56), g)!;
+    miembro(arriba(l * 0.14, -0.73), codo, puntas[i], 0.062, piel);
+    final double rg = h * (guantes ? 0.052 : 0.036);
+    canvas.drawCircle(puntas[i], rg + 1.5, Paint()..color = tinta);
+    canvas.drawCircle(puntas[i], rg, Paint()..color = guantes ? pantalon : piel);
+    canvas.drawCircle(puntas[i] + Offset(-rg * 0.3, -rg * 0.3), rg * 0.28, Paint()..color = const Color(0x59FFFFFF));
   }
 }
 
@@ -610,37 +832,44 @@ class _CombaPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final double w = size.width, h = size.height;
-    final double cx = w / 2, suelo = h * 0.86;
+    final double cx = w / 2, suelo = h * 0.90;
     // Salta justo cuando pasa la cuerda.
     final double cerca = (1 - (giro - 0.5).abs() / 0.18).clamp(0.0, 1.0);
-    final double alto = cerca * h * 0.12;
-    final Paint cuerpo = Paint()
-      ..color = AppColors.silver
-      ..strokeWidth = 6
-      ..strokeCap = StrokeCap.round;
-    final double pies = suelo - alto;
-    canvas.drawLine(Offset(cx - 8, pies), Offset(cx, pies - h * 0.24), cuerpo);
-    canvas.drawLine(Offset(cx + 8, pies), Offset(cx, pies - h * 0.24), cuerpo);
-    canvas.drawLine(Offset(cx, pies - h * 0.24), Offset(cx, pies - h * 0.48), cuerpo);
-    canvas.drawCircle(Offset(cx, pies - h * 0.57), h * 0.07, Paint()..color = AppColors.silver);
-    final double manoY = pies - h * 0.3;
-    canvas.drawLine(Offset(cx, pies - h * 0.42), Offset(cx - 24, manoY), cuerpo);
-    canvas.drawLine(Offset(cx, pies - h * 0.42), Offset(cx + 24, manoY), cuerpo);
+    final double salto = cerca * h * 0.12;
+    final double alto = h * 0.72;
+    final Offset pies = Offset(cx, suelo - salto);
+    _lona(canvas, Offset(cx, suelo), alto * 0.55, cerca);
+    // Las dos empuñaduras, a la altura de la cadera.
+    final Offset izq = pies + Offset(-alto * 0.27, -alto * 0.47), der = pies + Offset(alto * 0.27, -alto * 0.47);
     // La cuerda: su punto bajo sube y baja con la vuelta.
     final double bajo = giro < 0.5 ? giro * 2 : (1 - giro) * 2; // 0 arriba, 1 abajo
-    final double yCuerda = h * 0.06 + (suelo - h * 0.06) * bajo;
+    final double yCuerda = h * 0.04 + (suelo + 2 - h * 0.04) * bajo;
     final Path cuerda = Path()
-      ..moveTo(cx - 24, manoY)
-      ..quadraticBezierTo(cx, yCuerda * 2 - manoY, cx + 24, manoY);
-    canvas.drawPath(cuerda,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 3
-          ..color = cerca > 0 ? AppColors.gold : tinta);
-    canvas.drawLine(Offset(w * 0.18, suelo + 4), Offset(w * 0.82, suelo + 4),
-        Paint()
-          ..color = AppColors.border
-          ..strokeWidth = 2);
+      ..moveTo(izq.dx, izq.dy)
+      ..cubicTo(cx - alto * 0.62, yCuerda * 1.33 - izq.dy * 0.33, cx + alto * 0.62, yCuerda * 1.33 - der.dy * 0.33, der.dx, der.dy);
+    final bool delante = giro < 0.5;
+    void pintaCuerda() {
+      final Paint linea = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round;
+      canvas.drawPath(cuerda, linea
+        ..strokeWidth = delante ? 6 : 4
+        ..color = const Color(0xFF111113));
+      canvas.drawPath(cuerda, linea
+        ..strokeWidth = delante ? 3.5 : 2
+        ..color = cerca > 0 ? AppColors.gold : tinta.withValues(alpha: delante ? 1 : 0.6));
+    }
+
+    if (!delante) pintaCuerda();
+    _figura(canvas, pies, alto, pantalon: tinta, doblado: cerca > 0 ? 0 : 0.5, manos: (izq, der), guantes: false);
+    if (delante) pintaCuerda();
+    // Los mangos.
+    final Paint mango = Paint()
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round
+      ..color = AppColors.silver;
+    canvas.drawLine(izq, izq + const Offset(-6, 3), mango);
+    canvas.drawLine(der, der + const Offset(6, 3), mango);
   }
 
   @override
@@ -717,7 +946,7 @@ class _SueloGameState extends State<SueloGame> with SingleTickerProviderStateMix
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       _Escena(
         instruccion: 'Que el peso no salga de la franja',
-        alto: 120,
+        alto: 180,
         child: AnimatedBuilder(
           animation: _reloj,
           builder: (_, _) => CustomPaint(
@@ -747,18 +976,21 @@ class _PesoPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final double w = size.width, h = size.height;
     final double cx = w / 2, medio = w * 0.42;
-    canvas.drawRect(Rect.fromLTRB(cx - medio * SueloGame.franja, h * 0.16, cx + medio * SueloGame.franja, h * 0.74),
+    canvas.drawRect(Rect.fromLTRB(cx - medio * SueloGame.franja, h * 0.04, cx + medio * SueloGame.franja, h * 0.22),
         Paint()..color = AppColors.gold.withValues(alpha: 0.28));
-    canvas.drawLine(Offset(cx - medio, h * 0.45), Offset(cx + medio, h * 0.45),
+    canvas.drawLine(Offset(cx - medio, h * 0.13), Offset(cx + medio, h * 0.13),
         Paint()
           ..color = AppColors.border
           ..strokeWidth = 2);
     final bool bien = donde.abs() <= SueloGame.franja;
-    final Offset c = Offset(cx + donde * medio, h * 0.45);
-    canvas.drawCircle(c, h * 0.16, Paint()..color = bien ? AppColors.success : AppColors.danger);
-    canvas.drawCircle(c, h * 0.06, Paint()..color = AppColors.bg);
+    final Color color = bien ? AppColors.success : AppColors.danger;
+    final Offset c = Offset(cx + donde * medio, h * 0.13);
+    canvas.drawCircle(c, h * 0.065, Paint()..color = color);
+    canvas.drawCircle(c, h * 0.024, Paint()..color = AppColors.bg);
+    // Tú montado encima: el tronco se te va con el peso.
+    _montada(canvas, Offset(cx, h * 0.83), h * 0.42, pantalon: color, rival: AppTheme.rival, inclina: donde.clamp(-1.0, 1.0));
     // Lo que queda de tiempo.
-    canvas.drawRect(Rect.fromLTWH(w * 0.08, h * 0.86, w * 0.84 * queda, 5), Paint()..color = tinta);
+    canvas.drawRect(Rect.fromLTWH(w * 0.08, h * 0.92, w * 0.84 * queda, 5), Paint()..color = tinta);
   }
 
   @override
@@ -840,11 +1072,18 @@ class _EsquivaGameState extends State<EsquivaGame> with SingleTickerProviderStat
         instruccion: 'Apártate al lado contrario del golpe',
         alto: 130,
         child: Stack(children: [
+          const Align(
+            alignment: Alignment(0, -0.55),
+            child: SizedBox(width: 80, height: 84, child: CustomPaint(painter: _TuFiguraPainter())),
+          ),
           AnimatedAlign(
             duration: Duration(milliseconds: _lanzado ? 90 : 240),
-            alignment: Alignment(lado * (_lanzado ? 0.7 : 0.25), 0),
-            child: Icon(Icons.sports_mma, size: 56,
-                color: _lanzado ? AppTheme.rival : AppColors.muted),
+            alignment: Alignment(lado * (_lanzado ? 0.42 : 0.8), -0.35),
+            child: SizedBox(
+              width: 62,
+              height: 48,
+              child: CustomPaint(painter: _GuantePainter(lado: lado, color: _lanzado ? AppTheme.rival : AppColors.muted)),
+            ),
           ),
           Align(
             alignment: Alignment.bottomCenter,
@@ -866,6 +1105,68 @@ class _EsquivaGameState extends State<EsquivaGame> with SingleTickerProviderStat
     ]);
   }
 
+}
+
+/// Tú, en guardia, mientras el guante decide por dónde entra.
+class _TuFiguraPainter extends CustomPainter {
+  const _TuFiguraPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Offset pies = Offset(size.width / 2, size.height - 2);
+    _lona(canvas, pies, size.height * 0.5, 0);
+    _figura(canvas, pies, size.height * 0.98, pantalon: AppTheme.skin.primary, doblado: 0.6);
+  }
+
+  @override
+  bool shouldRepaint(covariant _TuFiguraPainter old) => false;
+}
+
+/// El guante que viene: [lado] -1 entra por la izquierda, 1 por la derecha.
+class _GuantePainter extends CustomPainter {
+  final int lado;
+  final Color color;
+  const _GuantePainter({required this.lado, required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double w = size.width, h = size.height;
+    canvas.save();
+    if (lado > 0) {
+      canvas.translate(w, 0);
+      canvas.scale(-1, 1);
+    }
+    // Las estelas del golpe, por detrás.
+    final Paint estela = Paint()
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 2.5
+      ..color = color.withValues(alpha: 0.55);
+    for (final double y in const [0.28, 0.5, 0.72]) {
+      canvas.drawLine(Offset(0, h * y), Offset(w * (y == 0.5 ? 0.24 : 0.18), h * y), estela);
+    }
+    final Path guante = Path()
+      ..moveTo(w * 0.34, h * 0.22)
+      ..cubicTo(w * 0.52, -h * 0.02, w * 1.02, h * 0.06, w * 0.97, h * 0.50)
+      ..cubicTo(w * 0.93, h * 0.94, w * 0.58, h * 1.0, w * 0.36, h * 0.80)
+      ..close();
+    final Path muneca = Path()
+      ..addRRect(RRect.fromRectAndRadius(Rect.fromLTRB(w * 0.22, h * 0.24, w * 0.38, h * 0.78), Radius.circular(h * 0.08)));
+    final Paint borde = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5
+      ..strokeJoin = StrokeJoin.round
+      ..color = const Color(0xFF111113);
+    canvas.drawPath(guante, Paint()..color = color);
+    canvas.drawPath(guante, borde);
+    canvas.drawArc(Rect.fromLTRB(w * 0.46, h * 0.46, w * 0.86, h * 0.90), pi * 1.05, pi * 0.8, false, borde);
+    canvas.drawCircle(Offset(w * 0.78, h * 0.28), h * 0.09, Paint()..color = const Color(0x66FFFFFF));
+    canvas.drawPath(muneca, Paint()..color = const Color(0xFFF4F2EC));
+    canvas.drawPath(muneca, borde);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _GuantePainter old) => old.lado != lado || old.color != color;
 }
 
 /// Un botón grande de izquierda o derecha.
@@ -893,11 +1194,15 @@ class _BotonDeLado extends StatelessWidget {
             side: BorderSide(color: activo ? tinta : AppColors.border, width: activo ? 1.5 : 1),
           ),
         ),
-        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Icon(icono, size: 16, color: AppColors.text),
-          const SizedBox(width: 6),
-          Tx(texto.toUpperCase(), style: AppTheme.display(size: 14)),
-        ]),
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(icono, size: 16, color: AppColors.text),
+            const SizedBox(width: 6),
+            Tx(texto.toUpperCase(), style: AppTheme.display(size: 14)),
+          ]),
+        ),
       ),
     );
   }

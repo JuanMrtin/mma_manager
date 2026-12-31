@@ -135,7 +135,11 @@ extension DeportesDeLaPartida on Manager {
   }
 
   OrgDeporte? get orgDeLaNoche => scheduledFight == null ? null : orgDeDeporte(scheduledFight!.orgDeporte);
-  bool get esDiaDeTorneo => deporteDeLaNoche != null && disciplina(deporteDeLaNoche!).formato == Formato.torneo;
+  /// La noche va al tapiz: un cuadro o un combate suelto contra alguien.
+  bool get esNocheDeTapiz => deporteDeLaNoche != null && disciplina(deporteDeLaNoche!).formato == Formato.torneo;
+  /// Un cuadro, sin rival firmado. Un combate suelto de tapiz, con su rival,
+  /// cuenta como cualquier pelea: se aplaza, sale con su nombre y no es torneo.
+  bool get esDiaDeTorneo => esNocheDeTapiz && scheduledFight!.atleta <= 0;
 
   // ── EL MUNDO ──────────────────────────────────────────────────────────────
 
