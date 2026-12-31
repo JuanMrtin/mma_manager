@@ -6375,7 +6375,7 @@ class _Retrato extends CustomPainter {
 // ── Para las cinemáticas (widgets/cinematica_ui.dart) ──
 
 /// Una postura suelta, para las escenas.
-enum PoseDeCine { guardia, victoria, espera, andar }
+enum PoseDeCine { guardia, victoria, espera, andar, portador, plantado }
 
 /// Un luchador ya dibujado como imagen: moverlo no cuesta nada. Las posiciones
 /// van en píxeles de la imagen; [u] es lo que mide de pie.
@@ -6397,6 +6397,10 @@ _Postura _paso(double fase) {
       hD: -20 * sin(a), cD: -20 * sin(a) + 22, hT: 20 * sin(a), cT: 20 * sin(a) + 22,
       mD: muslo(a), rD: espinilla(a), mT: muslo(a + pi), rT: espinilla(a + pi));
 }
+
+/// Los brazos de quien lleva la bandera: abiertos y en alto, una esquina en
+/// cada mano.
+_Postura _conLaTela(_Postura p) => p.con(tronco: 1, cabeza: -5, hD: 108, cD: 146, hT: 252, cT: 214);
 
 Future<void> cargarTexturasDeCine() => _Texturas.cargar();
 
@@ -6475,6 +6479,8 @@ LuchadorDeCine dibujarLuchadorDeCine(String nombre, Color esquina, PoseDeCine po
     PoseDeCine.victoria => _victoriaDeCine,
     PoseDeCine.espera => _esperaP,
     PoseDeCine.andar => _paso(fase),
+    PoseDeCine.portador => _conLaTela(_paso(fase)),
+    PoseDeCine.plantado => _conLaTela(_esperaP),
   };
   final _Huesos h = _Huesos.de(p);
   final _Escena e = _Escena(_Fotograma(

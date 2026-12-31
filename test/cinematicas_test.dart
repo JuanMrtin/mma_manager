@@ -43,7 +43,7 @@ Future<BuildContext> _monta(WidgetTester tester, {bool quieto = false}) async {
 
 /// Deja que carguen la foto y se dibujen los luchadores.
 Future<void> _carga(WidgetTester tester) async {
-  for (int i = 0; i < 25; i++) {
+  for (int i = 0; i < 45; i++) {
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
     await tester.pump(const Duration(milliseconds: 1));
   }
