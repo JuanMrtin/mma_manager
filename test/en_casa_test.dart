@@ -53,6 +53,9 @@ void main() {
     ));
     await t.pump(const Duration(seconds: 1));
     await t.scrollUntilVisible(find.byKey(const Key('perro_0')), 200, scrollable: find.byType(Scrollable).first);
+    // Con la fuente ancha de las pruebas puede quedar construido pero fuera de la vista.
+    await t.ensureVisible(find.byKey(const Key('perro_0')));
+    await t.pump(const Duration(seconds: 1));
     await t.tap(find.byKey(const Key('perro_0')));
     await t.pump(const Duration(seconds: 1));
     expect(m.perro, isNotNull);

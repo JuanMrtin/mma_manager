@@ -203,7 +203,8 @@ void main() {
       await t.tap(find.text('EMPEZAR'));
       await t.pump();
       await t.pump(const Duration(milliseconds: 360));
-      expect(t.takeException(), isNull);
+      final Object? roto = t.takeException();
+      expect(roto, isNull, reason: '$nombre ${roto is FlutterError ? roto.toStringDeep() : ''}');
       await foto(t, 'minijuegos', nombre);
       // La comba y el suelo se mueven: otras dos fotos a media vuelta.
       if (juego == Minijuego.comba || juego == Minijuego.suelo) {
