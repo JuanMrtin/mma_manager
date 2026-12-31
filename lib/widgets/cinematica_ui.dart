@@ -307,7 +307,7 @@ class _CinematicaScreenState extends State<CinematicaScreen> with SingleTickerPr
           _arriba = dibuja(c.nombre, esquina, PoseDeCine.victoria);
           // Alguien de tu equipo, un paso por detrás.
           final bool bandera = c.bandera.isNotEmpty;
-          LuchadorDeCine delEquipo(PoseDeCine p, [double fase = 0]) => dibuja('${c.nombre} · rincón', esquina, p,
+          LuchadorDeCine delEquipo(PoseDeCine p, [double fase = 0]) => dibuja('${c.nombre} #2', esquina, p,
               fase: fase,
               mide: alto * 0.82,
               camiseta: Color.lerp(esquina, const Color(0xFF15110F), 0.22),

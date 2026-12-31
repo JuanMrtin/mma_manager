@@ -1194,11 +1194,15 @@ class _BotonDeLado extends StatelessWidget {
             side: BorderSide(color: activo ? tinta : AppColors.border, width: activo ? 1.5 : 1),
           ),
         ),
-        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Icon(icono, size: 16, color: AppColors.text),
-          const SizedBox(width: 6),
-          Tx(texto.toUpperCase(), style: AppTheme.display(size: 14)),
-        ]),
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Icon(icono, size: 16, color: AppColors.text),
+            const SizedBox(width: 6),
+            Tx(texto.toUpperCase(), style: AppTheme.display(size: 14)),
+          ]),
+        ),
       ),
     );
   }
