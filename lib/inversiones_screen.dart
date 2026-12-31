@@ -105,18 +105,22 @@ class _InversionesScreenState extends State<InversionesScreen> {
               ),
             ]),
           ),
-          SizedBox(
-            height: 50,
-            child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(14, 8, 8, 6), children: [
-              chip(PaginaDeInversiones.tuyas, 'Tuyas'),
-              chip(PaginaDeInversiones.negocios, 'Negocios'),
-              chip(PaginaDeInversiones.promotoras, 'Promotoras'),
-              for (final (String id, String nombre, _) in widget.extras)
-                Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: ChipCinta(nombre, key: Key('inversiones_$id'), elegida: otra?.$1 == id, onTap: () => setState(() => _extra = id)),
-                ),
-            ]),
+          // Todas a la vista: ninguna queda escondida a un lado.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 8, 8, 6),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Wrap(runSpacing: 6, children: [
+                chip(PaginaDeInversiones.tuyas, 'Tuyas'),
+                chip(PaginaDeInversiones.negocios, 'Negocios'),
+                chip(PaginaDeInversiones.promotoras, 'Promotoras'),
+                for (final (String id, String nombre, _) in widget.extras)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: ChipCinta(nombre, key: Key('inversiones_$id'), elegida: otra?.$1 == id, onTap: () => setState(() => _extra = id)),
+                  ),
+              ]),
+            ),
           ),
           Expanded(
             child: otra != null

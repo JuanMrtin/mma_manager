@@ -203,6 +203,10 @@ void main() {
     // Entrenando no hay Esquina ni Personal: solo tu representante.
     expect(find.byKey(const Key('equipo_esquina')), findsNothing);
     expect(find.byKey(const Key('app-imagen')), findsNothing);
+    for (int i = 0; i < 3 && find.byKey(const Key('app-video')).evaluate().isEmpty; i++) {
+      await t.drag(find.byKey(const Key('paginasApps')), const Offset(-300, 0));
+      await _esperar(t);
+    }
     await t.tap(find.byKey(const Key('app-video')));
     await _esperar(t);
     await _foto(t, 'oficio_4_video');

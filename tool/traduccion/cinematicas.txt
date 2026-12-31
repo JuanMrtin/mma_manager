@@ -58,9 +58,9 @@ ES: Cinemáticas
 EN: Cinematics
 PT: Cinemáticas
 
-ES: La salida a la jaula, el cinturón y los momentos grandes, como una escena.
-EN: The cage walk, the belt and the big moments, as a scene.
-PT: A entrada na jaula, o cinturão e os grandes momentos, como uma cena.
+ES: La salida, el cinturón y los momentos grandes, como una escena.
+EN: The walkout, the belt and the big moments, as a scene.
+PT: A entrada, o cinturão e os grandes momentos, como uma cena.
 
 ES: Abre {0}
 EN: {0} opens

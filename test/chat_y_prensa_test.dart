@@ -213,11 +213,15 @@ void main() {
     await _esperar(t);
     expect(find.byKey(const Key('listaDeChats')), findsOneWidget);
     await _foto(t, 'chat_1_lista');
+    await t.ensureVisible(find.byKey(const Key('chat-${kGrupoVestuario}')));
+    await t.pump(const Duration(milliseconds: 300));
     await t.tap(find.byKey(const Key('chat-${kGrupoVestuario}')));
     await _esperar(t);
     await _foto(t, 'chat_2_grupo');
     await t.tap(find.byKey(const Key('volverDelChat')));
     await _esperar(t);
+    await t.ensureVisible(find.byKey(const Key('chat-$kMama')));
+    await t.pump(const Duration(milliseconds: 300));
     await t.tap(find.byKey(const Key('chat-$kMama')));
     await _esperar(t);
     expect(find.byKey(const Key('respuestasDelChat')), findsOneWidget);
@@ -232,6 +236,8 @@ void main() {
     await _foto(t, 'chat_5_contestado');
     await t.tap(find.byKey(const Key('volverDelChat')));
     await _esperar(t);
+    await t.ensureVisible(find.byKey(const Key('chat-$kPeriodista')));
+    await t.pump(const Duration(milliseconds: 300));
     await t.tap(find.byKey(const Key('chat-$kPeriodista')));
     await _esperar(t);
     await _foto(t, 'chat_6_periodista');

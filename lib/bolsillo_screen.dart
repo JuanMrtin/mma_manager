@@ -116,17 +116,20 @@ class _BolsilloScreenState extends State<BolsilloScreen> {
             ]),
           ),
           if (paginas.length > 1)
-          SizedBox(
-            height: 50,
-            child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(14, 8, 8, 6), children: [
-              for (final p in paginas)
-                chip(p, switch (p) {
-                  PaginaDelBolsillo.vives => 'Cómo vives',
-                  PaginaDelBolsillo.debes => 'Lo que debes',
-                  PaginaDelBolsillo.aMedias => 'A medias',
-                  PaginaDelBolsillo.coche => 'Coche',
-                }),
-            ]),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 8, 8, 6),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Wrap(runSpacing: 6, children: [
+                for (final p in paginas)
+                  chip(p, switch (p) {
+                    PaginaDelBolsillo.vives => 'Cómo vives',
+                    PaginaDelBolsillo.debes => 'Lo que debes',
+                    PaginaDelBolsillo.aMedias => 'A medias',
+                    PaginaDelBolsillo.coche => 'Coche',
+                  }),
+              ]),
+            ),
           ),
           Expanded(
             child: ListaPorPartes(

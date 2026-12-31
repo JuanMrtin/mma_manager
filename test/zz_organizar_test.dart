@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mma_manager/app_lang.dart';
 import 'package:mma_manager/app_prefs.dart';
 import 'package:mma_manager/home_screen.dart';
 import 'package:mma_manager/theme/app_theme.dart';
@@ -100,4 +101,53 @@ void main() {
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 6));
   });
+
+  // Cada resultado del buscador lleva a algún sitio sin romper nada.
+  for (final lang in ['es', 'en', 'pt']) {
+    testWidgets('buscar entero y cada resultado ($lang)', (t) async {
+      t.view.physicalSize = const Size(360 * 3, 640 * 3);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+      await setLang(lang);
+      addTearDown(() => setLang('es'));
+      const ids = ['saldo', 'negocios', 'promotoras', 'aMedias', 'academia', 'casa', 'coche', 'familia', 'deudas', 'tren',
+        'marcas', 'esquina', 'personal', 'agente', 'contrato', 'clinica', 'vida', 'deportes', 'agenda', 'mensajes', 'buzon',
+        'noticias', 'redes', 'tubo', 'imagen', 'video', 'tuNegocio', 'tuEquipo', 'logros', 'vitrina', 'cartas', 'archivo',
+        'guia', 'entrenar', 'mudarte', 'peso', 'cabeza', 'atributos', 'potencial', 'historial', 'retirarte', 'ranking',
+        'tienda', 'ajustes'];
+      for (final String id in ids) {
+        final m = carreraConDinero(dinero: 640000);
+        await t.pumpWidget(MaterialApp(key: UniqueKey(), theme: AppTheme.theme, home: HomeScreen(manager: m)));
+        await _esperar(t, 6);
+        await t.tap(find.byKey(const Key('botonMovil')));
+        await _esperar(t, 6);
+        for (int i = 0; i < 4 && find.byKey(const Key('app-buscar')).evaluate().isEmpty; i++) {
+          await t.drag(find.byKey(const Key('paginasApps')), const Offset(-300, 0));
+          await _esperar(t, 4);
+        }
+        await t.tap(find.byKey(const Key('app-buscar')));
+        await _esperar(t, 6);
+        final f = find.byKey(Key('ir_$id'));
+        final lista = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down);
+        for (int i = 0; i < 40 && f.evaluate().isEmpty; i++) {
+          await t.drag(lista.last, const Offset(0, -250), warnIfMissed: false);
+          await _esperar(t, 2);
+        }
+        if (f.evaluate().isEmpty) {
+          debugPrint('$lang NO SALE: $id');
+        } else {
+          await t.ensureVisible(f);
+          await _esperar(t, 2);
+          await t.tap(f, warnIfMissed: false);
+          await _esperar(t, 10);
+        }
+        final Object? e = t.takeException();
+        if (e != null) debugPrint('$lang FALLO EN $id: $e');
+        expect(e, isNull, reason: '$lang $id');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 6));
+      }
+    });
+  }
+
 }
