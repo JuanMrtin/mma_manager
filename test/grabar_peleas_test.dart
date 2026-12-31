@@ -11,7 +11,7 @@
 // Y andando paso a paso hasta la reja, que entra en plano según se acercan,
 // sin que el árbitro cruce la pantalla de un salto ni floten al acabar. La de
 // MMA, a treinta por segundo, y la parada paso a paso. Los dos a treinta, con
-// el ritmo que se adapta al móvil.
+// el ritmo que se adapta al móvil y el árbitro dentro toda la pelea.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;

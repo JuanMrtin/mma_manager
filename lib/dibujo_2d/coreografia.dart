@@ -1520,16 +1520,27 @@ class _Montador {
             capas: _Capas.normal);
         quedaAsi = _tambaleoP;
       }
+      // En el ring, con el otro en la lona, cuenta antes de pararlo. En MMA no
+      // se cuenta nunca.
+      double despues = 0;
+      if (deRing) {
+        for (int i = 0; i < 6; i++) {
+          arbitro = juez(i.isEven ? _esperaP.con(tronco: 14, hD: 160, cD: 178) : _esperaP.con(tronco: 22, hD: 86, cD: 96), 0.70);
+          clave(ini + 1400 + 260 * i, _lados(q, _esperaP.en(-0.72 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
+          if (i.isOdd) sonido(ini + 1400 + 260 * i, Sfx.whoosh);
+        }
+        despues = 1650;
+      }
       // Se mete en medio y cruza los brazos, dos veces.
       arbitro = para;
-      clave(ini + 1300, _lados(q, _guardia(-0.24 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
+      clave(ini + despues + 1300, _lados(q, _guardia(-0.24 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
       arbitro = agita;
-      clave(ini + 1500, _lados(q, _guardia(-0.30 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
+      clave(ini + despues + 1500, _lados(q, _guardia(-0.30 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
       arbitro = para;
-      clave(ini + 1700, _lados(q, _victoriaP.en(-0.34 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
+      clave(ini + despues + 1700, _lados(q, _victoriaP.en(-0.34 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
       // Y se queda con el caído.
       arbitro = juez(quedaAsi.alto > 0.4 ? _juezAtentoP.con(tronco: 24, hD: 64, cD: 84) : atiende, 0.72);
-      clave(ini + 2150, _lados(q, _victoriaP.en(-0.36 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
+      clave(ini + despues + 2150, _lados(q, _victoriaP.en(-0.36 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
     }
     final _Par ultimo = (_mover(claves.last.a, -corre), _mover(claves.last.r, -corre));
     // El que gana no se queda quieto: salta con los brazos arriba.
