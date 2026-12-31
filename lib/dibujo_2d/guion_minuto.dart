@@ -389,6 +389,8 @@ Tramo guionDelMinuto({
 
   for (int q = 0; q < 2; q++) {
     for (int i = 0; i < min(2, parados[q]); i++) {
+      // Un derribo se defiende de pie: si están abajo, primero se levantan.
+      if (_enElSueloDe(p)) pasos.add(paso(1 - q, Accion.levantarse, p = FightState.standing));
       final bool rodilla = i == 0 && conRodilla[q];
       // La rodilla es del que se defiende: se apunta aparte, sin moverse.
       pasos.add(paso(q, Accion.derriboParado, p,
