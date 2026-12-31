@@ -4,7 +4,7 @@ part of '../home_screen.dart';
 /// prensa, redes, marcas, representante, dinero y negocios (los ajustes, en la barra de arriba). Las
 /// pestañas de Negocios y Social han desaparecido de la pantalla principal.
 extension _Movil on _HomeScreenState {
-  static const List<String> _dock = ['prensa', 'redes', 'marcas', 'banco'];
+  static const List<String> _dock = ['prensa', 'redes', 'marcas', 'dinero'];
 
   int get _noticiasSinLeer => widget.manager.noticiasNuevas;
 
@@ -91,6 +91,12 @@ extension _Movil on _HomeScreenState {
   }
 
   List<PhoneApp> _appsDelMovil() => [
+        // «¿Dónde está?»: todo lo del juego, buscando por su nombre.
+        PhoneApp(
+          id: 'buscar', label: 'Buscar', icon: Icons.search,
+          colors: const [Color(0xFFF2F4F8), Color(0xFF8A93A6)],
+          builder: (ctx) => _appBuscar(ctx),
+        ),
         // Las del oficio, delante: lo primero que ves al abrir el móvil.
         ..._appsDeOficio(),
         // Entrenando, todo esto está en la pestaña del establo.
@@ -101,17 +107,12 @@ extension _Movil on _HomeScreenState {
             badge: () => widget.manager.entrenador!.puntosLibres,
             builder: (_) => _appEquipo(),
           ),
-        PhoneApp(
-          id: 'buzon', label: 'Buzón', icon: Icons.inbox,
-          colors: const [Color(0xFFFFD86B), Color(0xFFD98A00)],
-          badge: () => widget.manager.buzonSinLeer,
-          builder: (_) => AppBuzon(manager: widget.manager, alCambiar: () => _recarga(() {})),
-        ),
+        // Los chats y los avisos del buzón, juntos.
         PhoneApp(
           id: 'mensajes', label: 'Mensajes', icon: Icons.chat_bubble,
           colors: const [Color(0xFF5BE38C), Color(0xFF1E9E52)],
-          badge: () => widget.manager.mensajesSinLeer,
-          builder: (_) => AppMensajes(manager: widget.manager, alCambiar: () => _recarga(() {})),
+          badge: () => widget.manager.mensajesSinLeer + widget.manager.buzonSinLeer,
+          builder: (_) => _appDeMensajes(),
         ),
         PhoneApp(
           id: 'prensa', label: 'Prensa', icon: Icons.newspaper,
@@ -173,26 +174,11 @@ extension _Movil on _HomeScreenState {
             _buildMultiSponsorSection(),
           ]),
         ),
+        // Todo el dinero en un sitio (home/app_dinero.dart).
         PhoneApp(
-          id: 'banco', label: 'Banco', icon: Icons.account_balance,
+          id: 'dinero', label: 'Dinero', icon: Icons.account_balance,
           colors: const [Color(0xFF7FD66A), Color(0xFF2F8F2A)],
-          builder: (_) => _appBanco(),
-        ),
-        PhoneApp(
-          id: 'inversiones', label: 'Inversiones', icon: Icons.trending_up,
-          colors: const [Color(0xFF5FE0B0), Color(0xFF0F6B57)],
-          builder: (_) => InversionesScreen(
-            manager: widget.manager,
-            alCambiar: () {
-              _recarga(() {});
-              _autoSave();
-            },
-          ),
-        ),
-        PhoneApp(
-          id: 'patrimonio', label: 'Patrimonio', icon: Icons.villa,
-          colors: const [Color(0xFFFFD36B), Color(0xFFB8860B)],
-          builder: (_) => _appPatrimonio(),
+          builder: (ctx) => _appDinero(ctx),
         ),
         if (widget.manager.conVida)
         PhoneApp(
@@ -213,22 +199,12 @@ extension _Movil on _HomeScreenState {
           colors: const [Color(0xFFFF5C6C), Color(0xFFC21F3A)],
           builder: (_) => _appPromotora(),
         ),
+        // La esquina, el personal y el representante, juntos.
         PhoneApp(
-          id: 'agente', label: 'Agente', icon: Icons.business_center,
-          colors: const [Color(0xFF6C8CFF), Color(0xFF3446C9)],
-          builder: (_) => _pagina([_buildAgentSection()]),
-        ),
-        // Entrenando, la esquina eres tú: se lleva desde el establo.
-        if (!widget.manager.entrenando)
-        PhoneApp(
-          id: 'esquina', label: 'Esquina', icon: Icons.groups,
+          // Entrenando, la esquina eres tú: aquí solo queda el representante.
+          id: 'esquina', label: widget.manager.entrenando ? 'Representante' : 'Mi equipo', icon: Icons.groups,
           colors: const [Color(0xFF2ED1A3), Color(0xFF0E7C66)],
-          builder: (_) => _appEsquina(),
-        ),
-        PhoneApp(
-          id: 'negocios', label: 'Negocios', icon: Icons.storefront,
-          colors: const [Color(0xFFFFD04D), Color(0xFFE08A00)],
-          builder: (ctx) => _appNegocios(ctx),
+          builder: (_) => _appMiEquipo(),
         ),
         PhoneApp(
           id: 'clinica', label: 'Clínica', icon: Icons.local_hospital,
@@ -240,22 +216,12 @@ extension _Movil on _HomeScreenState {
           colors: const [Color(0xFFFF7BAC), Color(0xFFC2306B)],
           builder: (_) => _appAgenda(),
         ),
+        // Logros, cinturones, cartas y récords, juntos.
         PhoneApp(
-          id: 'cartas', label: 'Cartas', icon: Icons.style,
-          colors: const [Color(0xFFE8574A), Color(0xFF7A1230)],
-          badge: () => widget.manager.cartas.nuevas,
-          builder: (_) => CartasScreen(
-            manager: widget.manager,
-            alCambiar: () {
-              _recarga(() {});
-              _autoSave();
-            },
-          ),
-        ),
-        PhoneApp(
-          id: 'logros', label: 'Logros', icon: Icons.emoji_events,
+          id: 'logros', label: 'Trofeos', icon: Icons.emoji_events,
           colors: const [Color(0xFFB07CFF), Color(0xFF6B3CD6)],
-          builder: (_) => _appLogros(),
+          badge: () => widget.manager.cartas.nuevas,
+          builder: (_) => _appTrofeos(),
         ),
         if (widget.manager.modoDeDeportes != Modo.apagado)
           PhoneApp(
@@ -264,16 +230,6 @@ extension _Movil on _HomeScreenState {
             badge: () => widget.manager.losDeportes.abiertas.where((s) => s.propuesta != null || s.estado == EstadoDeSolicitud.prueba).length,
             builder: (_) => DeportesScreen(manager: widget.manager, alCambiar: () => _recarga(() {})),
           ),
-        PhoneApp(
-          id: 'vitrina', label: 'Vitrina', icon: Icons.workspace_premium,
-          colors: const [Color(0xFFFFD76A), Color(0xFF8A4B00)],
-          builder: (_) => VitrinaScreen(manager: widget.manager),
-        ),
-        PhoneApp(
-          id: 'archivo', label: 'Archivo', icon: Icons.inventory_2,
-          colors: const [Color(0xFFC6CAD1), Color(0xFF6A707A)],
-          builder: (_) => _appArchivo(),
-        ),
         PhoneApp(
           id: 'guia', label: 'Guía', icon: Icons.menu_book,
           colors: const [Color(0xFFB4E26B), Color(0xFF5E9A1F)],
@@ -290,6 +246,51 @@ extension _Movil on _HomeScreenState {
             builder: (_) => _appVestuario(),
           ),
       ];
+
+  Widget _appDeMensajes() {
+    final m = widget.manager;
+    final (String? en, _) = _tomarDestino();
+    final int avisos = m.buzonSinLeer;
+    return Pestanas(
+      clave: 'mensajes',
+      inicial: en ?? (m.mensajesSinLeer == 0 && avisos > 0 ? 'avisos' : 'chats'),
+      pestanas: [
+        (id: 'chats', nombre: 'Chats', icono: Icons.chat_bubble),
+        (id: 'avisos', nombre: avisos > 0 ? '${traducir('Avisos')} · $avisos' : 'Avisos', icono: Icons.inbox),
+      ],
+      cuerpo: (id) => id == 'avisos'
+          ? AppBuzon(manager: m, alCambiar: () => _recarga(() {}))
+          : AppMensajes(manager: m, alCambiar: () => _recarga(() {})),
+    );
+  }
+
+  Widget _appTrofeos() {
+    final m = widget.manager;
+    final (String? en, _) = _tomarDestino();
+    final int nuevas = m.cartas.nuevas;
+    return Pestanas(
+      clave: 'trofeos',
+      inicial: en,
+      pestanas: [
+        (id: 'logros', nombre: 'Logros', icono: Icons.emoji_events),
+        (id: 'vitrina', nombre: 'Vitrina', icono: Icons.workspace_premium),
+        (id: 'cartas', nombre: nuevas > 0 ? '${traducir('Cartas')} · $nuevas' : 'Cartas', icono: Icons.style),
+        (id: 'archivo', nombre: 'Récords', icono: Icons.inventory_2),
+      ],
+      cuerpo: (id) => switch (id) {
+        'vitrina' => VitrinaScreen(manager: m),
+        'cartas' => CartasScreen(
+            manager: m,
+            alCambiar: () {
+              _recarga(() {});
+              _autoSave();
+            },
+          ),
+        'archivo' => _appArchivo(),
+        _ => _appLogros(),
+      },
+    );
+  }
 
   void _abrirMovil({String? app}) {
     final m = widget.manager;
@@ -481,98 +482,6 @@ extension _Movil on _HomeScreenState {
             style: AppTheme.stat(size: 14, color: color ?? (valor >= 0 ? AppColors.success : AppColors.silver))),
       ]),
     );
-  }
-
-  Widget _appBanco() {
-    final m = widget.manager;
-    final int academia = m.academyLevel > 0 ? [0, 800, 2000, 4500][m.academyLevel] : 0;
-    final int gym = (m.currentGym == null ? 0 : m.cuotaDe(m.currentGym!)) + m.costeDeTuGimnasio;
-    final int equipo = m.costeDeTuEquipo;
-    final int especialistas = m.entrenando ? m.sueldosDelCuerpoTecnico : 0;
-    final int medicos = costeDelServicio(m.servicioMedico);
-    final int vida = m.costeDeVida;
-    final int casa = m.mantenimientoDeLaCasa;
-    final int documental = m.patrimonio.mesesDeRegalias > 0 ? m.patrimonio.regaliaMensual : 0;
-    final List<PagoAlMes> pagos = m.consecuencias.pagos;
-    final int entra = pagos.where((p) => p.alMes > 0).fold(0, (a, p) => a + p.alMes);
-    final Bolsillo b = m.bolsillo;
-    final int cuotas = b.deudas.where((d) => d.con != Acreedor.promotora).fold(0, (a, d) => a + d.cuota);
-    final int coche = b.coche?.alMes ?? 0;
-    final int aMedias = b.aMedias.fold(0, (a, x) => a + x.deEsteMes);
-    final int sale = -pagos.where((p) => p.alMes < 0).fold(0, (a, p) => a + p.alMes);
-    final int inversiones = m.rentaDeTusInversiones;
-    final int ingresos = m.totalSponsorIncome + academia + documental + m.sueldoDeEntrenador + entra + inversiones + max(0, aMedias);
-    final int gastos = m.vida.manutencion + gym + equipo + especialistas + medicos + m.currentDiet.monthlyCost + vida + casa + sale + cuotas + coche + b.papeles.alMes + max(0, -aMedias);
-    return _pagina([
-      TarjetaDelBanco(
-        titular: m.entrenando ? (m.entrenador?.nombre ?? m.currentFighter.name) : m.currentFighter.name,
-        saldo: m.money,
-        ingresosMes: ingresos,
-        gastosMes: gastos,
-      ),
-      const SizedBox(height: 14),
-      if (m.modoDeEconomia != Modo.apagado) ...[
-        FilaLinea(
-          key: const Key('verBolsillo'),
-          titulo: 'Tu bolsillo',
-          detalle: m.bolsillo.deudas.isEmpty
-              ? 'Cómo vives, lo que debes y en qué estás metido'
-              : 'Debes ${fmtDinero(m.bolsillo.loQueDebes)}',
-          icono: Icons.account_balance_wallet,
-          margin: EdgeInsets.zero,
-          onTap: () => Navigator.of(context)
-              .push(MaterialPageRoute<void>(builder: (_) => BolsilloScreen(manager: m, alCambiar: () => _recarga(() {}))))
-              .then((_) => _recarga(() {})),
-        ),
-        const SizedBox(height: 14),
-      ],
-      FilaLinea(
-        key: const Key('verInversiones'),
-        titulo: 'Tus inversiones',
-        detalle: 'Negocios y participaciones en promotoras',
-        icono: Icons.trending_up,
-        margin: EdgeInsets.zero,
-        onTap: () => Navigator.of(context)
-            .push(MaterialPageRoute<void>(
-                builder: (_) => InversionesScreen(manager: m, alCambiar: () {
-                      _recarga(() {});
-                      _autoSave();
-                    })))
-            .then((_) => _recarga(() {})),
-      ),
-      const SizedBox(height: 14),
-      Container(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
-        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(14)),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Tx('Cada mes', style: AppTheme.body(size: 15, color: AppColors.text, weight: FontWeight.w800)),
-          const SizedBox(height: 6),
-          _filaImporte('Patrocinios', m.totalSponsorIncome),
-          if (m.sueldoDeEntrenador > 0) _filaImporte('Entrenador', m.sueldoDeEntrenador),
-          if (academia > 0) _filaImporte('Academia', academia),
-          if (documental > 0) _filaImporte('Documental', documental),
-          if (inversiones > 0) _filaImporte('Inversiones', inversiones),
-          _filaImporte('Gimnasio', -gym),
-          if (equipo > 0) _filaImporte('Equipo', -equipo),
-          if (especialistas > 0) _filaImporte('Cuerpo técnico', -especialistas),
-          if (medicos > 0) _filaImporte('Servicio médico', -medicos),
-          if (m.currentDiet.monthlyCost > 0) _filaImporte('Dieta', -m.currentDiet.monthlyCost),
-          _filaImporte('Coste de vida', -vida),
-          if (casa > 0) _filaImporte('Tu casa', -casa),
-          if (m.vida.manutencion > 0) _filaImporte('Manutención', -m.vida.manutencion),
-          if (cuotas > 0) _filaImporte('Deudas', -cuotas),
-          if (coche > 0) _filaImporte('Coche', -coche),
-          if (b.papeles.alMes > 0) _filaImporte('Papeles', -b.papeles.alMes),
-          if (aMedias != 0) _filaImporte('A medias', aMedias),
-          for (final p in pagos) _filaImporte(p.concepto, p.alMes),
-          const Divider(height: 14),
-          _filaImporte('Balance mensual', ingresos - gastos,
-              color: ingresos >= gastos ? AppColors.success : AppColors.danger),
-        ]),
-      ),
-      if (m.cuentasDelAno.isNotEmpty) MovimientosDelAno(titulo: 'Movimientos de ${m.year}', cuentas: m.cuentasDelAno),
-      if (m.cuentasAnoPasado.isNotEmpty) MovimientosDelAno(titulo: 'Movimientos de ${m.year - 1}', cuentas: m.cuentasAnoPasado),
-    ]);
   }
 
   void _avisar(String texto) {
@@ -1222,151 +1131,6 @@ extension _Movil on _HomeScreenState {
       ),
     ];
   }
-
-  // Lo que cuesta cada nivel de la academia y lo que deja al mes (los mismos
-  // números que `Manager.buildAcademy`).
-  static const List<int> _precioDeAcademia = [25000, 60000, 120000];
-  static const List<int> _ingresoDeAcademia = [800, 2000, 4500];
-
-  Widget _appNegocios(BuildContext ctx) {
-    final m = widget.manager;
-    final int nivel = m.academyLevel;
-    const int precioMarca = 15000;
-    final SegundaVida? v = m.segundaVida;
-    final bool conAlguno =
-        (v?.promotora?.activa ?? false) || (v?.agencia?.activa ?? false) || (v?.mesa?.activa ?? false);
-    return _pagina([
-      // Entrenando, también puedes ser promotor, mánager o comentarista: aquí
-      // es donde se busca (antes solo estaba al final del Inicio).
-      if (m.entrenador != null)
-        _buildBusinessSection(
-          title: 'Fuera del gimnasio',
-          sectionIcon: Icons.business_center,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Tx(
-                conAlguno
-                    ? 'Tu promotora, tu agencia y la mesa, a la vez que entrenas.'
-                    : 'Monta una promotora, una agencia de mánager o siéntate en la mesa de comentaristas, a la vez que entrenas.',
-                style: AppTheme.body(size: 12.5, color: AppColors.muted)),
-            const SizedBox(height: 10),
-            CtaButton(
-              key: const Key('negociosFueraDelGimnasio'),
-              label: conAlguno ? 'Ir a tus negocios' : 'Montar una promotora o una agencia',
-              icon: Icons.stadium,
-              height: 48,
-              siguiente: true,
-              onPressed: () {
-                Navigator.of(ctx, rootNavigator: true).pop();
-                Navigator.of(context)
-                    .push(MaterialPageRoute(builder: (_) => DespuesScreen(manager: m, desdeElGimnasio: true)))
-                    .then((_) => _recarga(() {}));
-              },
-            ),
-          ]),
-        ),
-      _buildBusinessSection(
-        title: m.viveDeOtroDeporte ? 'ACADEMIA' : t('mmaAcademy'),
-        sectionIcon: Icons.school,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Tx(
-              m.viveDeOtroDeporte
-                  ? (nivel == 0 ? 'Sin academia. Abre una y cobra cada mes dando clases.' : 'Das clases y cobras cada mes, compitas o no.')
-                  : nivel == 0 ? t('noAcademy') : 'Enseñas MMA y cobras cada mes, peleando o no.',
-              style: AppTheme.body(size: 12.5, color: AppColors.muted)),
-          const SizedBox(height: 10),
-          // La escalera: los tres niveles, el tuyo en oro y el siguiente marcado.
-          Row(children: [
-            for (int n = 1; n <= 3; n++) ...[
-              if (n > 1) const SizedBox(width: 6),
-              Expanded(child: _escalonDeAcademia(n, nivel)),
-            ],
-          ]),
-          const SizedBox(height: 12),
-          if (nivel < 3) ...[
-            _precioDeNegocio(_precioDeAcademia[nivel], m.money),
-            const SizedBox(height: 8),
-            CtaButton(
-              key: const Key('negocioAcademia'),
-              label: nivel == 0 ? 'Abrir academia' : traducir('Mejorar a nivel ${nivel + 1}'),
-              icon: nivel == 0 ? Icons.school : Icons.trending_up,
-              height: 48,
-              onPressed: () => _recarga(() => _avisar(m.buildAcademy())),
-            ),
-          ] else
-            const TagChip('Nivel máximo', icono: Icons.emoji_events, color: AppColors.gold),
-        ]),
-      ),
-      _buildBusinessSection(
-        title: t('personalBrand'),
-        sectionIcon: Icons.verified,
-        child: m.hasPersonalBrand
-            ? Row(children: [
-                const MarcaDeEleccion(activa: true, lado: 20),
-                const SizedBox(width: 10),
-                Expanded(child: Tx(t('brandRegistered'), style: AppTheme.body(size: 13, color: AppColors.success))),
-              ])
-            : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Tx(t('registerBrand'), style: AppTheme.body(size: 12.5, color: AppColors.muted)),
-                const SizedBox(height: 10),
-                _precioDeNegocio(precioMarca, m.money),
-                const SizedBox(height: 8),
-                CtaButton(
-                  key: const Key('negocioMarca'),
-                  label: 'Registrar marca',
-                  icon: Icons.verified,
-                  height: 48,
-                  onPressed: m.money >= precioMarca
-                      ? () => _recarga(() => _avisar(m.buildPersonalBrand()))
-                      : null,
-                ),
-              ]),
-      ),
-    ]);
-  }
-
-  /// Un nivel de la academia: lo que deja al mes y lo que cuesta, o la marca
-  /// de hecho si ya lo tienes.
-  Widget _escalonDeAcademia(int n, int nivel) {
-    final bool hecho = nivel >= n;
-    final bool siguiente = nivel + 1 == n;
-    final Color borde = hecho
-        ? AppColors.gold.withValues(alpha: 0.75)
-        : (siguiente ? AppTheme.skin.ink.withValues(alpha: 0.7) : AppColors.border);
-    return Container(
-      padding: const EdgeInsets.fromLTRB(9, 8, 9, 9),
-      decoration: ShapeDecoration(
-        color: hecho ? Color.alphaBlend(AppColors.gold.withValues(alpha: 0.12), AppColors.card) : AppColors.card,
-        shape: CorteBorder(cut: 8, side: BorderSide(color: borde, width: hecho || siguiente ? 1.4 : 1)),
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Expanded(
-            child: Tx('${traducir('Nivel')} $n',
-                maxLines: 1, style: AppTheme.label(size: 9.5, color: hecho ? AppColors.gold : AppColors.muted)),
-          ),
-          if (hecho) const Icon(Icons.check, size: 13, color: AppColors.gold),
-        ]),
-        const SizedBox(height: 4),
-        Text('+${fmtDinero(_ingresoDeAcademia[n - 1])}',
-            maxLines: 1, style: AppTheme.stat(size: 15, color: hecho ? AppColors.gold : AppColors.text)),
-        Tx('al mes', style: AppTheme.body(size: 10.5, color: AppColors.muted)),
-        if (!hecho) ...[
-          const SizedBox(height: 4),
-          Text(fmtDinero(_precioDeAcademia[n - 1]),
-              maxLines: 1, style: AppTheme.body(size: 11, color: AppColors.silver, weight: FontWeight.w700)),
-        ],
-      ]),
-    );
-  }
-
-  /// Lo que cuesta, y lo que te falta si no llegas.
-  Widget _precioDeNegocio(int precio, int dinero) => Wrap(alignment: WrapAlignment.spaceBetween, spacing: 12, runSpacing: 2, children: [
-        Tx(traducir('Cuesta ${fmtDinero(precio)}'),
-            style: AppTheme.body(size: 12.5, color: AppColors.text, weight: FontWeight.w700)),
-        if (dinero < precio)
-          Tx(traducir('Te faltan ${fmtDinero(precio - dinero)}'),
-              style: AppTheme.body(size: 12, color: AppColors.warning, weight: FontWeight.w700)),
-      ]);
 
   /// Una cifra del vestuario: el número manda, grande y con su unidad al
   /// lado; la frase, debajo.

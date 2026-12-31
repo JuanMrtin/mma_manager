@@ -47,12 +47,22 @@ void main() {
     for (int i = 0; i < 6; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
-    final Finder icono = find.byKey(const Key('app-negocios'));
+    final Finder icono = find.byKey(const Key('app-dinero'));
     for (int i = 0; i < 3 && icono.evaluate().isEmpty; i++) {
       await t.drag(find.byKey(const Key('paginasApps')), const Offset(-300, 0));
       await t.pumpAndSettle();
     }
     await t.tap(icono, warnIfMissed: false);
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await t.tap(find.byKey(const Key('dinero_invertir')));
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await t.ensureVisible(find.byKey(const Key('inversiones_academia')));
+    await t.pump(const Duration(milliseconds: 100));
+    await t.tap(find.byKey(const Key('inversiones_academia')));
     for (int i = 0; i < 6; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }

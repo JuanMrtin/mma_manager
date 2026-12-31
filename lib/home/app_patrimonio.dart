@@ -1,23 +1,9 @@
 part of '../home_screen.dart';
 
-/// La app Patrimonio del móvil (lib/patrimonio.dart): lo que vales, tu casa y
-/// lo que hay dentro, tu gente, tu fundación, tu documental y la lista de los
-/// más ricos del MMA.
+/// Lo del patrimonio (lib/patrimonio.dart): lo que vales, tu casa y lo que
+/// hay dentro, tu gente, tu fundación, tu documental y la lista de los más
+/// ricos del MMA. Se ven en la app Dinero (home/app_dinero.dart).
 extension _AppPatrimonio on _HomeScreenState {
-  Widget _appPatrimonio() {
-    final m = widget.manager;
-    final (List<Fortuna> lista, int puesto) = m.listaDeLosMasRicos();
-    return _pagina([
-      _cabeceraPatrimonio(lista, puesto),
-      _seccionCasa(),
-      _seccionExtras(),
-      if (!m.entrenando) _seccionTuGente(),
-      _seccionFundacion(),
-      if (widget.manager.activo(Sistema.documentales) || widget.manager.patrimonio.documental >= 0) _seccionDocumental(),
-      if (!m.viveDeOtroDeporte) _seccionLista(lista, puesto),
-    ]);
-  }
-
   /// Lo que vales, sobre el fuego de oro, con tu puesto en la lista y a quién
   /// tienes delante: la meta siempre a la vista.
   Widget _cabeceraPatrimonio(List<Fortuna> lista, int puesto) {

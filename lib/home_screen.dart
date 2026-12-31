@@ -166,6 +166,8 @@ import 'campamento_de_elite.dart';
 import 'tienda_screen.dart';
 import 'tutorial.dart';
 import 'widgets/tutorial_ui.dart';
+import 'widgets/pestanas_ui.dart';
+import 'widgets/buscador_ui.dart';
 import 'widgets/tx.dart';
 import 'widgets/por_partes.dart';
 import 'gimnasios_de_la_partida.dart';
@@ -211,6 +213,8 @@ part 'home/tu_gimnasio.dart';
 part 'home/gimnasio_entrenador.dart';
 part 'home/movil.dart';
 part 'home/app_patrimonio.dart';
+part 'home/app_dinero.dart';
+part 'home/app_buscar.dart';
 IconData facilityIconData(String iconName) {
   switch (iconName) {
     case 'sports_mma':        return Icons.sports_mma;
@@ -2097,6 +2101,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
   // ==========================================================================
 
   bool _retirementShown = false;
+
+  /// Adónde ir al abrir una app desde el buscador: su pestaña y la de dentro.
+  String? _destinoEn, _destinoSub;
+
+  /// Lo pide la app al abrirse y se gasta: la siguiente vez abre como siempre.
+  (String?, String?) _tomarDestino() {
+    final (String?, String?) d = (_destinoEn, _destinoSub);
+    if (_destinoEn != null || _destinoSub != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _destinoEn = _destinoSub = null);
+    }
+    return d;
+  }
 
   /// Lleva a la pantalla de legado. El flag evita que un segundo
   /// `_postActionChecks` (autoguardado, rebuild) apile dos veces la pantalla.
@@ -4107,7 +4123,7 @@ class _TutorialSheetState extends State<_TutorialSheet> {
         ('La letra pequeña', 'Los patrocinios traen cláusulas: primas por ganar o acabar la pelea, rebajas si pierdes, exclusividad, publicaciones, actos y una cláusula moral. Léelas antes de firmar.'),
         ('Torneos de grappling', 'Si tu suelo lo vale, te invitarán (o podrás apuntarte) a torneos de jiu-jitsu y grappling: medallas, nombre y algo de cansancio.'),
         ('Tu base', 'Desde Gimnasio puedes mudarte a Las Vegas, Phuket, Majachkala, Río, Dubái, Madrid o Londres: cambian los impuestos, el coste de vida y lo que mejor se entrena allí. Tras un año, aquel público te siente suyo.'),
-        ('Tu equipo técnico', 'Tu entrenador y tu esquina tienen carácter y lealtad: piden subidas, chocan entre ellos y otros gimnasios intentan llevárselos. Unidos entrenan mejor. Lo ves en la app Esquina.'),
+        ('Tu equipo técnico', 'Tu entrenador y tu esquina tienen carácter y lealtad: piden subidas, chocan entre ellos y otros gimnasios intentan llevárselos. Unidos entrenan mejor. Lo ves en la app Mi equipo.'),
         ('Rivalidades', 'Las peleas duras, las ruedas de prensa y los encontronazos calientan una rivalidad. Con calor la pelea vende más y es una guerra; el de más calor es tu némesis. Si no pasa nada, se enfría.'),
         ('Un mundo que se mueve', 'Con el mercado vivo (opciones avanzadas al crear la partida), las promotoras quiebran, se compran, se fusionan y se roban peleadores. Lo ves en Ranking.'),
         ('Tu partida, a tu manera', 'En las opciones avanzadas eliges también cuántas lesiones y eventos hay, si la economía es generosa, si hay tentaciones y si la carrera dura unos años más.'),
@@ -4119,7 +4135,7 @@ class _TutorialSheetState extends State<_TutorialSheet> {
       'icon': Icons.smartphone,
       'title': 'EL MÓVIL',
       'items': [
-        ('Tu carrera, en el bolsillo', 'Mensajes, noticias, redes, patrocinios, banco, contrato, agente, esquina, negocios, clínica, agenda y logros viven en el móvil. El botón central de la barra lo abre.'),
+        ('Tu carrera, en el bolsillo', 'Mensajes, noticias, redes, patrocinios, dinero, contrato, tu equipo, clínica, agenda y logros viven en el móvil. El botón central de la barra lo abre. Si no encuentras algo, búscalo en Buscar.'),
         ('Globos rojos', 'Un globo en un icono avisa de que hay algo pendiente en esa app.'),
         ('El mundo no te espera', 'Los veteranos se retiran, llegan promesas nuevas y la gente sube y baja de liga. Prensa te cuenta el balance de cada año.'),
       ],

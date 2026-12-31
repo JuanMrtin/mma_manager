@@ -200,7 +200,8 @@ void main() {
     await t.tap(find.byKey(const Key('botonMovil')));
     await _esperar(t, 12);
     await _foto(t, 'oficio_3_movil_entrenador');
-    expect(find.byKey(const Key('app-esquina')), findsNothing);
+    // Entrenando no hay Esquina ni Personal: solo tu representante.
+    expect(find.byKey(const Key('equipo_esquina')), findsNothing);
     expect(find.byKey(const Key('app-imagen')), findsNothing);
     await t.tap(find.byKey(const Key('app-video')));
     await _esperar(t);

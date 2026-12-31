@@ -765,7 +765,7 @@ class _AnilloDeCuenta extends StatelessWidget {
             Tx('$hechos de $total conseguidos', style: AppTheme.body(size: 13, color: AppColors.chalk)),
             if (nuevos > 0)
               Tx('$nuevos nuevos desde la última vez', style: AppTheme.body(size: 12, color: AppColors.gold)),
-            Tx('Suman todas tus carreras. Los de cada carrera siguen en la app Logros del móvil de esa partida.',
+            Tx('Suman todas tus carreras. Los de cada carrera siguen en Trofeos, en el móvil de esa partida.',
                 style: AppTheme.body(size: 11, color: AppColors.muted)),
           ]),
         ),

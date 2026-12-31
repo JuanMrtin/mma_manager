@@ -221,6 +221,15 @@ void main() {
     m.currentFighter.dudas = 42;
     await _montar(t, m);
     await _pestana(t, 'PELEADOR');
+    // La cabeza está en el centro de desarrollo, en Cuerpo.
+    await t.tap(find.byKey(const Key('entradaDesarrollo')));
+    for (int i = 0; i < 8; i++) {
+      await t.pump(const Duration(milliseconds: 150));
+    }
+    await t.tap(find.byKey(const Key('desarrollo_cuerpo')));
+    for (int i = 0; i < 8; i++) {
+      await t.pump(const Duration(milliseconds: 150));
+    }
     expect(find.textContaining('Con dudas'), findsOneWidget);
     await _foto(t, 'realismo_4_ficha');
   });

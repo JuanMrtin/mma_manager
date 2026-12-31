@@ -55,10 +55,6 @@ ES: Tu equipo técnico
 EN: Your coaching staff
 PT: Sua equipe técnica
 
-ES: Tu entrenador y tu esquina tienen carácter y lealtad: piden subidas, chocan entre ellos y otros gimnasios intentan llevárselos. Unidos entrenan mejor. Lo ves en la app Esquina.
-EN: Your coach and your corner have personalities and loyalty: they ask for raises, clash with each other and other gyms try to poach them. Together they train you better. You can see it in the Corner app.
-PT: Seu treinador e seu córner têm personalidade e lealdade: pedem aumento, brigam entre si e outras academias tentam levá-los. Unidos, treinam melhor. Você vê isso no app Córner.
-
 ES: Rivalidades
 EN: Rivalries
 PT: Rivalidades

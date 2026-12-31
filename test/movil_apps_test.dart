@@ -145,11 +145,13 @@ void main() {
       await setLang(idioma);
       sembrarAzar(4);
       final m = await _abrirElMovil(t, const Size(360, 640));
-      for (int i = 0; i < 4 && find.byKey(const Key('app-cartas')).evaluate().isEmpty; i++) {
+      for (int i = 0; i < 4 && find.byKey(const Key('app-logros')).evaluate().isEmpty; i++) {
         await t.drag(find.byKey(const Key('paginasApps')), const Offset(-300, 0));
         await _esperar(t);
       }
-      await t.tap(find.byKey(const Key('app-cartas')));
+      await t.tap(find.byKey(const Key('app-logros')));
+      await _esperar(t);
+      await t.tap(find.byKey(const Key('trofeos_cartas')));
       await _esperar(t);
       await t.tap(find.byKey(const Key('paginaCartas_directo')));
       await _esperar(t);

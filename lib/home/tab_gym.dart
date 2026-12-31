@@ -108,9 +108,10 @@ extension _TabGym on _HomeScreenState {
           if (!enCamp || _campAction == 'train') _listaHabilidades(enCamp),
           _seccionEquipo(),
         ],
-        TutorialAncla(AnclaTutorial.peso, margen: kMargenDeTarjeta, child: _seccionPeso()),
-        _seccionDieta(),
-        _seccionVida(),
+        // El peso, la dieta y la vida, en el centro de desarrollo. En el
+        // campamento, el peso se queda también aquí: es parte del corte.
+        TutorialAncla(AnclaTutorial.peso,
+            margen: kMargenDeTarjeta, child: enCamp ? _seccionPeso() : _entradaPesoYDieta()),
         _seccionBase(),
       ],
     );
@@ -278,6 +279,22 @@ extension _TabGym on _HomeScreenState {
       _resultadoTexto = texto;
     });
     _postActionChecks();
+  }
+
+  /// El atajo desde el gimnasio a la página del cuerpo.
+  Widget _entradaPesoYDieta() {
+    final m = widget.manager;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpace.md),
+      child: FilaLinea(
+        key: const Key('entradaPeso'),
+        titulo: 'Peso, dieta y vida',
+        detalle: '${kg(m.pesoNatural)}  ·  ${traducir(m.currentDiet.displayName)}  ·  ${traducir(m.lifestyle.displayName)}',
+        icono: Icons.monitor_weight,
+        margin: EdgeInsets.zero,
+        onTap: () => _abrirDesarrollo(pagina: _PaginaDesarrollo.cuerpo),
+      ),
+    );
   }
 
   /// Tu cuerpo, el plan de dieta del campamento y el cambio de categoría.
@@ -896,27 +913,33 @@ extension _TabGym on _HomeScreenState {
         icono: Icons.people,
         resumen: m.personal.isEmpty ? 'Puedes tener a varios a la vez' : m.personal.map((s) => s.name).join(' · '),
         cifra: m.personal.isEmpty ? null : '${m.personal.length}',
-        children: [
-          for (final s in availableStaff.skip(1))
-            if (!m.noVolveria(s.name))
-              FichaDeAcademia(
-                icono: _iconoDelPersonal(s),
-                tuyo: m.personal.contains(s),
-                titulo: s.name,
-                junto: Tx(s.role, style: AppTheme.body(size: 12, color: AppColors.silver)),
-                detalle: s.description,
-                precio: traducir(m.textoDeLaPaga(s.name)),
-                boton: GhostButton(
-                  key: Key(m.personal.contains(s) ? 'despedir-${s.name}' : 'contratar-${s.name}'),
-                  label: m.personal.contains(s) ? 'Despedir' : 'Contratar',
-                  height: 40,
-                  color: m.personal.contains(s) ? AppColors.danger : AppColors.gold,
-                  onPressed: () => _recarga(() => m.personal.contains(s) ? m.despedirPersonal(s) : m.contratarPersonal(s)),
-                ),
-              ),
-        ],
+        children: _fichasDelPersonal(),
       ),
     );
+  }
+
+  /// Uno por ficha, con su botón. También en la app Mi equipo del móvil.
+  List<Widget> _fichasDelPersonal() {
+    final m = widget.manager;
+    return [
+      for (final s in availableStaff.skip(1))
+        if (!m.noVolveria(s.name))
+          FichaDeAcademia(
+            icono: _iconoDelPersonal(s),
+            tuyo: m.personal.contains(s),
+            titulo: s.name,
+            junto: Tx(s.role, style: AppTheme.body(size: 12, color: AppColors.silver)),
+            detalle: s.description,
+            precio: traducir(m.textoDeLaPaga(s.name)),
+            boton: GhostButton(
+              key: Key(m.personal.contains(s) ? 'despedir-${s.name}' : 'contratar-${s.name}'),
+              label: m.personal.contains(s) ? 'Despedir' : 'Contratar',
+              height: 40,
+              color: m.personal.contains(s) ? AppColors.danger : AppColors.gold,
+              onPressed: () => _recarga(() => m.personal.contains(s) ? m.despedirPersonal(s) : m.contratarPersonal(s)),
+            ),
+          ),
+    ];
   }
 
   IconData _iconoDelPersonal(GymStaff s) => s.weightCutBonus > 0

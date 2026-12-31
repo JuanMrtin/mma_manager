@@ -5,7 +5,7 @@ on:
 permissions:
   contents: write
 jobs:
-  capturas:
+  pantallas:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,21 +15,17 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter analyze lib test 2>&1 | grep -E "error •|warning •|info •.*cinematic" | head -30 || true
-      - run: flutter test --test-randomize-ordering-seed 3 test/cinematicas_test.dart test/traduccion_test.dart test/momentos_en_video_test.dart
-      - run: flutter test test/zz_cine_test.dart
-        if: always()
+      - run: flutter test test/zz_organizar_test.dart
+        env:
+          CAPTURAS: '1'
       - name: Subir capturas
         if: always()
         run: |
-          [ -d build/cine ] || exit 0
-          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
-          mkdir /tmp/c && cp build/cine/*.png /tmp/c/
-          for d in salida salida_boxeo campeon doble retenido oro debut retirada regreso salon gimnasio pupilo heredero rico boda hijo portada; do
-            [ -d build/video/$d ] || continue
-            ffmpeg -loglevel error -y -framerate 30 -i build/video/$d/%05d.png -vf "scale=540:-2,setsar=1" -c:v libx264 -preset medium -crf 25 -pix_fmt yuv420p /tmp/c/v_$d.mp4
-            echo "file 'v_$d.mp4'" >> /tmp/c/lista.txt
-          done
-          cd /tmp/c && ffmpeg -loglevel error -y -f concat -safe 0 -i lista.txt -c copy -movflags +faststart cinematicas.mp4; rm v_*.mp4 lista.txt; ls -l
-          git init -q && git checkout -q -b diag-capturas && git add . && git -c user.name=ci -c user.email=ci@x commit -qm capturas
+          [ -d build/capturas/organizar ] || exit 0
+          mkdir /tmp/c && cp build/capturas/organizar/*.png /tmp/c/
+          cd /tmp/c && git init -q && git checkout -q -b diag-capturas && git add . && git -c user.name=ci -c user.email=ci@x commit -qm capturas
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" diag-capturas
+      - name: Pruebas de pantallas
+        if: always()
+        run: |
+          flutter test --reporter expanded test/pantallas_360_test.dart test/tutorial_test.dart test/ayuda_test.dart test/movil_apps_test.dart test/pantallas_realismo_test.dart test/comodidad_test.dart test/mi_vida_pantalla_test.dart test/gimnasios_pantalla_test.dart test/traduccion_test.dart test/representantes_pantalla_test.dart test/negocios_entrenando_test.dart test/apps_de_oficio_test.dart test/bolsillo_pantalla_test.dart test/chat_y_prensa_test.dart test/aspecto_test.dart test/despues_test.dart test/despues_economia_test.dart test/realismo_pantalla_test.dart
