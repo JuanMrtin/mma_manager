@@ -26757,6 +26757,7 @@ const Map<String, String> kEsEn = {
   '¡Cuenta conmigo!': 'Count me in!',
   '¡Código canjeado! Tienes una ventaja de salida, el título Recomendado y el marco Amistad.': 'Code redeemed! You get a head start, the Referred title and the Friendship frame.',
   '¡Código canjeado! Tienes una ventaja de salida, el título Recomendado y el marco Amistad. Enséñale tu QR en Comparar para que reciba su premio.': 'Code redeemed! You get a head start, the Referred title and the Friendship frame. Show your friend your QR in Compare so they get their reward.',
+  '¡DE PIE!': 'ON YOUR FEET!',
   '¡DECEPCIONANTE DERROTA de {0}! - {1} SÚPER ESTRELLA': 'DISAPPOINTING LOSS for {0}! - {1} SUPERSTAR',
   '¡DEFIENDE EL DERRIBO!': 'TAKEDOWN STUFFED!',
   '¡DERRIBO!': 'TAKEDOWN!',

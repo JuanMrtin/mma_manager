@@ -4,6 +4,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/despues.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
@@ -124,6 +125,9 @@ void main() {
 
   test('un mes entero: la ropa paga, el adelanto se devuelve y todo se guarda', () async {
     SharedPreferences.setMockInitialValues({});
+    // Con la semilla puesta, la pelea pactada se disputa igual siempre: sin
+    // ella, una lesión al azar la suspendía y el adelanto no se descontaba.
+    sembrarAzar(2);
     final m = _agente();
     final f = _representar(m, (x) => ligaDeEtiqueta(x.leagueTag) == 'WOW' && x.rank >= 3 && x.rank <= 10)
       ..socialMediaFollowers = 500000;
