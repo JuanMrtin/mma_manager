@@ -159,7 +159,9 @@ void main() {
 
       for (final String p in ['INICIO', 'PELEADOR', 'ESTABLO', 'GIMNASIO', 'RANKING']) {
         await abre();
-        if (!await _toca(t, find.text(p).last.hitTestable())) continue;
+        if (find.text(p).hitTestable().evaluate().isEmpty) continue;
+        await t.tap(find.text(p).hitTestable().last, warnIfMissed: false);
+        await _esperar(t);
         await _recorre(t, '$caso · $p');
       }
 
