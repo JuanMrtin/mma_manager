@@ -278,7 +278,11 @@ class _Montador {
     // Andando, no deslizándose: el centro a la reja, en algo más de un segundo.
     corre += (meta - corre).clamp(-0.95 * pasa, 0.95 * pasa);
     _Postura? juez = arbitro;
-    if (juez != null && corre != 0) {
+    if (juez != null && corre != 0 && juez.x.abs() > 1.5) {
+      // Fuera de plano se queda fuera: la cámara se va hacia el borde y no
+      // tiene que colarse (antes cruzaba la pantalla de un salto).
+      if (juez.x.sign == corre.sign) juez = juez.en(juez.x + corre, juez.mira);
+    } else if (juez != null && corre != 0) {
       // Si está encima de ellos (para, separa), se mueve con ellos; si mira de
       // lejos, se queda del lado de dentro, sin meterse en medio.
       final double k = juez.x.abs() > 0.6 ? (corre.abs() / 0.5).clamp(0.0, 1.0) : 0;

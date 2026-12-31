@@ -8,7 +8,8 @@
 // ni quedarse atrás. Ahora, con las marcas del castigo,
 // el cansancio, las estelas y los flashes. Y con la pausa tras cada punto.
 // Y con la reja, las cuerdas y la valla, los rótulos y la cámara lenta.
-// Y andando paso a paso hasta la reja, que entra en plano según se acercan.
+// Y andando paso a paso hasta la reja, que entra en plano según se acercan,
+// sin que el árbitro cruce la pantalla de un salto.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;

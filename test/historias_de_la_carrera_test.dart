@@ -70,7 +70,7 @@ void main() {
     m.universo.principalDe = m.idDe(m.currentFighter);
     m.universo.principal = Deporte.boxeo;
     expect(m.viveDeOtroDeporte, isTrue);
-    final Hecho origen = Hecho(TipoDeHecho.pelea, 0, const [], 1, const {});
+    const Hecho origen = Hecho(id: 1, cuando: 0, tipo: TipoDeHecho.pelea);
     expect(m.escenaDe(h, 'Rafa', origen), isNull);
     expect(h.toca, greaterThan(m.currentAbsWeek - 1));
   });

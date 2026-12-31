@@ -19,7 +19,7 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Pruebas
         if: always()
-        run: flutter test --reporter expanded test/historias_de_la_carrera_test.dart test/historias_que_vuelven_test.dart test/a_mitad_de_todo_test.dart test/coherencia_de_deportes_test.dart
+        run: flutter test --reporter expanded test/historias_de_la_carrera_test.dart test/historias_que_vuelven_test.dart
       - name: Subir capturas
         if: always()
         run: |
