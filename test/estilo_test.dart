@@ -12,6 +12,7 @@ import 'package:mma_manager/imagen.dart';
 import 'package:mma_manager/momentos.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/widgets/cinematica_ui.dart';
+import 'package:mma_manager/widgets/figura_de_cine.dart';
 import 'package:mma_manager/widgets/resumen_animado.dart';
 
 import 'apoyo/capturas.dart';
@@ -42,9 +43,10 @@ void main() {
   tearDown(() => sembrarAzar(null));
 
   test('la camiseta: cuesta sacarla, se vende según quién te sigue y se ve en la grada', () {
-    expect(ventasDeCamisetas(0, 0), 0);
-    expect(ventasDeCamisetas(100000, 50), greaterThan(ventasDeCamisetas(10000, 50)));
-    expect(ventasDeCamisetas(100000, 90), greaterThan(ventasDeCamisetas(100000, 10)));
+    int ventas(int seguidores, int tiron) => ventasDeCamisetas(seguidores: seguidores, tiron: tiron);
+    expect(ventas(0, 0), 0);
+    expect(ventas(100000, 50), greaterThan(ventas(10000, 50)));
+    expect(ventas(100000, 90), greaterThan(ventas(100000, 10)));
     expect(publicoConTuCamiseta(100), 0);
     expect(publicoConTuCamiseta(200000), greaterThan(publicoConTuCamiseta(20000)));
     expect(publicoConTuCamiseta(100000000), lessThanOrEqualTo(0.45));
@@ -78,7 +80,7 @@ void main() {
 
     final m = carreraConDinero();
     m.ponerPantalon(color: 4, franja: 2, corte: 3);
-    final AspectoElegido a = AspectoElegido.fromJson(m.currentFighter.aspecto!.toJson());
+    final AspectoElegido a = AspectoElegido.fromJson(m.currentFighter.aspecto!.toJson())!;
     expect((a.pantalon, a.franja, a.corte), (4, 2, 3));
   });
 
@@ -148,7 +150,7 @@ void main() {
           theme: AppTheme.theme,
           debugShowCheckedModeBanner: false,
           builder: enmarcada,
-          home: Scaffold(body: ResumenAnimado(momentos: const [ko], yo: yo, rival: rival))));
+          home: Scaffold(body: ResumenAnimado(momentos: const [ko], yo: yo.name, rival: rival.name))));
       final int ms = ResumenAnimado.duracionDe(ko.tipo).inMilliseconds;
       await t.pump(Duration(milliseconds: (ms * 0.97).round()));
       await foto(t, 'estilo', 'celebra_${c.name}');
