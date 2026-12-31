@@ -311,6 +311,7 @@ final List<Capitulo> kCapitulos = [
         'Si llega al final, tres jueces puntúan cada asalto: diez para quien lo gana y nueve o menos para el otro.',
         'Cuenta primero el daño, después la presión y al final quién mandó en la jaula.',
         'Los jueces son personas: a dos les puede gustar una pelea distinta.',
+        'Con un corte feo el árbitro para y el médico mira: puedes insistir en que ves bien, o dejar que lo limpie a riesgo de que lo pare.',
       ],
       decides: ['Asegurar un asalto o buscar el final.', 'Dejar algo para los últimos segundos, que se recuerdan.'],
       trae: [

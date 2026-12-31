@@ -482,3 +482,51 @@ ES: {0} saca su propia camiseta.
 EN: {0} releases their own shirt.
 PT: {0} lança a sua própria camisola.
 
+ES: El árbitro para el combate
+EN: The referee pauses the fight
+PT: O árbitro para a luta
+
+ES: El médico te mira el corte y tuerce el gesto: tiene muy mala pinta. ¿Qué le dices?
+EN: The doctor looks at your cut and grimaces: it looks really bad. What do you tell him?
+PT: O médico olha o seu corte e faz cara feia: está muito ruim. O que você diz?
+
+ES: El médico te mira el corte: sangra, pero parece controlable. ¿Qué le dices?
+EN: The doctor looks at your cut: it bleeds, but it seems manageable. What do you tell him?
+PT: O médico olha o seu corte: sangra, mas parece controlável. O que você diz?
+
+ES: Que lo mire bien
+EN: Let him check it properly
+PT: Deixar ele olhar bem
+
+ES: Veo perfectamente
+EN: I can see just fine
+PT: Estou vendo perfeitamente
+
+ES: El médico niega con la cabeza: el árbitro para el combate.
+EN: The doctor shakes his head: the referee stops the fight.
+PT: O médico balança a cabeça: o árbitro encerra a luta.
+
+ES: Le dices que ves bien y te deja seguir. El corte sigue abierto.
+EN: You tell him you can see fine and he lets you go on. The cut is still open.
+PT: Você diz que está enxergando bem e ele deixa continuar. O corte segue aberto.
+
+ES: El médico lo limpia a fondo y da el visto bueno: sigues, y has respirado un rato.
+EN: The doctor cleans it thoroughly and clears you: you go on, and you got a breather.
+PT: O médico limpa bem e libera: você segue, e ainda respirou um pouco.
+
+ES: El médico mira el corte de {0} y no le deja seguir. Se acabó: ganas.
+EN: The doctor checks {0}'s cut and won't let him continue. It's over: you win.
+PT: O médico olha o corte de {0} e não deixa ele continuar. Acabou: você vence.
+
+ES: El árbitro para para que miren el corte de {0}. Le dejan seguir.
+EN: The referee pauses to have {0}'s cut checked. He is allowed to continue.
+PT: O árbitro para para olharem o corte de {0}. Liberam ele para seguir.
+
+ES: Con un corte feo el árbitro para y el médico mira: puedes insistir en que ves bien, o dejar que lo limpie a riesgo de que lo pare.
+EN: With a nasty cut the referee pauses and the doctor checks: you can insist you see fine, or let him clean it at the risk of a stoppage.
+PT: Com um corte feio o árbitro para e o médico olha: você pode insistir que enxerga bem, ou deixar limpar correndo o risco de encerrarem.
+
+ES: Parada médica por cortes {0}
+EN: Doctor stoppage due to cuts {0}
+PT: Interrupção médica por cortes {0}
+

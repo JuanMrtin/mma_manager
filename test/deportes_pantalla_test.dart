@@ -332,6 +332,10 @@ void main() {
         await tester.tap(find.text('QUE SUENE LA CAMPANA'));
         await tester.pump(const Duration(milliseconds: 600));
         for (int i = 0; i < 80 && find.text('VER EL RESULTADO').evaluate().isEmpty; i++) {
+          if (find.byKey(const Key('medicoVeoBien')).evaluate().isNotEmpty) {
+            await tester.tap(find.byKey(const Key('medicoVeoBien')));
+            await tester.pump(const Duration(milliseconds: 500));
+          }
           if (find.text('AVANZAR').evaluate().isNotEmpty) await tester.tap(find.text('AVANZAR').first);
           for (int k = 0; k < 4; k++) {
             await tester.pump(const Duration(milliseconds: 500));
