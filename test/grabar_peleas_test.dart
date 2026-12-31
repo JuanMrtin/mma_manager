@@ -159,6 +159,7 @@ Fighter _f(String n, int nivel, {required int poder, int? sumision, int? derribo
     fightIq: nivel,
     charisma: 60);
 
+// Grabada de nuevo con los movimientos al levantarse y en los finales.
 void main() {
   setUpAll(_fuentes);
   setUp(() {
