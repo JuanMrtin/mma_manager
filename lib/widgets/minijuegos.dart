@@ -591,12 +591,67 @@ void _lona(Canvas canvas, Offset centro, double ancho, double alto) {
       Paint()..color = Color.fromRGBO(0, 0, 0, 0.55 - 0.25 * alto));
 }
 
+/// El suelo, de lado: el rival boca arriba y tú montado encima. [inclina] te
+/// echa el tronco a un lado o a otro.
+void _montada(Canvas canvas, Offset base, double u, {required Color pantalon, required Color rival, required double inclina}) {
+  Offset p(double x, double y) => base + Offset(x * u, y * u);
+  void miembro(List<Offset> puntos, double grosor, Color color) {
+    final Path via = Path()..moveTo(puntos.first.dx, puntos.first.dy);
+    for (final Offset o in puntos.skip(1)) {
+      via.lineTo(o.dx, o.dy);
+    }
+    final Paint linea = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas.drawPath(via, linea
+      ..strokeWidth = grosor * u + 3
+      ..color = _kTinta);
+    canvas.drawPath(via, linea
+      ..strokeWidth = grosor * u
+      ..color = color);
+  }
+
+  void bola(Offset centro, double radio, Color color) {
+    canvas.drawCircle(centro, radio * u + 1.5, Paint()..color = _kTinta);
+    canvas.drawCircle(centro, radio * u, Paint()..color = color);
+  }
+
+  void cabeza(Offset centro) {
+    bola(centro, 0.15, _kPiel);
+    canvas.drawArc(Rect.fromCircle(center: centro, radius: u * 0.15), pi * 1.02, pi * 0.96, false, Paint()..color = _kPelo);
+  }
+
+  _lona(canvas, base + const Offset(0, 4), u * 1.05, 0);
+  // El rival, boca arriba, con las rodillas levantadas.
+  miembro([p(0.36, -0.14), p(0.62, -0.40), p(0.86, -0.05)], 0.14, _kSombra);
+  miembro([p(-0.58, -0.13), p(0.14, -0.12)], 0.24, _kPiel);
+  miembro([p(0.12, -0.12), p(0.36, -0.13)], 0.25, rival);
+  cabeza(p(-0.82, -0.15));
+  // Tú: pierna de atrás, tronco, pierna de delante y brazos.
+  final Offset cadera = p(-0.02, -0.36), hombro = p(-0.16 + 0.34 * inclina, -0.86);
+  miembro([cadera, p(0.22, -0.16), p(0.46, -0.04)], 0.15, _kSombra);
+  miembro([cadera, hombro], 0.27, _kPiel);
+  miembro([cadera, p(0.06, -0.02), p(0.42, 0)], 0.17, _kPiel);
+  miembro([cadera, Offset.lerp(cadera, p(0.06, -0.02), 0.55)!], 0.21, pantalon);
+  cabeza(hombro + Offset(-u * 0.08, -u * 0.2));
+  final Offset mano = p(-0.46, -0.27);
+  miembro([hombro + Offset(0, u * 0.04), hombro + Offset(-u * 0.22, u * 0.26), mano], 0.11, _kPiel);
+  bola(mano, 0.085, pantalon);
+  // Su brazo, empujándote.
+  final Offset suya = hombro + Offset(u * 0.02, u * 0.24);
+  miembro([p(-0.54, -0.16), p(-0.22, -0.34), suya], 0.10, _kPiel);
+  bola(suya, 0.08, rival);
+}
+
+const Color _kPiel = Color(0xFFC9936B), _kSombra = Color(0xFFA9754F), _kTinta = Color(0xFF111113), _kPelo = Color(0xFF2A1D16);
+
 /// Un peleador de frente, por piezas y con su contorno: [guardia] de 0 (brazos
 /// caídos) a 1 (tapado), [doblado] flexiona las piernas, [inclina] ladea el
 /// tronco y [manos] las pone donde se diga.
 void _figura(Canvas canvas, Offset pies, double h,
     {required Color pantalon, double guardia = 1, double doblado = 0, double inclina = 0, (Offset, Offset)? manos, bool guantes = true}) {
-  const Color piel = Color(0xFFC9936B), sombra = Color(0xFFA9754F), tinta = Color(0xFF111113), pelo = Color(0xFF2A1D16);
+  const Color piel = _kPiel, sombra = _kSombra, tinta = _kTinta, pelo = _kPelo;
   final double baja = h * 0.05 * doblado;
   final double dx = inclina * h * 0.16;
   Offset p(double x, double y) => pies + Offset(x * h, y * h);
@@ -930,11 +985,8 @@ class _PesoPainter extends CustomPainter {
     final bool bien = donde.abs() <= SueloGame.franja;
     final Offset c = Offset(cx + donde * medio, h * 0.45);
     final Color color = bien ? AppColors.success : AppColors.danger;
-    // Tú encima, peleando por no irte de donde mandas.
-    final double alto = h * 0.62;
-    final Offset pies = Offset(c.dx, h * 0.74);
-    _lona(canvas, pies, alto * 0.55, 0);
-    _figura(canvas, pies, alto, pantalon: color, guardia: 0.55, doblado: 1.6, inclina: (donde * 1.4).clamp(-1.0, 1.0));
+    // Tú montado encima, peleando por no irte de donde mandas.
+    _montada(canvas, Offset(c.dx, h * 0.75), h * 0.5, pantalon: color, rival: AppTheme.rival, inclina: donde.clamp(-1.0, 1.0));
     // Lo que queda de tiempo.
     canvas.drawRect(Rect.fromLTWH(w * 0.08, h * 0.86, w * 0.84 * queda, 5), Paint()..color = tinta);
   }

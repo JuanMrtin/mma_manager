@@ -205,6 +205,13 @@ void main() {
       await t.pump(const Duration(milliseconds: 360));
       expect(t.takeException(), isNull);
       await foto(t, 'minijuegos', nombre);
+      // La comba y el suelo se mueven: otras dos fotos a media vuelta.
+      if (juego == Minijuego.comba || juego == Minijuego.suelo) {
+        for (final String otra in const ['b', 'c']) {
+          await t.pump(const Duration(milliseconds: 230));
+          await foto(t, 'minijuegos', '${nombre}_$otra');
+        }
+      }
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 1));
     }
