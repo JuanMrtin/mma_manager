@@ -66,9 +66,9 @@ ES: Peinado, barba y tatuajes
 EN: Hair, beard and tattoos
 PT: Penteado, barba e tatuagens
 
-ES: Así se te ve en la jaula. En las redes se nota.
-EN: This is how you look in the cage. Social media notices.
-PT: É assim que você aparece no octógono. Nas redes se nota.
+ES: Así se te ve al competir. En las redes se nota.
+EN: This is how you look when you compete. Social media notices.
+PT: É assim que você aparece competindo. Nas redes se nota.
 
 ES: Cambiar de imagen
 EN: Change your look

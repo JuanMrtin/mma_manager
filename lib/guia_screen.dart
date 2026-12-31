@@ -216,7 +216,7 @@ class _GuiaScreenState extends State<GuiaScreen> {
               style: AppTheme.body(size: 14, weight: FontWeight.w600),
               decoration: InputDecoration(
                 isDense: true,
-                hintText: traducir('Buscar: ippon, permiso, reja'),
+                hintText: traducir('Buscar: dinero, permiso, lesión'),
                 prefixIcon: const Icon(Icons.search, size: 20, color: AppColors.muted),
                 suffixIcon: _busca.text.isEmpty
                     ? null

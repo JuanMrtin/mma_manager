@@ -427,9 +427,9 @@ ES: Con el nombre del barrio
 EN: With the neighborhood's name
 PT: Com o nome do bairro
 
-ES: Por la lona donde empecé
-EN: After the canvas where I started
-PT: Pela lona onde comecei
+ES: Por el gimnasio donde empecé
+EN: After the gym where I started
+PT: Pelo ginásio onde comecei
 
 ES: La última fila
 EN: The last row
