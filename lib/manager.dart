@@ -100,6 +100,9 @@ import 'deberes.dart';
 import 'desarrollo.dart';
 import 'llegada.dart';
 import 'records.dart';
+import 'en_casa.dart';
+import 'mi_canal.dart';
+import 'rehabilitacion.dart';
 import 'mentores.dart';
 import 'actuacion.dart';
 import 'techo.dart';
@@ -1802,6 +1805,7 @@ Manager({
         (currentAbsWeek - p.createdAtAdvance) > 14);
     
     if (injuredWeeks > 0) injuredWeeks--;
+    _cerrarLaRehab();
     _tickComision();
     if (consecuencias.fuera == null) {
       _mensajesDeLaSemana();
@@ -1890,6 +1894,8 @@ Manager({
       _tickVida();
       mesDeLosTuyos();
       mesDeLasConsecuencias();
+      mesDelPerro();
+      mesDeMiCanal();
 
       // ── EL TIRÓN se enfría si no peleas ──
       _tickTiron();
@@ -6667,7 +6673,15 @@ Manager({
   /// La lesión que te hiciste en la pelea, ya terminada: baja, médico, quizá
   /// una secuela, y la siguiente pelea fuera si no llegas. Devuelve el aviso.
   String lesionarseEnLaPelea(LesionDePelea l, {Random? rng}) {
-    final Random r = rng ?? _rng;
+    final String aviso = _lesionarse(l, rng ?? _rng);
+    // Una lesión grave se rehabilita por fases, mientras pelees tú.
+    if (peleasTu && injuredWeeks >= kBajaConRehab) {
+      rehab = Rehabilitacion(zona: l.zona, total: injuredWeeks);
+    }
+    return aviso;
+  }
+
+  String _lesionarse(LesionDePelea l, Random r) {
     final f = currentFighter;
     final (int a, int b) = bajaDeLaLesion(l.zona);
     final int baja = a + r.nextInt(b - a + 1);
@@ -8038,6 +8052,63 @@ Manager({
   // ========================================================================
   // --- OPERARSE O NO ---
   // ========================================================================
+
+  // ── La rehabilitación (lib/rehabilitacion.dart) ──
+
+  Rehabilitacion? rehab;
+
+  // ── En casa (lib/en_casa.dart) ──
+
+  Perro? perro;
+  int ultimasVacaciones = -999;
+
+  /// Tu canal de Tubo (lib/mi_canal.dart).
+  MiCanal? miCanal;
+
+  /// La fase que toca decidir hoy, o null si no hay nada que decidir.
+  int? get faseDeRehabPorDecidir {
+    final Rehabilitacion? r = rehab;
+    if (r == null || injuredWeeks <= 0) return null;
+    final int k = r.fase(injuredWeeks);
+    return r.decididas.contains(k) ? null : k;
+  }
+
+  /// Decide la fase de hoy: apretando ([prisa]) o con paciencia.
+  String decidirLaRehab({required bool prisa}) {
+    final int? k = faseDeRehabPorDecidir;
+    final Rehabilitacion? r = rehab;
+    if (k == null || r == null) return '';
+    r.decididas.add(k);
+    if (!prisa) return 'Con paciencia: el plazo, tal cual.';
+    r.prisas++;
+    final int antes = injuredWeeks;
+    injuredWeeks = max(1, injuredWeeks - r.atajo);
+    return 'Aprietas: la baja se acorta ${(antes - injuredWeeks) * 2} días.';
+  }
+
+  /// Al acabar la baja, lo que deja haber ido con prisas (o no).
+  void _cerrarLaRehab() {
+    final Rehabilitacion? r = rehab;
+    if (r == null || injuredWeeks > 0) return;
+    rehab = null;
+    if (!peleasTu) return;
+    final f = currentFighter;
+    final InjuryLocation donde = zonaCronica(r.zona);
+    if (r.prisas >= 2) {
+      if (f.chronicInjuries.length < 3 && !f.chronicInjuries.any((c) => c.location == donde)) {
+        f.chronicInjuries.add(ChronicInjury(donde, InjurySeverity.moderada));
+        alBuzon('Médico', 'Volviste demasiado pronto: la ${nombreDeLaLesion(r.zona)} no se ha curado bien y se queda contigo.');
+        return;
+      }
+      alBuzon('Médico', 'Volviste demasiado pronto y lo vas a notar una temporada. ${pelearPeor(4, 6, 'Volver antes de tiempo')}');
+    } else if (r.prisas == 1) {
+      alBuzon('Médico', 'Has vuelto un poco antes de tiempo. ${pelearPeor(3, 3, 'Volver antes de tiempo')}');
+    } else if (r.decididas.isNotEmpty) {
+      secretoConseguido('paciencia');
+      f.morale = (f.morale + 4).clamp(0, 100);
+      alBuzon('Médico', 'Rehabilitación hecha como toca: vuelves entero y con ganas.');
+    }
+  }
 
   /// Lo que cuesta una operación en tu liga (sin seguro médico).
   int get costeDeCirugia {
@@ -10301,6 +10372,8 @@ Manager({
     _tickVida();
     mesDeLosTuyos();
     mesDeLasConsecuencias();
+    mesDelPerro();
+    mesDeMiCanal();
     _historiasSinGimnasio();
   }
 
@@ -25776,6 +25849,7 @@ Manager({
     _maybeUnlock('kots_winner',   kotsTrophies >= 1);
     _maybeUnlock('rey_calle',     kotsTrophies >= 2);
     _maybeUnlock('legend',        f.legacyScore >= 500);
+    _secretosQueSeCuentan();
 
     // Finish master: ≥80% finalizaciones con mínimo 5 victorias
     if (f.wins >= 5) {
@@ -25813,6 +25887,7 @@ Manager({
   /// pasar los días van callados: lo que salga ahí ya estaba hecho, y no se
   /// anuncian de golpe los de toda una carrera.
   void revisarLogrosDeDeporte({bool anunciar = true}) {
+    _secretosQueSeCuentan(anunciar: anunciar);
     for (final f in deportesTocados) {
       for (final l in logrosDeDeporte(f.deporte)) {
         if (unlockedAchievements.contains(l.id) || !l.hecho(f)) continue;
@@ -25820,6 +25895,25 @@ Manager({
         if (anunciar) _addSocialNews('🏅 LOGRO: 🏅 ${l.nombre} — ${l.desc}');
       }
     }
+  }
+
+  /// Los secretos que salen de una cuenta: ciudades, kilómetros, golpes y
+  /// tiempo de jaula. Callados al pasar los días, como los de otros deportes.
+  void _secretosQueSeCuentan({bool anunciar = true}) {
+    if (!peleasTu) return;
+    final Map<String, bool> cuentas = {
+      'trotamundos': ciudadesDeTuCarrera >= kCiudadesDeTrotamundos,
+      'maratoniano': kmCorridos >= kKmDeMaraton,
+      'martillo': golpesDados >= kGolpesDeMartillo,
+      'casi_vives': segundosEnLaJaula >= kSegundosDeCasiVivir,
+    };
+    cuentas.forEach((id, hecho) {
+      if (anunciar) {
+        _maybeUnlock(id, hecho);
+      } else if (hecho && !unlockedAchievements.contains(id)) {
+        unlockedAchievements.add(id);
+      }
+    });
   }
 
   void _maybeUnlock(String id, bool condition) {
@@ -25874,6 +25968,18 @@ Manager({
       for (final t in inocentadasDeHoy(f.name, _rng, deOtroDeporte: viveDeOtroDeporte)) {
         _addSocialNews('🃏 $t $cierre');
       }
+    }
+
+    // Reyes y Nochevieja.
+    if (month == 1 && week == 3) {
+      f.morale = (f.morale + 3).clamp(0, 100);
+      _addSocialNews('🎁 Noche de Reyes: ${f.name} se encuentra un chándal nuevo junto a los zapatos.');
+    }
+    if (month == 12 && week == 15) {
+      f.morale = (f.morale + 3).clamp(0, 100);
+      _addSocialNews('🍇 Nochevieja: ${f.name} se come las doce uvas y pide lo de siempre.');
+      final p = perro;
+      if (p != null) _addSocialNews('🐶 ${p.nombre} pasa las campanadas debajo de la mesa: los petardos no le hacen gracia.');
     }
 
     // Nochebuena: el turrón.
@@ -26034,6 +26140,19 @@ Manager({
 
   /// Entrar en el vestuario: siete toques en la isla de la cámara del móvil.
   void encontrarVestuario() => _maybeUnlock('vestuario', true);
+
+  /// Un secreto que se consigue en el acto (el perro, las vacaciones, el
+  /// canal...). Los que se cuentan, en `checkAchievements`.
+  void secretoConseguido(String id) => _maybeUnlock(id, true);
+
+  /// Las ciudades en las que has competido, en la jaula y fuera.
+  int get ciudadesDeTuCarrera => <String>{
+        for (final r in currentFighter.history)
+          if (r.lugar.isNotEmpty) r.lugar.split(',').first.trim(),
+        for (final f in deportesTocados)
+          for (final c in f.combates)
+            if (c.donde.isNotEmpty) c.donde.split(',').first.trim(),
+      }.length;
 
   // ========================================================================
   // --- SISTEMA KOTS (TORNEO UNDERGROUND) ---

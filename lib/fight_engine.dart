@@ -252,6 +252,9 @@ class FightEngine {
   // diga. Lo pide la pantalla de la pelea; los combates simulados, no.
   bool medicoTeHaMirado = false, medicoLeHaMirado = false;
 
+  /// Le dijiste que veías bien y te dejó seguir.
+  bool insististeAlMedico = false;
+
   /// Lo que se ve en la cara: cortes, castigo en la cabeza y la vista.
   int gravedadDelCorte({bool tuyo = true}) {
     final Fighter? f = tuyo ? _refA : _refB;
@@ -291,6 +294,7 @@ class FightEngine {
       _generatePostFightStats(yo, rival, 'Parada médica por cortes ${_final()}');
       return true;
     }
+    if (tuyo && insisto) insististeAlMedico = true;
     if (!insisto) {
       final List<String> cortes = tuyo ? cutsA : cutsB;
       if (cortes.isNotEmpty) cortes.removeLast();

@@ -783,6 +783,61 @@ extension _TabInicio on _HomeScreenState {
     _postActionChecks();
   }
 
+  /// Las fases de la rehabilitación y la decisión de hoy (Inicio y Clínica).
+  List<Widget> _piezasDeRehab() {
+    final m = widget.manager;
+    final r = m.rehab;
+    if (r == null) return const [];
+    final int hoy = r.fase(m.injuredWeeks);
+    final bool decidir = m.faseDeRehabPorDecidir != null;
+    return [
+      Tx('Rehabilitación · ${kFasesDeRehab[hoy]}', style: AppTheme.label(size: 12, color: AppColors.gold)),
+      const SizedBox(height: 6),
+      Row(children: [
+        for (int i = 0; i < kFasesDeRehab.length; i++) ...[
+          if (i > 0) const SizedBox(width: 6),
+          Expanded(
+            child: Container(
+              height: 8,
+              color: i < hoy ? AppColors.success : (i == hoy ? AppColors.gold : AppColors.border),
+            ),
+          ),
+        ],
+      ]),
+      const SizedBox(height: 8),
+      if (decidir) ...[
+        Tx('Puedes ir con paciencia o apretar para volver antes. Volver antes de tiempo pasa factura.',
+            style: AppTheme.body(size: 12, color: AppColors.muted, height: 1.4)),
+        const SizedBox(height: 8),
+        GhostButton(
+          key: const Key('rehabPaciencia'),
+          label: 'Con paciencia',
+          icon: Icons.self_improvement,
+          onPressed: () => _decidirLaRehab(false),
+        ),
+        const SizedBox(height: 8),
+        GhostButton(
+          key: const Key('rehabApretar'),
+          label: 'Apretar (${r.atajo * 2} días antes)',
+          icon: Icons.local_fire_department,
+          color: AppColors.warning,
+          onPressed: () => _decidirLaRehab(true),
+        ),
+      ] else
+        Tx(r.prisas == 0 ? 'Vas como toca.' : 'Vas apretando.',
+            style: AppTheme.body(size: 12, color: AppColors.muted)),
+    ];
+  }
+
+  void _decidirLaRehab(bool prisa) {
+    String texto = '';
+    _recarga(() => texto = widget.manager.decidirLaRehab(prisa: prisa));
+    if (texto.isEmpty) return;
+    Haptics.seleccion();
+    _autoSave();
+    _avisarArriba(texto);
+  }
+
   /// Lo que se puede hacer hoy. Es el corazón del juego.
   Widget _panelAccion(bool diaDePelea, int semanas) {
     final m = widget.manager;
@@ -857,6 +912,10 @@ extension _TabInicio on _HomeScreenState {
         children: [
           Tx('Los médicos te han prohibido entrenar. Te quedan ${semanasBaja * 2} días de recuperación.',
               style: AppTheme.body(size: 13)),
+          if (m.rehab != null) ...[
+            const SizedBox(height: 12),
+            ..._piezasDeRehab(),
+          ],
           const SizedBox(height: 12),
           CtaButton(label: t('rest2Days'), icon: Icons.healing, onPressed: _restInjury),
           if (semanasBaja > 1) ...[

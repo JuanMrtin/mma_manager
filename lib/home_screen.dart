@@ -160,6 +160,7 @@ import 'phone/app_mensajes.dart';
 import 'phone/app_prensa.dart';
 import 'phone/app_tubo.dart';
 import 'widgets/canal_ui.dart';
+import 'rehabilitacion.dart';
 import 'widgets/imagenes_apps.dart';
 import 'phone/apps_utiles.dart';
 import 'phone/estilo_apps.dart';
@@ -970,6 +971,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     _enPelea = false;
     if (!mounted || fin is! FightEngine || !fin.isFinished) return;
     final List<String> marcas = m.dejarCicatrices(fin, yo, rival);
+    if (fin.insististeAlMedico && fin.wonBy(yo)) m.secretoConseguido('medico');
     await _cerrarNocheDeBoxeo(m.resultadoDelBoxeo(fin), rival, noche, pelea: fin, nota: marcas.isEmpty ? null : marcas.map(traducir).join(' '));
   }
 
@@ -1183,6 +1185,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       final List<String> avisos = [];
       m.pausasVividas++;
       avisos.addAll(m.dejarCicatrices(resultEngine, player, opponent));
+      if (resultEngine.insististeAlMedico && resultEngine.wonBy(player)) m.secretoConseguido('medico');
       final String? delArbitro =
           m.apuntarAlArbitro(resultEngine, gano: resultEngine.wonBy(player) && !resultEngine.isDraw);
       if (delArbitro != null) avisos.add(delArbitro);

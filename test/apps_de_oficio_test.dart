@@ -160,7 +160,7 @@ void main() {
     await t.tap(find.byKey(const Key('marcas_estilo')));
     await _esperar(t);
     await _foto(t, 'oficio_2_imagen');
-    await t.ensureVisible(find.byKey(const Key('cancion-flamenco')));
+    await t.scrollUntilVisible(find.byKey(const Key('cancion-flamenco')), 250, scrollable: find.byType(Scrollable).last);
     await _esperar(t);
     await t.tap(find.byKey(const Key('cancion-flamenco')));
     await t.pump(const Duration(milliseconds: 300));

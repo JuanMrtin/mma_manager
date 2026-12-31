@@ -963,6 +963,13 @@ extension _Movil on _HomeScreenState {
           ],
         ],
       ),
+      if (m.rehab != null)
+        PanelCard(
+          etiqueta: 'La lesión',
+          icono: Icons.accessibility_new,
+          acento: AppColors.warning,
+          children: _piezasDeRehab(),
+        ),
       PanelCard(
         etiqueta: 'La comisión',
         icono: Icons.gavel,
@@ -1418,7 +1425,7 @@ extension _Movil on _HomeScreenState {
         .where((x) => x['secreto'] != true && (d == null || tiene(x) || comunes.contains(x['id'])))
         .toList();
     final secretos = Manager.achievementDefs
-        .where((x) => x['secreto'] == true && (d == null || tiene(x) || x['id'] == 'vestuario'))
+        .where((x) => x['secreto'] == true && (d == null || tiene(x) || kSecretosDeCualquierDeporte.contains(x['id'])))
         .toList();
 
     List<InsigniaDeLogro> insignias(List<(String, String, String, bool)> l) => [

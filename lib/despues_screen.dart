@@ -1204,7 +1204,7 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Tx(titulo,
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: AppTheme.body(
                   size: 12.5, color: onTap == null ? AppColors.faint : AppColors.text, weight: FontWeight.w700)),

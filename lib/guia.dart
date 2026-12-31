@@ -312,6 +312,7 @@ final List<Capitulo> kCapitulos = [
         'Cuenta primero el daño, después la presión y al final quién mandó en la jaula.',
         'Los jueces son personas: a dos les puede gustar una pelea distinta.',
         'Con un corte feo el árbitro para y el médico mira: puedes insistir en que ves bien, o dejar que lo limpie a riesgo de que lo pare.',
+        'Una lesión grave de una pelea se rehabilita en tres fases: con paciencia o apretando para volver antes, y eso se paga.',
       ],
       decides: ['Asegurar un asalto o buscar el final.', 'Dejar algo para los últimos segundos, que se recuerdan.'],
       trae: [
@@ -510,6 +511,7 @@ final List<Capitulo> kCapitulos = [
       que: 'Cuánta gente te conoce y qué piensa de ti. No es lo mismo que ser bueno.',
       como: [
         'Los seguidores suben con victorias, finales vistosos, polémicas y televisión.',
+        'En Tubo puedes abrir tu canal: cuatro vídeos al mes. Se ven más tras ganar o en campamento, y menos si repites; dan suscriptores y algo de dinero.',
         'La afición de verdad es otra cosa: se queda cuando pierdes.',
         'En la rueda de prensa y en la entrevista decides qué imagen das.',
         'Lo que quedas por Mensajes pasa de verdad: la entrevista sale en Prensa y el sparring o el viaje te quitan días de entreno.',
@@ -572,6 +574,7 @@ final List<Capitulo> kCapitulos = [
         'Pedir la separación de bienes dice algo de ti. Hay a quien le parece normal, quien firma dolida y quien no se casa así.',
         'La confianza va aparte de la tensión: se gana despacio y se pierde de golpe. Con poca, todo pesa más y una separación acaba en abogados.',
         'En Mi vida puedes hacer cosas por tu pareja: cuestan tardes y a veces dinero, y bajan la tensión o suben la confianza.',
+        'En casa puede haber un perro: anima la moral y se hace mayor contigo. Sin pelea firmada puedes irte de vacaciones: vuelves entero y algo oxidado.',
         'También puedes dejarlo tú. Si estáis casados o hay hijos, se reparte y se decide igual que si lo deja ella.',
         'Si con separación de bienes dejó su trabajo por la casa, un juez puede reconocérselo.',
         'Si no hay dinero en mano, se vende la casa. Lo que falte se paga a plazos, en unos tres años.',

@@ -3,9 +3,9 @@
 //
 // Sin UI: la pinta widgets/tarjeta_peleador_ui.dart.
 import 'aspecto.dart';
-import 'cambio_de_deporte.dart';
 import 'deportes_de_la_partida.dart';
 import 'disciplinas.dart';
+import 'en_casa.dart';
 import 'fighter.dart';
 import 'manager.dart';
 import 'peso.dart';
@@ -28,6 +28,7 @@ class DatosDeTarjeta {
     this.interino = false,
     this.aspecto,
     this.deporte,
+    this.perro,
   });
 
   final String nombre, apodo;
@@ -55,6 +56,9 @@ class DatosDeTarjeta {
   final AspectoElegido? aspecto;
   final Deporte? deporte;
 
+  /// Tu perro, si hay uno en casa: sale en la foto.
+  final Perro? perro;
+
   static DatosDeTarjeta de(Manager m) {
     final Fighter f = m.currentFighter;
     final Deporte? d = m.deportePrincipal;
@@ -80,6 +84,7 @@ class DatosDeTarjeta {
         campeon: ficha.campeon,
         aspecto: f.aspecto,
         deporte: d,
+        perro: m.perro,
       );
     }
     final liga = m.currentLeague;
@@ -111,6 +116,7 @@ class DatosDeTarjeta {
       campeon: campeon || interino,
       interino: interino,
       aspecto: f.aspecto,
+      perro: m.perro,
     );
   }
 

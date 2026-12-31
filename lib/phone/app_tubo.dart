@@ -15,6 +15,7 @@ import '../creadores.dart';
 import '../manager.dart';
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
+import '../traduccion/traducir.dart';
 import '../videos.dart';
 import 'perfil_redes.dart';
 import '../widgets/anim.dart';
@@ -23,6 +24,7 @@ import '../widgets/imagenes_apps.dart';
 import '../widgets/por_partes.dart';
 import '../widgets/tx.dart';
 import 'estilo_apps.dart';
+import 'mi_canal_ui.dart';
 
 enum _Filtro {
   todo('Todo'),
@@ -175,6 +177,25 @@ class _AppTuboState extends State<AppTubo> {
             const Padding(
               padding: EdgeInsets.all(8),
               child: Icon(Icons.search, color: VideoColors.texto, size: 24),
+            ),
+            _tocable(
+              key: const Key('tuboMiCanal'),
+              onTap: () {
+                sfx(Sfx.select);
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(
+                        builder: (_) => PaginaMiCanal(manager: m, alCambiar: widget.alCambiar)))
+                    .then((_) => _alVolver());
+              },
+              forma: const CircleBorder(),
+              child: Semantics(
+                button: true,
+                label: traducir('Tu canal'),
+                child: const Padding(
+                  padding: EdgeInsets.all(8),
+                  child: Icon(Icons.account_circle_outlined, color: VideoColors.texto, size: 25),
+                ),
+              ),
             ),
             _tocable(
               key: const Key('tuboSuscripciones'),
