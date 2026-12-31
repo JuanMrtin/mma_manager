@@ -947,7 +947,6 @@ class _SueloGameState extends State<SueloGame> with SingleTickerProviderStateMix
       _Escena(
         instruccion: 'Que el peso no salga de la franja',
         alto: 180,
-        alto: 120,
         child: AnimatedBuilder(
           animation: _reloj,
           builder: (_, _) => CustomPaint(
