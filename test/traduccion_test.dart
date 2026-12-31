@@ -17,6 +17,7 @@ import 'package:mma_manager/traduccion/traducir.dart';
 
 const Set<String> _excluir = {
   'fighter_database.dart', 'atletas_banco.dart', 'historicos.dart', 'app_lang.dart', 'eventos_texto.dart', 'narrativa.dart', 'name_pools.dart',
+  'medidas.dart', // solo para las pruebas: no se enseña nunca
   'es_en.dart', 'es_pt.dart', 'traducir.dart', 'tx.dart', 'nombres_abril.dart', 'prensa_claves.dart',
   'prospectos.dart', 'cercanos_nombres.dart', 'continentes.dart',
   // Trozos de las técnicas y de las frases para elegir su dibujo: no se pintan.
