@@ -831,7 +831,7 @@ extension AficionDeLaPartida on Manager {
       'Con el nombre del barrio',
       (m) => pinta(m, 100, Publico.fiel),
       (m) => pinta(m, 101, Publico.tierra),
-      optionC: 'Por la lona donde empecé',
+      optionC: 'Por el gimnasio donde empecé',
       onOptionC: (m) => pinta(m, 102, Publico.gimnasio),
     );
   }

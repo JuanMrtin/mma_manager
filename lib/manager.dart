@@ -172,6 +172,10 @@ class RandomEvent {
   /// te dice lo que haría.
   Sistema de = Sistema.acontecimientos;
 
+  /// Solo vale mientras se siga viviendo de esto (el nombre del deporte, o ''
+  /// la jaula). Null, vale siempre.
+  String? viviendoDe;
+
   /// La tercera opción, en las decisiones que la tienen.
   final String? optionC;
   final String Function(Manager)? onOptionC;
@@ -647,6 +651,15 @@ class Manager {
       return;
     }
     pendingEvent = e;
+  }
+
+  /// Lo que se preguntaba a quien vivía de otra cosa ya no se pregunta:
+  /// contestarlo tarde dejaba lucha libre con contrato en la jaula.
+  void olvidarLoDeOtroDeporte() {
+    final String hoy = deportePrincipal?.name ?? '';
+    bool caducado(RandomEvent? e) => e?.viviendoDe != null && e!.viviendoDe != hoy;
+    _enEspera.removeWhere((x) => caducado(x.$1));
+    if (caducado(_pendingEvent)) pendingEvent = null;
   }
 
   /// Empieza otra etapa: lo que estaba sin contestar ya no va contigo.

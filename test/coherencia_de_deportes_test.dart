@@ -6,6 +6,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/agent.dart';
 import 'package:mma_manager/azar.dart';
+import 'package:mma_manager/cambio_de_deporte.dart';
 import 'package:mma_manager/carrera_deportes.dart';
 import 'package:mma_manager/disciplinas.dart';
 import 'package:mma_manager/fighter.dart';
@@ -18,6 +19,7 @@ import 'package:mma_manager/sparring_del_gimnasio.dart';
 import 'package:mma_manager/variador.dart';
 import 'package:mma_manager/deportes_de_la_partida.dart';
 import 'package:mma_manager/tu_gente.dart';
+import 'package:mma_manager/vivir_del_deporte.dart';
 import 'package:mma_manager/voz_de_deporte.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -140,5 +142,16 @@ void main() {
     for (final s in [...m.socialNewsFeed, ...m.recentMoments]) {
       expect(s, isNot(contains('se cae de la pelea contra')));
     }
+  });
+
+  test('pasarte a la jaula borra «El último curso» sin contestar', () {
+    final m = vidaEn(Deporte.universitaria, edad: 24);
+    m.pendingEvent = m.ultimoCurso();
+    m.pasarAVivirDe(null);
+    expect(m.pendingEvent, isNull);
+    // Y las que no son de un deporte se quedan.
+    m.pendingEvent = RandomEvent('Otra cosa', 'x', 'a', 'b', (_) => '', (_) => '');
+    m.pasarAVivirDe(Deporte.libre);
+    expect(m.pendingEvent, isNotNull);
   });
 }
