@@ -1,0 +1,28 @@
+ES: Tu tarjeta
+EN: Your card
+PT: Seu cartão
+
+ES: Su tarjeta
+EN: Their card
+PT: Cartão dele
+
+ES: Una imagen con el récord y el cinturón, para compartir
+EN: An image with the record and the belt, to share
+PT: Uma imagem com o cartel e o cinturão, para compartilhar
+
+ES: No se ha podido compartir.
+EN: It could not be shared.
+PT: Não foi possível compartilhar.
+
+ES: RETIRADO
+EN: RETIRED
+PT: APOSENTADO
+
+ES: N.º {0} DEL RANKING
+EN: NO. {0} IN THE RANKINGS
+PT: N.º {0} DO RANKING
+
+ES: NOCAUTS
+EN: KNOCKOUTS
+PT: NOCAUTES
+

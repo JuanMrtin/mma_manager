@@ -29,6 +29,8 @@ import 'metas_de_negocio.dart';
 import 'oficios.dart';
 import 'oficios_screen.dart';
 import 'manager.dart';
+import 'tarjeta_de_peleador.dart';
+import 'widgets/tarjeta_peleador_ui.dart';
 import 'techo_vivo.dart';
 import 'titulos.dart';
 import 'mesa_negociacion.dart';

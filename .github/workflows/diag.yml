@@ -5,7 +5,7 @@ on:
 permissions:
   contents: write
 jobs:
-  pantallas:
+  ideas:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,4 +15,17 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter test --reporter expanded test/zz_cortados_test.dart
+      - name: Analizar
+        run: flutter analyze --no-fatal-infos
+      - name: Pruebas de la idea
+        if: always()
+        run: flutter test --reporter expanded test/tarjeta_test.dart test/traduccion_test.dart
+        env:
+          CAPTURAS: '1'
+      - name: Subir capturas
+        if: always()
+        run: |
+          [ -d build/capturas/tarjeta ] || exit 0
+          mkdir /tmp/c && cp build/capturas/tarjeta/*.png /tmp/c/
+          cd /tmp/c && git init -q && git checkout -q -b diag-capturas && git add . && git -c user.name=ci -c user.email=ci@x commit -qm capturas
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" diag-capturas
