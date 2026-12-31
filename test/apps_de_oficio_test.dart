@@ -160,6 +160,8 @@ void main() {
     await t.tap(find.byKey(const Key('marcas_imagen')));
     await _esperar(t);
     await _foto(t, 'oficio_2_imagen');
+    await t.ensureVisible(find.byKey(const Key('cancion-flamenco')));
+    await _esperar(t);
     await t.tap(find.byKey(const Key('cancion-flamenco')));
     await t.pump(const Duration(milliseconds: 300));
     expect(m.cancionDeEntrada, CancionDeEntrada.flamenco);
