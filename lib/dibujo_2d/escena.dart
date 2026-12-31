@@ -1227,10 +1227,23 @@ class _Simulador {
     final bool cambia = _miraAntes != null && _miraAntes!.abs() > 0.95 && k.mira.abs() > 0.95 && _miraAntes! * k.mira < 0;
     _miraAntes = k.mira;
     // Lo que pide cada muelle, mirando un poco por delante.
-    _Postura deEsteLado(_Postura p) => p.mira * k.mira < 0 && min(p.alto, k.alto) < _altoDeAbajo ? p.alOtroLado().cercaDe(k) : p;
+    // Lo que viene puede estar escrito mirando al otro lado. Si el cambio es de
+    // golpe (tumbado, o cayendo desde arriba), es la misma silueta al revés; si
+    // se gira de pie pasando por «de frente», se deja como está.
+    _Postura deEsteLado(_Postura p, double d) {
+      if (p.mira * k.mira >= 0) return p;
+      if (min(p.alto, k.alto) >= _altoDeAbajo) {
+        if (p.mira.abs() < 0.95 || k.mira.abs() < 0.95) return p;
+        for (int j = 1; j < 5; j++) {
+          final _Postura? m = _Movimiento._de(g.en(min(1, t + d * j / 5)), quien);
+          if (m != null && m.mira.abs() < 0.95) return p;
+        }
+      }
+      return p.alOtroLado().cercaDe(k);
+    }
 
     final Map<double, List<double>> delante = {
-      for (final d in distintos) d: _angulos(deEsteLado(_Movimiento._de(g.en(min(1, t + d)), quien) ?? k)),
+      for (final d in distintos) d: _angulos(deEsteLado(_Movimiento._de(g.en(min(1, t + d)), quien) ?? k, d)),
     };
     final List<double> objetivo = [for (int c = 0; c < 10; c++) delante[adelanto[c]]![c]];
     if (x != null && v != null) {
