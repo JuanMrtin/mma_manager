@@ -1227,20 +1227,7 @@ class _Simulador {
     final bool cambia = _miraAntes != null && _miraAntes!.abs() > 0.95 && k.mira.abs() > 0.95 && _miraAntes! * k.mira < 0;
     _miraAntes = k.mira;
     // Lo que pide cada muelle, mirando un poco por delante.
-    _Postura deEsteLado(_Postura p) {
-      if (p.mira * k.mira >= 0) return p;
-      final _Postura r = p.alOtroLado();
-      double lejos(_Postura q) {
-        final List<double> a = _angulos(q), b = _angulos(k);
-        double s = 0;
-        for (int c = 0; c < a.length; c++) {
-          s += _giro(a[c] - b[c]).abs();
-        }
-        return s;
-      }
-
-      return lejos(r) < lejos(p) ? r : p;
-    }
+    _Postura deEsteLado(_Postura p) => p.mira * k.mira >= 0 ? p : p.alOtroLado().cercaDe(k);
 
     final Map<double, List<double>> delante = {
       for (final d in distintos) d: _angulos(deEsteLado(_Movimiento._de(g.en(min(1, t + d)), quien) ?? k)),

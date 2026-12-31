@@ -1884,7 +1884,7 @@ extension _Gestos on _Montador {
         arbitroEn(_juezInclinadoP, 0.92);
         k(0.66, mete.con(tronco: 82), _lonaP.con(tronco: -124, y: 0.16, cabeza: 36, hD: 160, cD: 150, mD: 90, rD: 20).en(0.32, -1));
         k(0.80, mete.con(tronco: 78), _lonaP.con(tronco: -132, y: 0.18, cabeza: 30, hD: 140, cD: 170, mD: 40, rD: -10).en(0.32, -1));
-        arbitroEn(_arrodilladoP.con(tronco: 70, hD: 100, cD: 70), 0.82);
+        arbitroEn(_juezInclinadoP.con(y: 0.38, tronco: 48), 0.82);
         k(0.95, mete.con(tronco: 82), _lonaP.con(tronco: -122, y: 0.16, cabeza: 36, hD: 160, cD: 150, mD: 100, rD: 30).en(0.32, -1));
         cae(0.50, 0.4);
         ruido(0.50, Sfx.crowd);
@@ -1900,7 +1900,7 @@ extension _Gestos on _Montador {
         k(0.34, cierra, bola.en(0.28, -1), curva: Curves.easeIn);
         arbitroEn(_juezInclinadoP, 0.92);
         k(0.52, cierra.con(tronco: 60, y: 0.22), bola.con(tronco: -96, mD: 204, rD: 130).en(0.28, -1));
-        arbitroEn(_arrodilladoP.con(tronco: 80, hD: 40, cD: 10), 0.80);
+        arbitroEn(_juezInclinadoP.con(y: 0.38, tronco: 48), 0.80);
         k(0.68, cierra, bola.en(0.28, -1));
         k(0.82, cierra.con(tronco: 66), bola.con(mD: 188, rD: 112).en(0.28, -1));
         k(0.95, cierra, bola.en(0.28, -1));
@@ -2834,6 +2834,7 @@ extension _Gestos on _Montador {
         // Empieza ya de costado: desde boca abajo el cuerpo giraba por el aire.
         posSuelo = FightState.groundSideControl;
         arriba = q;
+        verComoEstan();
         clave(ini, neutro());
         final _Postura aplasta = _pechoAPechoP.con(tronco: 80, y: 0.17).en(0.22);
         final _Postura pegado = _abajo2P.en(0.30, -1);
@@ -3494,7 +3495,10 @@ extension _Gestos on _Montador {
     // Si el árbitro se ha agachado a mirar, se incorpora sin dar un salto.
     final _Postura? juezDelGesto = arbitro;
     final bool seHaMovido = !identical(juezDelGesto, arbitroDeAntes) && juezDelGesto != null;
-    arbitro = seHaMovido ? _juezAtentoP.con(tronco: 30).en(juezDelGesto.x, juezDelGesto.mira) : arbitroDeAntes;
+    // Agachado, se queda un poco doblado: en un suspiro no da tiempo a ponerse recto.
+    arbitro = !seHaMovido
+        ? arbitroDeAntes
+        : (juezDelGesto.alto < 0.44 ? _juezInclinadoP : _juezAtentoP.con(tronco: 30)).en(juezDelGesto.x, juezDelGesto.mira);
     final FightState? quedan = g.en;
     if (quedan != null) {
       sitio = _Sitio.suelo;
