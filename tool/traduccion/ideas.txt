@@ -926,3 +926,87 @@ ES: En Tubo puedes abrir tu canal: cuatro vídeos al mes. Se ven más tras ganar
 EN: In Tubo you can open your channel: four videos a month. They do better after a win or during camp, and worse if you repeat yourself; they bring subscribers and some money.
 PT: No Tubo você pode abrir seu canal: quatro vídeos por mês. Vão melhor depois de vencer ou durante o camp, e pior se você repetir; trazem inscritos e um dinheiro.
 
+ES: Yo veo perfectamente
+EN: I can see perfectly
+PT: Estou vendo perfeitamente
+
+ES: Insiste al médico con un corte feo y gana la pelea.
+EN: Insist to the doctor with a nasty cut and win the fight.
+PT: Insista com o médico com um corte feio e vença a luta.
+
+ES: Compite en diez ciudades distintas.
+EN: Compete in ten different cities.
+PT: Compita em dez cidades diferentes.
+
+ES: Piernas de maratón
+EN: Marathon legs
+PT: Pernas de maratona
+
+ES: Suma 2.000 kilómetros corridos.
+EN: Run 2,000 kilometres in total.
+PT: Some 2.000 quilômetros corridos.
+
+ES: Martillo pilón
+EN: Sledgehammer
+PT: Marreta
+
+ES: Lanza 3.000 golpes en peleas profesionales.
+EN: Throw 3,000 strikes in professional fights.
+PT: Solte 3.000 golpes em lutas profissionais.
+
+ES: Casi vives ahí
+EN: You practically live there
+PT: Você quase mora ali
+
+ES: Pasa tres horas de pelea dentro de la jaula.
+EN: Spend three hours of fighting inside the cage.
+PT: Passe três horas de luta dentro do octógono.
+
+ES: Paciencia de santo
+EN: Patience of a saint
+PT: Paciência de santo
+
+ES: Cierra una rehabilitación sin apretar ni una vez.
+EN: Finish a rehab without rushing even once.
+PT: Termine uma reabilitação sem forçar nenhuma vez.
+
+ES: Mejor amigo
+EN: Best friend
+PT: Melhor amigo
+
+ES: Saca a pasear a tu perro doce veces.
+EN: Take your dog for a walk twelve times.
+PT: Leve seu cachorro para passear doze vezes.
+
+ES: Desconectar del todo
+EN: Switch off completely
+PT: Desligar de tudo
+
+ES: Vete de viaje grande de vacaciones.
+EN: Go on a big holiday trip.
+PT: Faça uma grande viagem de férias.
+
+ES: Creador de contenido
+EN: Content creator
+PT: Criador de conteúdo
+
+ES: Junta 10.000 suscriptores en tu canal.
+EN: Reach 10,000 subscribers on your channel.
+PT: Junte 10.000 inscritos no seu canal.
+
+ES: Un vídeo tuyo llega a medio millón de visitas.
+EN: One of your videos reaches half a million views.
+PT: Um vídeo seu chega a meio milhão de visualizações.
+
+ES: 🎁 Noche de Reyes: {0} se encuentra un chándal nuevo junto a los zapatos.
+EN: 🎁 Three Kings' Night: {0} finds a new tracksuit by the shoes.
+PT: 🎁 Noite de Reis: {0} encontra um agasalho novo ao lado dos sapatos.
+
+ES: 🍇 Nochevieja: {0} se come las doce uvas y pide lo de siempre.
+EN: 🍇 New Year's Eve: {0} eats the twelve grapes and wishes for the usual.
+PT: 🍇 Réveillon: {0} come as doze uvas e pede o de sempre.
+
+ES: 🐶 {0} pasa las campanadas debajo de la mesa: los petardos no le hacen gracia.
+EN: 🐶 {0} spends the midnight chimes under the table: fireworks are not funny.
+PT: 🐶 {0} passa as badaladas debaixo da mesa: os fogos não têm graça nenhuma.
+

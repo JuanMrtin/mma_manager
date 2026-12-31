@@ -272,6 +272,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     if (!mounted || fin is! FightEngine || !fin.isFinished) return;
     m.apuntarLoDeLaJaula(c, fin, yo, rival);
     m.dejarCicatrices(fin, yo, rival);
+    if (fin.insististeAlMedico && fin.wonBy(yo)) m.secretoConseguido('medico');
     _ahora = c;
     await _seguir();
   }

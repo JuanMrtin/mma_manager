@@ -160,7 +160,31 @@ const List<Map<String, dynamic>> kLogrosSecretos = [
   {'id': 'rey_calle', 'name': 'Dueño de la calle', 'desc': 'Gana el K.O.T.S. dos veces.', 'icon': '🔥', 'secreto': true},
   {'id': 'despedida', 'name': 'Con el cinturón puesto', 'desc': 'Retírate campeón pasados los 40.', 'icon': '🌅', 'secreto': true},
   {'id': 'vestuario', 'name': 'Curioso', 'desc': 'Encuentra el vestuario escondido en el móvil.', 'icon': '🔍', 'secreto': true},
+  {'id': 'medico', 'name': 'Yo veo perfectamente', 'desc': 'Insiste al médico con un corte feo y gana la pelea.', 'icon': '🩹', 'secreto': true},
+  {'id': 'trotamundos', 'name': 'Trotamundos', 'desc': 'Compite en diez ciudades distintas.', 'icon': '🌍', 'secreto': true},
+  {'id': 'maratoniano', 'name': 'Piernas de maratón', 'desc': 'Suma 2.000 kilómetros corridos.', 'icon': '🏃', 'secreto': true},
+  {'id': 'martillo', 'name': 'Martillo pilón', 'desc': 'Lanza 3.000 golpes en peleas profesionales.', 'icon': '🔨', 'secreto': true},
+  {'id': 'casi_vives', 'name': 'Casi vives ahí', 'desc': 'Pasa tres horas de pelea dentro de la jaula.', 'icon': '⏱️', 'secreto': true},
+  {'id': 'paciencia', 'name': 'Paciencia de santo', 'desc': 'Cierra una rehabilitación sin apretar ni una vez.', 'icon': '🧘', 'secreto': true},
+  {'id': 'mejor_amigo', 'name': 'Mejor amigo', 'desc': 'Saca a pasear a tu perro doce veces.', 'icon': '🐶', 'secreto': true},
+  {'id': 'desconectar', 'name': 'Desconectar del todo', 'desc': 'Vete de viaje grande de vacaciones.', 'icon': '🏝️', 'secreto': true},
+  {'id': 'creador', 'name': 'Creador de contenido', 'desc': 'Junta 10.000 suscriptores en tu canal.', 'icon': '🎬', 'secreto': true},
+  {'id': 'viral', 'name': 'Viral', 'desc': 'Un vídeo tuyo llega a medio millón de visitas.', 'icon': '📈', 'secreto': true},
 ];
+
+/// Los secretos que valen viviendo de cualquier deporte.
+const Set<String> kSecretosDeCualquierDeporte = {
+  'vestuario', 'trotamundos', 'paciencia', 'mejor_amigo', 'desconectar', 'creador', 'viral',
+};
+
+/// Las cifras de los secretos que se cuentan.
+const int kCiudadesDeTrotamundos = 10,
+    kKmDeMaraton = 2000,
+    kGolpesDeMartillo = 3000,
+    kSegundosDeCasiVivir = 3 * 3600,
+    kPaseosDeMejorAmigo = 12,
+    kSuscriptoresDeCreador = 10000,
+    kVisitasDeViral = 500000;
 
 /// Los meses, para escribir el cumpleaños.
 const List<String> kMeses = [

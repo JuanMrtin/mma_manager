@@ -4,6 +4,7 @@
 import 'dart:math';
 
 import 'fighter.dart';
+import 'huevos.dart';
 import 'manager.dart';
 import 'tu_gente.dart';
 
@@ -203,6 +204,8 @@ extension ElCanalTuyo on Manager {
       paga += c.suscriptores ~/ 50;
     }
     c.suscriptores += nuevas ~/ 60;
+    if (c.suscriptores >= kSuscriptoresDeCreador) secretoConseguido('creador');
+    if (c.videos.any((v) => v.visitasA(diaAbsoluto) >= kVisitasDeViral)) secretoConseguido('viral');
     currentFighter.socialMediaFollowers += nuevas ~/ 300;
     if (paga > 0) {
       c.ganado += paga;

@@ -1,4 +1,5 @@
 // El perro de casa y las vacaciones: lo de Mi vida que no es gente. Sin sorteo.
+import 'huevos.dart';
 import 'manager.dart';
 
 /// Los nombres que se le pueden poner.
@@ -17,7 +18,10 @@ class Perro {
   final int llegada;
   int paseo;
 
-  Perro({required this.nombre, required this.color, required this.llegada, this.paseo = -999});
+  Perro({required this.nombre, required this.color, required this.llegada, this.paseo = -999, this.paseos = 0});
+
+  /// Las veces que le has sacado.
+  int paseos;
 
   /// Llega de cachorro.
   int anos(int mes) => (mes - llegada) ~/ 12;
@@ -25,7 +29,7 @@ class Perro {
   /// Lo que vive, según quién es.
   int get vive => 12 + nombre.length % 3;
 
-  Map<String, dynamic> toJson() => {'n': nombre, 'c': color, 'l': llegada, 'p': paseo};
+  Map<String, dynamic> toJson() => {'n': nombre, 'c': color, 'l': llegada, 'p': paseo, 'v': paseos};
 
   static Perro? fromJson(Object? d) {
     if (d is! Map || d['n'] is! String) return null;
@@ -34,6 +38,7 @@ class Perro {
       color: (d['c'] as int? ?? 0).clamp(0, 2),
       llegada: d['l'] as int? ?? 0,
       paseo: d['p'] as int? ?? -999,
+      paseos: d['v'] as int? ?? 0,
     );
   }
 }
@@ -72,6 +77,7 @@ extension EnCasa on Manager {
   String pasearPerro() {
     if (!puedesPasearlo) return '';
     perro!.paseo = mesDeHoy;
+    if (++perro!.paseos >= kPaseosDeMejorAmigo) secretoConseguido('mejor_amigo');
     fatigue = (fatigue - 3).clamp(0.0, 100.0);
     currentFighter.morale = (currentFighter.morale + 2).clamp(0, 100);
     return 'Un paseo largo con ${perro!.nombre}. Vuelves con la cabeza despejada.';
@@ -107,6 +113,7 @@ extension EnCasa on Manager {
     if (money < d.coste) return 'No te llega.';
     apuntar('Vacaciones', -d.coste);
     ultimasVacaciones = mesDeHoy;
+    if (v == Vacaciones.viaje) secretoConseguido('desconectar');
     final int antes = currentAbsWeek;
     for (int i = 0; i < d.avances; i++) {
       descansarLesionado();

@@ -8104,6 +8104,7 @@ Manager({
     } else if (r.prisas == 1) {
       alBuzon('Médico', 'Has vuelto un poco antes de tiempo. ${pelearPeor(3, 3, 'Volver antes de tiempo')}');
     } else if (r.decididas.isNotEmpty) {
+      secretoConseguido('paciencia');
       f.morale = (f.morale + 4).clamp(0, 100);
       alBuzon('Médico', 'Rehabilitación hecha como toca: vuelves entero y con ganas.');
     }
@@ -25848,6 +25849,7 @@ Manager({
     _maybeUnlock('kots_winner',   kotsTrophies >= 1);
     _maybeUnlock('rey_calle',     kotsTrophies >= 2);
     _maybeUnlock('legend',        f.legacyScore >= 500);
+    _secretosQueSeCuentan();
 
     // Finish master: ≥80% finalizaciones con mínimo 5 victorias
     if (f.wins >= 5) {
@@ -25885,6 +25887,7 @@ Manager({
   /// pasar los días van callados: lo que salga ahí ya estaba hecho, y no se
   /// anuncian de golpe los de toda una carrera.
   void revisarLogrosDeDeporte({bool anunciar = true}) {
+    _secretosQueSeCuentan(anunciar: anunciar);
     for (final f in deportesTocados) {
       for (final l in logrosDeDeporte(f.deporte)) {
         if (unlockedAchievements.contains(l.id) || !l.hecho(f)) continue;
@@ -25892,6 +25895,25 @@ Manager({
         if (anunciar) _addSocialNews('🏅 LOGRO: 🏅 ${l.nombre} — ${l.desc}');
       }
     }
+  }
+
+  /// Los secretos que salen de una cuenta: ciudades, kilómetros, golpes y
+  /// tiempo de jaula. Callados al pasar los días, como los de otros deportes.
+  void _secretosQueSeCuentan({bool anunciar = true}) {
+    if (!peleasTu) return;
+    final Map<String, bool> cuentas = {
+      'trotamundos': ciudadesDeTuCarrera >= kCiudadesDeTrotamundos,
+      'maratoniano': kmCorridos >= kKmDeMaraton,
+      'martillo': golpesDados >= kGolpesDeMartillo,
+      'casi_vives': segundosEnLaJaula >= kSegundosDeCasiVivir,
+    };
+    cuentas.forEach((id, hecho) {
+      if (anunciar) {
+        _maybeUnlock(id, hecho);
+      } else if (hecho && !unlockedAchievements.contains(id)) {
+        unlockedAchievements.add(id);
+      }
+    });
   }
 
   void _maybeUnlock(String id, bool condition) {
@@ -25946,6 +25968,18 @@ Manager({
       for (final t in inocentadasDeHoy(f.name, _rng, deOtroDeporte: viveDeOtroDeporte)) {
         _addSocialNews('🃏 $t $cierre');
       }
+    }
+
+    // Reyes y Nochevieja.
+    if (month == 1 && week == 3) {
+      f.morale = (f.morale + 3).clamp(0, 100);
+      _addSocialNews('🎁 Noche de Reyes: ${f.name} se encuentra un chándal nuevo junto a los zapatos.');
+    }
+    if (month == 12 && week == 15) {
+      f.morale = (f.morale + 3).clamp(0, 100);
+      _addSocialNews('🍇 Nochevieja: ${f.name} se come las doce uvas y pide lo de siempre.');
+      final p = perro;
+      if (p != null) _addSocialNews('🐶 ${p.nombre} pasa las campanadas debajo de la mesa: los petardos no le hacen gracia.');
     }
 
     // Nochebuena: el turrón.
@@ -26106,6 +26140,19 @@ Manager({
 
   /// Entrar en el vestuario: siete toques en la isla de la cámara del móvil.
   void encontrarVestuario() => _maybeUnlock('vestuario', true);
+
+  /// Un secreto que se consigue en el acto (el perro, las vacaciones, el
+  /// canal...). Los que se cuentan, en `checkAchievements`.
+  void secretoConseguido(String id) => _maybeUnlock(id, true);
+
+  /// Las ciudades en las que has competido, en la jaula y fuera.
+  int get ciudadesDeTuCarrera => <String>{
+        for (final r in currentFighter.history)
+          if (r.lugar.isNotEmpty) r.lugar.split(',').first.trim(),
+        for (final f in deportesTocados)
+          for (final c in f.combates)
+            if (c.donde.isNotEmpty) c.donde.split(',').first.trim(),
+      }.length;
 
   // ========================================================================
   // --- SISTEMA KOTS (TORNEO UNDERGROUND) ---
