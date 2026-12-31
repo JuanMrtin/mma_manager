@@ -896,6 +896,9 @@ class _Montador {
         final int? cual = s.variante;
         if (cual != null) {
           final bool dePie = sitio != _Sitio.suelo;
+          // Si la llave le da la vuelta a la posición, se llega a ella desde
+          // como estaban, sin pasar de golpe por la postura de reposo.
+          final bool seVoltean = dePie || arriba != q || posSuelo != (cual == 0 ? FightState.groundBack : FightState.groundGuard);
           if (dePie) {
             // Desde de pie primero se enganchan y se dejan caer.
             clave(ini, neutro());
@@ -936,7 +939,7 @@ class _Montador {
               ini,
               d,
               fin: porSumision,
-              yaDentro: dePie);
+              yaDentro: seVoltean);
           return;
         }
         final List<_Llave> llaves = sitio == _Sitio.suelo
