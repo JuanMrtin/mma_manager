@@ -177,7 +177,14 @@ void main() {
     t.view.physicalSize = const Size(720, 1280);
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);
-    for (final (juego, nombre) in const [(Minijuego.comba, 'comba'), (Minijuego.suelo, 'suelo')]) {
+    for (final (juego, nombre) in const [
+      (Minijuego.comba, 'comba'),
+      (Minijuego.suelo, 'suelo'),
+      (Minijuego.manoplas, 'manoplas'),
+      (Minijuego.saco, 'saco'),
+      (Minijuego.entrada, 'entrada'),
+      (Minijuego.esquiva, 'esquiva'),
+    ]) {
       await t.pumpWidget(MaterialApp(
         theme: AppTheme.theme,
         builder: enmarcada,
