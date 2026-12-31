@@ -19824,6 +19824,9 @@ Manager({
     // promotora: es el mismo mundo. En una copia: la lista es la del ranking.
     final List<Fighter> sinCompromiso = roster.where((f) => !_enLaAgenda(f.name)).toList();
     if (sinCompromiso.isNotEmpty) roster = sinCompromiso;
+    // Con cuarenta y seis no se le pone delante a nadie, salvo al campeón.
+    final List<Fighter> enEdad = roster.where((f) => f.age < 46 || f.rank == 0).toList();
+    if (enEdad.isNotEmpty) roster = enEdad;
     if (roster.isEmpty) {
       return _generateLeagueLevelFighter(player, currentLeague!, rng);
     }
@@ -20628,6 +20631,12 @@ Manager({
         for (int i = _calculateCampWeeks(currentFighter, rng); i > 0; i--) {
           w++;
           if (w > 15) { w = 1; mes++; if (mes > 12) { mes = 1; ano++; } }
+        }
+        // Lesionado o suspendido, la noche se pone para cuando estés.
+        final int parado = max(suspensionMedica, injuredWeeks);
+        if (parado > 0 && avancesHasta(w, mes, ano) < parado + 4) {
+          final (int, int, int) luego = _fechaDentroDe(parado + 4);
+          (w, mes, ano) = (luego.$1, luego.$2, luego.$3);
         }
         scheduledFight = ScheduledFight(rival, w, mes, ano, currentContractPurse,
             sede: _sedeNueva(currentLeague!, rng));
