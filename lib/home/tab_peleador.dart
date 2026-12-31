@@ -23,16 +23,10 @@ extension _TabPeleador on _HomeScreenState {
           _seccionDieta(),
         ],
         _tarjetaNemesis(),
-        if (_miDeporte case final Deporte d?) _numerosDeTuDeporte(d) else ...[_tarjetaLegado(f), _tarjetaTiron(f)],
-        if (widget.manager.hitos.isNotEmpty && !widget.manager.entrenando) _tarjetaHistoria(),
+        if (_miDeporte case final Deporte d?) _numerosDeTuDeporte(d) else _tarjetaLegado(f),
+        // Peleas, estadísticas, público e historia: en su centro (home/carrera.dart).
+        _entradaALaCarrera(),
         if (!widget.manager.entrenando && widget.manager.compiteDeVerdad) _tarjetaVida(),
-        if (_miDeporte case final Deporte d?) ...[
-          _historialDeTuDeporte(d),
-          if (f.history.isNotEmpty) _loDeLaJaula(f),
-        ] else ...[
-          _historial(f),
-          _estadisticasCarrera(f),
-        ],
         if (m.modoDeDeportes != Modo.apagado && (m.isProfessional || m.viveDeOtroDeporte))
           Padding(
             padding: const EdgeInsets.only(top: AppSpace.sm),
@@ -45,18 +39,6 @@ extension _TabPeleador on _HomeScreenState {
               icono: Icons.sports_martial_arts,
               onTap: _abrirDeportes,
             ),
-          ),
-        // Los cruces desde la jaula. Quien vive de otro deporte tiene su récord
-        // en su historial, y «no cuenta en el de MMA» no le dice nada.
-        if (_miDeporte == null && m.victoriasBoxeo + m.derrotasBoxeo + m.empatesBoxeo > 0)
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpace.sm),
-            child: _notaEstado(Icons.sports_mma, 'Récord de boxeo: ${m.recordBoxeo}. No cuenta en el de MMA.'),
-          ),
-        if (_miDeporte == null && m.victoriasKick + m.derrotasKick + m.empatesKick > 0)
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpace.sm),
-            child: _notaEstado(Icons.sports_martial_arts, 'Récord de kickboxing: ${m.recordKick}. No cuenta en el de MMA.'),
           ),
       ],
     );
@@ -604,20 +586,7 @@ extension _TabPeleador on _HomeScreenState {
     );
   }
 
-  void _abrirHistoria() {
-    final Map<int, List<Hito>> porAno = hitosPorAno(widget.manager.hitos);
-    final List<int> anos = porAno.keys.toList()..sort((a, b) => b.compareTo(a));
-    _abrirPagina('Tu historia', [
-      for (final a in anos) ...[
-        Padding(
-          padding: const EdgeInsets.only(top: 6, bottom: 8),
-          child: Tx('$a', style: AppTheme.display(size: 22, color: AppTheme.skin.ink)),
-        ),
-        for (int i = 0; i < porAno[a]!.length; i++)
-          _filaHito(porAno[a]!.reversed.toList()[i], ultimo: i == porAno[a]!.length - 1),
-      ],
-    ]);
-  }
+  void _abrirHistoria() => _abrirPagina('Tu historia', _lineaDeHistoria());
 
   /// El tirón con el público y las notas de las actuaciones.
   Widget _tarjetaTiron(Fighter f) {

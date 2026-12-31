@@ -1408,6 +1408,30 @@ void _pruebas() {
     await _sinDesbordes(t, 'ficha, rivalidades');
   });
 
+  testWidgets('tu carrera: peleas, público e historia', (t) async {
+    final m = _mgr();
+    m.currentFighter
+      ..wins = 14
+      ..kos = 9;
+    await _montar(t, HomeScreen(manager: m));
+    await t.tap(find.text(_t('PELEADOR')));
+    await t.pump(const Duration(milliseconds: 400));
+    final entrada = find.byKey(const Key('entradaCarrera'));
+    await t.scrollUntilVisible(entrada, 300, scrollable: find.byType(Scrollable).hitTestable().first);
+    await Scrollable.ensureVisible(t.element(entrada), alignment: 0.5);
+    await t.pump(const Duration(milliseconds: 300));
+    await t.tap(entrada);
+    await t.pumpAndSettle();
+    await _sinDesbordes(t, 'carrera, peleas');
+    for (final String pagina in ['publico', 'historia']) {
+      final pestana = find.byKey(Key('carrera_$pagina'));
+      if (pestana.evaluate().isEmpty) continue;
+      await t.tap(pestana);
+      await t.pumpAndSettle();
+      await _sinDesbordes(t, 'carrera, $pagina');
+    }
+  });
+
   // La mesa de negociación, con la oferta de una liga grande (todos los
   // términos) y de la AFL (la taquilla y el primer contrato).
   for (final (liga, primero) in [('ACL', false), ('AFL', true)]) {

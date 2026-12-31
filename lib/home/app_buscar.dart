@@ -28,6 +28,11 @@ extension _AppBuscar on _HomeScreenState {
           _abrirDesarrollo(pagina: p);
         });
 
+    VoidCallback carrera(String pagina) => fuera(() {
+          _onItemTapped(1);
+          _abrirCarrera(pagina: pagina);
+        });
+
     Hallazgo h(String id, String titulo, String donde, String claves, IconData icono, VoidCallback abrir) =>
         (id: id, titulo: titulo, donde: donde, claves: claves, icono: icono, abrir: abrir);
 
@@ -144,7 +149,14 @@ extension _AppBuscar on _HomeScreenState {
         h('potencial', 'Techo y retirada', 'Peleador · Desarrollo · Potencial',
             'potencial, edad, declive', Icons.auto_awesome,
             desarrollo(_PaginaDesarrollo.potencial)),
-        h('historial', 'Tu historial de peleas', 'Pestaña Peleador', 'récord, ficha', Icons.history, pestana(1)),
+        h('historial', 'Tu historial de peleas', 'Peleador · Tu carrera · Peleas', 'récord, ficha, estadísticas',
+            Icons.history, carrera('peleas')),
+        if (_miDeporte == null)
+          h('publico', 'Tu tirón con el público', 'Peleador · Tu carrera · Público', 'taquilla, notas, seguidores',
+              Icons.groups_2, carrera('publico')),
+        if (widget.manager.hitos.isNotEmpty)
+          h('historia', 'Tu historia', 'Peleador · Tu carrera · Historia', 'momentos, línea del tiempo, logros',
+              Icons.auto_stories, carrera('historia')),
         h('retirarte', 'Retirarte', 'Pestaña Peleador', 'colgar los guantes, última pelea, dejarlo',
             Icons.flag_outlined, pestana(1)),
       ],

@@ -808,3 +808,59 @@ PT: sócios, garotos, academia
 ES: vídeo, plan, preparar la pelea
 EN: video, game plan, prepare the fight
 PT: vídeo, plano, preparar a luta
+
+ES: Lo que has competido y tu historia
+EN: What you have competed in and your story
+PT: O que você competiu e sua história
+
+ES: Peleador · Tu carrera · Historia
+EN: Fighter · Your career · Story
+PT: Lutador · Sua carreira · História
+
+ES: Peleador · Tu carrera · Peleas
+EN: Fighter · Your career · Fights
+PT: Lutador · Sua carreira · Lutas
+
+ES: Peleador · Tu carrera · Público
+EN: Fighter · Your career · Fans
+PT: Lutador · Sua carreira · Público
+
+ES: Peleas, estadísticas, público e historia
+EN: Fights, stats, fans and story
+PT: Lutas, estatísticas, público e história
+
+ES: TU CARRERA
+EN: YOUR CAREER
+PT: SUA CARREIRA
+
+ES: SU CARRERA
+EN: THEIR CAREER
+PT: A CARREIRA DELE
+
+ES: Su carrera
+EN: Their career
+PT: A carreira dele
+
+ES: Tu tirón con el público
+EN: Your draw with the fans
+PT: Seu apelo com o público
+
+ES: momentos, línea del tiempo, logros
+EN: moments, timeline, achievements
+PT: momentos, linha do tempo, conquistas
+
+ES: récord, ficha, estadísticas
+EN: record, profile, stats
+PT: cartel, ficha, estatísticas
+
+ES: taquilla, notas, seguidores
+EN: gate, ratings, followers
+PT: bilheteria, notas, seguidores
+
+ES: Peleas, estadísticas y público
+EN: Fights, stats and fans
+PT: Lutas, estatísticas e público
+
+ES: Lo que ha competido
+EN: What they have competed in
+PT: O que ele competiu
