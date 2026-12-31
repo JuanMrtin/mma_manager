@@ -206,7 +206,8 @@ extension _Movil on _HomeScreenState {
         ),
         // La esquina, el personal y el representante, juntos.
         PhoneApp(
-          id: 'esquina', label: 'Mi equipo', icon: Icons.groups,
+          // Entrenando, la esquina eres tú: aquí solo queda el representante.
+          id: 'esquina', label: widget.manager.entrenando ? 'Representante' : 'Mi equipo', icon: Icons.groups,
           colors: const [Color(0xFF2ED1A3), Color(0xFF0E7C66)],
           builder: (_) => _appMiEquipo(),
         ),
