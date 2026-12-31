@@ -692,3 +692,119 @@ PT: Aba Ranking; e celular, Troféus
 ES: Suman todas tus carreras. Los de cada carrera siguen en Trofeos, en el móvil de esa partida.
 EN: They add up all your careers. Each career's own achievements are still in Trophies, on that save's phone.
 PT: Somam todas as suas carreiras. As conquistas de cada carreira continuam em Troféus, no celular daquele jogo.
+
+ES: Canción de entrada y apariciones
+EN: Walkout song and appearances
+PT: Música de entrada e aparições
+
+ES: Clases, pruebas y cursos
+EN: Classes, tryouts and courses
+PT: Aulas, testes e cursos
+
+ES: Comentar en televisión
+EN: Commentate on TV
+PT: Comentar na televisão
+
+ES: Cuentas de tus negocios
+EN: Your business accounts
+PT: Contas dos seus negócios
+
+ES: Estudiar rivales
+EN: Study opponents
+PT: Estudar rivais
+
+ES: Móvil · Contactos
+EN: Phone · Contacts
+PT: Celular · Contatos
+
+ES: Móvil · Cuentas
+EN: Phone · Accounts
+PT: Celular · Contas
+
+ES: Móvil · Despacho
+EN: Phone · Office
+PT: Celular · Escritório
+
+ES: Móvil · Equipo
+EN: Phone · Team
+PT: Celular · Equipe
+
+ES: Móvil · Imagen
+EN: Phone · Image
+PT: Celular · Imagem
+
+ES: Móvil · La mesa
+EN: Phone · The desk
+PT: Celular · A bancada
+
+ES: Móvil · Redes
+EN: Phone · Social
+PT: Celular · Redes
+
+ES: Móvil · Tu negocio
+EN: Phone · Your business
+PT: Celular · Seu negócio
+
+ES: Móvil · Tubo
+EN: Phone · Tubo
+PT: Celular · Tubo
+
+ES: Móvil · Vídeo
+EN: Phone · Video
+PT: Celular · Vídeo
+
+ES: Quien trabaja contigo
+EN: Who works with you
+PT: Quem trabalha com você
+
+ES: Tus redes y tus seguidores
+EN: Your socials and followers
+PT: Suas redes e seguidores
+
+ES: canales, análisis, rankings
+EN: channels, analysis, rankings
+PT: canais, análises, rankings
+
+ES: clientes, pujas, promotoras
+EN: clients, bids, promotions
+PT: clientes, lances, promoções
+
+ES: colgar los guantes, última pelea, dejarlo
+EN: hang up the gloves, last fight, quit
+PT: pendurar as luvas, última luta, parar
+
+ES: comentarista, tele
+EN: commentator, TV
+PT: comentarista, TV
+
+ES: entrenador, puntos, ayudantes
+EN: coach, points, assistants
+PT: treinador, pontos, ajudantes
+
+ES: ingresos, gastos, mes
+EN: income, expenses, month
+PT: receitas, despesas, mês
+
+ES: música, firmas, fama
+EN: music, signings, fame
+PT: música, autógrafos, fama
+
+ES: patrocinador principal, derechos, gala
+EN: main sponsor, rights, gala
+PT: patrocinador principal, direitos, gala
+
+ES: potencial, edad, declive
+EN: potential, age, decline
+PT: potencial, idade, declínio
+
+ES: publicar, picar al rival, perfil
+EN: post, taunt your rival, profile
+PT: publicar, provocar o rival, perfil
+
+ES: socios, chavales, gimnasio
+EN: members, youngsters, gym
+PT: sócios, garotos, academia
+
+ES: vídeo, plan, preparar la pelea
+EN: video, game plan, prepare the fight
+PT: vídeo, plano, preparar a luta
