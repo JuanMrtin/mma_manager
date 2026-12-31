@@ -467,6 +467,19 @@ final List<Capitulo> kCapitulos = [
       donde: 'Pestaña Inicio, cuando aparecen',
       cuando: _pro),
 
+  Capitulo('recuerdos', 'Tus recuerdos', ParteDeGuia.carrera,
+      que: 'Lo que guardas de tus peleas: la tarjeta, los carteles y los mapas.',
+      como: [
+        'La tarjeta junta tu cara, tu récord y tu cinturón en una imagen que puedes enviar a quien quieras.',
+        'Cada pelea deja su cartel, con el rival, cómo acabó, dónde fue y cuándo.',
+        'El mapa marca las ciudades donde has peleado y cómo te fue en cada una.',
+        'Las siluetas cuentan dónde pegas y dónde te pegan en la jaula: cabeza, cuerpo y piernas.',
+      ],
+      decides: ['Enviar tu tarjeta o guardarla para ti.', 'Mirar dónde te pegan para cambiar cómo te cubres.'],
+      trae: ['No dan ni quitan nada: son para mirar atrás.'],
+      toca: ['especiales', 'ranking'],
+      donde: 'Peleador · Tu carrera'),
+
   // ── LEJOS DEL GIMNASIO ────────────────────────────────────────────────────
   Capitulo('relaciones', 'La gente que tienes cerca', ParteDeGuia.fuera,
       que: 'Familia, pareja, amigos y mentores. Personas con su edad, su trabajo y su carácter.',

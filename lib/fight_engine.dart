@@ -206,6 +206,8 @@ class FightEngine {
       caidasRival: knockdownsB,
       sumisionesRival: subAttemptsB,
       controlSegRival: controlTimeB * 60,
+      zonas: [...zonasA],
+      zonasRival: [...zonasB],
     );
     return identical(yo, _refB) ? e.delRival : e;
   }

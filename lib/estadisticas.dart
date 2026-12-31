@@ -27,7 +27,13 @@ class EstadisticasPelea {
     required this.caidasRival,
     required this.sumisionesRival,
     required this.controlSegRival,
+    this.zonas = const [],
+    this.zonasRival = const [],
   });
+
+  /// Golpes limpios por zona: cabeza, cuerpo y piernas. Vacío en las peleas de
+  /// antes de que se contaran.
+  final List<int> zonas, zonasRival;
 
   /// Lo mismo, visto desde el otro lado.
   EstadisticasPelea get delRival => EstadisticasPelea(
@@ -45,6 +51,8 @@ class EstadisticasPelea {
         caidasRival: caidas,
         sumisionesRival: sumisiones,
         controlSegRival: controlSeg,
+        zonas: zonasRival,
+        zonasRival: zonas,
       );
 
   static const List<String> _claves = [
@@ -57,7 +65,13 @@ class EstadisticasPelea {
         sumisionesRival, controlSegRival,
       ];
 
-  Map<String, int> toJson() => {for (int i = 0; i < _claves.length; i++) _claves[i]: _valores[i]};
+  Map<String, Object> toJson() => {
+        for (int i = 0; i < _claves.length; i++) _claves[i]: _valores[i],
+        if (zonas.isNotEmpty) 'z': zonas,
+        if (zonasRival.isNotEmpty) 'rz': zonasRival,
+      };
+
+  static List<int> _lista(Object? o) => o is List ? [for (final x in o) x is num ? x.toInt() : 0] : const [];
 
   static EstadisticasPelea? fromJson(Object? raw) {
     if (raw is! Map) return null;
@@ -67,6 +81,7 @@ class EstadisticasPelea {
       caidas: v('c'), sumisiones: v('s'), controlSeg: v('ct'),
       golpesRival: v('rg'), golpesLanzadosRival: v('rgl'), derribosRival: v('rd'),
       derribosIntentadosRival: v('rdi'), caidasRival: v('rc'), sumisionesRival: v('rs'), controlSegRival: v('rct'),
+      zonas: _lista(raw['z']), zonasRival: _lista(raw['rz']),
     );
   }
 }
