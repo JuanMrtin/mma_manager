@@ -46,9 +46,9 @@ ES: {0} cambia de peinado después de perder. A mí me interesa más lo que camb
 EN: {0} changes hairstyle after a loss. I care more about what changes when competing.
 PT: {0} muda o penteado depois de perder. Me interessa mais o que muda na hora de competir.
 
-ES: Nuevo peinado de {0}. Entra por los ojos antes de que suene la campana.
-EN: New haircut for {0}. Looks the part before the bell even rings.
-PT: Penteado novo de {0}. Já chama atenção antes do gongo.
+ES: Nuevo peinado de {0}. Ya da que hablar y todavía no ha pasado nada.
+EN: New haircut for {0}. People are talking and nothing has happened yet.
+PT: Penteado novo de {0}. Já dá o que falar e ainda não aconteceu nada.
 
 ES: {0} se quita la barba y parece otro. Cinco años menos.
 EN: {0} shaves the beard and looks like someone else. Five years younger.

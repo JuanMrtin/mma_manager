@@ -975,3 +975,7 @@ PT: Na {0} todos viram.
 ES: Tienes contrato en exclusiva con {0}. O lo cumples o pagas por irte.
 EN: You have an exclusive contract with {0}. See it out or pay to leave.
 PT: Você tem contrato de exclusividade com {0}. Cumpra ou pague para sair.
+
+ES: Son {0} seguidas aquí. En {1} ya preguntan si merece la pena.
+EN: That's {0} losses in a row here. At {1} they're starting to ask if it's worth it.
+PT: São {0} derrotas seguidas aqui. Na {1} já perguntam se vale a pena.

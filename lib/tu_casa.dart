@@ -547,17 +547,19 @@ extension TuCasa on Manager {
     if (c.liga.isNotEmpty) loTuyoCon(c.liga).mover(s == Salio.gana ? (titulo ? 8 : 3) : s == Salio.pierde ? -1 : 1);
     if (s == Salio.gana) _apunta('gana.${o.clave}');
     if (o.deporte == deportePrincipal) return s == Salio.gana && titulo && _estrellaDeLaCasa(c) ? '\nCampeón en dos disciplinas de la misma casa. Desde hoy, el cartel empieza por tu nombre.' : '';
+    // «Los que llevan lo tuyo», solo si la casa organiza lo tuyo.
+    final bool llevanLoTuyo = deportePrincipal == null ? enLaJaulaDeTuCasa : [...c.orgs, ...c.aliadas].any((x) => orgDeDeporte(x)?.deporte == deportePrincipal);
     if (enLaJaulaDeTuCasa) promoterSatisfaction = (promoterSatisfaction + (s == Salio.gana ? (titulo ? 10 : 5) : s == Salio.pierde ? -3 : 1)).clamp(0, 100);
     if (s == Salio.gana) {
       if (_estrellaDeLaCasa(c)) return '\nCampeón en dos disciplinas de la misma casa. Desde hoy, el cartel empieza por tu nombre.';
-      // «Los que llevan lo tuyo», solo si la casa organiza lo tuyo.
-      final bool llevanLoTuyo = deportePrincipal == null ? enLaJaulaDeTuCasa : [...c.orgs, ...c.aliadas].any((x) => orgDeDeporte(x)?.deporte == deportePrincipal);
       return llevanLoTuyo ? '\nEn $casa lo han visto todos, también los que llevan lo tuyo.' : '\nEn $casa lo han visto todos.';
     }
     final f = fichaDe(o.deporte);
     if (s == Salio.pierde && f.racha <= -2) {
       currentFighter.gainFollowers(-(currentFighter.socialMediaFollowers * 0.01).round());
-      return '\nSon ${-f.racha} seguidas aquí. En $casa ya preguntan si te está quitando sitio en lo tuyo.';
+      return llevanLoTuyo
+          ? '\nSon ${-f.racha} seguidas aquí. En $casa ya preguntan si te está quitando sitio en lo tuyo.'
+          : '\nSon ${-f.racha} seguidas aquí. En $casa ya preguntan si merece la pena.';
     }
     return '';
   }

@@ -2268,9 +2268,10 @@ class SaveGame {
     m.sinLaJaula();
     m.sinElMundialAmateur();
     // Una partida de antes podía tenerte viviendo en una punta del mundo y
-    // entrenando en la otra: la casa va donde está el gimnasio.
+    // entrenando en la otra: la casa va donde está el gimnasio. A quien entrena
+    // a otros no: su casa no depende del gimnasio donde peleaba.
     final Gym? gimnasio = m.currentGym;
-    if (m.playerGym == null && gimnasio != null && m.teMudasPor(gimnasio)) {
+    if (!m.entrenando && m.playerGym == null && gimnasio != null && m.teMudasPor(gimnasio)) {
       m.ciudadBase = m.baseDelGimnasio(gimnasio)!.id;
     }
     return m;

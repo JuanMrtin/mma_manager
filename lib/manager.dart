@@ -13652,7 +13652,7 @@ Manager({
     } else if ((antes.peinado != nuevo.peinado || antes.pelo != nuevo.pelo) && _vienesDePerder) {
       delCritico('$yo cambia de peinado después de perder. A mí me interesa más lo que cambie al competir.');
     } else if (antes.peinado != nuevo.peinado || antes.pelo != nuevo.pelo) {
-      deFan('Nuevo peinado de $yo. Entra por los ojos antes de que suene la campana.');
+      deFan('Nuevo peinado de $yo. Ya da que hablar y todavía no ha pasado nada.');
     } else if (nuevo.barba == 0) {
       deFan('$yo se quita la barba y parece otro. Cinco años menos.');
     } else {
