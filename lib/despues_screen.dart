@@ -1204,7 +1204,7 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Tx(titulo,
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: AppTheme.body(
                   size: 12.5, color: onTap == null ? AppColors.faint : AppColors.text, weight: FontWeight.w700)),
@@ -3739,10 +3739,14 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
 
   List<Widget> _ofertasDeLaAgencia() {
     final List<Widget> l = [];
+    // Dos tarjetas con la misma clave rompen la lista: una partida de antes
+    // puede traer dos ofertas para el mismo.
+    final Set<String> vistos = {};
     for (final o in List<OfertaDePelea>.from(a.ofertas)) {
       final String liga = _siglas(o.liga);
+      final String clave = vistos.add(o.cliente) ? o.cliente : '${o.cliente}-${l.length}';
       l.add(PanelCard(
-        key: Key('oferta-${o.cliente}'),
+        key: Key('oferta-$clave'),
         etiqueta: o.titulo ? 'Por el título' : 'Oferta de pelea',
         icono: o.titulo ? Icons.emoji_events : Icons.sports_mma,
         acento: o.titulo ? AppColors.gold : AppColors.success,
@@ -3758,7 +3762,7 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
           Row(children: [
             Expanded(
                 child: CtaButton(
-                    key: Key('aceptar-${o.cliente}'), label: 'Aceptar', height: 38, onPressed: () => _negociarClausula(o))),
+                    key: Key('aceptar-$clave'), label: 'Aceptar', height: 38, onPressed: () => _negociarClausula(o))),
             const SizedBox(width: 6),
             Expanded(child: GhostButton(label: 'Pedir más', height: 38, onPressed: () => _hecho(m.pedirMas(o)))),
             const SizedBox(width: 6),

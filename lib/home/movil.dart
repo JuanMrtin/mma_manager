@@ -227,17 +227,18 @@ extension _Movil on _HomeScreenState {
       inicial: en,
       pestanas: const [
         (id: 'patrocinios', nombre: 'Patrocinios', icono: Icons.workspace_premium),
-        (id: 'imagen', nombre: 'Imagen', icono: Icons.music_note),
+        (id: 'estilo', nombre: 'Estilo', icono: Icons.checkroom),
+        (id: 'imagen', nombre: 'Imagen', icono: Icons.people),
       ],
-      cuerpo: (id) => id == 'imagen'
-          ? AppImagen(
-              manager: m,
-              alCambiar: () {
-                _recarga(() {});
-                _autoSave();
-              },
-            )
-          : _paginaDeMarcas(),
+      cuerpo: (id) {
+        void cambiado() {
+          _recarga(() {});
+          _autoSave();
+        }
+
+        if (id == 'estilo') return AppEstilo(manager: m, alCambiar: cambiado);
+        return id == 'imagen' ? AppImagen(manager: m, alCambiar: cambiado) : _paginaDeMarcas();
+      },
     );
   }
 
@@ -962,6 +963,13 @@ extension _Movil on _HomeScreenState {
           ],
         ],
       ),
+      if (m.rehab != null)
+        PanelCard(
+          etiqueta: 'La lesión',
+          icono: Icons.accessibility_new,
+          acento: AppColors.warning,
+          children: _piezasDeRehab(),
+        ),
       PanelCard(
         etiqueta: 'La comisión',
         icono: Icons.gavel,
@@ -1417,7 +1425,7 @@ extension _Movil on _HomeScreenState {
         .where((x) => x['secreto'] != true && (d == null || tiene(x) || comunes.contains(x['id'])))
         .toList();
     final secretos = Manager.achievementDefs
-        .where((x) => x['secreto'] == true && (d == null || tiene(x) || x['id'] == 'vestuario'))
+        .where((x) => x['secreto'] == true && (d == null || tiene(x) || kSecretosDeCualquierDeporte.contains(x['id'])))
         .toList();
 
     List<InsigniaDeLogro> insignias(List<(String, String, String, bool)> l) => [

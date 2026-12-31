@@ -1,0 +1,1072 @@
+ES: Tu tarjeta
+EN: Your card
+PT: Seu cartão
+
+ES: Su tarjeta
+EN: Their card
+PT: Cartão dele
+
+ES: Una imagen con el récord y el cinturón, para compartir
+EN: An image with the record and the belt, to share
+PT: Uma imagem com o cartel e o cinturão, para compartilhar
+
+ES: No se ha podido compartir.
+EN: It could not be shared.
+PT: Não foi possível compartilhar.
+
+ES: RETIRADO
+EN: RETIRED
+PT: APOSENTADO
+
+ES: N.º {0} DEL RANKING
+EN: NO. {0} IN THE RANKINGS
+PT: N.º {0} DO RANKING
+
+ES: NOCAUTS
+EN: KNOCKOUTS
+PT: NOCAUTES
+
+ES: Buscar peleador
+EN: Find a fighter
+PT: Buscar lutador
+
+ES: BUSCAR PELEADOR
+EN: FIND A FIGHTER
+PT: BUSCAR LUTADOR
+
+ES: COMPARAR CON
+EN: COMPARE WITH
+PT: COMPARAR COM
+
+ES: Nombre o apodo
+EN: Name or nickname
+PT: Nome ou apelido
+
+ES: Nadie con ese nombre.
+EN: Nobody with that name.
+PT: Ninguém com esse nome.
+
+ES: Escribe un nombre.
+EN: Type a name.
+PT: Digite um nome.
+
+ES: Tus rivales
+EN: Your opponents
+PT: Seus adversários
+
+ES: Salen {0}: escribe algo más para afinar.
+EN: {0} results: type a bit more to narrow them down.
+PT: Aparecem {0}: escreva mais para filtrar.
+
+ES: Retirado
+EN: Retired
+PT: Aposentado
+
+ES: Comparar conmigo
+EN: Compare with me
+PT: Comparar comigo
+
+ES: Comparar con otro
+EN: Compare with another
+PT: Comparar com outro
+
+ES: Comparador
+EN: Comparison
+PT: Comparador
+
+ES: COMPARADOR
+EN: COMPARISON
+PT: COMPARADOR
+
+ES: Por KO
+EN: By KO
+PT: Por nocaute
+
+ES: EDAD
+EN: AGE
+PT: IDADE
+
+ES: PUESTO
+EN: RANK
+PT: POSIÇÃO
+
+ES: Entre vosotros: {0} {1} y {2} {3}
+EN: Between you two: {0} {1} and {2} {3}
+PT: Entre vocês: {0} {1} e {2} {3}
+
+ES: Buscar y comparar peleadores
+EN: Find and compare fighters
+PT: Buscar e comparar lutadores
+
+ES: Ranking · Buscar peleador
+EN: Rankings · Find a fighter
+PT: Ranking · Buscar lutador
+
+ES: ficha, rival, récord, comparador, quién es
+EN: profile, opponent, record, comparison, who is
+PT: ficha, adversário, cartel, comparador, quem é
+
+ES: Puedes buscar a cualquiera por su nombre y comparar a dos: récord, físico y puesto.
+EN: You can search for anyone by name and compare two fighters: record, physique and rank.
+PT: Você pode buscar qualquer um pelo nome e comparar dois: cartel, físico e posição.
+
+ES: Carteles
+EN: Posters
+PT: Cartazes
+
+ES: Mapas
+EN: Maps
+PT: Mapas
+
+ES: Tu primer cartel llega con tu primera pelea.
+EN: Your first poster arrives with your first fight.
+PT: Seu primeiro cartaz chega com sua primeira luta.
+
+ES: Dónde has peleado
+EN: Where you have fought
+PT: Onde você lutou
+
+ES: Aún no hay ciudades: llegan con las veladas con nombre.
+EN: No cities yet: they come with named fight nights.
+PT: Ainda não há cidades: elas chegam com as noites com nome.
+
+ES: Y {0} ciudades más.
+EN: And {0} more cities.
+PT: E mais {0} cidades.
+
+ES: Dónde pegas y te pegan
+EN: Where you hit and get hit
+PT: Onde você bate e apanha
+
+ES: Se cuentan desde tu próxima pelea en la jaula.
+EN: They are counted from your next cage fight.
+PT: São contados a partir da sua próxima luta na jaula.
+
+ES: En {0} {1}.
+EN: In {0} {1}.
+PT: Em {0} {1}.
+
+ES: pelea contada
+EN: counted fight
+PT: luta contada
+
+ES: peleas contadas
+EN: counted fights
+PT: lutas contadas
+
+ES: Mapa: {0}
+EN: Map: {0}
+PT: Mapa: {0}
+
+ES: Su primer cartel llega con su primera pelea.
+EN: The first poster arrives with their first fight.
+PT: O primeiro cartaz chega com a primeira luta.
+
+ES: Dónde ha peleado
+EN: Where they have fought
+PT: Onde lutou
+
+ES: Dónde pega y le pegan
+EN: Where they hit and get hit
+PT: Onde bate e apanha
+
+ES: Se cuentan en las peleas de jaula a partir de ahora.
+EN: They are counted in cage fights from now on.
+PT: São contados nas lutas de jaula a partir de agora.
+
+ES: LOS QUE DIO
+EN: THE ONES THEY LANDED
+PT: OS QUE DEU
+
+ES: LOS QUE RECIBIÓ
+EN: THE ONES THEY TOOK
+PT: OS QUE LEVOU
+
+ES: Tus recuerdos
+EN: Your memories
+PT: Suas lembranças
+
+ES: Lo que guardas de tus peleas: la tarjeta, los carteles y los mapas.
+EN: What you keep from your fights: the card, the posters and the maps.
+PT: O que você guarda das suas lutas: o cartão, os cartazes e os mapas.
+
+ES: La tarjeta junta tu cara, tu récord y tu cinturón en una imagen que puedes enviar a quien quieras.
+EN: The card puts your face, your record and your belt in one picture you can send to anyone.
+PT: O cartão junta seu rosto, seu cartel e seu cinturão numa imagem que você pode enviar a quem quiser.
+
+ES: Cada pelea deja su cartel, con el rival, cómo acabó, dónde fue y cuándo.
+EN: Every fight leaves its poster, with the opponent, how it ended, where it was and when.
+PT: Cada luta deixa seu cartaz, com o rival, como acabou, onde foi e quando.
+
+ES: El mapa marca las ciudades donde has peleado y cómo te fue en cada una.
+EN: The map marks the cities where you have fought and how you did in each one.
+PT: O mapa marca as cidades onde você lutou e como foi em cada uma.
+
+ES: Las siluetas cuentan dónde pegas y dónde te pegan en la jaula: cabeza, cuerpo y piernas.
+EN: The silhouettes count where you hit and get hit in the cage: head, body and legs.
+PT: As silhuetas contam onde você bate e apanha na jaula: cabeça, corpo e pernas.
+
+ES: Enviar tu tarjeta o guardarla para ti.
+EN: Send your card or keep it to yourself.
+PT: Enviar seu cartão ou guardar para você.
+
+ES: Mirar dónde te pegan para cambiar cómo te cubres.
+EN: See where you get hit to change how you cover up.
+PT: Ver onde você apanha para mudar como se protege.
+
+ES: No dan ni quitan nada: son para mirar atrás.
+EN: They give and take nothing: they are for looking back.
+PT: Não dão nem tiram nada: são para olhar para trás.
+
+ES: Peleador · Tu carrera
+EN: Fighter · Your career
+PT: Lutador · Sua carreira
+
+ES: Peleador · Tu carrera · Carteles
+EN: Fighter · Your career · Posters
+PT: Lutador · Sua carreira · Cartazes
+
+ES: Peleador · Tu carrera · Mapas
+EN: Fighter · Your career · Maps
+PT: Lutador · Sua carreira · Mapas
+
+ES: Tus carteles
+EN: Your posters
+PT: Seus cartazes
+
+ES: Tus mapas
+EN: Your maps
+PT: Seus mapas
+
+ES: mundo, ciudades, dónde has peleado, golpes, cabeza, cuerpo, piernas
+EN: world, cities, where you have fought, strikes, head, body, legs
+PT: mundo, cidades, onde você lutou, golpes, cabeça, corpo, pernas
+
+ES: póster, pared, peleas, recuerdos, veladas
+EN: poster, wall, fights, memories, fight nights
+PT: pôster, parede, lutas, lembranças, noites
+
+ES: A dos colores
+EN: Two-tone
+PT: Duas cores
+
+ES: Allí también puedes sacar tu camiseta: se vende según tus seguidores y se ve en la grada.
+EN: You can also release your own shirt there: it sells according to your followers and shows up in the crowd.
+PT: Lá também podes lançar a tua camisola: vende conforme os teus seguidores e vê-se na bancada.
+
+ES: Amarillo
+EN: Yellow
+PT: Amarelo
+
+ES: Apariciones y redes
+EN: Appearances and socials
+PT: Aparições e redes
+
+ES: Azul
+EN: Blue
+PT: Azul
+
+ES: Aún no se ve en la grada: te siguen pocos.
+EN: Not seen in the crowd yet: few people follow you.
+PT: Ainda não se vê na bancada: poucos te seguem.
+
+ES: Bailecito
+EN: Little dance
+PT: Dancinha
+
+ES: Blanco
+EN: White
+PT: Branco
+
+ES: Brazos en alto
+EN: Arms raised
+PT: Braços no ar
+
+ES: Camiseta a la venta. Lo que se venda entra cada mes.
+EN: Shirt on sale. What it sells comes in every month.
+PT: Camisola à venda. O que se vender entra todos os meses.
+
+ES: Camisetas retiradas de la venta.
+EN: Shirts pulled from sale.
+PT: Camisolas retiradas da venda.
+
+ES: Camisetas
+EN: Shirts
+PT: Camisolas
+
+ES: Canción
+EN: Song
+PT: Música
+
+ES: Cintura ancha
+EN: Wide waistband
+PT: Cintura larga
+
+ES: Color
+EN: Colour
+PT: Cor
+
+ES: Con tu bandera
+EN: With your flag
+PT: Com a tua bandeira
+
+ES: Corte
+EN: Cut
+PT: Corte
+
+ES: Cómo celebras
+EN: How you celebrate
+PT: Como festejas
+
+ES: De competición
+EN: Competition
+PT: De competição
+
+ES: De siempre
+EN: The usual
+PT: A de sempre
+
+ES: Dibujo
+EN: Design
+PT: Desenho
+
+ES: Dos franjas
+EN: Two stripes
+PT: Duas riscas
+
+ES: En Marcas, Estilo, eliges peinado, barba y tatuajes, tu pantalón, cómo sales a la jaula y cómo celebras.
+EN: In Brands, Style, you pick hair, beard and tattoos, your shorts, how you walk out and how you celebrate.
+PT: Em Marcas, Estilo, escolhes penteado, barba e tatuagens, os teus calções, como entras na jaula e como festejas.
+
+ES: Estilo: pantalón, salida, celebración y camiseta.
+EN: Style: shorts, walkout, celebration and shirt.
+PT: Estilo: calções, entrada, festejo e camisola.
+
+ES: Imagen: firmas, apariciones y redes.
+EN: Image: signings, appearances and socials.
+PT: Imagem: autógrafos, aparições e redes.
+
+ES: La llevas a la espalda hasta la jaula.
+EN: You wear it on your back all the way to the cage.
+PT: Leva-la às costas até à jaula.
+
+ES: Llamaradas
+EN: Flames
+PT: Labaredas
+
+ES: Lo haces al acabar el combate cuando ganas, y se ve en el vídeo.
+EN: You do it when the fight ends and you win, and it shows in the video.
+PT: Fazes isto quando o combate acaba e ganhas, e vê-se no vídeo.
+
+ES: Luces
+EN: Lights
+PT: Luzes
+
+ES: Láser
+EN: Laser
+PT: Laser
+
+ES: Morado
+EN: Purple
+PT: Roxo
+
+ES: Móvil · Marcas · Estilo
+EN: Phone · Brands · Style
+PT: Telemóvel · Marcas · Estilo
+
+ES: Naranja
+EN: Orange
+PT: Laranja
+
+ES: Niebla
+EN: Fog
+PT: Nevoeiro
+
+ES: Pantalón, salida, celebración y camiseta
+EN: Shorts, walkout, celebration and shirt
+PT: Calções, entrada, festejo e camisola
+
+ES: Peinado, barba y tatuajes. Así se te ve al competir. En las redes se nota.
+EN: Hair, beard and tattoos. This is how you look when you compete. Social media notices.
+PT: Penteado, barba e tatuagens. É assim que te veem a competir. Nas redes nota-se.
+
+ES: Ponerla a la venta
+EN: Put it on sale
+PT: Pô-la à venda
+
+ES: Reverencia
+EN: Bow
+PT: Vénia
+
+ES: Rojo
+EN: Red
+PT: Vermelho
+
+ES: Rosa
+EN: Pink
+PT: Rosa
+
+ES: Sacar bíceps
+EN: Flex your biceps
+PT: Mostrar os bíceps
+
+ES: Salir con capucha
+EN: Walk out hooded
+PT: Entrar de capuz
+
+ES: Salir con tu bandera
+EN: Walk out with your flag
+PT: Entrar com a tua bandeira
+
+ES: Se ve gente con ella en tus noches.
+EN: People wear it on your fight nights.
+PT: Vê-se gente com ela nas tuas noites.
+
+ES: Segundo color
+EN: Second colour
+PT: Segunda cor
+
+ES: Señalar a los tuyos
+EN: Point to your people
+PT: Apontar para os teus
+
+ES: Te la quitas al llegar.
+EN: You take it off when you get there.
+PT: Tira-lo quando chegas.
+
+ES: Tu camiseta
+EN: Your shirt
+PT: A tua camisola
+
+ES: Tu nombre
+EN: Your name
+PT: O teu nome
+
+ES: Tu pantalón
+EN: Your shorts
+PT: Os teus calções
+
+ES: Tu salida a la jaula
+EN: Your walkout
+PT: A tua entrada na jaula
+
+ES: Un octógono
+EN: An octagon
+PT: Um octógono
+
+ES: Un puño
+EN: A fist
+PT: Um punho
+
+ES: Un rayo
+EN: A lightning bolt
+PT: Um raio
+
+ES: Una estrella
+EN: A star
+PT: Uma estrela
+
+ES: Verde
+EN: Green
+PT: Verde
+
+ES: firmas, fama, aficionados
+EN: signings, fame, fans
+PT: autógrafos, fama, adeptos
+
+ES: música, canción, ropa, bandera, capucha, peinado, tatuajes, merchandising
+EN: music, song, clothes, flag, hood, hair, tattoos, merchandise
+PT: música, canção, roupa, bandeira, capuz, penteado, tatuagens, merchandising
+
+ES: {0} saca su propia camiseta.
+EN: {0} releases their own shirt.
+PT: {0} lança a sua própria camisola.
+
+ES: El árbitro para el combate
+EN: The referee pauses the fight
+PT: O árbitro para a luta
+
+ES: El médico te mira el corte y tuerce el gesto: tiene muy mala pinta. ¿Qué le dices?
+EN: The doctor looks at your cut and grimaces: it looks really bad. What do you tell him?
+PT: O médico olha o seu corte e faz cara feia: está muito ruim. O que você diz?
+
+ES: El médico te mira el corte: sangra, pero parece controlable. ¿Qué le dices?
+EN: The doctor looks at your cut: it bleeds, but it seems manageable. What do you tell him?
+PT: O médico olha o seu corte: sangra, mas parece controlável. O que você diz?
+
+ES: Que lo mire bien
+EN: Let him check it properly
+PT: Deixar ele olhar bem
+
+ES: Veo perfectamente
+EN: I can see just fine
+PT: Estou vendo perfeitamente
+
+ES: El médico niega con la cabeza: el árbitro para el combate.
+EN: The doctor shakes his head: the referee stops the fight.
+PT: O médico balança a cabeça: o árbitro encerra a luta.
+
+ES: Le dices que ves bien y te deja seguir. El corte sigue abierto.
+EN: You tell him you can see fine and he lets you go on. The cut is still open.
+PT: Você diz que está enxergando bem e ele deixa continuar. O corte segue aberto.
+
+ES: El médico lo limpia a fondo y da el visto bueno: sigues, y has respirado un rato.
+EN: The doctor cleans it thoroughly and clears you: you go on, and you got a breather.
+PT: O médico limpa bem e libera: você segue, e ainda respirou um pouco.
+
+ES: El médico mira el corte de {0} y no le deja seguir. Se acabó: ganas.
+EN: The doctor checks {0}'s cut and won't let him continue. It's over: you win.
+PT: O médico olha o corte de {0} e não deixa ele continuar. Acabou: você vence.
+
+ES: El árbitro para para que miren el corte de {0}. Le dejan seguir.
+EN: The referee pauses to have {0}'s cut checked. He is allowed to continue.
+PT: O árbitro para para olharem o corte de {0}. Liberam ele para seguir.
+
+ES: Con un corte feo el árbitro para y el médico mira: puedes insistir en que ves bien, o dejar que lo limpie a riesgo de que lo pare.
+EN: With a nasty cut the referee pauses and the doctor checks: you can insist you see fine, or let him clean it at the risk of a stoppage.
+PT: Com um corte feio o árbitro para e o médico olha: você pode insistir que enxerga bem, ou deixar limpar correndo o risco de encerrarem.
+
+ES: Parada médica por cortes {0}
+EN: Doctor stoppage due to cuts {0}
+PT: Interrupção médica por cortes {0}
+
+ES: Comba
+EN: Jump rope
+PT: Corda
+
+ES: La cuerda gira a ritmo. Toca justo cuando pase por tus pies, seis saltos seguidos: cuanto más clavado, mejor.
+EN: The rope spins to a rhythm. Tap right as it passes under your feet, six jumps in a row: the closer, the better.
+PT: A corda gira no ritmo. Toque bem quando ela passar pelos seus pés, seis saltos seguidos: quanto mais certeiro, melhor.
+
+ES: Estás encima y tu compañero se revuelve. Empuja a un lado o a otro para que el centro de gravedad no salga de la franja.
+EN: You are on top and your partner is scrambling. Push to one side or the other so the center of gravity stays inside the band.
+PT: Você está por cima e seu parceiro se mexe. Empurre para um lado ou outro para o centro de gravidade não sair da faixa.
+
+ES: Toca cuando la cuerda pase por los pies
+EN: Tap when the rope passes under your feet
+PT: Toque quando a corda passar pelos pés
+
+ES: Que el peso no salga de la franja
+EN: Keep the weight inside the band
+PT: Não deixe o peso sair da faixa
+
+ES: Reposo y movilidad
+EN: Rest and mobility
+PT: Repouso e mobilidade
+
+ES: Fuerza
+EN: Strength
+PT: Força
+
+ES: Vuelta al gimnasio
+EN: Back to the gym
+PT: Volta à academia
+
+ES: Rehabilitación · {0}
+EN: Rehab · {0}
+PT: Reabilitação · {0}
+
+ES: Puedes ir con paciencia o apretar para volver antes. Volver antes de tiempo pasa factura.
+EN: You can be patient or push to come back sooner. Coming back too early has a price.
+PT: Você pode ter paciência ou apertar para voltar antes. Voltar antes da hora cobra o preço.
+
+ES: Con paciencia
+EN: Be patient
+PT: Com paciência
+
+ES: Apretar ({0} días antes)
+EN: Push it ({0} days sooner)
+PT: Apertar ({0} dias antes)
+
+ES: Vas como toca.
+EN: You are on schedule.
+PT: Você está no ritmo certo.
+
+ES: Vas apretando.
+EN: You are pushing it.
+PT: Você está forçando.
+
+ES: Con paciencia: el plazo, tal cual.
+EN: Patiently: the timeline stays as it is.
+PT: Com paciência: o prazo segue igual.
+
+ES: Aprietas: la baja se acorta {0} días.
+EN: You push: the layoff is {0} days shorter.
+PT: Você aperta: o afastamento encurta {0} dias.
+
+ES: Volviste demasiado pronto: la {0} no se ha curado bien y se queda contigo.
+EN: You came back too soon: the {0} did not heal properly and stays with you.
+PT: Você voltou cedo demais: a {0} não curou direito e vai ficar com você.
+
+ES: Volviste demasiado pronto y lo vas a notar una temporada. {0}
+EN: You came back too soon and you will feel it for a while. {0}
+PT: Você voltou cedo demais e vai sentir isso por um tempo. {0}
+
+ES: Has vuelto un poco antes de tiempo. {0}
+EN: You came back a little early. {0}
+PT: Você voltou um pouco antes da hora. {0}
+
+ES: Rehabilitación hecha como toca: vuelves entero y con ganas.
+EN: Rehab done right: you come back whole and hungry.
+PT: Reabilitação feita como deve: você volta inteiro e com vontade.
+
+ES: La lesión
+EN: The injury
+PT: A lesão
+
+ES: Empieza otra fase
+EN: Next phase starts
+PT: Começa outra fase
+
+ES: Una lesión grave de una pelea se rehabilita en tres fases: con paciencia o apretando para volver antes, y eso se paga.
+EN: A serious fight injury is rehabbed in three phases: be patient or push to return sooner, and that costs you.
+PT: Uma lesão grave de luta se reabilita em três fases: com paciência ou apertando para voltar antes, e isso tem preço.
+
+ES: Un paseo largo con {0}. Vuelves con la cabeza despejada.
+EN: A long walk with {0}. You come back with a clear head.
+PT: Um passeio longo com {0}. Você volta com a cabeça leve.
+
+ES: {0} ha muerto de viejo, a los {1} años. La casa está muy callada.
+EN: {0} has died of old age, at {1}. The house is very quiet.
+PT: {0} morreu de velhice, aos {1} anos. A casa está muito quieta.
+
+ES: Las vacaciones son para quien pelea.
+EN: Holidays are for fighters.
+PT: Férias são para quem luta.
+
+ES: Con una pelea firmada, no.
+EN: Not with a fight signed.
+PT: Com uma luta assinada, não.
+
+ES: De baja no te vas a ningún sitio.
+EN: You're not going anywhere while injured.
+PT: Lesionado você não vai a lugar nenhum.
+
+ES: Ya has tenido vacaciones hace poco.
+EN: You had a holiday not long ago.
+PT: Você tirou férias há pouco.
+
+ES: Vuelves de vacaciones tras {0} días, descansado y con la cabeza limpia.{1}
+EN: You are back from holiday after {0} days, rested and with a clear head.{1}
+PT: Você volta das férias depois de {0} dias, descansado e com a cabeça leve.{1}
+
+ES: Escapada
+EN: Short break
+PT: Escapada
+
+ES: Playa
+EN: Beach
+PT: Praia
+
+ES: Viaje largo
+EN: Long trip
+PT: Viagem longa
+
+ES: Un perro anima la casa: se nota en la moral, y se hace mayor contigo.
+EN: A dog brightens the house: it shows in your morale, and it grows up with you.
+PT: Um cachorro alegra a casa: aparece no ânimo, e envelhece com você.
+
+ES: Traerlo cuesta {0}. Toca el que quieras.
+EN: Bringing one home costs {0}. Tap the one you want.
+PT: Trazer um custa {0}. Toque no que quiser.
+
+ES: Todavía es un cachorro.
+EN: Still a puppy.
+PT: Ainda é um filhote.
+
+ES: {0} años a tu lado.
+EN: {0} years by your side.
+PT: {0} anos ao seu lado.
+
+ES: Sacarlo a pasear
+EN: Take him for a walk
+PT: Levar para passear
+
+ES: Ya habéis paseado este mes
+EN: You already walked this month
+PT: Vocês já passearam este mês
+
+ES: Vacaciones
+EN: Holidays
+PT: Férias
+
+ES: Unos días fuera: vuelves entero y con la cabeza limpia, y algo oxidado.
+EN: A few days away: you come back fresh and clear-headed, and a bit rusty.
+PT: Uns dias fora: você volta inteiro, com a cabeça leve e um pouco enferrujado.
+
+ES: Perro y vacaciones
+EN: Dog and holidays
+PT: Cachorro e férias
+
+ES: mascota, cachorro, playa, viaje, descansar
+EN: pet, puppy, beach, trip, rest
+PT: animal de estimação, filhote, praia, viagem, descansar
+
+ES: En casa puede haber un perro: anima la moral y se hace mayor contigo. Sin pelea firmada puedes irte de vacaciones: vuelves entero y algo oxidado.
+EN: You can have a dog at home: it lifts morale and grows up with you. Without a fight signed you can go on holiday: you come back fresh and a bit rusty.
+PT: Em casa pode haver um cachorro: levanta o ânimo e envelhece com você. Sem luta assinada você pode tirar férias: volta inteiro e um pouco enferrujado.
+
+ES: Coco
+EN: Coco
+PT: Coco
+
+ES: Kira
+EN: Kira
+PT: Kira
+
+ES: Luna
+EN: Luna
+PT: Luna
+
+ES: Max
+EN: Max
+PT: Max
+
+ES: Nala
+EN: Nala
+PT: Nala
+
+ES: Rocky
+EN: Rocky
+PT: Rocky
+
+ES: Thor
+EN: Thor
+PT: Thor
+
+ES: Toby
+EN: Toby
+PT: Toby
+
+ES: Diario del campamento
+EN: Camp diary
+PT: Diário do camp
+
+ES: Reacciono a mi pelea
+EN: I react to my fight
+PT: Reajo à minha luta
+
+ES: Preguntas y respuestas
+EN: Q&A
+PT: Perguntas e respostas
+
+ES: Un día de entrenamiento conmigo
+EN: A day of training with me
+PT: Um dia de treino comigo
+
+ES: Lo que nadie ve de mi preparación
+EN: What nobody sees of my prep
+PT: O que ninguém vê da minha preparação
+
+ES: Así trabajo en el gimnasio
+EN: How I work in the gym
+PT: Como eu trabalho na academia
+
+ES: Empieza el campamento
+EN: Camp begins
+PT: Começa o camp
+
+ES: La dieta, el peso y lo demás
+EN: The diet, the weight and the rest
+PT: A dieta, o peso e o resto
+
+ES: Cuenta atrás para la pelea
+EN: Countdown to the fight
+PT: Contagem regressiva para a luta
+
+ES: Reacciono a mi última pelea
+EN: I react to my last fight
+PT: Reajo à minha última luta
+
+ES: Lo que pasó de verdad en esa pelea
+EN: What really happened in that fight
+PT: O que aconteceu de verdade naquela luta
+
+ES: Mi pelea, asalto por asalto
+EN: My fight, round by round
+PT: Minha luta, round a round
+
+ES: Os contesto a todo
+EN: I answer everything
+PT: Respondo tudo
+
+ES: Vuestras preguntas, sin filtro
+EN: Your questions, unfiltered
+PT: Suas perguntas, sem filtro
+
+ES: Me preguntáis, yo respondo
+EN: You ask, I answer
+PT: Vocês perguntam, eu respondo
+
+ES: Qué pelea, crack. A por el siguiente.
+EN: What a fight, champ. On to the next one.
+PT: Que luta, craque. Agora o próximo.
+
+ES: Desde el primer asalto se te veía enchufado.
+EN: You looked switched on from round one.
+PT: Desde o primeiro round você estava ligado.
+
+ES: Este canal es oro.
+EN: This channel is gold.
+PT: Esse canal é ouro.
+
+ES: Mi favorito, sin discusión.
+EN: My favourite, no debate.
+PT: Meu favorito, sem discussão.
+
+ES: De las derrotas también se sale. Ánimo.
+EN: You come back from losses too. Keep your head up.
+PT: Das derrotas também se sai. Força.
+
+ES: La próxima es tuya.
+EN: The next one is yours.
+PT: A próxima é sua.
+
+ES: Valoro que lo cuentes sin excusas.
+EN: I respect that you tell it without excuses.
+PT: Respeito você contar sem desculpas.
+
+ES: Cambia algo en la defensa, hermano.
+EN: Change something in your defence, brother.
+PT: Muda alguma coisa na defesa, irmão.
+
+ES: Que no decaiga, se te ve fuerte.
+EN: Keep it up, you look strong.
+PT: Não para não, você está forte.
+
+ES: Ese saco no sabe lo que le espera.
+EN: That bag has no idea what is coming.
+PT: Esse saco não sabe o que o espera.
+
+ES: Cuenta los días, nosotros también.
+EN: You count the days, so do we.
+PT: Você conta os dias, a gente também.
+
+ES: Más vídeos así, por favor.
+EN: More videos like this, please.
+PT: Mais vídeos assim, por favor.
+
+ES: Se agradece ver la otra cara.
+EN: Nice to see the other side.
+PT: Legal ver o outro lado.
+
+ES: Sube más a menudo.
+EN: Upload more often.
+PT: Poste mais vezes.
+
+ES: Lo he visto dos veces.
+EN: I watched it twice.
+PT: Assisti duas vezes.
+
+ES: El gimnasio donde entrenas es una pasada.
+EN: The gym you train at is amazing.
+PT: A academia onde você treina é demais.
+
+ES: Primero abre el canal.
+EN: Open the channel first.
+PT: Abra o canal primeiro.
+
+ES: Ya has subido bastante este mes.
+EN: You have uploaded enough this month.
+PT: Você já postou bastante este mês.
+
+ES: Sin pelea firmada no hay campamento.
+EN: No camp without a signed fight.
+PT: Sem luta assinada não há camp.
+
+ES: No has peleado hace poco.
+EN: You have not fought recently.
+PT: Você não lutou recentemente.
+
+ES: De baja no entrenas.
+EN: You do not train while injured.
+PT: Lesionado você não treina.
+
+ES: Subido: en unos días verás cómo le va.
+EN: Uploaded: in a few days you will see how it does.
+PT: Postado: em alguns dias você vê como vai.
+
+ES: Canal de Tubo
+EN: Tubo channel
+PT: Canal no Tubo
+
+ES: Tu canal
+EN: Your channel
+PT: Seu canal
+
+ES: Abre tu canal: sube vídeos de tu día a día, gana suscriptores y algo de dinero.
+EN: Open your channel: upload videos of your daily life, gain subscribers and some money.
+PT: Abra seu canal: poste vídeos do seu dia a dia, ganhe inscritos e um dinheirinho.
+
+ES: Crear mi canal
+EN: Create my channel
+PT: Criar meu canal
+
+ES: Ganado con el canal: {0}
+EN: Earned with the channel: {0}
+PT: Ganho com o canal: {0}
+
+ES: Subir un vídeo · te quedan {0} este mes
+EN: Upload a video · {0} left this month
+PT: Postar um vídeo · restam {0} este mês
+
+ES: {0} visitas · {1}
+EN: {0} views · {1}
+PT: {0} visualizações · {1}
+
+ES: subir vídeo, youtube, suscriptores, comentarios
+EN: upload video, youtube, subscribers, comments
+PT: postar vídeo, youtube, inscritos, comentários
+
+ES: Arriba está tu canal: sube vídeos y gana suscriptores.
+EN: Your channel is at the top: upload videos and gain subscribers.
+PT: Seu canal está no topo: poste vídeos e ganhe inscritos.
+
+ES: En Tubo puedes abrir tu canal: cuatro vídeos al mes. Se ven más tras ganar o en campamento, y menos si repites; dan suscriptores y algo de dinero.
+EN: In Tubo you can open your channel: four videos a month. They do better after a win or during camp, and worse if you repeat yourself; they bring subscribers and some money.
+PT: No Tubo você pode abrir seu canal: quatro vídeos por mês. Vão melhor depois de vencer ou durante o camp, e pior se você repetir; trazem inscritos e um dinheiro.
+
+ES: Yo veo perfectamente
+EN: I can see perfectly
+PT: Estou vendo perfeitamente
+
+ES: Insiste al médico con un corte feo y gana la pelea.
+EN: Insist to the doctor with a nasty cut and win the fight.
+PT: Insista com o médico com um corte feio e vença a luta.
+
+ES: Compite en diez ciudades distintas.
+EN: Compete in ten different cities.
+PT: Compita em dez cidades diferentes.
+
+ES: Piernas de maratón
+EN: Marathon legs
+PT: Pernas de maratona
+
+ES: Suma 2.000 kilómetros corridos.
+EN: Run 2,000 kilometres in total.
+PT: Some 2.000 quilômetros corridos.
+
+ES: Martillo pilón
+EN: Sledgehammer
+PT: Marreta
+
+ES: Lanza 3.000 golpes en peleas profesionales.
+EN: Throw 3,000 strikes in professional fights.
+PT: Solte 3.000 golpes em lutas profissionais.
+
+ES: Casi vives ahí
+EN: You practically live there
+PT: Você quase mora ali
+
+ES: Pasa tres horas de pelea dentro de la jaula.
+EN: Spend three hours of fighting inside the cage.
+PT: Passe três horas de luta dentro do octógono.
+
+ES: Paciencia de santo
+EN: Patience of a saint
+PT: Paciência de santo
+
+ES: Cierra una rehabilitación sin apretar ni una vez.
+EN: Finish a rehab without rushing even once.
+PT: Termine uma reabilitação sem forçar nenhuma vez.
+
+ES: Mejor amigo
+EN: Best friend
+PT: Melhor amigo
+
+ES: Saca a pasear a tu perro doce veces.
+EN: Take your dog for a walk twelve times.
+PT: Leve seu cachorro para passear doze vezes.
+
+ES: Desconectar del todo
+EN: Switch off completely
+PT: Desligar de tudo
+
+ES: Vete de viaje grande de vacaciones.
+EN: Go on a big holiday trip.
+PT: Faça uma grande viagem de férias.
+
+ES: Creador de contenido
+EN: Content creator
+PT: Criador de conteúdo
+
+ES: Junta 10.000 suscriptores en tu canal.
+EN: Reach 10,000 subscribers on your channel.
+PT: Junte 10.000 inscritos no seu canal.
+
+ES: Un vídeo tuyo llega a medio millón de visitas.
+EN: One of your videos reaches half a million views.
+PT: Um vídeo seu chega a meio milhão de visualizações.
+
+ES: 🎁 Noche de Reyes: {0} se encuentra un chándal nuevo junto a los zapatos.
+EN: 🎁 Three Kings' Night: {0} finds a new tracksuit by the shoes.
+PT: 🎁 Noite de Reis: {0} encontra um agasalho novo ao lado dos sapatos.
+
+ES: 🍇 Nochevieja: {0} se come las doce uvas y pide lo de siempre.
+EN: 🍇 New Year's Eve: {0} eats the twelve grapes and wishes for the usual.
+PT: 🍇 Réveillon: {0} come as doze uvas e pede o de sempre.
+
+ES: 🐶 {0} pasa las campanadas debajo de la mesa: los petardos no le hacen gracia.
+EN: 🐶 {0} spends the midnight chimes under the table: fireworks are not funny.
+PT: 🐶 {0} passa as badaladas debaixo da mesa: os fogos não têm graça nenhuma.
+
+ES: De rodillas
+EN: On your knees
+PT: De joelhos
+
+ES: Cuenta atrás para el combate
+EN: Countdown to the bout
+PT: Contagem regressiva para o combate
+
+ES: Reacciono a mi último combate
+EN: I react to my last bout
+PT: Reajo ao meu último combate
+
+ES: Lo que pasó de verdad en ese combate
+EN: What really happened in that bout
+PT: O que aconteceu de verdade naquele combate
+
+ES: Mi combate, paso a paso
+EN: My bout, step by step
+PT: Meu combate, passo a passo
+
+ES: Qué combate, crack. A por el siguiente.
+EN: What a bout, champ. On to the next one.
+PT: Que combate, craque. Agora o próximo.
+
+ES: Desde el principio se te veía enchufado.
+EN: You looked switched on from the start.
+PT: Desde o começo você estava ligado.
+
+ES: Tus rivales no saben lo que les espera.
+EN: Your rivals have no idea what is coming.
+PT: Seus rivais não sabem o que os espera.
+
+ES: Reacciono a mi combate
+EN: I react to my bout
+PT: Reajo ao meu combate
+
+ES: Sin combate firmado no hay campamento.
+EN: No camp without a signed bout.
+PT: Sem combate assinado não há camp.
+
+ES: No has competido hace poco.
+EN: You have not competed recently.
+PT: Você não competiu recentemente.
+
+ES: {0} ya tiene una oferta sobre la mesa.
+EN: {0} already has an offer on the table.
+PT: {0} já tem uma proposta na mesa.
+
+ES: Se cae lo de {0}: te coincide con la otra fecha.
+EN: {0} is off: it clashes with your other date.
+PT: {0} foi cancelado: coincide com a outra data.
+
+ES: Dos noches te caían el mismo día: se retrasa la de {0}.
+EN: Two nights fell on the same day: {0} is pushed back.
+PT: Duas noites caíam no mesmo dia: a de {0} foi adiada.
+
+ES: Dos noches te caían el mismo día: se retrasa la pelea contra {0}.
+EN: Two nights fell on the same day: the fight against {0} is pushed back.
+PT: Duas noites caíam no mesmo dia: a luta contra {0} foi adiada.
+

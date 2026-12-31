@@ -18,6 +18,81 @@ def b(clave, *frases):
     B[clave] = list(frases)
 
 
+# ── LO QUE SE RECUERDA ──────────────────────────────────────────────────────
+# Solo cosas que han pasado: cruces anteriores, rachas y lo de esta noche.
+b('n.memoria.revancha.perdio',
+  ('{0} ya perdió una vez contra {1}. Hoy es su revancha.',
+   '{0} has already lost to {1} once. Tonight is the rematch.',
+   '{0} já perdeu uma vez para {1}. Hoje é a revanche.'),
+  ('Cuentas pendientes: la última vez entre estos dos ganó {1}.',
+   'Unfinished business: the last time these two met, {1} won.',
+   'Contas por acertar: da última vez entre os dois, {1} venceu.'))
+b('n.memoria.revancha.gano',
+  ('{0} ya ganó a {1} una vez. {1} viene a devolvérsela.',
+   '{0} has beaten {1} once before. {1} is here to pay it back.',
+   '{0} já venceu {1} uma vez. {1} vem para dar o troco.'),
+  ('Segunda parte: la última vez entre estos dos ganó {0}.',
+   'Part two: the last time these two met, {0} won.',
+   'Segunda parte: da última vez entre os dois, {0} venceu.'))
+b('n.memoria.revancha.empate',
+  ('La última vez entre {0} y {1} no ganó nadie. Hoy toca decidirlo.',
+   'Nobody won the last time {0} and {1} met. Tonight it gets settled.',
+   'Da última vez entre {0} e {1} ninguém venceu. Hoje decide-se.'))
+b('n.memoria.saga',
+  ('{0} y {1} ya se han cruzado {2} veces. Se conocen de memoria.',
+   '{0} and {1} have already met {2} times. They know each other by heart.',
+   '{0} e {1} já se cruzaram {2} vezes. Conhecem-se de cor.'))
+b('n.memoria.vieneko',
+  ('{0} perdió antes del límite la última vez: hoy tiene algo que demostrar.',
+   '{0} was stopped last time out: there is something to prove tonight.',
+   '{0} perdeu antes do fim da última vez: hoje tem algo a provar.'),
+  ('Ojo a {0}, que viene de que le paren en su última pelea.',
+   'Keep an eye on {0}, who was stopped in the last fight.',
+   'Atenção a {0}, que foi travado na última luta.'))
+b('n.memoria.invicto',
+  ('{0} no ha perdido nunca. {1} quiere ser el primero.',
+   '{0} has never lost. {1} wants to be the first.',
+   '{0} nunca perdeu. {1} quer ser o primeiro.'),
+  ('Hay un cero en juego: el de las derrotas de {0}.',
+   'There is a zero on the line: the loss column of {0}.',
+   'Há um zero em jogo: o das derrotas de {0}.'))
+b('n.memoria.racha',
+  ('{0} llega con {2} victorias seguidas.',
+   '{0} comes in on a run of {2} straight wins.',
+   '{0} chega com {2} vitórias seguidas.'),
+  ('Son ya {2} seguidas las que ha ganado {0}. {1} quiere cortar la racha.',
+   '{0} has won {2} in a row. {1} wants to end the streak.',
+   '{0} já ganhou {2} seguidas. {1} quer travar a série.'))
+b('n.memoria.cayo',
+  ('No se olvida: {0} ya tumbó a {1} en el asalto {2}.',
+   'Nobody has forgotten: {0} already dropped {1} in round {2}.',
+   'Ninguém esqueceu: {0} já derrubou {1} no assalto {2}.'),
+  ('La caída del asalto {2} sigue en la cabeza de todos: la sufrió {1}.',
+   'That knockdown in round {2} is still on everyone\'s mind: {1} took it.',
+   'A queda do assalto {2} continua na cabeça de todos: foi {1} quem a sofreu.'))
+b('n.memoria.otravez',
+  ('Ya van {2} caídas de {1} esta noche.',
+   'That is {2} knockdowns against {1} tonight.',
+   'Já são {2} quedas de {1} esta noite.'),
+  ('{0} ha tumbado {2} veces a {1}. Esto se repite.',
+   '{0} has dropped {1} {2} times. It keeps happening.',
+   '{0} já derrubou {1} {2} vezes. Isto repete-se.'))
+b('n.memoria.derribos',
+  ('Son ya {2} derribos de {0}. {1} sabe lo que viene y aun así le cuesta.',
+   'That is {2} takedowns for {0}. {1} knows it is coming and still struggles.',
+   'Já são {2} quedas de {0}. {1} sabe o que aí vem e mesmo assim custa.'),
+  ('{0} insiste y suma: {2} derribos ya.',
+   '{0} keeps going and keeps scoring: {2} takedowns already.',
+   '{0} insiste e soma: já são {2} quedas.'))
+b('n.memoria.piernas',
+  ('{0} lleva {2} golpes limpios a las piernas de {1}. Todo suma.',
+   '{0} has landed {2} clean shots to the legs of {1}. It all adds up.',
+   '{0} leva {2} golpes limpos às pernas de {1}. Tudo conta.'))
+b('n.memoria.cuerpo',
+  ('{0} no se olvida del cuerpo: {2} golpes limpios ahí esta noche.',
+   '{0} has not forgotten the body: {2} clean shots there tonight.',
+   '{0} não se esquece do corpo: {2} golpes limpos aí esta noite.'))
+
 # ── DE PIE, ESTUDIÁNDOSE ────────────────────────────────────────────────────
 b('n.estudio',
   ('Se estudian en el centro de la jaula, midiendo la distancia.',

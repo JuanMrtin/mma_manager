@@ -1,5 +1,7 @@
 // Aviso del jugador: "minijuegos para entrenar igual que en Draft to Glory".
 // Cada sesión se puede jugar: la precisión la hace de ×0,7 a ×1,3.
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -10,6 +12,8 @@ import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/theme/promo_skin.dart';
 import 'package:mma_manager/widgets/minijuegos.dart';
+
+import 'apoyo/capturas.dart';
 
 Manager _m() {
   final yo = Fighter(
@@ -39,9 +43,11 @@ void main() {
     expect(minijuegoPara([kJab]), Minijuego.manoplas);
     expect(minijuegoPara([kPatadas]), Minijuego.saco);
     expect(minijuegoPara([kDerribo]), Minijuego.entrada);
-    expect(minijuegoPara([kEstrang]), Minijuego.entrada);
+    expect(minijuegoPara([kClinch]), Minijuego.entrada);
+    expect(minijuegoPara([kEstrang]), Minijuego.suelo);
+    expect(minijuegoPara([kControlSuelo]), Minijuego.suelo);
     expect(minijuegoPara([kSprawl]), Minijuego.esquiva);
-    expect(minijuegoPara([kMovimiento]), Minijuego.esquiva);
+    expect(minijuegoPara([kMovimiento]), Minijuego.comba);
     expect(calidadDeSesion(0), closeTo(0.7, 1e-9));
     expect(calidadDeSesion(1), closeTo(1.3, 1e-9));
   });
@@ -121,6 +127,80 @@ void main() {
     await t.pump();
     expect(p, greaterThan(0.9));
     await t.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('comba: saltar a ritmo puntúa y no saltar no', (t) async {
+    for (final bool salta in const [true, false]) {
+      double? p;
+      await t.pumpWidget(_app(CombaGame(key: UniqueKey(), alResolver: (v) => p = v)));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 350)); // la cuerda, en los pies
+      for (int i = 0; i < CombaGame.saltos; i++) {
+        if (salta) await t.tap(find.byType(CombaGame));
+        await t.pump(CombaGame.vuelta);
+      }
+      await t.pump(const Duration(seconds: 1));
+      expect(p, salta ? greaterThan(0.9) : 0.0, reason: 'salta: $salta');
+    }
+  });
+
+  testWidgets('suelo: empujar contra el peso aguanta más que no hacer nada', (t) async {
+    Future<double> jugar(bool empuja) async {
+      double? p;
+      await t.pumpWidget(_app(SueloGame(key: UniqueKey(), alResolver: (v) => p = v, faseFija: 0.4)));
+      await t.pump();
+      double mio = 0;
+      for (int ms = 0; ms < 6200; ms += 50) {
+        if (empuja) {
+          final double s = (ms + 50) / 1000;
+          final double el = 0.62 * sin(s * 1.9 + 0.4) + 0.3 * sin(s * 4.3 + 0.8);
+          if (el + mio > 0.2) {
+            await t.tap(find.text('IZQUIERDA'));
+            mio -= SueloGame.empujon;
+          } else if (el + mio < -0.2) {
+            await t.tap(find.text('DERECHA'));
+            mio += SueloGame.empujon;
+          }
+        }
+        await t.pump(const Duration(milliseconds: 50));
+      }
+      return p!;
+    }
+
+    final double quieto = await jugar(false), activo = await jugar(true);
+    expect(activo, greaterThan(0.85), reason: 'quieto $quieto, activo $activo');
+    expect(quieto, lessThan(0.6));
+  });
+
+  testWidgets('los juegos nuevos, a 360, con foto', (t) async {
+    await t.runAsync(fuentesDeVerdad);
+    t.view.physicalSize = const Size(720, 1280);
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    for (final (juego, nombre) in const [(Minijuego.comba, 'comba'), (Minijuego.suelo, 'suelo')]) {
+      await t.pumpWidget(MaterialApp(
+        theme: AppTheme.theme,
+        builder: enmarcada,
+        home: Builder(
+          builder: (ctx) => Scaffold(
+            key: UniqueKey(),
+            body: TextButton(
+              onPressed: () => jugarSesion(ctx, juego, entrenando: 'Movimiento'),
+              child: const Text('abrir'),
+            ),
+          ),
+        ),
+      ));
+      await t.tap(find.text('abrir'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('EMPEZAR'));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 360));
+      expect(t.takeException(), isNull);
+      await foto(t, 'minijuegos', nombre);
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 1));
+    }
   });
 
   testWidgets('la sesión: explicación, juego y resultado; cancelar no entrena', (t) async {

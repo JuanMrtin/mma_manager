@@ -93,6 +93,11 @@ class NarradorDelMinuto {
   /// Cómo estaba todo al empezar el asalto: para su resumen.
   FotoDelMinuto? _alEmpezarElAsalto;
 
+  /// Lo que ya se ha recordado (cada cosa, una vez) y en qué asalto cayó
+  /// por primera vez cada uno (0, tú; 1, el otro).
+  final Set<String> _recordado = {};
+  final List<int> _primeraCaida = [0, 0];
+
   /// Las palabras con las que el motor cuenta un derribo o que alguien se
   /// levanta: si ya lo dice, no se repite. La narración del motor sale
   /// siempre en español (se traduce al pintarla).
@@ -338,14 +343,22 @@ class NarradorDelMinuto {
       if (ambiente.isNotEmpty) despues.add(ambiente[_r.nextInt(ambiente.length)]);
     }
 
+    // Lo que se recuerda: una cosa como mucho por minuto. Lo de antes de la
+    // pelea, al empezar; lo de esta noche, cuando vuelve a pasar.
+    if (e.knockdownsA > 0 && _primeraCaida[1] == 0) _primeraCaida[1] = antes.asalto;
+    if (e.knockdownsB > 0 && _primeraCaida[0] == 0) _primeraCaida[0] = antes.asalto;
+    final (String, TipoDeLinea, int)? deAntes = acabada ? null : _recuerdoDeAntes(antes, e, a, b, mma);
+    final (String, TipoDeLinea, int)? deHoy = acabada || deAntes != null ? null : _recuerdoDeHoy(e, na, nb, mma);
+    final int sitioDelRecuerdo = deAntes != null || deHoy != null ? 1 : 0;
+
     // Tres líneas al menos: si el minuto ha dado poco, se mide (o se trabaja
     // en el clinch o en el suelo). El banco no repite la frase.
     for (int k = 0; k < 2 && !acabada && previo.length + despues.length + lineasDelMotor.length < 3; k++) {
       previo.insert(0, relleno()!);
     }
 
-    // Seis líneas como mucho, contando las del motor.
-    while (previo.length + despues.length + lineasDelMotor.length > 6 && previo.length + despues.length > 1) {
+    // Seis líneas como mucho, contando las del motor (y el recuerdo).
+    while (previo.length + despues.length + lineasDelMotor.length > 6 - sitioDelRecuerdo && previo.length + despues.length > 1) {
       if (despues.length > 1) {
         despues.removeAt(0);
       } else if (previo.length > 1) {
@@ -354,6 +367,9 @@ class NarradorDelMinuto {
         break;
       }
     }
+
+    if (deAntes != null) previo.insert(0, deAntes);
+    if (deHoy != null) despues.add(deHoy);
 
     // Se acaba el asalto (y la pelea sigue): sus números, al final.
     final FotoDelMinuto? inicio = _alEmpezarElAsalto;
@@ -378,6 +394,77 @@ class NarradorDelMinuto {
       if (segundos[i] <= segundos[i - 1]) segundos[i] = min(59, segundos[i - 1] + 1);
     }
     return [for (int i = 0; i < todas.length; i++) LineaDelMinuto(todas[i].$1, todas[i].$2, todas[i].$3, segundos[i])];
+  }
+
+  /// Lo que se sabe al sonar la campana (en la jaula: el récord y los cruces
+  /// son los de MMA) y, al empezar un asalto, la caída del anterior.
+  (String, TipoDeLinea, int)? _recuerdoDeAntes(FotoDelMinuto antes, FightEngine e, Fighter a, Fighter b, bool mma) {
+    final String na = a.name, nb = b.name;
+    (String, TipoDeLinea, int)? di(String id, String clave, List<String> args, int lado) {
+      if (!_recordado.add(id)) return null;
+      return (_frase(clave, args), TipoDeLinea.ambiente, lado);
+    }
+
+    if (antes.asalto > 1 && antes.minuto == 1) {
+      for (final int caido in const [1, 0]) {
+        if (_primeraCaida[caido] != antes.asalto - 1) continue;
+        final (String, TipoDeLinea, int)? l = di('cayo-$caido', 'n.memoria.cayo',
+            caido == 1 ? [na, nb, '${antes.asalto - 1}'] : [nb, na, '${antes.asalto - 1}'], caido == 1 ? 1 : -1);
+        if (l != null) return l;
+      }
+    }
+    if (!mma || e.deporte != null || antes.asalto != 1 || antes.minuto > 2) return null;
+
+    // Los cruces anteriores, del más reciente al más antiguo.
+    final List<FightRecord> cruces = [for (final r in a.history) if (r.opponentName == nb && r.result != 'NC') r];
+    if (cruces.length >= 2) {
+      final (String, TipoDeLinea, int)? l = di('cruces', 'n.memoria.saga', [na, nb, '${cruces.length}'], 0);
+      if (l != null) return l;
+    } else if (cruces.length == 1) {
+      final (String clave, int lado) = switch (cruces.first.result) {
+        'L' => ('n.memoria.revancha.perdio', -1),
+        'W' => ('n.memoria.revancha.gano', 1),
+        _ => ('n.memoria.revancha.empate', 0),
+      };
+      final (String, TipoDeLinea, int)? l = di('cruces', clave, [na, nb], lado);
+      if (l != null) return l;
+    }
+    for (final (Fighter x, Fighter y, int lado) in [(a, b, 1), (b, a, -1)]) {
+      if (x.losses == 0 && x.wins >= 5) {
+        final (String, TipoDeLinea, int)? l = di('invicto-$lado', 'n.memoria.invicto', [x.name, y.name], lado);
+        if (l != null) return l;
+      }
+      final FightRecord? ultima = x.history.isEmpty ? null : x.history.first;
+      if (ultima != null && ultima.result == 'L' && isFinishMethod(ultima.method)) {
+        final (String, TipoDeLinea, int)? l = di('parado-$lado', 'n.memoria.vieneko', [x.name, y.name], lado);
+        if (l != null) return l;
+      }
+      if (x.winStreak >= 4 && !_recordado.contains('invicto-$lado')) {
+        final (String, TipoDeLinea, int)? l = di('racha-$lado', 'n.memoria.racha', [x.name, y.name, '${x.winStreak}'], lado);
+        if (l != null) return l;
+      }
+    }
+    return null;
+  }
+
+  /// Lo de esta noche que ya es costumbre: con los contadores del motor.
+  (String, TipoDeLinea, int)? _recuerdoDeHoy(FightEngine e, String na, String nb, bool mma) {
+    for (final (int lado, String quien, String otro, int caidas, int derribos, List<int> zonas) in [
+      (1, na, nb, e.knockdownsA, e.takedownsA, e.zonasA),
+      (-1, nb, na, e.knockdownsB, e.takedownsB, e.zonasB),
+    ]) {
+      final List<(bool, String, String, int)> cosas = [
+        (caidas >= 2, 'otravez', 'n.memoria.otravez', caidas),
+        (mma && derribos >= 3, 'derribos', 'n.memoria.derribos', derribos),
+        (mma && zonas[2] >= 12, 'piernas', 'n.memoria.piernas', zonas[2]),
+        (zonas[1] >= 14, 'cuerpo', 'n.memoria.cuerpo', zonas[1]),
+      ];
+      for (final (bool pasa, String id, String clave, int cuantos) in cosas) {
+        if (!pasa || !_recordado.add('$id-$lado')) continue;
+        return (_frase(clave, [quien, otro, '$cuantos']), TipoDeLinea.ambiente, lado);
+      }
+    }
+    return null;
   }
 
   (String, TipoDeLinea, int) _golpes(

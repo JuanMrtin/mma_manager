@@ -8372,6 +8372,86 @@ ES: Cartas, colección y MMA. Todo lo que sale en el vídeo es de mi colección.
 EN: Cards, collecting and MMA. Everything in the video is from my collection.
 PT: Cards, coleção e MMA. Tudo o que aparece no vídeo é da minha coleção.
 
+ES: {0} ya perdió una vez contra {1}. Hoy es su revancha.
+EN: {0} has already lost to {1} once. Tonight is the rematch.
+PT: {0} já perdeu uma vez para {1}. Hoje é a revanche.
+
+ES: Cuentas pendientes: la última vez entre estos dos ganó {0}.
+EN: Unfinished business: the last time these two met, {0} won.
+PT: Contas por acertar: da última vez entre os dois, {0} venceu.
+
+ES: {0} ya ganó a {1} una vez. {2} viene a devolvérsela.
+EN: {0} has beaten {1} once before. {1} is here to pay it back.
+PT: {0} já venceu {1} uma vez. {1} vem para dar o troco.
+
+ES: Segunda parte: la última vez entre estos dos ganó {0}.
+EN: Part two: the last time these two met, {0} won.
+PT: Segunda parte: da última vez entre os dois, {0} venceu.
+
+ES: La última vez entre {0} y {1} no ganó nadie. Hoy toca decidirlo.
+EN: Nobody won the last time {0} and {1} met. Tonight it gets settled.
+PT: Da última vez entre {0} e {1} ninguém venceu. Hoje decide-se.
+
+ES: {0} y {1} ya se han cruzado {2} veces. Se conocen de memoria.
+EN: {0} and {1} have already met {2} times. They know each other by heart.
+PT: {0} e {1} já se cruzaram {2} vezes. Conhecem-se de cor.
+
+ES: {0} perdió antes del límite la última vez: hoy tiene algo que demostrar.
+EN: {0} was stopped last time out: there is something to prove tonight.
+PT: {0} perdeu antes do fim da última vez: hoje tem algo a provar.
+
+ES: Ojo a {0}, que viene de que le paren en su última pelea.
+EN: Keep an eye on {0}, who was stopped in the last fight.
+PT: Atenção a {0}, que foi travado na última luta.
+
+ES: {0} no ha perdido nunca. {1} quiere ser el primero.
+EN: {0} has never lost. {1} wants to be the first.
+PT: {0} nunca perdeu. {1} quer ser o primeiro.
+
+ES: Hay un cero en juego: el de las derrotas de {0}.
+EN: There is a zero on the line: the loss column of {0}.
+PT: Há um zero em jogo: o das derrotas de {0}.
+
+ES: {0} llega con {1} victorias seguidas.
+EN: {0} comes in on a run of {1} straight wins.
+PT: {0} chega com {1} vitórias seguidas.
+
+ES: Son ya {0} seguidas las que ha ganado {1}. {2} quiere cortar la racha.
+EN: {1} has won {0} in a row. {2} wants to end the streak.
+PT: {1} já ganhou {0} seguidas. {2} quer travar a série.
+
+ES: No se olvida: {0} ya tumbó a {1} en el asalto {2}.
+EN: Nobody has forgotten: {0} already dropped {1} in round {2}.
+PT: Ninguém esqueceu: {0} já derrubou {1} no assalto {2}.
+
+ES: La caída del asalto {0} sigue en la cabeza de todos: la sufrió {1}.
+EN: That knockdown in round {0} is still on everyone's mind: {1} took it.
+PT: A queda do assalto {0} continua na cabeça de todos: foi {1} quem a sofreu.
+
+ES: Ya van {0} caídas de {1} esta noche.
+EN: That is {0} knockdowns against {1} tonight.
+PT: Já são {0} quedas de {1} esta noite.
+
+ES: {0} ha tumbado {1} veces a {2}. Esto se repite.
+EN: {0} has dropped {2} {1} times. It keeps happening.
+PT: {0} já derrubou {2} {1} vezes. Isto repete-se.
+
+ES: Son ya {0} derribos de {1}. {2} sabe lo que viene y aun así le cuesta.
+EN: That is {0} takedowns for {1}. {2} knows it is coming and still struggles.
+PT: Já são {0} quedas de {1}. {2} sabe o que aí vem e mesmo assim custa.
+
+ES: {0} insiste y suma: {1} derribos ya.
+EN: {0} keeps going and keeps scoring: {1} takedowns already.
+PT: {0} insiste e soma: já são {1} quedas.
+
+ES: {0} lleva {1} golpes limpios a las piernas de {2}. Todo suma.
+EN: {0} has landed {1} clean shots to the legs of {2}. It all adds up.
+PT: {0} leva {1} golpes limpos às pernas de {2}. Tudo conta.
+
+ES: {0} no se olvida del cuerpo: {1} golpes limpios ahí esta noche.
+EN: {0} has not forgotten the body: {1} clean shots there tonight.
+PT: {0} não se esquece do corpo: {1} golpes limpos aí esta noite.
+
 ES: Se estudian en el centro de la jaula, midiendo la distancia.
 EN: They study each other in the centre of the cage, measuring the distance.
 PT: Eles se estudam no centro do octógono, medindo a distância.

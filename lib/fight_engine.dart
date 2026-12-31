@@ -206,6 +206,8 @@ class FightEngine {
       caidasRival: knockdownsB,
       sumisionesRival: subAttemptsB,
       controlSegRival: controlTimeB * 60,
+      zonas: [...zonasA],
+      zonasRival: [...zonasB],
     );
     return identical(yo, _refB) ? e.delRival : e;
   }
@@ -242,6 +244,67 @@ class FightEngine {
     rival.currentStamina = (rival.currentStamina + 14).clamp(0.0, 100.0);
     rival.currentHeadHealth = (rival.currentHeadHealth + 8).clamp(0.0, 100.0);
     return 'El médico le deja seguir. Ha tenido dos minutos para respirar, y tú le has mirado a los ojos.';
+  }
+
+  // ── EL PARÓN DEL MÉDICO ─────────────────────────────────────────────────
+  // Con un corte feo, el árbitro para y el médico mira: una vez por cada uno.
+  // Sin sorteo: sigue o no según lo feo que esté, quién arbitra y lo que se le
+  // diga. Lo pide la pantalla de la pelea; los combates simulados, no.
+  bool medicoTeHaMirado = false, medicoLeHaMirado = false;
+
+  /// Le dijiste que veías bien y te dejó seguir.
+  bool insististeAlMedico = false;
+
+  /// Lo que se ve en la cara: cortes, castigo en la cabeza y la vista.
+  int gravedadDelCorte({bool tuyo = true}) {
+    final Fighter? f = tuyo ? _refA : _refB;
+    if (f == null) return 0;
+    return (tuyo ? cutsA : cutsB).length * 30 +
+        ((100 - f.currentHeadHealth) * 0.5).round() +
+        ((tuyo ? visionImpairedA : visionImpairedB) ? 10 : 0);
+  }
+
+  /// A partir de aquí, el árbitro para a que lo miren.
+  static const int kGravedadDelParon = 62;
+
+  bool pideMedico({bool tuyo = true}) =>
+      !isFinished &&
+      !(tuyo ? medicoTeHaMirado : medicoLeHaMirado) &&
+      (tuyo ? isBleedingA : isBleedingB) &&
+      gravedadDelCorte(tuyo: tuyo) >= kGravedadDelParon;
+
+  /// El médico mira tu corte (o el suyo, con [tuyo] a false). Diciendo que ves
+  /// bien ([insisto]) es más fácil que te deje, pero el corte sigue abierto;
+  /// dejando que lo mire bien, si te deja seguir sales con él cerrado y
+  /// descansado. Devuelve si lo para.
+  bool miraElMedico(Fighter yo, Fighter rival, {bool tuyo = true, required bool insisto}) {
+    if (!pideMedico(tuyo: tuyo)) return false;
+    tuyo ? medicoTeHaMirado = true : medicoLeHaMirado = true;
+    final int aguanta = switch (assignedReferee?.style) {
+          RefereeStyle.justiciero => 80,
+          RefereeStyle.permisivo => 104,
+          _ => 92,
+        } +
+        (insisto ? 12 : -4);
+    if (gravedadDelCorte(tuyo: tuyo) > aguanta) {
+      fightWinner = tuyo ? rival : yo;
+      isFinished = true;
+      winMethod = 'TKO (Cortes)';
+      detalleFinal = 'TKO';
+      _generatePostFightStats(yo, rival, 'Parada médica por cortes ${_final()}');
+      return true;
+    }
+    if (tuyo && insisto) insististeAlMedico = true;
+    if (!insisto) {
+      final List<String> cortes = tuyo ? cutsA : cutsB;
+      if (cortes.isNotEmpty) cortes.removeLast();
+      if (!cortes.any((c) => c.contains('ceja'))) tuyo ? visionImpairedA = false : visionImpairedB = false;
+      if (!cortes.any((c) => c.contains('nariz'))) tuyo ? breathingImpairedA = false : breathingImpairedB = false;
+      if (cortes.isEmpty) tuyo ? isBleedingA = false : isBleedingB = false;
+      final Fighter f = tuyo ? yo : rival;
+      f.currentStamina = (f.currentStamina + 8).clamp(0.0, 100.0);
+    }
+    return false;
   }
 
   /// La lesión de [f] en esta pelea, si se la hizo.

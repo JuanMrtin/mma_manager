@@ -100,6 +100,9 @@ import 'deberes.dart';
 import 'desarrollo.dart';
 import 'llegada.dart';
 import 'records.dart';
+import 'en_casa.dart';
+import 'mi_canal.dart';
+import 'rehabilitacion.dart';
 import 'mentores.dart';
 import 'actuacion.dart';
 import 'techo.dart';
@@ -1802,6 +1805,7 @@ Manager({
         (currentAbsWeek - p.createdAtAdvance) > 14);
     
     if (injuredWeeks > 0) injuredWeeks--;
+    _cerrarLaRehab();
     _tickComision();
     if (consecuencias.fuera == null) {
       _mensajesDeLaSemana();
@@ -1853,6 +1857,12 @@ Manager({
       apuntar('Patrocinios', (totalSponsorIncome * multiplicadorDeMarcas).round());
       impuestosDeLaBase((totalSponsorIncome * multiplicadorDeMarcas).round(), avisar: false);
 
+      final int camisetas = ventasDeLaCamiseta;
+      if (camisetas > 0) {
+        apuntar('Camisetas', camisetas);
+        impuestosDeLaBase(camisetas, avisar: false);
+      }
+
       // ── ACADEMIA MMA — ingresos pasivos ──
       if (academyLevel > 0) {
         final int academyIncome = [0, 800, 2000, 4500][academyLevel];
@@ -1884,6 +1894,8 @@ Manager({
       _tickVida();
       mesDeLosTuyos();
       mesDeLasConsecuencias();
+      mesDelPerro();
+      mesDeMiCanal();
 
       // ── EL TIRÓN se enfría si no peleas ──
       _tickTiron();
@@ -5010,6 +5022,7 @@ Manager({
       ..targetYear = f.$3;
     _addSocialNews('Se retrasa la pelea de ${currentFighter.name} contra '
         '${sf.opponent.name}: ${avances * 2} días más.');
+    ordenarLasFechas();
   }
 
   /// Una pelea de última hora: a tu promotora se le cae alguien de un cartel
@@ -6661,7 +6674,15 @@ Manager({
   /// La lesión que te hiciste en la pelea, ya terminada: baja, médico, quizá
   /// una secuela, y la siguiente pelea fuera si no llegas. Devuelve el aviso.
   String lesionarseEnLaPelea(LesionDePelea l, {Random? rng}) {
-    final Random r = rng ?? _rng;
+    final String aviso = _lesionarse(l, rng ?? _rng);
+    // Una lesión grave se rehabilita por fases, mientras pelees tú.
+    if (peleasTu && injuredWeeks >= kBajaConRehab) {
+      rehab = Rehabilitacion(zona: l.zona, total: injuredWeeks);
+    }
+    return aviso;
+  }
+
+  String _lesionarse(LesionDePelea l, Random r) {
     final f = currentFighter;
     final (int a, int b) = bajaDeLaLesion(l.zona);
     final int baja = a + r.nextInt(b - a + 1);
@@ -8032,6 +8053,63 @@ Manager({
   // ========================================================================
   // --- OPERARSE O NO ---
   // ========================================================================
+
+  // ── La rehabilitación (lib/rehabilitacion.dart) ──
+
+  Rehabilitacion? rehab;
+
+  // ── En casa (lib/en_casa.dart) ──
+
+  Perro? perro;
+  int ultimasVacaciones = -999;
+
+  /// Tu canal de Tubo (lib/mi_canal.dart).
+  MiCanal? miCanal;
+
+  /// La fase que toca decidir hoy, o null si no hay nada que decidir.
+  int? get faseDeRehabPorDecidir {
+    final Rehabilitacion? r = rehab;
+    if (r == null || injuredWeeks <= 0) return null;
+    final int k = r.fase(injuredWeeks);
+    return r.decididas.contains(k) ? null : k;
+  }
+
+  /// Decide la fase de hoy: apretando ([prisa]) o con paciencia.
+  String decidirLaRehab({required bool prisa}) {
+    final int? k = faseDeRehabPorDecidir;
+    final Rehabilitacion? r = rehab;
+    if (k == null || r == null) return '';
+    r.decididas.add(k);
+    if (!prisa) return 'Con paciencia: el plazo, tal cual.';
+    r.prisas++;
+    final int antes = injuredWeeks;
+    injuredWeeks = max(1, injuredWeeks - r.atajo);
+    return 'Aprietas: la baja se acorta ${(antes - injuredWeeks) * 2} días.';
+  }
+
+  /// Al acabar la baja, lo que deja haber ido con prisas (o no).
+  void _cerrarLaRehab() {
+    final Rehabilitacion? r = rehab;
+    if (r == null || injuredWeeks > 0) return;
+    rehab = null;
+    if (!peleasTu) return;
+    final f = currentFighter;
+    final InjuryLocation donde = zonaCronica(r.zona);
+    if (r.prisas >= 2) {
+      if (f.chronicInjuries.length < 3 && !f.chronicInjuries.any((c) => c.location == donde)) {
+        f.chronicInjuries.add(ChronicInjury(donde, InjurySeverity.moderada));
+        alBuzon('Médico', 'Volviste demasiado pronto: la ${nombreDeLaLesion(r.zona)} no se ha curado bien y se queda contigo.');
+        return;
+      }
+      alBuzon('Médico', 'Volviste demasiado pronto y lo vas a notar una temporada. ${pelearPeor(4, 6, 'Volver antes de tiempo')}');
+    } else if (r.prisas == 1) {
+      alBuzon('Médico', 'Has vuelto un poco antes de tiempo. ${pelearPeor(3, 3, 'Volver antes de tiempo')}');
+    } else if (r.decididas.isNotEmpty) {
+      secretoConseguido('paciencia');
+      f.morale = (f.morale + 4).clamp(0, 100);
+      alBuzon('Médico', 'Rehabilitación hecha como toca: vuelves entero y con ganas.');
+    }
+  }
 
   /// Lo que cuesta una operación en tu liga (sin seguro médico).
   int get costeDeCirugia {
@@ -10295,6 +10373,8 @@ Manager({
     _tickVida();
     mesDeLosTuyos();
     mesDeLasConsecuencias();
+    mesDelPerro();
+    mesDeMiCanal();
     _historiasSinGimnasio();
   }
 
@@ -13572,6 +13652,33 @@ Manager({
 
   void ponerCancion(CancionDeEntrada c) => cancionDeEntrada = c;
 
+  /// Tu salida, tu celebración y tu camiseta (lib/imagen.dart).
+  TuEstilo estilo = TuEstilo();
+
+  /// Pone a la venta tu camiseta, con el diseño que tiene ahora; o la retira.
+  String venderCamisetas(bool si) {
+    if (!si) {
+      estilo.enVenta = false;
+      return 'Camisetas retiradas de la venta.';
+    }
+    if (estilo.enVenta) return '';
+    if (money < kCosteDeSacarCamiseta) return 'No te llega el dinero para eso.';
+    estilo.enVenta = true;
+    apuntar('Camisetas', -kCosteDeSacarCamiseta);
+    _addSocialNews('${currentFighter.name} saca su propia camiseta.');
+    return 'Camiseta a la venta. Lo que se venda entra cada mes.';
+  }
+
+  /// Lo que dejan este mes.
+  int get ventasDeLaCamiseta => !estilo.enVenta || isRetired
+      ? 0
+      : ventasDeCamisetas(seguidores: currentFighter.socialMediaFollowers, tiron: tiron);
+
+  /// Tu pantalón: color, segundo color y corte. Cambiarlo no cuesta nada.
+  void ponerPantalon({int? color, int? franja, int? corte}) {
+    currentFighter.aspecto = tuAspecto.con(pantalon: color, franja: franja, corte: corte);
+  }
+
   /// Te desconectas de las redes hasta la pelea: menos nervios, sin crecer.
   String desconectarDeRedes(bool si) {
     if (si && scheduledFight == null) return 'Sin pelea firmada no hay campamento del que desconectar.';
@@ -14646,6 +14753,7 @@ Manager({
     if (a.pactadas.any((o) => o.cliente == nombre)) return '$nombre ya tiene una pelea pactada.';
     if (peleaSoloParaTi(nombre)) return '$nombre tiene contrato con tu promotora: pelea en tus carteles.';
     if (tienePeleaPendiente(nombre)) return '$nombre ya tiene una pelea con fecha.';
+    if (a.ofertas.any((o) => o.cliente == nombre)) return '$nombre ya tiene una oferta sobre la mesa.';
     rep.ultimaBusqueda = _mesAbs;
     final OfertaDePelea? o = _ofertaPara(f, rng ?? _rng);
     if (o == null) return 'Nadie quiere pelear con $nombre ahora mismo.';
@@ -14717,6 +14825,8 @@ Manager({
     if (r.nextDouble() >= p) return 'La promotora no se convence: $nombre tendrá que ganar otra.';
     final OfertaDePelea? o = _ofertaPara(f, r, titulo: true);
     if (o == null) return 'El cinturón está parado: no hay campeón contra el que pelear.';
+    // La del título sustituye a la que hubiera: una oferta por cliente.
+    a.ofertas.removeWhere((x) => x.cliente == nombre);
     a.ofertas.add(o);
     final String t = '¡Lo consigues! Oferta por el título para $nombre contra ${o.rival}.';
     _vida.apunta(t);
@@ -17478,6 +17588,7 @@ Manager({
       }
     }
     promoterSatisfaction = (promoterSatisfaction - 8).clamp(0, 100);
+    ordenarLasFechas();
   }
 
   /// Cada mes: la casa, la tensión y, si toca, la siguiente etapa.
@@ -21851,6 +21962,22 @@ Manager({
     }
   }
 
+  /// La promotora de cualquiera del mundo (o la tuya, si eres tú). Null si
+  /// no está en ninguna.
+  League? ligaDeUn(Fighter f) {
+    if (f.name == currentFighter.name) return currentLeague;
+    final String tag = f.leagueTag;
+    if (tag.isEmpty) return null;
+    for (final l in availableLeagues) {
+      if (ligaActiva(l) && (kEtiquetasPorLiga[l.acronym] ?? [l.acronym]).contains(tag)) return l;
+    }
+    return null;
+  }
+
+  /// Si lo ha dejado: tú, o quien espera en la reserva.
+  bool estaRetirado(Fighter f) =>
+      f.name == currentFighter.name ? isRetired : reserva.any((x) => identical(x.f, f));
+
   List<Fighter> getLeagueRanking(League league) {
     if (league.acronym == 'DWC' || league.acronym == 'IMAF') return [];
     // Una promotora cerrada (lib/mercado.dart) no tiene ranking: si se pidiera,
@@ -25727,6 +25854,7 @@ Manager({
     _maybeUnlock('kots_winner',   kotsTrophies >= 1);
     _maybeUnlock('rey_calle',     kotsTrophies >= 2);
     _maybeUnlock('legend',        f.legacyScore >= 500);
+    _secretosQueSeCuentan();
 
     // Finish master: ≥80% finalizaciones con mínimo 5 victorias
     if (f.wins >= 5) {
@@ -25764,6 +25892,7 @@ Manager({
   /// pasar los días van callados: lo que salga ahí ya estaba hecho, y no se
   /// anuncian de golpe los de toda una carrera.
   void revisarLogrosDeDeporte({bool anunciar = true}) {
+    _secretosQueSeCuentan(anunciar: anunciar);
     for (final f in deportesTocados) {
       for (final l in logrosDeDeporte(f.deporte)) {
         if (unlockedAchievements.contains(l.id) || !l.hecho(f)) continue;
@@ -25771,6 +25900,25 @@ Manager({
         if (anunciar) _addSocialNews('🏅 LOGRO: 🏅 ${l.nombre} — ${l.desc}');
       }
     }
+  }
+
+  /// Los secretos que salen de una cuenta: ciudades, kilómetros, golpes y
+  /// tiempo de jaula. Callados al pasar los días, como los de otros deportes.
+  void _secretosQueSeCuentan({bool anunciar = true}) {
+    if (!peleasTu) return;
+    final Map<String, bool> cuentas = {
+      'trotamundos': ciudadesDeTuCarrera >= kCiudadesDeTrotamundos,
+      'maratoniano': kmCorridos >= kKmDeMaraton,
+      'martillo': golpesDados >= kGolpesDeMartillo,
+      'casi_vives': segundosEnLaJaula >= kSegundosDeCasiVivir,
+    };
+    cuentas.forEach((id, hecho) {
+      if (anunciar) {
+        _maybeUnlock(id, hecho);
+      } else if (hecho && !unlockedAchievements.contains(id)) {
+        unlockedAchievements.add(id);
+      }
+    });
   }
 
   void _maybeUnlock(String id, bool condition) {
@@ -25825,6 +25973,18 @@ Manager({
       for (final t in inocentadasDeHoy(f.name, _rng, deOtroDeporte: viveDeOtroDeporte)) {
         _addSocialNews('🃏 $t $cierre');
       }
+    }
+
+    // Reyes y Nochevieja.
+    if (month == 1 && week == 3) {
+      f.morale = (f.morale + 3).clamp(0, 100);
+      _addSocialNews('🎁 Noche de Reyes: ${f.name} se encuentra un chándal nuevo junto a los zapatos.');
+    }
+    if (month == 12 && week == 15) {
+      f.morale = (f.morale + 3).clamp(0, 100);
+      _addSocialNews('🍇 Nochevieja: ${f.name} se come las doce uvas y pide lo de siempre.');
+      final p = perro;
+      if (p != null) _addSocialNews('🐶 ${p.nombre} pasa las campanadas debajo de la mesa: los petardos no le hacen gracia.');
     }
 
     // Nochebuena: el turrón.
@@ -25985,6 +26145,19 @@ Manager({
 
   /// Entrar en el vestuario: siete toques en la isla de la cámara del móvil.
   void encontrarVestuario() => _maybeUnlock('vestuario', true);
+
+  /// Un secreto que se consigue en el acto (el perro, las vacaciones, el
+  /// canal...). Los que se cuentan, en `checkAchievements`.
+  void secretoConseguido(String id) => _maybeUnlock(id, true);
+
+  /// Las ciudades en las que has competido, en la jaula y fuera.
+  int get ciudadesDeTuCarrera => <String>{
+        for (final r in currentFighter.history)
+          if (r.lugar.isNotEmpty) r.lugar.split(',').first.trim(),
+        for (final f in deportesTocados)
+          for (final c in f.combates)
+            if (c.donde.isNotEmpty) c.donde.split(',').first.trim(),
+      }.length;
 
   // ========================================================================
   // --- SISTEMA KOTS (TORNEO UNDERGROUND) ---

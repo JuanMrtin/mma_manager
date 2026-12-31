@@ -22,6 +22,7 @@ import 'fighter_database.dart' show generateDatabase;
 import 'buzon.dart';
 import 'arbitros.dart';
 import 'cartas.dart';
+import 'tu_casa.dart';
 import 'ultima_pelea.dart';
 import 'citas.dart';
 import 'consecuencias.dart';
@@ -35,6 +36,9 @@ import 'representantes.dart';
 import 'establo.dart';
 import 'entrenador_pro.dart';
 import 'imagen.dart';
+import 'en_casa.dart';
+import 'mi_canal.dart';
+import 'rehabilitacion.dart';
 import 'realismo.dart';
 import 'despues.dart';
 import 'sede.dart';
@@ -1285,6 +1289,11 @@ class SaveGame {
     'ultimoEncuentro': m.ultimoEncuentro,
     'ultimaAparicion': m.ultimaAparicion,
     'cambioDeImagen': m.ultimoCambioDeImagen,
+    'estilo': m.estilo.toJson(),
+    'rehab': m.rehab?.toJson(),
+    'perro': m.perro?.toJson(),
+    'vacaciones': m.ultimasVacaciones,
+    'miCanal': m.miCanal?.toJson(),
     'rivalesEstudiados': [...m.rivalesEstudiados],
     'candidatosDePrueba': m.candidatosDePrueba,
     'ultimasPruebas': m.ultimasPruebas,
@@ -2017,6 +2026,11 @@ class SaveGame {
     m.ultimoEncuentro = _i(d['ultimoEncuentro'], -99);
     m.ultimaAparicion = _i(d['ultimaAparicion'], -99);
     m.ultimoCambioDeImagen = _i(d['cambioDeImagen'], -99);
+    m.estilo = TuEstilo.fromJson(d['estilo']);
+    m.rehab = Rehabilitacion.fromJson(d['rehab']);
+    m.perro = Perro.fromJson(d['perro']);
+    m.ultimasVacaciones = d['vacaciones'] as int? ?? -999;
+    m.miCanal = MiCanal.fromJson(d['miCanal']);
     m.rivalesEstudiados = {for (final x in (d['rivalesEstudiados'] as List? ?? const [])) '$x'};
     m.candidatosDePrueba = [for (final x in (d['candidatosDePrueba'] as List? ?? const [])) '$x'];
     m.ultimasPruebas = _i(d['ultimasPruebas'], -99);
@@ -2117,6 +2131,8 @@ class SaveGame {
       m
         ..segundaFecha = _fechaFromJson(otra, m)
         ..ligaDeLaSegunda = '${otra['liga'] ?? ''}';
+      // Una partida de antes puede traer las dos el mismo día.
+      m.ordenarLasFechas();
     }
 
     final investList = (d['investments'] as List?) ?? [];

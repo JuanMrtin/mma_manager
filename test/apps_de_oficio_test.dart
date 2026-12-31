@@ -157,14 +157,16 @@ void main() {
     expect(find.byKey(const Key('app-esquina')), findsOneWidget);
     await t.tap(find.byKey(const Key('app-marcas')));
     await _esperar(t);
-    await t.tap(find.byKey(const Key('marcas_imagen')));
+    await t.tap(find.byKey(const Key('marcas_estilo')));
     await _esperar(t);
     await _foto(t, 'oficio_2_imagen');
-    await t.ensureVisible(find.byKey(const Key('cancion-flamenco')));
+    await t.scrollUntilVisible(find.byKey(const Key('cancion-flamenco')), 250, scrollable: find.byType(Scrollable).last);
     await _esperar(t);
     await t.tap(find.byKey(const Key('cancion-flamenco')));
     await t.pump(const Duration(milliseconds: 300));
     expect(m.cancionDeEntrada, CancionDeEntrada.flamenco);
+    await t.tap(find.byKey(const Key('marcas_imagen')));
+    await _esperar(t);
     final encuentro = find.byKey(const Key('encuentro'));
     await t.scrollUntilVisible(encuentro, 250, scrollable: find.byType(Scrollable).last);
     await t.pump(const Duration(milliseconds: 300));

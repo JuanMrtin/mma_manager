@@ -26,7 +26,7 @@ jobs:
           - karate,taekwondo,boxeoAmateur
           - muayAmateur,fullContact,lethwei
           - universitaria,soloSumision,combateDeSuelo
-        semilla: [1201, 1301]
+        semilla: [801, 901]
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2

@@ -9,6 +9,7 @@ import 'archivo.dart';
 import 'caracter.dart' show Meta;
 import 'cercanos.dart';
 import 'cercanos_nombres.dart';
+import 'en_casa.dart';
 import 'historias_escenas.dart' show kLoQuePersigues;
 import 'fuera_de_casa.dart';
 import 'manager.dart';
@@ -28,6 +29,7 @@ import 'widgets/glow_bar.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/imagenes_apps.dart';
 import 'widgets/decision_ui.dart';
+import 'widgets/en_casa_ui.dart';
 import 'widgets/kit.dart';
 import 'widgets/tx.dart';
 import 'realismo_de_la_partida.dart';
@@ -161,6 +163,9 @@ class _MiVidaState extends State<MiVida> {
       if (m.vida.conPareja) ...[const SizedBox(height: 10), MedidoresDeCasa(m.vida)],
       const SizedBox(height: 10),
       for (final c in estan) _ficha(c),
+      const SizedBox(height: 10),
+      _enCasa(),
+      if (m.peleasTu) ...[const SizedBox(height: 12), _lasVacaciones()],
       if (faltan.isNotEmpty) ...[
         const SizedBox(height: 6),
         AppTheme.sectionHeader('LOS QUE FALTAN'),
@@ -168,6 +173,104 @@ class _MiVidaState extends State<MiVida> {
         for (final c in faltan) _ficha(c),
       ],
     ];
+  }
+
+  // ── EN CASA ───────────────────────────────────────────────────────────────
+
+  String _delPerro = '', _delViaje = '';
+
+  Widget _enCasa() {
+    final Perro? p = m.perro;
+    return PanelCard(
+      etiqueta: 'En casa',
+      icono: Icons.pets,
+      children: [
+        if (p == null) ...[
+          _texto('Un perro anima la casa: se nota en la moral, y se hace mayor contigo.'),
+          const SizedBox(height: 8),
+          Row(children: [
+            for (int i = 0; i < 3; i++) ...[
+              if (i > 0) const SizedBox(width: 8),
+              Expanded(
+                child: GestureDetector(
+                  key: Key('perro_$i'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: m.money < kCosteDelPerro
+                      ? null
+                      : () => _cambia(() {
+                            _delPerro = m.adoptarPerro(i);
+                            sfx(Sfx.success);
+                          }),
+                  child: Column(children: [
+                    DibujoDePerro(color: i, tam: 60),
+                    Tx(kNombresDePerro[i], style: AppTheme.body(size: 12.5)),
+                  ]),
+                ),
+              ),
+            ],
+          ]),
+          const SizedBox(height: 6),
+          _texto('Traerlo cuesta ${fmtDinero(kCosteDelPerro)}. Toca el que quieras.', color: AppColors.muted, tam: 12),
+        ] else ...[
+          Row(children: [
+            DibujoDePerro(color: p.color, tam: 72),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(p.nombre, style: AppTheme.display(size: 18)),
+                _texto(p.anos(m.mesDeHoy) == 0 ? 'Todavía es un cachorro.' : '${p.anos(m.mesDeHoy)} años a tu lado.'),
+              ]),
+            ),
+          ]),
+          const SizedBox(height: 8),
+          GhostButton(
+            key: const Key('pasearPerro'),
+            label: m.puedesPasearlo ? 'Sacarlo a pasear' : 'Ya habéis paseado este mes',
+            icon: Icons.directions_walk,
+            height: 42,
+            onPressed: !m.puedesPasearlo
+                ? null
+                : () => _cambia(() {
+                      _delPerro = m.pasearPerro();
+                      sfx(Sfx.success);
+                    }),
+          ),
+        ],
+        if (_delPerro.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          AlAparecer(child: _linea(Icons.pets, _delPerro, color: AppColors.gold)),
+        ],
+      ],
+    );
+  }
+
+  Widget _lasVacaciones() {
+    final String? motivo = m.porQueNoHayVacaciones;
+    return PanelCard(
+      etiqueta: 'Vacaciones',
+      icono: Icons.beach_access,
+      children: [
+        _texto(motivo ?? 'Unos días fuera: vuelves entero y con la cabeza limpia, y algo oxidado.'),
+        const SizedBox(height: 8),
+        for (final v in Vacaciones.values)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: GhostButton(
+              key: Key('vacaciones_${v.name}'),
+              label: '${traducir(kVacaciones[v]!.nombre)} · ${kVacaciones[v]!.avances * 2} ${traducir('días')} · ${fmtDinero(kVacaciones[v]!.coste)}',
+              icon: Icons.flight_takeoff,
+              height: 42,
+              onPressed: motivo != null || m.money < kVacaciones[v]!.coste
+                  ? null
+                  : () => _cambia(() {
+                        _delViaje = m.irseDeVacaciones(v);
+                        sfx(Sfx.success);
+                      }),
+            ),
+          ),
+        if (_delViaje.isNotEmpty) AlAparecer(child: _linea(Icons.wb_sunny, _delViaje, color: AppColors.gold)),
+      ],
+    );
   }
 
   Widget _cara(Cercano c, {double tam = 52}) {

@@ -29,6 +29,13 @@ import 'metas_de_negocio.dart';
 import 'oficios.dart';
 import 'oficios_screen.dart';
 import 'manager.dart';
+import 'tarjeta_de_peleador.dart';
+import 'recuerdos_de_carrera.dart';
+import 'salon_de_la_fama.dart' show ligaPorNombre;
+import 'widgets/recuerdos_ui.dart';
+import 'widgets/buscar_peleador_ui.dart';
+import 'realismo.dart' show estaturaDe, envergaduraDe, guardiaDe;
+import 'widgets/tarjeta_peleador_ui.dart';
 import 'techo_vivo.dart';
 import 'titulos.dart';
 import 'mesa_negociacion.dart';
@@ -148,10 +155,12 @@ import 'entrenador_pro.dart';
 import 'widgets/selector_de_rol.dart';
 import 'phone/apps_de_oficio.dart';
 import 'phone/app_buzon.dart';
+import 'phone/app_estilo.dart';
 import 'phone/app_mensajes.dart';
 import 'phone/app_prensa.dart';
 import 'phone/app_tubo.dart';
 import 'widgets/canal_ui.dart';
+import 'rehabilitacion.dart';
 import 'widgets/imagenes_apps.dart';
 import 'phone/apps_utiles.dart';
 import 'phone/estilo_apps.dart';
@@ -204,6 +213,7 @@ part 'home/tab_establo.dart';
 part 'home/inicio_entrenador.dart';
 part 'home/tab_gym.dart';
 part 'home/tab_ranking.dart';
+part 'home/buscar_peleador.dart';
 part 'home/tu_deporte.dart';
 part 'home/tarjetas.dart';
 part 'home/resultado.dart';
@@ -848,6 +858,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           opponentFighter: opponent,
           cornerman: m.esquinaDeLaPelea,
           referee: m.assignedReferee,
+          estilo: m.estilo,
+          pais: m.paisDelJugador,
           cartel: cartel,
           asaltos: asaltos,
           porTitulo: _esPorTitulo(opponent) || m.scheduledFight!.interino,
@@ -925,6 +937,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           opponentFighter: rival,
           cornerman: m.esquinaDeLaPelea,
           referee: m.assignedReferee,
+          estilo: m.estilo,
+          pais: m.paisDelJugador,
           cartel: otro != null
               ? '$noche  ·  ${m.reglasDeLaNoche}'
               : m.scheduledFight!.kick ? '$noche  ·  Kickboxing, a 3 asaltos' : '$noche  ·  Boxeo, a 12 asaltos',
@@ -957,6 +971,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     _enPelea = false;
     if (!mounted || fin is! FightEngine || !fin.isFinished) return;
     final List<String> marcas = m.dejarCicatrices(fin, yo, rival);
+    if (fin.insististeAlMedico && fin.wonBy(yo)) m.secretoConseguido('medico');
     await _cerrarNocheDeBoxeo(m.resultadoDelBoxeo(fin), rival, noche, pelea: fin, nota: marcas.isEmpty ? null : marcas.map(traducir).join(' '));
   }
 
@@ -1170,6 +1185,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       final List<String> avisos = [];
       m.pausasVividas++;
       avisos.addAll(m.dejarCicatrices(resultEngine, player, opponent));
+      if (resultEngine.insististeAlMedico && resultEngine.wonBy(player)) m.secretoConseguido('medico');
       final String? delArbitro =
           m.apuntarAlArbitro(resultEngine, gano: resultEngine.wonBy(player) && !resultEngine.isDraw);
       if (delArbitro != null) avisos.add(delArbitro);

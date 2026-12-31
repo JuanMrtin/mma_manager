@@ -150,6 +150,11 @@ void main() {
         await camara.rueda();
         expect(tester.takeException(), isNull);
         i++;
+        // Un corte feo para el combate.
+        if (find.byKey(const Key('medicoVeoBien')).evaluate().isNotEmpty) {
+          await tester.tap(find.byKey(const Key('medicoVeoBien')));
+          await camara.rueda(_fps);
+        }
         // Si el rival se rompe algo, hay que decidir qué hacer.
         if (find.byKey(const Key('irAPorLaLesion')).evaluate().isNotEmpty) {
           await tester.tap(find.byKey(const Key('irAPorLaLesion')));

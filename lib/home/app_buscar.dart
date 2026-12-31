@@ -37,6 +37,11 @@ extension _AppBuscar on _HomeScreenState {
         (id: id, titulo: titulo, donde: donde, claves: claves, icono: icono, abrir: abrir);
 
     final List<Hallazgo> todo = [
+      h('peleadores', 'Buscar y comparar peleadores', 'Ranking · Buscar peleador',
+          'ficha, rival, récord, comparador, quién es', Icons.person_search, fuera(() {
+            _onItemTapped(3);
+            _abrirBuscarPeleador();
+          })),
       h('saldo', 'Lo que tienes y lo que gastas', 'Móvil · Dinero · Resumen',
           'saldo, banco, cuentas, balance, ingresos, patrimonio, los más ricos', Icons.account_balance,
           app('dinero', 'resumen')),
@@ -85,6 +90,9 @@ extension _AppBuscar on _HomeScreenState {
       if (apps.contains('mi-vida'))
         h('vida', 'Pareja, hijos y tiempo libre', 'Móvil · Mi vida', 'novia, boda, familia, tardes, separarse',
             Icons.favorite, app('mi-vida')),
+      if (apps.contains('mi-vida'))
+        h('en-casa', 'Perro y vacaciones', 'Móvil · Mi vida', 'mascota, cachorro, playa, viaje, descansar',
+            Icons.pets, app('mi-vida')),
       if (apps.contains('deportes'))
         h('deportes', 'Cambiar de deporte', 'Móvil · Deportes', 'boxeo, judo, jiu-jitsu, lucha, kickboxing',
             Icons.sports_martial_arts, app('deportes')),
@@ -99,8 +107,13 @@ extension _AppBuscar on _HomeScreenState {
             app('redes')),
       if (apps.contains('tubo'))
         h('tubo', 'Vídeos', 'Móvil · Tubo', 'canales, análisis, rankings', Icons.play_circle_fill, app('tubo')),
+      if (apps.contains('tubo'))
+        h('mi-canal', 'Tu canal', 'Móvil · Tubo', 'subir vídeo, youtube, suscriptores, comentarios',
+            Icons.account_circle_outlined, app('tubo')),
       if (!entrena && !widget.manager.isRetired && apps.contains('marcas'))
-        h('imagen', 'Canción de entrada y apariciones', 'Móvil · Marcas · Imagen', 'música, firmas, fama', Icons.music_note,
+        h('estilo', 'Pantalón, salida, celebración y camiseta', 'Móvil · Marcas · Estilo',
+            'música, canción, ropa, bandera, capucha, peinado, tatuajes, merchandising', Icons.checkroom, app('marcas', 'estilo')),
+        h('imagen', 'Apariciones y redes', 'Móvil · Marcas · Imagen', 'firmas, fama, aficionados', Icons.people,
             app('marcas', 'imagen')),
       if (apps.contains('video'))
         h('video', 'Estudiar rivales', 'Móvil · Vídeo', 'vídeo, plan, preparar la pelea', Icons.ondemand_video,
@@ -149,6 +162,10 @@ extension _AppBuscar on _HomeScreenState {
             desarrollo(_PaginaDesarrollo.potencial)),
         h('historial', 'Tu historial de peleas', 'Peleador · Tu carrera · Peleas', 'récord, ficha, estadísticas',
             Icons.history, carrera('peleas')),
+        h('carteles', 'Tus carteles', 'Peleador · Tu carrera · Carteles', 'póster, pared, peleas, recuerdos, veladas',
+            Icons.collections, carrera('carteles')),
+        h('mapas', 'Tus mapas', 'Peleador · Tu carrera · Mapas', 'mundo, ciudades, dónde has peleado, golpes, cabeza, cuerpo, piernas',
+            Icons.map, carrera('mapas')),
         if (_miDeporte == null)
           h('publico', 'Tu tirón con el público', 'Peleador · Tu carrera · Público', 'taquilla, notas, seguidores',
               Icons.groups_2, carrera('publico')),

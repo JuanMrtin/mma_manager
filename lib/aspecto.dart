@@ -13,17 +13,35 @@ class AspectoElegido {
   /// [kNombresDeBarba] y [kNombresDeTatuajes].
   final int piel, pelo, peinado, barba, tatuajes;
 
-  const AspectoElegido({this.piel = 1, this.pelo = 1, this.peinado = 1, this.barba = 1, this.tatuajes = 0});
+  /// Tu pantalón: color (0, el de tu esquina; los demás, [kColoresDeRopa] de
+  /// imagen.dart más uno), el segundo color igual y el corte
+  /// ([kCortesDePantalon]).
+  final int pantalon, franja, corte;
 
-  AspectoElegido con({int? piel, int? pelo, int? peinado, int? barba, int? tatuajes}) => AspectoElegido(
+  const AspectoElegido(
+      {this.piel = 1, this.pelo = 1, this.peinado = 1, this.barba = 1, this.tatuajes = 0, this.pantalon = 0, this.franja = 0, this.corte = 0});
+
+  AspectoElegido con({int? piel, int? pelo, int? peinado, int? barba, int? tatuajes, int? pantalon, int? franja, int? corte}) => AspectoElegido(
         piel: piel ?? this.piel,
         pelo: pelo ?? this.pelo,
         peinado: peinado ?? this.peinado,
         barba: barba ?? this.barba,
         tatuajes: tatuajes ?? this.tatuajes,
+        pantalon: pantalon ?? this.pantalon,
+        franja: franja ?? this.franja,
+        corte: corte ?? this.corte,
       );
 
-  Map<String, int> toJson() => {'piel': piel, 'pelo': pelo, 'peinado': peinado, 'barba': barba, 'tatuajes': tatuajes};
+  Map<String, int> toJson() => {
+        'piel': piel,
+        'pelo': pelo,
+        'peinado': peinado,
+        'barba': barba,
+        'tatuajes': tatuajes,
+        'pantalon': pantalon,
+        'franja': franja,
+        'corte': corte,
+      };
 
   static AspectoElegido? fromJson(Object? j) {
     if (j is! Map) return null;
@@ -34,6 +52,10 @@ class AspectoElegido {
       peinado: v('peinado', kNombresDePeinado.length),
       barba: v('barba', kNombresDeBarba.length),
       tatuajes: v('tatuajes', kNombresDeTatuajes.length),
+      // El de tu esquina y los de la ropa: uno más que colores.
+      pantalon: v('pantalon', kColoresDeRopa.length + 1),
+      franja: v('franja', kColoresDeRopa.length + 1),
+      corte: v('corte', kCortesDePantalon.length),
     );
   }
 
@@ -119,3 +141,23 @@ const List<String> kNombresDePeinado = ['Rapado', 'Corto', 'Calvo', 'Cresta', 'M
 const List<String> kNombresDeBarba = ['Sin barba', 'De tres días', 'Perilla', 'Barba completa'];
 
 const List<String> kNombresDeTatuajes = ['Sin tatuajes', 'Hombro', 'Antebrazo', 'Hombro y antebrazo', 'Pecho'];
+
+/// Los colores de tu camiseta y de tu pantalón, además del de tu esquina.
+const List<Color> kColoresDeRopa = [
+  Color(0xFF1B1B1F),
+  Color(0xFFF1EFEA),
+  Color(0xFFC62828),
+  Color(0xFF1E4FBF),
+  Color(0xFF1E7A3C),
+  Color(0xFFF2B21B),
+  Color(0xFF6A2C9B),
+  Color(0xFFE86A10),
+  Color(0xFFE05591),
+];
+
+const List<String> kNombresDeColores = [
+  'Negro', 'Blanco', 'Rojo', 'Azul', 'Verde', 'Amarillo', 'Morado', 'Naranja', 'Rosa',
+];
+
+/// Los cortes del pantalón.
+const List<String> kCortesDePantalon = ['De competición', 'Dos franjas', 'Cintura ancha', 'A dos colores'];

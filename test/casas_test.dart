@@ -256,6 +256,22 @@ void main() {
       expect(m.segundaFecha, isNull);
     });
 
+    test('si la primera se aplaza, las dos nunca caen el mismo día', () {
+      for (final int extra in [0, 40]) {
+        final m = _en('UFA');
+        _firmaEnLaJaula(m, 60);
+        m.fichaDe(Deporte.sinGi).combates.add(CombateDeporte(cuando: m.mesDeHoy - 3, org: 'gr.ufa', cat: 0, rivalId: 0, rival: 'x', salio: Salio.gana, como: ''));
+        m.firmarPropuesta(_pide(m, 'gr.ufa', PideALaCasa.dos));
+        expect(m.segundaFecha, isNotNull);
+        final String primera = m.scheduledFight!.opponent.name;
+        m.aplazarPelea(m.faltanPara(m.segundaFecha!) - m.faltanPara(m.scheduledFight!) + extra);
+        // El mismo día: la otra se corre. Más allá: la otra pasa delante.
+        expect(m.segundaFecha, isNotNull);
+        expect(m.faltanPara(m.scheduledFight!), lessThan(m.faltanPara(m.segundaFecha!)));
+        expect((extra > 0 ? m.segundaFecha! : m.scheduledFight!).opponent.name, primera);
+      }
+    });
+
     test('si te rompes en la primera, la segunda se cae; si dejas la liga, también', () {
       final m = _en('UFA');
       _firmaEnLaJaula(m, 40);
