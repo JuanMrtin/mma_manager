@@ -3960,7 +3960,8 @@ class _FightScreenState extends State<FightScreen>
         despues: CuentasDePelea.de(engine),
         deporte: _deporte,
         fin: engine.isFinished
-            ? FinDeLaPelea2D.del(engine.winMethod, engine.fightWinner == null ? null : engine.wonBy(widget.playerFighter), engine.armaDelFinal)
+            ? FinDeLaPelea2D.del(engine.winMethod, engine.fightWinner == null ? null : engine.wonBy(widget.playerFighter), engine.armaDelFinal,
+                zona: engine.lesionDe(engine.fightWinner == widget.playerFighter ? widget.opponentFighter : widget.playerFighter)?.zona)
             : null,
         amonestado: engine.faltas.length > faltasAntes ? (engine.faltas.last.deA ? 0 : 1) : null,
         semilla: Object.hash(_tramo.n, widget.opponentFighter.name),

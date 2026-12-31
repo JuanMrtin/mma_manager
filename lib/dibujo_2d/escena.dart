@@ -21,6 +21,7 @@ import '../cicatrices.dart';
 import '../disciplinas.dart' hide Accion;
 import '../fight_engine.dart' show FightEngine, FightState;
 import '../firma.dart';
+import '../lesion_pelea.dart' show ZonaLesionPelea;
 import '../momentos.dart';
 import '../recintos.dart';
 import '../sfx_service.dart';
@@ -487,7 +488,7 @@ const _Postura _jabP = _Postura(tronco: 18, cabeza: -10, hD: 98, cD: 100, hT: 25
 const _Postura _directoP = _Postura(tronco: 28, cabeza: -15, hD: 35, cD: 160, hT: 98, cT: 100, mD: 30, rD: 0, mT: -34, rT: -4);
 const _Postura _ganchoP = _Postura(tronco: 6, cabeza: -10, hD: 40, cD: 160, hT: 72, cT: 162, mD: 26, rD: 0, mT: -26, rT: -6);
 const _Postura _patadaP = _Postura(tronco: -26, cabeza: 12, hD: 70, cD: 140, hT: -50, cT: -30, mD: -4, rD: -2, mT: 95, rT: 95);
-const _Postura _tocadoP = _Postura(tronco: -22, cabeza: -35, hD: 30, cD: 80, hT: -15, cT: 40, mD: 30, rD: 12, mT: -30, rT: -14);
+const _Postura _tocadoP = _Postura(tronco: -15, cabeza: -22, hD: 30, cD: 80, hT: -15, cT: 40, mD: 30, rD: 12, mT: -30, rT: -14);
 const _Postura _tambaleoP = _Postura(tronco: -6, cabeza: 28, hD: 12, cD: 30, hT: 4, cT: 20, mD: 14, rD: 28, mT: -2, rT: 22);
 const _Postura _cayendoP =
     _Postura(y: 0.32, tronco: -58, cabeza: -25, hD: 120, cD: 150, hT: 100, cT: 165, mD: 65, rD: 30, mT: 45, rT: 10);
@@ -559,9 +560,16 @@ const _Postura _para2P = _Postura(tronco: 6, cabeza: 0, hD: 72, cD: 40, hT: 98, 
 
 // Mirando de cerca: un poco inclinado, las manos preparadas.
 const _Postura _juezAtentoP = _Postura(tronco: 13, cabeza: -8, hD: 34, cD: 62, hT: 8, cT: 44, mD: 16, rD: -6, mT: -16, rT: -12);
-// En cuclillas junto a los del suelo, sin quitarles ojo.
-const _Postura _juezAgachadoP =
-    _Postura(y: 0.37, tronco: 40, cabeza: -26, hD: 34, cD: 30, hT: 18, cT: 22, mD: 48, rD: -14, mT: -26, rT: -30);
+// Con los del suelo: de pie, apenas inclinado, sin echárseles encima.
+const _Postura _juezSueloP = _Postura(y: 0.46, tronco: 22, cabeza: -10, hD: 30, cD: 48, hT: 12, cT: 38, mD: 18, rD: -6, mT: -18, rT: -14);
+// Metiéndose a parar: flexiona las piernas y adelanta las manos.
+const _Postura _juezInclinadoP =
+    _Postura(y: 0.42, tronco: 32, cabeza: -12, hD: 70, cD: 76, hT: 52, cT: 68, mD: 30, rD: -8, mT: -24, rT: -22);
+// Lo que hace el que se ha hecho daño.
+const _Postura _brazoHeridoP = _Postura(tronco: 18, cabeza: 24, hD: 8, cD: 24, hT: 44, cT: 112, mD: 14, rD: 4, mT: -12, rT: -8);
+const _Postura _manosACaraP = _Postura(tronco: 16, cabeza: 26, hD: 52, cD: 172, hT: 40, cT: 176, mD: 14, rD: 6, mT: -12, rT: -10);
+const _Postura _sentadoHeridoP =
+    _Postura(y: 0.09, tronco: 42, cabeza: 30, hD: 72, cD: 58, hT: 60, cT: 46, mD: 112, rD: 40, mT: 88, rT: 72);
 // Separando: un brazo hacia cada uno.
 const _Postura _separaP = _Postura(tronco: 2, cabeza: 0, hD: 92, cD: 92, hT: -86, cT: -88, mD: 14, rD: 0, mT: -14, rT: 0);
 // Señalando al que ha hecho la falta.
@@ -1220,8 +1228,8 @@ class _Simulador {
           v[1] += 200 * f;
         } else {
           // A la cara: la cabeza atrás, el tronco detrás y los brazos se abren.
-          v[1] -= 640 * f;
-          v[0] -= 230 * f;
+          v[1] -= 420 * f;
+          v[0] -= 160 * f;
           v[2] -= 320 * f;
           v[3] += 260 * f;
           v[4] += 220 * f;
@@ -2967,9 +2975,11 @@ class _Escena extends CustomPainter {
     // El árbitro va por detrás de ellos: un paso al fondo y algo más pequeño,
     // como se ve en una retransmisión.
     if (arb != null) {
+      // Si pasa por detrás de ellos, más lejos: que no parezca que los cruza.
+      final double cerca = (1 - (arb.cadera.dx - (f.actor.cadera.dx + f.receptor.cadera.dx) / 2).abs() / 0.7).clamp(0.0, 1.0);
       canvas.save();
-      canvas.translate(arb.cadera.dx, -0.05);
-      canvas.scale(0.93);
+      canvas.translate(arb.cadera.dx, -0.05 - 0.07 * cerca);
+      canvas.scale(0.93 - 0.08 * cerca);
       canvas.translate(-arb.cadera.dx, 0);
       _sombra(canvas, arb);
       _luchador(canvas, arb, _ref, 0);

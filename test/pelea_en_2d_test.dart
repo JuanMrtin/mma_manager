@@ -243,6 +243,13 @@ void main() {
           semilla: 1).sucesos;
       expect(con(FinDeLaPelea2D.del('KO', true, null)).last.accion, Accion.finDeLaPelea);
       expect(con(FinDeLaPelea2D.del('TKO', true, null)).last.accion, Accion.celebracion);
+      // Una parada sin golpes (lesión, corte, toalla) se ve con su calma.
+      for (final String m in ['TKO (Lesión)', 'TKO (Cortes)', 'TKO (Toalla)', 'DQ']) {
+        final Suceso fin = con(FinDeLaPelea2D.del(m, true, null)).last;
+        expect(fin.accion, Accion.celebracion, reason: m);
+        expect(fin.variante, greaterThan(1), reason: m);
+        expect(fin.dura, greaterThan(Accion.celebracion.ms * 1.8), reason: m);
+      }
       // Parada de pie: antes, una ráfaga, no un golpe suelto.
       final ko = con(FinDeLaPelea2D.del('TKO', true, null));
       expect(ko.sublist(ko.length - 4, ko.length - 1).map((s) => (s.quien, s.acierta)), everyElement((0, true)));
@@ -253,10 +260,12 @@ void main() {
         final l = con(FinDeLaPelea2D.del(m, true, null));
         expect(l.map((s) => s.accion), isNot(anyOf(contains(Accion.celebracion), contains(Accion.finDeLaPelea))), reason: m);
       }
-      // Sin golpe final (cortes, lesión, toalla), el árbitro va a por el que pierde.
+      // Sin golpe final (cortes, lesión, toalla) no se tira ningún golpe de más:
+      // se ve la parada entera, con el que gana de actor.
       for (final m in ['TKO (Cortes)', 'TKO (Lesión)', 'TKO (Toalla)']) {
         final l = con(FinDeLaPelea2D.del(m, true, null));
-        expect(l.where((s) => s.accion == Accion.amonestacion).single.quien, 1, reason: m);
+        expect(l.last.quien, 0, reason: m);
+        expect(l.where((s) => s.accion == Accion.amonestacion), isEmpty, reason: m);
       }
     });
   });
