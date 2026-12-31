@@ -635,7 +635,9 @@ extension HistoriaEscenas on Manager {
       onOptionC: (m) {
         m._ya(EscenaDeLaHistoria.presentarAOtro);
         final int maestro = m.linajes.maestrosDe(e.quien).firstOrNull?.maestro ?? 0;
-        e.presenta = maestro > 0 && maestro != m.tuId ? m.nombreDeId(maestro) : m.tuNombreDeSiempre;
+        // De un maestro del que no queda ni el nombre no se puede ir a buscar.
+        final String suNombre = maestro > 0 && maestro != m.tuId ? m.nombreDeId(maestro) : '';
+        e.presenta = suNombre.isEmpty ? m.tuNombreDeSiempre : suNombre;
         m.parar(2, 'la ceremonia');
         m.recordar(TipoDeHecho.ayuda, quien: [m.tuId, e.quien], importancia: 3, datos: {'que': 'lePresentas'});
         m.asi(Rasgo.humildad, 4);

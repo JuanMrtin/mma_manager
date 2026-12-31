@@ -373,6 +373,10 @@ class Vida {
         }
       }
     }
+    final g = m.currentGym;
+    if (!m.entrenando && !m.isRetired && m.playerGym == null && g != null && m.teMudasPor(g)) {
+      mal('vives en una ciudad y entrenas en otra', '${m.base.ciudad} / ${g.name}');
+    }
     // Cualquier pelea, de cualquier deporte, nada más firmarse.
     if (sf != null && !identical(sf, _nueva)) {
       _nueva = sf;

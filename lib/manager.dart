@@ -4210,6 +4210,7 @@ Manager({
     if (!entrenando && pais.isNotEmpty) {
       paisDelJugador = pais;
       f.pais = pais;
+      vivirDondeEntrenas();
     }
     valores.forEach((a, v) {
       final int nuevo = v.clamp(minimoDe(a), maximoDe(a));
@@ -15872,6 +15873,17 @@ Manager({
   void cambiarDePais(String pais) {
     paisDelJugador = pais;
     currentFighter.pais = pais;
+    vivirDondeEntrenas();
+  }
+
+  /// Nadie entrena a miles de kilómetros de donde duerme: si tu casa y tu
+  /// gimnasio se han separado (cambiar de país mueve «casa», no a ti), vives
+  /// donde entrenas. No toca a quien entrena a otros ni a quien ya no pelea.
+  void vivirDondeEntrenas() {
+    final Gym? g = currentGym;
+    if (!entrenando && !isRetired && playerGym == null && g != null && teMudasPor(g)) {
+      ciudadBase = baseDelGimnasio(g)!.id;
+    }
   }
 
   /// Firmas con una marca fuera de la lista: paga [alMes] durante [meses].

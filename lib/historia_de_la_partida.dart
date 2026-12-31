@@ -645,7 +645,8 @@ extension HistoriaDeLaPartida on Manager {
       // Le presenta su maestro, o a quien le quitó algo; si no se sabe, nadie.
       final int maestro = linajes.maestrosDe(e.quien).firstOrNull?.maestro ?? 0;
       final int rival = reinadosDelMundo.where((r) => r.quien == e.quien && r.a > 0).lastOrNull?.a ?? 0;
-      e.presenta = maestro > 0 ? nombreDeId(maestro) : rival > 0 ? nombreDeId(rival) : '';
+      final String delMaestro = maestro > 0 ? nombreDeId(maestro) : '';
+      e.presenta = delMaestro.isNotEmpty ? delMaestro : rival > 0 ? nombreDeId(rival) : '';
     }
     for (final e in eternos.laNoche()) {
       final bool tu = e.quien == tuId;

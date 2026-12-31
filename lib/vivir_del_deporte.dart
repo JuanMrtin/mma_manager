@@ -138,8 +138,11 @@ extension VivirDelDeporte on Manager {
     if (currentLeague != null) return;
     // Quien nunca ha pisado la jaula, ni la noticia de que le seleccionaron.
     // Quien entró de profesional y se volvió antes de pelear, sigue siéndolo.
-    if (sinPelear && universo.etapas.every((e) => e.deporte != null)) {
-      bool sobra(String s) => RegExp(r'IMAF|Ansgard|\bAFL\b').hasMatch(s) && s.contains(f.name);
+    // Ya retirado, lo que nombra esas promotoras es de los tuyos (un cliente, un
+    // hijo que debuta), no tuyo: eso se queda.
+    if (sinPelear && !isRetired && universo.etapas.every((e) => e.deporte != null)) {
+      bool sobra(String s) =>
+          RegExp(r'IMAF|Ansgard|\bAFL\b').hasMatch(s) && s.contains(f.name) && !s.contains('se hace peleador');
       socialNewsFeed.removeWhere(sobra);
       socialFeed.removeWhere((p) => sobra(p.content));
       noticias.removeWhere((n) => sobra('${n.toJson()}'));
