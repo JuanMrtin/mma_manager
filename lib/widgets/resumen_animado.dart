@@ -6400,6 +6400,38 @@ _Postura _paso(double fase) {
 
 Future<void> cargarTexturasDeCine() => _Texturas.cargar();
 
+/// La bata de la salida, por detrás: cuelga de los hombros hasta las rodillas
+/// y se pinta antes que el luchador, que la lleva abierta.
+void _bataEn(Canvas c, _Huesos h, Color esquina) {
+  const double r = _rCabeza;
+  final Offset eje = h.cadera - h.cuello;
+  final Offset t = eje / eje.distance;
+  Offset n = Offset(-t.dy, t.dx);
+  if (n.dx * h.mira > 0) n = -n;
+  final Offset abajo = h.cadera + t * (eje.distance * 0.75);
+  final Offset a = h.cuello + n * (-0.5 * r), hombro = h.cuello + n * (1.5 * r), lomo = h.cadera + n * (1.9 * r);
+  final Offset cola = abajo + n * (2.3 * r), filo = abajo + n * (0.2 * r), frente = h.cadera + n * (-0.3 * r);
+  final Path tela = Path()
+    ..moveTo(a.dx, a.dy)
+    ..quadraticBezierTo((hombro + n * (0.5 * r)).dx, (hombro + n * (0.5 * r)).dy, lomo.dx, lomo.dy)
+    ..quadraticBezierTo((lomo + t * (eje.distance * 0.3)).dx, (lomo + t * (eje.distance * 0.3)).dy, cola.dx, cola.dy)
+    ..quadraticBezierTo((filo + n * r + t * (0.5 * r)).dx, (filo + n * r + t * (0.5 * r)).dy, filo.dx, filo.dy)
+    ..lineTo(frente.dx, frente.dy)
+    ..close();
+  c.drawPath(tela, Paint()..color = Color.lerp(esquina, const Color(0xFF15110F), 0.62)!);
+  c.drawPath(
+      tela,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.009
+        ..color = Marca.tinta);
+  // El ribete del bajo, con el color de la esquina.
+  c.drawLine(cola, filo, Paint()
+    ..strokeWidth = 0.016
+    ..strokeCap = StrokeCap.round
+    ..color = esquina);
+}
+
 /// La capucha de la salida: tapa la coronilla y la nuca y cae sobre los
 /// hombros, dejando la cara a la vista.
 void _capuchaEn(Canvas c, _Huesos h, Color esquina) {
@@ -6407,30 +6439,31 @@ void _capuchaEn(Canvas c, _Huesos h, Color esquina) {
   final Offset arriba = h.arribaCabeza, frente = Offset(-arriba.dy, arriba.dx) * h.mira;
   Offset p(double f, double u) => h.cabeza + frente * (f * r) + arriba * (u * r);
   void curva(Path path, Offset a, Offset b, Offset d) => path.cubicTo(a.dx, a.dy, b.dx, b.dy, d.dx, d.dy);
-  final Path tela = Path()..moveTo(p(0.85, 0.85).dx, p(0.85, 0.85).dy);
-  curva(tela, p(0.35, 1.6), p(-1.05, 1.55), p(-1.35, 0.25));
-  curva(tela, p(-1.5, -0.6), p(-1.25, -1.45), p(-1.05, -2.1));
-  curva(tela, p(-0.5, -1.75), p(0.05, -1.55), p(0.25, -1.3));
-  curva(tela, p(-0.35, -1.05), p(-0.7, -0.45), p(-0.55, 0.2));
-  curva(tela, p(-0.4, 0.95), p(0.2, 1.15), p(0.85, 0.85));
+  final Path tela = Path()..moveTo(p(1.0, 0.75).dx, p(1.0, 0.75).dy);
+  curva(tela, p(0.7, 1.7), p(-1.0, 1.8), p(-1.4, 0.3));
+  curva(tela, p(-1.6, -0.5), p(-1.9, -1.2), p(-2.1, -2.0));
+  curva(tela, p(-1.4, -2.3), p(-0.2, -2.2), p(0.45, -1.75));
+  curva(tela, p(0.0, -1.4), p(-0.45, -0.9), p(-0.35, 0.1));
+  curva(tela, p(-0.25, 0.8), p(0.35, 1.05), p(1.0, 0.75));
   tela.close();
-  c.drawPath(tela, Paint()..color = Color.lerp(esquina, const Color(0xFF15110F), 0.4)!);
+  c.drawPath(tela, Paint()..color = Color.lerp(esquina, const Color(0xFF15110F), 0.62)!);
   c.drawPath(
       tela,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.008
+        ..strokeWidth = 0.009
         ..color = Marca.tinta);
   // El forro del borde, que enmarca la cara.
-  final Path borde = Path()..moveTo(p(0.85, 0.85).dx, p(0.85, 0.85).dy);
-  curva(borde, p(0.2, 1.15), p(-0.4, 0.95), p(-0.55, 0.2));
-  curva(borde, p(-0.7, -0.45), p(-0.35, -1.05), p(0.25, -1.3));
+  final Path borde = Path()..moveTo(p(1.0, 0.75).dx, p(1.0, 0.75).dy);
+  curva(borde, p(0.35, 1.05), p(-0.25, 0.8), p(-0.35, 0.1));
+  curva(borde, p(-0.45, -0.9), p(0.0, -1.4), p(0.45, -1.75));
   c.drawPath(
       borde,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.018
-        ..color = Color.lerp(esquina, const Color(0xFFF4F2EC), 0.35)!);
+        ..strokeWidth = 0.011
+        ..strokeCap = StrokeCap.round
+        ..color = esquina);
 }
 
 /// Dibuja a [nombre] (con su aspecto y sus cicatrices) en una imagen propia.
@@ -6460,6 +6493,7 @@ LuchadorDeCine dibujarLuchadorDeCine(String nombre, Color esquina, PoseDeCine po
   final Canvas c = Canvas(grabadora, Rect.fromLTWH(0, 0, ancho.toDouble(), largo.toDouble()));
   c.translate(pies.dx, pies.dy);
   c.scale(u);
+  if (capucha) _bataEn(c, h, esquina);
   e._luchador(c, h, a, 0);
   if (capucha) _capuchaEn(c, h, esquina);
   final ui.Picture dibujo = grabadora.endRecording();
