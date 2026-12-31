@@ -100,7 +100,7 @@ Future<Manager> _carreraDe(Deporte d) async {
     if (m.scheduledFight != null) break;
   }
   expect(m.scheduledFight, isNotNull, reason: 'nadie firma en ${d.name}');
-  expect(m.esDiaDeTorneo, isTrue, reason: d.name);
+  expect(m.esNocheDeTapiz, isTrue, reason: d.name);
   m.scheduledFight!
     ..targetWeek = m.week
     ..targetMonth = m.month

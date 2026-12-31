@@ -578,7 +578,7 @@ extension _TabInicio on _HomeScreenState {
     final (:cabecera, :cuenta) = _textosDelCartel(diaDePelea, semanas);
     // Con rival firmado (una velada, una superpelea), el mismo cartel que en la
     // jaula; un cuadro no es contra nadie.
-    if (m.esDiaDeTorneo && s.atleta <= 0) return _cartelDelTorneo(cuenta);
+    if (m.esDiaDeTorneo) return _cartelDelTorneo(cuenta);
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpace.md),
       child: Pressable(
@@ -844,7 +844,7 @@ extension _TabInicio on _HomeScreenState {
     final bool lesionado = m.injuredWeeks > 0;
     final bool enCamp = m.scheduledFight != null && semanas > 0;
 
-    if (diaDePelea && m.esDiaDeTorneo) {
+    if (diaDePelea && m.esNocheDeTapiz) {
       // Con rival firmado es un día de pelea como otro cualquiera.
       final bool suelta = (m.scheduledFight?.atleta ?? 0) > 0;
       return PanelCard(
@@ -987,7 +987,7 @@ extension _TabInicio on _HomeScreenState {
             _lineaDeDeberes(),
           ],
           // En los torneos no se corta: báscula por la mañana y a competir.
-          if (!m.esDiaDeTorneo) ...[const SizedBox(height: 8), _lineaDePeso()],
+          if (!m.esNocheDeTapiz) ...[const SizedBox(height: 8), _lineaDePeso()],
           const SizedBox(height: 8),
           // Lo de la pelea (rival, plan, campamento, la noche) vive en el
           // centro de prepelea (home/prepelea.dart); aquí, cómo llegarías.

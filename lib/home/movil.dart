@@ -1221,8 +1221,8 @@ extension _Movil on _HomeScreenState {
       final bool torneo = m.esDiaDeTorneo;
       l.add(EventoDeAgenda(s.targetYear, s.targetMonth, s.targetWeek * 2, torneo ? 'Torneo: ${m.orgDeLaNoche!.nombre}' : 'Pelea vs ${s.opponent.name}',
           s.sede == null ? '' : s.sede!.nombre, AppColors.danger, Icons.sports_mma));
-      // En un torneo la báscula es la misma mañana.
-      if (!torneo && s.targetWeek * 2 > 2) {
+      // En el tapiz la báscula es la misma mañana.
+      if (!m.esNocheDeTapiz && s.targetWeek * 2 > 2) {
         l.add(EventoDeAgenda(s.targetYear, s.targetMonth, s.targetWeek * 2 - 2, 'Pesaje', 'vs ${s.opponent.name}',
             AppColors.warning, Icons.monitor_weight));
       }
