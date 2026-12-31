@@ -1402,7 +1402,8 @@ class _Montador {
   void _dePie(Suceso s) {
     final int q = s.quien;
     final double ini = s.ms.toDouble(), d = s.dura.toDouble();
-    final double lado = q == 0 ? 1 : -1;
+    // Por el lado en el que ya está: sin cruzar por detrás de ellos.
+    final double lado = (claves.isEmpty ? 1.0 : claves.last.arbitro?.x ?? 1.0) - corre >= 0 ? 1 : -1;
     arrimar(ini, 0);
     clave(ini, neutro());
     // Se agacha a su lado y les da el toque.
