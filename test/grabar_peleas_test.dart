@@ -10,7 +10,8 @@
 // Y con la reja, las cuerdas y la valla, los rótulos y la cámara lenta.
 // Y andando paso a paso hasta la reja, que entra en plano según se acercan,
 // sin que el árbitro cruce la pantalla de un salto ni floten al acabar. La de
-// MMA, a treinta por segundo, y la parada paso a paso.
+// MMA, a treinta por segundo, y la parada paso a paso. Los dos a treinta, con
+// el ritmo que se adapta al móvil.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -36,8 +37,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 final bool _grabar = Platform.environment['GRABAR'] == '1';
 final GlobalKey _marco = GlobalKey();
 
-/// Fotogramas por segundo del vídeo.
-int _fps = 12;
+/// Fotogramas por segundo del vídeo: treinta, como los momentos.
+int _fps = 30;
 
 Future<void> _fuentes() async {
   for (final (familia, archivos) in [
@@ -133,10 +134,6 @@ void main() {
   });
 
   testWidgets('graba una pelea de MMA entera', (tester) async {
-    // A treinta por segundo, como los vídeos de los momentos: a doce se veía a
-    // tirones algo que en el juego va seguido.
-    _fps = 30;
-    addTearDown(() => _fps = 12);
     late _Camara camara;
     // Se busca una que dure: si acaba antes del segundo asalto, otra.
     for (int semilla = 1; semilla <= 6; semilla++) {
@@ -225,7 +222,7 @@ void main() {
       await camara.rueda(_fps);
       await tester.tap(find.byKey(const Key('siguienteTramo')));
       int i = 0, parada = 0;
-      while (find.byKey(const Key('seguirElTorneo')).evaluate().isEmpty && i < 5000) {
+      while (find.byKey(const Key('seguirElTorneo')).evaluate().isEmpty && i < 14000) {
         await camara.rueda();
         expect(tester.takeException(), isNull);
         i++;
