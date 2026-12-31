@@ -54,6 +54,12 @@ final RegExp kRaro = RegExp(
 /// Palabras que solo tienen sentido en la jaula.
 final RegExp kJaula = RegExp(r'\bUFA\b|\bAFL\b|\bIMAF\b|Ansgard|Contender|K\.O\.T\.S|\bMMA\b|jaula|octógono|artes marciales mixtas');
 
+/// Trozos de frases que están bien aunque suenen a otra cosa.
+const List<String> kDeLasMias = [
+  'sillas de atrás', 'en las sillas', 'Dos focos y una lona', 'dos focos y una lona', 'Subes la cuerda', //
+  'patada a una papelera', 'deja la jaula por', 'compra su salida', 'del récord de la jaula', '«Turista»', 'en los Eternos', 'focos y una lona',
+];
+
 /// La clave de un caso: sin números ni nombres propios.
 String clave(String t, String yo) => t
     .replaceAll(yo, 'YO')
@@ -131,11 +137,16 @@ class Vida {
     // Una promotora de la jaula habla de la jaula: es lo suyo.
     if (donde.startsWith('buzón de ') && availableLeagues.any((l) => donde == 'buzón de ${l.siglas}')) return;
     if (d != null && !m.entrenando && !m.isRetired) {
+      // Frases que hablan de otra cosa con derecho a hacerlo (la mudanza de
+      // deporte, la guía, un rival de lo que has tocado) o con una palabra que
+      // aquí no es la del deporte (la lona de unas sillas, trepar la cuerda).
+      if (donde == 'al cambiar' || donde == 'buzón de Guía' || kDeLasMias.any(t.contains)) return;
       // Los nombres propios no cuentan: hay gimnasios «MMA» y la UFA BJJ.
       String limpio = t;
       final List<String> propios = [
         for (final g in availableGyms) g.name,
-        for (final g in m.gimnasiosDelMundo.casas.values) g.nombre,
+        for (final g in m.gimnasiosDelMundo.casas.values) ...[g.nombre, g.nombre.split(' (').first],
+        for (final x in m.availableSponsors) ...[x.name, x.description],
         for (final o in kOrgsDeDeporte) o.nombre,
         for (final a in availableAgents) a.name,
         for (final Sponsor x in [for (final c in m.activeSponsors) c.sponsor, if (m.pendingSponsorOffer != null) m.pendingSponsorOffer!.sponsor]) ...[x.name, x.description],
@@ -147,6 +158,8 @@ class Vida {
       for (final a in [...kSubSkillNames.values]) {
         limpio = limpio.replaceAll(a, '');
       }
+      // Y la gente: hay quien se llama Shido, Ring o Chaimongkol.
+      limpio = limpio.replaceAll(RegExp(r'\p{Lu}\p{Ll}+( \p{Lu}[\p{Ll}\-]+)+', unicode: true), '');
       final String? a = ajenaA(d, limpio);
       if (a != null) mal('ajeno a ${d.name} en $donde: «$a» · ${clave(t, yo).substring(0, min(80, clave(t, yo).length))}', t.replaceAll('\n', ' / '));
       final j = kJaula.firstMatch(limpio);
@@ -682,7 +695,8 @@ class Vida {
       if (m.gimnasiosAbiertos.isEmpty) {
         mal('no queda ningún gimnasio abierto', '');
       } else {
-        intenta('cambiar de gimnasio', () => m.currentGym = alguno(m.gimnasiosAbiertos));
+        // Como en el juego: con la mudanza que lleve (o sin irse si no puede).
+        intenta('cambiar de gimnasio', () => texto('al cambiar de gimnasio', m.entrenarEn(alguno(m.gimnasiosAbiertos))));
       }
     }
     if (si(2)) intenta('comprar casa', () => texto('casa', m.comprarCasa(r.nextInt(4))));

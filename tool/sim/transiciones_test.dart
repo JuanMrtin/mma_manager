@@ -8,6 +8,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/cambio_de_deporte.dart';
+import 'package:mma_manager/deportes_de_la_partida.dart';
 import 'package:mma_manager/disciplinas.dart';
 import 'package:mma_manager/vivir_del_deporte.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -28,6 +29,13 @@ Future<bool> _cambiar(Vida v, Deporte? a) async {
           v.intenta('comprar tu salida', () => v.texto('al salir', m.comprarTuSalida()));
         }
         m.currentOffer = null;
+        // Con exclusiva en otra cosa, se paga por irse, como con la promotora.
+        for (final f in m.deportesTocados.toList()) {
+          if (f.deporte != a && (f.contrato?.exclusiva ?? false)) {
+            m.money = max(m.money, f.contrato!.bolsa * f.contrato!.quedan + 5000);
+            v.intenta('romper el contrato', () => v.texto('al salir', m.romperElContrato(f.deporte)));
+          }
+        }
         porque = m.trabaParaVivirDe(a);
         if (porque == null) {
           v.intenta('vivir de ${a.name}', () => v.texto('al cambiar', m.vivirDe(a)));
@@ -35,6 +43,12 @@ Future<bool> _cambiar(Vida v, Deporte? a) async {
           return true;
         }
       } else {
+        for (final f in m.deportesTocados.toList()) {
+          if (f.contrato?.exclusiva ?? false) {
+            m.money = max(m.money, f.contrato!.bolsa * f.contrato!.quedan + 5000);
+            v.intenta('romper el contrato', () => v.texto('al salir', m.romperElContrato(f.deporte)));
+          }
+        }
         porque = m.trabaParaDejarTuDeporte;
         if (porque == null) {
           final p = m.puertasDeLaJaula;

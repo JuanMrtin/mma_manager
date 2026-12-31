@@ -138,7 +138,7 @@ final List<(RegExp, Set<Deporte>)> _soloDe = [
   (r'\bpalmas\b', {Deporte.combateDeSuelo}),
   (r'\bsuplex\b', {Deporte.greco, Deporte.libre}),
   (r'muerte súbita|\bfacultad\b', {Deporte.universitaria}),
-  (r'\bcuenta de (ocho|diez)\b|\bjab\b|\bcrochet\b|\buppercut\b', {..._conCuerdas, Deporte.sanda, Deporte.combatSambo, Deporte.callejera}),
+  (r'\bcuenta de (ocho|diez)\b|\bjab(?!\p{L})|\bcrochet\b|\buppercut\b', {..._conCuerdas, Deporte.sanda, Deporte.combatSambo, Deporte.callejera}),
   (r'\bclinch\b', {Deporte.muayThai, Deporte.lethwei, Deporte.muayAmateur, Deporte.callejera}),
   (r'\bderribos?\b', {Deporte.jiujitsu, Deporte.sinGi, Deporte.soloSumision, Deporte.combateDeSuelo, Deporte.libre, Deporte.greco, Deporte.universitaria, Deporte.combatSambo, Deporte.sambo, Deporte.callejera}),
 ].map((x) => (RegExp(x.$1, caseSensitive: false, unicode: true), x.$2)).toList();

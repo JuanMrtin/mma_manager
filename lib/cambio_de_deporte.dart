@@ -446,7 +446,7 @@ extension CambioDeDeporte on Manager {
     if (isProfessional && currentLeague != null) return 'Tienes contrato con ${currentLeague!.siglas}: te quedan $fightsLeftOnContract ${fightsLeftOnContract == 1 ? 'pelea' : 'peleas'}.';
     for (final f in deportesTocados) {
       final c = f.contrato;
-      if (f.deporte != d && c != null && c.exclusiva) return 'Tienes contrato en exclusiva con ${orgDeDeporte(c.org)?.nombre ?? ''}.';
+      if (f.deporte != d && c != null && c.exclusiva) return 'Tienes contrato en exclusiva con ${orgDeDeporte(c.org)?.nombre ?? ''}. O lo cumples o pagas por irte.';
     }
     return null;
   }

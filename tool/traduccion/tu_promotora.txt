@@ -967,3 +967,11 @@ PT: Depois, {0}
 ES: {0}  ·  Contra {1}
 EN: {0}  ·  Against {1}
 PT: {0}  ·  Contra {1}
+
+ES: En {0} lo han visto todos.
+EN: Everyone at {0} saw it.
+PT: Na {0} todos viram.
+
+ES: Tienes contrato en exclusiva con {0}. O lo cumples o pagas por irte.
+EN: You have an exclusive contract with {0}. See it out or pay to leave.
+PT: Você tem contrato de exclusividade com {0}. Cumpra ou pague para sair.
