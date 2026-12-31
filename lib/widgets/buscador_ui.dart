@@ -64,7 +64,7 @@ class _BuscadorState extends State<Buscador> {
           decoration: InputDecoration(
             isDense: true,
             prefixIcon: const Icon(Icons.search, color: AppColors.muted, size: 20),
-            hintText: traducir('¿Qué buscas? Casa, deudas, dieta…'),
+            hintText: traducir('Buscar: casa, deudas…'),
           ),
         ),
       ),
