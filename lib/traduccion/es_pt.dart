@@ -26757,6 +26757,7 @@ const Map<String, String> kEsPt = {
   '¡Cuenta conmigo!': 'Conta comigo!',
   '¡Código canjeado! Tienes una ventaja de salida, el título Recomendado y el marco Amistad.': 'Código resgatado! Você ganhou uma vantagem inicial, o título Indicado e a moldura Amizade.',
   '¡Código canjeado! Tienes una ventaja de salida, el título Recomendado y el marco Amistad. Enséñale tu QR en Comparar para que reciba su premio.': 'Código resgatado! Você ganhou uma vantagem inicial, o título Indicado e a moldura Amizade. Mostre seu QR em Comparar para seu amigo receber o prêmio.',
+  '¡DE PIE!': 'DE PÉ!',
   '¡DECEPCIONANTE DERROTA de {0}! - {1} SÚPER ESTRELLA': 'DERROTA DECEPCIONANTE de {0}! - {1} SUPERESTRELA',
   '¡DEFIENDE EL DERRIBO!': 'DEFENDE A QUEDA!',
   '¡DERRIBO!': 'QUEDA!',

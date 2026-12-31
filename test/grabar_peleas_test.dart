@@ -195,6 +195,8 @@ void main() {
         ..scheduledFight = null
         ..injuredWeeks = 0
         ..fatigue = 10;
+      // La partida de prueba guarda otro nombre: aquí, un peleador.
+      m.currentFighter.name = 'Diego Prueba';
       m.asegurarLosTuyos();
       m.abrirLosDeportes();
       m.fichaDe(Deporte.jiujitsu)
