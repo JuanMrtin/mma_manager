@@ -573,6 +573,7 @@ final List<Capitulo> kCapitulos = [
         'Pedir la separación de bienes dice algo de ti. Hay a quien le parece normal, quien firma dolida y quien no se casa así.',
         'La confianza va aparte de la tensión: se gana despacio y se pierde de golpe. Con poca, todo pesa más y una separación acaba en abogados.',
         'En Mi vida puedes hacer cosas por tu pareja: cuestan tardes y a veces dinero, y bajan la tensión o suben la confianza.',
+        'En casa puede haber un perro: anima la moral y se hace mayor contigo. Sin pelea firmada puedes irte de vacaciones: vuelves entero y algo oxidado.',
         'También puedes dejarlo tú. Si estáis casados o hay hijos, se reparte y se decide igual que si lo deja ella.',
         'Si con separación de bienes dejó su trabajo por la casa, un juez puede reconocérselo.',
         'Si no hay dinero en mano, se vende la casa. Lo que falte se paga a plazos, en unos tres años.',

@@ -12,6 +12,7 @@ import 'package:share_plus/share_plus.dart';
 import '../crash_log.dart';
 import '../sfx_service.dart';
 import '../tarjeta_de_peleador.dart';
+import 'en_casa_ui.dart';
 import '../theme/app_theme.dart';
 import '../theme/marca.dart';
 import '../traduccion/traducir.dart';
@@ -176,6 +177,8 @@ class _TarjetaDePeleadorState extends State<TarjetaDePeleador> {
                           textAlign: TextAlign.end, maxLines: 2, style: AppTheme.label(size: 11, color: Marca.oro)),
                     ),
                   ),
+                if (d.perro != null)
+                  Positioned(left: 10, top: 40, child: DibujoDePerro(color: d.perro!.color, tam: 46)),
                 Positioned(left: 14, right: 14, bottom: 14, child: _pie(d)),
               ]),
             ),

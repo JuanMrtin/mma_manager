@@ -622,3 +622,119 @@ ES: Una lesión grave de una pelea se rehabilita en tres fases: con paciencia o 
 EN: A serious fight injury is rehabbed in three phases: be patient or push to return sooner, and that costs you.
 PT: Uma lesão grave de luta se reabilita em três fases: com paciência ou apertando para voltar antes, e isso tem preço.
 
+ES: Un paseo largo con {0}. Vuelves con la cabeza despejada.
+EN: A long walk with {0}. You come back with a clear head.
+PT: Um passeio longo com {0}. Você volta com a cabeça leve.
+
+ES: {0} ha muerto de viejo, a los {1} años. La casa está muy callada.
+EN: {0} has died of old age, at {1}. The house is very quiet.
+PT: {0} morreu de velhice, aos {1} anos. A casa está muito quieta.
+
+ES: Las vacaciones son para quien pelea.
+EN: Holidays are for fighters.
+PT: Férias são para quem luta.
+
+ES: Con una pelea firmada, no.
+EN: Not with a fight signed.
+PT: Com uma luta assinada, não.
+
+ES: De baja no te vas a ningún sitio.
+EN: You're not going anywhere while injured.
+PT: Lesionado você não vai a lugar nenhum.
+
+ES: Ya has tenido vacaciones hace poco.
+EN: You had a holiday not long ago.
+PT: Você tirou férias há pouco.
+
+ES: Vuelves de vacaciones tras {0} días, descansado y con la cabeza limpia.{1}
+EN: You are back from holiday after {0} days, rested and with a clear head.{1}
+PT: Você volta das férias depois de {0} dias, descansado e com a cabeça leve.{1}
+
+ES: Escapada
+EN: Short break
+PT: Escapada
+
+ES: Playa
+EN: Beach
+PT: Praia
+
+ES: Viaje largo
+EN: Long trip
+PT: Viagem longa
+
+ES: Un perro anima la casa: se nota en la moral, y se hace mayor contigo.
+EN: A dog brightens the house: it shows in your morale, and it grows up with you.
+PT: Um cachorro alegra a casa: aparece no ânimo, e envelhece com você.
+
+ES: Traerlo cuesta {0}. Toca el que quieras.
+EN: Bringing one home costs {0}. Tap the one you want.
+PT: Trazer um custa {0}. Toque no que quiser.
+
+ES: Todavía es un cachorro.
+EN: Still a puppy.
+PT: Ainda é um filhote.
+
+ES: {0} años a tu lado.
+EN: {0} years by your side.
+PT: {0} anos ao seu lado.
+
+ES: Sacarlo a pasear
+EN: Take him for a walk
+PT: Levar para passear
+
+ES: Ya habéis paseado este mes
+EN: You already walked this month
+PT: Vocês já passearam este mês
+
+ES: Vacaciones
+EN: Holidays
+PT: Férias
+
+ES: Unos días fuera: vuelves entero y con la cabeza limpia, y algo oxidado.
+EN: A few days away: you come back fresh and clear-headed, and a bit rusty.
+PT: Uns dias fora: você volta inteiro, com a cabeça leve e um pouco enferrujado.
+
+ES: Perro y vacaciones
+EN: Dog and holidays
+PT: Cachorro e férias
+
+ES: mascota, cachorro, playa, viaje, descansar
+EN: pet, puppy, beach, trip, rest
+PT: animal de estimação, filhote, praia, viagem, descansar
+
+ES: En casa puede haber un perro: anima la moral y se hace mayor contigo. Sin pelea firmada puedes irte de vacaciones: vuelves entero y algo oxidado.
+EN: You can have a dog at home: it lifts morale and grows up with you. Without a fight signed you can go on holiday: you come back fresh and a bit rusty.
+PT: Em casa pode haver um cachorro: levanta o ânimo e envelhece com você. Sem luta assinada você pode tirar férias: volta inteiro e um pouco enferrujado.
+
+ES: Coco
+EN: Coco
+PT: Coco
+
+ES: Kira
+EN: Kira
+PT: Kira
+
+ES: Luna
+EN: Luna
+PT: Luna
+
+ES: Max
+EN: Max
+PT: Max
+
+ES: Nala
+EN: Nala
+PT: Nala
+
+ES: Rocky
+EN: Rocky
+PT: Rocky
+
+ES: Thor
+EN: Thor
+PT: Thor
+
+ES: Toby
+EN: Toby
+PT: Toby
+

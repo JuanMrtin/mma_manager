@@ -90,6 +90,9 @@ extension _AppBuscar on _HomeScreenState {
       if (apps.contains('mi-vida'))
         h('vida', 'Pareja, hijos y tiempo libre', 'Móvil · Mi vida', 'novia, boda, familia, tardes, separarse',
             Icons.favorite, app('mi-vida')),
+      if (apps.contains('mi-vida'))
+        h('en-casa', 'Perro y vacaciones', 'Móvil · Mi vida', 'mascota, cachorro, playa, viaje, descansar',
+            Icons.pets, app('mi-vida')),
       if (apps.contains('deportes'))
         h('deportes', 'Cambiar de deporte', 'Móvil · Deportes', 'boxeo, judo, jiu-jitsu, lucha, kickboxing',
             Icons.sports_martial_arts, app('deportes')),

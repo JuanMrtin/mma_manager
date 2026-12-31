@@ -100,6 +100,7 @@ import 'deberes.dart';
 import 'desarrollo.dart';
 import 'llegada.dart';
 import 'records.dart';
+import 'en_casa.dart';
 import 'rehabilitacion.dart';
 import 'mentores.dart';
 import 'actuacion.dart';
@@ -1892,6 +1893,7 @@ Manager({
       _tickVida();
       mesDeLosTuyos();
       mesDeLasConsecuencias();
+      mesDelPerro();
 
       // ── EL TIRÓN se enfría si no peleas ──
       _tickTiron();
@@ -8053,6 +8055,11 @@ Manager({
 
   Rehabilitacion? rehab;
 
+  // ── En casa (lib/en_casa.dart) ──
+
+  Perro? perro;
+  int ultimasVacaciones = -999;
+
   /// La fase que toca decidir hoy, o null si no hay nada que decidir.
   int? get faseDeRehabPorDecidir {
     final Rehabilitacion? r = rehab;
@@ -10359,6 +10366,7 @@ Manager({
     _tickVida();
     mesDeLosTuyos();
     mesDeLasConsecuencias();
+    mesDelPerro();
     _historiasSinGimnasio();
   }
 
