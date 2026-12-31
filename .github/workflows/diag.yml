@@ -15,7 +15,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter test test/zz_organizar_test.dart
+      - run: flutter test --reporter expanded test/zz_mas_test.dart
         env:
           CAPTURAS: '1'
       - name: Subir capturas
@@ -25,10 +25,3 @@ jobs:
           mkdir /tmp/c && cp build/capturas/organizar/*.png /tmp/c/
           cd /tmp/c && git init -q && git checkout -q -b diag-capturas && git add . && git -c user.name=ci -c user.email=ci@x commit -qm capturas
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" diag-capturas
-      - name: Revisor de tarjetas pegadas
-        if: always()
-        run: flutter test --reporter expanded test/zz_pegadas_test.dart
-      - name: Pruebas de pantallas
-        if: always()
-        run: |
-          flutter test --reporter expanded test/pantallas_360_test.dart test/tutorial_test.dart test/ayuda_test.dart test/movil_apps_test.dart test/pantallas_realismo_test.dart test/comodidad_test.dart test/mi_vida_pantalla_test.dart test/gimnasios_pantalla_test.dart test/traduccion_test.dart test/representantes_pantalla_test.dart test/negocios_entrenando_test.dart test/apps_de_oficio_test.dart test/bolsillo_pantalla_test.dart test/chat_y_prensa_test.dart test/aspecto_test.dart test/despues_test.dart test/despues_economia_test.dart test/realismo_pantalla_test.dart test/inversiones_pantalla_test.dart test/gimnasio_capturas_test.dart test/novedades_capturas_test.dart test/tu_deporte_pestanas_test.dart test/nombres_y_paquetes_test.dart

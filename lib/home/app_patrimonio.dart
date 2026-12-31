@@ -74,7 +74,7 @@ extension _AppPatrimonio on _HomeScreenState {
                   Expanded(
                     child: Tx(
                         enLista ? 'Para subir al puesto ${puesto - 1}: ${delante.nombre}' : 'Para entrar en la lista: ${delante.nombre}',
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: AppTheme.body(size: 12, color: AppColors.chalk, weight: FontWeight.w600)),
                   ),
