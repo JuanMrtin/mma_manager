@@ -160,6 +160,7 @@ import 'phone/app_mensajes.dart';
 import 'phone/app_prensa.dart';
 import 'phone/app_tubo.dart';
 import 'widgets/canal_ui.dart';
+import 'rehabilitacion.dart';
 import 'widgets/imagenes_apps.dart';
 import 'phone/apps_utiles.dart';
 import 'phone/estilo_apps.dart';

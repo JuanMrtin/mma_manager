@@ -7,6 +7,7 @@ import 'disciplinas.dart';
 import 'fuera_de_casa.dart';
 import 'historia_de_la_partida.dart';
 import 'manager.dart';
+import 'rehabilitacion.dart';
 import 'casas.dart';
 import 'deportes_de_la_partida.dart';
 import 'tu_casa.dart';
@@ -103,6 +104,14 @@ extension AgendaDeLaPartida on Manager {
     if (fuera case final x?) avance(x.hasta, 'Vuelves a casa', 'Se acaba el medio año en las montañas', DeQueEs.vuelta);
     if (consecuencias.pausa case final p?) avance(p.hasta, 'Vuelves a entrenar', '', DeQueEs.vuelta);
     if (injuredWeeks > 0) avance(currentAbsWeek + injuredWeeks, 'Fin de la baja', 'Si no lo fuerzas', DeQueEs.cuerpo);
+    final Rehabilitacion? r = rehab;
+    if (r != null && injuredWeeks > 0) {
+      final int k = r.fase(injuredWeeks);
+      final int faltan = injuredWeeks - r.total * (2 - k) ~/ 3;
+      if (k < 2 && faltan > 0) {
+        avance(currentAbsWeek + faltan, 'Rehabilitación', 'Empieza otra fase', DeQueEs.cuerpo);
+      }
+    }
     if (consecuencias.prometida case (final int id, final int hasta)) mes(hasta, 'La pelea que está hablada', 'Con ${nombreDeId(id)}, antes de esta fecha', DeQueEs.respuesta);
     return l..sort((a, b) => a.cuando != b.cuando ? a.cuando.compareTo(b.cuando) : a.dia.compareTo(b.dia));
   }

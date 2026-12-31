@@ -550,3 +550,75 @@ ES: Que el peso no salga de la franja
 EN: Keep the weight inside the band
 PT: Não deixe o peso sair da faixa
 
+ES: Reposo y movilidad
+EN: Rest and mobility
+PT: Repouso e mobilidade
+
+ES: Fuerza
+EN: Strength
+PT: Força
+
+ES: Vuelta al gimnasio
+EN: Back to the gym
+PT: Volta à academia
+
+ES: Rehabilitación · {0}
+EN: Rehab · {0}
+PT: Reabilitação · {0}
+
+ES: Puedes ir con paciencia o apretar para volver antes. Volver antes de tiempo pasa factura.
+EN: You can be patient or push to come back sooner. Coming back too early has a price.
+PT: Você pode ter paciência ou apertar para voltar antes. Voltar antes da hora cobra o preço.
+
+ES: Con paciencia
+EN: Be patient
+PT: Com paciência
+
+ES: Apretar ({0} días antes)
+EN: Push it ({0} days sooner)
+PT: Apertar ({0} dias antes)
+
+ES: Vas como toca.
+EN: You are on schedule.
+PT: Você está no ritmo certo.
+
+ES: Vas apretando.
+EN: You are pushing it.
+PT: Você está forçando.
+
+ES: Con paciencia: el plazo, tal cual.
+EN: Patiently: the timeline stays as it is.
+PT: Com paciência: o prazo segue igual.
+
+ES: Aprietas: la baja se acorta {0} días.
+EN: You push: the layoff is {0} days shorter.
+PT: Você aperta: o afastamento encurta {0} dias.
+
+ES: Volviste demasiado pronto: la {0} no se ha curado bien y se queda contigo.
+EN: You came back too soon: the {0} did not heal properly and stays with you.
+PT: Você voltou cedo demais: a {0} não curou direito e vai ficar com você.
+
+ES: Volviste demasiado pronto y lo vas a notar una temporada. {0}
+EN: You came back too soon and you will feel it for a while. {0}
+PT: Você voltou cedo demais e vai sentir isso por um tempo. {0}
+
+ES: Has vuelto un poco antes de tiempo. {0}
+EN: You came back a little early. {0}
+PT: Você voltou um pouco antes da hora. {0}
+
+ES: Rehabilitación hecha como toca: vuelves entero y con ganas.
+EN: Rehab done right: you come back whole and hungry.
+PT: Reabilitação feita como deve: você volta inteiro e com vontade.
+
+ES: La lesión
+EN: The injury
+PT: A lesão
+
+ES: Empieza otra fase
+EN: Next phase starts
+PT: Começa outra fase
+
+ES: Una lesión grave de una pelea se rehabilita en tres fases: con paciencia o apretando para volver antes, y eso se paga.
+EN: A serious fight injury is rehabbed in three phases: be patient or push to return sooner, and that costs you.
+PT: Uma lesão grave de luta se reabilita em três fases: com paciência ou apertando para voltar antes, e isso tem preço.
+

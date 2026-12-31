@@ -100,6 +100,7 @@ import 'deberes.dart';
 import 'desarrollo.dart';
 import 'llegada.dart';
 import 'records.dart';
+import 'rehabilitacion.dart';
 import 'mentores.dart';
 import 'actuacion.dart';
 import 'techo.dart';
@@ -1802,6 +1803,7 @@ Manager({
         (currentAbsWeek - p.createdAtAdvance) > 14);
     
     if (injuredWeeks > 0) injuredWeeks--;
+    _cerrarLaRehab();
     _tickComision();
     if (consecuencias.fuera == null) {
       _mensajesDeLaSemana();
@@ -6667,7 +6669,15 @@ Manager({
   /// La lesión que te hiciste en la pelea, ya terminada: baja, médico, quizá
   /// una secuela, y la siguiente pelea fuera si no llegas. Devuelve el aviso.
   String lesionarseEnLaPelea(LesionDePelea l, {Random? rng}) {
-    final Random r = rng ?? _rng;
+    final String aviso = _lesionarse(l, rng ?? _rng);
+    // Una lesión grave se rehabilita por fases, mientras pelees tú.
+    if (peleasTu && injuredWeeks >= kBajaConRehab) {
+      rehab = Rehabilitacion(zona: l.zona, total: injuredWeeks);
+    }
+    return aviso;
+  }
+
+  String _lesionarse(LesionDePelea l, Random r) {
     final f = currentFighter;
     final (int a, int b) = bajaDeLaLesion(l.zona);
     final int baja = a + r.nextInt(b - a + 1);
@@ -8038,6 +8048,54 @@ Manager({
   // ========================================================================
   // --- OPERARSE O NO ---
   // ========================================================================
+
+  // ── La rehabilitación (lib/rehabilitacion.dart) ──
+
+  Rehabilitacion? rehab;
+
+  /// La fase que toca decidir hoy, o null si no hay nada que decidir.
+  int? get faseDeRehabPorDecidir {
+    final Rehabilitacion? r = rehab;
+    if (r == null || injuredWeeks <= 0) return null;
+    final int k = r.fase(injuredWeeks);
+    return r.decididas.contains(k) ? null : k;
+  }
+
+  /// Decide la fase de hoy: apretando ([prisa]) o con paciencia.
+  String decidirLaRehab({required bool prisa}) {
+    final int? k = faseDeRehabPorDecidir;
+    final Rehabilitacion? r = rehab;
+    if (k == null || r == null) return '';
+    r.decididas.add(k);
+    if (!prisa) return 'Con paciencia: el plazo, tal cual.';
+    r.prisas++;
+    final int antes = injuredWeeks;
+    injuredWeeks = max(1, injuredWeeks - r.atajo);
+    return 'Aprietas: la baja se acorta ${(antes - injuredWeeks) * 2} días.';
+  }
+
+  /// Al acabar la baja, lo que deja haber ido con prisas (o no).
+  void _cerrarLaRehab() {
+    final Rehabilitacion? r = rehab;
+    if (r == null || injuredWeeks > 0) return;
+    rehab = null;
+    if (!peleasTu) return;
+    final f = currentFighter;
+    final InjuryLocation donde = zonaCronica(r.zona);
+    if (r.prisas >= 2) {
+      if (f.chronicInjuries.length < 3 && !f.chronicInjuries.any((c) => c.location == donde)) {
+        f.chronicInjuries.add(ChronicInjury(donde, InjurySeverity.moderada));
+        alBuzon('Médico', 'Volviste demasiado pronto: la ${nombreDeLaLesion(r.zona)} no se ha curado bien y se queda contigo.');
+        return;
+      }
+      alBuzon('Médico', 'Volviste demasiado pronto y lo vas a notar una temporada. ${pelearPeor(4, 6, 'Volver antes de tiempo')}');
+    } else if (r.prisas == 1) {
+      alBuzon('Médico', 'Has vuelto un poco antes de tiempo. ${pelearPeor(3, 3, 'Volver antes de tiempo')}');
+    } else if (r.decididas.isNotEmpty) {
+      f.morale = (f.morale + 4).clamp(0, 100);
+      alBuzon('Médico', 'Rehabilitación hecha como toca: vuelves entero y con ganas.');
+    }
+  }
 
   /// Lo que cuesta una operación en tu liga (sin seguro médico).
   int get costeDeCirugia {

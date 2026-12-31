@@ -963,6 +963,13 @@ extension _Movil on _HomeScreenState {
           ],
         ],
       ),
+      if (m.rehab != null)
+        PanelCard(
+          etiqueta: 'La lesión',
+          icono: Icons.accessibility_new,
+          acento: AppColors.warning,
+          children: _piezasDeRehab(),
+        ),
       PanelCard(
         etiqueta: 'La comisión',
         icono: Icons.gavel,

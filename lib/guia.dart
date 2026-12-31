@@ -312,6 +312,7 @@ final List<Capitulo> kCapitulos = [
         'Cuenta primero el daño, después la presión y al final quién mandó en la jaula.',
         'Los jueces son personas: a dos les puede gustar una pelea distinta.',
         'Con un corte feo el árbitro para y el médico mira: puedes insistir en que ves bien, o dejar que lo limpie a riesgo de que lo pare.',
+        'Una lesión grave de una pelea se rehabilita en tres fases: con paciencia o apretando para volver antes, y eso se paga.',
       ],
       decides: ['Asegurar un asalto o buscar el final.', 'Dejar algo para los últimos segundos, que se recuerdan.'],
       trae: [
