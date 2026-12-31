@@ -264,6 +264,9 @@ extension EscenasDeHistoria on Manager {
   /// (entonces la historia queda cerrada).
   RandomEvent? escenaDe(Historia h, String el, Hecho origen) {
     if (h.tipo.soloPeleando && !peleasTu) return _cerrar(h);
+    // Lo que se empezó en la jaula no sigue mientras vives de otro deporte
+    // (en el boxeo no se aprende a no caerte): espera a que vuelvas, o se cierra.
+    if (h.tipo.deLaCarrera && viveDeOtroDeporte && !kHistoriasDeCualquiera.contains(h.tipo)) return _espera(h, 8);
     if (h.tipo.delTecho) return _escenaDelTecho(h, el);
     if (h.tipo.aLaLarga) return _escenaALaLarga(h, el);
     if (h.tipo.deLaVida) return _escenaDeLaVida(h, el);

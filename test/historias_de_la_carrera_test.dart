@@ -9,6 +9,8 @@ import 'package:mma_manager/archivo.dart' show TipoDeHecho;
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/career_legacy.dart';
 import 'package:mma_manager/consecuencias.dart';
+import 'package:mma_manager/disciplinas.dart' show Deporte;
+import 'package:mma_manager/vivir_del_deporte.dart';
 import 'package:mma_manager/fight_engine.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/gym.dart';
@@ -57,6 +59,20 @@ void main() {
   tearDown(() {
     sembrarAzar(null);
     setLang('es');
+  });
+
+  test('lo empezado en la jaula no sigue mientras vives de otro deporte', () async {
+    sembrarAzar(5);
+    final Manager m = await abrir();
+    final Historia h = Historia(TipoDeHistoria.luchaFloja, 0, 0, etapa: Etapa.encuentro, toca: 0, datos: {'fue': 0});
+    h.etapa = Etapa.values[1];
+    m.historias.abiertas.add(h);
+    m.universo.principalDe = m.idDe(m.currentFighter);
+    m.universo.principal = Deporte.boxeo;
+    expect(m.viveDeOtroDeporte, isTrue);
+    final Hecho origen = Hecho(TipoDeHecho.pelea, 0, const [], 1, const {});
+    expect(m.escenaDe(h, 'Rafa', origen), isNull);
+    expect(h.toca, greaterThan(m.currentAbsWeek - 1));
   });
 
   test('todas nacen de su situación, siguen y se cierran, y lo que dicen pasa', () async {
