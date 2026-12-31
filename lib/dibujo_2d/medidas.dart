@@ -90,7 +90,7 @@ void medirElRelato2D(Peores2D peor, Deporte deporte, List<Lance> relato, {int pe
   }
 }
 
-int depurando = 0;
+final Map<String, int> _dep = {};
 
 /// Monta un tramo como [_Combate2DState._preparar] y lo recorre midiendo.
 void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte? deporte, int pelea,
@@ -211,17 +211,21 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
       anota('$de cadera', (h.cadera - p.cadera).distance / paso * 1000);
       anota('$de cabeza', (h.cabeza - p.cabeza).distance / paso * 1000);
       // DEPURAR
-      final double v = max((h.cabeza - p.cabeza).distance, (h.cadera - p.cadera).distance) / paso * 1000;
-      if (v > (q == 2 ? 3 : 9) && depurando < 60 && deporte != null) {
-        depurando++;
-        String pz(_Postura z) => 'x${z.x.toStringAsFixed(2)} y${z.alto.toStringAsFixed(2)} tr${z.tronco.round()} m${z.mira.toStringAsFixed(1)}';
+      final double vc = (h.cabeza - p.cabeza).distance / paso * 1000, vk = (h.cadera - p.cadera).distance / paso * 1000;
+      final bool mal = q == 2 ? (vc > 6 || vk > 3) : (vc > 14 || vk > 9);
+      final String cl0 = '$de ${donde.split(' ').take(4).join(' ')}';
+      if (mal && deporte != null && !_dep.containsKey(cl0)) {
+        _dep[cl0] = 1;
+        String pz(_Postura z) =>
+            'x${z.x.toStringAsFixed(2)} y${z.alto.toStringAsFixed(2)} tr${z.tronco.round()} cb${z.cabeza.round()} m${z.mira.toStringAsFixed(1)}';
         final List<String> cl = [
           for (final k in m.claves)
-            if ((k.t * total - ms).abs() < 500)
-              '[${(k.t * total).round()} a(${pz(k.a)}) r(${pz(k.r)}) j(${k.arbitro == null ? '-' : pz(k.arbitro!)})]'
+            if ((k.t * total - ms).abs() < 1200)
+              '\n    [${(k.t * total).round()} ${k.curva == Curves.easeIn ? 'in' : ''} a(${pz(k.a)}) r(${pz(k.r)}) j(${k.arbitro == null ? '-' : pz(k.arbitro!)})]'
         ];
+        final List<String> su = [for (final z in sucesos) if (z.fin > ms - 1500 && z.ms < ms + 500) '${z.accion.name}@${z.ms}-${z.fin} q${z.quien} ${z.gesto?.name ?? ''}'];
         // ignore: avoid_print
-        print('VEL q$q ${v.toStringAsFixed(1)} ms${ms.round()} $donde $caso antes(${pz(antesP[q]!)}) ahora(${pz(po)}) ${cl.join(' ')}');
+        print('VEL q$q c${vc.toStringAsFixed(1)} k${vk.toStringAsFixed(1)} ms${ms.round()} $donde $caso\n  sucesos $su\n  antes(${pz(antesP[q]!)}) ahora(${pz(po)})${cl.join('')}');
       }
     }
     antes = ahora;
