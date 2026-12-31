@@ -16,7 +16,7 @@ extension _TabPeleador on _HomeScreenState {
         if (m.entrenador != null) _tarjetaEntrenador(m.entrenador!),
         // Atributos, peso, cuerpo, habilidades, evolución, informe y retirada:
         // en el centro de desarrollo (home/desarrollo.dart), arriba y a la vista.
-        TutorialAncla(AnclaTutorial.atributos, child: _entradaAlDesarrollo()),
+        TutorialAncla(AnclaTutorial.atributos, margen: kMargenDeTarjeta, child: _entradaAlDesarrollo()),
         // Entrenando, el peso y la dieta de tu pupilo van en su ficha.
         if (m.entrenando) ...[
           TutorialAncla(AnclaTutorial.peso, margen: kMargenDeTarjeta, child: _seccionPeso()),
@@ -28,17 +28,15 @@ extension _TabPeleador on _HomeScreenState {
         _entradaALaCarrera(),
         if (!widget.manager.entrenando && widget.manager.compiteDeVerdad) _tarjetaVida(),
         if (m.modoDeDeportes != Modo.apagado && (m.isProfessional || m.viveDeOtroDeporte))
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpace.sm),
-            child: FilaLinea(
-              key: const Key('entradaDeportes'),
-              titulo: _miDeporte == null ? 'Otros deportes' : 'Cambiar de deporte o ir a la jaula',
-              detalle: m.deportesTocados.isEmpty
-                  ? 'Boxeo, judo, lucha, jiu-jitsu… Fuera de la jaula también se pelea.'
-                  : [for (final x in m.deportesTocados.take(3)) '${traducir(disciplina(x.deporte).nombre)} ${x.record}'].join('  ·  '),
-              icono: Icons.sports_martial_arts,
-              onTap: _abrirDeportes,
-            ),
+          FilaLinea(
+            key: const Key('entradaDeportes'),
+            titulo: _miDeporte == null ? 'Otros deportes' : 'Cambiar de deporte o ir a la jaula',
+            detalle: m.deportesTocados.isEmpty
+                ? 'Boxeo, judo, lucha, jiu-jitsu… Fuera de la jaula también se pelea.'
+                : [for (final x in m.deportesTocados.take(3)) '${traducir(disciplina(x.deporte).nombre)} ${x.record}'].join('  ·  '),
+            icono: Icons.sports_martial_arts,
+            margin: const EdgeInsets.only(bottom: AppSpace.md),
+            onTap: _abrirDeportes,
           ),
       ],
     );
@@ -49,77 +47,74 @@ extension _TabPeleador on _HomeScreenState {
     final Color c = e.confianza >= 60
         ? AppColors.success
         : (e.confianza >= 30 ? AppColors.warning : AppColors.danger);
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpace.md),
-      child: OctaCard(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        border: AppColors.gold.withValues(alpha: 0.4),
-        foto: Escena.entreno,
-        fotoClave: e.nivel,
-        fotoAncho: 0.45,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Row(children: [
-            const Icon(Icons.sports, size: 18, color: AppColors.gold),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Tx('Le entrenas tú: ${e.nombre}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTheme.body(size: 13, color: AppColors.gold, weight: FontWeight.w700)),
-            ),
-          ]),
-          const SizedBox(height: 4),
-          Tx(
-            '${e.rango}, nivel ${e.nivel}  ·  especialidad: ${e.especialidad.toLowerCase()}  ·  '
-            '${e.victorias}-${e.derrotas} en peleas dirigidas'
-            '${e.campeones.isEmpty ? '' : '  ·  ${e.campeones.length} campeón${e.campeones.length == 1 ? '' : 'es'}'}',
-            style: AppTheme.body(size: 12, color: AppColors.muted),
-          ),
-          const SizedBox(height: 4),
-          Tx('Carácter: ${caracterDe(widget.manager.currentFighter).toLowerCase()}. '
-              '${explicacionDelCaracter(caracterDe(widget.manager.currentFighter))}',
-              style: AppTheme.body(size: 11.5, color: AppColors.text)),
-          const SizedBox(height: 4),
-          Builder(builder: (_) {
-            final t = widget.manager.techoDe(widget.manager.currentFighter);
-            return Tx(
-                t.exacto
-                    ? 'Su techo: ${t.texto}. Ya sabes hasta dónde puede llegar.'
-                    : 'Su techo, a ojo: entre ${t.min} y ${t.max}. Cada mes con él lo afinas.',
-                style: AppTheme.body(size: 11.5, color: AppColors.gold));
-          }),
-          const SizedBox(height: 8),
-          Row(children: [
-            Tx('Confianza', style: AppTheme.label(size: 10)),
-            const SizedBox(width: 10),
-            Expanded(
-              child: GlowBar(value: e.confianza / 100, color: c, height: 6),
-            ),
-            const SizedBox(width: 10),
-            Tx('${e.confianza}', style: AppTheme.stat(size: 14, color: c)),
-          ]),
-          const SizedBox(height: 4),
-          Tx(
-            e.confianza < 30
-                ? 'No está contento: si sigue así, buscará otro entrenador. Y en la pelea te hace menos caso.'
-                : 'Sube con las victorias; baja con las derrotas y con el sobreentrenamiento. Cuanto más se fía, '
-                    'más caso te hace en la pelea (ahora, un ${(widget.manager.obedienciaDelPupilo * 100).round()}%).',
-            style: AppTheme.body(size: 11, color: AppColors.muted),
-          ),
-          if (e.puntosLibres > 0) ...[
-            const SizedBox(height: 6),
-            Tx('Tienes ${e.puntosLibres} método${e.puntosLibres == 1 ? '' : 's'} por aprender en la app Equipo.',
-                style: AppTheme.body(size: 11.5, color: AppColors.gold)),
-          ],
-          const SizedBox(height: 8),
-          GhostButton(
-            label: 'Dejar de entrenarle',
-            icon: Icons.logout,
-            height: 36,
-            onPressed: _confirmarDejarDeEntrenar,
+    return OctaCard(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      border: AppColors.gold.withValues(alpha: 0.4),
+      foto: Escena.entreno,
+      fotoClave: e.nivel,
+      fotoAncho: 0.45,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          const Icon(Icons.sports, size: 18, color: AppColors.gold),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Tx('Le entrenas tú: ${e.nombre}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTheme.body(size: 13, color: AppColors.gold, weight: FontWeight.w700)),
           ),
         ]),
-      ),
+        const SizedBox(height: 4),
+        Tx(
+          '${e.rango}, nivel ${e.nivel}  ·  especialidad: ${e.especialidad.toLowerCase()}  ·  '
+          '${e.victorias}-${e.derrotas} en peleas dirigidas'
+          '${e.campeones.isEmpty ? '' : '  ·  ${e.campeones.length} campeón${e.campeones.length == 1 ? '' : 'es'}'}',
+          style: AppTheme.body(size: 12, color: AppColors.muted),
+        ),
+        const SizedBox(height: 4),
+        Tx('Carácter: ${caracterDe(widget.manager.currentFighter).toLowerCase()}. '
+            '${explicacionDelCaracter(caracterDe(widget.manager.currentFighter))}',
+            style: AppTheme.body(size: 11.5, color: AppColors.text)),
+        const SizedBox(height: 4),
+        Builder(builder: (_) {
+          final t = widget.manager.techoDe(widget.manager.currentFighter);
+          return Tx(
+              t.exacto
+                  ? 'Su techo: ${t.texto}. Ya sabes hasta dónde puede llegar.'
+                  : 'Su techo, a ojo: entre ${t.min} y ${t.max}. Cada mes con él lo afinas.',
+              style: AppTheme.body(size: 11.5, color: AppColors.gold));
+        }),
+        const SizedBox(height: 8),
+        Row(children: [
+          Tx('Confianza', style: AppTheme.label(size: 10)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: GlowBar(value: e.confianza / 100, color: c, height: 6),
+          ),
+          const SizedBox(width: 10),
+          Tx('${e.confianza}', style: AppTheme.stat(size: 14, color: c)),
+        ]),
+        const SizedBox(height: 4),
+        Tx(
+          e.confianza < 30
+              ? 'No está contento: si sigue así, buscará otro entrenador. Y en la pelea te hace menos caso.'
+              : 'Sube con las victorias; baja con las derrotas y con el sobreentrenamiento. Cuanto más se fía, '
+                  'más caso te hace en la pelea (ahora, un ${(widget.manager.obedienciaDelPupilo * 100).round()}%).',
+          style: AppTheme.body(size: 11, color: AppColors.muted),
+        ),
+        if (e.puntosLibres > 0) ...[
+          const SizedBox(height: 6),
+          Tx('Tienes ${e.puntosLibres} método${e.puntosLibres == 1 ? '' : 's'} por aprender en la app Equipo.',
+              style: AppTheme.body(size: 11.5, color: AppColors.gold)),
+        ],
+        const SizedBox(height: 8),
+        GhostButton(
+          label: 'Dejar de entrenarle',
+          icon: Icons.logout,
+          height: 36,
+          onPressed: _confirmarDejarDeEntrenar,
+        ),
+      ]),
     );
   }
 
@@ -348,41 +343,38 @@ extension _TabPeleador on _HomeScreenState {
     final List<MapEntry<String, int>> calientes = m.calorDeRivalidad.entries.where((e) => e.value >= 30).toList()
       ..sort((a, b) => b.value.compareTo(a.value));
     if (calientes.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpace.md),
-      child: OctaCard(
-        key: const Key('tarjetaNemesis'),
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        foto: Escena.careo,
-        fotoClave: calientes.first.key,
-        fotoAncho: 0.45,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Row(children: [
-            const Icon(Icons.local_fire_department, size: 18, color: AppColors.danger),
-            const SizedBox(width: 8),
-            Tx(m.entrenando ? 'Rivalidades: peleadores y gimnasios' : 'Rivalidades',
-                style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
-          ]),
-          const SizedBox(height: 6),
-          for (final e in calientes.take(3)) ...[
-            Row(children: [
-              Expanded(
-                child: Tx(
-                    m.duelosDeEntrenador[e.key] == null
-                        ? e.key
-                        : '${e.key} · ${traducir('duelos')} ${textoDelDuelo(m.duelosDeEntrenador[e.key]!)}',
-                    maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 12.5, color: AppColors.text)),
-              ),
-              TagChip(nombreDelCalor(e.value), color: e.value >= kCalorDeNemesis ? AppColors.danger : AppColors.warning),
-            ]),
-            const SizedBox(height: 3),
-            GlowBar(value: e.value / 100, color: e.value >= kCalorDeNemesis ? AppColors.danger : AppColors.warning, height: 4),
-            const SizedBox(height: 8),
-          ],
-          Tx('Con calor, la pelea vende más y es una guerra. Si no pasa nada, se enfría.',
-              style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+    return OctaCard(
+      key: const Key('tarjetaNemesis'),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      foto: Escena.careo,
+      fotoClave: calientes.first.key,
+      fotoAncho: 0.45,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          const Icon(Icons.local_fire_department, size: 18, color: AppColors.danger),
+          const SizedBox(width: 8),
+          Tx(m.entrenando ? 'Rivalidades: peleadores y gimnasios' : 'Rivalidades',
+              style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
         ]),
-      ),
+        const SizedBox(height: 6),
+        for (final e in calientes.take(3)) ...[
+          Row(children: [
+            Expanded(
+              child: Tx(
+                  m.duelosDeEntrenador[e.key] == null
+                      ? e.key
+                      : '${e.key} · ${traducir('duelos')} ${textoDelDuelo(m.duelosDeEntrenador[e.key]!)}',
+                  maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 12.5, color: AppColors.text)),
+            ),
+            TagChip(nombreDelCalor(e.value), color: e.value >= kCalorDeNemesis ? AppColors.danger : AppColors.warning),
+          ]),
+          const SizedBox(height: 3),
+          GlowBar(value: e.value / 100, color: e.value >= kCalorDeNemesis ? AppColors.danger : AppColors.warning, height: 4),
+          const SizedBox(height: 8),
+        ],
+        Tx('Con calor, la pelea vende más y es una guerra. Si no pasa nada, se enfría.',
+            style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+      ]),
     );
   }
 

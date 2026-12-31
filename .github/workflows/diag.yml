@@ -25,6 +25,9 @@ jobs:
           mkdir /tmp/c && cp build/capturas/organizar/*.png /tmp/c/
           cd /tmp/c && git init -q && git checkout -q -b diag-capturas && git add . && git -c user.name=ci -c user.email=ci@x commit -qm capturas
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" diag-capturas
+      - name: Revisor de tarjetas pegadas
+        if: always()
+        run: flutter test --reporter expanded test/zz_pegadas_test.dart
       - name: Pruebas de pantallas
         if: always()
         run: |
