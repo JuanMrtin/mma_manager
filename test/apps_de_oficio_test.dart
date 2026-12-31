@@ -151,13 +151,13 @@ void main() {
     await _esperar(t, 12);
     await _foto(t, 'oficio_1_movil_peleador');
     expect(find.byKey(const Key('app-video')), findsNothing);
-    // La Esquina, en la primera página (tu carrera); Imagen, en la siguiente.
+    // La imagen va dentro de Marcas, en su pestaña.
     expect(find.byKey(const Key('app-imagen')), findsNothing);
     await _esperar(t);
     expect(find.byKey(const Key('app-esquina')), findsOneWidget);
-    await t.fling(find.byKey(const Key('app-esquina')), const Offset(-250, 0), 900);
+    await t.tap(find.byKey(const Key('app-marcas')));
     await _esperar(t);
-    await t.tap(find.byKey(const Key('app-imagen')));
+    await t.tap(find.byKey(const Key('marcas_imagen')));
     await _esperar(t);
     await _foto(t, 'oficio_2_imagen');
     await t.tap(find.byKey(const Key('cancion-flamenco')));

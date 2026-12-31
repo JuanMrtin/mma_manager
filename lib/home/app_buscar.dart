@@ -90,10 +90,8 @@ extension _AppBuscar on _HomeScreenState {
             Icons.sports_martial_arts, app('deportes')),
       h('agenda', 'Fechas, plazos y objetivos', 'Móvil · Agenda', 'calendario, próxima pelea, pagos',
           Icons.event, app('agenda')),
-      h('mensajes', 'Mensajes', 'Móvil · Mensajes', 'escribir, contestar, chat', Icons.chat_bubble,
-          app('mensajes', 'chats')),
-      h('buzon', 'Avisos y buzón', 'Móvil · Mensajes · Avisos', 'correo, premios, novedades', Icons.inbox,
-          app('mensajes', 'avisos')),
+      h('mensajes', 'Mensajes', 'Móvil · Mensajes', 'escribir, contestar, chat', Icons.chat_bubble, app('mensajes')),
+      h('buzon', 'Avisos y buzón', 'Móvil · Buzón', 'correo, premios, novedades', Icons.inbox, app('buzon')),
       h('noticias', 'Noticias y redes', 'Móvil · Prensa', 'periodistas, reportajes, seguidores', Icons.newspaper,
           app('prensa')),
       if (apps.contains('redes'))
@@ -101,9 +99,9 @@ extension _AppBuscar on _HomeScreenState {
             app('redes')),
       if (apps.contains('tubo'))
         h('tubo', 'Vídeos', 'Móvil · Tubo', 'canales, análisis, rankings', Icons.play_circle_fill, app('tubo')),
-      if (apps.contains('imagen'))
-        h('imagen', 'Canción de entrada y apariciones', 'Móvil · Imagen', 'música, firmas, fama', Icons.music_note,
-            app('imagen')),
+      if (!entrena && !widget.manager.isRetired && apps.contains('marcas'))
+        h('imagen', 'Canción de entrada y apariciones', 'Móvil · Marcas · Imagen', 'música, firmas, fama', Icons.music_note,
+            app('marcas', 'imagen')),
       if (apps.contains('video'))
         h('video', 'Estudiar rivales', 'Móvil · Vídeo', 'vídeo, plan, preparar la pelea', Icons.ondemand_video,
             app('video')),

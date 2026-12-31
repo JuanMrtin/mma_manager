@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mma_manager/app_lang.dart';
 import 'package:mma_manager/app_prefs.dart';
+import 'package:mma_manager/fighter.dart';
+import 'package:mma_manager/hitos.dart';
 import 'package:mma_manager/home_screen.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/tutorial.dart';
@@ -31,6 +33,16 @@ void main() {
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
     final m = carreraConDinero(dinero: 640000);
+    m.currentFighter
+      ..wins = 3
+      ..losses = 1
+      ..kos = 2;
+    for (final (String rival, String res, String met) in [('Iker Soto', 'W', 'KO/TKO'), ('Nico Vidal', 'L', 'DEC'), ('Leo Marín', 'W', 'SUB'), ('Adrián Gil', 'W', 'KO/TKO')]) {
+      m.currentFighter.history.add(FightRecord(opponentName: rival, result: res, method: met, round: 2, leagueName: 'AFL', ano: 2026, mes: 2)..nota = 8.2);
+    }
+    m.hitos
+      ..add(const Hito(ano: 2025, mes: 5, tipo: TipoHito.otro, titulo: 'Tu primera victoria', detalle: 'Ante Adrián Gil, por KO.'))
+      ..add(const Hito(ano: 2026, mes: 2, tipo: TipoHito.otro, titulo: 'Primera derrota', detalle: 'A los puntos, ante Nico Vidal.'));
     await t.pumpWidget(MaterialApp(theme: AppTheme.theme, debugShowCheckedModeBanner: false, builder: enmarcada, home: HomeScreen(manager: m)));
     await _esperar(t);
 
@@ -79,6 +91,15 @@ void main() {
     await app('logros');
     await foto(t, 'organizar', '10_trofeos');
     await clave('phoneHomeBar');
+    await app('buzon');
+    await foto(t, 'organizar', '19_buzon');
+    await clave('phoneHomeBar');
+    await app('marcas');
+    await foto(t, 'organizar', '20_marcas');
+    await clave('marcas_imagen');
+    await foto(t, 'organizar', '21_marcas_imagen');
+    await clave('phoneHomeBar');
+    await foto(t, 'organizar', '22_movil_despues');
     await clave('phoneExit');
 
     await toca(find.text('PELEADOR').last);

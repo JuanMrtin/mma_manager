@@ -36,12 +36,6 @@ extension _Movil on _HomeScreenState {
     final v = m.segundaVida;
     void cambio() => _recarga(() {});
     return [
-      if (!m.entrenando && !m.isRetired)
-        PhoneApp(
-          id: 'imagen', label: 'Imagen', icon: Icons.music_note,
-          colors: const [Color(0xFFFF6FD8), Color(0xFFB0207F)],
-          builder: (_) => AppImagen(manager: m, alCambiar: cambio),
-        ),
       if (m.entrenando) ...[
         PhoneApp(
           id: 'video', label: 'Vídeo', icon: Icons.ondemand_video,
@@ -107,12 +101,17 @@ extension _Movil on _HomeScreenState {
             badge: () => widget.manager.entrenador!.puntosLibres,
             builder: (_) => _appEquipo(),
           ),
-        // Los chats y los avisos del buzón, juntos.
+        PhoneApp(
+          id: 'buzon', label: 'Buzón', icon: Icons.inbox,
+          colors: const [Color(0xFFFFD86B), Color(0xFFD98A00)],
+          badge: () => widget.manager.buzonSinLeer,
+          builder: (_) => AppBuzon(manager: widget.manager, alCambiar: () => _recarga(() {})),
+        ),
         PhoneApp(
           id: 'mensajes', label: 'Mensajes', icon: Icons.chat_bubble,
           colors: const [Color(0xFF5BE38C), Color(0xFF1E9E52)],
-          badge: () => widget.manager.mensajesSinLeer + widget.manager.buzonSinLeer,
-          builder: (_) => _appDeMensajes(),
+          badge: () => widget.manager.mensajesSinLeer,
+          builder: (_) => AppMensajes(manager: widget.manager, alCambiar: () => _recarga(() {})),
         ),
         PhoneApp(
           id: 'prensa', label: 'Prensa', icon: Icons.newspaper,
@@ -142,37 +141,7 @@ extension _Movil on _HomeScreenState {
           id: 'marcas', label: 'Marcas', icon: Icons.workspace_premium,
           colors: const [Color(0xFFF6C744), Color(0xFFB8860B)],
           badge: () => _pendientesMarcas,
-          builder: (_) => _pagina([
-            if (widget.manager.puedesHacerCampana)
-              BotonDeAnuncio(
-                key: const Key('campanaEnRedes'),
-                titulo: 'Campaña en redes',
-                descripcion: 'Más gente te sigue, y las marcas lo miran. Una vez al mes.',
-                premio:
-                    '+${cifraCorta(seguidoresDeCampana(widget.manager.currentFighter.socialMediaFollowers))} ${traducir('seguidores')}',
-                alCobrar: () {
-                  _recarga(() => widget.manager.hacerCampana());
-                  _autoSave();
-                },
-              ),
-            if (widget.manager.puedesHacerActoDeMarca)
-              BotonDeAnuncio(
-                key: const Key('actoDeMarca'),
-                titulo: 'Acto con tus marcas',
-                descripcion: 'Fotos, autógrafos y un vídeo para tus patrocinadores: te pagan una mensualidad más. '
-                    'Una vez al mes.',
-                premio: '+${fmtDinero(widget.manager.mensualidadDeMarcas)} de tus marcas',
-                alCobrar: () {
-                  int n = 0;
-                  _recarga(() => n = widget.manager.hacerActoDeMarca());
-                  if (n == 0) return;
-                  sfx(Sfx.coin);
-                  _autoSave();
-                  _avisar('Tus marcas te pagan ${fmtDinero(n)} por el acto');
-                },
-              ),
-            _buildMultiSponsorSection(),
-          ]),
+          builder: (_) => _appMarcas(),
         ),
         // Todo el dinero en un sitio (home/app_dinero.dart).
         PhoneApp(
@@ -247,22 +216,62 @@ extension _Movil on _HomeScreenState {
           ),
       ];
 
-  Widget _appDeMensajes() {
+  /// Patrocinios y, peleando, tu imagen: las dos cosas van de lo que vales fuera
+  /// de la jaula.
+  Widget _appMarcas() {
     final m = widget.manager;
     final (String? en, _) = _tomarDestino();
-    final int avisos = m.buzonSinLeer;
+    if (m.entrenando || m.isRetired) return _paginaDeMarcas();
     return Pestanas(
-      clave: 'mensajes',
-      inicial: en ?? (m.mensajesSinLeer == 0 && avisos > 0 ? 'avisos' : 'chats'),
-      pestanas: [
-        (id: 'chats', nombre: 'Chats', icono: Icons.chat_bubble),
-        (id: 'avisos', nombre: avisos > 0 ? '${traducir('Avisos')} · $avisos' : 'Avisos', icono: Icons.inbox),
+      clave: 'marcas',
+      inicial: en,
+      pestanas: const [
+        (id: 'patrocinios', nombre: 'Patrocinios', icono: Icons.workspace_premium),
+        (id: 'imagen', nombre: 'Imagen', icono: Icons.music_note),
       ],
-      cuerpo: (id) => id == 'avisos'
-          ? AppBuzon(manager: m, alCambiar: () => _recarga(() {}))
-          : AppMensajes(manager: m, alCambiar: () => _recarga(() {})),
+      cuerpo: (id) => id == 'imagen'
+          ? AppImagen(
+              manager: m,
+              alCambiar: () {
+                _recarga(() {});
+                _autoSave();
+              },
+            )
+          : _paginaDeMarcas(),
     );
   }
+
+  Widget _paginaDeMarcas() => _pagina([
+        if (widget.manager.puedesHacerCampana)
+          BotonDeAnuncio(
+            key: const Key('campanaEnRedes'),
+            titulo: 'Campaña en redes',
+            descripcion: 'Más gente te sigue, y las marcas lo miran. Una vez al mes.',
+            premio:
+                '+${cifraCorta(seguidoresDeCampana(widget.manager.currentFighter.socialMediaFollowers))} ${traducir('seguidores')}',
+            alCobrar: () {
+              _recarga(() => widget.manager.hacerCampana());
+              _autoSave();
+            },
+          ),
+        if (widget.manager.puedesHacerActoDeMarca)
+          BotonDeAnuncio(
+            key: const Key('actoDeMarca'),
+            titulo: 'Acto con tus marcas',
+            descripcion: 'Fotos, autógrafos y un vídeo para tus patrocinadores: te pagan una mensualidad más. '
+                'Una vez al mes.',
+            premio: '+${fmtDinero(widget.manager.mensualidadDeMarcas)} de tus marcas',
+            alCobrar: () {
+              int n = 0;
+              _recarga(() => n = widget.manager.hacerActoDeMarca());
+              if (n == 0) return;
+              sfx(Sfx.coin);
+              _autoSave();
+              _avisar('Tus marcas te pagan ${fmtDinero(n)} por el acto');
+            },
+          ),
+        _buildMultiSponsorSection(),
+      ]);
 
   Widget _appTrofeos() {
     final m = widget.manager;
