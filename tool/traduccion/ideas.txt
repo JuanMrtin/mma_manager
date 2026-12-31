@@ -530,3 +530,23 @@ ES: Parada médica por cortes {0}
 EN: Doctor stoppage due to cuts {0}
 PT: Interrupção médica por cortes {0}
 
+ES: Comba
+EN: Jump rope
+PT: Corda
+
+ES: La cuerda gira a ritmo. Toca justo cuando pase por tus pies, seis saltos seguidos: cuanto más clavado, mejor.
+EN: The rope spins to a rhythm. Tap right as it passes under your feet, six jumps in a row: the closer, the better.
+PT: A corda gira no ritmo. Toque bem quando ela passar pelos seus pés, seis saltos seguidos: quanto mais certeiro, melhor.
+
+ES: Estás encima y tu compañero se revuelve. Empuja a un lado o a otro para que el centro de gravedad no salga de la franja.
+EN: You are on top and your partner is scrambling. Push to one side or the other so the center of gravity stays inside the band.
+PT: Você está por cima e seu parceiro se mexe. Empurre para um lado ou outro para o centro de gravidade não sair da faixa.
+
+ES: Toca cuando la cuerda pase por los pies
+EN: Tap when the rope passes under your feet
+PT: Toque quando a corda passar pelos pés
+
+ES: Que el peso no salga de la franja
+EN: Keep the weight inside the band
+PT: Não deixe o peso sair da faixa
+

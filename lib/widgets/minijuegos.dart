@@ -6,15 +6,18 @@
 // de mejorar. Nunca la sustituye: entrenar sigue dependiendo del gimnasio, el
 // talento, la fatiga y lo alto que estés.
 //
-// Cuatro juegos, uno por tipo de trabajo:
+// Seis juegos, uno por tipo de trabajo:
 //  · Manoplas (golpes de puño): toca cuando la manopla pase por la diana.
 //  · Saco (patadas): mantén para cargar y suelta en la franja dorada.
-//  · Entrada (lucha y sumisiones): espera a que baje la guardia y entra rápido.
-//  · Esquiva (movimiento y defensa): el golpe viene por un lado; apártate al otro.
+//  · Comba (movimiento): toca justo cuando la cuerda pasa por tus pies.
+//  · Entrada (derribos y clinch): espera a que baje la guardia y entra rápido.
+//  · Suelo (control, guardia y sumisiones): empuja para no perder la posición.
+//  · Esquiva (defensa): el golpe viene por un lado; apártate al otro.
 //
 // Los tiempos se miden con AnimationController, no con el reloj: así
 // `tester.pump` los avanza en las pruebas.
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 
@@ -25,15 +28,17 @@ import '../theme/app_theme.dart';
 import 'kit.dart';
 import 'tx.dart';
 
-enum Minijuego { manoplas, saco, entrada, esquiva }
+enum Minijuego { manoplas, saco, comba, entrada, suelo, esquiva }
 
 /// El juego que toca según lo que se entrena: manda la primera habilidad.
 Minijuego minijuegoPara(List<String> habilidades) {
   final String k = habilidades.isEmpty ? kJab : habilidades.first;
   if (k == kPatadas) return Minijuego.saco;
-  if (k == kMovimiento || k == kSprawl || k == kDefClinch || k == kDefSub) return Minijuego.esquiva;
+  if (k == kMovimiento) return Minijuego.comba;
+  if (k == kSprawl || k == kDefClinch || k == kDefSub) return Minijuego.esquiva;
   if (kSubSkillsByCategory['striking']!.contains(k)) return Minijuego.manoplas;
-  return Minijuego.entrada;
+  if (k == kDerribo || k == kClinch) return Minijuego.entrada;
+  return Minijuego.suelo;
 }
 
 /// Lo que vale la sesión jugada: de ×0,7 a ×1,3 según la precisión.
@@ -42,7 +47,9 @@ double calidadDeSesion(double precision) => 0.7 + 0.6 * precision.clamp(0.0, 1.0
 String _titulo(Minijuego j) => switch (j) {
       Minijuego.manoplas => 'Manoplas',
       Minijuego.saco => 'Saco',
+      Minijuego.comba => 'Comba',
       Minijuego.entrada => 'Entrada',
+      Minijuego.suelo => 'Suelo',
       Minijuego.esquiva => 'Esquiva',
     };
 
@@ -51,6 +58,10 @@ String _comoSeJuega(Minijuego j) => switch (j) {
         'Tu entrenador mueve la manopla de lado a lado. Toca cuando pase por la diana dorada: cuanto más centrado, mejor golpe.',
       Minijuego.saco =>
         'Mantén pulsado para cargar la patada y suelta cuando la barra esté en la franja dorada. Si sueltas pronto se queda corta; si te pasas, pierdes el equilibrio.',
+      Minijuego.comba =>
+        'La cuerda gira a ritmo. Toca justo cuando pase por tus pies, seis saltos seguidos: cuanto más clavado, mejor.',
+      Minijuego.suelo =>
+        'Estás encima y tu compañero se revuelve. Empuja a un lado o a otro para que el centro de gravedad no salga de la franja.',
       Minijuego.entrada =>
         'Tu compañero tiene la guardia alta. Espera a que la baje y toca en cuanto veas "¡ENTRA!". Si te adelantas, te frena.',
       Minijuego.esquiva =>
@@ -60,7 +71,9 @@ String _comoSeJuega(Minijuego j) => switch (j) {
 Widget _juego(Minijuego j, ValueChanged<double> alResolver) => switch (j) {
       Minijuego.manoplas => ManoplasGame(alResolver: alResolver),
       Minijuego.saco => SacoGame(alResolver: alResolver),
+      Minijuego.comba => CombaGame(alResolver: alResolver),
       Minijuego.entrada => EntradaGame(alResolver: alResolver),
+      Minijuego.suelo => SueloGame(alResolver: alResolver),
       Minijuego.esquiva => EsquivaGame(alResolver: alResolver),
     };
 
@@ -506,6 +519,252 @@ class _EntradaGameState extends State<EntradaGame> with SingleTickerProviderStat
   }
 }
 
+// ── Comba ───────────────────────────────────────────────────────────────
+
+class CombaGame extends StatefulWidget {
+  final ValueChanged<double> alResolver;
+  const CombaGame({super.key, required this.alResolver});
+
+  static const int saltos = 6;
+  static const Duration vuelta = Duration(milliseconds: 700);
+
+  @override
+  State<CombaGame> createState() => _CombaGameState();
+}
+
+class _CombaGameState extends State<CombaGame> with SingleTickerProviderStateMixin {
+  late final AnimationController _giro =
+      AnimationController(vsync: this, duration: CombaGame.vuelta * CombaGame.saltos);
+  // Lo que vale cada salto: null hasta que se toca (o se deja pasar).
+  final List<double?> _notas = List<double?>.filled(CombaGame.saltos, null);
+  bool _acabado = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _giro.addStatusListener((s) {
+      if (s == AnimationStatus.completed) _termina();
+    });
+    _giro.forward();
+  }
+
+  @override
+  void dispose() {
+    _giro.dispose();
+    super.dispose();
+  }
+
+  void _salta() {
+    if (_acabado) return;
+    final double v = _giro.value * CombaGame.saltos;
+    final int k = v.floor().clamp(0, CombaGame.saltos - 1);
+    if (_notas[k] != null) return;
+    // La cuerda pasa por los pies a mitad de cada vuelta.
+    final double lejos = (v - k - 0.5).abs();
+    setState(() => _notas[k] = (1 - (lejos - 0.06).clamp(0.0, 1.0) * 5).clamp(0.0, 1.0));
+    sfx(Sfx.punch, volumen: 0.5);
+  }
+
+  void _termina() {
+    if (_acabado) return;
+    _acabado = true;
+    final double p = _notas.fold<double>(0, (a, n) => a + (n ?? 0)) / CombaGame.saltos;
+    setState(() {});
+    widget.alResolver(p);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Color tinta = AppTheme.skin.ink;
+    final int buenos = _notas.where((n) => (n ?? 0) >= 0.55).length;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapDown: (_) => _salta(),
+      child: _Escena(
+        instruccion: 'Toca cuando la cuerda pase por los pies',
+        child: Stack(children: [
+          AnimatedBuilder(
+            animation: _giro,
+            builder: (_, _) => CustomPaint(
+              size: Size.infinite,
+              painter: _CombaPainter(giro: (_giro.value * CombaGame.saltos) % 1.0, tinta: tinta),
+            ),
+          ),
+          Positioned(
+            left: 10,
+            top: 8,
+            child: Tx('$buenos/${CombaGame.saltos}', style: AppTheme.stat(size: 20, color: AppColors.text)),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+/// El saltador y la cuerda, que abajo va por delante y arriba por detrás.
+class _CombaPainter extends CustomPainter {
+  final double giro; // 0-1: a 0,5 la cuerda está en los pies
+  final Color tinta;
+  const _CombaPainter({required this.giro, required this.tinta});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double w = size.width, h = size.height;
+    final double cx = w / 2, suelo = h * 0.86;
+    // Salta justo cuando pasa la cuerda.
+    final double cerca = (1 - (giro - 0.5).abs() / 0.18).clamp(0.0, 1.0);
+    final double alto = cerca * h * 0.12;
+    final Paint cuerpo = Paint()
+      ..color = AppColors.silver
+      ..strokeWidth = 6
+      ..strokeCap = StrokeCap.round;
+    final double pies = suelo - alto;
+    canvas.drawLine(Offset(cx - 8, pies), Offset(cx, pies - h * 0.24), cuerpo);
+    canvas.drawLine(Offset(cx + 8, pies), Offset(cx, pies - h * 0.24), cuerpo);
+    canvas.drawLine(Offset(cx, pies - h * 0.24), Offset(cx, pies - h * 0.48), cuerpo);
+    canvas.drawCircle(Offset(cx, pies - h * 0.57), h * 0.07, Paint()..color = AppColors.silver);
+    final double manoY = pies - h * 0.3;
+    canvas.drawLine(Offset(cx, pies - h * 0.42), Offset(cx - 24, manoY), cuerpo);
+    canvas.drawLine(Offset(cx, pies - h * 0.42), Offset(cx + 24, manoY), cuerpo);
+    // La cuerda: su punto bajo sube y baja con la vuelta.
+    final double bajo = giro < 0.5 ? giro * 2 : (1 - giro) * 2; // 0 arriba, 1 abajo
+    final double yCuerda = h * 0.06 + (suelo - h * 0.06) * bajo;
+    final Path cuerda = Path()
+      ..moveTo(cx - 24, manoY)
+      ..quadraticBezierTo(cx, yCuerda * 2 - manoY, cx + 24, manoY);
+    canvas.drawPath(cuerda,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3
+          ..color = cerca > 0 ? AppColors.gold : tinta);
+    canvas.drawLine(Offset(w * 0.18, suelo + 4), Offset(w * 0.82, suelo + 4),
+        Paint()
+          ..color = AppColors.border
+          ..strokeWidth = 2);
+  }
+
+  @override
+  bool shouldRepaint(covariant _CombaPainter old) => old.giro != giro || old.tinta != tinta;
+}
+
+// ── Suelo (posición) ────────────────────────────────────────────────────
+
+class SueloGame extends StatefulWidget {
+  final ValueChanged<double> alResolver;
+
+  /// Solo para pruebas: cómo empieza a revolverse.
+  final double? faseFija;
+  const SueloGame({super.key, required this.alResolver, this.faseFija});
+
+  static const Duration duracion = Duration(seconds: 6);
+  static const double empujon = 0.3, franja = 0.3;
+
+  @override
+  State<SueloGame> createState() => _SueloGameState();
+}
+
+class _SueloGameState extends State<SueloGame> with SingleTickerProviderStateMixin {
+  late final AnimationController _reloj = AnimationController(vsync: this, duration: SueloGame.duracion);
+  late final double _fase = widget.faseFija ?? nuevoAzar().nextDouble() * 6.28;
+  double _empuje = 0, _antes = 0, _dentro = 0;
+  bool _acabado = false;
+
+  /// Dónde está el peso: lo que se revuelve él menos lo que empujas tú.
+  double get _donde {
+    final double t = _reloj.value * SueloGame.duracion.inMilliseconds / 1000;
+    final double el = 0.62 * sin(t * 1.9 + _fase) + 0.3 * sin(t * 4.3 + _fase * 2);
+    return (el + _empuje).clamp(-1.0, 1.0);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _reloj.addListener(() {
+      final double paso = _reloj.value - _antes;
+      _antes = _reloj.value;
+      if (_donde.abs() <= SueloGame.franja) _dentro += paso;
+    });
+    _reloj.addStatusListener((s) {
+      if (s == AnimationStatus.completed) _termina();
+    });
+    _reloj.forward();
+  }
+
+  @override
+  void dispose() {
+    _reloj.dispose();
+    super.dispose();
+  }
+
+  void _empuja(int lado) {
+    if (_acabado) return;
+    setState(() => _empuje = (_empuje + lado * SueloGame.empujon).clamp(-1.2, 1.2));
+  }
+
+  void _termina() {
+    if (_acabado) return;
+    _acabado = true;
+    // Con aguantar tres cuartos del tiempo ya es perfecto.
+    final double p = (_dentro / 0.75).clamp(0.0, 1.0);
+    sfx(Sfx.impact);
+    setState(() {});
+    widget.alResolver(p);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Color tinta = AppTheme.skin.ink;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _Escena(
+        instruccion: 'Que el peso no salga de la franja',
+        alto: 120,
+        child: AnimatedBuilder(
+          animation: _reloj,
+          builder: (_, _) => CustomPaint(
+            size: Size.infinite,
+            painter: _PesoPainter(donde: _donde, queda: 1 - _reloj.value, tinta: tinta),
+          ),
+        ),
+      ),
+      const SizedBox(height: 10),
+      Row(children: [
+        Expanded(child: _BotonDeLado(
+            texto: 'Izquierda', icono: Icons.arrow_back, alTocar: () => _empuja(-1), tinta: tinta)),
+        const SizedBox(width: 8),
+        Expanded(child: _BotonDeLado(
+            texto: 'Derecha', icono: Icons.arrow_forward, alTocar: () => _empuja(1), tinta: tinta)),
+      ]),
+    ]);
+  }
+}
+
+class _PesoPainter extends CustomPainter {
+  final double donde, queda;
+  final Color tinta;
+  const _PesoPainter({required this.donde, required this.queda, required this.tinta});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double w = size.width, h = size.height;
+    final double cx = w / 2, medio = w * 0.42;
+    canvas.drawRect(Rect.fromLTRB(cx - medio * SueloGame.franja, h * 0.16, cx + medio * SueloGame.franja, h * 0.74),
+        Paint()..color = AppColors.gold.withValues(alpha: 0.28));
+    canvas.drawLine(Offset(cx - medio, h * 0.45), Offset(cx + medio, h * 0.45),
+        Paint()
+          ..color = AppColors.border
+          ..strokeWidth = 2);
+    final bool bien = donde.abs() <= SueloGame.franja;
+    final Offset c = Offset(cx + donde * medio, h * 0.45);
+    canvas.drawCircle(c, h * 0.16, Paint()..color = bien ? AppColors.success : AppColors.danger);
+    canvas.drawCircle(c, h * 0.06, Paint()..color = AppColors.bg);
+    // Lo que queda de tiempo.
+    canvas.drawRect(Rect.fromLTWH(w * 0.08, h * 0.86, w * 0.84 * queda, 5), Paint()..color = tinta);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PesoPainter old) => old.donde != donde || old.queda != queda || old.tinta != tinta;
+}
+
 // ── Esquiva ─────────────────────────────────────────────────────────────
 
 class EsquivaGame extends StatefulWidget {
@@ -598,14 +857,29 @@ class _EsquivaGameState extends State<EsquivaGame> with SingleTickerProviderStat
       ),
       const SizedBox(height: 10),
       Row(children: [
-        Expanded(child: _boton('Izquierda', Icons.arrow_back, () => _apartate(-1), tinta)),
+        Expanded(child: _BotonDeLado(
+            texto: 'Izquierda', icono: Icons.arrow_back, alTocar: () => _apartate(-1), tinta: tinta, activo: _lanzado)),
         const SizedBox(width: 8),
-        Expanded(child: _boton('Derecha', Icons.arrow_forward, () => _apartate(1), tinta)),
+        Expanded(child: _BotonDeLado(
+            texto: 'Derecha', icono: Icons.arrow_forward, alTocar: () => _apartate(1), tinta: tinta, activo: _lanzado)),
       ]),
     ]);
   }
 
-  Widget _boton(String texto, IconData icono, VoidCallback alTocar, Color tinta) {
+}
+
+/// Un botón grande de izquierda o derecha.
+class _BotonDeLado extends StatelessWidget {
+  final String texto;
+  final IconData icono;
+  final VoidCallback alTocar;
+  final Color tinta;
+  final bool activo;
+  const _BotonDeLado(
+      {required this.texto, required this.icono, required this.alTocar, required this.tinta, this.activo = true});
+
+  @override
+  Widget build(BuildContext context) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: alTocar,
@@ -616,7 +890,7 @@ class _EsquivaGameState extends State<EsquivaGame> with SingleTickerProviderStat
           color: AppColors.bg,
           shape: CorteBorder(
             cut: AppCut.chip,
-            side: BorderSide(color: _lanzado ? tinta : AppColors.border, width: _lanzado ? 1.5 : 1),
+            side: BorderSide(color: activo ? tinta : AppColors.border, width: activo ? 1.5 : 1),
           ),
         ),
         child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
