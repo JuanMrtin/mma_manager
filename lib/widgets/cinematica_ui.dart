@@ -1198,18 +1198,79 @@ class _Pintor extends CustomPainter {
   /// sigue, más se ven.
   void _tuGente(Canvas canvas, Size s, double t) {
     final double w = s.width, h = s.height;
-    final Color tela = kColoresDeRopa[e.c.camiseta.clamp(0, kColoresDeRopa.length - 1)];
-    final int n = (e.c.publico * 22).round();
-    final Paint p = Paint();
-    final double r = w * 0.022;
-    for (int i = 0; i < n * 2; i++) {
-      final bool izq = i.isEven;
-      final int k = i ~/ 2;
-      final double x = w * (izq ? 0.02 + 0.17 * _azar(k, 71) : 0.98 - 0.17 * _azar(k, 72));
-      final double y = h * (0.775 + 0.075 * ((k % 3) / 2)) + sin(t * 6 + i) * r * 0.22;
-      canvas.drawOval(Rect.fromCenter(center: Offset(x, y + r * 2.1), width: r * 3.3, height: r * 3.0), p..color = Marca.tinta);
-      canvas.drawOval(Rect.fromCenter(center: Offset(x, y + r * 2.1), width: r * 2.8, height: r * 2.6), p..color = tela);
-      canvas.drawCircle(Offset(x, y), r, p..color = kColoresDePiel[(k * 3 + (izq ? 0 : 1)) % kColoresDePiel.length]);
+    final Color tela = Color.lerp(kColoresDeRopa[e.c.camiseta.clamp(0, kColoresDeRopa.length - 1)], Marca.tinta, 0.18)!;
+    final int n = (e.c.publico * 12).round().clamp(0, 12);
+    if (n == 0) return;
+    final double r = w * 0.021;
+    final Paint relleno = Paint();
+    final Paint linea = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = r * 0.2
+      ..strokeJoin = StrokeJoin.round
+      ..color = Marca.tinta;
+    final Paint manga = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    // Medio torso de frente, con hombros y cuello, medido en cabezas.
+    final Path torso = Path()
+      ..moveTo(-1.75 * r, 4.4 * r)
+      ..lineTo(-1.6 * r, 2.2 * r)
+      ..quadraticBezierTo(-1.45 * r, 1.35 * r, -0.5 * r, 1.0 * r)
+      ..quadraticBezierTo(0, 1.55 * r, 0.5 * r, 1.0 * r)
+      ..quadraticBezierTo(1.45 * r, 1.35 * r, 1.6 * r, 2.2 * r)
+      ..lineTo(1.75 * r, 4.4 * r)
+      ..close();
+    final Path sombra = Path()
+      ..moveTo(0.3 * r, 1.4 * r)
+      ..quadraticBezierTo(1.45 * r, 1.35 * r, 1.6 * r, 2.2 * r)
+      ..lineTo(1.75 * r, 4.4 * r)
+      ..lineTo(0.6 * r, 4.4 * r)
+      ..close();
+    final Path emblema = Path()
+      ..moveTo(0, 2.0 * r)
+      ..lineTo(0.5 * r, 2.55 * r)
+      ..lineTo(0, 3.1 * r)
+      ..lineTo(-0.5 * r, 2.55 * r)
+      ..close();
+    final Color marca = tela.computeLuminance() > 0.4 ? Marca.tinta : const Color(0xFFF4F2EC);
+    // De la fila del fondo a la de delante.
+    for (int fila = 0; fila < 3; fila++) {
+      for (int i = fila * 2; i < n * 2; i += 6) {
+        for (final int j in [i, i + 1]) {
+          if (j >= n * 2) continue;
+          final bool izq = j.isEven;
+          final int k = j ~/ 2;
+          final double col = (k ~/ 3).toDouble();
+          final double borde = 0.02 + col * 0.068 + (fila.isOdd ? 0.034 : 0) + 0.012 * _azar(k, izq ? 71 : 72);
+          final double x = w * (izq ? borde : 1 - borde);
+          final double y = h * (0.79 + 0.048 * fila) + sin(t * 6 + j * 1.7) * r * 0.25;
+          final Color piel = Color.lerp(kColoresDePiel[(k * 3 + (izq ? 0 : 1)) % kColoresDePiel.length], Marca.tinta, 0.15)!;
+          canvas.save();
+          canvas.translate(x, y);
+          canvas.scale(1 + 0.1 * fila);
+          // Uno de cada tres, con los brazos en alto.
+          if ((k + (izq ? 0 : 1)) % 3 == 0) {
+            final double va = sin(t * 7 + j) * r * 0.3;
+            for (final double lado in const [-1.0, 1.0]) {
+              final Offset hombro = Offset(lado * 1.25 * r, 1.9 * r), codo = Offset(lado * 2.1 * r + va, 0.5 * r);
+              final Offset mano = Offset(lado * 1.8 * r + va * 2, -1.2 * r);
+              canvas.drawLine(codo, mano, manga..strokeWidth = r * 0.95..color = Marca.tinta);
+              canvas.drawLine(codo, mano, manga..strokeWidth = r * 0.6..color = piel);
+              canvas.drawLine(hombro, codo, manga..strokeWidth = r * 1.15..color = Marca.tinta);
+              canvas.drawLine(hombro, codo, manga..strokeWidth = r * 0.8..color = tela);
+            }
+          }
+          canvas.drawPath(torso, relleno..color = tela);
+          canvas.drawPath(sombra, relleno..color = const Color(0x3D000000));
+          canvas.drawPath(emblema, relleno..color = marca);
+          canvas.drawPath(torso, linea);
+          canvas.drawCircle(Offset.zero, r, relleno..color = piel);
+          canvas.drawArc(Rect.fromCircle(center: Offset.zero, radius: r), pi * 0.92, pi * 1.16, false,
+              relleno..color = k % 4 == 0 ? const Color(0xFF6B4A2A) : const Color(0xFF1E1712));
+          canvas.drawCircle(Offset.zero, r, linea);
+          canvas.restore();
+        }
+      }
     }
   }
 
