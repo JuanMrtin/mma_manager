@@ -16,6 +16,7 @@ import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/theme/app_theme.dart';
 import 'package:mma_manager/tutorial.dart';
+import 'package:mma_manager/vivir_del_deporte.dart';
 import 'package:mma_manager/widgets/kit.dart';
 
 import 'apoyo/inversiones.dart';
