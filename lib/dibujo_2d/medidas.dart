@@ -104,8 +104,6 @@ void medirElRelato2D(Peores2D peor, Deporte deporte, List<Lance> relato, {int pe
   }
 }
 
-final Map<String, int> _dep = {};
-
 /// Monta un tramo como [_Combate2DState._preparar] y lo recorre midiendo.
 void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte? deporte, int pelea,
     {required bool abre, required String caso, List<Lance>? relato}) {
@@ -142,7 +140,6 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
   m.arbitro = null;
   m.plano(0);
   double libre = 0;
-  final List<String> sitios = ['empieza:${m.sitio.name}'];
   for (int i = 0; i < sucesos.length; i++) {
     final Suceso s = sucesos[i];
     final bool porSumision = i > 0 && sucesos[i - 1].accion == Accion.intentoDeSumision;
@@ -160,7 +157,6 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
               (i + 1 < sucesos.length && sucesos[i + 1].accion == Accion.finDeLaPelea && sucesos[i + 1].quien == s.quien));
       m.accion(s, cierra, i);
     }
-    sitios.add('${s.accion.name}/${s.gesto?.name ?? ''}>${m.sitio.name}');
   }
   final bool acabada =
       sucesos.isNotEmpty && (sucesos.last.accion == Accion.finDeLaPelea || sucesos.last.accion == Accion.celebracion);
@@ -172,7 +168,7 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
     m.clave(total, m.neutro());
     m.plano(total);
   }
-  if (relato != null) return _recorre(peor, m, total, sucesos, deporte, '$caso $sitios');
+  if (relato != null) return _recorre(peor, m, total, sucesos, caso);
   estado
     ..sitio = m.sitio
     ..arriba = m.arriba
@@ -182,10 +178,10 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
     ..corre = m.corre
     ..lugar = m.lugar
     ..reloj = estado.reloj + total;
-  _recorre(peor, m, total, sucesos, deporte, caso);
+  _recorre(peor, m, total, sucesos, caso);
 }
 
-void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, Deporte? deporte, String caso) {
+void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, String caso) {
   const double paso = 16;
   m.planos.sort((a, b) => a.t.compareTo(b.t));
   final _Guion g = _Guion(
@@ -206,7 +202,6 @@ void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, Depor
   );
   final _Movimiento mov = _Movimiento.alPaso(g);
   List<_Huesos?> antes = [null, null, null];
-  List<_Postura?> antesP = [null, null, null];
   for (double ms = 0; ms <= total; ms += paso) {
     final (_Postura a, _Postura b, _Postura? arb) = mov.en(ms / total);
     String donde = 'entre';
@@ -238,25 +233,7 @@ void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, Depor
       final String de = q == 2 ? 'arbitro' : 'luchador';
       anota('$de cadera', (h.cadera - p.cadera).distance / paso * 1000);
       anota('$de cabeza', (h.cabeza - p.cabeza).distance / paso * 1000);
-      // DEPURAR
-      final double vc = (h.cabeza - p.cabeza).distance / paso * 1000, vk = (h.cadera - p.cadera).distance / paso * 1000;
-      final bool mal = q == 2 ? (vc > 6 || vk > 3) : (vc > 14 || vk > 9);
-      final String cl0 = '$de ${donde.split(' ').take(4).join(' ')}';
-      if (mal && deporte != null && !_dep.containsKey(cl0)) {
-        _dep[cl0] = 1;
-        String pz(_Postura z) =>
-            'x${z.x.toStringAsFixed(2)} y${z.alto.toStringAsFixed(2)} tr${z.tronco.round()} cb${z.cabeza.round()} m${z.mira.toStringAsFixed(1)}';
-        final List<String> cl = [
-          for (final k in m.claves)
-            if ((k.t * total - ms).abs() < 1200)
-              '\n    [${(k.t * total).round()} ${k.curva == Curves.easeIn ? 'in' : ''} a(${pz(k.a)}) r(${pz(k.r)}) j(${k.arbitro == null ? '-' : pz(k.arbitro!)})]'
-        ];
-        final List<String> su = [for (final z in sucesos) if (z.fin > ms - 1500 && z.ms < ms + 500) '${z.accion.name}@${z.ms}-${z.fin} q${z.quien} ${z.gesto?.name ?? ''}'];
-        // ignore: avoid_print
-        print('VEL q$q c${vc.toStringAsFixed(1)} k${vk.toStringAsFixed(1)} ms${ms.round()} $donde $caso\n  sucesos $su\n  antes(${pz(antesP[q]!)}) ahora(${pz(po)})${cl.join('')}');
-      }
     }
     antes = ahora;
-    antesP = [a, b, arb];
   }
 }
