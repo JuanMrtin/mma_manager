@@ -17,12 +17,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../app_prefs.dart';
+import '../aspecto.dart';
 import '../cinematicas.dart';
+import '../imagen.dart' show EfectoDeSalida;
 import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/marca.dart';
 import '../vitrina.dart' show Ambito, TipoDePieza;
 import 'cinturon_ui.dart' show dibujarPiezaDeCine;
+import 'banderas.dart';
 import 'figura_de_cine.dart';
 import 'imagenes_apps.dart';
 import 'kit.dart';
@@ -270,19 +273,20 @@ class _CinematicaScreenState extends State<CinematicaScreen> with SingleTickerPr
     await cargarTexturasDeEscena(vestidos: c.deporte != null || deCalle.$1 != null || conOtro);
     if (!mounted) return;
     LuchadorDeCine dibuja(String nombre, Color color, PoseDeCine p,
-            {double fase = 0, double? mide, bool azul = false, Color? camiseta, Color? pantalon}) =>
+            {double fase = 0, double? mide, bool azul = false, Color? camiseta, Color? pantalon, bool capucha = false}) =>
         luchadorDeEscena(nombre, color, p,
             alto: mide ?? alto,
             fase: fase,
             deporte: c.deporte,
             azul: azul,
             camiseta: camiseta ?? deCalle.$1,
-            pantalon: pantalon ?? deCalle.$2);
+            pantalon: pantalon ?? deCalle.$2,
+            capucha: capucha);
     // De uno en uno, para que la pantalla no se quede pillada.
     switch (c.tipo) {
       case TipoDeCine.salida || TipoDeCine.retirada || TipoDeCine.regreso:
         for (int i = 0; i < 10; i++) {
-          _pasos.add(dibuja(c.nombre, esquina, PoseDeCine.andar, fase: i / 10));
+          _pasos.add(dibuja(c.nombre, esquina, PoseDeCine.andar, fase: i / 10, capucha: c.capucha && c.tipo == TipoDeCine.salida));
           await Future<void>.delayed(Duration.zero);
           if (!mounted) return;
         }
@@ -1121,11 +1125,22 @@ class _Pintor extends CustomPainter {
         canvas.drawCircle(Offset(w * (0.24 - 0.2 * z), y), r, luz);
         canvas.drawCircle(Offset(w * (0.76 + 0.2 * z), y), r, luz);
       }
+      _efectoDeSalida(canvas, s, t, piso, alto);
+      if (e.c.camiseta >= 0 && e.c.publico > 0) _tuGente(canvas, s, t);
       // Entra andando desde la izquierda y se planta en guardia.
       final double llega = _suave(0.2, 2.4, t);
       final double x = -w * 0.2 + w * 0.7 * llega;
       final double crece = 0.82 + 0.2 * llega + 0.08 * _suave(2.5, _kCaraACara, t);
       final Offset pies = Offset(x, piso);
+      if (e.c.bandera.isNotEmpty) {
+        // La bandera a la espalda, como una capa.
+        final double a = alto * crece;
+        final Offset hombro = pies + Offset(a * 0.03, -a * 0.79);
+        pintarBandera(canvas, e.c.bandera, (u, v) {
+          final Offset arriba = hombro + Offset(-a * 0.24 * u, a * 0.03 * u);
+          return arriba + Offset(-v * a * (0.06 + 0.10 * u) + sin(u * 4 + v * 3 - t * 7) * a * 0.018 * v, v * a * 0.44);
+        }, fase: t * 7);
+      }
       if (t < 2.4) {
         final int i = (t * 14).floor() % max(1, e._pasos.length);
         _pon(canvas, e._pasos.isEmpty ? null : e._pasos[i], pies, alto * crece,
@@ -1135,6 +1150,67 @@ class _Pintor extends CustomPainter {
       }
     }
     if (cara > 0) _caraACara(canvas, s, t, cara);
+  }
+
+  /// Lo que has pedido para las luces: niebla, láser o llamaradas.
+  void _efectoDeSalida(Canvas canvas, Size s, double t, double piso, double alto) {
+    final double w = s.width, h = s.height;
+    switch (e.c.efecto) {
+      case EfectoDeSalida.deSiempre:
+        break;
+      case EfectoDeSalida.niebla:
+        _humo(canvas, s, t + 7, piso - alto * 0.06, 1);
+        _humo(canvas, s, t * 1.4 + 3, piso + h * 0.02, 1);
+      case EfectoDeSalida.laser:
+        final Paint rayo = Paint()
+          ..blendMode = BlendMode.plus
+          ..strokeCap = StrokeCap.round;
+        for (int i = 0; i < 6; i++) {
+          final bool izq = i.isEven;
+          final Offset de = Offset(izq ? w * 0.04 : w * 0.96, h * (0.10 + 0.03 * (i ~/ 2)));
+          final double giro = pi * (0.30 + 0.16 * sin(t * (1.3 + 0.2 * i) + i));
+          final Offset hasta = de + Offset((izq ? 1 : -1) * cos(giro), sin(giro)) * h * 0.95;
+          final Color tono = i % 3 == 0 ? const Color(0xFF38E0FF) : (i % 3 == 1 ? const Color(0xFFFF3DB4) : const Color(0xFF7CFF6B));
+          canvas.drawLine(de, hasta, rayo
+            ..color = tono.withValues(alpha: 0.16)
+            ..strokeWidth = 9);
+          canvas.drawLine(de, hasta, rayo
+            ..color = tono.withValues(alpha: 0.75)
+            ..strokeWidth = 1.6);
+        }
+      case EfectoDeSalida.fuego:
+        for (int i = 0; i < 2; i++) {
+          final double x = w * (i == 0 ? 0.11 : 0.89);
+          final double sube = (t * 1.15 + i * 0.5) % 1.0;
+          final double fuerza = sin(min(1.0, sube * 1.6) * pi);
+          if (fuerza <= 0) continue;
+          for (int k = 0; k < 7; k++) {
+            final double q = k / 6;
+            final Offset o = Offset(x + sin(t * 11 + k * 2 + i) * w * 0.012, piso - alto * 0.85 * q * min(1.0, sube * 2.2));
+            _brillo(canvas, o, w * (0.085 - 0.05 * q), h * (0.05 - 0.02 * q),
+                q < 0.3 ? 0xFFFFE9A8 : (q < 0.65 ? 0xFFFF9A2E : 0xFFD9421E), 0.85 * fuerza);
+          }
+        }
+    }
+  }
+
+  /// Los tuyos en las primeras filas, con tu camiseta: cuanta más gente te
+  /// sigue, más se ven.
+  void _tuGente(Canvas canvas, Size s, double t) {
+    final double w = s.width, h = s.height;
+    final Color tela = kColoresDeRopa[e.c.camiseta.clamp(0, kColoresDeRopa.length - 1)];
+    final int n = (e.c.publico * 22).round();
+    final Paint p = Paint();
+    final double r = w * 0.022;
+    for (int i = 0; i < n * 2; i++) {
+      final bool izq = i.isEven;
+      final int k = i ~/ 2;
+      final double x = w * (izq ? 0.02 + 0.17 * _azar(k, 71) : 0.98 - 0.17 * _azar(k, 72));
+      final double y = h * (0.775 + 0.075 * ((k % 3) / 2)) + sin(t * 6 + i) * r * 0.22;
+      canvas.drawOval(Rect.fromCenter(center: Offset(x, y + r * 2.1), width: r * 3.3, height: r * 3.0), p..color = Marca.tinta);
+      canvas.drawOval(Rect.fromCenter(center: Offset(x, y + r * 2.1), width: r * 2.8, height: r * 2.6), p..color = tela);
+      canvas.drawCircle(Offset(x, y), r, p..color = kColoresDePiel[(k * 3 + (izq ? 0 : 1)) % kColoresDePiel.length]);
+    }
   }
 
   /// Los dos, frente a frente, cada uno en su mitad.

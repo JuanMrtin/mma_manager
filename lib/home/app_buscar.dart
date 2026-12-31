@@ -105,7 +105,9 @@ extension _AppBuscar on _HomeScreenState {
       if (apps.contains('tubo'))
         h('tubo', 'Vídeos', 'Móvil · Tubo', 'canales, análisis, rankings', Icons.play_circle_fill, app('tubo')),
       if (!entrena && !widget.manager.isRetired && apps.contains('marcas'))
-        h('imagen', 'Canción de entrada y apariciones', 'Móvil · Marcas · Imagen', 'música, firmas, fama', Icons.music_note,
+        h('estilo', 'Pantalón, salida, celebración y camiseta', 'Móvil · Marcas · Estilo',
+            'música, canción, ropa, bandera, capucha, peinado, tatuajes, merchandising', Icons.checkroom, app('marcas', 'estilo')),
+        h('imagen', 'Apariciones y redes', 'Móvil · Marcas · Imagen', 'firmas, fama, aficionados', Icons.people,
             app('marcas', 'imagen')),
       if (apps.contains('video'))
         h('video', 'Estudiar rivales', 'Móvil · Vídeo', 'vídeo, plan, preparar la pelea', Icons.ondemand_video,

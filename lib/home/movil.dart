@@ -227,17 +227,18 @@ extension _Movil on _HomeScreenState {
       inicial: en,
       pestanas: const [
         (id: 'patrocinios', nombre: 'Patrocinios', icono: Icons.workspace_premium),
-        (id: 'imagen', nombre: 'Imagen', icono: Icons.music_note),
+        (id: 'estilo', nombre: 'Estilo', icono: Icons.checkroom),
+        (id: 'imagen', nombre: 'Imagen', icono: Icons.people),
       ],
-      cuerpo: (id) => id == 'imagen'
-          ? AppImagen(
-              manager: m,
-              alCambiar: () {
-                _recarga(() {});
-                _autoSave();
-              },
-            )
-          : _paginaDeMarcas(),
+      cuerpo: (id) {
+        void cambiado() {
+          _recarga(() {});
+          _autoSave();
+        }
+
+        if (id == 'estilo') return AppEstilo(manager: m, alCambiar: cambiado);
+        return id == 'imagen' ? AppImagen(manager: m, alCambiar: cambiado) : _paginaDeMarcas();
+      },
     );
   }
 

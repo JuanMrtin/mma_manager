@@ -122,7 +122,7 @@ const Map<String, (String, List<String>)> kParaQueSirve = {
   'prensa': ('Lo que se cuenta del mundo y de ti.', ['Crónicas, fichajes y reportajes.', 'Toca una noticia para leerla entera.']),
   'redes': ('Tus seguidores y lo que dicen de ti.', ['Aquí se mira lo que se habla; con pelea firmada, puedes picar a tu rival o respetarle.', 'Los seguidores suben ganando y dando que hablar.']),
   'tubo': ('Vídeos del mundo de la pelea.', ['Análisis, previas y lo que opinan de ti.', 'Es para mirar: aquí no se decide nada.']),
-  'marcas': ('Las marcas que te pagan y tu imagen.', ['Patrocinios: firma hasta llenar los huecos y lee la letra pequeña.', 'Imagen: tu canción de entrada, firmas y apariciones.']),
+  'marcas': ('Las marcas que te pagan y tu imagen.', ['Patrocinios: firma hasta llenar los huecos y lee la letra pequeña.', 'Estilo: pantalón, salida, celebración y camiseta.', 'Imagen: firmas, apariciones y redes.']),
   'dinero': ('Todo tu dinero, en un sitio.', ['Resumen: lo que entra, lo que sale y lo que vales.', 'Invertir: negocios, promotoras, a medias, academia y marca.', 'Comprar: casa, coche y lo de tu familia.', 'Deudas y gastos: cómo vives y lo que debes.']),
   'buscar': ('¿No encuentras algo?', ['Escribe lo que buscas y toca el resultado: te lleva allí.']),
   'mi-vida': ('Los tuyos y tu tiempo.', ['Ve a ver a tu gente con las tardes libres del mes.', 'Si faltas mucho, en casa se nota.', 'Y cómo te ven los demás.']),

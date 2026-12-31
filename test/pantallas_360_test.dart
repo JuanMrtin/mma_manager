@@ -1017,6 +1017,17 @@ void _pruebas() {
       await t.pump(const Duration(milliseconds: 100));
     }
     await _sinDesbordes(t, 'marcas con patrocinio');
+    await t.tap(find.byKey(const Key('marcas_estilo')), warnIfMissed: false);
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    for (int k = 0; k < 8; k++) {
+      await _sinDesbordes(t, 'marcas, estilo $k');
+      await t.drag(find.byType(Scrollable).last, const Offset(0, -420));
+      for (int i = 0; i < 5; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+    }
   });
 
   // El agente con contrato y otro que quiere ficharte a la vez: lo más

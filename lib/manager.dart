@@ -1853,6 +1853,12 @@ Manager({
       apuntar('Patrocinios', (totalSponsorIncome * multiplicadorDeMarcas).round());
       impuestosDeLaBase((totalSponsorIncome * multiplicadorDeMarcas).round(), avisar: false);
 
+      final int camisetas = ventasDeLaCamiseta;
+      if (camisetas > 0) {
+        apuntar('Camisetas', camisetas);
+        impuestosDeLaBase(camisetas, avisar: false);
+      }
+
       // ── ACADEMIA MMA — ingresos pasivos ──
       if (academyLevel > 0) {
         final int academyIncome = [0, 800, 2000, 4500][academyLevel];
@@ -13571,6 +13577,33 @@ Manager({
   bool get _campamentoSagrado => scheduledFight != null && weeksUntilFight() <= kAvancesSagrados;
 
   void ponerCancion(CancionDeEntrada c) => cancionDeEntrada = c;
+
+  /// Tu salida, tu celebración y tu camiseta (lib/imagen.dart).
+  TuEstilo estilo = TuEstilo();
+
+  /// Pone a la venta tu camiseta, con el diseño que tiene ahora; o la retira.
+  String venderCamisetas(bool si) {
+    if (!si) {
+      estilo.enVenta = false;
+      return 'Camisetas retiradas de la venta.';
+    }
+    if (estilo.enVenta) return '';
+    if (money < kCosteDeSacarCamiseta) return 'No te llega el dinero para eso.';
+    estilo.enVenta = true;
+    apuntar('Camisetas', -kCosteDeSacarCamiseta);
+    _addSocialNews('${currentFighter.name} saca su propia camiseta.');
+    return 'Camiseta a la venta. Lo que se venda entra cada mes.';
+  }
+
+  /// Lo que dejan este mes.
+  int get ventasDeLaCamiseta => !estilo.enVenta || isRetired
+      ? 0
+      : ventasDeCamisetas(seguidores: currentFighter.socialMediaFollowers, tiron: tiron);
+
+  /// Tu pantalón: color, segundo color y corte. Cambiarlo no cuesta nada.
+  void ponerPantalon({int? color, int? franja, int? corte}) {
+    currentFighter.aspecto = tuAspecto.con(pantalon: color, franja: franja, corte: corte);
+  }
 
   /// Te desconectas de las redes hasta la pelea: menos nervios, sin crecer.
   String desconectarDeRedes(bool si) {

@@ -246,3 +246,239 @@ ES: póster, pared, peleas, recuerdos, veladas
 EN: poster, wall, fights, memories, fight nights
 PT: pôster, parede, lutas, lembranças, noites
 
+ES: A dos colores
+EN: Two-tone
+PT: Duas cores
+
+ES: Allí también puedes sacar tu camiseta: se vende según tus seguidores y se ve en la grada.
+EN: You can also release your own shirt there: it sells according to your followers and shows up in the crowd.
+PT: Lá também podes lançar a tua camisola: vende conforme os teus seguidores e vê-se na bancada.
+
+ES: Amarillo
+EN: Yellow
+PT: Amarelo
+
+ES: Apariciones y redes
+EN: Appearances and socials
+PT: Aparições e redes
+
+ES: Azul
+EN: Blue
+PT: Azul
+
+ES: Aún no se ve en la grada: te siguen pocos.
+EN: Not seen in the crowd yet: few people follow you.
+PT: Ainda não se vê na bancada: poucos te seguem.
+
+ES: Bailecito
+EN: Little dance
+PT: Dancinha
+
+ES: Blanco
+EN: White
+PT: Branco
+
+ES: Brazos en alto
+EN: Arms raised
+PT: Braços no ar
+
+ES: Camiseta a la venta. Lo que se venda entra cada mes.
+EN: Shirt on sale. What it sells comes in every month.
+PT: Camisola à venda. O que se vender entra todos os meses.
+
+ES: Camisetas retiradas de la venta.
+EN: Shirts pulled from sale.
+PT: Camisolas retiradas da venda.
+
+ES: Camisetas
+EN: Shirts
+PT: Camisolas
+
+ES: Canción
+EN: Song
+PT: Música
+
+ES: Cintura ancha
+EN: Wide waistband
+PT: Cintura larga
+
+ES: Color
+EN: Colour
+PT: Cor
+
+ES: Con tu bandera
+EN: With your flag
+PT: Com a tua bandeira
+
+ES: Corte
+EN: Cut
+PT: Corte
+
+ES: Cómo celebras
+EN: How you celebrate
+PT: Como festejas
+
+ES: De competición
+EN: Competition
+PT: De competição
+
+ES: De siempre
+EN: The usual
+PT: A de sempre
+
+ES: Dibujo
+EN: Design
+PT: Desenho
+
+ES: Dos franjas
+EN: Two stripes
+PT: Duas riscas
+
+ES: En Marcas, Estilo, eliges peinado, barba y tatuajes, tu pantalón, cómo sales a la jaula y cómo celebras.
+EN: In Brands, Style, you pick hair, beard and tattoos, your shorts, how you walk out and how you celebrate.
+PT: Em Marcas, Estilo, escolhes penteado, barba e tatuagens, os teus calções, como entras na jaula e como festejas.
+
+ES: Estilo: pantalón, salida, celebración y camiseta.
+EN: Style: shorts, walkout, celebration and shirt.
+PT: Estilo: calções, entrada, festejo e camisola.
+
+ES: Imagen: firmas, apariciones y redes.
+EN: Image: signings, appearances and socials.
+PT: Imagem: autógrafos, aparições e redes.
+
+ES: La llevas a la espalda hasta la jaula.
+EN: You wear it on your back all the way to the cage.
+PT: Leva-la às costas até à jaula.
+
+ES: Llamaradas
+EN: Flames
+PT: Labaredas
+
+ES: Lo haces al acabar el combate cuando ganas, y se ve en el vídeo.
+EN: You do it when the fight ends and you win, and it shows in the video.
+PT: Fazes isto quando o combate acaba e ganhas, e vê-se no vídeo.
+
+ES: Luces
+EN: Lights
+PT: Luzes
+
+ES: Láser
+EN: Laser
+PT: Laser
+
+ES: Morado
+EN: Purple
+PT: Roxo
+
+ES: Móvil · Marcas · Estilo
+EN: Phone · Brands · Style
+PT: Telemóvel · Marcas · Estilo
+
+ES: Naranja
+EN: Orange
+PT: Laranja
+
+ES: Niebla
+EN: Fog
+PT: Nevoeiro
+
+ES: Pantalón, salida, celebración y camiseta
+EN: Shorts, walkout, celebration and shirt
+PT: Calções, entrada, festejo e camisola
+
+ES: Peinado, barba y tatuajes. Así se te ve al competir. En las redes se nota.
+EN: Hair, beard and tattoos. This is how you look when you compete. Social media notices.
+PT: Penteado, barba e tatuagens. É assim que te veem a competir. Nas redes nota-se.
+
+ES: Ponerla a la venta
+EN: Put it on sale
+PT: Pô-la à venda
+
+ES: Reverencia
+EN: Bow
+PT: Vénia
+
+ES: Rojo
+EN: Red
+PT: Vermelho
+
+ES: Rosa
+EN: Pink
+PT: Rosa
+
+ES: Sacar bíceps
+EN: Flex your biceps
+PT: Mostrar os bíceps
+
+ES: Salir con capucha
+EN: Walk out hooded
+PT: Entrar de capuz
+
+ES: Salir con tu bandera
+EN: Walk out with your flag
+PT: Entrar com a tua bandeira
+
+ES: Se ve gente con ella en tus noches.
+EN: People wear it on your fight nights.
+PT: Vê-se gente com ela nas tuas noites.
+
+ES: Segundo color
+EN: Second colour
+PT: Segunda cor
+
+ES: Señalar a los tuyos
+EN: Point to your people
+PT: Apontar para os teus
+
+ES: Te la quitas al llegar.
+EN: You take it off when you get there.
+PT: Tira-lo quando chegas.
+
+ES: Tu camiseta
+EN: Your shirt
+PT: A tua camisola
+
+ES: Tu nombre
+EN: Your name
+PT: O teu nome
+
+ES: Tu pantalón
+EN: Your shorts
+PT: Os teus calções
+
+ES: Tu salida a la jaula
+EN: Your walkout
+PT: A tua entrada na jaula
+
+ES: Un octógono
+EN: An octagon
+PT: Um octógono
+
+ES: Un puño
+EN: A fist
+PT: Um punho
+
+ES: Un rayo
+EN: A lightning bolt
+PT: Um raio
+
+ES: Una estrella
+EN: A star
+PT: Uma estrela
+
+ES: Verde
+EN: Green
+PT: Verde
+
+ES: firmas, fama, aficionados
+EN: signings, fame, fans
+PT: autógrafos, fama, adeptos
+
+ES: música, canción, ropa, bandera, capucha, peinado, tatuajes, merchandising
+EN: music, song, clothes, flag, hood, hair, tattoos, merchandise
+PT: música, canção, roupa, bandeira, capuz, penteado, tatuagens, merchandising
+
+ES: {0} saca su propia camiseta.
+EN: {0} releases their own shirt.
+PT: {0} lança a sua própria camisola.
+

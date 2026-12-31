@@ -66,6 +66,7 @@ import 'widgets/imagenes_apps.dart';
 import 'widgets/kit.dart';
 import 'widgets/retransmision.dart';
 import 'aspecto.dart';
+import 'imagen.dart';
 import 'widgets/resumen_animado.dart';
 import 'dibujo_2d/escena.dart'
     show Accion, Combate2D, CuentasDePelea, FinDeLaPelea2D, SaltaElTramo, Suceso, Suma, Tramo, guionDelMinuto, prepararEscenaDeTapiz, sinAireDe;
@@ -3007,12 +3008,18 @@ class FightScreen extends StatefulWidget {
     this.salida,
     this.porTitulo = false,
     this.conSalida = true,
+    this.estilo,
+    this.pais = 'España',
   });
 
   /// Si es por un cinturón, y si se ve la salida a la jaula al sonar la
   /// campana (en una noche de muchas peleas, no).
   final bool porTitulo;
   final bool conSalida;
+
+  /// Tu salida, tu celebración y tu camiseta (lib/imagen.dart), y tu país.
+  final TuEstilo? estilo;
+  final String pais;
 
   /// Con lo que sales del vestuario (lib/vestuario.dart); null, se decide aquí.
   final SalidaDelVestuario? salida;
@@ -3333,6 +3340,8 @@ class _FightScreenState extends State<FightScreen>
     ResumenAnimado.conBotas = _deporte == Deporte.boxeo || _deporte == Deporte.boxeoAmateur;
     // No se quita al salir: los vídeos del resultado son de la misma noche.
     ResumenAnimado.recinto = widget.recinto;
+    ResumenAnimado.celebracion = widget.estilo?.celebracion ?? Celebracion.brazos;
+    ResumenAnimado.miPais = widget.pais;
     peleaEnLaCalle = widget.recinto.tipo == TipoDeArena.calle;
     _temblor = AnimationController(vsync: this, duration: AppMotion.slow);
     _fogonazo = AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
@@ -4981,6 +4990,11 @@ class _FightScreenState extends State<FightScreen>
                             record: widget.deporte == null ? '${yo.wins}-${yo.losses}-${yo.draws}' : '',
                             deporte: _deporte,
                             porTitulo: widget.porTitulo,
+                            bandera: (widget.estilo?.bandera ?? false) ? widget.pais : '',
+                            capucha: widget.estilo?.capucha ?? false,
+                            efecto: widget.estilo?.efecto ?? EfectoDeSalida.deSiempre,
+                            camiseta: (widget.estilo?.enVenta ?? false) ? widget.estilo!.colorDeCamiseta : -1,
+                            publico: publicoConTuCamiseta(yo.socialMediaFollowers),
                           ));
                       if (!mounted) return;
                     }

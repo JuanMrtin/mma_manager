@@ -6,6 +6,8 @@
 //
 // Sin interfaz (test/cinco_por_oficio_test.dart). En el móvil, la app Imagen.
 
+import 'dart:math';
+
 import 'aspecto.dart';
 
 /// La canción con la que sale a la jaula.
@@ -73,4 +75,89 @@ int costeDeCambiarDeImagen(AspectoElegido antes, AspectoElegido despues) {
   if (antes.barba != despues.barba) c += 25;
   final (int nuevas, int borradas) = tatuajesQueCambian(antes.tatuajes, despues.tatuajes);
   return c + nuevas * 900 + borradas * 700;
+}
+
+// ── Tu estilo: la salida, la celebración y tu camiseta ─────────────────────
+
+/// Cómo celebras al ganar. Se ve al final del vídeo de tus victorias en la
+/// jaula o el ring.
+enum Celebracion { brazos, rodillas, baile, senalar, reverencia, musculo, bandera }
+
+String nombreDeLaCelebracion(Celebracion c) => switch (c) {
+      Celebracion.brazos => 'Brazos en alto',
+      Celebracion.rodillas => 'De rodillas',
+      Celebracion.baile => 'Bailecito',
+      Celebracion.senalar => 'Señalar a los tuyos',
+      Celebracion.reverencia => 'Reverencia',
+      Celebracion.musculo => 'Sacar bíceps',
+      Celebracion.bandera => 'Con tu bandera',
+    };
+
+/// Lo que se hace con las luces al salir.
+enum EfectoDeSalida { deSiempre, niebla, laser, fuego }
+
+String nombreDelEfecto(EfectoDeSalida e) => switch (e) {
+      EfectoDeSalida.deSiempre => 'De siempre',
+      EfectoDeSalida.niebla => 'Niebla',
+      EfectoDeSalida.laser => 'Láser',
+      EfectoDeSalida.fuego => 'Llamaradas',
+    };
+
+/// Los dibujos de tu camiseta.
+const List<String> kMotivosDeCamiseta = ['Tu nombre', 'Un puño', 'Un rayo', 'Un octógono', 'Una estrella'];
+
+/// Lo que cuesta poner a la venta un diseño nuevo.
+const int kCosteDeSacarCamiseta = 1500;
+
+/// Lo que dejan al mes las camisetas: sale de cuánta gente te sigue y del tirón.
+int ventasDeCamisetas({required int seguidores, required int tiron}) =>
+    (min(seguidores * 0.004, 12000.0) * (0.5 + tiron / 100)).round();
+
+/// Qué parte del público lleva la tuya: de casi nadie a media grada.
+double publicoConTuCamiseta(int seguidores) => seguidores < 5000 ? 0.0 : min(0.45, 0.04 + 0.09 * (log(seguidores / 5000) / ln10));
+
+/// Lo que has elegido para que se te vea. No da ni quita nada en la pelea.
+class TuEstilo {
+  Celebracion celebracion;
+  bool bandera, capucha;
+  EfectoDeSalida efecto;
+
+  /// El diseño de tu camiseta (índices de [kColoresDeRopa] y
+  /// [kMotivosDeCamiseta]) y si está a la venta.
+  int colorDeCamiseta, motivo;
+  bool enVenta;
+
+  TuEstilo({
+    this.celebracion = Celebracion.brazos,
+    this.bandera = false,
+    this.capucha = false,
+    this.efecto = EfectoDeSalida.deSiempre,
+    this.colorDeCamiseta = 0,
+    this.motivo = 0,
+    this.enVenta = false,
+  });
+
+  Map<String, Object> toJson() => {
+        'c': celebracion.name,
+        'b': bandera,
+        'h': capucha,
+        'e': efecto.name,
+        'cc': colorDeCamiseta,
+        'm': motivo,
+        'v': enVenta,
+      };
+
+  static TuEstilo fromJson(Object? j) {
+    if (j is! Map) return TuEstilo();
+    int i(String k, int n) => ((j[k] as num?)?.toInt() ?? 0).clamp(0, n - 1);
+    return TuEstilo(
+      celebracion: Celebracion.values.where((x) => x.name == j['c']).firstOrNull ?? Celebracion.brazos,
+      bandera: j['b'] == true,
+      capucha: j['h'] == true,
+      efecto: EfectoDeSalida.values.where((x) => x.name == j['e']).firstOrNull ?? EfectoDeSalida.deSiempre,
+      colorDeCamiseta: i('cc', kColoresDeRopa.length),
+      motivo: i('m', kMotivosDeCamiseta.length),
+      enVenta: j['v'] == true,
+    );
+  }
 }
