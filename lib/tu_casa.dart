@@ -503,6 +503,37 @@ extension TuCasa on Manager {
     ligaDeLaSegunda = segundaFecha!.boxeo ? '' : currentLeague?.acronym ?? '';
   }
 
+  /// La fecha de la primera se ha movido: las dos noches no pueden caer el
+  /// mismo día, y la que llega antes va delante.
+  void ordenarLasFechas() {
+    final s = segundaFecha, sf = scheduledFight;
+    if (s == null || sf == null) return;
+    final int dif = faltanPara(s) - faltanPara(sf);
+    if (dif > 0) return;
+    if (dif < 0) {
+      segundaFecha = sf;
+      scheduledFight = s;
+      assignedReferee = null;
+      ligaDeLaSegunda = sf.boxeo ? '' : currentLeague?.acronym ?? '';
+      return;
+    }
+    final String org = orgDeDeporte(s.orgDeporte)?.nombre ?? '';
+    final Deporte? d = s.boxeo ? Deporte.de(s.deporte) : null;
+    // Un torneo no se mueve por nadie: esa noche se pierde.
+    if (d != null && s.atleta == 0 && disciplina(d).formato == Formato.torneo) {
+      segundaFecha = null;
+      ligaDeLaSegunda = '';
+      alBuzon('Tu equipo', 'Se cae lo de $org: te coincide con la otra fecha.', importante: true);
+      return;
+    }
+    final f = fechaDentroDe(faltanPara(sf) + (_aGolpes(sf) ? kTrasLosGolpes : kTrasElSuelo));
+    s
+      ..targetWeek = f.$1
+      ..targetMonth = f.$2
+      ..targetYear = f.$3;
+    alBuzon('Tu equipo', s.boxeo ? 'Dos noches te caían el mismo día: se retrasa la de $org.' : 'Dos noches te caían el mismo día: se retrasa la pelea contra ${s.opponent.name}.', importante: true);
+  }
+
   /// Pasó la primera (o se cayó): la otra pasa delante, si llegas.
   void pasaLaSegundaFecha() {
     if (isRetired) segundaFecha = null;

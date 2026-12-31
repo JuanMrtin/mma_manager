@@ -5022,6 +5022,7 @@ Manager({
       ..targetYear = f.$3;
     _addSocialNews('Se retrasa la pelea de ${currentFighter.name} contra '
         '${sf.opponent.name}: ${avances * 2} días más.');
+    ordenarLasFechas();
   }
 
   /// Una pelea de última hora: a tu promotora se le cae alguien de un cartel
@@ -14752,6 +14753,7 @@ Manager({
     if (a.pactadas.any((o) => o.cliente == nombre)) return '$nombre ya tiene una pelea pactada.';
     if (peleaSoloParaTi(nombre)) return '$nombre tiene contrato con tu promotora: pelea en tus carteles.';
     if (tienePeleaPendiente(nombre)) return '$nombre ya tiene una pelea con fecha.';
+    if (a.ofertas.any((o) => o.cliente == nombre)) return '$nombre ya tiene una oferta sobre la mesa.';
     rep.ultimaBusqueda = _mesAbs;
     final OfertaDePelea? o = _ofertaPara(f, rng ?? _rng);
     if (o == null) return 'Nadie quiere pelear con $nombre ahora mismo.';
@@ -14823,6 +14825,8 @@ Manager({
     if (r.nextDouble() >= p) return 'La promotora no se convence: $nombre tendrá que ganar otra.';
     final OfertaDePelea? o = _ofertaPara(f, r, titulo: true);
     if (o == null) return 'El cinturón está parado: no hay campeón contra el que pelear.';
+    // La del título sustituye a la que hubiera: una oferta por cliente.
+    a.ofertas.removeWhere((x) => x.cliente == nombre);
     a.ofertas.add(o);
     final String t = '¡Lo consigues! Oferta por el título para $nombre contra ${o.rival}.';
     _vida.apunta(t);
@@ -17584,6 +17588,7 @@ Manager({
       }
     }
     promoterSatisfaction = (promoterSatisfaction - 8).clamp(0, 100);
+    ordenarLasFechas();
   }
 
   /// Cada mes: la casa, la tensión y, si toca, la siguiente etapa.

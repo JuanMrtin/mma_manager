@@ -1054,3 +1054,19 @@ ES: No has competido hace poco.
 EN: You have not competed recently.
 PT: Você não competiu recentemente.
 
+ES: {0} ya tiene una oferta sobre la mesa.
+EN: {0} already has an offer on the table.
+PT: {0} já tem uma proposta na mesa.
+
+ES: Se cae lo de {0}: te coincide con la otra fecha.
+EN: {0} is off: it clashes with your other date.
+PT: {0} foi cancelado: coincide com a outra data.
+
+ES: Dos noches te caían el mismo día: se retrasa la de {0}.
+EN: Two nights fell on the same day: {0} is pushed back.
+PT: Duas noites caíam no mesmo dia: a de {0} foi adiada.
+
+ES: Dos noches te caían el mismo día: se retrasa la pelea contra {0}.
+EN: Two nights fell on the same day: the fight against {0} is pushed back.
+PT: Duas noites caíam no mesmo dia: a luta contra {0} foi adiada.
+

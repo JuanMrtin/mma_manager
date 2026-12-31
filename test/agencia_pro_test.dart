@@ -57,6 +57,17 @@ void main() {
     expect(m.buscarPelea(f.name), contains('este mes'));
   });
 
+  test('una oferta por cliente: con una sobre la mesa no se busca otra', () {
+    final m = _manager();
+    final f = _cliente(m);
+    m.buscarPelea(f.name, rng: Random(1));
+    // Al mes siguiente, con la anterior aún sin contestar (dos tarjetas con la
+    // misma clave rompían la pantalla de la agencia).
+    _a(m).representados[f.name]!.ultimaBusqueda = 0;
+    expect(m.buscarPelea(f.name, rng: Random(1)), contains('sobre la mesa'));
+    expect(_a(m).ofertas, hasLength(1));
+  });
+
   test('pedir más: a veces sube, a veces la retiran', () {
     int suben = 0, retiradas = 0;
     for (int s = 0; s < 30; s++) {
