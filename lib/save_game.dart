@@ -22,6 +22,7 @@ import 'fighter_database.dart' show generateDatabase;
 import 'buzon.dart';
 import 'arbitros.dart';
 import 'cartas.dart';
+import 'tu_casa.dart';
 import 'ultima_pelea.dart';
 import 'citas.dart';
 import 'consecuencias.dart';
