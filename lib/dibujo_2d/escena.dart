@@ -2387,7 +2387,7 @@ class _Aspecto {
   final Senales? senales;
 
   /// El corte del pantalón ([kCortesDePantalon]).
-  final int corte;
+  final int cortePantalon;
 
   /// Todo lo que se ve de su cabeza: dos con la misma son la misma imagen.
   late final Object clave = (esquina, piel, pelo, peinado, barba, coliflor, arbitro, senales?.clave ?? 0, casco);
@@ -2410,7 +2410,7 @@ class _Aspecto {
       this.senales,
       Color? pantalon,
       Color? franja,
-      this.corte = 0,
+      this.cortePantalon = 0,
       this.arbitro = false})
       : contorno = Color.lerp(Marca.tinta, esquina, arbitro ? 0 : 0.08)!.withValues(alpha: 0.62),
         calzon = arbitro
@@ -2449,7 +2449,7 @@ class _Aspecto {
         senales: s,
         pantalon: pantalon ?? (e.pantalon == 0 ? null : kColoresDeRopa[e.pantalon - 1]),
         franja: e.franja == 0 ? null : kColoresDeRopa[e.franja - 1],
-        corte: e.corte,
+        cortePantalon: e.corte,
       );
 
   factory _Aspecto.de(String nombre, Color esquina, {_Aspecto? distintoDe}) {
@@ -4305,13 +4305,13 @@ class _Escena extends CustomPainter {
           ..strokeWidth = 0.016
           ..strokeCap = StrokeCap.butt;
         // A dos colores, la mitad de delante; con la cintura ancha, sin panel.
-        if (a.corte == 3) {
+        if (a.cortePantalon == 3) {
           c.drawPath(
               Path()
                 ..addPolygon(
                     [h.cadera - uM * 0.3, bajo + uM * 0.3, bajo + uM * 0.3 + n * 0.3, h.cadera - uM * 0.3 + n * 0.3], true),
               Paint()..color = luz);
-        } else if (a.corte == 2) {
+        } else if (a.cortePantalon == 2) {
           c.drawLine(
               arribaPantalon + fT * 0.14 - ejeT * 0.024,
               arribaPantalon - fT * 0.14 - ejeT * 0.024,
@@ -4320,7 +4320,7 @@ class _Escena extends CustomPainter {
                 ..strokeWidth = 0.04);
         } else {
           c.drawLine(h.cadera - uM * 0.04 - n * 0.014, bajo - n * 0.018 + uM * 0.01, panel);
-          if (a.corte == 1) c.drawLine(h.cadera - uM * 0.04 + n * 0.03, bajo + n * 0.026 + uM * 0.01, panel);
+          if (a.cortePantalon == 1) c.drawLine(h.cadera - uM * 0.04 + n * 0.03, bajo + n * 0.026 + uM * 0.01, panel);
         }
         final Paint filo = Paint()
           ..color = _enSombra(calzon)

@@ -2,6 +2,50 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 const Map<String, List<String>> kBancoNarrador = {
+  'n.memoria.revancha.perdio': [
+    '{0} ya perdió una vez contra {1}. Hoy es su revancha.',
+    'Cuentas pendientes: la última vez entre estos dos ganó {0}.',
+  ],
+  'n.memoria.revancha.gano': [
+    '{0} ya ganó a {1} una vez. {2} viene a devolvérsela.',
+    'Segunda parte: la última vez entre estos dos ganó {0}.',
+  ],
+  'n.memoria.revancha.empate': [
+    'La última vez entre {0} y {1} no ganó nadie. Hoy toca decidirlo.',
+  ],
+  'n.memoria.saga': [
+    '{0} y {1} ya se han cruzado {2} veces. Se conocen de memoria.',
+  ],
+  'n.memoria.vieneko': [
+    '{0} perdió antes del límite la última vez: hoy tiene algo que demostrar.',
+    'Ojo a {0}, que viene de que le paren en su última pelea.',
+  ],
+  'n.memoria.invicto': [
+    '{0} no ha perdido nunca. {1} quiere ser el primero.',
+    'Hay un cero en juego: el de las derrotas de {0}.',
+  ],
+  'n.memoria.racha': [
+    '{0} llega con {1} victorias seguidas.',
+    'Son ya {0} seguidas las que ha ganado {1}. {2} quiere cortar la racha.',
+  ],
+  'n.memoria.cayo': [
+    'No se olvida: {0} ya tumbó a {1} en el asalto {2}.',
+    'La caída del asalto {0} sigue en la cabeza de todos: la sufrió {1}.',
+  ],
+  'n.memoria.otravez': [
+    'Ya van {0} caídas de {1} esta noche.',
+    '{0} ha tumbado {1} veces a {2}. Esto se repite.',
+  ],
+  'n.memoria.derribos': [
+    'Son ya {0} derribos de {1}. {2} sabe lo que viene y aun así le cuesta.',
+    '{0} insiste y suma: {1} derribos ya.',
+  ],
+  'n.memoria.piernas': [
+    '{0} lleva {1} golpes limpios a las piernas de {2}. Todo suma.',
+  ],
+  'n.memoria.cuerpo': [
+    '{0} no se olvida del cuerpo: {1} golpes limpios ahí esta noche.',
+  ],
   'n.estudio': [
     'Se estudian en el centro de la jaula, midiendo la distancia.',
     '{0} toma el centro y {1} gira por fuera, buscando el ángulo.',
@@ -199,6 +243,17 @@ const Map<String, List<String>> kBancoNarrador = {
 
 /// Qué argumento va en cada hueco cuando no es el orden de aparición.
 const Map<String, List<int>> kBancoNarradorHuecos = {
+  'n.memoria.revancha.perdio#1': [1],
+  'n.memoria.revancha.gano#0': [0, 1, 1],
+  'n.memoria.racha#0': [0, 2],
+  'n.memoria.racha#1': [2, 0, 1],
+  'n.memoria.cayo#1': [2, 1],
+  'n.memoria.otravez#0': [2, 1],
+  'n.memoria.otravez#1': [0, 2, 1],
+  'n.memoria.derribos#0': [2, 0, 1],
+  'n.memoria.derribos#1': [0, 2],
+  'n.memoria.piernas#0': [0, 2, 1],
+  'n.memoria.cuerpo#0': [0, 2],
   'n.estudio#8': [1, 0],
   'n.paliza#1': [1, 0],
   'n.cruce#2': [1, 0],
