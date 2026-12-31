@@ -277,7 +277,8 @@ void main() {
       _firmaEnLaJaula(m, 150);
       m.fichaDe(Deporte.sinGi).combates.add(CombateDeporte(cuando: m.mesDeHoy - 3, org: 'gr.ufa', cat: 0, rivalId: 0, rival: 'x', salio: Salio.gana, como: ''));
       m.firmarPropuesta(_pide(m, 'gr.ufa', PideALaCasa.dos));
-      expect(m.scheduledFight!.boxeo, isTrue, reason: 'la de tapiz llega antes');
+      expect(m.esNocheDeTapiz, isTrue, reason: 'la de tapiz llega antes');
+      expect(m.esDiaDeTorneo, isFalse, reason: 'con rival no es un torneo');
       final String rival = m.scheduledFight!.opponent.name;
       m.aplazarPelea(3);
       expect(m.scheduledFight?.opponent.name, rival);

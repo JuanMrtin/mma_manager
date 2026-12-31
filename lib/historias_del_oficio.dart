@@ -1391,7 +1391,7 @@ extension EscenasDelOficio on Manager {
   String _anulaSiNoLlegas() {
     final sf = scheduledFight;
     if (sf == null || weeksUntilFight() > injuredWeeks) return '';
-    if (torneoQueNoEspera) {
+    if (esDiaDeTorneo) {
       seCaeTuPelea('El torneo no espera.');
       return 'Ese torneo ya no lo haces.\n';
     }

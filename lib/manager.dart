@@ -5014,7 +5014,7 @@ Manager({
     final sf = scheduledFight;
     if (sf == null) return;
     // Un torneo no se mueve por nadie.
-    if (torneoQueNoEspera) return seCaeTuPelea('El torneo no espera.');
+    if (esDiaDeTorneo) return seCaeTuPelea('El torneo no espera.');
     final f = _fechaDentroDe(weeksUntilFight() + avances);
     sf
       ..targetWeek = f.$1
@@ -7559,8 +7559,8 @@ Manager({
   /// sin el jugador: lo que pasa si se resuelve sola (tests, o la app se
   /// cerró a mitad).
   ResultadoBoxeo pelearBoxeo({Random? rng}) {
-    // Un torneo no va por asaltos: lo juega [resolverBoxeo].
-    if (esDiaDeTorneo) return const ResultadoBoxeo(gano: false, empate: true, metodo: '', asalto: 0, asaltos: [], tarjetas: [], caidasTuyas: 0, caidasSuyas: 0, cabeza: 100);
+    // El tapiz no va por asaltos: lo juega [resolverBoxeo].
+    if (esNocheDeTapiz) return const ResultadoBoxeo(gano: false, empate: true, metodo: '', asalto: 0, asaltos: [], tarjetas: [], caidasTuyas: 0, caidasSuyas: 0, cabeza: 100);
     final Boxeador b = _boxeadorDeLaNoche;
     final Fighter yo = currentFighter;
     final Fighter rival = scheduledFight?.opponent ?? _rivalDeBoxeo(b);
@@ -7633,7 +7633,7 @@ Manager({
   /// Lo que deja la noche de boxeo. Devuelve el aviso.
   String resolverBoxeo(ResultadoBoxeo r) {
     if (scheduledFight?.deporte.isNotEmpty ?? false) {
-      return (esDiaDeTorneo ? cerrarElTorneo(jugarElTorneoSolo()) : cerrarLaVelada(r)).texto;
+      return (esNocheDeTapiz ? cerrarElTorneo(jugarElTorneoSolo()) : cerrarLaVelada(r)).texto;
     }
     if (_esKick) return _resolverKickboxing(r);
     final f = currentFighter;
@@ -7929,7 +7929,7 @@ Manager({
   void _quizaCaraACara() {
     final ScheduledFight? sf = scheduledFight;
     final League? liga = currentLeague;
-    if (sf == null || liga == null || sf.caraACara || sf.isKotsFight || sf.reality || esDiaDeTorneo || viveDeOtroDeporte) return;
+    if (sf == null || liga == null || sf.caraACara || sf.isKotsFight || sf.reality || esNocheDeTapiz || viveDeOtroDeporte) return;
     if (!isProfessional || pendingEvent != null || _eventCooldown > 0 || pesaje != null || liga.prestige < 20) return;
     final int faltan = weeksUntilFight();
     if (faltan < 1 || faltan > 3) return;

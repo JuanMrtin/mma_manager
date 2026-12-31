@@ -131,7 +131,7 @@ extension _Prepelea on _HomeScreenState {
 
   List<Widget> _paginaRival(ScheduledFight s) {
     final m = widget.manager;
-    if (m.esDiaDeTorneo && s.atleta <= 0) return _paginaDeFavoritos();
+    if (m.esDiaDeTorneo) return _paginaDeFavoritos();
     final Fighter rival = s.opponent;
     // La copia firmada se queda en el día de la firma; sus peleas de después
     // están en el mundo.
@@ -450,6 +450,7 @@ extension _Prepelea on _HomeScreenState {
           ]),
         );
     return [
+      if (m.esNocheDeTapiz) Padding(padding: const EdgeInsets.only(bottom: 8), child: Tx(m.reglasDeLaNoche, style: AppTheme.body(size: 13, color: AppColors.silver))),
       if (sede != null) ...[
         AppTheme.sectionHeader('La sede'),
         fila([
