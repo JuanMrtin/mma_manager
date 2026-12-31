@@ -26,3 +26,87 @@ ES: NOCAUTS
 EN: KNOCKOUTS
 PT: NOCAUTES
 
+ES: Buscar peleador
+EN: Find a fighter
+PT: Buscar lutador
+
+ES: BUSCAR PELEADOR
+EN: FIND A FIGHTER
+PT: BUSCAR LUTADOR
+
+ES: COMPARAR CON
+EN: COMPARE WITH
+PT: COMPARAR COM
+
+ES: Nombre o apodo
+EN: Name or nickname
+PT: Nome ou apelido
+
+ES: Nadie con ese nombre.
+EN: Nobody with that name.
+PT: Ninguém com esse nome.
+
+ES: Escribe un nombre.
+EN: Type a name.
+PT: Digite um nome.
+
+ES: Tus rivales
+EN: Your opponents
+PT: Seus adversários
+
+ES: Salen {0}: escribe algo más para afinar.
+EN: {0} results: type a bit more to narrow them down.
+PT: Aparecem {0}: escreva mais para filtrar.
+
+ES: Retirado
+EN: Retired
+PT: Aposentado
+
+ES: Comparar conmigo
+EN: Compare with me
+PT: Comparar comigo
+
+ES: Comparar con otro
+EN: Compare with another
+PT: Comparar com outro
+
+ES: Comparador
+EN: Comparison
+PT: Comparador
+
+ES: COMPARADOR
+EN: COMPARISON
+PT: COMPARADOR
+
+ES: Por KO
+EN: By KO
+PT: Por nocaute
+
+ES: EDAD
+EN: AGE
+PT: IDADE
+
+ES: PUESTO
+EN: RANK
+PT: POSIÇÃO
+
+ES: Entre vosotros: {0} {1} y {2} {3}
+EN: Between you two: {0} {1} and {2} {3}
+PT: Entre vocês: {0} {1} e {2} {3}
+
+ES: Buscar y comparar peleadores
+EN: Find and compare fighters
+PT: Buscar e comparar lutadores
+
+ES: Ranking · Buscar peleador
+EN: Rankings · Find a fighter
+PT: Ranking · Buscar lutador
+
+ES: ficha, rival, récord, comparador, quién es
+EN: profile, opponent, record, comparison, who is
+PT: ficha, adversário, cartel, comparador, quem é
+
+ES: Puedes buscar a cualquiera por su nombre y comparar a dos: récord, físico y puesto.
+EN: You can search for anyone by name and compare two fighters: record, physique and rank.
+PT: Você pode buscar qualquer um pelo nome e comparar dois: cartel, físico e posição.
+

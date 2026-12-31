@@ -21851,6 +21851,22 @@ Manager({
     }
   }
 
+  /// La promotora de cualquiera del mundo (o la tuya, si eres tú). Null si
+  /// no está en ninguna.
+  League? ligaDeUn(Fighter f) {
+    if (f.name == currentFighter.name) return currentLeague;
+    final String tag = f.leagueTag;
+    if (tag.isEmpty) return null;
+    for (final l in availableLeagues) {
+      if (ligaActiva(l) && (kEtiquetasPorLiga[l.acronym] ?? [l.acronym]).contains(tag)) return l;
+    }
+    return null;
+  }
+
+  /// Si lo ha dejado: tú, o quien espera en la reserva.
+  bool estaRetirado(Fighter f) =>
+      f.name == currentFighter.name ? isRetired : reserva.any((x) => identical(x.f, f));
+
   List<Fighter> getLeagueRanking(League league) {
     if (league.acronym == 'DWC' || league.acronym == 'IMAF') return [];
     // Una promotora cerrada (lib/mercado.dart) no tiene ranking: si se pidiera,
