@@ -15,6 +15,7 @@ import 'dart:math';
 import 'aficion_de_la_partida.dart';
 import 'archivo.dart';
 import 'caracter.dart';
+import 'cinematicas.dart';
 import 'carrera_deportes.dart';
 import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
@@ -641,6 +642,7 @@ extension Honores on Manager {
       final String salon = 'Salón de la Fama: ${x.nombre}';
       if (v >= 65) {
         _apuntar(k, TipoDeHonor.salon, salon, quien: 'Los que votan en ${x.nombre.toLowerCase()}', motivo: 'Con el ${min(99, v)} % de los votos', importancia: 5);
+        apuntarCine(cinesPendientes, Cine(tipo: TipoDeCine.salon, nombre: tuNombreDeSiempre, detalle: salon, deporte: f.deporte));
         if (pendingEvent == null) {
           traer(_laPlaca(x.nombre));
         } else {
@@ -660,6 +662,7 @@ extension Honores on Manager {
     final int v = ((p[Pilar.mundo]! * 0.45 + p[Pilar.legado]! * 0.3 + p[Pilar.trayectoria]! * 0.15 + p[Pilar.gente]! * 0.1)).round();
     if (v < 58 || r.nextInt(100) >= 60) return;
     _apuntar('salon.pais', TipoDeHonor.salon, 'Salón de la Fama Nacional del Deporte', quien: 'Los que votan en tu país', motivo: _porQueATi, importancia: 5);
+    apuntarCine(cinesPendientes, Cine(tipo: TipoDeCine.salon, nombre: tuNombreDeSiempre, detalle: 'Salón de la Fama Nacional del Deporte'));
     alBuzon('El salón de la fama', 'Entras en el Salón de la Fama Nacional del Deporte. $_porQueATi.', tipo: 'aviso', importante: true);
   }
 

@@ -76,6 +76,7 @@ const Map<TipoDeCine, double> _kDura = {
   TipoDeCine.boda: 4.6,
   TipoDeCine.hijo: 4.6,
   TipoDeCine.portada: 1.1,
+  TipoDeCine.salon: 5.4,
 };
 
 /// El segundo en que cae el golpe (título, sonido y sacudida).
@@ -97,6 +98,7 @@ const Map<TipoDeCine, double> _kGolpe = {
   TipoDeCine.boda: 1.6,
   TipoDeCine.hijo: 1.4,
   TipoDeCine.portada: 1.1,
+  TipoDeCine.salon: 1.7,
 };
 
 /// En la salida a la jaula, cuándo entra el cara a cara.
@@ -123,6 +125,7 @@ String _antetitulo(Cine c) => switch (c.tipo) {
       TipoDeCine.boda => 'SÍ, QUIERO',
       TipoDeCine.hijo => 'ERES PADRE',
       TipoDeCine.portada => 'EN PORTADA',
+      TipoDeCine.salon => 'SALÓN DE LA FAMA',
     };
 
 bool _esSuave(TipoDeCine t) =>
@@ -238,7 +241,7 @@ class _CinematicaScreenState extends State<CinematicaScreen> with SingleTickerPr
     final Color delRival = AppTheme.rival;
 
     final (Escena, Object)? escena = switch (c.tipo) {
-      TipoDeCine.boda || TipoDeCine.hijo || TipoDeCine.gimnasio || TipoDeCine.rico => null,
+      TipoDeCine.boda || TipoDeCine.hijo || TipoDeCine.gimnasio || TipoDeCine.rico || TipoDeCine.salon => null,
       TipoDeCine.debut || TipoDeCine.fichaje => (Escena.firma, c.nombre),
       TipoDeCine.retirada => (Escena.historia, c.nombre),
       TipoDeCine.heredero => (Escena.entreno, c.nombre),
@@ -299,6 +302,9 @@ class _CinematicaScreenState extends State<CinematicaScreen> with SingleTickerPr
         _otro = dibuja(c.nombre, esquina, PoseDeCine.victoria);
       case TipoDeCine.debut || TipoDeCine.fichaje || TipoDeCine.gimnasio || TipoDeCine.rico:
         _quieto = dibuja(c.nombre, esquina, PoseDeCine.espera);
+      case TipoDeCine.salon:
+        // La estatua, con los guantes en alto como se le recuerda.
+        _quieto = dibuja(c.nombre, esquina, PoseDeCine.guardia);
       case TipoDeCine.pupilo:
         _otro = dibuja(c.nombre, esquina, PoseDeCine.victoria);
         _quieto = dibuja(c.junto, delRival, PoseDeCine.espera,
@@ -346,7 +352,11 @@ class _CinematicaScreenState extends State<CinematicaScreen> with SingleTickerPr
   void _suena() {
     if (!_sonoInicio && _reloj.value > 0) {
       _sonoInicio = true;
-      if (c.tipo == TipoDeCine.salida || c.tipo == TipoDeCine.regreso || esCineDeTitulo(c.tipo) || c.tipo == TipoDeCine.pupilo) {
+      if (c.tipo == TipoDeCine.salida ||
+          c.tipo == TipoDeCine.regreso ||
+          c.tipo == TipoDeCine.salon ||
+          esCineDeTitulo(c.tipo) ||
+          c.tipo == TipoDeCine.pupilo) {
         sfx(Sfx.crowd);
       }
     }
@@ -354,7 +364,7 @@ class _CinematicaScreenState extends State<CinematicaScreen> with SingleTickerPr
       _sonoGolpe = true;
       sfx(switch (c.tipo) {
         TipoDeCine.salida => Sfx.bell,
-        TipoDeCine.boda || TipoDeCine.hijo || TipoDeCine.retirada || TipoDeCine.heredero => Sfx.success,
+        TipoDeCine.boda || TipoDeCine.hijo || TipoDeCine.retirada || TipoDeCine.heredero || TipoDeCine.salon => Sfx.success,
         _ => Sfx.impact,
       });
       if (_esSuave(c.tipo)) {
@@ -591,7 +601,7 @@ class _Fondo {
         if (tipo == TipoDeCine.boda) _arco(c, s);
       case TipoDeCine.gimnasio:
         _calle(c, s);
-      case TipoDeCine.rico:
+      case TipoDeCine.rico || TipoDeCine.salon:
         _camara(c, s);
       default:
         c.drawRect(Offset.zero & s, Paint()..color = Marca.tinta);
@@ -889,6 +899,8 @@ class _Pintor extends CustomPainter {
         _heredero(canvas, s, t, piso, alto);
       case TipoDeCine.rico:
         _rico(canvas, s, t, piso, alto);
+      case TipoDeCine.salon:
+        _estatua(canvas, s, t, piso, alto);
       case TipoDeCine.boda:
         _anillos(canvas, s, t);
       case TipoDeCine.hijo:
@@ -898,7 +910,9 @@ class _Pintor extends CustomPainter {
     }
 
     // La onda del golpe.
-    if ((esCineDeTitulo(c.tipo) || c.tipo == TipoDeCine.pupilo || c.tipo == TipoDeCine.regreso) && k > 0 && k < 0.7) {
+    if ((esCineDeTitulo(c.tipo) || c.tipo == TipoDeCine.pupilo || c.tipo == TipoDeCine.regreso || c.tipo == TipoDeCine.salon) &&
+        k > 0 &&
+        k < 0.7) {
       final double q = k / 0.7;
       canvas.drawCircle(
           Offset(w * 0.5, h * 0.42),
@@ -984,7 +998,7 @@ class _Pintor extends CustomPainter {
   /// El luchador [l], con los pies en [pies] y [alto] de estatura. [luz] lo
   /// oscurece; [contra] le pone un contorno de contraluz.
   void _pon(Canvas canvas, LuchadorDeCine? l, Offset pies, double alto,
-      {double luz = 1, bool espejo = false, Color? contra, double sombra = 1}) {
+      {double luz = 1, bool espejo = false, Color? contra, double sombra = 1, ColorFilter? tinte}) {
     if (l == null || luz < 0) return;
     final double k = alto / l.u;
     if (sombra > 0) _brillo(canvas, pies, alto * 0.24, alto * 0.035, 0xFF000000, 0.7 * sombra);
@@ -993,7 +1007,7 @@ class _Pintor extends CustomPainter {
     canvas.save();
     canvas.translate(pies.dx, pies.dy);
     // Respiran: nadie se queda como una foto. Desde los pies, y cada uno a su aire.
-    canvas.scale(espejo ? -1 : 1, 1 + 0.007 * sin(e._t * 2.7 + (espejo ? 1.9 : 0)));
+    canvas.scale(espejo ? -1 : 1, tinte != null ? 1 : 1 + 0.007 * sin(e._t * 2.7 + (espejo ? 1.9 : 0)));
     if (contra != null) {
       final Paint borde = Paint()
         ..filterQuality = FilterQuality.low
@@ -1003,6 +1017,7 @@ class _Pintor extends CustomPainter {
       canvas.drawImageRect(l.imagen, src, dst.shift(Offset(d, -d * 0.6)), borde);
     }
     final Paint p = Paint()..filterQuality = FilterQuality.medium;
+    if (tinte != null) p.colorFilter = tinte;
     if (luz < 1) {
       final int g = (30 + 225 * luz.clamp(0.0, 1.0)).round();
       p.colorFilter = ColorFilter.mode(Color.fromARGB(255, g, g, g), BlendMode.modulate);
@@ -1575,6 +1590,59 @@ class _Pintor extends CustomPainter {
     }
   }
 
+  /// Lo que hace de oro una figura: la luz de la foto, en dorados.
+  static const ColorFilter _oroDeEstatua = ColorFilter.matrix(<double>[
+    0.45, 0.89, 0.17, 0, 45, //
+    0.34, 0.67, 0.13, 0, 25, //
+    0.12, 0.24, 0.05, 0, 0, //
+    0, 0, 0, 1, 0,
+  ]);
+
+  /// Tu estatua en el salón de la fama: sube el pedestal, cae la figura de oro y
+  /// una luz la recorre.
+  void _estatua(Canvas canvas, Size s, double t, double piso, double alto) {
+    final double w = s.width, h = s.height;
+    final double golpe = e._golpe;
+    final double sube = Curves.easeOutCubic.transform(_suave(0.1, golpe - 0.6, t));
+    final double base = piso + h * 0.012;
+    final double tapa = base - h * 0.1 * sube;
+    _sol(canvas, Offset(w * 0.5, tapa - alto * 0.55), t, _suave(golpe - 0.3, golpe + 0.9, t));
+    final double cae = Curves.easeInCubic.transform(_suave(golpe - 0.55, golpe, t));
+    if (t > golpe - 0.55) {
+      _pon(canvas, e._quieto, Offset(w * 0.5, tapa - (1 - cae) * h * 0.55), alto * 0.9,
+          tinte: _oroDeEstatua, contra: const Color(0x99FFE9A8), sombra: cae);
+    }
+    // El pedestal, con su canto y su placa.
+    canvas.drawRect(Rect.fromLTRB(w * 0.24, tapa, w * 0.76, base), Paint()..color = const Color(0xFF3A2410));
+    canvas.drawRect(Rect.fromLTRB(w * 0.24, tapa, w * 0.3, base), Paint()..color = const Color(0xFF54361A));
+    canvas.drawRect(Rect.fromLTRB(w * 0.21, tapa - h * 0.007, w * 0.79, tapa + h * 0.007), Paint()..color = Marca.oro);
+    canvas.drawRect(Rect.fromLTRB(w * 0.21, base - h * 0.004, w * 0.79, base + h * 0.01), Paint()..color = const Color(0xFFB8860B));
+    final double grabado = _suave(golpe + 0.2, golpe + 0.8, t);
+    if (sube > 0.95) {
+      final Rect placa = Rect.fromCenter(center: Offset(w * 0.5, (tapa + base) / 2), width: w * 0.3, height: h * 0.044);
+      canvas.drawRect(placa, Paint()..color = const Color(0xFFE2AE3A));
+      for (int i = 0; i < 3; i++) {
+        _estrella(canvas, Offset(w * (0.42 + 0.08 * i), placa.center.dy),
+            h * 0.012 * _suave(golpe + 0.2 + i * 0.15, golpe + 0.5 + i * 0.15, t), const Color(0xFF5A3A08));
+      }
+    }
+    // La luz que la recorre y los destellos.
+    if (grabado > 0) {
+      final double q = ((t - golpe - 0.3) % 2.0) / 0.9;
+      if (q >= 0 && q < 1) {
+        _brillo(canvas, Offset(w * 0.5 + w * 0.1 * (q - 0.5), tapa - alto * 0.9 * (1 - q)), alto * 0.3, alto * 0.07,
+            0xFFFFF6D8, 0.55 * sin(q * pi));
+      }
+      for (int i = 0; i < 3; i++) {
+        final double p = ((t + i * 0.53) % 1.6) / 0.5;
+        if (p < 1) {
+          _estrella(canvas, Offset(w * (0.34 + 0.32 * _azar(i, 91)), tapa - alto * (0.15 + 0.7 * _azar(i, 92))),
+              h * 0.018 * sin(p * pi), const Color(0xFFFFF6D8));
+        }
+      }
+    }
+  }
+
   void _rico(Canvas canvas, Size s, double t, double piso, double alto) {
     final double w = s.width;
     final double golpe = e._golpe;
@@ -1787,7 +1855,7 @@ class _Pintor extends CustomPainter {
   /// los billetes y las motas de la despedida: todo en una sola malla.
   void _particulas(Canvas canvas, Size s, double t, Cine c) {
     final double desde = t - e._golpe;
-    final bool celebra = esCineDeTitulo(c.tipo) || c.tipo == TipoDeCine.pupilo;
+    final bool celebra = esCineDeTitulo(c.tipo) || c.tipo == TipoDeCine.pupilo || c.tipo == TipoDeCine.salon;
     final bool papel = celebra || c.tipo == TipoDeCine.boda || c.tipo == TipoDeCine.gimnasio;
     if (papel && desde > 0) {
       final bool boda = c.tipo == TipoDeCine.boda;

@@ -29,6 +29,7 @@ enum TipoDeCine {
   heredero,
   rico,
   regreso,
+  salon,
 }
 
 /// Las de ganar algo: de la misma noche, una sola.

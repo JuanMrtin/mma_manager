@@ -43,6 +43,7 @@ import 'theme/marca.dart';
 import 'theme/sin_tiron.dart';
 import 'tutorial.dart';
 import 'widgets/anim.dart';
+import 'widgets/cinematica_ui.dart';
 import 'widgets/desplazar.dart';
 import 'widgets/glow_bar.dart';
 import 'widgets/imagenes_apps.dart';
@@ -1062,6 +1063,9 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
       _teMojas = false;
     });
     await _hecho('');
+    if (!mounted) return;
+    // Lo que se ve como una escena (la boda, un hijo, el salón de la fama).
+    await verCinesPendientes(context, m.cinesPendientes);
     if (!mounted) return;
     if (m.esNocheDeEvento) return _vivirLaNoche();
     if (m.pendingEvent != null) {
