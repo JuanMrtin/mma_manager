@@ -136,6 +136,9 @@ extension DeportesDeLaPartida on Manager {
 
   OrgDeporte? get orgDeLaNoche => scheduledFight == null ? null : orgDeDeporte(scheduledFight!.orgDeporte);
   bool get esDiaDeTorneo => deporteDeLaNoche != null && disciplina(deporteDeLaNoche!).formato == Formato.torneo;
+  /// Un cuadro, sin rival firmado: ese no se mueve. Una velada de tapiz, con
+  /// su rival, sí se puede aplazar como cualquier pelea.
+  bool get torneoQueNoEspera => esDiaDeTorneo && scheduledFight!.atleta <= 0;
 
   // ── EL MUNDO ──────────────────────────────────────────────────────────────
 

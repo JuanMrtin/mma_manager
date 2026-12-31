@@ -503,7 +503,7 @@ extension LoQueDejaCadaDecision on Manager {
   String retrasarLaPelea(int avances) {
     final sf = scheduledFight;
     if (sf == null || weeksUntilFight() > avances + 7) return '';
-    if (esDiaDeTorneo) {
+    if (torneoQueNoEspera) {
       if (weeksUntilFight() > avances) return '';
       seCaeTuPelea('El torneo no espera.');
       return 'Ese torneo ya no lo haces.\n';
