@@ -407,6 +407,7 @@ final List<Capitulo> kCapitulos = [
         'Cada organización tiene el suyo por peso, y hay una lista de los mejores sin mirar el peso.',
         'Estar parado mucho tiempo hace bajar.',
         'En los deportes de federación, los puntos salen de los torneos y caducan.',
+        'Puedes buscar a cualquiera por su nombre y comparar a dos: récord, físico y puesto.',
       ],
       decides: ['Pelear con alguien por debajo de ti: poco que ganar y mucho que perder.', 'Esperar una pelea grande o seguir en marcha.'],
       trae: ['Con tres o cuatro victorias buenas y buen puesto se empieza a hablar del título.'],

@@ -74,6 +74,14 @@ extension _TabRanking on _HomeScreenState {
                   const SizedBox(height: AppSpace.sm),
                 ],
                 FilaLinea(
+                  key: const Key('buscarPeleador'),
+                  titulo: 'Buscar peleador',
+                  icono: Icons.person_search,
+                  color: AppTheme.skin.ink,
+                  margin: const EdgeInsets.only(bottom: AppSpace.sm),
+                  onTap: () => _abrirBuscarPeleador(),
+                ),
+                FilaLinea(
                   titulo: 'Libra por libra',
                   icono: Icons.public,
                   color: AppTheme.skin.ink,
@@ -537,20 +545,14 @@ extension _TabRanking on _HomeScreenState {
 
   /// Ficha de cualquier peleador del ranking: récord, cara a cara contigo y
   /// sus últimas peleas.
-  void _abrirFichaPeleador(Fighter p, League liga) {
+  void _abrirFichaPeleador(Fighter p, League? liga) {
     final Fighter yo = widget.manager.currentFighter;
     final bool soyYo = p.name == yo.name;
     final List<FightRecord> contraTi =
         soyYo ? const [] : yo.history.where((r) => r.opponentName == p.name).toList();
     final int ganadas = contraTi.where((r) => r.result == 'W').length;
     final int perdidas = contraTi.where((r) => r.result == 'L').length;
-    final String puesto = p.rank == 0
-        ? 'Campeón'
-        : p.cinturonPorUnificar == kInterino
-            ? 'Campeón interino'
-            : p.cinturonPorUnificar.isNotEmpty
-            ? 'Campeón de ${p.cinturonPorUnificar}'
-            : (p.rank <= 15 ? '#${p.rank}' : 'Sin ranking');
+    final String puesto = _puestoDe(p, liga);
     Widget cifra(int n, String etiqueta, Color color) => Expanded(
           child: Column(children: [
             Tx('$n', style: AppTheme.stat(size: 34, color: color)),
@@ -571,7 +573,8 @@ extension _TabRanking on _HomeScreenState {
         ),
       ]),
       const SizedBox(height: 2),
-      Tx('$puesto en ${liga.siglas}  ·  ${p.age} años  ·  ${nombrePeso(p.weightClass)}',
+      Tx('${liga == null || widget.manager.estaRetirado(p) ? puesto : '$puesto en ${liga.siglas}'}'
+          '  ·  ${p.age} años  ·  ${nombrePeso(p.weightClass)}',
           style: AppTheme.body(size: 12, color: AppColors.muted)),
       if (!soyYo)
         Tx('Sube a la jaula con unos ${kg(pesoEnLaJaulaDe(p.name, p.power, p.weightClass))}.',
@@ -610,6 +613,22 @@ extension _TabRanking on _HomeScreenState {
                   _filaPelea(p.history[i]),
                 ],
               ]),
+      ),
+      const SizedBox(height: AppSpace.md),
+      if (!soyYo) ...[
+        CtaButton(
+          key: const Key('compararConmigo'),
+          label: 'Comparar conmigo',
+          icon: Icons.compare_arrows,
+          onPressed: () => _abrirComparador(yo, p),
+        ),
+        const SizedBox(height: AppSpace.sm),
+      ],
+      GhostButton(
+        key: const Key('compararCon'),
+        label: 'Comparar con otro',
+        icon: Icons.person_search,
+        onPressed: () => _abrirBuscarPeleador(contra: p),
       ),
     ]);
   }

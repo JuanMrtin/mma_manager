@@ -37,6 +37,11 @@ extension _AppBuscar on _HomeScreenState {
         (id: id, titulo: titulo, donde: donde, claves: claves, icono: icono, abrir: abrir);
 
     final List<Hallazgo> todo = [
+      h('peleadores', 'Buscar y comparar peleadores', 'Ranking · Buscar peleador',
+          'ficha, rival, récord, comparador, quién es', Icons.person_search, fuera(() {
+            _onItemTapped(3);
+            _abrirBuscarPeleador();
+          })),
       h('saldo', 'Lo que tienes y lo que gastas', 'Móvil · Dinero · Resumen',
           'saldo, banco, cuentas, balance, ingresos, patrimonio, los más ricos', Icons.account_balance,
           app('dinero', 'resumen')),
