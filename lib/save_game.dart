@@ -1285,6 +1285,7 @@ class SaveGame {
     'ultimoEncuentro': m.ultimoEncuentro,
     'ultimaAparicion': m.ultimaAparicion,
     'cambioDeImagen': m.ultimoCambioDeImagen,
+    'estilo': m.estilo.toJson(),
     'rivalesEstudiados': [...m.rivalesEstudiados],
     'candidatosDePrueba': m.candidatosDePrueba,
     'ultimasPruebas': m.ultimasPruebas,
@@ -2017,6 +2018,7 @@ class SaveGame {
     m.ultimoEncuentro = _i(d['ultimoEncuentro'], -99);
     m.ultimaAparicion = _i(d['ultimaAparicion'], -99);
     m.ultimoCambioDeImagen = _i(d['cambioDeImagen'], -99);
+    m.estilo = TuEstilo.fromJson(d['estilo']);
     m.rivalesEstudiados = {for (final x in (d['rivalesEstudiados'] as List? ?? const [])) '$x'};
     m.candidatosDePrueba = [for (final x in (d['candidatosDePrueba'] as List? ?? const [])) '$x'];
     m.ultimasPruebas = _i(d['ultimasPruebas'], -99);

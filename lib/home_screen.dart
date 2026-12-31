@@ -154,6 +154,7 @@ import 'entrenador_pro.dart';
 import 'widgets/selector_de_rol.dart';
 import 'phone/apps_de_oficio.dart';
 import 'phone/app_buzon.dart';
+import 'phone/app_estilo.dart';
 import 'phone/app_mensajes.dart';
 import 'phone/app_prensa.dart';
 import 'phone/app_tubo.dart';
@@ -855,6 +856,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           opponentFighter: opponent,
           cornerman: m.esquinaDeLaPelea,
           referee: m.assignedReferee,
+          estilo: m.estilo,
+          pais: m.paisDelJugador,
           cartel: cartel,
           asaltos: asaltos,
           porTitulo: _esPorTitulo(opponent) || m.scheduledFight!.interino,
@@ -932,6 +935,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           opponentFighter: rival,
           cornerman: m.esquinaDeLaPelea,
           referee: m.assignedReferee,
+          estilo: m.estilo,
+          pais: m.paisDelJugador,
           cartel: otro != null
               ? '$noche  ·  ${m.reglasDeLaNoche}'
               : m.scheduledFight!.kick ? '$noche  ·  Kickboxing, a 3 asaltos' : '$noche  ·  Boxeo, a 12 asaltos',

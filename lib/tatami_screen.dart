@@ -241,6 +241,8 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
         momentosEnVideo: widget.momentosEnVideo,
         cornerman: m.esquinaDeLaPelea,
         referee: m.assignedReferee,
+        estilo: m.estilo,
+        pais: m.paisDelJugador,
         cartel: '${_c.nombre}  ·  ${_c.ronda(antes)}',
         asaltos: r.asaltos,
         minutosPorAsalto: r.minutos,
@@ -285,7 +287,16 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     if (_c.hechos.isEmpty && !_salidaVista && hayCinematicas(context)) {
       _salidaVista = true;
       final Fighter yo = m.currentFighter;
-      verCine(context, Cine(tipo: TipoDeCine.salida, nombre: yo.name, apodo: yo.nickname, detalle: _c.nombre, deporte: _x.deporte))
+      verCine(
+              context,
+              Cine(
+                  tipo: TipoDeCine.salida,
+                  nombre: yo.name,
+                  apodo: yo.nickname,
+                  detalle: _c.nombre,
+                  deporte: _x.deporte,
+                  bandera: m.estilo.bandera ? m.paisDelJugador : '',
+                  efecto: m.estilo.efecto))
           .then((_) {
         if (mounted) _salir();
       });

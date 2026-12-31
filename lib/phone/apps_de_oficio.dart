@@ -25,7 +25,6 @@ import '../widgets/tx.dart';
 import '../agencia_pro.dart' show valorDeMercado;
 import '../world_sim.dart' show ligaDeEtiqueta;
 import '../widgets/por_partes.dart';
-import 'cambio_de_imagen.dart';
 
 part 'apps_realismo.dart';
 
@@ -95,40 +94,6 @@ class _AppImagenState extends _EstadoDeApp<AppImagen> {
   Widget build(BuildContext context) {
     final f = m.currentFighter;
     return pagina(key: const Key('appImagen'), [
-      PanelCard(
-        etiqueta: 'Tu canción de entrada',
-        icono: Icons.music_note,
-        children: [
-          for (final c in CancionDeEntrada.values)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: FilaLinea(
-                key: Key('cancion-${c.name}'),
-                titulo: m.cancionDeEntrada == c ? '${nombreDeLaCancion(c)} · ${traducir('ahora')}' : nombreDeLaCancion(c),
-                detalle: descripcionDeLaCancion(c),
-                icono: m.cancionDeEntrada == c ? Icons.check_circle : Icons.music_note,
-                color: m.cancionDeEntrada == c ? AppColors.success : null,
-                margin: EdgeInsets.zero,
-                onTap: () => hecho(() {
-                  m.ponerCancion(c);
-                  return '';
-                }()),
-              ),
-            ),
-        ],
-      ),
-      PanelCard(
-        etiqueta: 'Tu aspecto',
-        icono: Icons.content_cut,
-        children: [
-          linea('Peinado, barba y tatuajes', 'Así se te ve al competir. En las redes se nota.',
-              trailing: boton('Cambiar', () async {
-                await Navigator.of(context).push(MaterialPageRoute<void>(
-                    builder: (_) => CambioDeImagenScreen(manager: m, alCambiar: widget.alCambiar)));
-                if (mounted) setState(() {});
-              }, key: const Key('cambiarImagen'))),
-        ],
-      ),
       PanelCard(
         etiqueta: 'Fuera del gimnasio',
         icono: Icons.people,

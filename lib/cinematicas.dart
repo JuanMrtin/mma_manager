@@ -9,6 +9,7 @@
 // (`Manager.cinesPendientes`, que no se guarda) y la pantalla los enseña
 // (widgets/cinematica_ui.dart). No deciden nada: solo se ven.
 import 'disciplinas.dart' show Deporte;
+import 'imagen.dart' show EfectoDeSalida;
 import 'portadas.dart';
 
 enum TipoDeCine {
@@ -59,6 +60,11 @@ class Cine {
     this.recordRival = '',
     this.apodoRival = '',
     this.antes,
+    this.bandera = '',
+    this.capucha = false,
+    this.efecto = EfectoDeSalida.deSiempre,
+    this.camiseta = -1,
+    this.publico = 0,
   });
 
   final TipoDeCine tipo;
@@ -91,6 +97,17 @@ class Cine {
 
   /// El cinturón que ya tenías, al ser campeón de dos pesos.
   final Portada? antes;
+
+  /// Tu manera de salir (lib/imagen.dart): con la bandera de este país ('' sin
+  /// ella), con capucha y con qué luces.
+  final String bandera;
+  final bool capucha;
+  final EfectoDeSalida efecto;
+
+  /// El color de tu camiseta en la grada (índice de [kColoresDeRopa], -1 si no
+  /// la vendes) y qué parte del público la lleva.
+  final int camiseta;
+  final double publico;
 }
 
 /// Lo que se junta en la cola: como mucho unas pocas, y de ganar un título una.

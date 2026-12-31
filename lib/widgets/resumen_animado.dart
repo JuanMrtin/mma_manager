@@ -25,6 +25,7 @@ import 'package:flutter/services.dart';
 
 import '../app_prefs.dart';
 import '../aspecto.dart';
+import '../imagen.dart';
 import '../cicatrices.dart';
 import '../disciplinas.dart';
 import '../firma.dart';
@@ -34,6 +35,7 @@ import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/marca.dart';
 import '../traduccion/traducir.dart';
+import 'banderas.dart';
 import 'kit.dart';
 import 'tx.dart';
 
@@ -73,6 +75,11 @@ class ResumenAnimado extends StatefulWidget {
 
   /// Dónde se celebra, según la promotora (lo pone la pantalla del combate).
   static Recinto recinto = Recinto.deSiempre;
+
+  /// Cómo celebras tus victorias y con qué bandera (lo pone la pantalla del
+  /// combate; lib/imagen.dart).
+  static Celebracion celebracion = Celebracion.brazos;
+  static String miPais = 'España';
 
   /// Si toca verlo en 3D (aparcado: [AppPrefs.hay3d]): lo elegido en Ajustes, y
   /// solo en la jaula.
@@ -290,7 +297,8 @@ class ResumenAnimado extends StatefulWidget {
 
   static String _claveDelMovimiento(
           List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, bool vivo, bool soloPunos) =>
-      '${ms[k].tipo.name}|${ms[k].tono}|${ms[k].asalto}|$k|${ms[k].texto}|$empate|${arma?.name}|$vivo|$soloPunos';
+      '${ms[k].tipo.name}|${ms[k].tono}|${ms[k].asalto}|$k|${ms[k].texto}|$empate|${arma?.name}|$vivo|$soloPunos'
+      '${_celebrasEn(ms[k]) ? '|${ResumenAnimado.celebracion.name}' : ''}';
 
   @override
   State<ResumenAnimado> createState() => _ResumenAnimadoState();
@@ -1422,8 +1430,73 @@ ArmaDeFinal? _armaDelMomento(List<MomentoClave> ms, int k, ArmaDeFinal? arma) {
   };
 }
 
-_Guion _guionDelMomento(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, {bool soloPunos = false}) =>
-    _guionDe(ms[k].tipo, empate: empate, texto: ms[k].texto, arma: _armaDelMomento(ms, k, arma), soloPunos: soloPunos);
+_Guion _guionDelMomento(List<MomentoClave> ms, int k, bool empate, ArmaDeFinal? arma, {bool soloPunos = false}) {
+  final _Guion g =
+      _guionDe(ms[k].tipo, empate: empate, texto: ms[k].texto, arma: _armaDelMomento(ms, k, arma), soloPunos: soloPunos);
+  return _celebrasEn(ms[k]) ? _conTuCelebracion(g, ResumenAnimado.celebracion) : g;
+}
+
+/// Si en este momento ganas tú y se ve cómo lo celebras.
+bool _celebrasEn(MomentoClave m) =>
+    m.tono > 0 &&
+    (m.tipo == TipoDeMomento.ko || m.tipo == TipoDeMomento.sumisionFinal || m.tipo == TipoDeMomento.decision) &&
+    ResumenAnimado.celebracion != Celebracion.brazos;
+
+/// Las dos posturas entre las que se mueve cada celebración.
+(_Postura, _Postura) _posturasDe(Celebracion c) => switch (c) {
+      Celebracion.brazos => (_victoriaP, _victoria2P),
+      Celebracion.rodillas => (_deRodillasP, _deRodillas2P),
+      Celebracion.baile => (_baileP, _baile2P),
+      Celebracion.senalar => (_senalarP, _senalar2P),
+      Celebracion.reverencia => (_reverenciaP, _reverencia2P),
+      Celebracion.musculo => (_musculoP, _musculo2P),
+      Celebracion.bandera => (_banderaP, _bandera2P),
+    };
+
+const _Postura _deRodillasP =
+    _Postura(y: 0.27, tronco: -12, cabeza: -30, hD: 140, cD: 170, hT: 215, cT: 190, mD: 8, rD: -90, mT: -4, rT: -90);
+const _Postura _deRodillas2P =
+    _Postura(y: 0.27, tronco: 10, cabeza: 25, hD: 40, cD: 150, hT: 30, cT: 140, mD: 8, rD: -90, mT: -4, rT: -90);
+const _Postura _baileP = _Postura(y: 0.46, tronco: 12, cabeza: -5, hD: 80, cD: 150, hT: -40, cT: 20, mD: 30, rD: -15, mT: -8, rT: -30);
+const _Postura _baile2P = _Postura(y: 0.46, tronco: -10, cabeza: 5, hD: -35, cD: 25, hT: 75, cT: 160, mD: 8, rD: -30, mT: -28, rT: 12);
+const _Postura _senalarP = _Postura(tronco: 6, cabeza: -10, hD: 98, cD: 96, hT: -8, cT: 20, mD: 16, rD: 0, mT: -16, rT: -6);
+const _Postura _senalar2P = _Postura(tronco: -4, cabeza: -18, hD: 125, cD: 118, hT: -12, cT: 16, mD: 16, rD: 0, mT: -16, rT: -6);
+const _Postura _reverenciaP = _Postura(tronco: 46, cabeza: 30, hD: 4, cD: 10, hT: -4, cT: 6, mD: 4, rD: 0, mT: -4, rT: 0);
+const _Postura _reverencia2P = _Postura(tronco: 8, cabeza: 4, hD: 8, cD: 14, hT: -6, cT: 8, mD: 5, rD: 0, mT: -5, rT: 0);
+const _Postura _musculoP = _Postura(tronco: -6, cabeza: -6, hD: 92, cD: 182, hT: 268, cT: 178, mD: 20, rD: -4, mT: -20, rT: -4);
+const _Postura _musculo2P = _Postura(y: 0.47, tronco: 12, cabeza: 4, hD: 78, cD: 170, hT: 282, cT: 190, mD: 28, rD: -16, mT: -28, rT: -16);
+const _Postura _banderaP = _Postura(tronco: -4, cabeza: -10, hD: 128, cD: 158, hT: 232, cT: 202, mD: 12, rD: 0, mT: -12, rT: 0);
+const _Postura _bandera2P = _Postura(tronco: 2, cabeza: -6, hD: 116, cD: 150, hT: 240, cT: 210, mD: 20, rD: -6, mT: -18, rT: -10);
+
+bool _mismaPostura(_Postura a, _Postura b) =>
+    a.tronco == b.tronco && a.cabeza == b.cabeza && a.hD == b.hD && a.cD == b.cD && a.hT == b.hT && a.cT == b.cT && a.mD == b.mD && a.rD == b.rD;
+
+/// El mismo final, pero tu celebración en vez de los brazos en alto.
+_Guion _conTuCelebracion(_Guion g, Celebracion c) {
+  final (_Postura a, _Postura b) = _posturasDe(c);
+  _Postura cambia(_Postura p) => _mismaPostura(p, _victoriaP)
+      ? a.en(p.x, p.mira)
+      : (_mismaPostura(p, _victoria2P) ? b.en(p.x, p.mira) : p);
+  return _Guion(
+    ms: g.ms,
+    claves: [
+      for (final k in g.claves) _Clave(k.t, cambia(k.a), k.r, arbitro: k.arbitro, curva: k.curva, capas: k.capas),
+    ],
+    golpes: g.golpes,
+    planos: g.planos,
+    sonidos: g.sonidos,
+    foto: g.foto,
+    tRotulo: g.tRotulo,
+    rotulo: g.rotulo,
+    grande: g.grande,
+    llave: g.llave,
+    junta: g.junta,
+    apuro: g.apuro,
+    agarres: g.agarres,
+    soloHombro: g.soloHombro,
+    losDosPegan: g.losDosPegan,
+  );
+}
 
 /// Con qué se puede acabar en el boxeo: con los puños. Lo demás, un cruzado.
 ArmaDeFinal? _armaDeBoxeo(ArmaDeFinal? arma) => switch (arma) {
@@ -2631,6 +2704,14 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
 
   MomentoClave get _m => widget.momentos[_i];
 
+  /// Cuánto se ve la bandera en [t]: sale justo al subir los brazos con ella.
+  static double _asomaLaBandera(_Guion g, double t) {
+    for (final k in g.claves) {
+      if (_mismaPostura(k.a, _banderaP)) return ((t - k.t + 0.05) / 0.08).clamp(0.0, 1.0);
+    }
+    return 0;
+  }
+
   /// Lo que dura la cortinilla que abre cada momento, en segundos.
   static const double _cortinilla = 0.5;
 
@@ -2773,6 +2854,7 @@ class _ResumenAnimadoState extends State<ResumenAnimado> with SingleTickerProvid
       confeti: esFinal && ganasTu && segRotulo >= 0 ? (_quieto ? 1.2 : segRotulo) : -1,
       colorConfeti: _colorDelActor,
       bullicio: esFinal && segRotulo >= 0 ? 1 : (temblor / 9).clamp(0.0, 1.0),
+      bandera: ganasTu ? _asomaLaBandera(g, t) : 0,
     );
   }
 
@@ -3178,6 +3260,9 @@ class _Aspecto {
   /// Lo que le han dejado las peleas en la cara (lib/cicatrices.dart).
   final Senales? senales;
 
+  /// El corte del pantalón ([kCortesDePantalon]).
+  final int corte;
+
   /// Todo lo que se ve de su cabeza: dos con la misma son la misma imagen.
   late final Object clave = (esquina, piel, pelo, peinado, barba, coliflor, arbitro, senales?.clave ?? 0);
 
@@ -3191,10 +3276,15 @@ class _Aspecto {
       this.tatuajePecho = false,
       this.coliflor = false,
       this.senales,
+      Color? pantalon,
+      Color? franja,
+      this.corte = 0,
       this.arbitro = false})
       : contorno = Color.lerp(Marca.tinta, esquina, arbitro ? 0 : 0.08)!.withValues(alpha: 0.62),
-        calzon = arbitro ? const Color(0xFF2B2E35) : _tele(Color.lerp(esquina, const Color(0xFF221B1D), 0.3)!),
-        calzonLuz = arbitro ? const Color(0xFF454A55) : _tele(Color.lerp(esquina, const Color(0xFFE8E2DC), 0.42)!),
+        calzon = arbitro ? const Color(0xFF2B2E35) : pantalon ?? _tele(Color.lerp(esquina, const Color(0xFF221B1D), 0.3)!),
+        calzonLuz = arbitro
+            ? const Color(0xFF454A55)
+            : franja ?? _tele(Color.lerp(pantalon ?? esquina, const Color(0xFFE8E2DC), 0.42)!),
         // Los guantes de MMA son negros; la esquina, en la cincha y el ribete.
         guante = arbitro ? const Color(0xFF3B4A7A) : _tele(Color.lerp(const Color(0xFF1E1C1D), esquina, 0.14)!);
 
@@ -3210,6 +3300,9 @@ class _Aspecto {
         tatuajePecho: e.tatuajes == 4,
         coliflor: (s?.oreja ?? 0) > 0,
         senales: s,
+        pantalon: e.pantalon == 0 ? null : kColoresDeRopa[e.pantalon - 1],
+        franja: e.franja == 0 ? null : kColoresDeRopa[e.franja - 1],
+        corte: e.corte,
       );
 
   factory _Aspecto.de(String nombre, Color esquina, {_Aspecto? distintoDe}) {
@@ -3340,6 +3433,9 @@ class _Fotograma {
   /// Con el escenario renderizado (luchadores en 3D) en vez del dibujado.
   final bool escenario3d;
 
+  /// Cuánto asoma tu bandera al celebrar (0 a 1).
+  final double bandera;
+
   const _Fotograma({
     required this.seg,
     required this.lento,
@@ -3370,6 +3466,7 @@ class _Fotograma {
     required this.bullicio,
     this.sprites = const [],
     this.escenario3d = false,
+    this.bandera = 0,
   });
 }
 
@@ -3609,6 +3706,14 @@ class _Escena extends CustomPainter {
     }
     if (arb != null) _luchador(canvas, arb, _ref, 0);
     final _Huesos ha = f.actor, hr = f.receptor;
+    // La bandera, entre tus dos puños y por detrás de ti.
+    if (f.bandera > 0) {
+      final Offset de = ha.punoT, a = ha.punoD;
+      pintarBandera(canvas, ResumenAnimado.miPais, (u, v) {
+        final Offset arriba = Offset.lerp(de, a, u)! + Offset(0, sin(u * pi) * 0.035);
+        return arriba + Offset(v * sin(u * 5 - f.seg * 5) * 0.012, v * (0.36 + sin(u * 7 - f.seg * 6) * 0.022));
+      }, fase: f.seg * 6, alfa: f.bandera);
+    }
     final _Aspecto aa = f.aspectoActor, ar = f.aspectoReceptor;
     final double da = f.dueleActor, dr = f.dueleReceptor;
     final int atras = f.atrasDelante;
@@ -4932,7 +5037,24 @@ class _Escena extends CustomPainter {
           ..color = luz.withValues(alpha: 0.9)
           ..strokeWidth = 0.016
           ..strokeCap = StrokeCap.butt;
-        c.drawLine(h.cadera - uM * 0.04 - n * 0.014, bajo - n * 0.018 + uM * 0.01, panel);
+        // A dos colores, la mitad de delante; con la cintura ancha, sin panel.
+        if (a.corte == 3) {
+          c.drawPath(
+              Path()
+                ..addPolygon(
+                    [h.cadera - uM * 0.3, bajo + uM * 0.3, bajo + uM * 0.3 + n * 0.3, h.cadera - uM * 0.3 + n * 0.3], true),
+              Paint()..color = luz);
+        } else if (a.corte == 2) {
+          c.drawLine(
+              arribaPantalon + fT * 0.14 - ejeT * 0.024,
+              arribaPantalon - fT * 0.14 - ejeT * 0.024,
+              Paint()
+                ..color = luz
+                ..strokeWidth = 0.04);
+        } else {
+          c.drawLine(h.cadera - uM * 0.04 - n * 0.014, bajo - n * 0.018 + uM * 0.01, panel);
+          if (a.corte == 1) c.drawLine(h.cadera - uM * 0.04 + n * 0.03, bajo + n * 0.026 + uM * 0.01, panel);
+        }
         final Paint filo = Paint()
           ..color = _enSombra(calzon)
           ..strokeWidth = 0.0035;
@@ -6278,9 +6400,42 @@ _Postura _paso(double fase) {
 
 Future<void> cargarTexturasDeCine() => _Texturas.cargar();
 
+/// La capucha de la salida: tapa la coronilla y la nuca y cae sobre los
+/// hombros, dejando la cara a la vista.
+void _capuchaEn(Canvas c, _Huesos h, Color esquina) {
+  const double r = _rCabeza;
+  final Offset arriba = h.arribaCabeza, frente = Offset(-arriba.dy, arriba.dx) * h.mira;
+  Offset p(double f, double u) => h.cabeza + frente * (f * r) + arriba * (u * r);
+  void curva(Path path, Offset a, Offset b, Offset d) => path.cubicTo(a.dx, a.dy, b.dx, b.dy, d.dx, d.dy);
+  final Path tela = Path()..moveTo(p(0.85, 0.85).dx, p(0.85, 0.85).dy);
+  curva(tela, p(0.35, 1.6), p(-1.05, 1.55), p(-1.35, 0.25));
+  curva(tela, p(-1.5, -0.6), p(-1.25, -1.45), p(-1.05, -2.1));
+  curva(tela, p(-0.5, -1.75), p(0.05, -1.55), p(0.25, -1.3));
+  curva(tela, p(-0.35, -1.05), p(-0.7, -0.45), p(-0.55, 0.2));
+  curva(tela, p(-0.4, 0.95), p(0.2, 1.15), p(0.85, 0.85));
+  tela.close();
+  c.drawPath(tela, Paint()..color = Color.lerp(esquina, const Color(0xFF15110F), 0.4)!);
+  c.drawPath(
+      tela,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.008
+        ..color = Marca.tinta);
+  // El forro del borde, que enmarca la cara.
+  final Path borde = Path()..moveTo(p(0.85, 0.85).dx, p(0.85, 0.85).dy);
+  curva(borde, p(0.2, 1.15), p(-0.4, 0.95), p(-0.55, 0.2));
+  curva(borde, p(-0.7, -0.45), p(-0.35, -1.05), p(0.25, -1.3));
+  c.drawPath(
+      borde,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.018
+        ..color = Color.lerp(esquina, const Color(0xFFF4F2EC), 0.35)!);
+}
+
 /// Dibuja a [nombre] (con su aspecto y sus cicatrices) en una imagen propia.
 LuchadorDeCine dibujarLuchadorDeCine(String nombre, Color esquina, PoseDeCine pose,
-    {required double alto, double fase = 0, AspectoElegido? aspecto}) {
+    {required double alto, double fase = 0, AspectoElegido? aspecto, bool capucha = false}) {
   final _Aspecto a = aspecto != null ? _Aspecto.elegido(aspecto, esquina, Senales.registro[nombre]) : _Aspecto.de(nombre, esquina);
   final _Postura p = switch (pose) {
     PoseDeCine.guardia => _guardia(0, 1, 0.3),
@@ -6306,6 +6461,7 @@ LuchadorDeCine dibujarLuchadorDeCine(String nombre, Color esquina, PoseDeCine po
   c.translate(pies.dx, pies.dy);
   c.scale(u);
   e._luchador(c, h, a, 0);
+  if (capucha) _capuchaEn(c, h, esquina);
   final ui.Picture dibujo = grabadora.endRecording();
   final ui.Image imagen = dibujo.toImageSync(ancho, largo);
   dibujo.dispose();
