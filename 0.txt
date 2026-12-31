@@ -1,0 +1,112 @@
+== mma 801: 2042 edad 27 7-8-1 (3 KO, 1 SUB) peleas jugadas 55 vive de jaula entrenando cargas 19 cambios retirarse×1, hacerse entrenador×1
+== mma 802: 2030 edad 33 27-11-0 (8 KO, 13 SUB) peleas jugadas 16 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== mma 803: 2042 edad 31 11-3-0 (3 KO, 1 SUB) peleas jugadas 56 vive de boxeo entrenando cargas 17 cambios vivir de boxeo×1, entrar por MPL×1, retirarse×1, hacerse entrenador×1
+== mma 804: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 55 vive de sambo retirado cargas 18 cambios vivir de sambo×1, retirarse×1
+== mma 805: 2042 edad 38 21-2-0 (3 KO, 9 SUB) peleas jugadas 58 vive de sinGi cargas 19 cambios retirarse×1, volver a pelear×1
+== mma 806: 2042 edad 36 18-1-0 (4 KO, 4 SUB) peleas jugadas 27 vive de jaula retirado cargas 11 cambios retirarse×1
+== mma 807: 2042 edad 39 27-5-0 (8 KO, 6 SUB) peleas jugadas 54 vive de jaula retirado cargas 19 cambios 
+== mma 808: 2042 edad 39 24-3-0 (12 KO, 7 SUB) peleas jugadas 37 vive de jaula retirado cargas 14 cambios retirarse×1
+== mma 809: 2042 edad 37 26-3-0 (9 KO, 11 SUB) peleas jugadas 46 vive de jaula retirado cargas 17 cambios 
+== mma 810: 2042 edad 38 1-0-0 (1 KO, 0 SUB) peleas jugadas 4 vive de jaula retirado cargas 3 cambios retirarse×1
+== mma 811: 2042 edad 35 18-9-0 (4 KO, 3 SUB) peleas jugadas 63 vive de jaula entrenando cargas 20 cambios vivir de karate×1, entrar por SLV×1, hacerse entrenador×1
+== mma 812: 2042 edad 39 28-5-0 (14 KO, 6 SUB) peleas jugadas 42 vive de jaula retirado cargas 16 cambios 
+== mma 813: 2042 edad 26 11-7-0 (1 KO, 2 SUB) peleas jugadas 54 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1
+== mma 814: 2036 edad 33 17-10-0 (0 KO, 1 SUB) peleas jugadas 35 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== mma 815: 2042 edad 34 30-6-0 (11 KO, 8 SUB) peleas jugadas 52 vive de jaula cargas 20 cambios 
+== mma 816: 2043 edad 36 31-3-0 (21 KO, 6 SUB) peleas jugadas 55 vive de jaula cargas 18 cambios vivir de sanda×1, entrar por JSK×1, retirarse×1, volver a pelear×1
+== mma 817: 2042 edad 35 37-1-0 (18 KO, 10 SUB) peleas jugadas 50 vive de judo cargas 18 cambios retirarse×1, volver a pelear×1, vivir de judo×1
+== mma 818: 2042 edad 37 27-3-0 (12 KO, 9 SUB) peleas jugadas 62 vive de jaula retirado cargas 19 cambios vivir de karate×1, entrar por CBC×1, retirarse×1
+== mma 819: 2042 edad 37 29-5-0 (15 KO, 7 SUB) peleas jugadas 52 vive de jaula retirado cargas 14 cambios retirarse×1
+== mma 820: 2042 edad 39 22-0-0 (8 KO, 9 SUB) peleas jugadas 31 vive de jaula retirado cargas 14 cambios 
+== mma 821: 2042 edad 36 33-3-0 (11 KO, 9 SUB) peleas jugadas 63 vive de jaula cargas 20 cambios 
+== mma 822: 2042 edad 38 19-0-0 (6 KO, 6 SUB) peleas jugadas 39 vive de jaula retirado cargas 13 cambios retirarse×1
+== mma 823: 2042 edad 36 34-4-0 (8 KO, 18 SUB) peleas jugadas 51 vive de jaula retirado cargas 19 cambios 
+== mma 824: 2040 edad 22 1-1-0 (0 KO, 0 SUB) peleas jugadas 10 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== mma 825: 2042 edad 30 12-8-0 (3 KO, 2 SUB) peleas jugadas 64 vive de jaula entrenando cargas 20 cambios vivir de kickboxing×1, retirarse×1, hacerse entrenador×1
+== mma 826: 2042 edad 34 28-2-1 (6 KO, 13 SUB) peleas jugadas 67 vive de libre cargas 20 cambios vivir de lethwei×1, vivir de libre×1
+== mma 827: 2042 edad 27 11-5-0 (4 KO, 2 SUB) peleas jugadas 64 vive de jaula entrenando cargas 20 cambios hacerse entrenador×1
+== mma 828: 2042 edad 36 14-7-0 (4 KO, 4 SUB) peleas jugadas 61 vive de greco retirado cargas 19 cambios vivir de greco×1
+== mma 829: 2042 edad 25 7-3-0 (3 KO, 2 SUB) peleas jugadas 57 vive de jaula entrenando cargas 20 cambios vivir de muayThai×1, entrar por MPL×1, hacerse entrenador×1
+== mma 830: 2042 edad 38 2-0-0 (0 KO, 2 SUB) peleas jugadas 5 vive de jaula retirado cargas 3 cambios retirarse×1
+== mma 831: 2042 edad 22 8-2-0 (3 KO, 0 SUB) peleas jugadas 34 vive de jaula entrenando cargas 14 cambios retirarse×1, hacerse entrenador×1
+== mma 832: 2042 edad 41 0-0-0 (0 KO, 0 SUB) peleas jugadas 20 vive de jaula retirado cargas 6 cambios vivir de boxeoAmateur×1, entrar por IMAF×1, retirarse×1
+== mma 833: 2042 edad 36 5-1-0 (1 KO, 2 SUB) peleas jugadas 11 vive de jaula retirado cargas 6 cambios retirarse×1
+== mma 834: 2042 edad 37 10-1-0 (6 KO, 1 SUB) peleas jugadas 24 vive de boxeo retirado cargas 8 cambios retirarse×1
+== mma 835: 2042 edad 36 23-1-0 (12 KO, 4 SUB) peleas jugadas 77 vive de jaula cargas 20 cambios vivir de sambo×1, vivir de fullContact×1, vivir de callejera×1, entrar por BKC×1
+== mma 836: 2042 edad 32 17-7-0 (1 KO, 4 SUB) peleas jugadas 66 vive de jaula entrenando cargas 18 cambios vivir de callejera×1, entrar por DPT×1, hacerse entrenador×1
+== mma 837: 2042 edad 40 14-0-0 (8 KO, 4 SUB) peleas jugadas 20 vive de jaula retirado cargas 9 cambios retirarse×1
+== mma 838: 2042 edad 37 27-1-0 (13 KO, 12 SUB) peleas jugadas 46 vive de jaula retirado cargas 15 cambios retirarse×1
+== mma 839: 2042 edad 39 16-2-0 (5 KO, 3 SUB) peleas jugadas 48 vive de jaula retirado cargas 18 cambios entrar por PFC×1
+== mma 840: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 3 vive de jaula retirado cargas 3 cambios retirarse×1
+
+!! x1 ajeno a boxeo en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Su agente de marketing te llama directamente. 'X quiere
+     [mma 803 2027/7 boxeo] OFERTA DE PATROCINIO. Navix Athletes /  / Su agente de marketing te llama directamente. 'Navix Athletes quiere tu cara en su campaña. +$350/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $200 por cada victoria. [FIRMAR (+$350/mes)] [DECLINAR] []
+       antes: 2027/6 entrenar · 2027/6 entrenar · 2027/6 representante · 2027/6 entrenar · 2027/6 entrenar · 2027/6 entrenar · 2027/6 entrenar · 2027/6 descansar · 2027/6 entrenar · 2027/6 entrenar · 2027/6 entrenar en casa · 2027/7 entrenar
+!! x1 ajeno a sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [mma 805 2036/3 sinGi] Firmado contra Alan Sanches. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2036/3 decidir «El del autobús» · 2036/3 entrenar · 2036/3 entrenar · 2036/3 pedir a la casa cambio gr.ufa · 2036/3 cambiar de imagen · 2036/3 entrenar en casa · 2036/3 entrenar · 2036/3 decidir «Cara a cara con Moi Fernández» · 2036/3 entrenar · 2036/3 entrenar · 2036/3 noche de boxeo · 2036/3 firmar gr.ufa
+!! x1 de la jaula viviendo de sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [mma 805 2036/3 sinGi] Firmado contra Alan Sanches. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2036/3 decidir «El del autobús» · 2036/3 entrenar · 2036/3 entrenar · 2036/3 pedir a la casa cambio gr.ufa · 2036/3 cambiar de imagen · 2036/3 entrenar en casa · 2036/3 entrenar · 2036/3 decidir «Cara a cara con Moi Fernández» · 2036/3 entrenar · 2036/3 entrenar · 2036/3 noche de boxeo · 2036/3 firmar gr.ufa
+!! x1 de la jaula viviendo de sinGi en resultado de la noche: «UFA» · Ganas a X por KO en el asalto #. El cinturón de X se va contigo.
+Cobras $#K. Tu 
+     [mma 805 2036/6 sinGi] Ganas a Fernando Montero por KO en el asalto 11. El cinturón de Zufa Boxing se va contigo. / Cobras $907.3K. Tu representante, $47.8K. / En UFA lo han visto todos, también los que llevan lo tuyo.
+       antes: 2036/6 entrenar · 2036/6 entrenar · 2036/6 entrenar · 2036/6 entrenar · 2036/6 entrenar · 2036/6 entrenar · 2036/6 entrenar · 2036/6 descansar · 2036/6 descansar · 2036/6 entrenar · 2036/6 entrenar · 2036/6 noche de boxeo
+!! x1 de la jaula viviendo de sinGi en resultado de la noche: «UFA» · Ganas a X por KO en el asalto #. El cinturón de X se va contigo.
+Cobras $#M. Tu 
+     [mma 805 2036/10 sinGi] Ganas a Ayumu Tanaka por KO en el asalto 5. El cinturón de Zufa Boxing se va contigo. / Cobras $1.17M. Tu representante, $160.2K. / En UFA lo han visto todos, también los que llevan lo tuyo.
+       antes: 2036/10 entrenar · 2036/10 entrenar · 2036/10 decidir «Sesión de Fotos» · 2036/10 entrenar · 2036/10 representante · 2036/10 entrenar · 2036/10 entrenar · 2036/10 entrenar · 2036/10 entrenar · 2036/10 entrenar · 2036/10 entrenar · 2036/10 noche de boxeo
+!! x1 de la jaula viviendo de libre en buzón de Hemeroteca: «UFA» · Antes de ser campeón de UFA, X perdió con YO. Fue en #, y casi nadie lo vio.
+     [mma 826 2040/5 libre] Antes de ser campeón de UFA, Dylan Durand perdió con Juan Prueba. Fue en 2036, y casi nadie lo vio.
+       antes: 2040/4 noche de libre · 2040/4 escribir a lb.comarca · 2040/4 entrenar · 2040/4 decidir «La puerta no estaba forzada» · 2040/4 firmar lb.comarca · 2040/4 entrenar · 2040/4 entrenar · 2040/4 entrenar · 2040/4 entrenar · 2040/4 entrenar en casa · 2040/4 descansar · 2040/4 entrenar
+!! x1 ajeno a boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [mma 834 2031/5 boxeo] Firmado contra Joshua Lee. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2031/4 entrenar · 2031/4 entrenar · 2031/4 entrenar · 2031/4 entrenar · 2031/4 entrenar · 2031/4 entrenar · 2031/4 pedir a la casa cambio bx.zufa · 2031/4 entrenar · 2031/5 entrenar · 2031/5 entrenar · 2031/5 descansar · 2031/5 firmar bx.zufa
+!! x1 de la jaula viviendo de boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [mma 834 2031/5 boxeo] Firmado contra Joshua Lee. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2031/4 entrenar · 2031/4 entrenar · 2031/4 entrenar · 2031/4 entrenar · 2031/4 entrenar · 2031/4 entrenar · 2031/4 pedir a la casa cambio bx.zufa · 2031/4 entrenar · 2031/5 entrenar · 2031/5 entrenar · 2031/5 descansar · 2031/5 firmar bx.zufa
+!! x1 ajeno a callejera en red: «mongkol» · YO llega con look nuevo a la cita con X no sea lo único nuevo.
+     [mma 836 2027/11 callejera] Juan Prueba llega con look nuevo a la cita con Decha Nakpan-Chaimongkol. Que no sea lo único nuevo.
+       antes: 2027/11 entrenar · 2027/11 entrenar en casa · 2027/11 descansar · 2027/11 entrenar · 2027/11 entrenar · 2027/11 entrenar · 2027/11 entrenar · 2027/11 entrenar · 2027/11 entrenar · 2027/11 entrenar · 2027/11 cambiar de imagen · 2027/11 entrenar
+!! x1 ajeno a callejera en noticia: «mongkol» · YO firma en Continental sin Jaula: pelea callejera contra X
+     [mma 836 2029/6 callejera] Juan Prueba firma en Continental sin Jaula: pelea callejera contra Kasem Saelim-Chaimongkol.
+       antes: 2029/5 entrenar · 2029/5 entrenar · 2029/5 escribir a cl.kots · 2029/5 entrenar en casa · 2029/5 entrenar · 2029/5 entrenar · 2029/5 entrenar · 2029/5 entrenar · 2029/5 descansar · 2029/5 entrenar · 2029/5 entrenar · 2029/5 entrenar
+!! x1 ajeno a callejera en prensa: «mongkol» · OFICIAL · YO firma en Continental sin Jaula: pelea callejera contra X ·  · Las c
+     [mma 836 2029/6 callejera] OFICIAL · Juan Prueba firma en Continental sin Jaula: pelea callejera contra Kasem Saelim-Chaimongkol. ·  · Las cifras del acuerdo no han trascendido. · []
+       antes: 2029/5 entrenar · 2029/5 entrenar · 2029/5 escribir a cl.kots · 2029/5 entrenar en casa · 2029/5 entrenar · 2029/5 entrenar · 2029/5 entrenar · 2029/5 entrenar · 2029/5 descansar · 2029/5 entrenar · 2029/5 entrenar · 2029/5 entrenar
+!! x1 ajeno a callejera en red: «mongkol» · YO firma en Continental sin Jaula: pelea callejera contra X
+     [mma 836 2029/6 callejera] Juan Prueba firma en Continental sin Jaula: pelea callejera contra Kasem Saelim-Chaimongkol.
+       antes: 2029/5 entrenar · 2029/5 entrenar · 2029/5 escribir a cl.kots · 2029/5 entrenar en casa · 2029/5 entrenar · 2029/5 entrenar · 2029/5 entrenar · 2029/5 entrenar · 2029/5 descansar · 2029/5 entrenar · 2029/5 entrenar · 2029/5 entrenar
+!! x1 ajeno a callejera en red: «mongkol» · Mañana publico la entrevista con YO. X y no se deja nada dentro.
+     [mma 836 2029/6 callejera] Mañana publico la entrevista con Juan Prueba. Habla de Kasem Saelim-Chaimongkol y no se deja nada dentro.
+       antes: 2029/5 entrenar · 2029/5 entrenar · 2029/5 descansar · 2029/5 entrenar · 2029/5 entrenar · 2029/5 entrenar · 2029/6 renovar representante · 2029/6 descansar · 2029/6 entrenar · 2029/6 entrenar · 2029/6 entrenar · 2029/6 entrenar
+!! x1 ajeno a callejera en red: «mongkol» · Ya tengo la entrada para ver a YO contra X nadie me diga que no va a ser una gue
+     [mma 836 2029/7 callejera] Ya tengo la entrada para ver a Juan Prueba contra Kasem Saelim-Chaimongkol. Que nadie me diga que no va a ser una guerra.
+       antes: 2029/6 entrenar · 2029/6 entrenar · 2029/6 descansar · 2029/6 entrenar · 2029/6 entrenar · 2029/6 entrenar · 2029/6 entrenar en casa · 2029/6 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar
+!! x1 ajeno a callejera en resultado de la noche: «mongkol» · Ganas a X por decisión unánime.
+Cobras $#.
+     [mma 836 2029/8 callejera] Ganas a Kasem Saelim-Chaimongkol por decisión unánime. / Cobras $6600.
+       antes: 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 descansar · 2029/7 entrenar · 2029/7 entrenar · 2029/8 noche de callejera
+!! x1 ajeno a callejera en noticia: «mongkol» · YO gana a X en Continental sin Jaula por decisión unánime.
+     [mma 836 2029/8 callejera] Juan Prueba gana a Kasem Saelim-Chaimongkol en Continental sin Jaula por decisión unánime.
+       antes: 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 descansar · 2029/7 entrenar · 2029/7 entrenar · 2029/8 noche de callejera
+!! x1 ajeno a callejera en prensa: «mongkol» · LA NOCHE · YO gana a X en Continental sin Jaula por decisión unánime. ·  · La no
+     [mma 836 2029/8 callejera] LA NOCHE · Juan Prueba gana a Kasem Saelim-Chaimongkol en Continental sin Jaula por decisión unánime. ·  · La noche dejó varias actuaciones para el recuerdo. · []
+       antes: 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 descansar · 2029/7 entrenar · 2029/7 entrenar · 2029/8 noche de callejera
+!! x1 ajeno a callejera en red: «mongkol» · YO gana a X en Continental sin Jaula por decisión unánime.
+     [mma 836 2029/8 callejera] Juan Prueba gana a Kasem Saelim-Chaimongkol en Continental sin Jaula por decisión unánime.
+       antes: 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 descansar · 2029/7 entrenar · 2029/7 entrenar · 2029/8 noche de callejera
+!! x1 ajeno a boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [mma 839 2034/3 boxeo] Firmado contra Sandro Delgado. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2034/3 pelea en la jaula · 2034/3 logro cumple · 2034/3 firmar con UFA · 2034/3 pedir a la casa cambio bx.zufa · 2034/3 entrenar · 2034/3 decidir «El mensaje que borraste» · 2034/3 entrenar · 2034/3 entrenar · 2034/3 entrenar · 2034/3 entrenar · 2034/3 entrenar · 2034/3 firmar bx.zufa
+!! x1 de la jaula viviendo de boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [mma 839 2034/3 boxeo] Firmado contra Sandro Delgado. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2034/3 pelea en la jaula · 2034/3 logro cumple · 2034/3 firmar con UFA · 2034/3 pedir a la casa cambio bx.zufa · 2034/3 entrenar · 2034/3 decidir «El mensaje que borraste» · 2034/3 entrenar · 2034/3 entrenar · 2034/3 entrenar · 2034/3 entrenar · 2034/3 entrenar · 2034/3 firmar bx.zufa

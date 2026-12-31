@@ -1,0 +1,105 @@
+== mma 901: 2042 edad 41 11-1-0 (7 KO, 4 SUB) peleas jugadas 78 vive de sanda retirado cargas 17 cambios vivir de muayThai×1, vivir de sanda×1, retirarse×1
+== mma 902: 2042 edad 40 18-6-0 (8 KO, 7 SUB) peleas jugadas 49 vive de jaula retirado cargas 15 cambios vivir de sanda×1, vivir de callejera×1, entrar por SHO×1
+== mma 903: 2042 edad 37 22-1-0 (10 KO, 7 SUB) peleas jugadas 33 vive de jaula retirado cargas 13 cambios retirarse×1
+== mma 904: 2041 edad 31 10-3-0 (3 KO, 0 SUB) peleas jugadas 46 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== mma 905: 2042 edad 25 7-3-0 (5 KO, 0 SUB) peleas jugadas 57 vive de jaula entrenando cargas 19 cambios vivir de taekwondo×1, entrar por AKL×1, retirarse×1, hacerse entrenador×1
+== mma 906: 2042 edad 21 4-0-0 (1 KO, 2 SUB) peleas jugadas 52 vive de jaula entrenando cargas 19 cambios hacerse entrenador×1
+== mma 907: 2031 edad 22 2-1-0 (1 KO, 0 SUB) peleas jugadas 19 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== mma 908: 2042 edad 25 8-4-0 (3 KO, 0 SUB) peleas jugadas 44 vive de jaula entrenando cargas 18 cambios vivir de muayAmateur×1, entrar por CBC×1, retirarse×1, volver a pelear×1, hacerse entrenador×1
+== mma 909: 2042 edad 23 4-1-0 (2 KO, 1 SUB) peleas jugadas 73 vive de jaula entrenando cargas 20 cambios hacerse entrenador×1
+== mma 910: 2042 edad 34 33-0-0 (16 KO, 14 SUB) peleas jugadas 51 vive de jaula retirado cargas 20 cambios retirarse×1
+== mma 911: 2042 edad 35 27-2-0 (8 KO, 10 SUB) peleas jugadas 46 vive de jaula retirado cargas 17 cambios retirarse×1
+== mma 912: 2042 edad 35 6-2-0 (0 KO, 2 SUB) peleas jugadas 11 vive de jaula retirado cargas 6 cambios retirarse×1
+== mma 913: 2042 edad 35 15-4-1 (8 KO, 3 SUB) peleas jugadas 30 vive de jaula retirado cargas 10 cambios retirarse×1
+== mma 914: 2042 edad 25 7-4-0 (3 KO, 0 SUB) peleas jugadas 57 vive de jaula entrenando cargas 19 cambios vivir de taekwondo×1, entrar por CBC×1, retirarse×2, volver a pelear×1, hacerse entrenador×1
+== mma 915: 2037 edad 24 3-6-0 (1 KO, 1 SUB) peleas jugadas 57 vive de jaula retirado cargas 25 cambios vivir de sinGuantes×1, retirarse×1, hacerse entrenador×1
+== mma 916: 2042 edad 39 0-0-0 (0 KO, 0 SUB) peleas jugadas 35 vive de greco retirado cargas 10 cambios vivir de kickboxing×1, vivir de greco×1, retirarse×1
+== mma 917: 2042 edad 35 0-0-0 (0 KO, 0 SUB) peleas jugadas 3 vive de jaula retirado cargas 3 cambios retirarse×1
+== mma 918: 2042 edad 41 22-3-0 (8 KO, 11 SUB) peleas jugadas 48 vive de fullContact retirado cargas 17 cambios vivir de fullContact×1
+== mma 919: 2042 edad 32 16-4-0 (6 KO, 1 SUB) peleas jugadas 47 vive de jaula entrenando cargas 16 cambios retirarse×1, hacerse entrenador×1
+== mma 920: 2042 edad 37 10-0-0 (7 KO, 1 SUB) peleas jugadas 59 vive de jaula retirado cargas 17 cambios vivir de boxeoAmateur×1, entrar por BKC×1, retirarse×1
+== mma 921: 2042 edad 35 21-4-0 (8 KO, 10 SUB) peleas jugadas 34 vive de jaula retirado cargas 13 cambios retirarse×1
+== mma 922: 2042 edad 34 32-8-0 (7 KO, 14 SUB) peleas jugadas 55 vive de jaula retirado cargas 19 cambios retirarse×1, hacerse entrenador×1
+== mma 923: 2042 edad 34 41-2-0 (20 KO, 6 SUB) peleas jugadas 46 vive de jaula retirado cargas 19 cambios 
+== mma 924: 2042 edad 34 9-0-0 (3 KO, 3 SUB) peleas jugadas 65 vive de jaula cargas 20 cambios vivir de muayThai×1, vivir de sambo×1, entrar por PFC×1
+== mma 925: 2042 edad 37 0-0-0 (0 KO, 0 SUB) peleas jugadas 3 vive de jaula retirado cargas 2 cambios retirarse×1
+== mma 926: 2042 edad 32 18-9-0 (6 KO, 6 SUB) peleas jugadas 30 vive de jaula entrenando cargas 12 cambios vivir de muayAmateur×1, retirarse×1, hacerse entrenador×1
+== mma 927: 2035 edad 35 12-13-0 (5 KO, 1 SUB) peleas jugadas 40 vive de jaula retirado cargas 25 cambios vivir de judo×1, retirarse×1, hacerse entrenador×1
+== mma 928: 2042 edad 34 31-3-0 (15 KO, 9 SUB) peleas jugadas 55 vive de jaula cargas 20 cambios 
+== mma 929: 2042 edad 35 37-11-0 (18 KO, 6 SUB) peleas jugadas 55 vive de jaula retirado cargas 19 cambios 
+== mma 930: 2042 edad 41 0-0-0 (0 KO, 0 SUB) peleas jugadas 10 vive de boxeoAmateur retirado cargas 4 cambios vivir de boxeoAmateur×1, retirarse×1
+== mma 931: 2042 edad 36 0-0-0 (0 KO, 0 SUB) peleas jugadas 1 vive de jaula retirado cargas 2 cambios retirarse×1
+== mma 932: 2041 edad 24 6-4-0 (1 KO, 1 SUB) peleas jugadas 48 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== mma 933: 2042 edad 34 41-4-0 (15 KO, 15 SUB) peleas jugadas 54 vive de jaula retirado cargas 19 cambios 
+== mma 934: 2042 edad 34 1-0-0 (0 KO, 0 SUB) peleas jugadas 23 vive de jaula retirado cargas 6 cambios vivir de muayThai×1, entrar por MPL×1, retirarse×1
+== mma 935: 2042 edad 38 28-1-0 (10 KO, 7 SUB) peleas jugadas 45 vive de jaula retirado cargas 14 cambios 
+== mma 936: 2042 edad 38 8-6-0 (3 KO, 4 SUB) peleas jugadas 17 vive de jaula retirado cargas 9 cambios retirarse×1
+== mma 937: 2042 edad 38 28-0-0 (14 KO, 8 SUB) peleas jugadas 45 vive de jaula retirado cargas 17 cambios retirarse×2, volver a pelear×1
+== mma 938: 2042 edad 39 3-0-0 (3 KO, 0 SUB) peleas jugadas 13 vive de callejera retirado cargas 5 cambios vivir de callejera×1, retirarse×1
+== mma 939: 2042 edad 40 20-5-0 (5 KO, 6 SUB) peleas jugadas 36 vive de jaula retirado cargas 14 cambios 
+== mma 940: 2042 edad 37 29-1-1 (12 KO, 9 SUB) peleas jugadas 64 vive de kickboxing cargas 20 cambios vivir de muayAmateur×1, vivir de kickboxing×1
+
+!! x1 ajeno a sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [mma 905 2037/3 sinGi] Firmado contra Owen Johnson. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2037/3 entrenar · 2037/3 decidir «Hyun-woo Kim habla de ti» · 2037/3 entrenar · 2037/3 entrenar · 2037/3 entrenar · 2037/3 descansar · 2037/3 pedir dinero en gr.ufa · 2037/3 entrenar en casa · 2037/3 noche de sinGi · 2037/3 decidir «A puerta cerrada» · 2037/3 entrenar · 2037/3 firmar gr.ufa
+!! x1 de la jaula viviendo de sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [mma 905 2037/3 sinGi] Firmado contra Owen Johnson. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2037/3 entrenar · 2037/3 decidir «Hyun-woo Kim habla de ti» · 2037/3 entrenar · 2037/3 entrenar · 2037/3 entrenar · 2037/3 descansar · 2037/3 pedir dinero en gr.ufa · 2037/3 entrenar en casa · 2037/3 noche de sinGi · 2037/3 decidir «A puerta cerrada» · 2037/3 entrenar · 2037/3 firmar gr.ufa
+!! x1 de la jaula viviendo de sinGi en resultado de la noche: «UFA» · Ganas a X por KO en el asalto #.
+Cobras $#M. Tu representante, $#K.
+X lo han vis
+     [mma 905 2038/4 sinGi] Ganas a Daiki Nishimura-Goto por KO en el asalto 10. / Cobras $1.25M. Tu representante, $170.4K. / En UFA lo han visto todos, también los que llevan lo tuyo.
+       antes: 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 descansar · 2038/4 entrenar · 2038/4 descansar · 2038/4 noche de boxeo
+!! x1 ajeno a boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [mma 909 2032/5 boxeo] Firmado contra Gabi Jiménez. / Tu contrato de la jaula queda en pausa: te guardan las 2 peleas dos años. El puesto, no.
+       antes: 2032/4 cambiar de categoría · 2032/4 entrenar · 2032/4 decidir «David Martinez Gomes quiere entrenar aquí» · 2032/4 entrenar · 2032/4 pedir a la casa cambio bx.zufa · 2032/4 descansar · 2032/4 descansar · 2032/4 entrenar · 2032/5 entrenar · 2032/5 entrenar · 2032/5 decidir «Clase para los Chavales» · 2032/5 firmar bx.zufa
+!! x1 de la jaula viviendo de boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [mma 909 2032/5 boxeo] Firmado contra Gabi Jiménez. / Tu contrato de la jaula queda en pausa: te guardan las 2 peleas dos años. El puesto, no.
+       antes: 2032/4 cambiar de categoría · 2032/4 entrenar · 2032/4 decidir «David Martinez Gomes quiere entrenar aquí» · 2032/4 entrenar · 2032/4 pedir a la casa cambio bx.zufa · 2032/4 descansar · 2032/4 descansar · 2032/4 entrenar · 2032/5 entrenar · 2032/5 entrenar · 2032/5 decidir «Clase para los Chavales» · 2032/5 firmar bx.zufa
+!! x1 ajeno a sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [mma 911 2035/11 sinGi] Firmado contra Kyle Adams. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2035/11 decidir «Doscientas firmas» · 2035/11 escribir a lw.mundial · 2035/11 entrenar · 2035/11 pelea en la jaula · 2035/11 logro reach_ufa · 2035/11 logro twenty_wins · 2035/11 pedir dinero en gr.ufa · 2035/11 entrenar · 2035/11 entrenar · 2035/11 decidir «Un cepillo que se queda» · 2035/11 descansar · 2035/11 firmar gr.ufa
+!! x1 de la jaula viviendo de sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [mma 911 2035/11 sinGi] Firmado contra Kyle Adams. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2035/11 decidir «Doscientas firmas» · 2035/11 escribir a lw.mundial · 2035/11 entrenar · 2035/11 pelea en la jaula · 2035/11 logro reach_ufa · 2035/11 logro twenty_wins · 2035/11 pedir dinero en gr.ufa · 2035/11 entrenar · 2035/11 entrenar · 2035/11 decidir «Un cepillo que se queda» · 2035/11 descansar · 2035/11 firmar gr.ufa
+!! x1 de la jaula viviendo de sinGi en prensa: «UFA» · OPINIÓN · YO no es una moda · Hay peleas que se olvidan al día siguiente y pelea
+     [mma 911 2035/12 sinGi] OPINIÓN · Juan Prueba no es una moda · Hay peleas que se olvidan al día siguiente y peleas que te obligan a escribir. La de Juan Prueba es de las segundas. · Santos Ogbomonte llegó con un plan claro y durante un rato funcionó. Pero en este deporte el plan dura hasta que te tocan, y ahí Juan Prueba fue mejor. /  / La UFA lleva tiempo buscando caras nuevas, y esta noche ha encontrado una historia que se cuenta sola. /  / En el canal tenéis el análisis completo. Aquí me quedo con una idea: esto no ha hecho más que empezar. · []
+       antes: 2035/11 entrenar · 2035/11 entrenar · 2035/11 entrenar · 2035/11 decidir «El tren no ha descarrilado» · 2035/11 escribir a gr.ufa · 2035/11 entrenar · 2035/11 entrenar · 2035/11 entrenar · 2035/11 entrenar · 2035/11 descansar · 2035/11 decidir «Un mensaje de Tomás Quintanar» · 2035/11 entrenar
+!! x1 ajeno a sinGi en suceso: «jaula» · Se acabó la prueba. X apaga el proyector. «No ha salido», dice.
+En la jaula de U
+     [mma 911 2036/5 sinGi] Se acabó la prueba. El de UFA BJJ apaga el proyector. «No ha salido», dice. / En la jaula de UFA te siguen guardando una pelea. [Volver a la jaula] [Seguir en esto por tu cuenta] []
+       antes: 2036/4 entrenar · 2036/4 entrenar · 2036/4 decidir «Eso solo lo sabía una persona» · 2036/4 entrenar en casa · 2036/4 entrenar · 2036/4 entrenar · 2036/4 entrenar · 2036/4 decidir «Coche Averiado» · 2036/4 entrenar · 2036/4 entrenar · 2036/5 descansar · 2036/5 entrenar
+!! x1 de la jaula viviendo de sinGi en suceso: «jaula» · Se acabó la prueba. X apaga el proyector. «No ha salido», dice.
+En la jaula de U
+     [mma 911 2036/5 sinGi] Se acabó la prueba. El de UFA BJJ apaga el proyector. «No ha salido», dice. / En la jaula de UFA te siguen guardando una pelea. [Volver a la jaula] [Seguir en esto por tu cuenta] []
+       antes: 2036/4 entrenar · 2036/4 entrenar · 2036/4 decidir «Eso solo lo sabía una persona» · 2036/4 entrenar en casa · 2036/4 entrenar · 2036/4 entrenar · 2036/4 entrenar · 2036/4 decidir «Coche Averiado» · 2036/4 entrenar · 2036/4 entrenar · 2036/5 descansar · 2036/5 entrenar
+!! x1 de la jaula viviendo de sinGuantes en resultado de la noche: «UFA» · X gana por KO en el asalto #.
+Cobras $#K. Tu representante, $#.
+Son # seguidas a
+     [mma 915 2028/12 sinGuantes] Julen Calvo gana por KO en el asalto 5. / Cobras $42.2K. Tu representante, $5760. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena. / La comisión te suspende 60 días por KO.
+       antes: 2028/11 entrenar · 2028/11 entrenar · 2028/11 escribir a sg.nacional · 2028/11 entrenar · 2028/11 descansar · 2028/12 entrenar · 2028/12 entrenar · 2028/12 entrenar · 2028/12 entrenar · 2028/12 entrenar · 2028/12 entrenar en casa · 2028/12 noche de boxeo
+!! x1 de la jaula viviendo de sinGuantes en resultado de la noche: «UFA» · Ganas a X por TKO en el asalto #.
+Cobras $#K. Tu representante, $#.
+X lo han vis
+     [mma 915 2029/5 sinGuantes] Ganas a Zak Cook por TKO en el asalto 2. / Cobras $56.3K. Tu representante, $7680. / En UFA lo han visto todos.
+       antes: 2029/4 dejar de hablar con sg.hierro · 2029/4 entrenar · 2029/4 entrenar · 2029/4 entrenar · 2029/4 entrenar · 2029/4 entrenar · 2029/4 entrenar · 2029/5 entrenar · 2029/5 entrenar en casa · 2029/5 entrenar · 2029/5 entrenar · 2029/5 noche de boxeo
+!! x1 ajeno a sinGuantes en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+'X te ha seguido durante tus últimos combates. Queremos
+     [mma 915 2034/3 sinGuantes] OFERTA DE PATROCINIO. Navix Athletes /  / 'Navix Athletes te ha seguido durante tus últimos combates. Queremos hablar. +$1900/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $1100 por cada victoria. / 4 publicaciones al mes en tus redes. / Cláusula moral: tras un escándalo rescinde y reclama $4450. [FIRMAR (+$1900/mes)] [DECLINAR] []
+       antes: 2034/2 entrenar · 2034/2 entrenar · 2034/2 entrenar · 2034/2 entrenar · 2034/2 entrenar · 2034/2 entrenar · 2034/3 noche de sinGuantes · 2034/3 descansar · 2034/3 entrenar en casa · 2034/3 entrenar · 2034/3 entrenar · 2034/3 entrenar
+!! x1 ajeno a sinGi en suceso: «jaula» · # años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero t
+     [mma 918 2037/2 sinGi] 36 años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero te duele la cabeza la mitad que antes, y duermes. / La jaula sigue saliendo en la tele del vestuario. [Cambiar de canal] [Verla hasta el final] []
+       antes: 2037/1 entrenar · 2037/1 entrenar en casa · 2037/1 entrenar · 2037/1 entrenar en casa · 2037/1 entrenar · 2037/1 decidir «Visita al Hospital» · 2037/1 entrenar · 2037/1 entrenar en casa · 2037/1 entrenar · 2037/1 entrenar · 2037/1 entrenar · 2037/1 entrenar
+!! x1 de la jaula viviendo de sinGi en suceso: «jaula» · # años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero t
+     [mma 918 2037/2 sinGi] 36 años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero te duele la cabeza la mitad que antes, y duermes. / La jaula sigue saliendo en la tele del vestuario. [Cambiar de canal] [Verla hasta el final] []
+       antes: 2037/1 entrenar · 2037/1 entrenar en casa · 2037/1 entrenar · 2037/1 entrenar en casa · 2037/1 entrenar · 2037/1 decidir «Visita al Hospital» · 2037/1 entrenar · 2037/1 entrenar en casa · 2037/1 entrenar · 2037/1 entrenar · 2037/1 entrenar · 2037/1 entrenar
+!! x1 de la jaula viviendo de muayAmateur en buzón de Hemeroteca: «UFA» · Antes de ser campeón de UFA, Jin-su Kang perdió con YO. Fue en #, y casi nadie l
+     [mma 940 2040/11 muayAmateur] Antes de ser campeón de UFA, Jin-su Kang perdió con Juan Prueba. Fue en 2034, y casi nadie lo vio.
+       antes: 2040/10 noche de muayAmateur · 2040/10 decidir «Una foto de su portal» · 2040/10 firmar ma.velada · 2040/10 descansar · 2040/10 entrenar · 2040/10 entrenar · 2040/10 entrenar · 2040/10 entrenar · 2040/10 entrenar · 2040/10 (guardar y cargar) · 2040/10 entrenar · 2040/10 entrenar

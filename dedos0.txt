@@ -1,0 +1,76 @@
+== mma 120: 500 toques, 2028, vive de jaula
+== existente 120: 500 toques, 2029, vive de jaula
+== mma 121: 500 toques, 2028, vive de jaula
+== existente 121: 500 toques, 2028, vive de jaula
+== mma 122: 500 toques, 2028, vive de jaula
+== existente 122: 500 toques, 2030, vive de jaula
+== mma 123: 500 toques, 2027, vive de jaula
+== existente 123: 500 toques, 2028, vive de jaula
+== mma 124: 500 toques, 2030, vive de jaula
+== existente 124: 500 toques, 2028, vive de jaula
+== mma 125: 500 toques, 2029, vive de jaula
+== existente 125: 500 toques, 2031, vive de jaula
+== mma 126: 500 toques, 2030, vive de jaula
+== existente 126: 500 toques, 2028, vive de jaula
+== mma 127: 500 toques, 2043, vive de jaula
+== existente 127: 500 toques, 2030, vive de jaula
+== mma 128: 500 toques, 2033, vive de jaula
+== existente 128: 500 toques, 2029, vive de jaula
+== mma 129: 500 toques, 2027, vive de jaula
+== existente 129: 500 toques, 2031, vive de jaula
+== mma 130: 500 toques, 2034, vive de jaula
+== existente 130: 500 toques, 2030, vive de jaula
+== mma 131: 500 toques, 2051, vive de combateDeSuelo
+== existente 131: 500 toques, 2033, vive de jaula
+
+!! x20 en pantalla viviendo de sanda: «MMA» MMA #-#-#  ·  WOW
+     [mma MMA 5-5-0  ·  WOW] MMA 5-5-0  ·  WOW
+     camino: · > «PT Português» > «PT Português» > · > «ES Español» > atrás > «AVANZAR 2 DÍAS» > «GIMNASIO»
+!! x12 en pantalla viviendo de sanda: «MMA» X: El cinturón de X queda vacante. X es el nuevo campeón.
+     [mma Luis Rodríguez MMA: El cinturón de Cage Warlords queda vacante. Elves Brenner es el nuevo campeón.] Luis Rodríguez MMA: El cinturón de Cage Warlords queda vacante. Elves Brenner es el nuevo campeón.
+     camino: «Mundial IWUK de Sanda» > «Mundial IWUK de Sanda» > «9+» > «47 Mensajes» > «El vestuario ayer Lucas (sparring): ¡Fel» > · > «JS Jose Sanches 18/12 El que me ha tocad» > «4 ene 65»
+!! x10 en pantalla viviendo de sanda: «MMA» MMA #-#-#  ·  AFL  ·  ##
+     [mma MMA 7-4-0  ·  AFL  ·  #4] MMA 7-4-0  ·  AFL  ·  #4
+     camino: · > «PT Português» > «PT Português» > · > «ES Español» > atrás > «AVANZAR 2 DÍAS» > «GIMNASIO»
+!! x10 en pantalla viviendo de sanda: «CLINCH» CLINCH
+     [mma CLINCH] CLINCH
+     camino: «Entrenar» > «RANKING» > «GIMNASIO» > «Descansar» > «LOS GIMNASIOS DEL MUNDO El tuyo: estable» > · > «RANKING» > «PELEADOR»
+!! x7 en pantalla viviendo de sanda: «MMA» X en tu gimnasio y son tus sparrings gratis en el campamento.
+     [mma Entrenan MMA en tu gimnasio y son tus sparrings gratis en el campamento.] Entrenan MMA en tu gimnasio y son tus sparrings gratis en el campamento.
+     camino: · > «PT Português» > «PT Português» > · > «ES Español» > atrás > «AVANZAR 2 DÍAS» > «GIMNASIO»
+!! x7 en pantalla viviendo de sanda: «derribos» Cinturón negro. Lo que entrenas de derribos, suelo y sumisiones cunde un #% más.
+     [mma Cinturón negro. Lo que entrenas de derribos, suelo y sumisiones cunde un 8% más.] Cinturón negro. Lo que entrenas de derribos, suelo y sumisiones cunde un 8% más.
+     camino: · > «PT Português» > «PT Português» > · > «ES Español» > atrás > «AVANZAR 2 DÍAS» > «GIMNASIO»
+!! x4 en pantalla viviendo de sanda: «derribos» Lo que más cuenta aquí: patadas, derribos, sprawl. Va marcado abajo.
+     [mma Lo que más cuenta aquí: patadas, derribos, sprawl. Va marcado abajo.] Lo que más cuenta aquí: patadas, derribos, sprawl. Va marcado abajo.
+     camino: · > «PT Português» > «PT Português» > · > «ES Español» > atrás > «AVANZAR 2 DÍAS» > «GIMNASIO»
+!! x4 en pantalla viviendo de sanda: «MMA» MMA con X
+     [mma MMA con Diego Ortiz] MMA con Diego Ortiz
+     camino: arrastra > (avanza) > «Derribos + Clinch» > «Sparring» > «GIMNASIO» > «Luchador olímpico vasco Grappling $1500» > «9+» > «MMARC Por qué la pelea de Grant Dawes im»
+!! x4 en pantalla viviendo de sanda: «MMA» They train MMA at your gym and they're your free sparring partners in camp.
+     [mma They train MMA at your gym and they're your free sparring partners in camp.] They train MMA at your gym and they're your free sparring partners in camp.
+     camino: · > «FIGHTER» > «JP JP» > «GYM» > «Przemyslaw Dzwonibek Wrestling FREE» > «Adrian Prisceahu Submissions FREE» > «Przemyslaw Dzwonibek Wrestling FREE» > arrastra
+!! x1 en pantalla viviendo de sanda: «MMA» DESERT MIND MMA
+     [mma DESERT MIND MMA] DESERT MIND MMA
+     camino: atrás > «AVANZAR 2 DÍAS» > «GIMNASIO» > «Entrenar» > «RANKING» > «GIMNASIO» > «Descansar» > «LOS GIMNASIOS DEL MUNDO El tuyo: estable»
+!! x1 en pantalla viviendo de sanda: «DERRIBOS» DERRIBOS
+     [mma DERRIBOS] DERRIBOS
+     camino: «Entrenar» > «RANKING» > «GIMNASIO» > «Descansar» > «LOS GIMNASIOS DEL MUNDO El tuyo: estable» > · > «RANKING» > «PELEADOR»
+!! x1 en pantalla viviendo de sanda: «MMA» X
+     [mma Luis Rodríguez MMA] Luis Rodríguez MMA
+     camino: «9+» > «47 Mensajes» > «El vestuario ayer Lucas (sparring): ¡Fel» > · > «JS Jose Sanches 18/12 El que me ha tocad» > «4 ene 65» > «Ahora no, lo siento.» > «Gonzalo Campos MMA: El cinturón de Shoto»
+!! x1 en pantalla viviendo de sanda: «MMA» MMA
+     [mma MMA] MMA
+     camino: «Yours» > «Who's in charge» > «Where to compete» > «SPORT Sanda You already move like them» > «Amateur boxing You haven't touched it» > «Who's in charge» > «THE ALL-TIME GREATS The all-time ranking» > «SPORT Amateur boxing»
+!! x1 en pantalla viviendo de sanda: «MMA» BESTAR MMA
+     [mma BESTAR MMA] BESTAR MMA
+     camino: «JP JP» > «GYM» > «Przemyslaw Dzwonibek Wrestling FREE» > «Adrian Prisceahu Submissions FREE» > «Przemyslaw Dzwonibek Wrestling FREE» > arrastra > «GYM Local Gym (Your Neighbourhood) The b» > «Volkin Gym You'll move to Ottawa. Moving»
+!! x1 en pantalla viviendo de sanda: «MMA» MMA #-#-#  ·  FUR
+     [mma MMA 6-7-1  ·  FUR] MMA 6-7-1  ·  FUR
+     camino: «GYM» > «Przemyslaw Dzwonibek Wrestling FREE» > «Adrian Prisceahu Submissions FREE» > «Przemyslaw Dzwonibek Wrestling FREE» > arrastra > «GYM Local Gym (Your Neighbourhood) The b» > «Volkin Gym You'll move to Ottawa. Moving» > «RUN DAY: SPARRING»
+!! x1 en pantalla viviendo de sanda: «MMA» MMA #-#-#  ·  LGA
+     [mma MMA 0-4-0  ·  LGA] MMA 0-4-0  ·  LGA
+     camino: «GYM» > «Przemyslaw Dzwonibek Wrestling FREE» > «Adrian Prisceahu Submissions FREE» > «Przemyslaw Dzwonibek Wrestling FREE» > arrastra > «GYM Local Gym (Your Neighbourhood) The b» > «Volkin Gym You'll move to Ottawa. Moving» > «RUN DAY: SPARRING»
+!! x1 en pantalla viviendo de sanda: «MMA» MMA #-#-#  ·  CFF
+     [mma MMA 10-5-0  ·  CFF] MMA 10-5-0  ·  CFF
+     camino: «GYM» > «Przemyslaw Dzwonibek Wrestling FREE» > «Adrian Prisceahu Submissions FREE» > «Przemyslaw Dzwonibek Wrestling FREE» > arrastra > «GYM Local Gym (Your Neighbourhood) The b» > «Volkin Gym You'll move to Ottawa. Moving» > «RUN DAY: SPARRING»

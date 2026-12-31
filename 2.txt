@@ -1,0 +1,79 @@
+== existente 801: 2042 edad 45 23-3-0 (11 KO, 8 SUB) peleas jugadas 19 vive de jaula retirado cargas 8 cambios retirarse×1
+== existente 802: 2042 edad 46 16-6-0 (8 KO, 7 SUB) peleas jugadas 17 vive de jaula retirado cargas 8 cambios 
+== existente 803: 2040 edad 35 17-8-0 (0 KO, 5 SUB) peleas jugadas 41 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== existente 804: 2042 edad 45 15-3-1 (7 KO, 3 SUB) peleas jugadas 7 vive de jaula retirado cargas 4 cambios retirarse×1
+== existente 805: 2042 edad 42 21-8-1 (6 KO, 10 SUB) peleas jugadas 38 vive de sinGi retirado cargas 14 cambios 
+== existente 806: 2042 edad 44 19-4-0 (6 KO, 5 SUB) peleas jugadas 27 vive de jaula retirado cargas 11 cambios 
+== existente 807: 2038 edad 21 4-1-0 (2 KO, 0 SUB) peleas jugadas 8 vive de jaula retirado cargas 25 cambios retirarse×2, volver a pelear×1, hacerse entrenador×1
+== existente 808: 2042 edad 43 17-6-1 (6 KO, 4 SUB) peleas jugadas 18 vive de jaula retirado cargas 10 cambios vivir de lethwei×1, entrar por MPL×1, retirarse×1
+== existente 809: 2037 edad 21 1-0-0 (0 KO, 0 SUB) peleas jugadas 33 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== existente 810: 2042 edad 45 16-6-1 (9 KO, 3 SUB) peleas jugadas 15 vive de jaula retirado cargas 8 cambios 
+== existente 811: 2042 edad 46 14-9-0 (2 KO, 7 SUB) peleas jugadas 6 vive de jaula retirado cargas 4 cambios retirarse×1
+== existente 812: 2042 edad 41 27-12-0 (6 KO, 7 SUB) peleas jugadas 31 vive de jaula retirado cargas 12 cambios 
+== existente 813: 2042 edad 45 6-5-0 (4 KO, 0 SUB) peleas jugadas 3 vive de jaula retirado cargas 3 cambios retirarse×1
+== existente 814: 2042 edad 45 9-5-0 (2 KO, 3 SUB) peleas jugadas 4 vive de jaula retirado cargas 3 cambios retirarse×1
+== existente 815: 2042 edad 45 13-10-0 (4 KO, 3 SUB) peleas jugadas 18 vive de jaula retirado cargas 9 cambios volver a pelear×1
+== existente 816: 2042 edad 41 20-7-0 (10 KO, 6 SUB) peleas jugadas 14 vive de jaula retirado cargas 7 cambios retirarse×2, volver a pelear×2
+== existente 817: 2042 edad 38 24-12-0 (11 KO, 9 SUB) peleas jugadas 36 vive de jaula retirado cargas 14 cambios 
+== existente 818: 2042 edad 46 28-7-2 (6 KO, 10 SUB) peleas jugadas 19 vive de jaula retirado cargas 8 cambios 
+== existente 819: 2042 edad 25 10-3-0 (4 KO, 1 SUB) peleas jugadas 45 vive de jaula entrenando cargas 16 cambios retirarse×1, hacerse entrenador×1
+== existente 820: 2042 edad 42 6-8-0 (3 KO, 2 SUB) peleas jugadas 3 vive de jaula retirado cargas 3 cambios retirarse×1
+== existente 821: 2028 edad 23 6-2-0 (1 KO, 1 SUB) peleas jugadas 9 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== existente 822: 2042 edad 44 26-5-0 (11 KO, 4 SUB) peleas jugadas 28 vive de jaula retirado cargas 10 cambios vivir de lethwei×1, entrar por CBC×1
+== existente 823: 2042 edad 27 8-4-0 (2 KO, 1 SUB) peleas jugadas 52 vive de jaula entrenando cargas 20 cambios hacerse entrenador×1
+== existente 824: 2039 edad 22 3-3-0 (0 KO, 0 SUB) peleas jugadas 45 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== existente 825: 2042 edad 26 9-5-0 (2 KO, 0 SUB) peleas jugadas 52 vive de jaula entrenando cargas 17 cambios retirarse×3, volver a pelear×2, hacerse entrenador×1
+== existente 826: 2042 edad 45 10-14-0 (9 KO, 1 SUB) peleas jugadas 16 vive de jaula retirado cargas 8 cambios retirarse×1, volver a pelear×1
+== existente 827: 2042 edad 43 17-10-0 (6 KO, 5 SUB) peleas jugadas 26 vive de jaula retirado cargas 11 cambios 
+== existente 828: 2042 edad 32 11-9-0 (3 KO, 1 SUB) peleas jugadas 56 vive de jaula entrenando cargas 20 cambios entrar por CBC×1, retirarse×1, hacerse entrenador×1
+== existente 829: 2042 edad 26 12-5-0 (3 KO, 2 SUB) peleas jugadas 58 vive de jaula entrenando cargas 20 cambios hacerse entrenador×1
+== existente 830: 2030 edad 27 7-8-0 (3 KO, 1 SUB) peleas jugadas 16 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== existente 831: 2042 edad 30 8-8-0 (1 KO, 3 SUB) peleas jugadas 38 vive de jaula entrenando cargas 14 cambios hacerse entrenador×1
+== existente 832: 2042 edad 32 21-3-0 (7 KO, 9 SUB) peleas jugadas 57 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1
+== existente 833: 2042 edad 43 25-17-1 (10 KO, 6 SUB) peleas jugadas 22 vive de jaula retirado cargas 10 cambios retirarse×1
+== existente 834: 2042 edad 46 14-7-0 (8 KO, 1 SUB) peleas jugadas 23 vive de callejera retirado cargas 8 cambios vivir de callejera×1, retirarse×1
+== existente 835: 2042 edad 45 23-11-1 (13 KO, 7 SUB) peleas jugadas 29 vive de jaula retirado cargas 10 cambios retirarse×1
+== existente 836: 2033 edad 25 8-3-0 (1 KO, 0 SUB) peleas jugadas 9 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== existente 837: 2037 edad 22 4-3-0 (0 KO, 1 SUB) peleas jugadas 6 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== existente 838: 2042 edad 30 14-3-0 (7 KO, 2 SUB) peleas jugadas 62 vive de jaula entrenando cargas 20 cambios vivir de greco×1, vivir de taekwondo×1, entrar por CBC×1, volver a pelear×1, hacerse entrenador×1
+== existente 839: 2042 edad 40 29-8-0 (13 KO, 9 SUB) peleas jugadas 53 vive de sinGi retirado cargas 18 cambios 
+== existente 840: 2039 edad 31 15-14-0 (0 KO, 7 SUB) peleas jugadas 40 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+
+!! x2 ajeno a sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [existente 805 2037/5 sinGi] Firmado contra Kamil Kwiatkowski. / Tu contrato de la jaula queda en pausa: te guardan las 4 peleas dos años. El puesto, no.
+       antes: 2037/4 cambiar de categoría · 2037/4 entrenar · 2037/4 cambiar de gimnasio · 2037/4 entrenar · 2037/4 decidir «Solo quería que te acordaras» · 2037/4 entrenar · 2037/4 pedir a la casa cambio gr.ufa · 2037/4 entrenar · 2037/4 entrenar · 2037/4 pedir rival en gr.ufa · 2037/4 noche de boxeo · 2037/5 firmar gr.ufa
+!! x2 de la jaula viviendo de sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [existente 805 2037/5 sinGi] Firmado contra Kamil Kwiatkowski. / Tu contrato de la jaula queda en pausa: te guardan las 4 peleas dos años. El puesto, no.
+       antes: 2037/4 cambiar de categoría · 2037/4 entrenar · 2037/4 cambiar de gimnasio · 2037/4 entrenar · 2037/4 decidir «Solo quería que te acordaras» · 2037/4 entrenar · 2037/4 pedir a la casa cambio gr.ufa · 2037/4 entrenar · 2037/4 entrenar · 2037/4 pedir rival en gr.ufa · 2037/4 noche de boxeo · 2037/5 firmar gr.ufa
+!! x1 ajeno a sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [existente 823 2037/5 sinGi] Firmado contra Marcin Wróbel. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2037/5 entrenar · 2037/5 entrenar en casa · 2037/5 decidir «OFERTA DE PATROCINIO» · 2037/5 entrenar · 2037/5 noche de combateDeSuelo · 2037/5 logro dep.combateDeSuelo.primera · 2037/5 logro dep.combateDeSuelo.fin · 2037/5 logro dep.combateDeSuelo.podio · 2037/5 logro dep.combateDeSuelo.oro · 2037/5 logro dep.combateDeSuelo.nacional · 2037/5 entrenar en casa · 2037/5 firmar gr.ufa
+!! x1 de la jaula viviendo de sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [existente 823 2037/5 sinGi] Firmado contra Marcin Wróbel. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2037/5 entrenar · 2037/5 entrenar en casa · 2037/5 decidir «OFERTA DE PATROCINIO» · 2037/5 entrenar · 2037/5 noche de combateDeSuelo · 2037/5 logro dep.combateDeSuelo.primera · 2037/5 logro dep.combateDeSuelo.fin · 2037/5 logro dep.combateDeSuelo.podio · 2037/5 logro dep.combateDeSuelo.oro · 2037/5 logro dep.combateDeSuelo.nacional · 2037/5 entrenar en casa · 2037/5 firmar gr.ufa
+!! x1 ajeno a boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [existente 828 2027/8 boxeo] Firmado contra Milan Tkachenko. / Tu contrato de la jaula queda en pausa: te guardan las 2 peleas dos años. El puesto, no.
+       antes: 2027/7 entrenar · 2027/8 pedir a la casa cambio bx.zufa · 2027/8 descansar · 2027/8 entrenar · 2027/8 decidir «Ocho horas» · 2027/8 entrenar · 2027/8 entrenar · 2027/8 entrenar · 2027/8 pedir rival en bx.zufa · 2027/8 entrenar · 2027/8 decidir «Dos golpecitos» · 2027/8 firmar bx.zufa
+!! x1 de la jaula viviendo de boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [existente 828 2027/8 boxeo] Firmado contra Milan Tkachenko. / Tu contrato de la jaula queda en pausa: te guardan las 2 peleas dos años. El puesto, no.
+       antes: 2027/7 entrenar · 2027/8 pedir a la casa cambio bx.zufa · 2027/8 descansar · 2027/8 entrenar · 2027/8 decidir «Ocho horas» · 2027/8 entrenar · 2027/8 entrenar · 2027/8 entrenar · 2027/8 pedir rival en bx.zufa · 2027/8 entrenar · 2027/8 decidir «Dos golpecitos» · 2027/8 firmar bx.zufa
+!! x1 ajeno a sinGi en suceso: «jaula» · Se acabó la prueba. X apaga el proyector. «No ha salido», dice.
+En la jaula de U
+     [existente 829 2032/4 sinGi] Se acabó la prueba. El de UFA BJJ apaga el proyector. «No ha salido», dice. / En la jaula de UFA te siguen guardando 6 peleas. [Volver a la jaula] [Seguir en esto por tu cuenta] []
+       antes: 2032/3 entrenar · 2032/3 entrenar · 2032/3 decidir «Eso solo lo sabía una persona» · 2032/3 entrenar en casa · 2032/3 entrenar · 2032/3 entrenar · 2032/4 entrenar · 2032/4 decidir «La puerta abierta» · 2032/4 entrenar · 2032/4 entrenar · 2032/4 entrenar · 2032/4 entrenar
+!! x1 de la jaula viviendo de sinGi en suceso: «jaula» · Se acabó la prueba. X apaga el proyector. «No ha salido», dice.
+En la jaula de U
+     [existente 829 2032/4 sinGi] Se acabó la prueba. El de UFA BJJ apaga el proyector. «No ha salido», dice. / En la jaula de UFA te siguen guardando 6 peleas. [Volver a la jaula] [Seguir en esto por tu cuenta] []
+       antes: 2032/3 entrenar · 2032/3 entrenar · 2032/3 decidir «Eso solo lo sabía una persona» · 2032/3 entrenar en casa · 2032/3 entrenar · 2032/3 entrenar · 2032/4 entrenar · 2032/4 decidir «La puerta abierta» · 2032/4 entrenar · 2032/4 entrenar · 2032/4 entrenar · 2032/4 entrenar
+!! x1 ajeno a sinGi en suceso: «jaula» · # años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero t
+     [existente 839 2039/7 sinGi] 37 años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero te duele la cabeza la mitad que antes, y duermes. / La jaula sigue saliendo en la tele del vestuario. [Cambiar de canal] [Verla hasta el final] []
+       antes: 2039/6 entrenar · 2039/6 entrenar · 2039/6 entrenar · 2039/6 noche de sinGi · 2039/6 descansar · 2039/6 entrenar · 2039/6 entrenar · 2039/6 entrenar · 2039/6 entrenar en casa · 2039/6 entrenar · 2039/6 entrenar · 2039/6 entrenar
+!! x1 de la jaula viviendo de sinGi en suceso: «jaula» · # años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero t
+     [existente 839 2039/7 sinGi] 37 años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero te duele la cabeza la mitad que antes, y duermes. / La jaula sigue saliendo en la tele del vestuario. [Cambiar de canal] [Verla hasta el final] []
+       antes: 2039/6 entrenar · 2039/6 entrenar · 2039/6 entrenar · 2039/6 noche de sinGi · 2039/6 descansar · 2039/6 entrenar · 2039/6 entrenar · 2039/6 entrenar · 2039/6 entrenar en casa · 2039/6 entrenar · 2039/6 entrenar · 2039/6 entrenar

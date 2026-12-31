@@ -1,0 +1,248 @@
+== judo 901: 2042 edad 34 17-5-0 (1 KO, 2 SUB) peleas jugadas 48 vive de jaula entrenando cargas 18 cambios entrar por CBC×1, volver a pelear×1, hacerse entrenador×1
+== sambo 901: 2042 edad 41 8-2-1 (1 KO, 3 SUB) peleas jugadas 26 vive de jaula retirado cargas 9 cambios vivir de boxeoAmateur×1, entrar por SHO×1, retirarse×1
+== combatSambo 901: 2042 edad 41 5-1-0 (0 KO, 2 SUB) peleas jugadas 51 vive de jaula retirado cargas 15 cambios vivir de combateDeSuelo×1, entrar por ALP×1
+== judo 902: 2042 edad 40 13-6-0 (1 KO, 9 SUB) peleas jugadas 31 vive de jaula retirado cargas 12 cambios entrar por IMAF×1, retirarse×1
+== sambo 902: 2042 edad 40 4-1-0 (0 KO, 3 SUB) peleas jugadas 66 vive de jaula retirado cargas 18 cambios entrar por UFA×1
+== combatSambo 902: 2042 edad 40 13-8-0 (1 KO, 3 SUB) peleas jugadas 27 vive de jaula retirado cargas 12 cambios entrar por AFL×1
+== judo 903: 2042 edad 35 22-4-0 (3 KO, 10 SUB) peleas jugadas 70 vive de boxeo cargas 20 cambios entrar por IMAF×1, vivir de boxeoAmateur×1, vivir de boxeo×1
+== sambo 903: 2042 edad 35 0-0-0 (0 KO, 0 SUB) peleas jugadas 68 vive de sinGuantes retirado cargas 19 cambios vivir de lethwei×1, entrar por IMAF×1, vivir de sinGuantes×1
+== combatSambo 903: 2042 edad 23 4-3-0 (0 KO, 0 SUB) peleas jugadas 39 vive de jaula entrenando cargas 15 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== judo 904: 2042 edad 41 3-0-0 (1 KO, 2 SUB) peleas jugadas 49 vive de jaula retirado cargas 11 cambios vivir de muayAmateur×1, vivir de combateDeSuelo×1, entrar por IMAF×1, retirarse×1
+== sambo 904: 2042 edad 41 0-0-0 (0 KO, 0 SUB) peleas jugadas 27 vive de sambo retirado cargas 7 cambios retirarse×1
+== combatSambo 904: 2042 edad 41 5-1-0 (1 KO, 2 SUB) peleas jugadas 41 vive de jaula retirado cargas 11 cambios entrar por IMAF×1, retirarse×1
+== judo 905: 2042 edad 40 1-1-0 (0 KO, 0 SUB) peleas jugadas 45 vive de jaula retirado cargas 13 cambios entrar por SHB×1, retirarse×1
+== sambo 905: 2042 edad 26 11-2-0 (2 KO, 4 SUB) peleas jugadas 67 vive de jaula entrenando cargas 18 cambios retirarse×1, hacerse entrenador×1
+== combatSambo 905: 2042 edad 40 13-0-0 (3 KO, 9 SUB) peleas jugadas 48 vive de jaula retirado cargas 12 cambios vivir de boxeoAmateur×1, entrar por IMAF×1, retirarse×1
+== judo 906: 2042 edad 37 0-0-0 (0 KO, 0 SUB) peleas jugadas 54 vive de muayAmateur retirado cargas 14 cambios vivir de muayThai×1, vivir de muayAmateur×1, retirarse×1
+== sambo 906: 2042 edad 37 12-0-0 (5 KO, 3 SUB) peleas jugadas 66 vive de jaula retirado cargas 19 cambios vivir de sinGuantes×1, vivir de boxeo×1, entrar por IMAF×1, retirarse×1
+== combatSambo 906: 2042 edad 37 10-3-0 (0 KO, 7 SUB) peleas jugadas 60 vive de jaula retirado cargas 18 cambios entrar por RCH×1
+== judo 907: 2042 edad 36 4-1-0 (0 KO, 2 SUB) peleas jugadas 12 vive de jaula retirado cargas 5 cambios entrar por IMAF×1, retirarse×1
+== sambo 907: 2042 edad 36 9-3-1 (1 KO, 7 SUB) peleas jugadas 58 vive de jaula retirado cargas 17 cambios entrar por UFA×1, retirarse×1
+== combatSambo 907: 2042 edad 36 0-0-0 (0 KO, 0 SUB) peleas jugadas 12 vive de sambo retirado cargas 5 cambios vivir de sambo×1, retirarse×1
+== judo 908: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 21 vive de judo retirado cargas 6 cambios retirarse×1
+== sambo 908: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 71 vive de combatSambo cargas 20 cambios vivir de combatSambo×1
+== combatSambo 908: 2042 edad 32 10-7-0 (4 KO, 2 SUB) peleas jugadas 63 vive de sinGi cargas 20 cambios vivir de taekwondo×1, entrar por CBC×1, vivir de muayAmateur×1, vivir de boxeoAmateur×1, vivir de sinGi×1
+== judo 909: 2042 edad 34 18-7-0 (7 KO, 4 SUB) peleas jugadas 42 vive de jaula entrenando cargas 16 cambios retirarse×1, hacerse entrenador×1
+== sambo 909: 2042 edad 42 0-0-0 (0 KO, 0 SUB) peleas jugadas 56 vive de sambo retirado cargas 16 cambios 
+== combatSambo 909: 2041 edad 35 19-12-0 (5 KO, 4 SUB) peleas jugadas 52 vive de jaula retirado cargas 25 cambios entrar por NZF×1, retirarse×1, hacerse entrenador×1
+== judo 910: 2042 edad 40 12-0-0 (4 KO, 7 SUB) peleas jugadas 53 vive de jaula retirado cargas 14 cambios vivir de muayAmateur×1, vivir de combatSambo×1, entrar por IMAF×1
+== sambo 910: 2042 edad 40 17-5-0 (0 KO, 10 SUB) peleas jugadas 44 vive de jaula retirado cargas 16 cambios entrar por IMAF×1
+== combatSambo 910: 2042 edad 40 15-6-0 (1 KO, 7 SUB) peleas jugadas 36 vive de jaula retirado cargas 15 cambios entrar por CBC×1
+== judo 911: 2041 edad 34 19-13-0 (15 KO, 2 SUB) peleas jugadas 58 vive de jaula retirado cargas 25 cambios vivir de combateDeSuelo×1, entrar por AKL×1, retirarse×1, hacerse entrenador×1
+== sambo 911: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 74 vive de combateDeSuelo cargas 20 cambios vivir de greco×1, vivir de judo×1, vivir de sanda×1, vivir de combateDeSuelo×1
+== combatSambo 911: 2030 edad 23 4-3-0 (2 KO, 0 SUB) peleas jugadas 22 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== judo 912: 2042 edad 32 9-0-0 (1 KO, 6 SUB) peleas jugadas 73 vive de muayThai cargas 20 cambios vivir de muayAmateur×1, entrar por IMAF×1, vivir de muayThai×1
+== sambo 912: 2042 edad 32 0-0-1 (0 KO, 0 SUB) peleas jugadas 21 vive de jaula retirado cargas 6 cambios entrar por MPL×1, retirarse×1
+== combatSambo 912: 2042 edad 32 19-1-0 (4 KO, 10 SUB) peleas jugadas 81 vive de jaula cargas 20 cambios vivir de sanda×1, entrar por OPF×1
+== judo 913: 2042 edad 33 19-7-0 (9 KO, 1 SUB) peleas jugadas 67 vive de jaula entrenando cargas 18 cambios entrar por OPF×1, retirarse×1, hacerse entrenador×1
+== sambo 913: 2042 edad 35 36-4-0 (11 KO, 15 SUB) peleas jugadas 64 vive de jaula cargas 18 cambios entrar por IMAF×1
+== combatSambo 913: 2042 edad 35 6-1-0 (1 KO, 4 SUB) peleas jugadas 35 vive de jaula retirado cargas 9 cambios entrar por AKL×1, retirarse×1
+== judo 914: 2042 edad 33 14-9-0 (7 KO, 1 SUB) peleas jugadas 62 vive de jaula entrenando cargas 20 cambios vivir de boxeoAmateur×1, retirarse×1, hacerse entrenador×1
+== sambo 914: 2042 edad 42 0-1-0 (0 KO, 0 SUB) peleas jugadas 39 vive de jaula retirado cargas 11 cambios vivir de greco×1, entrar por AKL×1, retirarse×1
+== combatSambo 914: 2042 edad 33 27-7-0 (6 KO, 5 SUB) peleas jugadas 70 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1
+== judo 915: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 79 vive de sinGi cargas 18 cambios vivir de sinGi×1
+== sambo 915: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 19 vive de sinGi retirado cargas 5 cambios vivir de sinGi×1, retirarse×1
+== combatSambo 915: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 47 vive de sinGuantes retirado cargas 12 cambios vivir de sinGuantes×1, retirarse×1
+== judo 916: 2042 edad 28 8-6-0 (5 KO, 1 SUB) peleas jugadas 63 vive de jaula entrenando cargas 20 cambios entrar por IMAF×1, hacerse entrenador×1
+== sambo 916: 2040 edad 33 8-11-0 (1 KO, 0 SUB) peleas jugadas 63 vive de jaula retirado cargas 25 cambios vivir de muayAmateur×1, retirarse×1, hacerse entrenador×1
+== combatSambo 916: 2042 edad 26 10-4-0 (0 KO, 3 SUB) peleas jugadas 74 vive de jaula entrenando cargas 20 cambios entrar por IMAF×1, vivir de kickboxing×1, vivir de sambo×1, retirarse×1, hacerse entrenador×1
+== judo 917: 2042 edad 32 9-2-0 (0 KO, 5 SUB) peleas jugadas 28 vive de jaula retirado cargas 9 cambios entrar por NZF×1, retirarse×1
+== sambo 917: 2042 edad 32 21-8-0 (2 KO, 14 SUB) peleas jugadas 45 vive de jaula cargas 19 cambios entrar por IMAF×1, retirarse×1, volver a pelear×1
+== combatSambo 917: 2042 edad 35 24-9-0 (4 KO, 15 SUB) peleas jugadas 68 vive de jaula entrenando cargas 20 cambios vivir de sinGi×1, retirarse×1, hacerse entrenador×1
+== judo 918: 2042 edad 43 15-6-0 (0 KO, 5 SUB) peleas jugadas 28 vive de jaula retirado cargas 11 cambios entrar por IMAF×1
+== sambo 918: 2042 edad 43 3-5-0 (2 KO, 0 SUB) peleas jugadas 11 vive de jaula retirado cargas 6 cambios entrar por IMAF×1, retirarse×1
+== combatSambo 918: 2041 edad 33 13-9-0 (6 KO, 4 SUB) peleas jugadas 61 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== judo 919: 2042 edad 42 10-1-0 (1 KO, 6 SUB) peleas jugadas 26 vive de jaula retirado cargas 8 cambios entrar por CBC×1, retirarse×1
+== sambo 919: 2042 edad 42 8-1-0 (1 KO, 7 SUB) peleas jugadas 41 vive de jaula retirado cargas 11 cambios entrar por IMAF×1
+== combatSambo 919: 2042 edad 42 18-6-0 (8 KO, 5 SUB) peleas jugadas 43 vive de jaula retirado cargas 15 cambios entrar por OPF×1, vivir de libre×1, entrar por JSK×1
+== judo 920: 2042 edad 35 15-1-0 (6 KO, 4 SUB) peleas jugadas 27 vive de jaula retirado cargas 11 cambios entrar por IMAF×1, retirarse×1
+== sambo 920: 2042 edad 35 22-7-0 (3 KO, 13 SUB) peleas jugadas 52 vive de jaula retirado cargas 17 cambios entrar por IMAF×1, retirarse×1
+== combatSambo 920: 2042 edad 34 15-5-1 (4 KO, 0 SUB) peleas jugadas 56 vive de jaula entrenando cargas 20 cambios vivir de callejera×1, entrar por AKL×1, retirarse×1, hacerse entrenador×1
+== judo 921: 2038 edad 37 28-15-0 (13 KO, 9 SUB) peleas jugadas 39 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sambo 921: 2042 edad 31 14-10-0 (6 KO, 5 SUB) peleas jugadas 62 vive de jaula entrenando cargas 20 cambios vivir de lethwei×1, vivir de sanda×1, entrar por AKL×1, hacerse entrenador×1
+== combatSambo 921: 2042 edad 27 11-3-0 (2 KO, 2 SUB) peleas jugadas 57 vive de jaula entrenando cargas 16 cambios vivir de boxeoAmateur×1, vivir de boxeo×1, vivir de lethwei×1, entrar por SLV×1, retirarse×1, hacerse entrenador×1
+== judo 922: 2042 edad 32 25-4-0 (7 KO, 8 SUB) peleas jugadas 59 vive de jaula cargas 20 cambios vivir de taekwondo×1, entrar por CBC×1, retirarse×1, volver a pelear×1
+== sambo 922: 2042 edad 32 11-1-0 (0 KO, 8 SUB) peleas jugadas 26 vive de jaula retirado cargas 11 cambios entrar por NZF×1, retirarse×1
+== combatSambo 922: 2042 edad 32 12-3-0 (3 KO, 3 SUB) peleas jugadas 48 vive de jaula retirado cargas 14 cambios entrar por IMAF×1, retirarse×1
+== judo 923: 2042 edad 36 11-0-0 (3 KO, 6 SUB) peleas jugadas 55 vive de jaula retirado cargas 17 cambios vivir de sanda×1, entrar por SHO×1, retirarse×1
+== sambo 923: 2042 edad 36 15-4-0 (3 KO, 9 SUB) peleas jugadas 43 vive de jaula retirado cargas 15 cambios entrar por OCG×1, retirarse×1
+== combatSambo 923: 2042 edad 36 19-7-0 (3 KO, 14 SUB) peleas jugadas 50 vive de jaula retirado cargas 16 cambios entrar por DPT×1, retirarse×1
+== judo 924: 2042 edad 42 17-4-0 (2 KO, 7 SUB) peleas jugadas 42 vive de sinGi retirado cargas 16 cambios entrar por IMAF×1, retirarse×1
+== sambo 924: 2042 edad 42 0-0-0 (0 KO, 0 SUB) peleas jugadas 2 vive de sambo retirado cargas 3 cambios retirarse×1
+== combatSambo 924: 2042 edad 33 15-10-0 (1 KO, 2 SUB) peleas jugadas 67 vive de jaula entrenando cargas 20 cambios vivir de muayAmateur×1, vivir de sinGuantes×1, retirarse×1, hacerse entrenador×1
+== judo 925: 2042 edad 43 9-0-1 (1 KO, 3 SUB) peleas jugadas 62 vive de jaula retirado cargas 14 cambios entrar por JSK×1, retirarse×1
+== sambo 925: 2042 edad 43 0-0-0 (0 KO, 0 SUB) peleas jugadas 60 vive de libre retirado cargas 14 cambios vivir de libre×1, retirarse×1
+== combatSambo 925: 2042 edad 43 13-0-0 (3 KO, 9 SUB) peleas jugadas 46 vive de jaula retirado cargas 14 cambios entrar por SHO×1
+== judo 926: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 1 vive de judo retirado cargas 3 cambios retirarse×1
+== sambo 926: 2042 edad 34 8-1-0 (1 KO, 4 SUB) peleas jugadas 25 vive de jaula retirado cargas 9 cambios vivir de lethwei×1, entrar por AKL×1, retirarse×1
+== combatSambo 926: 2042 edad 34 22-10-0 (2 KO, 7 SUB) peleas jugadas 59 vive de jaula cargas 20 cambios entrar por SLV×1
+== judo 927: 2042 edad 33 0-0-0 (0 KO, 0 SUB) peleas jugadas 73 vive de combateDeSuelo retirado cargas 19 cambios vivir de libre×1, vivir de combateDeSuelo×1, retirarse×1
+== sambo 927: 2042 edad 33 12-3-0 (3 KO, 4 SUB) peleas jugadas 39 vive de jaula retirado cargas 16 cambios vivir de libre×1, entrar por OCG×1, retirarse×1
+== combatSambo 927: 2042 edad 33 8-1-0 (4 KO, 2 SUB) peleas jugadas 67 vive de jaula cargas 20 cambios vivir de boxeo×1, entrar por IMAF×1, vivir de karate×1, entrar por BKC×1
+== judo 928: 2042 edad 30 15-7-1 (6 KO, 3 SUB) peleas jugadas 61 vive de jaula entrenando cargas 20 cambios entrar por IMAF×1, vivir de sinGuantes×1, entrar por AKL×1, hacerse entrenador×1
+== sambo 928: 2041 edad 33 24-16-0 (12 KO, 3 SUB) peleas jugadas 59 vive de jaula retirado cargas 25 cambios vivir de libre×1, entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== combatSambo 928: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 58 vive de karate retirado cargas 13 cambios entrar por IMAF×1, vivir de boxeo×1, vivir de karate×1, retirarse×1
+== judo 929: 2042 edad 33 32-5-0 (15 KO, 11 SUB) peleas jugadas 64 vive de jaula cargas 19 cambios vivir de taekwondo×1, entrar por IMAF×1
+== sambo 929: 2042 edad 33 0-0-0 (0 KO, 0 SUB) peleas jugadas 59 vive de sinGuantes retirado cargas 15 cambios vivir de sinGuantes×1, retirarse×1
+== combatSambo 929: 2042 edad 33 0-0-0 (0 KO, 0 SUB) peleas jugadas 91 vive de muayAmateur cargas 19 cambios vivir de muayAmateur×1
+== judo 930: 2042 edad 32 19-6-0 (4 KO, 11 SUB) peleas jugadas 61 vive de jaula cargas 20 cambios entrar por IMAF×1
+== sambo 930: 2042 edad 32 1-0-0 (1 KO, 0 SUB) peleas jugadas 61 vive de jaula retirado cargas 18 cambios vivir de jiujitsu×1, entrar por OPF×1, retirarse×1
+== combatSambo 930: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 31 vive de combatSambo retirado cargas 9 cambios retirarse×1
+== judo 931: 2042 edad 38 0-0-0 (0 KO, 0 SUB) peleas jugadas 76 vive de kickboxing retirado cargas 17 cambios vivir de lethwei×1, vivir de kickboxing×1, retirarse×1
+== sambo 931: 2042 edad 24 1-2-0 (0 KO, 1 SUB) peleas jugadas 80 vive de jaula entrenando cargas 18 cambios vivir de muayThai×1, retirarse×1, hacerse entrenador×1
+== combatSambo 931: 2042 edad 31 11-7-0 (4 KO, 2 SUB) peleas jugadas 66 vive de jaula entrenando cargas 18 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== judo 932: 2042 edad 42 13-3-0 (1 KO, 5 SUB) peleas jugadas 29 vive de jaula retirado cargas 13 cambios entrar por NZF×1
+== sambo 932: 2042 edad 42 0-3-0 (0 KO, 0 SUB) peleas jugadas 13 vive de jaula retirado cargas 5 cambios entrar por SHB×1, retirarse×1
+== combatSambo 932: 2035 edad 29 11-4-0 (3 KO, 0 SUB) peleas jugadas 40 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== judo 933: 2042 edad 32 4-3-0 (0 KO, 3 SUB) peleas jugadas 73 vive de lethwei cargas 20 cambios vivir de lethwei×1, vivir de muayAmateur×1, entrar por UFA×1
+== sambo 933: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 17 vive de sambo retirado cargas 7 cambios retirarse×1
+== combatSambo 933: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 22 vive de taekwondo retirado cargas 6 cambios vivir de taekwondo×1, retirarse×1
+== judo 934: 2042 edad 38 13-1-0 (4 KO, 5 SUB) peleas jugadas 33 vive de jaula retirado cargas 11 cambios vivir de sanda×1, entrar por ALP×1, retirarse×1
+== sambo 934: 2032 edad 25 1-3-0 (0 KO, 0 SUB) peleas jugadas 21 vive de jaula retirado cargas 25 cambios entrar por BKC×1, retirarse×1, hacerse entrenador×1
+== combatSambo 934: 2041 edad 34 16-7-0 (4 KO, 1 SUB) peleas jugadas 51 vive de jaula retirado cargas 25 cambios entrar por BKC×1, retirarse×1, hacerse entrenador×1
+== judo 935: 2042 edad 24 5-4-0 (1 KO, 1 SUB) peleas jugadas 76 vive de jaula entrenando cargas 19 cambios vivir de muayAmateur×1, vivir de fullContact×1, entrar por MPL×1, hacerse entrenador×1
+== sambo 935: 2042 edad 38 0-0-0 (0 KO, 0 SUB) peleas jugadas 80 vive de judo retirado cargas 19 cambios vivir de boxeoAmateur×1, vivir de sinGi×1, vivir de judo×1
+== combatSambo 935: 2036 edad 33 14-7-0 (4 KO, 2 SUB) peleas jugadas 38 vive de jaula retirado cargas 25 cambios entrar por SLV×1, retirarse×1, hacerse entrenador×1
+== judo 936: 2040 edad 23 3-2-0 (0 KO, 0 SUB) peleas jugadas 56 vive de jaula retirado cargas 25 cambios entrar por PFC×1, retirarse×1, hacerse entrenador×1
+== sambo 936: 2042 edad 36 0-0-0 (0 KO, 0 SUB) peleas jugadas 67 vive de callejera retirado cargas 14 cambios vivir de sinGi×1, vivir de callejera×1, retirarse×1
+== combatSambo 936: 2042 edad 36 6-0-0 (2 KO, 1 SUB) peleas jugadas 73 vive de jaula cargas 17 cambios vivir de kickboxing×1, entrar por IMAF×1, retirarse×1, volver a pelear×1
+== judo 937: 2042 edad 36 10-4-1 (0 KO, 1 SUB) peleas jugadas 25 vive de jaula retirado cargas 10 cambios entrar por IMAF×1, retirarse×1
+== sambo 937: 2043 edad 37 14-2-1 (9 KO, 1 SUB) peleas jugadas 70 vive de jaula retirado cargas 19 cambios vivir de boxeo×1, entrar por IMAF×1, vivir de taekwondo×1, entrar por CBC×1, retirarse×1
+== combatSambo 937: 2042 edad 22 2-1-0 (0 KO, 1 SUB) peleas jugadas 70 vive de jaula entrenando cargas 20 cambios vivir de greco×1, vivir de muayAmateur×1, entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== judo 938: 2042 edad 26 12-3-0 (2 KO, 3 SUB) peleas jugadas 69 vive de jaula entrenando cargas 17 cambios vivir de greco×1, entrar por OPF×1, retirarse×1, hacerse entrenador×1
+== sambo 938: 2031 edad 24 2-1-0 (0 KO, 0 SUB) peleas jugadas 31 vive de jaula retirado cargas 25 cambios vivir de taekwondo×1, retirarse×1, hacerse entrenador×1
+== combatSambo 938: 2042 edad 32 12-1-0 (1 KO, 7 SUB) peleas jugadas 25 vive de jaula retirado cargas 9 cambios entrar por IMAF×1, retirarse×2, volver a pelear×1
+== judo 939: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 59 vive de jaula retirado cargas 16 cambios vivir de sambo×1, vivir de judo×1, vivir de callejera×1, entrar por PFC×1
+== sambo 939: 2042 edad 34 14-10-0 (6 KO, 2 SUB) peleas jugadas 54 vive de jaula entrenando cargas 20 cambios entrar por ALP×1, retirarse×1, hacerse entrenador×1
+== combatSambo 939: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 7 vive de soloSumision retirado cargas 3 cambios entrar por IMAF×1, vivir de soloSumision×1, retirarse×1
+== judo 940: 2042 edad 35 5-2-0 (0 KO, 2 SUB) peleas jugadas 57 vive de jaula cargas 19 cambios entrar por PFC×1, volver a pelear×1
+== sambo 940: 2037 edad 24 4-8-0 (0 KO, 0 SUB) peleas jugadas 53 vive de jaula retirado cargas 25 cambios vivir de jiujitsu×1, entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== combatSambo 940: 2042 edad 35 15-4-1 (1 KO, 7 SUB) peleas jugadas 32 vive de jaula retirado cargas 12 cambios vivir de jiujitsu×1, entrar por AFL×1, retirarse×1
+
+!! x2 de la jaula viviendo de muayThai en resultado de la noche: «UFA» · X gana por decisión unánime.
+Cobras $#K. Tu representante, $#.
+Son # seguidas aq
+     [judo 906 2030/8 muayThai] Biel Serrano gana por decisión unánime. / Cobras $63.8K. Tu representante, $8700. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena.
+       antes: 2030/8 entrenar · 2030/8 decidir «Boda de un Amigo» · 2030/8 entrenar en casa · 2030/8 entrenar · 2030/8 entrenar en casa · 2030/8 entrenar · 2030/8 decidir «Lo ha leído en el autobús» · 2030/8 entrenar · 2030/8 entrenar en casa · 2030/8 entrenar · 2030/8 entrenar · 2030/8 noche de boxeo
+!! x1 de la jaula viviendo de boxeoAmateur en suceso: «AFL» · X se acuerda. Hace casi un año X te escribió para entrenar contigo.
+Hoy va #-# y
+     [judo 903 2040/9 boxeoAmateur] Nando Navarro se acuerda. Hace casi un año Nando Navarro te escribió para entrenar contigo. / Hoy va 3-2 y pelea en la AFL. / En su última entrevista ha contado que nunca tuviste tiempo. [Escribirle y pedir perdón] [No contestar] []
+       antes: 2040/9 decidir ««Contesta tú»» · 2040/9 entrenar · 2040/9 descansar lesionado · 2040/9 descansar · 2040/9 escribir a ba.final · 2040/9 noche de boxeoAmateur · 2040/9 entrenar · 2040/9 decidir «Una Nutricionista Nueva» · 2040/9 entrenar · 2040/9 entrenar en casa · 2040/9 entrenar · 2040/9 descansar
+!! x1 ajeno a judo en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Tu mánager te avisa: 'X ha hecho una oferta formal. +$#
+     [judo 905 2031/4 judo] OFERTA DE PATROCINIO. Navix Athletes /  / Tu mánager te avisa: 'Navix Athletes ha hecho una oferta formal. +$350/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $200 por cada victoria. [FIRMAR (+$350/mes)] [DECLINAR] []
+       antes: 2031/4 entrenar en casa · 2031/4 cambiar de imagen · 2031/4 entrenar · 2031/4 entrenar · 2031/4 decidir «OFERTA DE PATROCINIO» · 2031/4 entrenar · 2031/4 entrenar · 2031/4 descansar · 2031/4 entrenar · 2031/4 entrenar · 2031/4 entrenar · 2031/4 entrenar
+!! x1 de la jaula viviendo de sambo en resultado de la noche: «UFA» · Ganas a X por KO en el asalto #.
+Cobras $#K. Tu representante, $#K.
+X lo han vis
+     [sambo 905 2031/4 sambo] Ganas a Manu Vázquez por KO en el asalto 1. / Cobras $84.3K. Tu representante, $13.7K. / En UFA lo han visto todos.
+       antes: 2031/4 entrenar · 2031/4 entrenar · 2031/4 entrenar · 2031/4 entrenar · 2031/4 entrenar en casa · 2031/4 entrenar · 2031/4 descansar · 2031/4 entrenar · 2031/4 descansar · 2031/4 entrenar · 2031/4 descansar · 2031/4 noche de boxeo
+!! x1 ajeno a sambo en resultado de la noche: «mongkol» · Caes en la final ante X la foto, los dos miráis al mismo sitio.
+El premio son $#
+     [sambo 907 2027/2 sambo] Caes en la final ante Ruang Kaewmanee-Chaimongkol. En la foto, los dos miráis al mismo sitio. / El premio son $240, menos $16 de tu representante. / Tu entrenador ha visto la grabación entera. Entrenar Sprawl y Llaves rinde más las próximas semanas.
+       antes: 2027/1 entrenar · 2027/1 entrenar · 2027/1 entrenar · 2027/2 decidir «Turista» · 2027/2 renovar representante · 2027/2 entrenar · 2027/2 descansar · 2027/2 entrenar · 2027/2 entrenar · 2027/2 descansar · 2027/2 entrenar · 2027/2 noche de sambo
+!! x1 de la jaula viviendo de sambo en resultado de la noche: «UFA» · X gana por KO en el asalto #.
+Cobras $#K. Tu representante, $#.
+Son # seguidas a
+     [sambo 908 2029/10 sambo] Joan Gómez gana por KO en el asalto 9. / Cobras $42.7K. Tu representante, $5280. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena. / La comisión te suspende hasta alta médica: 180 días, o 60 si pasas las pruebas neurológicas.
+       antes: 2029/9 entrenar en casa · 2029/9 entrenar · 2029/9 entrenar · 2029/10 decidir «Lo has leído tú también» · 2029/10 entrenar · 2029/10 entrenar · 2029/10 entrenar · 2029/10 descansar · 2029/10 escribir a sb.clubes · 2029/10 entrenar en casa · 2029/10 firmar sb.clubes · 2029/10 noche de boxeo
+!! x1 de la jaula viviendo de sambo en resultado de la noche: «UFA» · X gana por KO en el asalto #.
+Cobras $#K.
+Son # seguidas aquí. X ya preguntan si
+     [sambo 908 2030/8 sambo] Reuben Scott gana por KO en el asalto 5. / Cobras $48.0K. / Son 3 seguidas aquí. En UFA ya preguntan si merece la pena. / La comisión te suspende 60 días por KO.
+       antes: 2030/8 decidir «Iros a vivir juntos» · 2030/8 entrenar · 2030/8 entrenar · 2030/8 pedir a la casa cambio bx.zufa · 2030/8 despedir al agente · 2030/8 entrenar · 2030/8 decidir «Novecientos kilómetros» · 2030/8 representante · 2030/8 entrenar · 2030/8 entrenar · 2030/8 entrenar · 2030/8 noche de boxeo
+!! x1 ajeno a judo en red: «mongkol» · YO llega con look nuevo a la cita con X no sea lo único nuevo.
+     [judo 912 2028/5 judo] Juan Prueba llega con look nuevo a la cita con Rit Phromsri-Chaimongkol. Que no sea lo único nuevo.
+       antes: 2028/4 entrenar · 2028/4 decidir «Charla en un Colegio» · 2028/4 entrenar en casa · 2028/4 entrenar · 2028/4 descansar · 2028/4 entrenar · 2028/4 entrenar · 2028/5 decidir «No está de acuerdo» · 2028/5 entrenar · 2028/5 entrenar · 2028/5 cambiar de imagen · 2028/5 entrenar
+!! x1 ajeno a combatSambo en resultado de la noche: «mongkol» · Caes en la final ante X la foto, los dos miráis al mismo sitio.
+El premio son $#
+     [combatSambo 912 2030/11 combatSambo] Caes en la final ante Anan Srisai-Chaimongkol. En la foto, los dos miráis al mismo sitio. / El premio son $24, menos $2 de tu representante. / Tu entrenador ha visto la grabación entera. Entrenar Sprawl y Control Suelo rinde más las próximas semanas.
+       antes: 2030/10 entrenar · 2030/10 entrenar · 2030/10 decidir «Charla en un Colegio» · 2030/10 entrenar en casa · 2030/11 entrenar en casa · 2030/11 entrenar · 2030/11 firmar cs.comarcal · 2030/11 entrenar · 2030/11 entrenar · 2030/11 entrenar · 2030/11 entrenar · 2030/11 noche de combatSambo
+!! x1 ajeno a sanda en resultado de la noche: «mongkol» · Caes en la final ante X la foto, los dos miráis al mismo sitio.
+El premio son $#
+     [combatSambo 912 2034/3 sanda] Caes en la final ante Somchai Daengdee-Chaimongkol. En la foto, los dos miráis al mismo sitio. / El premio son $360, menos $43 de tu representante. / Tu entrenador ha visto la grabación entera. Entrenar Cruzado y Patadas rinde más las próximas semanas.
+       antes: 2034/2 cambiar de gimnasio · 2034/2 entrenar · 2034/3 decidir «No está de acuerdo» · 2034/3 escribir a sd.comarcal · 2034/3 entrenar · 2034/3 entrenar · 2034/3 entrenar · 2034/3 entrenar · 2034/3 entrenar · 2034/3 entrenar · 2034/3 entrenar · 2034/3 noche de sanda
+!! x1 ajeno a combatSambo en noticia: «mongkol» · YO recibe un reconocimiento: Mayor sorpresa del año. La noche contra X
+     [combatSambo 914 2026/11 combatSambo] Juan Prueba recibe un reconocimiento: Mayor sorpresa del año. La noche contra Ruang Kaewmanee-Chaimongkol.
+       antes: 2026/10 entrenar · 2026/10 descansar · 2026/10 noche de combatSambo · 2026/10 decidir «Llega antes que tú» · 2026/10 entrenar · 2026/10 entrenar · 2026/10 entrenar · 2026/10 descansar · 2026/10 decidir «Visita al Hospital» · 2026/10 entrenar · 2026/10 entrenar · 2026/10 entrenar
+!! x1 ajeno a combatSambo en buzón de La prensa deportiva: «mongkol» · Te han dado un premio: Mayor sorpresa del año. La noche contra X
+     [combatSambo 914 2026/11 combatSambo] Te han dado un premio: Mayor sorpresa del año. La noche contra Ruang Kaewmanee-Chaimongkol.
+       antes: 2026/10 entrenar · 2026/10 descansar · 2026/10 noche de combatSambo · 2026/10 decidir «Llega antes que tú» · 2026/10 entrenar · 2026/10 entrenar · 2026/10 entrenar · 2026/10 descansar · 2026/10 decidir «Visita al Hospital» · 2026/10 entrenar · 2026/10 entrenar · 2026/10 entrenar
+!! x1 ajeno a combatSambo en prensa: «mongkol» · CAMPANADA · YO recibe un reconocimiento: Mayor sorpresa del año. La noche contra
+     [combatSambo 914 2026/11 combatSambo] CAMPANADA · Juan Prueba recibe un reconocimiento: Mayor sorpresa del año. La noche contra Ruang Kaewmanee-Chaimongkol. ·  · Por eso se compite: en este deporte no hay nada escrito. · []
+       antes: 2026/10 entrenar · 2026/10 descansar · 2026/10 noche de combatSambo · 2026/10 decidir «Llega antes que tú» · 2026/10 entrenar · 2026/10 entrenar · 2026/10 entrenar · 2026/10 descansar · 2026/10 decidir «Visita al Hospital» · 2026/10 entrenar · 2026/10 entrenar · 2026/10 entrenar
+!! x1 ajeno a sinGi en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Tu mánager te avisa: 'X ha hecho una oferta formal. +$#
+     [judo 915 2041/5 sinGi] OFERTA DE PATROCINIO. Navix Athletes /  / Tu mánager te avisa: 'Navix Athletes ha hecho una oferta formal. +$930/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. [FIRMAR (+$930/mes)] [DECLINAR] []
+       antes: 2041/4 entrenar · 2041/4 entrenar · 2041/4 entrenar · 2041/4 entrenar · 2041/4 entrenar · 2041/4 entrenar · 2041/5 entrenar · 2041/5 entrenar en casa · 2041/5 entrenar · 2041/5 entrenar · 2041/5 descansar lesionado · 2041/5 entrenar
+!! x1 ajeno a combatSambo en respuesta a «Turista»: «kimono» · Subes una foto con chanclas y una maleta. Se comparte muchísimo.
+En los gimnasio
+     [combatSambo 918 2027/6 combatSambo] Subes una foto con chanclas y una maleta. Se comparte muchísimo. / En los gimnasios de jiu-jitsu con kimono no hace la misma gracia.
+       antes: 2027/5 decidir «Charla en un Colegio» · 2027/5 entrenar · 2027/5 entrenar · 2027/6 renovar representante · 2027/6 entrenar · 2027/6 entrenar · 2027/6 decidir «Habitación 214» · 2027/6 entrenar · 2027/6 descansar · 2027/6 entrenar · 2027/6 entrenar · 2027/6 decidir «Turista»
+!! x1 ajeno a combatSambo en resultado de suceso: «kimono» · Turista → Subes una foto con chanclas y una maleta. Se comparte muchísimo.
+En lo
+     [combatSambo 918 2027/6 combatSambo] Turista → Subes una foto con chanclas y una maleta. Se comparte muchísimo. / En los gimnasios de jiu-jitsu con kimono no hace la misma gracia.
+       antes: 2027/5 decidir «Charla en un Colegio» · 2027/5 entrenar · 2027/5 entrenar · 2027/6 renovar representante · 2027/6 entrenar · 2027/6 entrenar · 2027/6 decidir «Habitación 214» · 2027/6 entrenar · 2027/6 descansar · 2027/6 entrenar · 2027/6 entrenar · 2027/6 decidir «Turista»
+!! x1 ajeno a judo en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Su agente de marketing te llama directamente. 'X quiere
+     [judo 923 2027/8 judo] OFERTA DE PATROCINIO. Navix Athletes /  / Su agente de marketing te llama directamente. 'Navix Athletes quiere tu cara en su campaña. +$440/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. [FIRMAR (+$440/mes)] [DECLINAR] []
+       antes: 2027/8 entrenar · 2027/8 entrenar · 2027/8 entrenar · 2027/8 descansar lesionado · 2027/8 descansar lesionado · 2027/8 decidir «OFERTA DE PATROCINIO» · 2027/8 descansar lesionado · 2027/8 descansar lesionado · 2027/8 prueba en jd.maestros · 2027/8 entrenar en casa · 2027/8 entrenar · 2027/8 entrenar
+!! x1 ajeno a sinGi en suceso: «jaula» · # años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero t
+     [judo 924 2036/5 sinGi] 36 años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero te duele la cabeza la mitad que antes, y duermes. / La jaula sigue saliendo en la tele del vestuario. [Cambiar de canal] [Verla hasta el final] []
+       antes: 2036/4 entrenar · 2036/4 decidir «Boda de un Amigo» · 2036/4 descansar · 2036/5 entrenar · 2036/5 entrenar · 2036/5 entrenar · 2036/5 decidir «Gotea en mitad de la sala» · 2036/5 entrenar · 2036/5 entrenar · 2036/5 escribir a gr.estrellas · 2036/5 entrenar · 2036/5 descansar
+!! x1 de la jaula viviendo de sinGi en suceso: «jaula» · # años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero t
+     [judo 924 2036/5 sinGi] 36 años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero te duele la cabeza la mitad que antes, y duermes. / La jaula sigue saliendo en la tele del vestuario. [Cambiar de canal] [Verla hasta el final] []
+       antes: 2036/4 entrenar · 2036/4 decidir «Boda de un Amigo» · 2036/4 descansar · 2036/5 entrenar · 2036/5 entrenar · 2036/5 entrenar · 2036/5 decidir «Gotea en mitad de la sala» · 2036/5 entrenar · 2036/5 entrenar · 2036/5 escribir a gr.estrellas · 2036/5 entrenar · 2036/5 descansar
+!! x1 de la jaula viviendo de sinGuantes en resultado de la noche: «UFA» · X gana por decisión unánime.
+Cobras $#K. Tu representante, $#.
+Son # seguidas aq
+     [combatSambo 924 2036/6 sinGuantes] Alberto Gallego gana por decisión unánime. / Cobras $47.3K. Tu representante, $5250. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena.
+       antes: 2036/5 decidir «Coche Averiado» · 2036/5 entrenar · 2036/5 entrenar · 2036/5 entrenar · 2036/5 entrenar · 2036/5 entrenar · 2036/6 decidir «Conoces a alguien» · 2036/6 entrenar · 2036/6 entrenar · 2036/6 descansar · 2036/6 entrenar · 2036/6 noche de boxeo
+!! x1 ajeno a boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [combatSambo 925 2034/8 boxeo] Firmado contra Biel Reyes. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2034/8 entrenar · 2034/8 noche de boxeo · 2034/8 descansar · 2034/8 entrenar · 2034/8 decidir «Shota Inoue no ha vuelto al gimnasio» · 2034/8 descansar · 2034/8 descansar · 2034/8 pedir a la casa cambio bx.zufa · 2034/8 entrenar en casa · 2034/8 descansar · 2034/8 entrenar · 2034/8 firmar bx.zufa
+!! x1 de la jaula viviendo de boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [combatSambo 925 2034/8 boxeo] Firmado contra Biel Reyes. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2034/8 entrenar · 2034/8 noche de boxeo · 2034/8 descansar · 2034/8 entrenar · 2034/8 decidir «Shota Inoue no ha vuelto al gimnasio» · 2034/8 descansar · 2034/8 descansar · 2034/8 pedir a la casa cambio bx.zufa · 2034/8 entrenar en casa · 2034/8 descansar · 2034/8 entrenar · 2034/8 firmar bx.zufa
+!! x1 ajeno a boxeo en suceso: «jaula» · Se acabó la prueba. X apaga el proyector. «No ha salido», dice.
+En la jaula de S
+     [combatSambo 925 2035/6 boxeo] Se acabó la prueba. El de Zufa Boxing apaga el proyector. «No ha salido», dice. / En la jaula de SHO te siguen guardando una pelea. [Volver a la jaula] [Seguir en esto por tu cuenta] []
+       antes: 2035/5 entrenar · 2035/5 entrenar · 2035/5 entrenar · 2035/5 representante · 2035/5 descansar · 2035/5 escribir a bx.consejo · 2035/5 entrenar · 2035/5 entrenar · 2035/5 entrenar · 2035/5 noche de boxeo · 2035/5 representante · 2035/5 entrenar
+!! x1 de la jaula viviendo de boxeo en suceso: «jaula» · Se acabó la prueba. X apaga el proyector. «No ha salido», dice.
+En la jaula de S
+     [combatSambo 925 2035/6 boxeo] Se acabó la prueba. El de Zufa Boxing apaga el proyector. «No ha salido», dice. / En la jaula de SHO te siguen guardando una pelea. [Volver a la jaula] [Seguir en esto por tu cuenta] []
+       antes: 2035/5 entrenar · 2035/5 entrenar · 2035/5 entrenar · 2035/5 representante · 2035/5 descansar · 2035/5 escribir a bx.consejo · 2035/5 entrenar · 2035/5 entrenar · 2035/5 entrenar · 2035/5 noche de boxeo · 2035/5 representante · 2035/5 entrenar
+!! x1 de la jaula viviendo de combatSambo en resultado de la noche: «UFA» · X gana por KO en el asalto #.
+Cobras $#K. Tu representante, $#.
+Son # seguidas a
+     [combatSambo 927 2030/12 combatSambo] Bogdan Dvořák gana por KO en el asalto 7. / Cobras $39.6K. Tu representante, $5400. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena. / La comisión te suspende 60 días por KO.
+       antes: 2030/11 entrenar · 2030/11 entrenar · 2030/11 entrenar · 2030/11 decidir «Charla en un Colegio» · 2030/11 descansar · 2030/11 entrenar · 2030/11 entrenar · 2030/11 entrenar · 2030/11 entrenar · 2030/11 decidir «OFERTA DE PATROCINIO» · 2030/11 entrenar · 2030/11 noche de boxeo
+!! x1 ajeno a libre en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+'X te ha seguido durante tus últimos combates. Queremos
+     [sambo 928 2029/12 libre] OFERTA DE PATROCINIO. Navix Athletes /  / 'Navix Athletes te ha seguido durante tus últimos combates. Queremos hablar. +$350/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $350 si acabas antes del límite. [FIRMAR (+$350/mes)] [DECLINAR] []
+       antes: 2029/12 entrenar · 2029/12 entrenar · 2029/12 entrenar · 2029/12 dejar de hablar con lb.comarca · 2029/12 entrenar · 2029/12 despedir al agente · 2029/12 entrenar · 2029/12 entrenar · 2029/12 decidir «TURRÓN EN LA MESA» · 2029/12 entrenar · 2029/12 entrenar · 2029/12 entrenar
+!! x1 de la jaula viviendo de libre en resultado de la noche: «UFA» · X gana por decisión unánime.
+Cobras $#K. Tu representante, $#.
+Son # seguidas aq
+     [sambo 928 2030/7 libre] Dusan Kuznetsov-Kravchenko gana por decisión unánime. / Cobras $51.3K. Tu representante, $5700. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena.
+       antes: 2030/6 entrenar · 2030/6 entrenar · 2030/7 entrenar · 2030/7 entrenar · 2030/7 decidir «El capítulo cuatro» · 2030/7 entrenar en casa · 2030/7 entrenar · 2030/7 entrenar en casa · 2030/7 entrenar · 2030/7 descansar lesionado · 2030/7 entrenar · 2030/7 noche de boxeo
+!! x1 ajeno a lethwei en respuesta a «El gimnasio de antes»: «peto» · Pagas $# y M# te suelta.
+«La puerta queda cerrada con educación», dice el papel.
+     [judo 933 2040/2 lethwei] Pagas $6000 y M2 te suelta. / «La puerta queda cerrada con educación», dice el papel. Con otras palabras. / Desde hoy vives de lethwei. Clases en el gimnasio: $9234 al mes. / Llegas como campeón del mundo de judo: las grandes noches no se hacen esperar, pero los rivales tampoco te van a regalar nada. / De muay thai amateur te traes algo, y también esto: cambias golpes como si aún llevaras peto y casco.
+       antes: 2040/1 decidir «Firma de Autógrafos» · 2040/1 entrenar · 2040/1 descansar lesionado · 2040/1 entrenar · 2040/1 entrenar · 2040/1 entrenar en casa · 2040/1 decidir «Ya no necesita el parque» · 2040/1 entrenar · 2040/1 entrenar · 2040/2 descansar · 2040/2 entrenar · 2040/2 decidir «El gimnasio de antes»
+!! x1 de la jaula viviendo de sambo en resultado de la noche: «UFA» · X gana por KO en el asalto #.
+Cobras $#K. Tu representante, $#K.
+Son # seguidas 
+     [sambo 935 2033/1 sambo] Luka Pavlović-Černý gana por KO en el asalto 5. / Cobras $77.0K. Tu representante, $11.5K. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena. / La comisión te suspende 60 días por KO.
+       antes: 2032/12 dejar de hablar con kr.ciudad · 2032/12 entrenar · 2032/12 decidir «TURRÓN EN LA MESA» · 2032/12 entrenar en casa · 2032/12 entrenar · 2032/12 (guardar y cargar) · 2032/12 entrenar · 2032/12 entrenar · 2033/1 decidir «OFERTA DE PATROCINIO» · 2033/1 entrenar · 2033/1 escribir a sb.continental · 2033/1 noche de boxeo
+!! x1 ajeno a judo en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Un representante de X te espera en el hotel del evento.
+     [judo 938 2029/10 judo] OFERTA DE PATROCINIO. Navix Athletes /  / Un representante de Navix Athletes te espera en el hotel del evento. +$600/mes. /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $350 por cada victoria. / 3 publicaciones al mes en tus redes. [FIRMAR (+$600/mes)] [DECLINAR] []
+       antes: 2029/9 entrenar · 2029/9 entrenar · 2029/9 entrenar · 2029/9 (guardar y cargar) · 2029/9 entrenar · 2029/9 decidir «Una Nutricionista Nueva» · 2029/9 entrenar · 2029/9 entrenar · 2029/9 entrenar · 2029/10 entrenar · 2029/10 entrenar · 2029/10 descansar

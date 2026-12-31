@@ -1,0 +1,239 @@
+== universitaria 801: 2042 edad 34 27-9-0 (4 KO, 20 SUB) peleas jugadas 53 vive de jaula cargas 20 cambios vivir de sinGi×1, entrar por PFC×1
+== soloSumision 801: 2042 edad 34 30-9-1 (1 KO, 26 SUB) peleas jugadas 56 vive de jaula cargas 20 cambios entrar por IMAF×1
+== combateDeSuelo 801: 2042 edad 34 20-10-0 (1 KO, 15 SUB) peleas jugadas 53 vive de jaula cargas 20 cambios entrar por ALP×1
+== universitaria 802: 2042 edad 34 26-3-1 (17 KO, 7 SUB) peleas jugadas 59 vive de jaula cargas 20 cambios vivir de sinGuantes×1, entrar por JSK×1
+== soloSumision 802: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 13 vive de kickboxing retirado cargas 5 cambios vivir de kickboxing×1, retirarse×1
+== combateDeSuelo 802: 2038 edad 25 8-6-0 (3 KO, 1 SUB) peleas jugadas 53 vive de jaula retirado cargas 25 cambios vivir de karate×1, entrar por JSK×1, retirarse×1, hacerse entrenador×1
+== universitaria 803: 2041 edad 26 8-5-0 (1 KO, 0 SUB) peleas jugadas 60 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== soloSumision 803: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 83 vive de muayAmateur retirado cargas 15 cambios vivir de muayAmateur×1, retirarse×1
+== combateDeSuelo 803: 2042 edad 40 18-3-1 (5 KO, 9 SUB) peleas jugadas 60 vive de boxeoAmateur retirado cargas 15 cambios entrar por IMAF×1, vivir de boxeoAmateur×1, retirarse×1
+== universitaria 804: 2042 edad 40 30-5-0 (3 KO, 11 SUB) peleas jugadas 44 vive de jaula retirado cargas 18 cambios 
+== soloSumision 804: 2042 edad 25 3-4-0 (0 KO, 0 SUB) peleas jugadas 59 vive de jaula entrenando cargas 19 cambios entrar por JSK×1, retirarse×1, volver a pelear×1, hacerse entrenador×1
+== combateDeSuelo 804: 2042 edad 25 6-3-0 (0 KO, 2 SUB) peleas jugadas 79 vive de jaula entrenando cargas 19 cambios retirarse×1, hacerse entrenador×1
+== universitaria 805: 2042 edad 38 0-0-0 (0 KO, 0 SUB) peleas jugadas 24 vive de muayAmateur retirado cargas 7 cambios vivir de muayAmateur×1, retirarse×1
+== soloSumision 805: 2042 edad 38 21-0-1 (12 KO, 6 SUB) peleas jugadas 65 vive de boxeo cargas 20 cambios vivir de sinGuantes×1, entrar por IMAF×1
+== combateDeSuelo 805: 2035 edad 22 3-3-0 (1 KO, 0 SUB) peleas jugadas 45 vive de jaula retirado cargas 25 cambios entrar por OPF×1, retirarse×1, hacerse entrenador×1
+== universitaria 806: 2042 edad 22 3-1-0 (1 KO, 0 SUB) peleas jugadas 73 vive de jaula entrenando cargas 20 cambios entrar por IMAF×1, vivir de sanda×1, vivir de muayThai×1, hacerse entrenador×1
+== soloSumision 806: 2038 edad 28 13-7-0 (2 KO, 0 SUB) peleas jugadas 35 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== combateDeSuelo 806: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 98 vive de judo retirado cargas 19 cambios vivir de sambo×1, vivir de judo×1
+== universitaria 807: 2042 edad 43 1-0-0 (0 KO, 0 SUB) peleas jugadas 4 vive de jaula retirado cargas 3 cambios retirarse×1
+== soloSumision 807: 2041 edad 25 6-2-0 (0 KO, 2 SUB) peleas jugadas 48 vive de jaula retirado cargas 25 cambios entrar por ALP×1, hacerse entrenador×1
+== combateDeSuelo 807: 2042 edad 43 17-3-0 (1 KO, 11 SUB) peleas jugadas 42 vive de jaula retirado cargas 13 cambios entrar por IMAF×1, vivir de boxeo×1, vivir de callejera×1, entrar por AKL×1, volver a pelear×1
+== universitaria 808: 2037 edad 33 14-10-0 (3 KO, 3 SUB) peleas jugadas 33 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== soloSumision 808: 2042 edad 39 0-0-0 (0 KO, 0 SUB) peleas jugadas 49 vive de sinGuantes retirado cargas 14 cambios vivir de kickboxing×1, vivir de sinGuantes×1, retirarse×1
+== combateDeSuelo 808: 2042 edad 28 10-3-2 (1 KO, 5 SUB) peleas jugadas 66 vive de jaula entrenando cargas 19 cambios vivir de judo×1, entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== universitaria 809: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 1 vive de jaula retirado cargas 2 cambios entrar por IMAF×1, retirarse×1
+== soloSumision 809: 2042 edad 34 19-2-1 (2 KO, 10 SUB) peleas jugadas 61 vive de sinGi cargas 20 cambios vivir de libre×1, entrar por IMAF×1
+== combateDeSuelo 809: 2042 edad 34 21-1-0 (1 KO, 16 SUB) peleas jugadas 66 vive de libre cargas 20 cambios entrar por IMAF×1, vivir de libre×1
+== universitaria 810: 2042 edad 38 14-2-0 (1 KO, 10 SUB) peleas jugadas 47 vive de jaula retirado cargas 17 cambios vivir de fullContact×1, vivir de greco×1, entrar por IMAF×1
+== soloSumision 810: 2042 edad 38 7-0-0 (0 KO, 7 SUB) peleas jugadas 18 vive de jaula retirado cargas 7 cambios entrar por ALP×1, retirarse×1
+== combateDeSuelo 810: 2032 edad 34 14-11-0 (8 KO, 1 SUB) peleas jugadas 25 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== universitaria 811: 2042 edad 38 16-3-0 (13 KO, 1 SUB) peleas jugadas 56 vive de jaula retirado cargas 19 cambios vivir de boxeo×1, entrar por IMAF×1
+== soloSumision 811: 2042 edad 38 6-1-0 (0 KO, 5 SUB) peleas jugadas 29 vive de jaula retirado cargas 11 cambios entrar por OCG×1, retirarse×1
+== combateDeSuelo 811: 2042 edad 38 10-1-0 (7 KO, 3 SUB) peleas jugadas 64 vive de jiujitsu retirado cargas 16 cambios vivir de karate×1, vivir de boxeoAmateur×1, entrar por IMAF×1, vivir de jiujitsu×1, retirarse×1
+== universitaria 812: 2042 edad 33 17-4-0 (3 KO, 4 SUB) peleas jugadas 23 vive de jaula entrenando cargas 7 cambios vivir de sinGuantes×1, vivir de kickboxing×1, retirarse×1, hacerse entrenador×1
+== soloSumision 812: 2042 edad 39 21-5-0 (0 KO, 16 SUB) peleas jugadas 48 vive de jaula retirado cargas 17 cambios entrar por CBC×1
+== combateDeSuelo 812: 2042 edad 39 17-6-0 (1 KO, 11 SUB) peleas jugadas 42 vive de jaula retirado cargas 14 cambios vivir de greco×1, entrar por IMAF×1, retirarse×1, volver a pelear×2
+== universitaria 813: 2042 edad 42 13-1-0 (5 KO, 3 SUB) peleas jugadas 46 vive de jaula retirado cargas 15 cambios vivir de sanda×1, entrar por IMAF×1, retirarse×1
+== soloSumision 813: 2042 edad 42 13-3-0 (0 KO, 10 SUB) peleas jugadas 44 vive de jaula retirado cargas 14 cambios entrar por IMAF×1
+== combateDeSuelo 813: 2042 edad 42 8-1-0 (5 KO, 3 SUB) peleas jugadas 57 vive de jaula retirado cargas 16 cambios vivir de taekwondo×1, entrar por SLV×1, volver a pelear×1, retirarse×1
+== universitaria 814: 2042 edad 24 5-3-0 (0 KO, 2 SUB) peleas jugadas 80 vive de jaula entrenando cargas 18 cambios vivir de sambo×1, entrar por CBC×1, hacerse entrenador×1
+== soloSumision 814: 2038 edad 23 4-1-0 (0 KO, 0 SUB) peleas jugadas 71 vive de jaula retirado cargas 25 cambios vivir de muayThai×1, hacerse entrenador×1
+== combateDeSuelo 814: 2042 edad 41 0-0-0 (0 KO, 0 SUB) peleas jugadas 84 vive de taekwondo retirado cargas 17 cambios entrar por IMAF×1, vivir de taekwondo×1
+== universitaria 815: 2042 edad 38 4-2-0 (0 KO, 2 SUB) peleas jugadas 38 vive de jaula retirado cargas 11 cambios vivir de taekwondo×1, vivir de lethwei×1, entrar por MPL×1, retirarse×1
+== soloSumision 815: 2038 edad 34 15-12-0 (6 KO, 2 SUB) peleas jugadas 43 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== combateDeSuelo 815: 2042 edad 34 12-10-0 (5 KO, 3 SUB) peleas jugadas 55 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1
+== universitaria 816: 2042 edad 37 24-7-1 (1 KO, 8 SUB) peleas jugadas 43 vive de jaula retirado cargas 16 cambios entrar por IMAF×1, retirarse×1
+== soloSumision 816: 2042 edad 37 23-7-0 (13 KO, 5 SUB) peleas jugadas 47 vive de jaula retirado cargas 16 cambios vivir de callejera×1, entrar por IMAF×1, retirarse×1
+== combateDeSuelo 816: 2035 edad 23 6-4-0 (0 KO, 0 SUB) peleas jugadas 32 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== universitaria 817: 2041 edad 25 11-2-1 (1 KO, 1 SUB) peleas jugadas 11 vive de jaula retirado cargas 25 cambios entrar por CBC×1, retirarse×1, hacerse entrenador×1
+== soloSumision 817: 2032 edad 33 13-10-0 (8 KO, 2 SUB) peleas jugadas 24 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== combateDeSuelo 817: 2042 edad 39 19-1-0 (1 KO, 15 SUB) peleas jugadas 36 vive de jaula retirado cargas 16 cambios entrar por MPL×1, retirarse×2, volver a pelear×1
+== universitaria 818: 2042 edad 39 15-2-0 (4 KO, 7 SUB) peleas jugadas 51 vive de jaula retirado cargas 16 cambios vivir de judo×1, vivir de sambo×1, vivir de callejera×1, entrar por DPT×1
+== soloSumision 818: 2042 edad 25 7-3-0 (1 KO, 4 SUB) peleas jugadas 62 vive de jaula entrenando cargas 19 cambios retirarse×1, hacerse entrenador×1
+== combateDeSuelo 818: 2042 edad 39 23-4-0 (2 KO, 20 SUB) peleas jugadas 41 vive de jaula retirado cargas 16 cambios entrar por CBC×1
+== universitaria 819: 2042 edad 34 1-0-0 (0 KO, 1 SUB) peleas jugadas 12 vive de jaula retirado cargas 5 cambios vivir de greco×1, entrar por JSK×1, retirarse×1
+== soloSumision 819: 2042 edad 34 17-3-0 (6 KO, 8 SUB) peleas jugadas 69 vive de jaula cargas 18 cambios vivir de taekwondo×1, entrar por SHB×1
+== combateDeSuelo 819: 2042 edad 34 14-1-0 (3 KO, 9 SUB) peleas jugadas 73 vive de jaula cargas 18 cambios entrar por IMAF×1
+== universitaria 820: 2041 edad 22 4-2-0 (2 KO, 0 SUB) peleas jugadas 43 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, retirarse×1, volver a pelear×1, hacerse entrenador×1
+== soloSumision 820: 2042 edad 39 0-0-0 (0 KO, 0 SUB) peleas jugadas 77 vive de kickboxing retirado cargas 19 cambios entrar por IMAF×1, vivir de sambo×1, vivir de kickboxing×1, retirarse×1
+== combateDeSuelo 820: 2042 edad 39 0-0-0 (0 KO, 0 SUB) peleas jugadas 72 vive de sinGuantes retirado cargas 19 cambios vivir de sinGi×1, vivir de combatSambo×1, vivir de callejera×1, vivir de sinGuantes×1, retirarse×1
+== universitaria 821: 2042 edad 34 8-5-1 (2 KO, 4 SUB) peleas jugadas 23 vive de jaula retirado cargas 9 cambios entrar por IMAF×1, retirarse×1
+== soloSumision 821: 2032 edad 24 5-4-0 (1 KO, 2 SUB) peleas jugadas 27 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== combateDeSuelo 821: 2029 edad 22 3-3-0 (1 KO, 1 SUB) peleas jugadas 14 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== universitaria 822: 2042 edad 36 24-6-0 (2 KO, 14 SUB) peleas jugadas 51 vive de sinGi cargas 20 cambios entrar por IMAF×1
+== soloSumision 822: 2042 edad 36 27-8-2 (1 KO, 18 SUB) peleas jugadas 66 vive de jaula cargas 20 cambios entrar por SLV×1
+== combateDeSuelo 822: 2037 edad 23 3-0-0 (1 KO, 0 SUB) peleas jugadas 52 vive de jaula retirado cargas 25 cambios vivir de judo×1, retirarse×1, hacerse entrenador×1
+== universitaria 823: 2042 edad 38 17-10-0 (0 KO, 11 SUB) peleas jugadas 37 vive de jaula retirado cargas 16 cambios 
+== soloSumision 823: 2037 edad 26 8-5-0 (2 KO, 2 SUB) peleas jugadas 38 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== combateDeSuelo 823: 2042 edad 38 0-0-0 (0 KO, 0 SUB) peleas jugadas 19 vive de combateDeSuelo retirado cargas 7 cambios retirarse×1
+== universitaria 824: 2042 edad 25 9-5-0 (1 KO, 3 SUB) peleas jugadas 44 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1
+== soloSumision 824: 2042 edad 34 16-7-0 (0 KO, 13 SUB) peleas jugadas 28 vive de jaula retirado cargas 11 cambios entrar por IMAF×1, retirarse×1
+== combateDeSuelo 824: 2042 edad 34 25-4-0 (3 KO, 13 SUB) peleas jugadas 66 vive de jaula cargas 20 cambios vivir de kickboxing×1, vivir de sanda×1, vivir de libre×1, entrar por FUR×1
+== universitaria 825: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 62 vive de combatSambo cargas 20 cambios vivir de lethwei×1, vivir de combatSambo×1
+== soloSumision 825: 2042 edad 34 17-1-0 (13 KO, 2 SUB) peleas jugadas 56 vive de jaula cargas 20 cambios vivir de boxeo×1, vivir de combatSambo×1, entrar por BKC×1
+== combateDeSuelo 825: 2042 edad 34 21-2-0 (0 KO, 18 SUB) peleas jugadas 68 vive de sinGi cargas 20 cambios entrar por DPT×1
+== universitaria 826: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 61 vive de judo cargas 20 cambios vivir de muayAmateur×1, vivir de judo×1
+== soloSumision 826: 2042 edad 34 17-6-0 (0 KO, 15 SUB) peleas jugadas 68 vive de sinGi cargas 20 cambios entrar por SHO×1
+== combateDeSuelo 826: 2042 edad 34 9-3-0 (6 KO, 0 SUB) peleas jugadas 74 vive de boxeo cargas 20 cambios vivir de fullContact×1, vivir de soloSumision×1, entrar por UFA×1
+== universitaria 827: 2042 edad 29 13-3-0 (1 KO, 9 SUB) peleas jugadas 51 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1
+== soloSumision 827: 2042 edad 42 0-0-0 (0 KO, 0 SUB) peleas jugadas 54 vive de libre retirado cargas 15 cambios vivir de judo×1, vivir de libre×1, retirarse×1
+== combateDeSuelo 827: 2042 edad 21 4-0-0 (2 KO, 1 SUB) peleas jugadas 45 vive de jaula entrenando cargas 15 cambios entrar por MPL×1, retirarse×1, hacerse entrenador×1
+== universitaria 828: 2039 edad 34 23-8-0 (5 KO, 14 SUB) peleas jugadas 43 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== soloSumision 828: 2042 edad 40 18-7-0 (2 KO, 10 SUB) peleas jugadas 49 vive de jaula retirado cargas 16 cambios entrar por MPL×1, volver a pelear×1
+== combateDeSuelo 828: 2042 edad 40 19-2-0 (0 KO, 17 SUB) peleas jugadas 38 vive de jaula retirado cargas 13 cambios entrar por ALP×1, volver a pelear×1, retirarse×1
+== universitaria 829: 2040 edad 31 11-10-0 (2 KO, 2 SUB) peleas jugadas 59 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, vivir de greco×1, entrar por SHB×1, hacerse entrenador×1
+== soloSumision 829: 2042 edad 41 11-1-0 (10 KO, 1 SUB) peleas jugadas 57 vive de jaula retirado cargas 18 cambios vivir de karate×1, vivir de fullContact×1, entrar por ALP×1, retirarse×1
+== combateDeSuelo 829: 2042 edad 29 10-7-1 (1 KO, 3 SUB) peleas jugadas 54 vive de jaula entrenando cargas 20 cambios entrar por AKL×1, hacerse entrenador×1
+== universitaria 830: 2042 edad 34 26-6-0 (0 KO, 10 SUB) peleas jugadas 49 vive de jaula cargas 19 cambios entrar por IMAF×1
+== soloSumision 830: 2035 edad 24 6-3-0 (1 KO, 3 SUB) peleas jugadas 38 vive de jaula retirado cargas 25 cambios vivir de jiujitsu×1, retirarse×1, hacerse entrenador×1
+== combateDeSuelo 830: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 83 vive de combateDeSuelo cargas 18 cambios vivir de muayThai×1, vivir de libre×1, vivir de combateDeSuelo×1
+== universitaria 831: 2042 edad 41 0-0-0 (0 KO, 0 SUB) peleas jugadas 31 vive de sambo retirado cargas 7 cambios vivir de kickboxing×1, vivir de sambo×1, retirarse×1
+== soloSumision 831: 2042 edad 41 0-0-0 (0 KO, 0 SUB) peleas jugadas 67 vive de sinGi retirado cargas 19 cambios vivir de greco×1, entrar por IMAF×1, vivir de jiujitsu×1, vivir de sinGi×1
+== combateDeSuelo 831: 2042 edad 41 0-0-0 (0 KO, 0 SUB) peleas jugadas 89 vive de sinGi cargas 20 cambios vivir de judo×1, vivir de kickboxing×1, vivir de greco×1, vivir de sinGuantes×1, vivir de jiujitsu×1, entrar por IMAF×1, vivir de sinGi×1
+== universitaria 832: 2042 edad 43 0-3-0 (0 KO, 0 SUB) peleas jugadas 32 vive de jaula retirado cargas 9 cambios entrar por PFC×1, volver a pelear×1
+== soloSumision 832: 2042 edad 43 0-0-0 (0 KO, 0 SUB) peleas jugadas 21 vive de soloSumision retirado cargas 8 cambios retirarse×1
+== combateDeSuelo 832: 2042 edad 43 6-1-0 (0 KO, 4 SUB) peleas jugadas 12 vive de jaula retirado cargas 6 cambios vivir de sinGi×1, entrar por IMAF×1, retirarse×1
+== universitaria 833: 2042 edad 36 20-1-0 (5 KO, 10 SUB) peleas jugadas 47 vive de jaula retirado cargas 16 cambios entrar por IMAF×1, retirarse×1
+== soloSumision 833: 2042 edad 36 8-2-0 (0 KO, 7 SUB) peleas jugadas 65 vive de jaula retirado cargas 17 cambios entrar por OCG×1, volver a pelear×1, retirarse×1
+== combateDeSuelo 833: 2038 edad 33 11-11-0 (0 KO, 0 SUB) peleas jugadas 48 vive de jaula retirado cargas 25 cambios entrar por CBC×1, retirarse×1, hacerse entrenador×1
+== universitaria 834: 2030 edad 28 10-5-0 (1 KO, 3 SUB) peleas jugadas 11 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== soloSumision 834: 2042 edad 30 17-7-0 (7 KO, 2 SUB) peleas jugadas 63 vive de jaula entrenando cargas 19 cambios vivir de jiujitsu×1, vivir de soloSumision×1, vivir de taekwondo×1, retirarse×1, hacerse entrenador×1
+== combateDeSuelo 834: 2036 edad 32 17-9-0 (1 KO, 6 SUB) peleas jugadas 28 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== universitaria 835: 2035 edad 32 14-6-0 (3 KO, 3 SUB) peleas jugadas 29 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== soloSumision 835: 2042 edad 34 28-10-0 (0 KO, 27 SUB) peleas jugadas 54 vive de jaula cargas 20 cambios entrar por IMAF×1
+== combateDeSuelo 835: 2042 edad 34 22-5-0 (1 KO, 18 SUB) peleas jugadas 56 vive de jaula cargas 20 cambios entrar por IMAF×1
+== universitaria 836: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 58 vive de greco cargas 18 cambios vivir de kickboxing×1, vivir de sinGuantes×1, vivir de boxeo×1, entrar por IMAF×1, vivir de greco×1
+== soloSumision 836: 2042 edad 34 20-2-0 (4 KO, 13 SUB) peleas jugadas 50 vive de jaula retirado cargas 13 cambios vivir de lethwei×1, entrar por MPL×1, retirarse×1
+== combateDeSuelo 836: 2042 edad 36 21-16-0 (10 KO, 5 SUB) peleas jugadas 66 vive de sinGi entrenando cargas 18 cambios entrar por PFC×1, retirarse×1, hacerse entrenador×1
+== universitaria 837: 2030 edad 24 3-3-0 (2 KO, 0 SUB) peleas jugadas 19 vive de jaula retirado cargas 25 cambios vivir de boxeo×1, entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== soloSumision 837: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 69 vive de kickboxing retirado cargas 16 cambios vivir de kickboxing×1
+== combateDeSuelo 837: 2042 edad 40 13-1-0 (0 KO, 6 SUB) peleas jugadas 33 vive de jaula retirado cargas 10 cambios vivir de libre×1, entrar por CBC×1, retirarse×1
+== universitaria 838: 2042 edad 34 21-3-0 (4 KO, 11 SUB) peleas jugadas 30 vive de jaula retirado cargas 12 cambios entrar por IMAF×1, retirarse×1
+== soloSumision 838: 2042 edad 34 5-3-0 (0 KO, 5 SUB) peleas jugadas 61 vive de jaula cargas 18 cambios entrar por PFC×1
+== combateDeSuelo 838: 2040 edad 25 4-4-0 (3 KO, 0 SUB) peleas jugadas 64 vive de jaula retirado cargas 25 cambios vivir de karate×1, vivir de muayThai×1, retirarse×1, hacerse entrenador×1
+== universitaria 839: 2042 edad 43 2-3-0 (0 KO, 0 SUB) peleas jugadas 61 vive de jaula retirado cargas 16 cambios entrar por JSK×1
+== soloSumision 839: 2042 edad 30 17-3-0 (4 KO, 6 SUB) peleas jugadas 68 vive de jaula entrenando cargas 20 cambios entrar por IMAF×1, vivir de kickboxing×1, entrar por CBC×1, hacerse entrenador×1
+== combateDeSuelo 839: 2035 edad 26 5-6-0 (2 KO, 0 SUB) peleas jugadas 21 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== universitaria 840: 2042 edad 34 31-10-1 (2 KO, 22 SUB) peleas jugadas 52 vive de jaula cargas 20 cambios entrar por IMAF×1
+== soloSumision 840: 2042 edad 34 20-12-0 (4 KO, 11 SUB) peleas jugadas 65 vive de jaula cargas 20 cambios vivir de judo×1, entrar por AKL×1
+== combateDeSuelo 840: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 63 vive de sinGi cargas 20 cambios entrar por IMAF×1, vivir de sinGi×1
+
+!! x7 ajeno a fullContact en al firmar: «mongkol» · Firmado contra X
+     [soloSumision 829 2031/7 fullContact] Firmado contra Somchai Kaewmanee-Chaimongkol.
+       antes: 2031/7 entrenar · 2031/7 decidir «OFERTA DE PATROCINIO» · 2031/7 entrenar · 2031/7 entrenar · 2031/7 noche de fullContact · 2031/7 logro dep.fullContact.racha10 · 2031/7 descansar · 2031/7 entrenar · 2031/7 escribir a fc.open · 2031/7 pedir tiempo en fc.velada · 2031/7 entrenar · 2031/7 firmar fc.velada
+!! x7 ajeno a fullContact en resultado de la noche: «mongkol» · Una sola pelea, sin cuadro y sin mañana. X te levanta el brazo.
+Cobras $#. Tu re
+     [soloSumision 829 2031/8 fullContact] Una sola pelea, sin cuadro y sin mañana. Somchai Kaewmanee-Chaimongkol te levanta el brazo. / Cobras $132. Tu representante, $18.
+       antes: 2031/7 dejar de hablar con fc.open · 2031/7 descansar · 2031/7 entrenar · 2031/8 entrenar · 2031/8 entrenar · 2031/8 decidir «El pez se queda» · 2031/8 entrenar · 2031/8 entrenar · 2031/8 escribir a mt.loto · 2031/8 entrenar · 2031/8 entrenar · 2031/8 noche de fullContact
+!! x3 ajeno a sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [soloSumision 809 2038/4 sinGi] Firmado contra Kade Anastasiles. / Tu contrato de la jaula queda en pausa: te guardan las 4 peleas dos años. El puesto, no.
+       antes: 2038/3 entrenar · 2038/3 entrenar · 2038/3 entrenar · 2038/3 pedir a la casa cambio gr.ufa · 2038/3 entrenar · 2038/3 entrenar en casa · 2038/3 entrenar · 2038/3 entrenar · 2038/4 decidir «El mote» · 2038/4 pedir rival en gr.ufa · 2038/4 descansar · 2038/4 firmar gr.ufa
+!! x3 de la jaula viviendo de sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [soloSumision 809 2038/4 sinGi] Firmado contra Kade Anastasiles. / Tu contrato de la jaula queda en pausa: te guardan las 4 peleas dos años. El puesto, no.
+       antes: 2038/3 entrenar · 2038/3 entrenar · 2038/3 entrenar · 2038/3 pedir a la casa cambio gr.ufa · 2038/3 entrenar · 2038/3 entrenar en casa · 2038/3 entrenar · 2038/3 entrenar · 2038/4 decidir «El mote» · 2038/4 pedir rival en gr.ufa · 2038/4 descansar · 2038/4 firmar gr.ufa
+!! x2 ajeno a boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [soloSumision 805 2037/5 boxeo] Firmado contra Freddie Bell. / Tu contrato de la jaula queda en pausa: te guardan las 4 peleas dos años. El puesto, no.
+       antes: 2037/5 decidir «El clavo sigue ahí» · 2037/5 entrenar · 2037/5 descansar · 2037/5 entrenar · 2037/5 cambiar de categoría · 2037/5 entrenar · 2037/5 entrenar · 2037/5 pedir a la casa cambio bx.zufa · 2037/5 entrenar · 2037/5 decidir «Te Critican en una Entrevista» · 2037/5 entrenar · 2037/5 firmar bx.zufa
+!! x2 de la jaula viviendo de boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [soloSumision 805 2037/5 boxeo] Firmado contra Freddie Bell. / Tu contrato de la jaula queda en pausa: te guardan las 4 peleas dos años. El puesto, no.
+       antes: 2037/5 decidir «El clavo sigue ahí» · 2037/5 entrenar · 2037/5 descansar · 2037/5 entrenar · 2037/5 cambiar de categoría · 2037/5 entrenar · 2037/5 entrenar · 2037/5 pedir a la casa cambio bx.zufa · 2037/5 entrenar · 2037/5 decidir «Te Critican en una Entrevista» · 2037/5 entrenar · 2037/5 firmar bx.zufa
+!! x2 ajeno a fullContact en red: «mongkol» · YO llega con look nuevo a la cita con X no sea lo único nuevo.
+     [soloSumision 829 2031/2 fullContact] Juan Prueba llega con look nuevo a la cita con Somchai Kaewmanee-Chaimongkol. Que no sea lo único nuevo.
+       antes: 2031/2 descansar · 2031/2 entrenar · 2031/2 noche de fullContact · 2031/2 logro dep.fullContact.racha5 · 2031/2 decidir «Eso solo lo sabía una persona» · 2031/2 entrenar · 2031/2 firmar fc.nacional · 2031/2 entrenar · 2031/2 entrenar · 2031/2 entrenar · 2031/2 cambiar de imagen · 2031/2 entrenar
+!! x2 de la jaula viviendo de jiujitsu en resultado de la noche: «UFA» · X gana por KO en el asalto #.
+Cobras $#K. Tu representante, $#K.
+Son # seguidas 
+     [soloSumision 831 2038/4 jiujitsu] Oriol Hidalgo gana por KO en el asalto 6. / Cobras $83.4K. Tu representante, $13.6K. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena. / La comisión te suspende 60 días por KO.
+       antes: 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 decidir «Clase para los Chavales» · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 escribir a bj.comarcal · 2038/4 firmar bj.comarcal · 2038/4 noche de boxeo
+!! x2 de la jaula viviendo de soloSumision en resultado de la noche: «UFA» · X gana por KO en el asalto #.
+Cobras $#K. Tu representante, $#K.
+Son # seguidas 
+     [soloSumision 833 2035/9 soloSumision] Iván Sosa gana por KO en el asalto 4. / Cobras $114.4K. Tu representante, $15.6K. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena. / La comisión te suspende 90 días por KO.
+       antes: 2035/8 entrenar · 2035/8 entrenar · 2035/8 entrenar · 2035/8 entrenar · 2035/8 entrenar · 2035/8 entrenar · 2035/8 pedir a la casa perfil gr.ufa · 2035/8 entrenar · 2035/8 cambiar de imagen · 2035/8 entrenar · 2035/8 entrenar · 2035/8 noche de boxeo
+!! x1 ajeno a sinGi en suceso: «jaula» · # años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero t
+     [soloSumision 807 2036/3 sinGi] 37 años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero te duele la cabeza la mitad que antes, y duermes. / La jaula sigue saliendo en la tele del vestuario. [Cambiar de canal] [Verla hasta el final] []
+       antes: 2036/2 entrenar · 2036/2 decidir «OFERTA DE PATROCINIO» · 2036/2 entrenar · 2036/3 descansar · 2036/3 entrenar · 2036/3 escribir a gr.ufa · 2036/3 entrenar · 2036/3 decidir «Los guantes de aquella noche» · 2036/3 entrenar · 2036/3 entrenar · 2036/3 entrenar · 2036/3 entrenar
+!! x1 de la jaula viviendo de sinGi en suceso: «jaula» · # años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero t
+     [soloSumision 807 2036/3 sinGi] 37 años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero te duele la cabeza la mitad que antes, y duermes. / La jaula sigue saliendo en la tele del vestuario. [Cambiar de canal] [Verla hasta el final] []
+       antes: 2036/2 entrenar · 2036/2 decidir «OFERTA DE PATROCINIO» · 2036/2 entrenar · 2036/3 descansar · 2036/3 entrenar · 2036/3 escribir a gr.ufa · 2036/3 entrenar · 2036/3 decidir «Los guantes de aquella noche» · 2036/3 entrenar · 2036/3 entrenar · 2036/3 entrenar · 2036/3 entrenar
+!! x1 ajeno a sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [combateDeSuelo 809 2034/10 sinGi] Firmado contra Jan Nowakowski. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2034/10 entrenar · 2034/10 decidir «Cara a cara con Masato Suzuki» · 2034/10 entrenar · 2034/10 pedir a la casa cambio gr.ufa · 2034/10 entrenar · 2034/10 descansar · 2034/10 pelea en la jaula · 2034/10 decidir «Una foto de su portal» · 2034/10 firmar con UFA · 2034/10 entrenar · 2034/10 entrenar · 2034/10 firmar gr.ufa
+!! x1 de la jaula viviendo de sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [combateDeSuelo 809 2034/10 sinGi] Firmado contra Jan Nowakowski. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2034/10 entrenar · 2034/10 decidir «Cara a cara con Masato Suzuki» · 2034/10 entrenar · 2034/10 pedir a la casa cambio gr.ufa · 2034/10 entrenar · 2034/10 descansar · 2034/10 pelea en la jaula · 2034/10 decidir «Una foto de su portal» · 2034/10 firmar con UFA · 2034/10 entrenar · 2034/10 entrenar · 2034/10 firmar gr.ufa
+!! x1 de la jaula viviendo de combateDeSuelo en resultado de la noche: «UFA» · X gana por decisión unánime.
+Cobras $#K. Tu representante, $#K.
+Son # seguidas a
+     [combateDeSuelo 819 2031/2 combateDeSuelo] Rodolfo Belarmino gana por decisión unánime. / Cobras $84.0K. Tu representante, $16.0K. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena.
+       antes: 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar en casa · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 noche de boxeo
+!! x1 de la jaula viviendo de soloSumision en resultado de la noche: «UFA» · Una sola pelea y es de X quedáis hablando en el centro, sentados.
+Cobras $#K. Tu
+     [soloSumision 820 2032/3 soloSumision] Una sola pelea y es de Tarik Hopstik. Os quedáis hablando en el centro, sentados. / Cobras $48.5K. Tu representante, $5995. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena.
+       antes: 2032/2 entrenar · 2032/2 entrenar · 2032/2 entrenar · 2032/3 decidir «El del fondo» · 2032/3 entrenar · 2032/3 entrenar · 2032/3 entrenar · 2032/3 entrenar · 2032/3 entrenar · 2032/3 entrenar · 2032/3 entrenar en casa · 2032/3 noche de sinGi
+!! x1 ajeno a universitaria en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Un representante de X te espera en el hotel del evento.
+     [universitaria 824 2031/3 universitaria] OFERTA DE PATROCINIO. Navix Athletes /  / Un representante de Navix Athletes te espera en el hotel del evento. +$590/mes. /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. [FIRMAR (+$590/mes)] [DECLINAR] []
+       antes: 2031/3 entrenar · 2031/3 entrenar · 2031/3 noche de universitaria · 2031/3 entrenar · 2031/3 descansar · 2031/3 firmar un.nacional · 2031/3 entrenar · 2031/3 entrenar · 2031/3 entrenar · 2031/3 entrenar · 2031/3 entrenar · 2031/3 noche de universitaria
+!! x1 ajeno a judo en al firmar: «mongkol» · Firmado contra X
+     [universitaria 826 2035/2 judo] Firmado contra Somchai Jantawong-Chaimongkol.
+       antes: 2035/2 entrenar · 2035/2 entrenar · 2035/2 entrenar · 2035/2 entrenar · 2035/2 entrenar · 2035/2 descansar · 2035/2 decidir «Sesión de Fotos» · 2035/2 firmar jd.circuito · 2035/2 entrenar · 2035/2 escribir a ba.velada · 2035/2 entrenar · 2035/2 firmar ba.velada
+!! x1 ajeno a judo en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Mensaje directo: 'X te ha enviado una propuesta de patr
+     [universitaria 826 2036/12 judo] OFERTA DE PATROCINIO. Navix Athletes /  / Mensaje directo: 'Navix Athletes te ha enviado una propuesta de patrocinio. +$3990/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Exclusividad: ninguna otra marca de tecnología. / 1 evento al mes con la marca (cansan). [FIRMAR (+$3990/mes)] [DECLINAR] []
+       antes: 2036/11 entrenar · 2036/11 entrenar · 2036/11 entrenar · 2036/11 entrenar en casa · 2036/12 entrenar · 2036/12 descansar · 2036/12 entrenar · 2036/12 decidir «Ya no pregunta a qué hora vuelves» · 2036/12 entrenar · 2036/12 entrenar · 2036/12 entrenar en casa · 2036/12 entrenar
+!! x1 ajeno a soloSumision en resultado de la noche: «mongkol» · Caes en la final ante X la foto, los dos miráis al mismo sitio.
+El premio son $#
+     [soloSumision 826 2026/6 soloSumision] Caes en la final ante Arthit Nakpan-Chaimongkol. En la foto, los dos miráis al mismo sitio. / El premio son $24, menos $1 de tu representante. / Tu entrenador ha visto la grabación entera. Entrenar Control Suelo y Juego de Guardia rinde más las próximas semanas.
+       antes: 2026/5 entrenar · 2026/5 entrenar en casa · 2026/5 entrenar · 2026/5 entrenar · 2026/6 decidir «La caja de galletas» · 2026/6 descansar · 2026/6 entrenar · 2026/6 entrenar · 2026/6 entrenar · 2026/6 entrenar · 2026/6 entrenar · 2026/6 noche de soloSumision
+!! x1 ajeno a sinGi en noticia: «kimono» · YO competirá en X: jiu-jitsu con kimono.
+     [soloSumision 826 2041/9 sinGi] Juan Prueba competirá en Panamericano IBJJK: jiu-jitsu con kimono.
+       antes: 2041/8 entrenar · 2041/8 entrenar en casa · 2041/8 entrenar · 2041/8 entrenar · 2041/8 entrenar · 2041/8 entrenar · 2041/8 entrenar · 2041/9 decidir «Lo ha dicho Decha Daengdee-Phromsri» · 2041/9 renovar representante · 2041/9 prueba en jj.pan · 2041/9 firmar jj.pan · 2041/9 descansar
+!! x1 ajeno a sinGi en red: «kimono» · YO competirá en X: jiu-jitsu con kimono.
+     [soloSumision 826 2041/9 sinGi] Juan Prueba competirá en Panamericano IBJJK: jiu-jitsu con kimono.
+       antes: 2041/8 entrenar · 2041/8 entrenar en casa · 2041/8 entrenar · 2041/8 entrenar · 2041/8 entrenar · 2041/8 entrenar · 2041/8 entrenar · 2041/9 decidir «Lo ha dicho Decha Daengdee-Phromsri» · 2041/9 renovar representante · 2041/9 prueba en jj.pan · 2041/9 firmar jj.pan · 2041/9 descansar
+!! x1 de la jaula viviendo de boxeo en vídeo: «UFA» · Repaso de la semana en la UFA, sin humo | YO y X
+     [combateDeSuelo 826 2041/8 boxeo] Repaso de la semana en la UFA, sin humo | Juan Prueba y Fer Martínez
+       antes: 2041/7 decidir «Un Novato Pide Ayuda» · 2041/7 firmar bx.zufa · 2041/7 entrenar · 2041/7 entrenar · 2041/7 entrenar · 2041/7 entrenar · 2041/7 descansar · 2041/7 entrenar · 2041/7 entrenar · 2041/7 entrenar · 2041/7 entrenar en casa · 2041/7 entrenar
+!! x1 de la jaula viviendo de soloSumision en resultado de la noche: «UFA» · X gana por decisión unánime.
+Cobras $#K.
+Son # seguidas aquí. X ya preguntan si 
+     [soloSumision 827 2031/7 soloSumision] Pablo Arias gana por decisión unánime. / Cobras $130.0K. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena.
+       antes: 2031/6 entrenar · 2031/6 entrenar · 2031/6 entrenar · 2031/6 entrenar · 2031/6 entrenar · 2031/6 decidir «Visita al Hospital» · 2031/6 entrenar · 2031/6 entrenar · 2031/7 renovar representante · 2031/7 despedir al agente · 2031/7 entrenar · 2031/7 noche de boxeo
+!! x1 de la jaula viviendo de soloSumision en resultado de la noche: «UFA» · X gana por decisión unánime.
+Cobras $#K. Tu representante, $#K.
+Son # seguidas a
+     [soloSumision 827 2031/10 soloSumision] Pablo Arias gana por decisión unánime. / Cobras $107.9K. Tu representante, $22.1K. / Son 3 seguidas aquí. En UFA ya preguntan si merece la pena. / La comisión te suspende 14 días por daño acumulado.
+       antes: 2031/10 descansar · 2031/10 entrenar · 2031/10 descansar · 2031/10 entrenar · 2031/10 decidir «Un mensaje de Teodoro Zaldívar» · 2031/10 entrenar · 2031/10 entrenar · 2031/10 entrenar · 2031/10 entrenar · 2031/10 entrenar · 2031/10 entrenar en casa · 2031/10 noche de boxeo
+!! x1 ajeno a fullContact en resultado de la noche: «mongkol» · Caes en la final ante X la foto, los dos miráis al mismo sitio.
+El premio son $#
+     [soloSumision 829 2028/12 fullContact] Caes en la final ante Somchai Kaewmanee-Chaimongkol. En la foto, los dos miráis al mismo sitio. / El premio son $160, menos $16 de tu representante. / Tu entrenador ha visto la grabación entera. Entrenar Jab y Cruzado rinde más las próximas semanas.
+       antes: 2028/11 decidir «Clase para los Chavales» · 2028/11 entrenar · 2028/12 descansar · 2028/12 entrenar · 2028/12 dejar de hablar con fc.open · 2028/12 entrenar · 2028/12 decidir «Sesión de Fotos» · 2028/12 entrenar en casa · 2028/12 entrenar · 2028/12 entrenar en casa · 2028/12 entrenar · 2028/12 noche de fullContact
+!! x1 ajeno a fullContact en red: «mongkol» · Ya tengo la entrada para ver a YO contra X nadie me diga que no va a ser una gue
+     [soloSumision 829 2033/1 fullContact] Ya tengo la entrada para ver a Juan Prueba contra Somchai Kaewmanee-Chaimongkol. Que nadie me diga que no va a ser una guerra.
+       antes: 2032/12 entrenar · 2032/12 decidir «Clase para los Chavales» · 2032/12 entrenar · 2033/1 entrenar · 2033/1 firmar fc.velada · 2033/1 entrenar · 2033/1 entrenar · 2033/1 entrenar · 2033/1 decidir «Un Día con la Cámara» · 2033/1 entrenar · 2033/1 entrenar · 2033/1 entrenar
+!! x1 ajeno a fullContact en red: «mongkol» · Mañana publico la entrevista con YO. X y no se deja nada dentro.
+     [soloSumision 829 2033/8 fullContact] Mañana publico la entrevista con Juan Prueba. Habla de Somchai Kaewmanee-Chaimongkol y no se deja nada dentro.
+       antes: 2033/7 firmar fc.velada · 2033/7 entrenar · 2033/7 entrenar · 2033/7 entrenar · 2033/7 entrenar · 2033/7 decidir «Clase para los Chavales» · 2033/7 (guardar y cargar) · 2033/7 descansar · 2033/7 decidir «Sesión de Fotos» · 2033/7 entrenar · 2033/7 entrenar · 2033/7 entrenar
+!! x1 ajeno a fullContact en red: «mongkol» · X contra X previa en el canal, y hay mucho que contar.
+     [soloSumision 829 2033/10 fullContact] Claves de Juan Prueba contra Somchai Kaewmanee-Chaimongkol. Hoy previa en el canal, y hay mucho que contar.
+       antes: 2033/10 entrenar · 2033/10 decidir «Visita al Hospital» · 2033/10 entrenar · 2033/10 descansar · 2033/10 entrenar · 2033/10 escribir a fc.copa · 2033/10 entrenar · 2033/10 decidir «Tu Familia Viene a Verte» · 2033/10 entrenar · 2033/10 entrenar · 2033/10 entrenar · 2033/10 entrenar en casa
+!! x1 ajeno a soloSumision en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Su agente de marketing te llama directamente. 'X quiere
+     [soloSumision 838 2036/11 soloSumision] OFERTA DE PATROCINIO. Navix Athletes /  / Su agente de marketing te llama directamente. 'Navix Athletes quiere tu cara en su campaña. +$550/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $550 si acabas antes del límite. [FIRMAR (+$550/mes)] [DECLINAR] []
+       antes: 2036/10 entrenar en casa · 2036/10 entrenar · 2036/11 entrenar · 2036/11 descansar · 2036/11 entrenar · 2036/11 decidir «OFERTA DE PATROCINIO» · 2036/11 entrenar · 2036/11 entrenar en casa · 2036/11 entrenar · 2036/11 entrenar · 2036/11 entrenar · 2036/11 entrenar
+!! x1 ajeno a combateDeSuelo en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+'X te ha seguido durante tus últimos combates. Queremos
+     [combateDeSuelo 840 2030/8 combateDeSuelo] OFERTA DE PATROCINIO. Navix Athletes /  / 'Navix Athletes te ha seguido durante tus últimos combates. Queremos hablar. +$590/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. [FIRMAR (+$590/mes)] [DECLINAR] []
+       antes: 2030/8 entrenar en casa · 2030/8 entrenar · 2030/8 entrenar · 2030/8 entrenar · 2030/8 decidir «OFERTA DE PATROCINIO» · 2030/8 noche de combateDeSuelo · 2030/8 descansar · 2030/8 entrenar · 2030/8 entrenar · 2030/8 entrenar · 2030/8 entrenar · 2030/8 entrenar

@@ -1,0 +1,83 @@
+== existente 901: 2040 edad 32 21-5-0 (2 KO, 4 SUB) peleas jugadas 34 vive de jaula retirado cargas 25 cambios volver a pelear×1, hacerse entrenador×1
+== existente 902: 2042 edad 46 17-5-0 (9 KO, 5 SUB) peleas jugadas 35 vive de jaula retirado cargas 14 cambios entrar por UFA×1, retirarse×1
+== existente 903: 2042 edad 42 24-4-0 (12 KO, 5 SUB) peleas jugadas 56 vive de sinGi retirado cargas 18 cambios 
+== existente 904: 2042 edad 30 14-8-1 (5 KO, 2 SUB) peleas jugadas 33 vive de jaula entrenando cargas 15 cambios retirarse×2, volver a pelear×1, hacerse entrenador×1
+== existente 905: 2042 edad 43 24-4-0 (12 KO, 3 SUB) peleas jugadas 21 vive de jaula retirado cargas 10 cambios retirarse×2, volver a pelear×1
+== existente 906: 2034 edad 34 24-16-1 (9 KO, 5 SUB) peleas jugadas 25 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== existente 907: 2042 edad 44 21-5-0 (7 KO, 5 SUB) peleas jugadas 26 vive de jaula retirado cargas 10 cambios 
+== existente 908: 2042 edad 46 23-17-0 (7 KO, 7 SUB) peleas jugadas 13 vive de jaula retirado cargas 8 cambios 
+== existente 909: 2042 edad 45 20-11-0 (7 KO, 6 SUB) peleas jugadas 24 vive de jaula retirado cargas 9 cambios 
+== existente 910: 2042 edad 42 20-8-0 (6 KO, 12 SUB) peleas jugadas 24 vive de jaula retirado cargas 10 cambios 
+== existente 911: 2042 edad 45 30-8-0 (14 KO, 6 SUB) peleas jugadas 25 vive de jaula retirado cargas 10 cambios 
+== existente 912: 2042 edad 29 8-5-0 (2 KO, 0 SUB) peleas jugadas 51 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1
+== existente 913: 2042 edad 46 25-6-1 (5 KO, 12 SUB) peleas jugadas 16 vive de jaula retirado cargas 7 cambios retirarse×1
+== existente 914: 2042 edad 44 17-6-0 (4 KO, 9 SUB) peleas jugadas 12 vive de callejera retirado cargas 7 cambios vivir de callejera×1, retirarse×1
+== existente 915: 2042 edad 37 22-8-0 (7 KO, 4 SUB) peleas jugadas 35 vive de jaula retirado cargas 11 cambios retirarse×1
+== existente 916: 2042 edad 41 15-3-0 (8 KO, 4 SUB) peleas jugadas 14 vive de jaula retirado cargas 7 cambios retirarse×1
+== existente 917: 2042 edad 44 14-4-0 (6 KO, 2 SUB) peleas jugadas 18 vive de jaula retirado cargas 10 cambios 
+== existente 918: 2042 edad 38 35-7-0 (2 KO, 19 SUB) peleas jugadas 61 vive de sinGi retirado cargas 19 cambios entrar por AKL×1
+== existente 919: 2042 edad 25 8-3-0 (3 KO, 2 SUB) peleas jugadas 43 vive de jaula entrenando cargas 19 cambios hacerse entrenador×1
+== existente 920: 2042 edad 29 20-6-0 (5 KO, 10 SUB) peleas jugadas 53 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1
+== existente 921: 2042 edad 45 9-2-0 (5 KO, 4 SUB) peleas jugadas 1 vive de jaula retirado cargas 3 cambios retirarse×1
+== existente 922: 2042 edad 44 12-7-0 (4 KO, 4 SUB) peleas jugadas 31 vive de sinGuantes retirado cargas 10 cambios vivir de sinGuantes×1, retirarse×1
+== existente 923: 2042 edad 42 7-4-1 (3 KO, 2 SUB) peleas jugadas 5 vive de jaula retirado cargas 4 cambios retirarse×1
+== existente 924: 2042 edad 40 24-5-0 (9 KO, 9 SUB) peleas jugadas 42 vive de jaula retirado cargas 14 cambios 
+== existente 925: 2042 edad 44 23-20-0 (11 KO, 4 SUB) peleas jugadas 21 vive de jaula retirado cargas 9 cambios 
+== existente 926: 2027 edad 24 3-3-0 (1 KO, 0 SUB) peleas jugadas 5 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== existente 927: 2042 edad 33 16-10-0 (4 KO, 0 SUB) peleas jugadas 47 vive de jaula entrenando cargas 20 cambios hacerse entrenador×1
+== existente 928: 2036 edad 27 13-5-0 (4 KO, 2 SUB) peleas jugadas 25 vive de jaula retirado cargas 25 cambios retirarse×2, volver a pelear×1, hacerse entrenador×1
+== existente 929: 2032 edad 23 3-1-0 (1 KO, 0 SUB) peleas jugadas 23 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== existente 930: 2035 edad 21 3-2-0 (1 KO, 1 SUB) peleas jugadas 28 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== existente 931: 2042 edad 26 11-3-0 (6 KO, 1 SUB) peleas jugadas 60 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1, entrar por CBC×1
+== existente 932: 2042 edad 30 11-6-1 (3 KO, 1 SUB) peleas jugadas 45 vive de jaula entrenando cargas 17 cambios retirarse×1, volver a pelear×1, hacerse entrenador×1
+== existente 933: 2042 edad 43 15-8-0 (7 KO, 3 SUB) peleas jugadas 22 vive de jaula retirado cargas 10 cambios retirarse×1
+== existente 934: 2042 edad 40 20-8-0 (9 KO, 6 SUB) peleas jugadas 34 vive de jaula retirado cargas 13 cambios 
+== existente 935: 2042 edad 45 5-7-0 (3 KO, 0 SUB) peleas jugadas 3 vive de jaula retirado cargas 3 cambios retirarse×1
+== existente 936: 2039 edad 33 12-12-0 (2 KO, 3 SUB) peleas jugadas 43 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== existente 937: 2042 edad 45 21-8-0 (12 KO, 1 SUB) peleas jugadas 21 vive de jaula retirado cargas 9 cambios retirarse×1
+== existente 938: 2042 edad 44 22-17-1 (8 KO, 6 SUB) peleas jugadas 28 vive de jaula retirado cargas 10 cambios retirarse×1
+== existente 939: 2039 edad 30 8-7-0 (2 KO, 2 SUB) peleas jugadas 45 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== existente 940: 2042 edad 44 12-7-0 (4 KO, 3 SUB) peleas jugadas 11 vive de jaula retirado cargas 8 cambios retirarse×1
+
+!! x4 ajeno a sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [existente 903 2035/4 sinGi] Firmado contra Yan Lucena. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2035/3 entrenar · 2035/3 entrenar · 2035/3 entrenar · 2035/3 entrenar · 2035/3 (guardar y cargar) · 2035/3 entrenar · 2035/3 entrenar · 2035/3 noche de muayThai · 2035/3 logro dep.muayThai.primera · 2035/3 entrenar · 2035/4 decidir «La tarjeta del tercer juez» · 2035/4 firmar gr.oni
+!! x4 de la jaula viviendo de sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [existente 903 2035/4 sinGi] Firmado contra Yan Lucena. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2035/3 entrenar · 2035/3 entrenar · 2035/3 entrenar · 2035/3 entrenar · 2035/3 (guardar y cargar) · 2035/3 entrenar · 2035/3 entrenar · 2035/3 noche de muayThai · 2035/3 logro dep.muayThai.primera · 2035/3 entrenar · 2035/4 decidir «La tarjeta del tercer juez» · 2035/4 firmar gr.oni
+!! x1 ajeno a boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [existente 902 2029/12 boxeo] Firmado contra Michael Harrison. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2029/11 entrenar en casa · 2029/11 entrenar · 2029/12 entrenar · 2029/12 decidir «Sparring que se Calienta» · 2029/12 entrenar · 2029/12 entrenar · 2029/12 entrenar · 2029/12 entrenar · 2029/12 entrenar · 2029/12 entrenar · 2029/12 noche de boxeo · 2029/12 firmar bx.zufa
+!! x1 de la jaula viviendo de boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [existente 902 2029/12 boxeo] Firmado contra Michael Harrison. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2029/11 entrenar en casa · 2029/11 entrenar · 2029/12 entrenar · 2029/12 decidir «Sparring que se Calienta» · 2029/12 entrenar · 2029/12 entrenar · 2029/12 entrenar · 2029/12 entrenar · 2029/12 entrenar · 2029/12 entrenar · 2029/12 noche de boxeo · 2029/12 firmar bx.zufa
+!! x1 ajeno a sinGi en suceso: «jaula» · Se acabó la prueba. X apaga el proyector. «No ha salido», dice.
+En la jaula de O
+     [existente 903 2035/12 sinGi] Se acabó la prueba. El de ONI Grappling apaga el proyector. «No ha salido», dice. / En la jaula de ONI te siguen guardando una pelea. [Volver a la jaula] [Seguir en esto por tu cuenta] []
+       antes: 2035/11 entrenar · 2035/11 entrenar · 2035/11 noche de sinGi · 2035/11 descansar · 2035/11 entrenar · 2035/11 decidir «Clases Particulares» · 2035/11 entrenar · 2035/11 entrenar · 2035/11 entrenar · 2035/11 entrenar · 2035/11 entrenar · 2035/11 entrenar
+!! x1 de la jaula viviendo de sinGi en suceso: «jaula» · Se acabó la prueba. X apaga el proyector. «No ha salido», dice.
+En la jaula de O
+     [existente 903 2035/12 sinGi] Se acabó la prueba. El de ONI Grappling apaga el proyector. «No ha salido», dice. / En la jaula de ONI te siguen guardando una pelea. [Volver a la jaula] [Seguir en esto por tu cuenta] []
+       antes: 2035/11 entrenar · 2035/11 entrenar · 2035/11 noche de sinGi · 2035/11 descansar · 2035/11 entrenar · 2035/11 decidir «Clases Particulares» · 2035/11 entrenar · 2035/11 entrenar · 2035/11 entrenar · 2035/11 entrenar · 2035/11 entrenar · 2035/11 entrenar
+!! x1 ajeno a sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [existente 918 2031/5 sinGi] Firmado contra Yonathan Cardoso. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2031/4 entrenar · 2031/4 entrenar · 2031/4 decidir «Medio año en las montañas» · 2031/4 descansar · 2031/4 pedir a la casa cambio gr.ufa · 2031/4 entrenar en casa · 2031/4 entrenar en casa · 2031/4 entrenar · 2031/4 decidir «OFERTA DE PATROCINIO» · 2031/4 entrenar · 2031/4 entrenar en casa · 2031/5 firmar gr.ufa
+!! x1 de la jaula viviendo de sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [existente 918 2031/5 sinGi] Firmado contra Yonathan Cardoso. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2031/4 entrenar · 2031/4 entrenar · 2031/4 decidir «Medio año en las montañas» · 2031/4 descansar · 2031/4 pedir a la casa cambio gr.ufa · 2031/4 entrenar en casa · 2031/4 entrenar en casa · 2031/4 entrenar · 2031/4 decidir «OFERTA DE PATROCINIO» · 2031/4 entrenar · 2031/4 entrenar en casa · 2031/5 firmar gr.ufa
+!! x1 de la jaula viviendo de sinGi en resultado de la noche: «UFA» · Ganas a X por KO en el asalto #.
+Cobras $#M. Tu representante, $#K.
+X lo han vis
+     [existente 918 2040/2 sinGi] Ganas a Edu Guerrero por KO en el asalto 1. / Cobras $4.76M. Tu representante, $303.9K. / En UFA lo han visto todos, también los que llevan lo tuyo.
+       antes: 2040/1 noche de sinGi · 2040/1 entrenar · 2040/1 entrenar · 2040/1 descansar · 2040/1 entrenar · 2040/1 entrenar · 2040/1 decidir «Una libreta con tu nombre» · 2040/1 entrenar · 2040/1 entrenar · 2040/1 descansar · 2040/2 entrenar en casa · 2040/2 noche de boxeo
+!! x1 ajeno a sinGuantes en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Tu mánager te avisa: 'X ha hecho una oferta formal. +$#
+     [existente 922 2031/12 sinGuantes] OFERTA DE PATROCINIO. Navix Athletes /  / Tu mánager te avisa: 'Navix Athletes ha hecho una oferta formal. +$350/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $200 por cada victoria. / 4 publicaciones al mes en tus redes. [FIRMAR (+$350/mes)] [DECLINAR] []
+       antes: 2031/11 logro dep.muayThai.primera · 2031/11 firmar sg.hierro · 2031/11 entrenar · 2031/11 entrenar · 2031/11 entrenar · 2031/11 entrenar · 2031/11 descansar · 2031/11 decidir «OFERTA DE PATROCINIO» · 2031/11 entrenar · 2031/11 entrenar · 2031/12 entrenar · 2031/12 entrenar

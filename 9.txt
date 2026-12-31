@@ -1,0 +1,231 @@
+== muayThai 901: 2042 edad 41 21-2-0 (8 KO, 9 SUB) peleas jugadas 44 vive de jaula retirado cargas 14 cambios entrar por IMAF×1
+== sanda 901: 2042 edad 41 14-1-0 (6 KO, 6 SUB) peleas jugadas 53 vive de jaula retirado cargas 14 cambios vivir de boxeoAmateur×1, entrar por IMAF×1
+== jiujitsu 901: 2042 edad 41 0-0-0 (0 KO, 0 SUB) peleas jugadas 58 vive de muayThai retirado cargas 15 cambios vivir de muayThai×1
+== muayThai 902: 2037 edad 32 11-12-0 (1 KO, 3 SUB) peleas jugadas 50 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sanda 902: 2042 edad 40 4-2-0 (0 KO, 1 SUB) peleas jugadas 75 vive de jaula retirado cargas 16 cambios entrar por UFA×1
+== jiujitsu 902: 2042 edad 40 9-1-0 (3 KO, 5 SUB) peleas jugadas 56 vive de jaula retirado cargas 17 cambios vivir de boxeoAmateur×1, vivir de karate×1, entrar por MPL×1, entrar por CBC×1
+== muayThai 903: 2037 edad 23 3-2-0 (1 KO, 1 SUB) peleas jugadas 7 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sanda 903: 2042 edad 35 25-1-1 (9 KO, 9 SUB) peleas jugadas 70 vive de jaula cargas 19 cambios entrar por IMAF×1, retirarse×1, volver a pelear×1
+== jiujitsu 903: 2042 edad 35 13-2-0 (0 KO, 12 SUB) peleas jugadas 50 vive de jaula cargas 20 cambios entrar por DPT×1
+== muayThai 904: 2042 edad 27 18-2-0 (7 KO, 6 SUB) peleas jugadas 56 vive de jaula entrenando cargas 18 cambios entrar por IMAF×1, retirarse×2, volver a pelear×1, hacerse entrenador×1
+== sanda 904: 2042 edad 32 15-12-0 (9 KO, 1 SUB) peleas jugadas 74 vive de jaula entrenando cargas 19 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== jiujitsu 904: 2042 edad 41 0-0-0 (0 KO, 0 SUB) peleas jugadas 57 vive de muayAmateur retirado cargas 11 cambios vivir de muayAmateur×1, retirarse×1
+== muayThai 905: 2030 edad 27 10-4-0 (5 KO, 3 SUB) peleas jugadas 12 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sanda 905: 2042 edad 40 14-1-0 (5 KO, 5 SUB) peleas jugadas 34 vive de jaula retirado cargas 11 cambios entrar por SHO×1, retirarse×1
+== jiujitsu 905: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 59 vive de muayThai retirado cargas 13 cambios vivir de muayThai×1, retirarse×1
+== muayThai 906: 2042 edad 22 7-2-0 (2 KO, 2 SUB) peleas jugadas 67 vive de jaula entrenando cargas 19 cambios vivir de karate×1, vivir de taekwondo×1, vivir de sinGuantes×1, vivir de boxeo×1, entrar por IMAF×1, vivir de sinGi×1, hacerse entrenador×1
+== sanda 906: 2042 edad 37 0-0-0 (0 KO, 0 SUB) peleas jugadas 82 vive de sanda retirado cargas 18 cambios retirarse×1
+== jiujitsu 906: 2042 edad 37 18-5-0 (0 KO, 15 SUB) peleas jugadas 51 vive de jaula retirado cargas 18 cambios entrar por IMAF×1
+== muayThai 907: 2042 edad 36 0-0-0 (0 KO, 0 SUB) peleas jugadas 10 vive de jaula retirado cargas 4 cambios entrar por IMAF×1, retirarse×1
+== sanda 907: 2034 edad 32 10-9-0 (9 KO, 0 SUB) peleas jugadas 26 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== jiujitsu 907: 2042 edad 36 0-0-0 (0 KO, 0 SUB) peleas jugadas 60 vive de sinGi cargas 20 cambios vivir de greco×1, vivir de sinGi×1
+== muayThai 908: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 71 vive de sanda cargas 20 cambios vivir de sambo×1, vivir de sanda×1
+== sanda 908: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 54 vive de boxeo retirado cargas 15 cambios vivir de greco×1, vivir de boxeo×1, retirarse×1
+== jiujitsu 908: 2042 edad 32 13-7-0 (1 KO, 12 SUB) peleas jugadas 61 vive de jaula cargas 20 cambios vivir de sinGi×1, entrar por PFC×1
+== muayThai 909: 2042 edad 42 0-0-0 (0 KO, 0 SUB) peleas jugadas 6 vive de muayThai retirado cargas 4 cambios retirarse×1
+== sanda 909: 2042 edad 42 3-0-0 (0 KO, 2 SUB) peleas jugadas 44 vive de jaula retirado cargas 14 cambios vivir de libre×1, entrar por SLV×1
+== jiujitsu 909: 2042 edad 42 0-0-0 (0 KO, 0 SUB) peleas jugadas 22 vive de jiujitsu retirado cargas 7 cambios retirarse×1
+== muayThai 910: 2042 edad 40 2-0-0 (2 KO, 0 SUB) peleas jugadas 40 vive de jaula retirado cargas 15 cambios entrar por PFC×1, retirarse×1
+== sanda 910: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 20 vive de muayThai retirado cargas 7 cambios vivir de muayThai×1, retirarse×1
+== jiujitsu 910: 2042 edad 40 11-1-0 (4 KO, 3 SUB) peleas jugadas 53 vive de jaula retirado cargas 15 cambios vivir de lethwei×1, entrar por ALP×1
+== muayThai 911: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 40 vive de muayThai retirado cargas 14 cambios retirarse×1
+== sanda 911: 2042 edad 33 22-8-0 (10 KO, 4 SUB) peleas jugadas 68 vive de jaula entrenando cargas 20 cambios entrar por SHO×1, retirarse×1, hacerse entrenador×1, entrar por ALP×1
+== jiujitsu 911: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 7 vive de greco retirado cargas 3 cambios vivir de greco×1, retirarse×1
+== muayThai 912: 2042 edad 25 7-3-0 (2 KO, 2 SUB) peleas jugadas 52 vive de jaula entrenando cargas 19 cambios vivir de fullContact×1, entrar por PFC×1, retirarse×1, hacerse entrenador×1
+== sanda 912: 2042 edad 32 5-3-0 (1 KO, 1 SUB) peleas jugadas 31 vive de jaula retirado cargas 9 cambios vivir de combatSambo×1, entrar por SLV×1, retirarse×1
+== jiujitsu 912: 2042 edad 32 11-1-0 (0 KO, 7 SUB) peleas jugadas 33 vive de jaula retirado cargas 10 cambios entrar por IMAF×1, retirarse×1
+== muayThai 913: 2042 edad 35 0-0-0 (0 KO, 0 SUB) peleas jugadas 74 vive de karate cargas 18 cambios vivir de combateDeSuelo×1, vivir de karate×1
+== sanda 913: 2042 edad 21 2-2-0 (1 KO, 0 SUB) peleas jugadas 73 vive de jaula entrenando cargas 18 cambios entrar por SHO×1, retirarse×1, hacerse entrenador×1
+== jiujitsu 913: 2042 edad 35 13-5-0 (2 KO, 5 SUB) peleas jugadas 63 vive de boxeoAmateur retirado cargas 16 cambios entrar por IMAF×1, vivir de boxeoAmateur×1
+== muayThai 914: 2042 edad 42 5-0-0 (2 KO, 0 SUB) peleas jugadas 43 vive de jaula retirado cargas 13 cambios entrar por AKL×1, retirarse×1
+== sanda 914: 2042 edad 42 11-7-0 (4 KO, 3 SUB) peleas jugadas 29 vive de jaula retirado cargas 11 cambios entrar por IMAF×1
+== jiujitsu 914: 2042 edad 30 11-6-0 (2 KO, 4 SUB) peleas jugadas 76 vive de jaula entrenando cargas 20 cambios vivir de sanda×1, vivir de greco×1, retirarse×1, hacerse entrenador×1
+== muayThai 915: 2042 edad 34 5-1-0 (2 KO, 2 SUB) peleas jugadas 66 vive de jaula cargas 18 cambios vivir de jiujitsu×1, entrar por ALP×1
+== sanda 915: 2042 edad 32 7-3-0 (2 KO, 2 SUB) peleas jugadas 59 vive de jaula retirado cargas 13 cambios entrar por BKC×1, retirarse×1
+== jiujitsu 915: 2042 edad 32 26-4-0 (4 KO, 17 SUB) peleas jugadas 63 vive de jaula cargas 19 cambios entrar por IMAF×1
+== muayThai 916: 2042 edad 41 15-2-0 (6 KO, 3 SUB) peleas jugadas 38 vive de jaula retirado cargas 13 cambios entrar por IMAF×1
+== sanda 916: 2042 edad 41 14-2-0 (4 KO, 5 SUB) peleas jugadas 51 vive de boxeo retirado cargas 17 cambios entrar por IMAF×1
+== jiujitsu 916: 2042 edad 41 17-0-0 (13 KO, 2 SUB) peleas jugadas 38 vive de jaula retirado cargas 14 cambios vivir de kickboxing×1, entrar por IMAF×1
+== muayThai 917: 2042 edad 26 13-2-1 (3 KO, 3 SUB) peleas jugadas 61 vive de jaula entrenando cargas 20 cambios vivir de kickboxing×1, retirarse×1, hacerse entrenador×1
+== sanda 917: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 70 vive de libre cargas 20 cambios vivir de libre×1
+== jiujitsu 917: 2041 edad 25 8-3-0 (2 KO, 3 SUB) peleas jugadas 55 vive de jaula retirado cargas 25 cambios entrar por ALP×1, vivir de sambo×1, entrar por SHB×1, retirarse×1, hacerse entrenador×1
+== muayThai 918: 2042 edad 34 17-10-0 (6 KO, 1 SUB) peleas jugadas 57 vive de jaula entrenando cargas 20 cambios vivir de muayAmateur×1, entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== sanda 918: 2042 edad 43 18-3-0 (11 KO, 1 SUB) peleas jugadas 40 vive de jaula retirado cargas 15 cambios vivir de judo×1, vivir de taekwondo×1, entrar por IMAF×1
+== jiujitsu 918: 2042 edad 43 0-0-0 (0 KO, 0 SUB) peleas jugadas 19 vive de jaula retirado cargas 6 cambios entrar por IMAF×1, retirarse×1
+== muayThai 919: 2042 edad 42 0-0-0 (0 KO, 0 SUB) peleas jugadas 14 vive de muayThai retirado cargas 5 cambios retirarse×1
+== sanda 919: 2042 edad 42 26-7-0 (10 KO, 4 SUB) peleas jugadas 50 vive de jaula retirado cargas 15 cambios entrar por ALP×1
+== jiujitsu 919: 2042 edad 42 12-1-0 (0 KO, 4 SUB) peleas jugadas 44 vive de jaula retirado cargas 11 cambios vivir de muayAmateur×1, entrar por NZF×1, retirarse×1
+== muayThai 920: 2042 edad 35 10-3-1 (1 KO, 6 SUB) peleas jugadas 55 vive de jaula retirado cargas 19 cambios vivir de libre×1, entrar por PNK×1, retirarse×1
+== sanda 920: 2041 edad 21 2-2-0 (0 KO, 0 SUB) peleas jugadas 58 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, vivir de combatSambo×1, vivir de soloSumision×1, entrar por MPL×1, retirarse×1, hacerse entrenador×1
+== jiujitsu 920: 2042 edad 25 5-4-0 (1 KO, 3 SUB) peleas jugadas 62 vive de jaula entrenando cargas 20 cambios entrar por OPF×1, retirarse×1, hacerse entrenador×1
+== muayThai 921: 2042 edad 43 0-0-0 (0 KO, 0 SUB) peleas jugadas 5 vive de muayThai retirado cargas 3 cambios retirarse×1
+== sanda 921: 2042 edad 43 2-0-0 (1 KO, 1 SUB) peleas jugadas 38 vive de jaula retirado cargas 11 cambios entrar por IMAF×1, retirarse×1
+== jiujitsu 921: 2042 edad 43 6-1-0 (0 KO, 5 SUB) peleas jugadas 36 vive de jaula retirado cargas 11 cambios vivir de sinGi×1, entrar por PFC×1, retirarse×1
+== muayThai 922: 2042 edad 34 22-3-0 (13 KO, 6 SUB) peleas jugadas 62 vive de jaula cargas 20 cambios vivir de boxeoAmateur×1, entrar por IMAF×1
+== sanda 922: 2042 edad 32 7-0-0 (5 KO, 2 SUB) peleas jugadas 34 vive de jaula retirado cargas 11 cambios entrar por FUR×1, retirarse×1
+== jiujitsu 922: 2042 edad 32 12-0-0 (1 KO, 7 SUB) peleas jugadas 62 vive de jaula cargas 20 cambios vivir de combateDeSuelo×1, entrar por DPT×1
+== muayThai 923: 2042 edad 36 29-4-1 (12 KO, 9 SUB) peleas jugadas 47 vive de jaula cargas 19 cambios entrar por IMAF×1, volver a pelear×1
+== sanda 923: 2042 edad 36 3-1-0 (2 KO, 1 SUB) peleas jugadas 9 vive de jaula retirado cargas 5 cambios entrar por IMAF×1, retirarse×1
+== jiujitsu 923: 2042 edad 21 4-1-0 (1 KO, 0 SUB) peleas jugadas 50 vive de jaula entrenando cargas 18 cambios vivir de fullContact×1, entrar por AKL×1, volver a pelear×1, hacerse entrenador×1
+== muayThai 924: 2042 edad 42 14-3-0 (1 KO, 5 SUB) peleas jugadas 44 vive de jaula retirado cargas 14 cambios vivir de libre×1, entrar por JSK×1
+== sanda 924: 2042 edad 42 14-6-0 (6 KO, 3 SUB) peleas jugadas 38 vive de jaula retirado cargas 15 cambios entrar por PFC×1, volver a pelear×1
+== jiujitsu 924: 2042 edad 42 14-0-0 (1 KO, 11 SUB) peleas jugadas 31 vive de jaula retirado cargas 11 cambios entrar por IMAF×1, retirarse×1
+== muayThai 925: 2040 edad 31 15-10-0 (7 KO, 1 SUB) peleas jugadas 46 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sanda 925: 2042 edad 32 16-4-0 (1 KO, 3 SUB) peleas jugadas 66 vive de jaula entrenando cargas 18 cambios vivir de boxeoAmateur×1, entrar por SHB×1, retirarse×1, hacerse entrenador×1
+== jiujitsu 925: 2042 edad 43 2-1-0 (0 KO, 0 SUB) peleas jugadas 75 vive de jaula retirado cargas 14 cambios vivir de taekwondo×1, entrar por UFA×1, retirarse×1
+== muayThai 926: 2042 edad 34 14-8-0 (11 KO, 0 SUB) peleas jugadas 61 vive de jaula entrenando cargas 20 cambios vivir de judo×1, retirarse×1, hacerse entrenador×1
+== sanda 926: 2042 edad 34 16-2-0 (10 KO, 1 SUB) peleas jugadas 60 vive de jaula cargas 19 cambios entrar por OPF×1, entrar por BKC×1, volver a pelear×1
+== jiujitsu 926: 2042 edad 34 14-2-0 (1 KO, 8 SUB) peleas jugadas 70 vive de combatSambo cargas 20 cambios entrar por IMAF×1, vivir de combatSambo×1
+== muayThai 927: 2042 edad 32 11-8-0 (1 KO, 3 SUB) peleas jugadas 41 vive de jaula entrenando cargas 14 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== sanda 927: 2042 edad 25 8-2-0 (1 KO, 4 SUB) peleas jugadas 30 vive de jaula entrenando cargas 10 cambios vivir de sinGi×1, entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== jiujitsu 927: 2042 edad 33 23-2-0 (1 KO, 19 SUB) peleas jugadas 55 vive de jaula cargas 20 cambios entrar por JSK×1
+== muayThai 928: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 33 vive de sinGuantes retirado cargas 11 cambios vivir de muayAmateur×1, vivir de greco×1, vivir de sinGuantes×1, retirarse×1
+== sanda 928: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 38 vive de sinGuantes retirado cargas 10 cambios vivir de sinGuantes×1, retirarse×1
+== jiujitsu 928: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 18 vive de jiujitsu retirado cargas 5 cambios retirarse×1
+== muayThai 929: 2030 edad 24 6-4-0 (1 KO, 3 SUB) peleas jugadas 20 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sanda 929: 2028 edad 22 1-2-0 (0 KO, 0 SUB) peleas jugadas 12 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== jiujitsu 929: 2042 edad 33 34-6-0 (3 KO, 21 SUB) peleas jugadas 59 vive de jaula cargas 19 cambios entrar por IMAF×1
+== muayThai 930: 2042 edad 34 13-4-0 (6 KO, 3 SUB) peleas jugadas 59 vive de boxeo retirado cargas 19 cambios entrar por OPF×1
+== sanda 930: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 35 vive de sanda retirado cargas 8 cambios retirarse×1
+== jiujitsu 930: 2042 edad 32 23-3-0 (5 KO, 17 SUB) peleas jugadas 63 vive de jaula cargas 20 cambios entrar por IMAF×1
+== muayThai 931: 2042 edad 38 1-1-0 (0 KO, 1 SUB) peleas jugadas 9 vive de jaula retirado cargas 3 cambios entrar por IMAF×1, retirarse×1
+== sanda 931: 2042 edad 38 4-2-0 (2 KO, 0 SUB) peleas jugadas 20 vive de jaula retirado cargas 6 cambios entrar por IMAF×1, retirarse×1
+== jiujitsu 931: 2042 edad 38 16-2-0 (3 KO, 7 SUB) peleas jugadas 47 vive de jaula retirado cargas 14 cambios entrar por AKL×1
+== muayThai 932: 2042 edad 42 17-4-0 (8 KO, 5 SUB) peleas jugadas 37 vive de jaula retirado cargas 15 cambios entrar por IMAF×1
+== sanda 932: 2042 edad 42 13-6-0 (6 KO, 4 SUB) peleas jugadas 33 vive de jaula retirado cargas 12 cambios vivir de boxeoAmateur×1, entrar por IMAF×1
+== jiujitsu 932: 2042 edad 42 0-0-0 (0 KO, 0 SUB) peleas jugadas 35 vive de jaula retirado cargas 9 cambios vivir de muayThai×1, vivir de sanda×1, vivir de jiujitsu×1, entrar por IMAF×1, retirarse×1
+== muayThai 933: 2042 edad 34 27-5-0 (10 KO, 8 SUB) peleas jugadas 60 vive de muayThai cargas 20 cambios entrar por IMAF×1
+== sanda 933: 2042 edad 32 13-3-0 (2 KO, 5 SUB) peleas jugadas 46 vive de jaula retirado cargas 13 cambios vivir de fullContact×1, vivir de libre×1, entrar por CBC×1, retirarse×1
+== jiujitsu 933: 2042 edad 32 5-1-0 (0 KO, 5 SUB) peleas jugadas 38 vive de jaula retirado cargas 12 cambios entrar por OPF×1, retirarse×1
+== muayThai 934: 2038 edad 30 11-8-0 (6 KO, 2 SUB) peleas jugadas 42 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== sanda 934: 2042 edad 38 17-7-0 (5 KO, 5 SUB) peleas jugadas 42 vive de jaula retirado cargas 15 cambios entrar por SHB×1, volver a pelear×1
+== jiujitsu 934: 2034 edad 22 6-2-0 (1 KO, 2 SUB) peleas jugadas 27 vive de sinGi retirado cargas 25 cambios entrar por ALP×1, retirarse×1, hacerse entrenador×1
+== muayThai 935: 2042 edad 38 0-0-0 (0 KO, 0 SUB) peleas jugadas 9 vive de muayThai retirado cargas 4 cambios retirarse×1
+== sanda 935: 2038 edad 27 11-4-0 (1 KO, 1 SUB) peleas jugadas 51 vive de jaula retirado cargas 25 cambios entrar por MPL×1, retirarse×1, hacerse entrenador×1
+== jiujitsu 935: 2042 edad 38 7-3-0 (0 KO, 6 SUB) peleas jugadas 58 vive de jaula cargas 20 cambios entrar por UFA×1
+== muayThai 936: 2042 edad 36 0-0-0 (0 KO, 0 SUB) peleas jugadas 12 vive de muayThai retirado cargas 5 cambios retirarse×1
+== sanda 936: 2042 edad 22 4-2-0 (0 KO, 2 SUB) peleas jugadas 77 vive de jaula entrenando cargas 20 cambios vivir de boxeo×1, retirarse×1, hacerse entrenador×1
+== jiujitsu 936: 2042 edad 36 0-0-0 (0 KO, 0 SUB) peleas jugadas 15 vive de jiujitsu retirado cargas 5 cambios retirarse×1
+== muayThai 937: 2042 edad 36 0-0-0 (0 KO, 0 SUB) peleas jugadas 69 vive de muayThai retirado cargas 19 cambios retirarse×1
+== sanda 937: 2042 edad 23 4-5-0 (0 KO, 0 SUB) peleas jugadas 12 vive de jaula entrenando cargas 5 cambios retirarse×1, hacerse entrenador×1
+== jiujitsu 937: 2042 edad 36 3-2-0 (0 KO, 2 SUB) peleas jugadas 63 vive de jaula retirado cargas 19 cambios vivir de libre×1, vivir de sanda×1, entrar por RIZ×1, retirarse×1
+== muayThai 938: 2042 edad 28 15-6-0 (8 KO, 1 SUB) peleas jugadas 28 vive de jaula entrenando cargas 11 cambios retirarse×1, hacerse entrenador×1
+== sanda 938: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 33 vive de combatSambo retirado cargas 9 cambios vivir de combatSambo×1, retirarse×1
+== jiujitsu 938: 2042 edad 32 14-0-0 (2 KO, 10 SUB) peleas jugadas 78 vive de jaula cargas 19 cambios vivir de boxeoAmateur×1, vivir de sambo×1, entrar por PFC×1
+== muayThai 939: 2042 edad 40 1-2-0 (1 KO, 0 SUB) peleas jugadas 50 vive de jaula retirado cargas 16 cambios entrar por UFA×1
+== sanda 939: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 57 vive de boxeo retirado cargas 16 cambios entrar por IMAF×1, vivir de boxeo×1, retirarse×1
+== jiujitsu 939: 2042 edad 40 1-0-0 (0 KO, 1 SUB) peleas jugadas 69 vive de jaula retirado cargas 16 cambios vivir de judo×1, vivir de combatSambo×1, entrar por ALP×1, retirarse×1
+== muayThai 940: 2028 edad 26 4-1-0 (1 KO, 0 SUB) peleas jugadas 8 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sanda 940: 2042 edad 35 25-5-0 (4 KO, 7 SUB) peleas jugadas 51 vive de libre cargas 20 cambios entrar por IMAF×1, vivir de libre×1
+
+!! x2 ajeno a boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [sanda 916 2034/3 boxeo] Firmado contra Caoimhin Agyario. / Tu contrato de la jaula queda en pausa: te guardan las 2 peleas dos años. El puesto, no.
+       antes: 2034/2 noche de boxeo · 2034/2 entrenar · 2034/2 entrenar en casa · 2034/2 decidir «La mesa de al lado» · 2034/2 entrenar · 2034/2 entrenar · 2034/2 pedir a la casa cambio bx.zufa · 2034/2 entrenar · 2034/2 entrenar · 2034/2 decidir «Vende el saco» · 2034/2 entrenar · 2034/3 firmar bx.zufa
+!! x2 de la jaula viviendo de boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [sanda 916 2034/3 boxeo] Firmado contra Caoimhin Agyario. / Tu contrato de la jaula queda en pausa: te guardan las 2 peleas dos años. El puesto, no.
+       antes: 2034/2 noche de boxeo · 2034/2 entrenar · 2034/2 entrenar en casa · 2034/2 decidir «La mesa de al lado» · 2034/2 entrenar · 2034/2 entrenar · 2034/2 pedir a la casa cambio bx.zufa · 2034/2 entrenar · 2034/2 entrenar · 2034/2 decidir «Vende el saco» · 2034/2 entrenar · 2034/3 firmar bx.zufa
+!! x1 ajeno a jiujitsu en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Tu mánager te avisa: 'X ha hecho una oferta formal. +$#
+     [jiujitsu 901 2034/2 jiujitsu] OFERTA DE PATROCINIO. Navix Athletes /  / Tu mánager te avisa: 'Navix Athletes ha hecho una oferta formal. +$1910/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / 2 publicaciones al mes en tus redes. / Cláusula moral: tras un escándalo rescinde y reclama $3800. / Rendimiento: con 2 derrotas seguidas puede irse. [FIRMAR (+$1910/mes)] [DECLINAR] []
+       antes: 2034/1 descansar · 2034/2 entrenar · 2034/2 firmar jj.abudabi · 2034/2 entrenar · 2034/2 entrenar · 2034/2 entrenar · 2034/2 decidir «OFERTA DE PATROCINIO» · 2034/2 entrenar · 2034/2 entrenar · 2034/2 entrenar · 2034/2 entrenar · 2034/2 entrenar
+!! x1 ajeno a boxeoAmateur en suceso: «mongkol» · El segundo de la lista. Solo hay una plaza para X y es tuya. El siguiente es X, 
+     [jiujitsu 902 2031/4 boxeoAmateur] El segundo de la lista. Solo hay una plaza para Continental de Boxeo y es tuya. El siguiente es Wichai Boonmee-Chaimongkol, 18 años, que no ha hecho otra cosa en su vida. / Su madre te espera a la salida. No pide nada. Solo quería verte. [La plaza es tuya: vas tú] [Renunciar y que vaya él] []
+       antes: 2031/3 entrenar · 2031/3 entrenar · 2031/3 noche de boxeoAmateur · 2031/3 entrenar · 2031/3 entrenar · 2031/3 entrenar en casa · 2031/3 entrenar en casa · 2031/3 entrenar · 2031/3 entrenar · 2031/3 (guardar y cargar) · 2031/3 entrenar en casa · 2031/3 descansar
+!! x1 ajeno a boxeoAmateur en respuesta a «El segundo de la lista»: «mongkol» · Firmas un papel de media página. Ya no puedes ir: tendrás que volver a ganártela
+     [jiujitsu 902 2031/4 boxeoAmateur] Firmas un papel de media página. Ya no puedes ir: tendrás que volver a ganártela. / Wichai Boonmee-Chaimongkol compite con tu dorsal. Le queda grande.
+       antes: 2031/3 entrenar · 2031/3 noche de boxeoAmateur · 2031/3 entrenar · 2031/3 entrenar · 2031/3 entrenar en casa · 2031/3 entrenar en casa · 2031/3 entrenar · 2031/3 entrenar · 2031/3 (guardar y cargar) · 2031/3 entrenar en casa · 2031/3 descansar · 2031/4 decidir «El segundo de la lista»
+!! x1 ajeno a boxeoAmateur en resultado de suceso: «mongkol» · El segundo de la lista → Firmas un papel de media página. Ya no puedes ir: tendr
+     [jiujitsu 902 2031/4 boxeoAmateur] El segundo de la lista → Firmas un papel de media página. Ya no puedes ir: tendrás que volver a ganártela. / Wichai Boonmee-Chaimongkol compite con tu dorsal. Le queda grande.
+       antes: 2031/3 entrenar · 2031/3 noche de boxeoAmateur · 2031/3 entrenar · 2031/3 entrenar · 2031/3 entrenar en casa · 2031/3 entrenar en casa · 2031/3 entrenar · 2031/3 entrenar · 2031/3 (guardar y cargar) · 2031/3 entrenar en casa · 2031/3 descansar · 2031/4 decidir «El segundo de la lista»
+!! x1 ajeno a sinGi en respuesta a «La cuenta del médico»: «kimono» · Llevas el informe a MPL y te sueltan el mismo día. Desde hoy vives de grappling.
+     [jiujitsu 902 2038/3 sinGi] Llevas el informe a MPL y te sueltan el mismo día. Desde hoy vives de grappling. Clases en el gimnasio: $950 al mes. / De jiu-jitsu con kimono te traes algo, y también esto: te sientas a esperar.
+       antes: 2038/2 decidir «Dos golpecitos» · 2038/2 entrenar · 2038/2 entrenar · 2038/2 entrenar · 2038/2 entrenar · 2038/2 decidir «No te acuerdas del martes» · 2038/2 descansar · 2038/3 entrenar · 2038/3 cambiar de gimnasio · 2038/3 entrenar · 2038/3 entrenar · 2038/3 decidir «La cuenta del médico»
+!! x1 ajeno a greco en buzón de La federación: «kimono» · Se acabó la suspensión: puedes volver a competir en jiu-jitsu con kimono.
+     [jiujitsu 907 2027/7 greco] Se acabó la suspensión: puedes volver a competir en jiu-jitsu con kimono.
+       antes: 2027/6 entrenar en casa · 2027/6 entrenar · 2027/6 decidir «Coche Averiado» · 2027/6 cambiar de imagen · 2027/6 entrenar · 2027/6 entrenar · 2027/6 entrenar · 2027/6 entrenar · 2027/6 entrenar · 2027/6 decidir «Sesión de Fotos» · 2027/6 entrenar · 2027/6 entrenar
+!! x1 ajeno a sinGi en noticia: «kimono» · YO competirá en X: jiu-jitsu con kimono.
+     [jiujitsu 907 2041/11 sinGi] Juan Prueba competirá en Panamericano IBJJK: jiu-jitsu con kimono.
+       antes: 2041/10 entrenar · 2041/10 entrenar · 2041/10 entrenar en casa · 2041/10 representante · 2041/10 descansar · 2041/10 entrenar · 2041/10 entrenar · 2041/11 decidir «Un paso antes» · 2041/11 entrenar · 2041/11 entrenar · 2041/11 firmar jj.pan · 2041/11 entrenar
+!! x1 ajeno a sinGi en red: «kimono» · YO competirá en X: jiu-jitsu con kimono.
+     [jiujitsu 907 2041/11 sinGi] Juan Prueba competirá en Panamericano IBJJK: jiu-jitsu con kimono.
+       antes: 2041/10 entrenar · 2041/10 entrenar · 2041/10 entrenar en casa · 2041/10 representante · 2041/10 descansar · 2041/10 entrenar · 2041/10 entrenar · 2041/11 decidir «Un paso antes» · 2041/11 entrenar · 2041/11 entrenar · 2041/11 firmar jj.pan · 2041/11 entrenar
+!! x1 de la jaula viviendo de greco en resultado de la noche: «UFA» · X gana por KO en el asalto #.
+Cobras $#K.
+Son # seguidas aquí. X ya preguntan si
+     [sanda 908 2037/6 greco] Jaime Lorenzo gana por KO en el asalto 4. / Cobras $535.0K. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena. / La comisión te suspende 60 días por KO.
+       antes: 2037/5 entrenar · 2037/6 entrenar · 2037/6 entrenar · 2037/6 decidir «Boda de un Amigo» · 2037/6 entrenar · 2037/6 descansar · 2037/6 entrenar · 2037/6 entrenar en casa · 2037/6 decidir «OFERTA DE PATROCINIO» · 2037/6 entrenar · 2037/6 descansar · 2037/6 noche de boxeo
+!! x1 ajeno a jiujitsu en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+'X te ha seguido durante tus últimos combates. Queremos
+     [jiujitsu 910 2028/2 jiujitsu] OFERTA DE PATROCINIO. Navix Athletes /  / 'Navix Athletes te ha seguido durante tus últimos combates. Queremos hablar. +$440/mes.' /  / Relojes y sensores. Te miden hasta el sueño. [FIRMAR (+$440/mes)] [DECLINAR] []
+       antes: 2028/2 entrenar · 2028/2 decidir ««Di que estaba contigo»» · 2028/2 entrenar · 2028/2 entrenar · 2028/2 entrenar · 2028/2 noche de soloSumision · 2028/2 entrenar · 2028/2 entrenar · 2028/2 entrenar · 2028/2 escribir a ka.comarcal · 2028/2 entrenar · 2028/2 entrenar
+!! x1 ajeno a fullContact en red: «mongkol» · YO llega con look nuevo a la cita con X no sea lo único nuevo.
+     [muayThai 912 2036/1 fullContact] Juan Prueba llega con look nuevo a la cita con Arthit Rattanaporn-Chaimongkol. Que no sea lo único nuevo.
+       antes: 2036/1 entrenar · 2036/1 decidir «Un mensaje de Darnell Boone» · 2036/1 entrenar · 2036/1 entrenar · 2036/1 entrenar · 2036/1 entrenar · 2036/1 descansar lesionado · 2036/1 entrenar · 2036/1 decidir «Carta de Hacienda» · 2036/1 entrenar · 2036/1 cambiar de imagen · 2036/1 descansar
+!! x1 ajeno a muayThai en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Tu mánager te avisa: 'X ha hecho una oferta formal. +$#
+     [muayThai 914 2030/7 muayThai] OFERTA DE PATROCINIO. Navix Athletes /  / Tu mánager te avisa: 'Navix Athletes ha hecho una oferta formal. +$600/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $350 por cada victoria. [FIRMAR (+$600/mes)] [DECLINAR] []
+       antes: 2030/6 entrenar · 2030/6 entrenar · 2030/6 entrenar · 2030/6 entrenar · 2030/6 entrenar · 2030/6 descansar · 2030/7 decidir «El capítulo cuatro» · 2030/7 entrenar · 2030/7 firmar mt.loto · 2030/7 entrenar · 2030/7 entrenar · 2030/7 entrenar
+!! x1 ajeno a muayThai en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Mensaje directo: 'X te ha enviado una propuesta de patr
+     [muayThai 916 2028/9 muayThai] OFERTA DE PATROCINIO. Navix Athletes /  / Mensaje directo: 'Navix Athletes te ha enviado una propuesta de patrocinio. +$350/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $350 si acabas antes del límite. / 2 publicaciones al mes en tus redes. [FIRMAR (+$350/mes)] [DECLINAR] []
+       antes: 2028/8 entrenar · 2028/8 entrenar · 2028/9 descansar · 2028/9 entrenar · 2028/9 entrenar · 2028/9 entrenar · 2028/9 entrenar · 2028/9 entrenar · 2028/9 entrenar · 2028/9 entrenar · 2028/9 entrenar · 2028/9 entrenar
+!! x1 ajeno a jiujitsu en al firmar: «mongkol» · Firmado contra X
+     [jiujitsu 918 2028/4 jiujitsu] Firmado contra Thanawat Thongchai-Chaimongkol.
+       antes: 2028/3 entrenar · 2028/3 decidir «Coche Averiado» · 2028/3 entrenar en casa · 2028/3 descansar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/4 decidir «La rodilla, a dos semanas» · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 firmar bj.velada
+!! x1 ajeno a jiujitsu en red: «mongkol» · X contra X previa en el canal, y hay mucho que contar.
+     [jiujitsu 918 2028/4 jiujitsu] Claves de Juan Prueba contra Thanawat Thongchai-Chaimongkol. Hoy previa en el canal, y hay mucho que contar.
+       antes: 2028/3 decidir «Coche Averiado» · 2028/3 entrenar en casa · 2028/3 descansar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/4 decidir «La rodilla, a dos semanas» · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 firmar bj.velada · 2028/4 descansar lesionado
+!! x1 ajeno a jiujitsu en resultado de la noche: «mongkol» · Una sola pelea, sin cuadro y sin mañana. X te levanta el brazo.
+Cobras $#. Tu re
+     [jiujitsu 918 2028/5 jiujitsu] Una sola pelea, sin cuadro y sin mañana. Thanawat Thongchai-Chaimongkol te levanta el brazo. / Cobras $139. Tu representante, $11.
+       antes: 2028/4 entrenar · 2028/4 entrenar · 2028/4 decidir «Visita al Hospital» · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 descansar · 2028/4 entrenar en casa · 2028/4 entrenar · 2028/4 entrenar · 2028/4 noche de jiujitsu
+!! x1 ajeno a muayThai en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Un representante de X te espera en el hotel del evento.
+     [muayThai 925 2027/3 muayThai] OFERTA DE PATROCINIO. Navix Athletes /  / Un representante de Navix Athletes te espera en el hotel del evento. +$440/mes. /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. [FIRMAR (+$440/mes)] [DECLINAR] []
+       antes: 2027/2 entrenar en casa · 2027/2 entrenar · 2027/3 renovar representante · 2027/3 escribir a lb.continental · 2027/3 entrenar · 2027/3 (guardar y cargar) · 2027/3 entrenar · 2027/3 entrenar · 2027/3 descansar · 2027/3 descansar · 2027/3 entrenar · 2027/3 entrenar en casa
+!! x1 ajeno a combatSambo en prensa: «MMA» · OPINIÓN · Lo que he visto en YO y casi nadie cuenta · Llevo años haciendo vídeos
+     [jiujitsu 926 2033/5 combatSambo] OPINIÓN · Lo que he visto en Juan Prueba y casi nadie cuenta · Llevo años haciendo vídeos de MMA y pocas veces me he quedado tan pegado a la pantalla como con Juan Prueba. · Nadyr Aliyev llegó con un plan claro y durante un rato funcionó. Pero en este deporte el plan dura hasta que te tocan, y ahí Juan Prueba fue mejor. /  / Lo fácil es quedarse con el resultado. Lo interesante es cómo se llegó hasta él: los ajustes entre asaltos, la gestión del cardio y la cabeza fría cuando la pelea se puso fea. /  / Os leo, como siempre, en los comentarios del vídeo. · []
+       antes: 2033/4 firmar cs.comarcal · 2033/4 descansar · 2033/4 decidir «Has encontrado las llaves» · 2033/4 entrenar · 2033/4 entrenar · 2033/4 entrenar · 2033/4 entrenar · 2033/4 descansar · 2033/4 entrenar · 2033/4 entrenar · 2033/4 decidir «Charla en un Colegio» · 2033/4 entrenar
+!! x1 de la jaula viviendo de combatSambo en prensa: «MMA» · OPINIÓN · Lo que he visto en YO y casi nadie cuenta · Llevo años haciendo vídeos
+     [jiujitsu 926 2033/5 combatSambo] OPINIÓN · Lo que he visto en Juan Prueba y casi nadie cuenta · Llevo años haciendo vídeos de MMA y pocas veces me he quedado tan pegado a la pantalla como con Juan Prueba. · Nadyr Aliyev llegó con un plan claro y durante un rato funcionó. Pero en este deporte el plan dura hasta que te tocan, y ahí Juan Prueba fue mejor. /  / Lo fácil es quedarse con el resultado. Lo interesante es cómo se llegó hasta él: los ajustes entre asaltos, la gestión del cardio y la cabeza fría cuando la pelea se puso fea. /  / Os leo, como siempre, en los comentarios del vídeo. · []
+       antes: 2033/4 firmar cs.comarcal · 2033/4 descansar · 2033/4 decidir «Has encontrado las llaves» · 2033/4 entrenar · 2033/4 entrenar · 2033/4 entrenar · 2033/4 entrenar · 2033/4 descansar · 2033/4 entrenar · 2033/4 entrenar · 2033/4 decidir «Charla en un Colegio» · 2033/4 entrenar
+!! x1 ajeno a combatSambo en noticia: «kimono» · YO competirá en X: jiu-jitsu con kimono.
+     [jiujitsu 926 2041/6 combatSambo] Juan Prueba competirá en Grand Slam AJK: jiu-jitsu con kimono.
+       antes: 2041/6 entrenar · 2041/6 escribir a cs.mundial · 2041/6 entrenar en casa · 2041/6 entrenar · 2041/6 noche de combatSambo · 2041/6 decidir «Charla en un Colegio» · 2041/6 entrenar · 2041/6 entrenar · 2041/6 entrenar · 2041/6 entrenar · 2041/6 firmar jj.slam · 2041/6 entrenar
+!! x1 ajeno a combatSambo en red: «kimono» · YO competirá en X: jiu-jitsu con kimono.
+     [jiujitsu 926 2041/6 combatSambo] Juan Prueba competirá en Grand Slam AJK: jiu-jitsu con kimono.
+       antes: 2041/6 entrenar · 2041/6 escribir a cs.mundial · 2041/6 entrenar en casa · 2041/6 entrenar · 2041/6 noche de combatSambo · 2041/6 decidir «Charla en un Colegio» · 2041/6 entrenar · 2041/6 entrenar · 2041/6 entrenar · 2041/6 entrenar · 2041/6 firmar jj.slam · 2041/6 entrenar
+!! x1 ajeno a boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [muayThai 930 2040/1 boxeo] Firmado contra Nick Hill. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2040/1 entrenar · 2040/1 entrenar en casa · 2040/1 noche de boxeo · 2040/1 entrenar · 2040/1 decidir «Te Nombran en Redes» · 2040/1 entrenar en casa · 2040/1 pedir a la casa cambio bx.zufa · 2040/1 entrenar · 2040/1 entrenar · 2040/1 entrenar en casa · 2040/1 decidir «OFERTA DE PATROCINIO» · 2040/1 firmar bx.zufa
+!! x1 de la jaula viviendo de boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [muayThai 930 2040/1 boxeo] Firmado contra Nick Hill. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2040/1 entrenar · 2040/1 entrenar en casa · 2040/1 noche de boxeo · 2040/1 entrenar · 2040/1 decidir «Te Nombran en Redes» · 2040/1 entrenar en casa · 2040/1 pedir a la casa cambio bx.zufa · 2040/1 entrenar · 2040/1 entrenar · 2040/1 entrenar en casa · 2040/1 decidir «OFERTA DE PATROCINIO» · 2040/1 firmar bx.zufa
+!! x1 ajeno a muayThai en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [muayThai 933 2038/11 muayThai] Firmado contra Suwan Thongchai. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2038/10 entrenar · 2038/10 noche de sinGuantes · 2038/10 logro dep.sinGuantes.primera · 2038/10 logro dep.sinGuantes.fin · 2038/10 descansar · 2038/10 entrenar · 2038/10 entrenar en casa · 2038/10 entrenar · 2038/10 entrenar · 2038/10 entrenar · 2038/11 decidir «Un café que no existe» · 2038/11 firmar mt.loto
+!! x1 de la jaula viviendo de muayThai en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [muayThai 933 2038/11 muayThai] Firmado contra Suwan Thongchai. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2038/10 entrenar · 2038/10 noche de sinGuantes · 2038/10 logro dep.sinGuantes.primera · 2038/10 logro dep.sinGuantes.fin · 2038/10 descansar · 2038/10 entrenar · 2038/10 entrenar en casa · 2038/10 entrenar · 2038/10 entrenar · 2038/10 entrenar · 2038/11 decidir «Un café que no existe» · 2038/11 firmar mt.loto
+!! x1 ajeno a jiujitsu en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Mensaje directo: 'X te ha enviado una propuesta de patr
+     [jiujitsu 937 2038/4 jiujitsu] OFERTA DE PATROCINIO. Navix Athletes /  / Mensaje directo: 'Navix Athletes te ha enviado una propuesta de patrocinio. +$3410/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / 1 evento al mes con la marca (cansan). [FIRMAR (+$3410/mes)] [DECLINAR] []
+       antes: 2038/3 entrenar · 2038/3 entrenar · 2038/4 descansar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 decidir «Coche Averiado» · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar
+!! x1 ajeno a libre en red: «jaula» · Hace # años, YO salió de la jaula con el cinturón de ACL. Yo estaba.
+     [sanda 940 2041/6 libre] Hace 5 años, Juan Prueba salió de la jaula con el cinturón de ACL. Yo estaba.
+       antes: 2041/5 descansar · 2041/5 entrenar · 2041/5 entrenar · 2041/5 entrenar · 2041/5 entrenar · 2041/5 entrenar · 2041/5 entrenar · 2041/5 decidir «Una Nutricionista Nueva» · 2041/5 entrenar · 2041/5 entrenar · 2041/5 entrenar · 2041/5 entrenar
+!! x1 de la jaula viviendo de libre en red: «jaula» · Hace # años, YO salió de la jaula con el cinturón de ACL. Yo estaba.
+     [sanda 940 2041/6 libre] Hace 5 años, Juan Prueba salió de la jaula con el cinturón de ACL. Yo estaba.
+       antes: 2041/5 descansar · 2041/5 entrenar · 2041/5 entrenar · 2041/5 entrenar · 2041/5 entrenar · 2041/5 entrenar · 2041/5 entrenar · 2041/5 decidir «Una Nutricionista Nueva» · 2041/5 entrenar · 2041/5 entrenar · 2041/5 entrenar · 2041/5 entrenar

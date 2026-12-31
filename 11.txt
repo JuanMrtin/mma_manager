@@ -1,0 +1,286 @@
+== sinGi 901: 2042 edad 41 0-0-0 (0 KO, 0 SUB) peleas jugadas 9 vive de sinGi retirado cargas 4 cambios retirarse×1
+== libre 901: 2042 edad 41 9-0-0 (4 KO, 2 SUB) peleas jugadas 41 vive de jaula retirado cargas 11 cambios vivir de muayAmateur×1, entrar por IMAF×1
+== greco 901: 2042 edad 41 0-0-0 (0 KO, 0 SUB) peleas jugadas 25 vive de judo retirado cargas 7 cambios entrar por IMAF×1, vivir de judo×1, retirarse×1
+== sinGi 902: 2028 edad 23 4-1-0 (2 KO, 0 SUB) peleas jugadas 11 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== libre 902: 2042 edad 27 12-3-0 (9 KO, 1 SUB) peleas jugadas 59 vive de jaula entrenando cargas 20 cambios vivir de callejera×1, entrar por DPT×1, vivir de boxeo×1, entrar por OPF×1, entrar por BKC×1, hacerse entrenador×1
+== greco 902: 2038 edad 30 14-8-0 (0 KO, 4 SUB) peleas jugadas 56 vive de jaula retirado cargas 25 cambios vivir de taekwondo×1, vivir de combatSambo×1, retirarse×1, hacerse entrenador×1
+== sinGi 903: 2042 edad 35 13-1-0 (0 KO, 11 SUB) peleas jugadas 63 vive de boxeo cargas 20 cambios entrar por RCH×2, vivir de kickboxing×1
+== libre 903: 2042 edad 35 12-2-0 (1 KO, 8 SUB) peleas jugadas 31 vive de jaula retirado cargas 11 cambios entrar por MPL×1, retirarse×1
+== greco 903: 2042 edad 35 0-0-0 (0 KO, 0 SUB) peleas jugadas 23 vive de libre retirado cargas 7 cambios vivir de libre×1, retirarse×1
+== sinGi 904: 2042 edad 41 0-0-0 (0 KO, 0 SUB) peleas jugadas 34 vive de sinGi retirado cargas 11 cambios retirarse×1
+== libre 904: 2042 edad 41 16-1-0 (1 KO, 10 SUB) peleas jugadas 34 vive de jaula retirado cargas 12 cambios entrar por IMAF×1, retirarse×1
+== greco 904: 2033 edad 25 3-4-0 (1 KO, 0 SUB) peleas jugadas 32 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, vivir de combatSambo×1, entrar por AFL×1, retirarse×1, hacerse entrenador×1
+== sinGi 905: 2042 edad 40 18-1-0 (5 KO, 7 SUB) peleas jugadas 46 vive de jaula retirado cargas 13 cambios vivir de boxeo×1, entrar por IMAF×1, retirarse×1
+== libre 905: 2042 edad 23 4-1-0 (2 KO, 2 SUB) peleas jugadas 46 vive de jaula entrenando cargas 13 cambios retirarse×1, hacerse entrenador×1
+== greco 905: 2042 edad 40 8-1-0 (3 KO, 3 SUB) peleas jugadas 44 vive de jaula retirado cargas 11 cambios entrar por IMAF×1, retirarse×3, volver a pelear×2
+== sinGi 906: 2041 edad 31 14-11-0 (0 KO, 2 SUB) peleas jugadas 45 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, retirarse×2, volver a pelear×1, hacerse entrenador×1
+== libre 906: 2042 edad 37 1-1-0 (0 KO, 1 SUB) peleas jugadas 32 vive de jaula retirado cargas 9 cambios entrar por IMAF×1, vivir de libre×1, entrar por JSK×1, retirarse×1
+== greco 906: 2041 edad 24 4-4-0 (0 KO, 1 SUB) peleas jugadas 51 vive de jaula retirado cargas 25 cambios vivir de soloSumision×1, entrar por ALP×1, hacerse entrenador×1
+== sinGi 907: 2042 edad 36 3-0-0 (0 KO, 2 SUB) peleas jugadas 7 vive de jaula retirado cargas 4 cambios entrar por IMAF×1, retirarse×1
+== libre 907: 2028 edad 23 2-1-0 (0 KO, 1 SUB) peleas jugadas 7 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== greco 907: 2042 edad 38 24-12-0 (11 KO, 3 SUB) peleas jugadas 57 vive de jaula entrenando cargas 19 cambios vivir de jiujitsu×1, retirarse×1, hacerse entrenador×1
+== sinGi 908: 2042 edad 32 20-9-0 (4 KO, 6 SUB) peleas jugadas 65 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1, entrar por CBC×1
+== libre 908: 2042 edad 32 22-6-0 (2 KO, 12 SUB) peleas jugadas 58 vive de jaula cargas 20 cambios vivir de combatSambo×1, entrar por CBC×1
+== greco 908: 2042 edad 29 10-4-0 (6 KO, 1 SUB) peleas jugadas 69 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1
+== sinGi 909: 2042 edad 42 11-2-0 (5 KO, 4 SUB) peleas jugadas 58 vive de jaula retirado cargas 15 cambios vivir de callejera×1, vivir de taekwondo×1, entrar por IMAF×1, volver a pelear×1, retirarse×1
+== libre 909: 2029 edad 21 3-1-0 (0 KO, 0 SUB) peleas jugadas 22 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, vivir de lethwei×1, retirarse×1, hacerse entrenador×1
+== greco 909: 2042 edad 42 0-0-0 (0 KO, 0 SUB) peleas jugadas 5 vive de jaula retirado cargas 3 cambios entrar por AKL×1, retirarse×1
+== sinGi 910: 2042 edad 22 1-2-0 (0 KO, 0 SUB) peleas jugadas 54 vive de jaula entrenando cargas 13 cambios vivir de combatSambo×1, retirarse×1, hacerse entrenador×1
+== libre 910: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 29 vive de fullContact retirado cargas 8 cambios vivir de judo×1, entrar por IMAF×1, vivir de fullContact×1, retirarse×1
+== greco 910: 2042 edad 40 9-2-0 (0 KO, 3 SUB) peleas jugadas 76 vive de jaula cargas 20 cambios entrar por IMAF×1, vivir de lethwei×1, vivir de sinGuantes×1, vivir de greco×1, vivir de boxeo×1, vivir de combatSambo×1, entrar por WOW×1
+== sinGi 911: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 1 vive de sinGi retirado cargas 2 cambios retirarse×1
+== libre 911: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 29 vive de libre retirado cargas 9 cambios retirarse×1
+== greco 911: 2042 edad 32 30-3-0 (3 KO, 12 SUB) peleas jugadas 52 vive de jaula cargas 20 cambios entrar por NZF×1
+== sinGi 912: 2042 edad 32 28-6-0 (0 KO, 24 SUB) peleas jugadas 73 vive de jaula cargas 20 cambios entrar por IMAF×1
+== libre 912: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 83 vive de boxeo cargas 19 cambios entrar por IMAF×1, vivir de judo×1, vivir de boxeoAmateur×1
+== greco 912: 2042 edad 32 17-3-1 (10 KO, 2 SUB) peleas jugadas 63 vive de jaula cargas 20 cambios vivir de kickboxing×1, entrar por IMAF×1, vivir de combateDeSuelo×1, vivir de libre×1, entrar por ALP×1
+== sinGi 913: 2042 edad 35 16-4-0 (4 KO, 9 SUB) peleas jugadas 80 vive de jaula cargas 18 cambios vivir de boxeo×1, entrar por IMAF×1
+== libre 913: 2042 edad 35 11-2-0 (4 KO, 4 SUB) peleas jugadas 89 vive de boxeo cargas 18 cambios vivir de fullContact×1, entrar por IMAF×1, vivir de boxeo×1
+== greco 913: 2042 edad 21 2-3-0 (0 KO, 0 SUB) peleas jugadas 80 vive de jaula entrenando cargas 17 cambios vivir de sinGi×1, vivir de combateDeSuelo×1, retirarse×1, hacerse entrenador×1
+== sinGi 914: 2042 edad 42 12-7-0 (0 KO, 3 SUB) peleas jugadas 34 vive de jaula retirado cargas 13 cambios entrar por IMAF×1, entrar por CBC×1
+== libre 914: 2041 edad 32 10-7-0 (5 KO, 2 SUB) peleas jugadas 46 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, hacerse entrenador×1
+== greco 914: 2042 edad 42 13-8-0 (1 KO, 5 SUB) peleas jugadas 27 vive de jaula retirado cargas 12 cambios entrar por IMAF×1
+== sinGi 915: 2042 edad 32 8-7-0 (2 KO, 0 SUB) peleas jugadas 61 vive de jaula entrenando cargas 18 cambios retirarse×1, hacerse entrenador×1
+== libre 915: 2042 edad 32 23-4-0 (1 KO, 15 SUB) peleas jugadas 81 vive de combateDeSuelo cargas 18 cambios vivir de jiujitsu×1, entrar por CBC×1, vivir de combateDeSuelo×1
+== greco 915: 2042 edad 32 21-4-0 (2 KO, 15 SUB) peleas jugadas 69 vive de jaula cargas 18 cambios vivir de sinGi×1, entrar por MPL×1
+== sinGi 916: 2042 edad 25 8-6-0 (1 KO, 2 SUB) peleas jugadas 58 vive de jaula entrenando cargas 20 cambios vivir de sinGuantes×1, entrar por SLV×1, vivir de muayAmateur×1, entrar por MPL×1, hacerse entrenador×1
+== libre 916: 2042 edad 41 9-7-0 (2 KO, 6 SUB) peleas jugadas 42 vive de jaula retirado cargas 13 cambios entrar por BKC×1, volver a pelear×1
+== greco 916: 2042 edad 41 8-4-0 (3 KO, 3 SUB) peleas jugadas 73 vive de fullContact retirado cargas 16 cambios entrar por IMAF×1, vivir de fullContact×1, retirarse×1
+== sinGi 917: 2042 edad 32 7-0-0 (3 KO, 3 SUB) peleas jugadas 83 vive de jaula retirado cargas 16 cambios vivir de judo×1, vivir de fullContact×1, entrar por IMAF×1, retirarse×1
+== libre 917: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 39 vive de jaula retirado cargas 11 cambios vivir de boxeoAmateur×1, vivir de combatSambo×1, entrar por IMAF×1, retirarse×1
+== greco 917: 2042 edad 32 22-7-1 (2 KO, 9 SUB) peleas jugadas 55 vive de jaula cargas 20 cambios vivir de jiujitsu×1, entrar por AKL×1
+== sinGi 918: 2039 edad 34 26-11-1 (2 KO, 16 SUB) peleas jugadas 49 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== libre 918: 2042 edad 43 13-0-0 (5 KO, 1 SUB) peleas jugadas 43 vive de jaula retirado cargas 14 cambios entrar por IMAF×1, vivir de boxeo×1, vivir de kickboxing×1, entrar por JSK×1
+== greco 918: 2042 edad 43 16-6-0 (1 KO, 6 SUB) peleas jugadas 34 vive de jaula retirado cargas 13 cambios entrar por ALP×1
+== sinGi 919: 2041 edad 30 12-7-0 (2 KO, 2 SUB) peleas jugadas 57 vive de jaula retirado cargas 25 cambios vivir de kickboxing×1, retirarse×1, hacerse entrenador×1
+== libre 919: 2036 edad 23 4-1-0 (1 KO, 1 SUB) peleas jugadas 47 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== greco 919: 2042 edad 23 6-0-0 (1 KO, 1 SUB) peleas jugadas 59 vive de jaula entrenando cargas 18 cambios entrar por MPL×1, hacerse entrenador×1
+== sinGi 920: 2042 edad 35 0-0-0 (0 KO, 0 SUB) peleas jugadas 69 vive de combateDeSuelo retirado cargas 19 cambios vivir de libre×1, vivir de combateDeSuelo×1, retirarse×1
+== libre 920: 2042 edad 35 1-0-0 (0 KO, 1 SUB) peleas jugadas 60 vive de jaula retirado cargas 15 cambios vivir de judo×1, entrar por OPF×1, retirarse×1
+== greco 920: 2042 edad 27 8-5-0 (3 KO, 4 SUB) peleas jugadas 35 vive de jaula entrenando cargas 11 cambios vivir de sanda×1, entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== sinGi 921: 2042 edad 43 0-0-0 (0 KO, 0 SUB) peleas jugadas 11 vive de sinGi retirado cargas 5 cambios retirarse×1
+== libre 921: 2042 edad 43 8-2-0 (1 KO, 2 SUB) peleas jugadas 42 vive de jaula retirado cargas 11 cambios vivir de combatSambo×1, vivir de sinGi×1, vivir de boxeoAmateur×1, entrar por NZF×1, retirarse×1
+== greco 921: 2034 edad 21 4-1-0 (2 KO, 0 SUB) peleas jugadas 41 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, vivir de sanda×1, vivir de libre×1, entrar por SHB×1, retirarse×1, hacerse entrenador×1
+== sinGi 922: 2042 edad 32 13-0-0 (9 KO, 3 SUB) peleas jugadas 60 vive de muayThai cargas 20 cambios vivir de karate×1, entrar por SHO×1, vivir de kickboxing×1, vivir de muayThai×1
+== libre 922: 2042 edad 32 13-4-0 (2 KO, 10 SUB) peleas jugadas 47 vive de jaula retirado cargas 13 cambios vivir de jiujitsu×1, vivir de soloSumision×1, entrar por SHB×1, retirarse×1
+== greco 922: 2041 edad 22 3-4-0 (0 KO, 1 SUB) peleas jugadas 74 vive de jaula retirado cargas 25 cambios vivir de libre×1, vivir de sinGi×1, entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== sinGi 923: 2042 edad 29 17-5-0 (2 KO, 1 SUB) peleas jugadas 60 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1
+== libre 923: 2042 edad 36 20-8-0 (2 KO, 14 SUB) peleas jugadas 53 vive de jaula retirado cargas 19 cambios entrar por RFC×1
+== greco 923: 2042 edad 36 27-4-0 (1 KO, 21 SUB) peleas jugadas 47 vive de jaula retirado cargas 16 cambios vivir de judo×1, entrar por NZF×1, retirarse×1
+== sinGi 924: 2042 edad 34 29-10-1 (6 KO, 7 SUB) peleas jugadas 59 vive de jaula entrenando cargas 20 cambios vivir de sanda×1, entrar por SLV×1, retirarse×1, hacerse entrenador×1
+== libre 924: 2042 edad 25 5-3-0 (1 KO, 0 SUB) peleas jugadas 12 vive de jaula entrenando cargas 6 cambios entrar por CBC×1, retirarse×1, hacerse entrenador×1
+== greco 924: 2042 edad 28 11-6-0 (4 KO, 2 SUB) peleas jugadas 37 vive de jaula entrenando cargas 13 cambios vivir de karate×1, retirarse×1, hacerse entrenador×1
+== sinGi 925: 2034 edad 31 14-8-0 (8 KO, 3 SUB) peleas jugadas 24 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== libre 925: 2042 edad 43 10-0-0 (3 KO, 4 SUB) peleas jugadas 53 vive de jaula retirado cargas 14 cambios vivir de taekwondo×1, entrar por NZF×1, retirarse×1
+== greco 925: 2042 edad 43 0-0-0 (0 KO, 0 SUB) peleas jugadas 70 vive de taekwondo retirado cargas 14 cambios entrar por IMAF×1, vivir de lethwei×1, vivir de taekwondo×1, retirarse×1
+== sinGi 926: 2042 edad 34 14-0-0 (0 KO, 12 SUB) peleas jugadas 61 vive de jaula retirado cargas 17 cambios vivir de soloSumision×1, entrar por DPT×1, vivir de libre×1, entrar por CFF×1, retirarse×1
+== libre 926: 2042 edad 34 14-2-0 (2 KO, 8 SUB) peleas jugadas 54 vive de jaula cargas 20 cambios entrar por PNK×1
+== greco 926: 2028 edad 25 3-3-1 (1 KO, 1 SUB) peleas jugadas 11 vive de jaula retirado cargas 25 cambios entrar por CBC×1, retirarse×1, hacerse entrenador×1
+== sinGi 927: 2042 edad 33 8-1-0 (1 KO, 5 SUB) peleas jugadas 23 vive de sinGi retirado cargas 9 cambios entrar por SLV×1, retirarse×1
+== libre 927: 2042 edad 37 22-9-0 (9 KO, 10 SUB) peleas jugadas 62 vive de jaula entrenando cargas 20 cambios vivir de greco×1, vivir de karate×1, retirarse×1, hacerse entrenador×1
+== greco 927: 2042 edad 33 26-2-1 (14 KO, 0 SUB) peleas jugadas 64 vive de libre cargas 20 cambios vivir de karate×1, entrar por MPL×1, vivir de libre×1
+== sinGi 928: 2042 edad 40 5-1-0 (2 KO, 0 SUB) peleas jugadas 47 vive de jaula retirado cargas 13 cambios vivir de taekwondo×1, vivir de libre×1, vivir de sambo×1, entrar por IMAF×1, retirarse×2, volver a pelear×1
+== libre 928: 2042 edad 24 7-4-0 (2 KO, 1 SUB) peleas jugadas 53 vive de jaula entrenando cargas 14 cambios retirarse×1, hacerse entrenador×1
+== greco 928: 2042 edad 36 17-13-0 (5 KO, 3 SUB) peleas jugadas 65 vive de jaula entrenando cargas 20 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== sinGi 929: 2042 edad 33 1-0-1 (0 KO, 0 SUB) peleas jugadas 34 vive de jaula retirado cargas 8 cambios vivir de karate×1, entrar por CBC×1, retirarse×1
+== libre 929: 2042 edad 33 26-11-0 (2 KO, 11 SUB) peleas jugadas 65 vive de jaula cargas 19 cambios vivir de greco×1, entrar por IMAF×1
+== greco 929: 2042 edad 33 30-7-0 (3 KO, 18 SUB) peleas jugadas 63 vive de jaula cargas 19 cambios entrar por IMAF×1
+== sinGi 930: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 68 vive de jaula cargas 19 cambios vivir de jiujitsu×1, vivir de sinGi×1, entrar por IMAF×1
+== libre 930: 2042 edad 32 10-2-0 (1 KO, 8 SUB) peleas jugadas 67 vive de jaula cargas 19 cambios vivir de soloSumision×1, vivir de jiujitsu×1, entrar por IMAF×1
+== greco 930: 2042 edad 32 19-9-0 (1 KO, 9 SUB) peleas jugadas 50 vive de jaula retirado cargas 15 cambios vivir de sambo×1, entrar por CBC×1, retirarse×1
+== sinGi 931: 2043 edad 39 3-1-0 (0 KO, 2 SUB) peleas jugadas 63 vive de jaula retirado cargas 17 cambios vivir de jiujitsu×1, vivir de sinGi×1, entrar por AKL×1, retirarse×1
+== libre 931: 2040 edad 29 8-5-0 (1 KO, 1 SUB) peleas jugadas 69 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== greco 931: 2037 edad 25 7-3-0 (0 KO, 2 SUB) peleas jugadas 71 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, vivir de kickboxing×1, entrar por ALP×1, retirarse×1, hacerse entrenador×1
+== sinGi 932: 2042 edad 26 7-4-0 (1 KO, 4 SUB) peleas jugadas 33 vive de jaula entrenando cargas 12 cambios retirarse×1, hacerse entrenador×1
+== libre 932: 2042 edad 42 5-2-0 (0 KO, 5 SUB) peleas jugadas 25 vive de jaula retirado cargas 11 cambios entrar por OCG×1, retirarse×1
+== greco 932: 2042 edad 42 9-4-0 (2 KO, 6 SUB) peleas jugadas 46 vive de jaula retirado cargas 15 cambios entrar por ALP×1
+== sinGi 933: 2042 edad 32 3-0-0 (0 KO, 3 SUB) peleas jugadas 62 vive de jaula cargas 20 cambios vivir de combatSambo×1, entrar por IMAF×1
+== libre 933: 2042 edad 32 23-8-0 (2 KO, 11 SUB) peleas jugadas 59 vive de boxeoAmateur cargas 20 cambios vivir de greco×1, entrar por SLV×1, vivir de boxeoAmateur×1
+== greco 933: 2038 edad 36 23-15-0 (7 KO, 7 SUB) peleas jugadas 56 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sinGi 934: 2042 edad 38 1-0-0 (0 KO, 1 SUB) peleas jugadas 26 vive de jaula retirado cargas 6 cambios vivir de sinGuantes×1, entrar por SHB×1, retirarse×1
+== libre 934: 2042 edad 38 6-1-0 (3 KO, 2 SUB) peleas jugadas 28 vive de jaula retirado cargas 8 cambios entrar por IMAF×1, retirarse×1
+== greco 934: 2042 edad 38 19-1-0 (4 KO, 8 SUB) peleas jugadas 69 vive de jaula retirado cargas 17 cambios vivir de judo×1, entrar por IMAF×1
+== sinGi 935: 2042 edad 38 10-2-0 (0 KO, 8 SUB) peleas jugadas 27 vive de jaula retirado cargas 11 cambios entrar por CBC×1, retirarse×1
+== libre 935: 2042 edad 38 0-0-0 (0 KO, 0 SUB) peleas jugadas 88 vive de sambo cargas 19 cambios vivir de sambo×1
+== greco 935: 2032 edad 22 4-2-0 (1 KO, 1 SUB) peleas jugadas 33 vive de jaula retirado cargas 25 cambios entrar por AKL×1, retirarse×1, hacerse entrenador×1
+== sinGi 936: 2042 edad 36 4-0-0 (0 KO, 4 SUB) peleas jugadas 56 vive de jaula cargas 17 cambios vivir de soloSumision×1, vivir de combateDeSuelo×1, entrar por DPT×1, retirarse×1, volver a pelear×1
+== libre 936: 2042 edad 36 0-0-0 (0 KO, 0 SUB) peleas jugadas 66 vive de boxeo retirado cargas 18 cambios vivir de jiujitsu×1, vivir de libre×1, vivir de boxeo×1, retirarse×1
+== greco 936: 2034 edad 30 14-11-1 (10 KO, 0 SUB) peleas jugadas 33 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== sinGi 937: 2029 edad 25 6-4-0 (1 KO, 0 SUB) peleas jugadas 18 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== libre 937: 2042 edad 36 0-0-0 (0 KO, 0 SUB) peleas jugadas 66 vive de boxeo retirado cargas 19 cambios vivir de boxeo×1, retirarse×1
+== greco 937: 2042 edad 36 22-7-0 (14 KO, 3 SUB) peleas jugadas 53 vive de jaula retirado cargas 19 cambios vivir de taekwondo×1, entrar por MPL×1, volver a pelear×1
+== sinGi 938: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 52 vive de fullContact retirado cargas 13 cambios vivir de fullContact×1, retirarse×1
+== libre 938: 2040 edad 26 6-5-0 (1 KO, 2 SUB) peleas jugadas 55 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== greco 938: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 82 vive de sanda cargas 19 cambios entrar por IMAF×1, vivir de muayAmateur×1, vivir de sanda×1
+== sinGi 939: 2042 edad 22 4-3-0 (1 KO, 1 SUB) peleas jugadas 60 vive de jaula entrenando cargas 19 cambios vivir de sinGuantes×1, retirarse×1, hacerse entrenador×1
+== libre 939: 2042 edad 27 5-4-0 (2 KO, 0 SUB) peleas jugadas 84 vive de jaula entrenando cargas 20 cambios vivir de taekwondo×1, vivir de soloSumision×1, retirarse×1, hacerse entrenador×1
+== greco 939: 2042 edad 34 17-9-0 (0 KO, 5 SUB) peleas jugadas 53 vive de jaula entrenando cargas 20 cambios entrar por CBC×1, retirarse×1, hacerse entrenador×1
+== sinGi 940: 2042 edad 35 4-0-0 (1 KO, 3 SUB) peleas jugadas 17 vive de jaula retirado cargas 7 cambios entrar por IMAF×1, retirarse×1
+== libre 940: 2042 edad 35 17-8-0 (6 KO, 5 SUB) peleas jugadas 65 vive de fullContact cargas 20 cambios vivir de taekwondo×1, entrar por AKL×1, vivir de fullContact×1
+== greco 940: 2042 edad 35 0-0-0 (0 KO, 0 SUB) peleas jugadas 15 vive de greco retirado cargas 4 cambios retirarse×1
+
+!! x2 ajeno a boxeo en suceso: «jaula» · Se acabó la prueba. X apaga el proyector. «No ha salido», dice.
+En la jaula de U
+     [greco 919 2038/5 boxeo] Se acabó la prueba. El de Zufa Boxing apaga el proyector. «No ha salido», dice. / En la jaula de UFA te siguen guardando 4 peleas. [Volver a la jaula] [Seguir en esto por tu cuenta] []
+       antes: 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar en casa · 2038/4 entrenar en casa · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 noche de boxeo · 2038/4 descansar · 2038/4 entrenar · 2038/4 entrenar
+!! x2 ajeno a greco en suceso: «mongkol» · El segundo de la lista. Solo hay una plaza para X y es tuya. El siguiente es X, 
+     [greco 902 2027/5 greco] El segundo de la lista. Solo hay una plaza para Continental UWV de Grecorromana y es tuya. El siguiente es Nakrob Saelim-Chaimongkol, 22 años, que no ha hecho otra cosa en su vida. / Su madre te espera a la salida. No pide nada. Solo quería verte. [La plaza es tuya: vas tú] [Renunciar y que vaya él] []
+       antes: 2027/4 entrenar · 2027/4 firmar gc.serie · 2027/4 entrenar · 2027/4 entrenar · 2027/4 descansar · 2027/4 entrenar · 2027/4 entrenar · 2027/4 descansar lesionado · 2027/4 descansar lesionado · 2027/4 descansar lesionado · 2027/4 descansar lesionado · 2027/4 entrenar
+!! x2 ajeno a boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [sinGi 903 2041/6 boxeo] Firmado contra Julen Pérez. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2041/6 decidir «Le toca a Sara» · 2041/6 entrenar · 2041/6 entrenar · 2041/6 entrenar · 2041/6 entrenar · 2041/6 entrenar · 2041/6 noche de boxeo · 2041/6 logro dep.boxeo.fin · 2041/6 decidir «El Reto de Moda» · 2041/6 pedir a la casa cambio bx.zufa · 2041/6 entrenar · 2041/6 firmar bx.zufa
+!! x2 de la jaula viviendo de boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [sinGi 903 2041/6 boxeo] Firmado contra Julen Pérez. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2041/6 decidir «Le toca a Sara» · 2041/6 entrenar · 2041/6 entrenar · 2041/6 entrenar · 2041/6 entrenar · 2041/6 entrenar · 2041/6 noche de boxeo · 2041/6 logro dep.boxeo.fin · 2041/6 decidir «El Reto de Moda» · 2041/6 pedir a la casa cambio bx.zufa · 2041/6 entrenar · 2041/6 firmar bx.zufa
+!! x2 ajeno a sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [sinGi 906 2032/8 sinGi] Firmado contra Tarik Hopstik. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2032/8 decidir «Quien te llevaba de verdad se va» · 2032/8 descansar · 2032/8 entrenar · 2032/8 pedir a la casa cambio gr.ufa · 2032/8 entrenar · 2032/8 descansar · 2032/8 pedir dinero en gr.ufa · 2032/8 entrenar · 2032/8 entrenar · 2032/8 noche de sinGi · 2032/8 decidir «Seis meses después» · 2032/8 firmar gr.ufa
+!! x2 de la jaula viviendo de sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [sinGi 906 2032/8 sinGi] Firmado contra Tarik Hopstik. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2032/8 decidir «Quien te llevaba de verdad se va» · 2032/8 descansar · 2032/8 entrenar · 2032/8 pedir a la casa cambio gr.ufa · 2032/8 entrenar · 2032/8 descansar · 2032/8 pedir dinero en gr.ufa · 2032/8 entrenar · 2032/8 entrenar · 2032/8 noche de sinGi · 2032/8 decidir «Seis meses después» · 2032/8 firmar gr.ufa
+!! x2 de la jaula viviendo de boxeo en suceso: «jaula» · Se acabó la prueba. X apaga el proyector. «No ha salido», dice.
+En la jaula de U
+     [greco 919 2038/5 boxeo] Se acabó la prueba. El de Zufa Boxing apaga el proyector. «No ha salido», dice. / En la jaula de UFA te siguen guardando 4 peleas. [Volver a la jaula] [Seguir en esto por tu cuenta] []
+       antes: 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar en casa · 2038/4 entrenar en casa · 2038/4 entrenar · 2038/4 entrenar · 2038/4 entrenar · 2038/4 noche de boxeo · 2038/4 descansar · 2038/4 entrenar · 2038/4 entrenar
+!! x2 de la jaula viviendo de fullContact en resultado de la noche: «UFA» · Ganas a X por decisión unánime.
+Cobras $#K. Tu representante, $#.
+X lo han visto
+     [sinGi 917 2032/5 fullContact] Ganas a Shane Moska Jr por decisión unánime. / Cobras $54.6K. Tu representante, $7440. / En UFA lo han visto todos.
+       antes: 2032/4 entrenar · 2032/4 entrenar · 2032/4 decidir «Carta de Hacienda» · 2032/4 entrenar · 2032/4 entrenar · 2032/4 entrenar · 2032/4 entrenar · 2032/4 decidir «Una Nutricionista Nueva» · 2032/4 entrenar en casa · 2032/4 entrenar · 2032/5 entrenar · 2032/5 noche de boxeo
+!! x2 ajeno a boxeoAmateur en al firmar: «mongkol» · Firmado contra X
+     [libre 912 2032/6 boxeoAmateur] Firmado contra Sakda Nakpan-Chaimongkol.
+       antes: 2032/6 renovar representante · 2032/6 entrenar · 2032/6 entrenar · 2032/6 decidir «Una litera en el salón» · 2032/6 entrenar · 2032/6 descansar · 2032/6 entrenar · 2032/6 entrenar · 2032/6 noche de boxeoAmateur · 2032/6 logro dep.boxeoAmateur.primera · 2032/6 logro dep.boxeoAmateur.podio · 2032/6 firmar ba.velada
+!! x1 ajeno a judo en resultado de la noche: «mongkol» · Caes en la final ante X la foto, los dos miráis al mismo sitio.
+El premio son $#
+     [libre 912 2029/8 judo] Caes en la final ante Ruang Rattanaporn-Chaimongkol. En la foto, los dos miráis al mismo sitio. / El premio son $24, menos $1 de tu representante. / Tu entrenador ha visto la grabación entera. Entrenar Def. agarre y Agarre rinde más las próximas semanas.
+       antes: 2029/7 entrenar · 2029/7 descansar · 2029/7 decidir «Boda de un Amigo» · 2029/7 entrenar · 2029/8 entrenar · 2029/8 cambiar de gimnasio · 2029/8 entrenar · 2029/8 entrenar · 2029/8 entrenar · 2029/8 entrenar · 2029/8 descansar · 2029/8 noche de judo
+!! x1 ajeno a sinGi en resultado de la noche: «mongkol» · Caes en la final ante X la foto, los dos miráis al mismo sitio.
+El premio son $#
+     [sinGi 912 2027/11 sinGi] Caes en la final ante Kittisak Srisai-Chaimongkol. En la foto, los dos miráis al mismo sitio. / El premio son $1000. / Tu entrenador ha visto la grabación entera. Entrenar Def. Sumision y Derribos rinde más las próximas semanas.
+       antes: 2027/10 entrenar · 2027/10 entrenar · 2027/10 entrenar · 2027/10 entrenar · 2027/11 decidir «Gotea en mitad de la sala» · 2027/11 entrenar · 2027/11 entrenar · 2027/11 entrenar · 2027/11 descansar · 2027/11 entrenar · 2027/11 entrenar · 2027/11 noche de sinGi
+!! x1 ajeno a boxeoAmateur en red: «mongkol» · Ya tengo la entrada para ver a YO contra X nadie me diga que no va a ser una gue
+     [libre 912 2032/6 boxeoAmateur] Ya tengo la entrada para ver a Juan Prueba contra Sakda Nakpan-Chaimongkol. Que nadie me diga que no va a ser una guerra.
+       antes: 2032/6 entrenar · 2032/6 descansar · 2032/6 entrenar · 2032/6 entrenar · 2032/6 noche de boxeoAmateur · 2032/6 logro dep.boxeoAmateur.primera · 2032/6 logro dep.boxeoAmateur.podio · 2032/6 firmar ba.velada · 2032/6 entrenar · 2032/6 entrenar · 2032/6 descansar · 2032/6 entrenar
+!! x1 ajeno a boxeoAmateur en red: «mongkol» · YO contra X día no me llaméis.
+     [libre 912 2032/7 boxeoAmateur] Juan Prueba contra Sakda Nakpan-Chaimongkol. Ese día no me llaméis.
+       antes: 2032/6 logro dep.boxeoAmateur.primera · 2032/6 logro dep.boxeoAmateur.podio · 2032/6 firmar ba.velada · 2032/6 entrenar · 2032/6 entrenar · 2032/6 descansar · 2032/6 entrenar · 2032/6 entrenar · 2032/6 descansar · 2032/6 entrenar · 2032/6 decidir «Visita al Hospital» · 2032/6 entrenar
+!! x1 ajeno a boxeoAmateur en resultado de la noche: «mongkol» · Una sola pelea y es de X quedáis hablando en el centro, sentados.
+Cobras $#. Tu 
+     [libre 912 2032/7 boxeoAmateur] Una sola pelea y es de Sakda Nakpan-Chaimongkol. Os quedáis hablando en el centro, sentados. / Cobras $92. Tu representante, $8.
+       antes: 2032/6 entrenar · 2032/6 entrenar · 2032/6 descansar · 2032/6 entrenar · 2032/6 decidir «Visita al Hospital» · 2032/6 entrenar · 2032/7 entrenar · 2032/7 entrenar · 2032/7 entrenar · 2032/7 decidir «Conoces a alguien» · 2032/7 descansar · 2032/7 noche de boxeoAmateur
+!! x1 ajeno a boxeo en suceso: «jaula» · El papel de la zapatilla. X ha debutado en la jaula. Le llevaron contra la reja 
+     [libre 902 2033/12 boxeo] El papel de la zapatilla. Yuhei Oini ha debutado en la jaula. Le llevaron contra la reja y se levantó. Le preguntan dónde aprendió eso. / Saca un papel de la zapatilla. Es tu letra. [Invitarle otra semana] [Guardar el recorte] []
+       antes: 2033/11 entrenar · 2033/11 entrenar · 2033/11 firmar bx.barrio · 2033/11 entrenar · 2033/11 entrenar · 2033/11 entrenar · 2033/11 entrenar · 2033/11 decidir ««¿Y tú quién eras?»» · 2033/11 descansar · 2033/11 entrenar · 2033/11 entrenar · 2033/12 entrenar
+!! x1 ajeno a boxeoAmateur en red: «mongkol» · Hilo: por qué YO contra X es más igualada de lo que dicen los expertos. #/#
+     [libre 912 2033/1 boxeoAmateur] Hilo: por qué Juan Prueba contra Sakda Nakpan-Chaimongkol es más igualada de lo que dicen los expertos. 1/7
+       antes: 2032/12 entrenar · 2032/12 entrenar · 2032/12 entrenar · 2032/12 entrenar · 2032/12 entrenar · 2032/12 decidir «TURRÓN EN LA MESA» · 2032/12 entrenar · 2032/12 entrenar · 2032/12 despedir al agente · 2032/12 entrenar en casa · 2032/12 entrenar · 2033/1 entrenar
+!! x1 ajeno a boxeoAmateur en resultado de la noche: «mongkol» · Una sola pelea, sin cuadro y sin mañana. X te levanta el brazo.
+Cobras $#.
+     [libre 912 2033/1 boxeoAmateur] Una sola pelea, sin cuadro y sin mañana. Sakda Nakpan-Chaimongkol te levanta el brazo. / Cobras $150.
+       antes: 2032/12 entrenar · 2032/12 entrenar · 2032/12 entrenar · 2032/12 decidir «TURRÓN EN LA MESA» · 2032/12 entrenar · 2032/12 entrenar · 2032/12 despedir al agente · 2032/12 entrenar en casa · 2032/12 entrenar · 2033/1 entrenar · 2033/1 representante · 2033/1 noche de boxeoAmateur
+!! x1 ajeno a sinGi en resultado de la noche: «mongkol» · Una sola pelea, sin cuadro y sin mañana. X te levanta el brazo.
+Cobras $#.
+     [sinGi 914 2026/5 sinGi] Una sola pelea, sin cuadro y sin mañana. Somchai Kaewmanee-Chaimongkol te levanta el brazo. / Cobras $150.
+       antes: 2026/4 entrenar · 2026/4 entrenar · 2026/4 entrenar en casa · 2026/4 decidir «Charla en un Colegio» · 2026/4 entrenar · 2026/4 entrenar · 2026/4 entrenar · 2026/4 descansar · 2026/4 entrenar · 2026/4 entrenar · 2026/5 decidir «Lo has leído tú también» · 2026/5 noche de sinGi
+!! x1 ajeno a sinGi en respuesta a «La cuenta del médico»: «peto» · Llevas el informe a UFA y te sueltan el mismo día. Desde hoy vives de grappling.
+     [sinGi 916 2037/4 sinGi] Llevas el informe a UFA y te sueltan el mismo día. Desde hoy vives de grappling. Clases en el gimnasio: $6418 al mes. / De muay thai amateur te traes algo, y también esto: cambias golpes como si aún llevaras peto y casco.
+       antes: 2037/3 entrenar · 2037/3 descansar · 2037/3 entrenar · 2037/3 descansar · 2037/3 cambiar de imagen · 2037/3 entrenar · 2037/3 entrenar · 2037/3 entrenar · 2037/3 entrenar · 2037/3 entrenar · 2037/3 entrenar · 2037/4 decidir «La cuenta del médico»
+!! x1 de la jaula viviendo de sinGi en respuesta a «La cuenta del médico»: «UFA» · Llevas el informe a UFA y te sueltan el mismo día. Desde hoy vives de grappling.
+     [sinGi 916 2037/4 sinGi] Llevas el informe a UFA y te sueltan el mismo día. Desde hoy vives de grappling. Clases en el gimnasio: $6418 al mes. / De muay thai amateur te traes algo, y también esto: cambias golpes como si aún llevaras peto y casco.
+       antes: 2037/3 entrenar · 2037/3 descansar · 2037/3 entrenar · 2037/3 descansar · 2037/3 cambiar de imagen · 2037/3 entrenar · 2037/3 entrenar · 2037/3 entrenar · 2037/3 entrenar · 2037/3 entrenar · 2037/3 entrenar · 2037/4 decidir «La cuenta del médico»
+!! x1 ajeno a sinGi en suceso: «jaula» · # años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero t
+     [sinGi 916 2038/2 sinGi] 37 años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero te duele la cabeza la mitad que antes, y duermes. / La jaula sigue saliendo en la tele del vestuario. [Cambiar de canal] [Verla hasta el final] []
+       antes: 2038/1 entrenar · 2038/1 entrenar · 2038/1 entrenar · 2038/1 entrenar · 2038/1 entrenar · 2038/1 descansar · 2038/1 entrenar · 2038/1 decidir «Tu Familia Viene a Verte» · 2038/1 descansar · 2038/1 entrenar · 2038/2 entrenar · 2038/2 entrenar
+!! x1 ajeno a boxeoAmateur en respuesta a lo que pides: «mongkol» · Te ponen a X Y la bolsa baja un poco.
+     [libre 912 2032/12 boxeoAmateur] Te ponen a Sakda Nakpan-Chaimongkol. Y la bolsa baja un poco.
+       antes: 2032/11 entrenar · 2032/11 firmar ba.velada · 2032/11 entrenar · 2032/11 entrenar · 2032/11 entrenar · 2032/11 entrenar · 2032/11 decidir «Semana de Fisio» · 2032/11 entrenar en casa · 2032/12 entrenar · 2032/12 entrenar · 2032/12 noche de boxeoAmateur · 2032/12 pedir rival en ba.velada
+!! x1 de la jaula viviendo de kickboxing en vídeo: «UFA» · YO ENTRA EN EL TOP! Así queda el peso ligero de la UFA
+     [sinGi 903 2038/2 kickboxing] Juan Prueba ENTRA EN EL TOP! Así queda el peso ligero de la UFA
+       antes: 2038/1 entrenar · 2038/1 entrenar · 2038/1 entrenar · 2038/1 pedir tiempo en kb.limpio · 2038/1 entrenar · 2038/1 entrenar · 2038/1 pedir rival en kb.limpio · 2038/1 descansar · 2038/1 entrenar · 2038/1 entrenar · 2038/1 firmar kb.limpio · 2038/1 entrenar
+!! x1 ajeno a libre en resultado de la noche: «mongkol» · Caes en la final ante X la foto, los dos miráis al mismo sitio.
+El premio son $#
+     [libre 918 2027/4 libre] Caes en la final ante Thanawat Wongsuwan-Chaimongkol. En la foto, los dos miráis al mismo sitio. / El premio son $24, menos $1 de tu representante. / Tu entrenador ha visto la grabación entera. Entrenar Sprawl y Control Suelo rinde más las próximas semanas.
+       antes: 2027/3 entrenar · 2027/3 descansar · 2027/3 descansar · 2027/4 entrenar · 2027/4 decidir «Iros a vivir juntos» · 2027/4 entrenar · 2027/4 firmar lb.comarcal · 2027/4 entrenar · 2027/4 entrenar en casa · 2027/4 entrenar · 2027/4 entrenar · 2027/4 noche de libre
+!! x1 ajeno a greco en respuesta a «El segundo de la lista»: «mongkol» · Firmas un papel de media página. Ya no puedes ir: tendrás que volver a ganártela
+     [greco 918 2027/2 greco] Firmas un papel de media página. Ya no puedes ir: tendrás que volver a ganártela. / Ruang Daengdee-Chaimongkol compite con tu dorsal. Le queda grande.
+       antes: 2027/1 entrenar · 2027/1 entrenar · 2027/1 entrenar · 2027/1 (guardar y cargar) · 2027/1 entrenar · 2027/1 decidir ««¿Y tú quién eras?»» · 2027/1 entrenar · 2027/1 descansar · 2027/1 entrenar · 2027/1 prueba en gc.memorial · 2027/1 entrenar · 2027/2 decidir «El segundo de la lista»
+!! x1 ajeno a greco en resultado de suceso: «mongkol» · El segundo de la lista → Firmas un papel de media página. Ya no puedes ir: tendr
+     [greco 918 2027/2 greco] El segundo de la lista → Firmas un papel de media página. Ya no puedes ir: tendrás que volver a ganártela. / Ruang Daengdee-Chaimongkol compite con tu dorsal. Le queda grande.
+       antes: 2027/1 entrenar · 2027/1 entrenar · 2027/1 entrenar · 2027/1 (guardar y cargar) · 2027/1 entrenar · 2027/1 decidir ««¿Y tú quién eras?»» · 2027/1 entrenar · 2027/1 descansar · 2027/1 entrenar · 2027/1 prueba en gc.memorial · 2027/1 entrenar · 2027/2 decidir «El segundo de la lista»
+!! x1 ajeno a boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [greco 919 2037/12 boxeo] Firmado contra Luis Vázquez. / Tu contrato de la jaula queda en pausa: te guardan las 4 peleas dos años. El puesto, no.
+       antes: 2037/11 entrenar · 2037/12 entrenar · 2037/12 pedir a la casa cambio bx.zufa · 2037/12 descansar · 2037/12 entrenar · 2037/12 entrenar · 2037/12 entrenar · 2037/12 entrenar · 2037/12 entrenar · 2037/12 noche de sinGi · 2037/12 decidir «Edu Sánchez cumple su palabra» · 2037/12 firmar bx.zufa
+!! x1 de la jaula viviendo de boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [greco 919 2037/12 boxeo] Firmado contra Luis Vázquez. / Tu contrato de la jaula queda en pausa: te guardan las 4 peleas dos años. El puesto, no.
+       antes: 2037/11 entrenar · 2037/12 entrenar · 2037/12 pedir a la casa cambio bx.zufa · 2037/12 descansar · 2037/12 entrenar · 2037/12 entrenar · 2037/12 entrenar · 2037/12 entrenar · 2037/12 entrenar · 2037/12 noche de sinGi · 2037/12 decidir «Edu Sánchez cumple su palabra» · 2037/12 firmar bx.zufa
+!! x1 ajeno a libre en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Mensaje directo: 'X te ha enviado una propuesta de patr
+     [libre 939 2027/9 libre] OFERTA DE PATROCINIO. Navix Athletes /  / Mensaje directo: 'Navix Athletes te ha enviado una propuesta de patrocinio. +$350/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $350 si acabas antes del límite. / 2 publicaciones al mes en tus redes. [FIRMAR (+$350/mes)] [DECLINAR] []
+       antes: 2027/8 entrenar · 2027/8 descansar · 2027/8 entrenar · 2027/8 entrenar · 2027/8 entrenar · 2027/9 decidir «Otro escudo en el pecho» · 2027/9 entrenar · 2027/9 entrenar · 2027/9 entrenar · 2027/9 entrenar · 2027/9 entrenar · 2027/9 entrenar en casa
+!! x1 de la jaula viviendo de boxeo en suceso: «jaula» · El papel de la zapatilla. X ha debutado en la jaula. Le llevaron contra la reja 
+     [libre 902 2033/12 boxeo] El papel de la zapatilla. Yuhei Oini ha debutado en la jaula. Le llevaron contra la reja y se levantó. Le preguntan dónde aprendió eso. / Saca un papel de la zapatilla. Es tu letra. [Invitarle otra semana] [Guardar el recorte] []
+       antes: 2033/11 entrenar · 2033/11 entrenar · 2033/11 firmar bx.barrio · 2033/11 entrenar · 2033/11 entrenar · 2033/11 entrenar · 2033/11 entrenar · 2033/11 decidir ««¿Y tú quién eras?»» · 2033/11 descansar · 2033/11 entrenar · 2033/11 entrenar · 2033/12 entrenar
+!! x1 de la jaula viviendo de boxeo en respuesta a «Se acabó la prueba»: «UFA» · Recoges tus cosas y das las gracias.
+Desde mañana buscas tú las fechas. X dejan 
+     [sinGi 922 2037/11 boxeo] Recoges tus cosas y das las gracias. / Desde mañana buscas tú las fechas. En UFA dejan de guardarte el sitio.
+       antes: 2037/10 decidir «Blas Illescas te llama» · 2037/10 pedir a la casa especial gr.ufa · 2037/10 entrenar · 2037/11 entrenar · 2037/11 descansar lesionado · 2037/11 entrenar · 2037/11 decidir «Beatriz casi no te ve» · 2037/11 entrenar · 2037/11 entrenar · 2037/11 entrenar · 2037/11 entrenar · 2037/11 decidir «Se acabó la prueba»
+!! x1 de la jaula viviendo de boxeo en resultado de suceso: «UFA» · Se acabó la prueba → Recoges tus cosas y das las gracias.
+Desde mañana buscas tú
+     [sinGi 922 2037/11 boxeo] Se acabó la prueba → Recoges tus cosas y das las gracias. / Desde mañana buscas tú las fechas. En UFA dejan de guardarte el sitio.
+       antes: 2037/10 decidir «Blas Illescas te llama» · 2037/10 pedir a la casa especial gr.ufa · 2037/10 entrenar · 2037/11 entrenar · 2037/11 descansar lesionado · 2037/11 entrenar · 2037/11 decidir «Beatriz casi no te ve» · 2037/11 entrenar · 2037/11 entrenar · 2037/11 entrenar · 2037/11 entrenar · 2037/11 decidir «Se acabó la prueba»
+!! x1 ajeno a boxeo en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Un representante de X te espera en el hotel del evento.
+     [sinGi 922 2040/12 boxeo] OFERTA DE PATROCINIO. Navix Athletes /  / Un representante de Navix Athletes te espera en el hotel del evento. +$850/mes. /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $500 por cada victoria. / 3 publicaciones al mes en tus redes. [FIRMAR (+$850/mes)] [DECLINAR] []
+       antes: 2040/12 entrenar · 2040/12 descansar · 2040/12 entrenar · 2040/12 entrenar · 2040/12 entrenar · 2040/12 entrenar · 2040/12 entrenar · 2040/12 decidir «TURRÓN EN LA MESA» · 2040/12 entrenar en casa · 2040/12 entrenar · 2040/12 escribir a bx.ibq · 2040/12 entrenar
+!! x1 ajeno a libre en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+'X te ha seguido durante tus últimos combates. Queremos
+     [libre 923 2027/3 libre] OFERTA DE PATROCINIO. Navix Athletes /  / 'Navix Athletes te ha seguido durante tus últimos combates. Queremos hablar. +$440/mes.' /  / Relojes y sensores. Te miden hasta el sueño. [FIRMAR (+$440/mes)] [DECLINAR] []
+       antes: 2027/2 decidir «Charla en un Colegio» · 2027/2 entrenar · 2027/2 entrenar · 2027/2 entrenar · 2027/3 entrenar · 2027/3 decidir «Semana de Fisio» · 2027/3 entrenar · 2027/3 entrenar · 2027/3 entrenar en casa · 2027/3 entrenar · 2027/3 entrenar · 2027/3 noche de libre
+!! x1 ajeno a libre en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Un representante de X te espera en el hotel del evento.
+     [libre 923 2030/11 libre] OFERTA DE PATROCINIO. Navix Athletes /  / Un representante de Navix Athletes te espera en el hotel del evento. +$1270/mes. /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. [FIRMAR (+$1270/mes)] [DECLINAR] []
+       antes: 2030/11 entrenar · 2030/11 decidir «Dos minutos de micrófono» · 2030/11 entrenar en casa · 2030/11 entrenar · 2030/11 entrenar · 2030/11 descansar · 2030/11 entrenar · 2030/11 decidir «Clase para los Chavales» · 2030/11 entrenar · 2030/11 entrenar · 2030/11 entrenar en casa · 2030/11 entrenar
+!! x1 ajeno a lethwei en suceso: «jaula» · X dos Santana vuelve a ganar. X dos Santana ha ganado a X y rompe la mala racha.
+     [greco 925 2031/1 lethwei] Douglas Silva dos Santana vuelve a ganar. Douglas Silva dos Santana ha ganado a Joao Dantes y rompe la mala racha. / Baja de la jaula y lo primero que hace es buscarte. [Celebrarlo por todo lo alto] [Decirle que el mérito es suyo] []
+       antes: 2030/12 entrenar · 2030/12 entrenar · 2030/12 entrenar · 2030/12 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar en casa · 2031/1 descansar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 noche de boxeoAmateur
+!! x1 de la jaula viviendo de lethwei en suceso: «jaula» · X dos Santana vuelve a ganar. X dos Santana ha ganado a X y rompe la mala racha.
+     [greco 925 2031/1 lethwei] Douglas Silva dos Santana vuelve a ganar. Douglas Silva dos Santana ha ganado a Joao Dantes y rompe la mala racha. / Baja de la jaula y lo primero que hace es buscarte. [Celebrarlo por todo lo alto] [Decirle que el mérito es suyo] []
+       antes: 2030/12 entrenar · 2030/12 entrenar · 2030/12 entrenar · 2030/12 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar en casa · 2031/1 descansar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 noche de boxeoAmateur
+!! x1 de la jaula viviendo de sinGi en resultado de la noche: «UFA» · X gana por decisión unánime.
+Cobras $#K. Tu representante, $#K.
+Son # seguidas a
+     [sinGi 930 2033/9 sinGi] Toshiki Inoue gana por decisión unánime. / Cobras $127.6K. Tu representante, $17.4K. / Son 2 seguidas aquí. En UFA ya preguntan si te está quitando sitio en lo tuyo.
+       antes: 2033/8 entrenar · 2033/9 firmar gr.pulso · 2033/9 entrenar · 2033/9 decidir «Semana de Fisio» · 2033/9 entrenar · 2033/9 entrenar · 2033/9 entrenar · 2033/9 entrenar · 2033/9 entrenar · 2033/9 entrenar · 2033/9 entrenar · 2033/9 noche de boxeo
+!! x1 de la jaula viviendo de sinGi en resultado de la noche: «UFA» · X gana por KO en el asalto #.
+Cobras $#K. Tu representante, $#K.
+Son # seguidas 
+     [sinGi 930 2034/5 sinGi] Hayato Endo gana por KO en el asalto 3. / Cobras $129.1K. Tu representante, $15.9K. / Son 3 seguidas aquí. En UFA ya preguntan si te está quitando sitio en lo tuyo. / La comisión te suspende 60 días por KO.
+       antes: 2034/4 entrenar · 2034/4 entrenar · 2034/4 descansar · 2034/4 decidir «La ciudad nueva» · 2034/4 entrenar · 2034/4 entrenar · 2034/4 entrenar · 2034/4 entrenar · 2034/4 entrenar · 2034/4 entrenar · 2034/4 entrenar · 2034/4 noche de boxeo
+!! x1 de la jaula viviendo de sambo en resultado de la noche: «UFA» · Ganas a X por KO en el asalto #.
+Cobras $#K. Tu representante, $#K.
+X lo han vis
+     [libre 935 2035/7 sambo] Ganas a Brandon Campbell por KO en el asalto 2. / Cobras $104.1K. Tu representante, $18.4K. / En UFA lo han visto todos.
+       antes: 2035/6 entrenar en casa · 2035/6 entrenar · 2035/6 entrenar · 2035/7 decidir «Visita al Hospital» · 2035/7 entrenar · 2035/7 entrenar · 2035/7 descansar · 2035/7 entrenar · 2035/7 (guardar y cargar) · 2035/7 entrenar · 2035/7 entrenar · 2035/7 noche de boxeo
+!! x1 de la jaula viviendo de libre en resultado de la noche: «UFA» · X gana por KO en el asalto #.
+Cobras $#K. Tu representante, $#K.
+Son # seguidas 
+     [libre 936 2039/9 libre] Mario Parra gana por KO en el asalto 7. / Cobras $429.3K. Tu representante, $75.8K. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena. / La comisión te suspende 60 días por KO.
+       antes: 2039/8 entrenar · 2039/8 descansar · 2039/8 entrenar · 2039/8 decidir ««Contesta tú»» · 2039/8 entrenar · 2039/8 entrenar en casa · 2039/9 entrenar · 2039/9 entrenar · 2039/9 entrenar · 2039/9 entrenar · 2039/9 entrenar · 2039/9 noche de boxeo
+!! x1 ajeno a fullContact en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+'X te ha seguido durante tus últimos combates. Queremos
+     [sinGi 938 2035/12 fullContact] OFERTA DE PATROCINIO. Navix Athletes /  / 'Navix Athletes te ha seguido durante tus últimos combates. Queremos hablar. +$670/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. [FIRMAR (+$670/mes)] [DECLINAR] []
+       antes: 2035/11 entrenar · 2035/11 decidir «Boda de un Amigo» · 2035/11 entrenar · 2035/11 entrenar · 2035/11 entrenar · 2035/11 entrenar · 2035/12 decidir «Iros a vivir juntos» · 2035/12 descansar · 2035/12 entrenar · 2035/12 entrenar · 2035/12 entrenar · 2035/12 entrenar
+!! x1 de la jaula viviendo de sinGi en suceso: «jaula» · # años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero t
+     [sinGi 916 2038/2 sinGi] 37 años. En el suelo te ganan críos que no habían nacido cuando debutaste. Pero te duele la cabeza la mitad que antes, y duermes. / La jaula sigue saliendo en la tele del vestuario. [Cambiar de canal] [Verla hasta el final] []
+       antes: 2038/1 entrenar · 2038/1 entrenar · 2038/1 entrenar · 2038/1 entrenar · 2038/1 entrenar · 2038/1 descansar · 2038/1 entrenar · 2038/1 decidir «Tu Familia Viene a Verte» · 2038/1 descansar · 2038/1 entrenar · 2038/2 entrenar · 2038/2 entrenar

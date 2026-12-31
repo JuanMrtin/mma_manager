@@ -1,0 +1,305 @@
+== muayAmateur 801: 2036 edad 29 9-5-0 (1 KO, 3 SUB) peleas jugadas 35 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== fullContact 801: 2042 edad 33 10-1-0 (5 KO, 3 SUB) peleas jugadas 72 vive de combatSambo cargas 20 cambios entrar por IMAF×1, vivir de combatSambo×1
+== lethwei 801: 2042 edad 34 15-0-0 (7 KO, 7 SUB) peleas jugadas 74 vive de sambo cargas 20 cambios entrar por IMAF×1, vivir de sambo×1
+== muayAmateur 802: 2042 edad 32 6-0-0 (4 KO, 1 SUB) peleas jugadas 62 vive de jaula retirado cargas 16 cambios vivir de sinGuantes×1, entrar por OCG×1, retirarse×1
+== fullContact 802: 2042 edad 32 9-3-1 (6 KO, 0 SUB) peleas jugadas 62 vive de jaula cargas 20 cambios entrar por PFC×1
+== lethwei 802: 2042 edad 34 32-8-0 (13 KO, 8 SUB) peleas jugadas 54 vive de jaula cargas 20 cambios entrar por IMAF×1
+== muayAmateur 803: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 31 vive de muayAmateur retirado cargas 6 cambios retirarse×1
+== fullContact 803: 2042 edad 26 8-4-0 (1 KO, 3 SUB) peleas jugadas 96 vive de jaula entrenando cargas 18 cambios retirarse×1, hacerse entrenador×1
+== lethwei 803: 2042 edad 40 17-5-0 (3 KO, 10 SUB) peleas jugadas 48 vive de jaula retirado cargas 13 cambios entrar por IMAF×1
+== muayAmateur 804: 2042 edad 34 22-11-0 (8 KO, 8 SUB) peleas jugadas 57 vive de jaula entrenando cargas 19 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== fullContact 804: 2042 edad 40 7-0-0 (4 KO, 2 SUB) peleas jugadas 81 vive de jaula retirado cargas 16 cambios entrar por IMAF×1
+== lethwei 804: 2042 edad 31 13-6-0 (2 KO, 2 SUB) peleas jugadas 55 vive de jaula entrenando cargas 20 cambios vivir de boxeo×1, entrar por NZF×1, retirarse×1, hacerse entrenador×1
+== muayAmateur 805: 2042 edad 38 25-4-0 (5 KO, 8 SUB) peleas jugadas 63 vive de jaula retirado cargas 20 cambios entrar por IMAF×1
+== fullContact 805: 2042 edad 38 19-2-0 (16 KO, 3 SUB) peleas jugadas 48 vive de jaula retirado cargas 17 cambios vivir de karate×1, entrar por JSK×1
+== lethwei 805: 2036 edad 37 22-17-0 (3 KO, 8 SUB) peleas jugadas 36 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== muayAmateur 806: 2042 edad 40 2-0-0 (2 KO, 0 SUB) peleas jugadas 27 vive de jaula retirado cargas 7 cambios vivir de fullContact×1, vivir de muayAmateur×1, entrar por IMAF×1, retirarse×1
+== fullContact 806: 2042 edad 25 10-5-0 (4 KO, 2 SUB) peleas jugadas 67 vive de jaula entrenando cargas 20 cambios vivir de combatSambo×1, hacerse entrenador×1
+== lethwei 806: 2042 edad 40 21-4-0 (7 KO, 5 SUB) peleas jugadas 52 vive de jaula retirado cargas 16 cambios entrar por IMAF×1
+== muayAmateur 807: 2042 edad 43 5-0-0 (0 KO, 1 SUB) peleas jugadas 32 vive de jaula retirado cargas 10 cambios entrar por MPL×1, retirarse×1
+== fullContact 807: 2042 edad 43 8-2-0 (4 KO, 0 SUB) peleas jugadas 40 vive de jaula retirado cargas 14 cambios vivir de judo×1, entrar por ALP×1
+== lethwei 807: 2042 edad 24 8-3-0 (2 KO, 4 SUB) peleas jugadas 54 vive de jaula entrenando cargas 20 cambios vivir de boxeo×1, vivir de combatSambo×1, entrar por IMAF×1, hacerse entrenador×1
+== muayAmateur 808: 2042 edad 39 16-0-0 (6 KO, 3 SUB) peleas jugadas 48 vive de jaula retirado cargas 14 cambios entrar por IMAF×1
+== fullContact 808: 2042 edad 34 15-12-0 (11 KO, 1 SUB) peleas jugadas 61 vive de jaula entrenando cargas 20 cambios entrar por CBC×1, retirarse×1, hacerse entrenador×1
+== lethwei 808: 2042 edad 29 15-5-0 (4 KO, 2 SUB) peleas jugadas 69 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1
+== muayAmateur 809: 2042 edad 33 28-8-0 (11 KO, 5 SUB) peleas jugadas 56 vive de jaula cargas 20 cambios entrar por CBC×1
+== fullContact 809: 2042 edad 33 9-0-0 (2 KO, 3 SUB) peleas jugadas 73 vive de muayThai cargas 20 cambios vivir de combatSambo×1, entrar por NZF×1
+== lethwei 809: 2042 edad 34 25-6-0 (14 KO, 2 SUB) peleas jugadas 62 vive de jaula cargas 20 cambios entrar por IMAF×1
+== muayAmateur 810: 2042 edad 38 26-2-0 (7 KO, 7 SUB) peleas jugadas 44 vive de jaula retirado cargas 18 cambios entrar por MPL×1, retirarse×1
+== fullContact 810: 2042 edad 38 5-0-0 (0 KO, 5 SUB) peleas jugadas 48 vive de jaula retirado cargas 16 cambios vivir de jiujitsu×1, entrar por NZF×1, volver a pelear×1, retirarse×1
+== lethwei 810: 2042 edad 23 5-4-0 (3 KO, 0 SUB) peleas jugadas 50 vive de jaula entrenando cargas 18 cambios entrar por IMAF×1, retirarse×1, volver a pelear×1, hacerse entrenador×1
+== muayAmateur 811: 2028 edad 23 5-2-0 (3 KO, 0 SUB) peleas jugadas 11 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, vivir de greco×1, vivir de boxeo×1, retirarse×1, hacerse entrenador×1
+== fullContact 811: 2042 edad 38 5-0-0 (0 KO, 4 SUB) peleas jugadas 63 vive de sinGi retirado cargas 19 cambios entrar por IMAF×1, vivir de sanda×1, vivir de sambo×1, entrar por CFF×1, retirarse×1
+== lethwei 811: 2042 edad 37 23-14-1 (5 KO, 2 SUB) peleas jugadas 61 vive de jaula entrenando cargas 20 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== muayAmateur 812: 2041 edad 34 14-16-0 (9 KO, 0 SUB) peleas jugadas 49 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== fullContact 812: 2042 edad 39 10-4-0 (0 KO, 4 SUB) peleas jugadas 67 vive de jaula retirado cargas 18 cambios vivir de greco×2, vivir de sinGuantes×1, entrar por CBC×1
+== lethwei 812: 2042 edad 29 16-7-0 (6 KO, 1 SUB) peleas jugadas 52 vive de jaula entrenando cargas 19 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== muayAmateur 813: 2042 edad 42 11-2-0 (8 KO, 0 SUB) peleas jugadas 52 vive de jaula retirado cargas 16 cambios vivir de boxeo×1, entrar por IMAF×1, retirarse×1
+== fullContact 813: 2042 edad 42 13-2-1 (7 KO, 2 SUB) peleas jugadas 58 vive de jaula retirado cargas 15 cambios entrar por AKL×1, volver a pelear×1, retirarse×1
+== lethwei 813: 2042 edad 42 15-2-0 (10 KO, 0 SUB) peleas jugadas 44 vive de jaula retirado cargas 14 cambios vivir de fullContact×1, entrar por CBC×1
+== muayAmateur 814: 2042 edad 41 24-4-1 (11 KO, 7 SUB) peleas jugadas 53 vive de jaula retirado cargas 16 cambios entrar por IMAF×1
+== fullContact 814: 2042 edad 24 3-1-0 (2 KO, 1 SUB) peleas jugadas 80 vive de jaula entrenando cargas 18 cambios vivir de karate×1, vivir de callejera×1, vivir de sinGi×1, hacerse entrenador×1
+== lethwei 814: 2042 edad 41 2-0-0 (2 KO, 0 SUB) peleas jugadas 33 vive de jaula retirado cargas 8 cambios entrar por IMAF×1, retirarse×1
+== muayAmateur 815: 2042 edad 38 23-4-0 (7 KO, 3 SUB) peleas jugadas 53 vive de jaula retirado cargas 17 cambios entrar por IMAF×1
+== fullContact 815: 2042 edad 38 0-0-0 (0 KO, 0 SUB) peleas jugadas 93 vive de callejera retirado cargas 20 cambios entrar por IMAF×1, vivir de greco×1, vivir de boxeoAmateur×1, vivir de callejera×1
+== lethwei 815: 2042 edad 25 8-5-0 (5 KO, 1 SUB) peleas jugadas 48 vive de jaula entrenando cargas 18 cambios vivir de combateDeSuelo×1, entrar por ALP×1, retirarse×1, hacerse entrenador×1
+== muayAmateur 816: 2042 edad 37 18-1-0 (10 KO, 4 SUB) peleas jugadas 58 vive de jaula retirado cargas 16 cambios entrar por IMAF×1, vivir de taekwondo×1, entrar por JSK×1, retirarse×1
+== fullContact 816: 2042 edad 37 18-9-1 (14 KO, 0 SUB) peleas jugadas 47 vive de jaula retirado cargas 15 cambios entrar por IMAF×1, retirarse×1
+== lethwei 816: 2042 edad 37 8-2-0 (0 KO, 4 SUB) peleas jugadas 13 vive de jaula retirado cargas 5 cambios entrar por IMAF×1, retirarse×1
+== muayAmateur 817: 2042 edad 39 10-2-0 (5 KO, 3 SUB) peleas jugadas 26 vive de jaula retirado cargas 9 cambios entrar por IMAF×1, retirarse×2, volver a pelear×1
+== fullContact 817: 2042 edad 28 10-4-0 (5 KO, 2 SUB) peleas jugadas 60 vive de jaula entrenando cargas 20 cambios entrar por UFA×1, retirarse×1, hacerse entrenador×1
+== lethwei 817: 2042 edad 39 0-0-0 (0 KO, 0 SUB) peleas jugadas 63 vive de kickboxing retirado cargas 16 cambios vivir de kickboxing×1, retirarse×1
+== muayAmateur 818: 2042 edad 39 17-2-0 (7 KO, 4 SUB) peleas jugadas 55 vive de jaula retirado cargas 17 cambios entrar por SLV×1, retirarse×1
+== fullContact 818: 2042 edad 32 16-10-0 (8 KO, 0 SUB) peleas jugadas 62 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1
+== lethwei 818: 2042 edad 39 0-0-0 (0 KO, 0 SUB) peleas jugadas 23 vive de jaula retirado cargas 7 cambios vivir de callejera×1, entrar por IMAF×1, vivir de muayAmateur×1, entrar por MPL×1, retirarse×1, volver a pelear×2
+== muayAmateur 819: 2042 edad 33 13-1-0 (6 KO, 3 SUB) peleas jugadas 82 vive de jaula cargas 18 cambios vivir de judo×1, entrar por IMAF×1, vivir de muayThai×1, entrar por DPT×1
+== fullContact 819: 2042 edad 33 3-0-0 (1 KO, 1 SUB) peleas jugadas 19 vive de jaula retirado cargas 5 cambios vivir de judo×1, entrar por IMAF×1, retirarse×1
+== lethwei 819: 2042 edad 34 24-3-0 (8 KO, 10 SUB) peleas jugadas 65 vive de jaula cargas 18 cambios vivir de muayThai×1, vivir de sinGi×1, entrar por PFC×1
+== muayAmateur 820: 2041 edad 36 12-13-0 (2 KO, 4 SUB) peleas jugadas 65 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== fullContact 820: 2042 edad 39 0-0-0 (0 KO, 0 SUB) peleas jugadas 25 vive de libre retirado cargas 5 cambios vivir de sinGuantes×1, vivir de libre×1, retirarse×1
+== lethwei 820: 2042 edad 39 0-0-0 (0 KO, 0 SUB) peleas jugadas 8 vive de muayThai retirado cargas 5 cambios vivir de muayThai×1, retirarse×1
+== muayAmateur 821: 2042 edad 34 15-4-0 (7 KO, 2 SUB) peleas jugadas 69 vive de boxeo cargas 20 cambios entrar por IMAF×1
+== fullContact 821: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 80 vive de libre cargas 20 cambios vivir de libre×1
+== lethwei 821: 2042 edad 34 5-0-0 (1 KO, 3 SUB) peleas jugadas 62 vive de jaula retirado cargas 18 cambios vivir de sambo×1, entrar por IMAF×1, retirarse×1
+== muayAmateur 822: 2042 edad 36 0-0-0 (0 KO, 0 SUB) peleas jugadas 49 vive de combateDeSuelo retirado cargas 12 cambios vivir de sinGi×1, vivir de combateDeSuelo×1, retirarse×1
+== fullContact 822: 2042 edad 36 5-0-0 (2 KO, 2 SUB) peleas jugadas 62 vive de jaula cargas 20 cambios vivir de sinGi×1, vivir de sinGuantes×1, vivir de boxeo×1, entrar por IMAF×1
+== lethwei 822: 2042 edad 36 15-3-0 (4 KO, 3 SUB) peleas jugadas 58 vive de jaula retirado cargas 16 cambios entrar por IMAF×1, vivir de combatSambo×1, entrar por AKL×1, vivir de muayAmateur×1, entrar por CBC×1, retirarse×1
+== muayAmateur 823: 2042 edad 26 3-4-0 (1 KO, 0 SUB) peleas jugadas 67 vive de jaula entrenando cargas 20 cambios entrar por CBC×1, hacerse entrenador×1
+== fullContact 823: 2042 edad 38 0-0-0 (0 KO, 0 SUB) peleas jugadas 75 vive de lethwei retirado cargas 19 cambios vivir de karate×1, entrar por IMAF×1, vivir de lethwei×1
+== lethwei 823: 2042 edad 38 3-0-0 (2 KO, 0 SUB) peleas jugadas 6 vive de jaula retirado cargas 4 cambios entrar por IMAF×1, retirarse×1
+== muayAmateur 824: 2042 edad 34 4-0-0 (2 KO, 1 SUB) peleas jugadas 19 vive de jaula retirado cargas 7 cambios entrar por IMAF×1, retirarse×1
+== fullContact 824: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 88 vive de callejera cargas 19 cambios vivir de callejera×1
+== lethwei 824: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 31 vive de lethwei retirado cargas 10 cambios retirarse×1
+== muayAmateur 825: 2042 edad 32 7-2-0 (0 KO, 4 SUB) peleas jugadas 41 vive de jaula retirado cargas 11 cambios vivir de judo×1, entrar por JSK×1, retirarse×1
+== fullContact 825: 2042 edad 32 14-5-0 (2 KO, 9 SUB) peleas jugadas 71 vive de jaula cargas 20 cambios vivir de judo×1, entrar por IMAF×1
+== lethwei 825: 2042 edad 34 22-1-0 (18 KO, 2 SUB) peleas jugadas 63 vive de jaula cargas 20 cambios entrar por IMAF×1
+== muayAmateur 826: 2042 edad 34 30-1-0 (17 KO, 7 SUB) peleas jugadas 71 vive de jaula cargas 20 cambios entrar por IMAF×1, vivir de sinGi×1, vivir de callejera×1, entrar por DPT×1, entrar por OPF×1
+== fullContact 826: 2041 edad 33 23-7-0 (2 KO, 2 SUB) peleas jugadas 69 vive de jaula retirado cargas 25 cambios entrar por NZF×1, retirarse×1, hacerse entrenador×1
+== lethwei 826: 2042 edad 34 15-3-0 (6 KO, 4 SUB) peleas jugadas 37 vive de jaula retirado cargas 13 cambios entrar por IMAF×1, retirarse×1
+== muayAmateur 827: 2038 edad 22 4-3-0 (1 KO, 0 SUB) peleas jugadas 48 vive de jaula retirado cargas 25 cambios vivir de kickboxing×1, retirarse×1, hacerse entrenador×1
+== fullContact 827: 2042 edad 42 14-3-0 (7 KO, 4 SUB) peleas jugadas 30 vive de jaula retirado cargas 11 cambios entrar por IMAF×1, retirarse×1
+== lethwei 827: 2042 edad 32 24-9-2 (5 KO, 9 SUB) peleas jugadas 61 vive de jaula entrenando cargas 20 cambios vivir de jiujitsu×1, retirarse×1, hacerse entrenador×1
+== muayAmateur 828: 2042 edad 24 6-2-0 (2 KO, 1 SUB) peleas jugadas 22 vive de jaula entrenando cargas 7 cambios vivir de combateDeSuelo×1, retirarse×1, hacerse entrenador×1
+== fullContact 828: 2042 edad 27 8-4-0 (2 KO, 5 SUB) peleas jugadas 95 vive de jaula entrenando cargas 20 cambios hacerse entrenador×1
+== lethwei 828: 2037 edad 29 16-4-0 (13 KO, 0 SUB) peleas jugadas 43 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== muayAmateur 829: 2042 edad 41 22-2-1 (5 KO, 10 SUB) peleas jugadas 44 vive de jaula retirado cargas 16 cambios entrar por IMAF×1, retirarse×1, volver a pelear×2
+== fullContact 829: 2042 edad 41 2-0-0 (1 KO, 1 SUB) peleas jugadas 57 vive de jaula retirado cargas 13 cambios entrar por IMAF×1, retirarse×1
+== lethwei 829: 2042 edad 41 17-2-1 (9 KO, 3 SUB) peleas jugadas 42 vive de jaula retirado cargas 15 cambios entrar por IMAF×1, entrar por AKL×1, volver a pelear×2
+== muayAmateur 830: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 55 vive de sinGuantes cargas 18 cambios vivir de judo×1, vivir de greco×1, vivir de sinGuantes×1
+== fullContact 830: 2033 edad 27 11-6-1 (4 KO, 3 SUB) peleas jugadas 24 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== lethwei 830: 2042 edad 34 34-4-0 (17 KO, 8 SUB) peleas jugadas 59 vive de jaula retirado cargas 18 cambios entrar por IMAF×1
+== muayAmateur 831: 2042 edad 35 28-8-0 (6 KO, 7 SUB) peleas jugadas 69 vive de jaula entrenando cargas 20 cambios vivir de jiujitsu×1, retirarse×1, hacerse entrenador×1
+== fullContact 831: 2042 edad 41 1-1-1 (0 KO, 0 SUB) peleas jugadas 65 vive de soloSumision cargas 20 cambios vivir de kickboxing×2, entrar por UFA×1, vivir de soloSumision×1
+== lethwei 831: 2042 edad 41 18-4-0 (7 KO, 7 SUB) peleas jugadas 56 vive de jaula retirado cargas 15 cambios entrar por IMAF×1, vivir de fullContact×1, entrar por CBC×1
+== muayAmateur 832: 2042 edad 43 0-0-0 (0 KO, 0 SUB) peleas jugadas 41 vive de callejera retirado cargas 10 cambios entrar por IMAF×1, vivir de callejera×1, retirarse×1
+== fullContact 832: 2042 edad 43 10-3-0 (1 KO, 5 SUB) peleas jugadas 29 vive de jaula retirado cargas 10 cambios vivir de sanda×1, entrar por IMAF×1, retirarse×1
+== lethwei 832: 2042 edad 43 3-0-0 (2 KO, 1 SUB) peleas jugadas 19 vive de jaula retirado cargas 7 cambios entrar por IMAF×1, retirarse×1
+== muayAmateur 833: 2042 edad 23 5-3-0 (1 KO, 1 SUB) peleas jugadas 76 vive de jaula entrenando cargas 18 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== fullContact 833: 2042 edad 36 0-0-0 (0 KO, 0 SUB) peleas jugadas 78 vive de fullContact retirado cargas 17 cambios retirarse×1
+== lethwei 833: 2042 edad 36 3-0-0 (1 KO, 0 SUB) peleas jugadas 70 vive de jaula retirado cargas 16 cambios vivir de sinGuantes×1, entrar por AKL×1
+== muayAmateur 834: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 76 vive de sinGi cargas 19 cambios vivir de sinGi×1
+== fullContact 834: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 74 vive de muayThai cargas 19 cambios vivir de kickboxing×1, vivir de muayThai×1
+== lethwei 834: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 64 vive de lethwei cargas 19 cambios entrar por IMAF×1, vivir de kickboxing×1, vivir de lethwei×1
+== muayAmateur 835: 2042 edad 32 10-1-0 (9 KO, 0 SUB) peleas jugadas 55 vive de jaula cargas 17 cambios vivir de fullContact×1, entrar por AKL×1, retirarse×1, volver a pelear×1
+== fullContact 835: 2042 edad 32 2-2-0 (2 KO, 0 SUB) peleas jugadas 21 vive de jaula retirado cargas 6 cambios entrar por IMAF×1, retirarse×1
+== lethwei 835: 2029 edad 21 6-1-0 (1 KO, 2 SUB) peleas jugadas 17 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== muayAmateur 836: 2042 edad 32 6-1-0 (2 KO, 0 SUB) peleas jugadas 73 vive de jaula cargas 18 cambios vivir de lethwei×1, entrar por PFC×1
+== fullContact 836: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 90 vive de lethwei cargas 18 cambios vivir de jiujitsu×1, vivir de lethwei×1
+== lethwei 836: 2042 edad 34 6-1-0 (2 KO, 3 SUB) peleas jugadas 68 vive de boxeo retirado cargas 18 cambios entrar por IMAF×1, vivir de callejera×1, vivir de boxeo×1
+== muayAmateur 837: 2042 edad 26 10-3-0 (1 KO, 3 SUB) peleas jugadas 52 vive de jaula entrenando cargas 16 cambios entrar por IMAF×1, retirarse×1, volver a pelear×2, hacerse entrenador×1
+== fullContact 837: 2033 edad 22 1-3-0 (1 KO, 0 SUB) peleas jugadas 18 vive de jaula retirado cargas 25 cambios vivir de muayAmateur×1, retirarse×1, hacerse entrenador×1
+== lethwei 837: 2042 edad 40 16-2-0 (7 KO, 8 SUB) peleas jugadas 49 vive de sinGi retirado cargas 13 cambios entrar por IMAF×1, retirarse×1, volver a pelear×1
+== muayAmateur 838: 2042 edad 33 0-0-0 (0 KO, 0 SUB) peleas jugadas 82 vive de taekwondo cargas 18 cambios vivir de taekwondo×1
+== fullContact 838: 2042 edad 33 27-5-0 (15 KO, 5 SUB) peleas jugadas 68 vive de jaula cargas 19 cambios entrar por NZF×1
+== lethwei 838: 2042 edad 34 2-0-0 (1 KO, 0 SUB) peleas jugadas 57 vive de jaula retirado cargas 12 cambios entrar por IMAF×1, vivir de sinGi×1, vivir de soloSumision×1, entrar por CBC×1, retirarse×1
+== muayAmateur 839: 2042 edad 43 17-0-1 (8 KO, 5 SUB) peleas jugadas 35 vive de jaula retirado cargas 11 cambios entrar por IMAF×1
+== fullContact 839: 2042 edad 43 0-0-0 (0 KO, 0 SUB) peleas jugadas 68 vive de muayThai retirado cargas 14 cambios vivir de sambo×1, vivir de muayThai×1
+== lethwei 839: 2042 edad 43 11-0-0 (2 KO, 4 SUB) peleas jugadas 45 vive de jaula retirado cargas 14 cambios entrar por IMAF×1, volver a pelear×1
+== muayAmateur 840: 2042 edad 24 6-5-0 (5 KO, 1 SUB) peleas jugadas 49 vive de jaula entrenando cargas 19 cambios vivir de libre×1, entrar por CBC×1, retirarse×1, hacerse entrenador×1
+== fullContact 840: 2042 edad 32 0-0-0 (0 KO, 0 SUB) peleas jugadas 77 vive de boxeo cargas 20 cambios vivir de muayAmateur×1, vivir de boxeo×1
+== lethwei 840: 2042 edad 34 34-4-0 (17 KO, 10 SUB) peleas jugadas 59 vive de jaula cargas 20 cambios entrar por MPL×1
+
+!! x12 ajeno a lethwei en al firmar: «mongkol» · Firmado contra X
+     [fullContact 823 2030/5 lethwei] Firmado contra Kittisak Wongsuwan-Chaimongkol.
+       antes: 2030/4 entrenar en casa · 2030/5 entrenar · 2030/5 entrenar · 2030/5 entrenar · 2030/5 entrenar · 2030/5 entrenar · 2030/5 noche de lethwei · 2030/5 logro dep.lethwei.oro · 2030/5 decidir «Un Día con la Cámara» · 2030/5 descansar · 2030/5 entrenar · 2030/5 firmar lw.nacional
+!! x6 ajeno a lethwei en resultado de la noche: «mongkol» · Ganas a X por KO en el asalto #.
+Cobras $#. Tu representante, $#.
+     [fullContact 823 2030/2 lethwei] Ganas a Chaiya Jantawong-Chaimongkol por KO en el asalto 2. / Cobras $315. Tu representante, $35.
+       antes: 2030/2 escribir a ba.final · 2030/2 entrenar · 2030/2 entrenar · 2030/2 entrenar · 2030/2 decidir «Boda de un Amigo» · 2030/2 entrenar · 2030/2 entrenar · 2030/2 entrenar · 2030/2 entrenar en casa · 2030/2 descansar · 2030/2 entrenar · 2030/2 noche de lethwei
+!! x6 ajeno a lethwei en resultado de la noche: «mongkol» · Ganas a X por KO en el asalto #. El cinturón de X se va contigo.
+Cobras $#. Tu r
+     [fullContact 823 2030/10 lethwei] Ganas a Chaiya Jantawong-Chaimongkol por KO en el asalto 4. El cinturón de Título Nacional de Lethwei se va contigo. / Cobras $2700. Tu representante, $300.
+       antes: 2030/9 decidir «OFERTA DE PATROCINIO» · 2030/9 entrenar · 2030/9 entrenar en casa · 2030/9 entrenar · 2030/9 entrenar · 2030/9 entrenar · 2030/9 entrenar · 2030/9 entrenar · 2030/9 entrenar · 2030/10 descansar · 2030/10 entrenar · 2030/10 noche de lethwei
+!! x3 ajeno a boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [fullContact 801 2035/7 boxeo] Firmado contra Teo León. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2035/6 decidir «Invitación desde Brasil» · 2035/6 entrenar · 2035/6 entrenar · 2035/6 cambiar de gimnasio · 2035/6 entrenar · 2035/6 entrenar · 2035/6 pedir a la casa cambio bx.zufa · 2035/6 entrenar · 2035/6 decidir «Sesión de Fotos» · 2035/6 entrenar · 2035/6 descansar · 2035/7 firmar bx.zufa
+!! x3 de la jaula viviendo de boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [fullContact 801 2035/7 boxeo] Firmado contra Teo León. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2035/6 decidir «Invitación desde Brasil» · 2035/6 entrenar · 2035/6 entrenar · 2035/6 cambiar de gimnasio · 2035/6 entrenar · 2035/6 entrenar · 2035/6 pedir a la casa cambio bx.zufa · 2035/6 entrenar · 2035/6 decidir «Sesión de Fotos» · 2035/6 entrenar · 2035/6 descansar · 2035/7 firmar bx.zufa
+!! x3 ajeno a callejera en resultado de la noche: «mongkol» · Ganas a X por decisión unánime.
+Cobras $#. Tu representante, $#.
+     [muayAmateur 826 2027/8 callejera] Ganas a Decha Petchsiri-Chaimongkol por decisión unánime. / Cobras $138. Tu representante, $12.
+       antes: 2027/7 entrenar · 2027/7 entrenar en casa · 2027/7 entrenar · 2027/7 entrenar · 2027/7 entrenar · 2027/7 entrenar · 2027/7 entrenar · 2027/7 decidir «Una libreta con tu nombre» · 2027/7 entrenar · 2027/7 descansar · 2027/8 entrenar en casa · 2027/8 noche de callejera
+!! x2 de la jaula viviendo de sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [lethwei 836 2036/4 sinGi] Firmado contra Michał Kozłowski. / Tu contrato de la jaula queda en pausa: te guardan las 2 peleas dos años. El puesto, no.
+       antes: 2036/4 entrenar · 2036/4 pelea en la jaula · 2036/4 decidir «La rotonda» · 2036/4 firmar con UFA · 2036/4 entrenar · 2036/4 entrenar · 2036/4 pedir a la casa cambio gr.ufa · 2036/4 entrenar · 2036/4 entrenar · 2036/4 entrenar · 2036/4 entrenar · 2036/4 firmar gr.ufa
+!! x2 ajeno a lethwei en red: «mongkol» · Mañana publico la entrevista con YO. X y no se deja nada dentro.
+     [fullContact 823 2030/6 lethwei] Mañana publico la entrevista con Juan Prueba. Habla de Kittisak Wongsuwan-Chaimongkol y no se deja nada dentro.
+       antes: 2030/5 entrenar · 2030/5 entrenar · 2030/5 entrenar · 2030/6 decidir «La libreta» · 2030/6 entrenar en casa · 2030/6 entrenar · 2030/6 entrenar · 2030/6 descansar · 2030/6 decidir «Coche Averiado» · 2030/6 entrenar · 2030/6 entrenar · 2030/6 entrenar
+!! x2 ajeno a lethwei en red: «mongkol» · X contra X previa en el canal, y hay mucho que contar.
+     [fullContact 823 2030/7 lethwei] Claves de Juan Prueba contra Chaiya Jantawong-Chaimongkol. Hoy previa en el canal, y hay mucho que contar.
+       antes: 2030/6 entrenar · 2030/6 entrenar · 2030/7 entrenar · 2030/7 entrenar · 2030/7 entrenar · 2030/7 entrenar · 2030/7 decidir «Una Nutricionista Nueva» · 2030/7 pedir dinero en lw.nacional · 2030/7 entrenar · 2030/7 firmar lw.nacional · 2030/7 entrenar en casa · 2030/7 entrenar
+!! x2 ajeno a lethwei en red: «mongkol» · YO contra X día no me llaméis.
+     [fullContact 823 2030/9 lethwei] Juan Prueba contra Chaiya Jantawong-Chaimongkol. Ese día no me llaméis.
+       antes: 2030/8 descansar lesionado · 2030/8 descansar lesionado · 2030/8 descansar lesionado · 2030/8 firmar lw.nacional · 2030/8 entrenar · 2030/8 decidir «Tu Familia Viene a Verte» · 2030/8 entrenar · 2030/8 entrenar · 2030/9 entrenar · 2030/9 entrenar · 2030/9 decidir «Una silla libre» · 2030/9 entrenar
+!! x2 ajeno a callejera en al firmar: «mongkol» · Firmado contra X
+     [muayAmateur 826 2027/8 callejera] Firmado contra Decha Petchsiri-Chaimongkol.
+       antes: 2027/7 entrenar · 2027/7 entrenar · 2027/7 entrenar · 2027/7 decidir «Una libreta con tu nombre» · 2027/7 entrenar · 2027/7 descansar · 2027/8 entrenar en casa · 2027/8 noche de callejera · 2027/8 logro dep.callejera.primera · 2027/8 decidir «Un Día con la Cámara» · 2027/8 entrenar · 2027/8 firmar cl.nave
+!! x2 ajeno a sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [lethwei 836 2036/4 sinGi] Firmado contra Michał Kozłowski. / Tu contrato de la jaula queda en pausa: te guardan las 2 peleas dos años. El puesto, no.
+       antes: 2036/4 entrenar · 2036/4 pelea en la jaula · 2036/4 decidir «La rotonda» · 2036/4 firmar con UFA · 2036/4 entrenar · 2036/4 entrenar · 2036/4 pedir a la casa cambio gr.ufa · 2036/4 entrenar · 2036/4 entrenar · 2036/4 entrenar · 2036/4 entrenar · 2036/4 firmar gr.ufa
+!! x1 ajeno a lethwei en red: «mongkol» · YO firma en X: lethwei contra X
+     [fullContact 823 2030/11 lethwei] Juan Prueba firma en Cinturón Dorado: lethwei contra Chaiya Jantawong-Chaimongkol.
+       antes: 2030/11 entrenar · 2030/11 entrenar · 2030/11 entrenar · 2030/11 entrenar · 2030/11 entrenar · 2030/11 descansar · 2030/11 noche de lethwei · 2030/11 logro dep.lethwei.defensa · 2030/11 decidir «Ha salido adelante sin ti» · 2030/11 entrenar · 2030/11 firmar lw.dorado · 2030/11 entrenar en casa
+!! x1 de la jaula viviendo de fullContact en resultado de la noche: «UFA» · X gana por KO en el asalto #.
+Cobras $#K. Tu representante, $#K.
+Son # seguidas 
+     [fullContact 804 2031/1 fullContact] Lalo Serrano gana por KO en el asalto 8. / Cobras $40.6K. Tu representante, $11.4K. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena. / La comisión te suspende 60 días por KO.
+       antes: 2030/12 decidir «TURRÓN EN LA MESA» · 2030/12 entrenar · 2030/12 entrenar · 2030/12 entrenar · 2030/12 decidir «Bismarck Cooper te pide dinero» · 2030/12 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar en casa · 2031/1 descansar · 2031/1 noche de boxeo
+!! x1 ajeno a muayThai en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [fullContact 809 2039/1 muayThai] Firmado contra Júnior Souza. / Tu contrato de la jaula queda en pausa: te guardan las 4 peleas dos años. El puesto, no.
+       antes: 2039/1 entrenar · 2039/1 entrenar · 2039/1 descansar · 2039/1 rechazar la pelea · 2039/1 pedir a la casa cambio mt.loto · 2039/1 entrenar · 2039/1 decidir «La gente está harta de ti» · 2039/1 descansar · 2039/1 entrenar · 2039/1 entrenar · 2039/1 entrenar · 2039/1 firmar mt.loto
+!! x1 de la jaula viviendo de muayThai en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [fullContact 809 2039/1 muayThai] Firmado contra Júnior Souza. / Tu contrato de la jaula queda en pausa: te guardan las 4 peleas dos años. El puesto, no.
+       antes: 2039/1 entrenar · 2039/1 entrenar · 2039/1 descansar · 2039/1 rechazar la pelea · 2039/1 pedir a la casa cambio mt.loto · 2039/1 entrenar · 2039/1 decidir «La gente está harta de ti» · 2039/1 descansar · 2039/1 entrenar · 2039/1 entrenar · 2039/1 entrenar · 2039/1 firmar mt.loto
+!! x1 ajeno a lethwei en noticia: «mongkol» · YO firma en X: lethwei contra X
+     [fullContact 823 2030/11 lethwei] Juan Prueba firma en Cinturón Dorado: lethwei contra Chaiya Jantawong-Chaimongkol.
+       antes: 2030/11 entrenar · 2030/11 entrenar · 2030/11 entrenar · 2030/11 entrenar · 2030/11 entrenar · 2030/11 descansar · 2030/11 noche de lethwei · 2030/11 logro dep.lethwei.defensa · 2030/11 decidir «Ha salido adelante sin ti» · 2030/11 entrenar · 2030/11 firmar lw.dorado · 2030/11 entrenar en casa
+!! x1 ajeno a lethwei en prensa: «mongkol» · CINTURÓN · YO firma en X: lethwei contra X ·  · Los cinturones marcan las carrer
+     [fullContact 823 2030/11 lethwei] CINTURÓN · Juan Prueba firma en Cinturón Dorado: lethwei contra Chaiya Jantawong-Chaimongkol. ·  · Los cinturones marcan las carreras, y este reescribe la clasificación del peso. · []
+       antes: 2030/11 entrenar · 2030/11 entrenar · 2030/11 entrenar · 2030/11 entrenar · 2030/11 entrenar · 2030/11 descansar · 2030/11 noche de lethwei · 2030/11 logro dep.lethwei.defensa · 2030/11 decidir «Ha salido adelante sin ti» · 2030/11 entrenar · 2030/11 firmar lw.dorado · 2030/11 entrenar en casa
+!! x1 ajeno a fullContact en al firmar: «mongkol» · Firmado contra X
+     [fullContact 801 2027/9 fullContact] Firmado contra Chaiya Wongsuwan-Chaimongkol.
+       antes: 2027/8 entrenar · 2027/8 decidir «Semana de Fisio» · 2027/8 entrenar · 2027/9 entrenar · 2027/9 entrenar · 2027/9 entrenar · 2027/9 entrenar · 2027/9 entrenar · 2027/9 noche de fullContact · 2027/9 decidir «Un Día con la Cámara» · 2027/9 descansar · 2027/9 firmar fc.velada
+!! x1 ajeno a lethwei en red: «mongkol» · Ya tengo la entrada para ver a YO contra X nadie me diga que no va a ser una gue
+     [fullContact 823 2030/12 lethwei] Ya tengo la entrada para ver a Juan Prueba contra Chaiya Jantawong-Chaimongkol. Que nadie me diga que no va a ser una guerra.
+       antes: 2030/11 entrenar · 2030/11 descansar · 2030/11 entrenar · 2030/11 entrenar · 2030/12 decidir «Solo es una firma» · 2030/12 renovar representante · 2030/12 entrenar · 2030/12 entrenar · 2030/12 entrenar · 2030/12 descansar · 2030/12 entrenar · 2030/12 entrenar
+!! x1 ajeno a lethwei en noticia: «mongkol» · YO gana a X en X por KO en el asalto #.
+     [fullContact 823 2031/1 lethwei] Juan Prueba gana a Chaiya Jantawong-Chaimongkol en Cinturón Dorado por KO en el asalto 2.
+       antes: 2031/1 decidir «Una foto de su portal» · 2031/1 escribir a lw.nacional · 2031/1 entrenar · 2031/1 entrenar · 2031/1 descansar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 dejar de hablar con lw.nacional · 2031/1 entrenar · 2031/1 noche de lethwei
+!! x1 ajeno a lethwei en prensa: «mongkol» · CAMPEONATO · YO gana a X en X por KO en el asalto #. ·  · Los aspirantes ya mira
+     [fullContact 823 2031/1 lethwei] CAMPEONATO · Juan Prueba gana a Chaiya Jantawong-Chaimongkol en Cinturón Dorado por KO en el asalto 2. ·  · Los aspirantes ya miran el calendario: el que tiene el título es el que todos quieren. · []
+       antes: 2031/1 decidir «Una foto de su portal» · 2031/1 escribir a lw.nacional · 2031/1 entrenar · 2031/1 entrenar · 2031/1 descansar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 dejar de hablar con lw.nacional · 2031/1 entrenar · 2031/1 noche de lethwei
+!! x1 ajeno a lethwei en red: «mongkol» · YO gana a X en X por KO en el asalto #.
+     [fullContact 823 2031/1 lethwei] Juan Prueba gana a Chaiya Jantawong-Chaimongkol en Cinturón Dorado por KO en el asalto 2.
+       antes: 2031/1 decidir «Una foto de su portal» · 2031/1 escribir a lw.nacional · 2031/1 entrenar · 2031/1 entrenar · 2031/1 descansar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 entrenar · 2031/1 dejar de hablar con lw.nacional · 2031/1 entrenar · 2031/1 noche de lethwei
+!! x1 ajeno a lethwei en suceso: «mongkol» · Otra vez X # veces os habéis cruzado: # para ti, # para él. Ya os sabéis hasta l
+     [fullContact 823 2032/4 lethwei] Otra vez Chaiya Jantawong-Chaimongkol. 5 veces os habéis cruzado: 5 para ti, 0 para él. Ya os sabéis hasta la manera de atar el cinturón. / Escribe un mensaje corto: «¿Y si este verano entrenamos juntos?» [Ir a su casa] [Contestar que os veis en la siguiente] [Colgar el mensaje]
+       antes: 2032/3 entrenar · 2032/3 entrenar · 2032/3 entrenar · 2032/3 entrenar · 2032/3 noche de lethwei · 2032/3 entrenar · 2032/3 entrenar · 2032/3 entrenar · 2032/3 entrenar · 2032/3 representante · 2032/3 entrenar · 2032/3 descansar
+!! x1 ajeno a lethwei en resultado de suceso: «mongkol» · Otra vez X → Pone un puño y nada más. Los dos entrenáis ese verano como si el ot
+     [fullContact 823 2032/4 lethwei] Otra vez Chaiya Jantawong-Chaimongkol → Pone un puño y nada más. Los dos entrenáis ese verano como si el otro estuviera mirando. / +7 fatiga · -1 disciplina
+       antes: 2032/3 entrenar · 2032/3 entrenar · 2032/3 entrenar · 2032/3 noche de lethwei · 2032/3 entrenar · 2032/3 entrenar · 2032/3 entrenar · 2032/3 entrenar · 2032/3 representante · 2032/3 entrenar · 2032/3 descansar · 2032/4 decidir «Otra vez Chaiya Jantawong-Chaimongkol»
+!! x1 ajeno a lethwei en suceso: «mongkol» · El trabajo de su vida. A Laura le han dado el puesto que lleva años buscando. Es
+     [fullContact 823 2039/10 lethwei] El trabajo de su vida. A Laura le han dado el puesto que lleva años buscando. Está a cuatro horas de aquí. / Tiene que contestar el viernes. / La pelea contra Chaiya Jantawong-Chaimongkol es en 16 días. [Mudaros] [Pedirle que diga que no] []
+       antes: 2039/10 entrenar · 2039/10 descansar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 escribir a lw.nacional · 2039/10 entrenar
+!! x1 ajeno a lethwei en respuesta a «El trabajo de su vida»: «mongkol» · Cajas y dos viajes. Los de siempre quedan lejos.
+Desde hoy entrenas en X (X).
+La
+     [fullContact 823 2039/10 lethwei] Cajas y dos viajes. Los de siempre quedan lejos. / Desde hoy entrenas en Gimnasio Local (Tu Barrio). / La pelea contra Chaiya Jantawong-Chaimongkol se retrasa hasta que puedas. / -$2500 · +12 fatiga / Mejoras más despacio durante 5 meses.
+       antes: 2039/10 descansar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 escribir a lw.nacional · 2039/10 entrenar · 2039/10 decidir «El trabajo de su vida»
+!! x1 ajeno a lethwei en noticia: «mongkol» · Se retrasa la pelea de YO contra X: # días más.
+     [fullContact 823 2039/10 lethwei] Se retrasa la pelea de Juan Prueba contra Chaiya Jantawong-Chaimongkol: 6 días más.
+       antes: 2039/10 descansar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 escribir a lw.nacional · 2039/10 entrenar · 2039/10 decidir «El trabajo de su vida»
+!! x1 ajeno a lethwei en prensa: «mongkol» · AL MINUTO · Se retrasa la pelea de YO contra X: # días más. ·  · El tema ya circ
+     [fullContact 823 2039/10 lethwei] AL MINUTO · Se retrasa la pelea de Juan Prueba contra Chaiya Jantawong-Chaimongkol: 6 días más. ·  · El tema ya circula por los foros y las redes. · []
+       antes: 2039/10 descansar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 escribir a lw.nacional · 2039/10 entrenar · 2039/10 decidir «El trabajo de su vida»
+!! x1 ajeno a lethwei en red: «mongkol» · Se retrasa la pelea de YO contra X: # días más.
+     [fullContact 823 2039/10 lethwei] Se retrasa la pelea de Juan Prueba contra Chaiya Jantawong-Chaimongkol: 6 días más.
+       antes: 2039/10 descansar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 escribir a lw.nacional · 2039/10 entrenar · 2039/10 decidir «El trabajo de su vida»
+!! x1 ajeno a lethwei en resultado de suceso: «mongkol» · El trabajo de su vida → Cajas y dos viajes. Los de siempre quedan lejos.
+Desde h
+     [fullContact 823 2039/10 lethwei] El trabajo de su vida → Cajas y dos viajes. Los de siempre quedan lejos. / Desde hoy entrenas en Gimnasio Local (Tu Barrio). / La pelea contra Chaiya Jantawong-Chaimongkol se retrasa hasta que puedas. / -$2500 · +12 fatiga / Mejoras más despacio durante 5 meses.
+       antes: 2039/10 descansar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 entrenar · 2039/10 escribir a lw.nacional · 2039/10 entrenar · 2039/10 decidir «El trabajo de su vida»
+!! x1 ajeno a lethwei en resultado de la noche: «mongkol» · Ganas a X por TKO en el asalto #. El cinturón de X se va contigo.
+Cobras $#. Tu 
+     [fullContact 823 2039/11 lethwei] Ganas a Chaiya Jantawong-Chaimongkol por TKO en el asalto 3. El cinturón de Título Nacional de Lethwei se va contigo. / Cobras $8839. Tu representante, $1811.
+       antes: 2039/10 descansar · 2039/10 entrenar · 2039/10 entrenar en casa · 2039/11 descansar · 2039/11 entrenar · 2039/11 entrenar · 2039/11 entrenar en casa · 2039/11 descansar · 2039/11 entrenar · 2039/11 descansar lesionado · 2039/11 entrenar · 2039/11 noche de lethwei
+!! x1 ajeno a fullContact en red: «mongkol» · Mañana publico la entrevista con YO. X y no se deja nada dentro.
+     [fullContact 801 2027/10 fullContact] Mañana publico la entrevista con Juan Prueba. Habla de Chaiya Wongsuwan-Chaimongkol y no se deja nada dentro.
+       antes: 2027/9 decidir «Un Día con la Cámara» · 2027/9 descansar · 2027/9 firmar fc.velada · 2027/9 entrenar · 2027/9 entrenar · 2027/9 entrenar · 2027/9 entrenar · 2027/9 entrenar en casa · 2027/9 entrenar en casa · 2027/9 entrenar · 2027/9 entrenar · 2027/10 entrenar
+!! x1 ajeno a fullContact en resultado de la noche: «mongkol» · Una sola pelea, sin cuadro y sin mañana. X te levanta el brazo.
+Cobras $#. Tu re
+     [fullContact 801 2027/10 fullContact] Una sola pelea, sin cuadro y sin mañana. Chaiya Wongsuwan-Chaimongkol te levanta el brazo. / Cobras $132. Tu representante, $18.
+       antes: 2027/9 firmar fc.velada · 2027/9 entrenar · 2027/9 entrenar · 2027/9 entrenar · 2027/9 entrenar · 2027/9 entrenar en casa · 2027/9 entrenar en casa · 2027/9 entrenar · 2027/9 entrenar · 2027/10 entrenar · 2027/10 descansar · 2027/10 noche de fullContact
+!! x1 de la jaula viviendo de sinGi en suceso: «jaula» · Se acabó la prueba. X apaga el proyector. «No ha salido», dice.
+En la jaula de R
+     [muayAmateur 837 2035/7 sinGi] Se acabó la prueba. El de UFA BJJ apaga el proyector. «No ha salido», dice. / En la jaula de RIZ te siguen guardando una pelea. [Volver a la jaula] [Seguir en esto por tu cuenta] []
+       antes: 2035/6 entrenar · 2035/6 descansar · 2035/6 entrenar · 2035/6 entrenar · 2035/6 noche de sinGi · 2035/6 entrenar · 2035/6 descansar · 2035/6 entrenar · 2035/6 entrenar · 2035/6 entrenar · 2035/6 entrenar · 2035/6 entrenar
+!! x1 ajeno a callejera en red: «mongkol» · Mañana publico la entrevista con YO. X y no se deja nada dentro.
+     [muayAmateur 826 2027/10 callejera] Mañana publico la entrevista con Juan Prueba. Habla de Decha Petchsiri-Chaimongkol y no se deja nada dentro.
+       antes: 2027/10 entrenar · 2027/10 entrenar · 2027/10 cambiar de imagen · 2027/10 descansar · 2027/10 entrenar · 2027/10 entrenar · 2027/10 descansar · 2027/10 decidir «OFERTA DE PATROCINIO» · 2027/10 entrenar · 2027/10 entrenar · 2027/10 entrenar · 2027/10 entrenar
+!! x1 ajeno a callejera en suceso: «mongkol» · Otra vez X # veces os habéis cruzado: # para ti, # para él. Ya os sabéis hasta l
+     [muayAmateur 826 2029/7 callejera] Otra vez Decha Petchsiri-Chaimongkol. 3 veces os habéis cruzado: 3 para ti, 0 para él. Ya os sabéis hasta la manera de atar el cinturón. / Escribe un mensaje corto: «¿Y si este verano entrenamos juntos?» [Ir a su casa] [Contestar que os veis en la siguiente] [Colgar el mensaje]
+       antes: 2029/6 decidir «Coche Averiado» · 2029/6 entrenar en casa · 2029/6 entrenar · 2029/6 entrenar · 2029/6 noche de callejera · 2029/6 descansar · 2029/6 entrenar · 2029/6 entrenar · 2029/6 entrenar · 2029/6 entrenar · 2029/6 descansar · 2029/6 entrenar
+!! x1 ajeno a callejera en resultado de suceso: «mongkol» · Otra vez X → Pone un puño y nada más. Los dos entrenáis ese verano como si el ot
+     [muayAmateur 826 2029/7 callejera] Otra vez Decha Petchsiri-Chaimongkol → Pone un puño y nada más. Los dos entrenáis ese verano como si el otro estuviera mirando. / +1 cardio · +7 fatiga
+       antes: 2029/6 entrenar en casa · 2029/6 entrenar · 2029/6 entrenar · 2029/6 noche de callejera · 2029/6 descansar · 2029/6 entrenar · 2029/6 entrenar · 2029/6 entrenar · 2029/6 entrenar · 2029/6 descansar · 2029/6 entrenar · 2029/7 decidir «Otra vez Decha Petchsiri-Chaimongkol»
+!! x1 ajeno a fullContact en suceso: «mongkol» · Lo ha dicho X «He peleado con todos los buenos. Con este no habría querido.» Lo 
+     [fullContact 828 2031/12 fullContact] Lo ha dicho Montri Rattanaporn-Chaimongkol. «He peleado con todos los buenos. Con este no habría querido.» Lo dice Montri Rattanaporn-Chaimongkol, en un programa de madrugada, y se refiere a ti. / Te lo mandan cuarenta personas. [Creértelo] [Llamarle para darle las gracias] [Decir que no es para tanto]
+       antes: 2031/11 logro dep.fullContact.mundial · 2031/11 firmar fc.open · 2031/11 descansar · 2031/11 entrenar · 2031/11 decidir «Charla en un Colegio» · 2031/11 cambiar de imagen · 2031/11 entrenar · 2031/11 entrenar · 2031/11 descansar · 2031/11 entrenar · 2031/11 entrenar · 2031/11 entrenar
+!! x1 ajeno a fullContact en resultado de suceso: «mongkol» · Lo ha dicho X → Lo dices en serio y sale en los titulares como si fuera un gesto
+     [fullContact 828 2031/12 fullContact] Lo ha dicho Montri Rattanaporn-Chaimongkol → Lo dices en serio y sale en los titulares como si fuera un gesto.
+       antes: 2031/11 firmar fc.open · 2031/11 descansar · 2031/11 entrenar · 2031/11 decidir «Charla en un Colegio» · 2031/11 cambiar de imagen · 2031/11 entrenar · 2031/11 entrenar · 2031/11 descansar · 2031/11 entrenar · 2031/11 entrenar · 2031/11 entrenar · 2031/12 decidir «Lo ha dicho Montri Rattanaporn-Chaimongkol»
+!! x1 de la jaula viviendo de fullContact en resultado de la noche: «UFA» · Ganas a X por KO en el asalto #.
+Cobras $#K. Tu representante, $#K.
+X lo han vis
+     [muayAmateur 835 2031/12 fullContact] Ganas a Lenier Perez por KO en el asalto 1. / Cobras $120.4K. Tu representante, $19.6K. / En UFA lo han visto todos.
+       antes: 2031/12 pedir rival en bx.zufa · 2031/12 entrenar en casa · 2031/12 descansar · 2031/12 comprar casa · 2031/12 entrenar · 2031/12 entrenar · 2031/12 entrenar · 2031/12 entrenar · 2031/12 entrenar · 2031/12 cambiar de imagen · 2031/12 entrenar · 2031/12 noche de boxeo
+!! x1 de la jaula viviendo de fullContact en resultado de la noche: «UFA» · Ganas a X por KO en el asalto #.
+Cobras $#K.
+X lo han visto todos.
+     [fullContact 804 2029/7 fullContact] Ganas a Ander Nieto por KO en el asalto 1. / Cobras $69.5K. / En UFA lo han visto todos.
+       antes: 2029/7 entrenar · 2029/7 entrenar · 2029/7 despedir al agente · 2029/7 entrenar · 2029/7 decidir «Carta de Hacienda» · 2029/7 entrenar · 2029/7 representante · 2029/7 pedir tiempo en bx.zufa · 2029/7 entrenar · 2029/7 descansar · 2029/7 (guardar y cargar) · 2029/7 noche de boxeo
+!! x1 ajeno a lethwei en red: «mongkol» · Hilo: por qué YO contra X es más igualada de lo que dicen los expertos. #/#
+     [fullContact 823 2030/7 lethwei] Hilo: por qué Juan Prueba contra Chaiya Jantawong-Chaimongkol es más igualada de lo que dicen los expertos. 1/7
+       antes: 2030/6 descansar · 2030/6 entrenar · 2030/6 entrenar · 2030/7 entrenar · 2030/7 entrenar · 2030/7 entrenar · 2030/7 entrenar · 2030/7 decidir «Una Nutricionista Nueva» · 2030/7 pedir dinero en lw.nacional · 2030/7 entrenar · 2030/7 firmar lw.nacional · 2030/7 entrenar en casa
+!! x1 ajeno a sinGi en noticia: «mongkol» · YO: se filtra un vídeo de su sparring antes de la pelea con X
+     [lethwei 836 2038/6 sinGi] Juan Prueba: se filtra un vídeo de su sparring antes de la pelea con Rit Sithong-Chaimongkol.
+       antes: 2038/5 cambiar de gimnasio · 2038/5 cambiar de imagen · 2038/5 descansar · 2038/5 descansar · 2038/5 entrenar · 2038/5 entrenar · 2038/5 escribir a bj.velada · 2038/5 entrenar · 2038/5 decidir «OFERTA DE PATROCINIO» · 2038/5 entrenar · 2038/5 descansar · 2038/6 entrenar
+!! x1 ajeno a sinGi en prensa: «mongkol» · AL MINUTO · YO: se filtra un vídeo de su sparring antes de la pelea con X ·  · E
+     [lethwei 836 2038/6 sinGi] AL MINUTO · Juan Prueba: se filtra un vídeo de su sparring antes de la pelea con Rit Sithong-Chaimongkol. ·  · El tema ya circula por los foros y las redes. · []
+       antes: 2038/5 cambiar de gimnasio · 2038/5 cambiar de imagen · 2038/5 descansar · 2038/5 descansar · 2038/5 entrenar · 2038/5 entrenar · 2038/5 escribir a bj.velada · 2038/5 entrenar · 2038/5 decidir «OFERTA DE PATROCINIO» · 2038/5 entrenar · 2038/5 descansar · 2038/6 entrenar
+!! x1 ajeno a sinGi en red: «mongkol» · YO: se filtra un vídeo de su sparring antes de la pelea con X
+     [lethwei 836 2038/6 sinGi] Juan Prueba: se filtra un vídeo de su sparring antes de la pelea con Rit Sithong-Chaimongkol.
+       antes: 2038/5 cambiar de gimnasio · 2038/5 cambiar de imagen · 2038/5 descansar · 2038/5 descansar · 2038/5 entrenar · 2038/5 entrenar · 2038/5 escribir a bj.velada · 2038/5 entrenar · 2038/5 decidir «OFERTA DE PATROCINIO» · 2038/5 entrenar · 2038/5 descansar · 2038/6 entrenar
+!! x1 ajeno a sinGi en suceso: «mongkol» · Se filtra tu sparring. Alguien ha subido el vídeo de tu último sparring y se ve 
+     [lethwei 836 2038/6 sinGi] Se filtra tu sparring. Alguien ha subido el vídeo de tu último sparring y se ve claro lo que preparas. Plan: Engañarle con fintas. / Rit Sithong-Chaimongkol ya lo ha visto. Su esquina suele creerse lo primero que ve. [Cambiar de táctica] [Dejarlo como señuelo] []
+       antes: 2038/5 cambiar de gimnasio · 2038/5 cambiar de imagen · 2038/5 descansar · 2038/5 descansar · 2038/5 entrenar · 2038/5 entrenar · 2038/5 escribir a bj.velada · 2038/5 entrenar · 2038/5 decidir «OFERTA DE PATROCINIO» · 2038/5 entrenar · 2038/5 descansar · 2038/6 entrenar
+!! x1 ajeno a sinGi en red: «mongkol» · YO contra X día no me llaméis.
+     [lethwei 836 2038/6 sinGi] Juan Prueba contra Rit Sithong-Chaimongkol. Ese día no me llaméis.
+       antes: 2038/5 descansar · 2038/5 descansar · 2038/5 entrenar · 2038/5 entrenar · 2038/5 escribir a bj.velada · 2038/5 entrenar · 2038/5 decidir «OFERTA DE PATROCINIO» · 2038/5 entrenar · 2038/5 descansar · 2038/6 entrenar · 2038/6 decidir «Se filtra tu sparring» · 2038/6 entrenar
+!! x1 ajeno a sinGi en resultado de la noche: «mongkol» · Una sola pelea, sin cuadro y sin mañana. X te levanta el brazo.
+Cobras $#. Tu re
+     [lethwei 836 2038/6 sinGi] Una sola pelea, sin cuadro y sin mañana. Rit Sithong-Chaimongkol te levanta el brazo. / Cobras $133. Tu representante, $17.
+       antes: 2038/6 entrenar · 2038/6 decidir «Se filtra tu sparring» · 2038/6 entrenar · 2038/6 entrenar · 2038/6 entrenar · 2038/6 entrenar en casa · 2038/6 decidir «Alguien te invita a comer» · 2038/6 entrenar · 2038/6 entrenar en casa · 2038/6 entrenar · 2038/6 entrenar · 2038/6 noche de jiujitsu
+!! x1 ajeno a sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [muayAmateur 837 2034/10 sinGi] Firmado contra Tarik Hopstik. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2034/9 descansar · 2034/10 entrenar · 2034/10 entrenar · 2034/10 entrenar · 2034/10 decidir «Cara a cara con Ivan Kuznetsov» · 2034/10 entrenar · 2034/10 entrenar · 2034/10 pedir a la casa cambio gr.ufa · 2034/10 entrenar · 2034/10 noche de boxeo · 2034/10 entrenar · 2034/10 firmar gr.ufa
+!! x1 de la jaula viviendo de sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [muayAmateur 837 2034/10 sinGi] Firmado contra Tarik Hopstik. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2034/9 descansar · 2034/10 entrenar · 2034/10 entrenar · 2034/10 entrenar · 2034/10 decidir «Cara a cara con Ivan Kuznetsov» · 2034/10 entrenar · 2034/10 entrenar · 2034/10 pedir a la casa cambio gr.ufa · 2034/10 entrenar · 2034/10 noche de boxeo · 2034/10 entrenar · 2034/10 firmar gr.ufa
+!! x1 ajeno a sinGi en suceso: «jaula» · Se acabó la prueba. X apaga el proyector. «No ha salido», dice.
+En la jaula de R
+     [muayAmateur 837 2035/7 sinGi] Se acabó la prueba. El de UFA BJJ apaga el proyector. «No ha salido», dice. / En la jaula de RIZ te siguen guardando una pelea. [Volver a la jaula] [Seguir en esto por tu cuenta] []
+       antes: 2035/6 entrenar · 2035/6 descansar · 2035/6 entrenar · 2035/6 entrenar · 2035/6 noche de sinGi · 2035/6 entrenar · 2035/6 descansar · 2035/6 entrenar · 2035/6 entrenar · 2035/6 entrenar · 2035/6 entrenar · 2035/6 entrenar
+!! x1 ajeno a callejera en red: «mongkol» · YO llega con look nuevo a la cita con X no sea lo único nuevo.
+     [muayAmateur 826 2027/10 callejera] Juan Prueba llega con look nuevo a la cita con Decha Petchsiri-Chaimongkol. Que no sea lo único nuevo.
+       antes: 2027/9 descansar · 2027/9 entrenar · 2027/9 entrenar · 2027/9 noche de callejera · 2027/10 entrenar · 2027/10 entrenar · 2027/10 entrenar · 2027/10 firmar cl.nacional · 2027/10 entrenar · 2027/10 entrenar · 2027/10 cambiar de imagen · 2027/10 descansar

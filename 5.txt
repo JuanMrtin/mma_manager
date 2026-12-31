@@ -1,0 +1,122 @@
+== entrenador 901: 2031 edad 32 17-10-0 (8 KO, 4 SUB) peleas jugadas 18 vive de jaula retirado cargas 25 cambios 
+== promotor 901: 2042 edad 63 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 901: 2042 edad 63 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 902: 2029 edad 31 13-9-0 (5 KO, 2 SUB) peleas jugadas 9 vive de jaula retirado cargas 25 cambios 
+== promotor 902: 2042 edad 62 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 902: 2042 edad 62 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 903: 2027 edad 25 8-2-0 (4 KO, 1 SUB) peleas jugadas 4 vive de jaula retirado cargas 25 cambios 
+== promotor 903: 2032 edad 34 15-13-0 (9 KO, 4 SUB) peleas jugadas 17 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 903: 2042 edad 63 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 904: 2029 edad 31 8-3-0 (4 KO, 1 SUB) peleas jugadas 10 vive de jaula retirado cargas 25 cambios 
+== promotor 904: 2037 edad 33 13-8-0 (5 KO, 1 SUB) peleas jugadas 32 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 904: 2042 edad 57 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 905: 2039 edad 33 12-8-0 (1 KO, 1 SUB) peleas jugadas 44 vive de jaula retirado cargas 25 cambios 
+== promotor 905: 2042 edad 56 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 905: 2042 edad 29 14-5-1 (5 KO, 4 SUB) peleas jugadas 22 vive de jaula entrenando cargas 9 cambios hacerse entrenador×1, entrar por AKL×1
+== entrenador 906: 2038 edad 35 20-16-0 (18 KO, 2 SUB) peleas jugadas 45 vive de jaula retirado cargas 25 cambios 
+== promotor 906: 2027 edad 24 1-5-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 906: 2042 edad 59 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 907: 2042 edad 33 15-6-0 (11 KO, 3 SUB) peleas jugadas 58 vive de jaula entrenando cargas 20 cambios 
+== promotor 907: 2042 edad 52 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 907: 2042 edad 52 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 908: 2030 edad 31 15-8-0 (8 KO, 4 SUB) peleas jugadas 16 vive de jaula retirado cargas 25 cambios 
+== promotor 908: 2034 edad 31 18-7-0 (5 KO, 6 SUB) peleas jugadas 29 vive de boxeo retirado cargas 25 cambios hacerse entrenador×1
+== manager 908: 2042 edad 62 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 909: 2027 edad 23 5-3-0 (4 KO, 0 SUB) peleas jugadas 5 vive de jaula retirado cargas 25 cambios 
+== promotor 909: 2041 edad 34 7-8-0 (1 KO, 1 SUB) peleas jugadas 44 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 909: 2042 edad 60 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 910: 2035 edad 33 20-18-0 (13 KO, 5 SUB) peleas jugadas 31 vive de jaula retirado cargas 25 cambios 
+== promotor 910: 2027 edad 24 7-1-0 (3 KO, 1 SUB) peleas jugadas 0 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 910: 2042 edad 52 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 911: 2031 edad 34 19-5-0 (10 KO, 3 SUB) peleas jugadas 19 vive de jaula retirado cargas 25 cambios 
+== promotor 911: 2030 edad 27 8-5-0 (1 KO, 5 SUB) peleas jugadas 6 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 911: 2042 edad 53 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 912: 2027 edad 25 2-3-0 (1 KO, 0 SUB) peleas jugadas 4 vive de jaula retirado cargas 25 cambios 
+== promotor 912: 2038 edad 25 8-3-0 (2 KO, 0 SUB) peleas jugadas 4 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 912: 2042 edad 57 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 913: 2034 edad 32 18-16-0 (12 KO, 1 SUB) peleas jugadas 27 vive de jaula retirado cargas 25 cambios 
+== promotor 913: 2029 edad 27 10-4-0 (4 KO, 1 SUB) peleas jugadas 13 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 913: 2042 edad 25 5-6-0 (1 KO, 1 SUB) peleas jugadas 4 vive de jaula entrenando cargas 4 cambios hacerse entrenador×1
+== entrenador 914: 2037 edad 30 10-12-0 (1 KO, 6 SUB) peleas jugadas 37 vive de jaula retirado cargas 25 cambios 
+== promotor 914: 2042 edad 56 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 914: 2042 edad 56 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 915: 2026 edad 20 1-2-0 (0 KO, 0 SUB) peleas jugadas 2 vive de jaula retirado cargas 25 cambios 
+== promotor 915: 2027 edad 24 5-1-0 (1 KO, 1 SUB) peleas jugadas 1 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 915: 2042 edad 60 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 916: 2038 edad 33 13-4-0 (9 KO, 1 SUB) peleas jugadas 43 vive de jaula retirado cargas 25 cambios 
+== promotor 916: 2042 edad 57 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 916: 2042 edad 57 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 917: 2026 edad 22 5-1-0 (0 KO, 1 SUB) peleas jugadas 1 vive de jaula retirado cargas 25 cambios 
+== promotor 917: 2042 edad 53 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 917: 2042 edad 53 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 918: 2038 edad 35 13-16-0 (1 KO, 9 SUB) peleas jugadas 41 vive de jaula retirado cargas 25 cambios 
+== promotor 918: 2042 edad 63 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 918: 2042 edad 63 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 919: 2034 edad 35 16-10-0 (4 KO, 6 SUB) peleas jugadas 28 vive de jaula retirado cargas 25 cambios 
+== promotor 919: 2033 edad 32 14-7-0 (1 KO, 2 SUB) peleas jugadas 20 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 919: 2042 edad 54 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 920: 2035 edad 35 17-7-0 (9 KO, 4 SUB) peleas jugadas 25 vive de jaula retirado cargas 25 cambios 
+== promotor 920: 2031 edad 30 10-3-0 (7 KO, 1 SUB) peleas jugadas 15 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 920: 2042 edad 59 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 921: 2027 edad 21 3-0-1 (0 KO, 0 SUB) peleas jugadas 4 vive de jaula retirado cargas 25 cambios 
+== promotor 921: 2042 edad 61 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 921: 2042 edad 61 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 922: 2032 edad 32 17-12-0 (10 KO, 2 SUB) peleas jugadas 22 vive de jaula retirado cargas 25 cambios 
+== promotor 922: 2042 edad 60 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 922: 2042 edad 60 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 923: 2028 edad 23 3-4-0 (1 KO, 0 SUB) peleas jugadas 6 vive de jaula retirado cargas 25 cambios 
+== promotor 923: 2029 edad 33 20-8-0 (7 KO, 8 SUB) peleas jugadas 8 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 923: 2042 edad 60 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 924: 2029 edad 28 7-6-0 (3 KO, 1 SUB) peleas jugadas 13 vive de jaula retirado cargas 25 cambios 
+== promotor 924: 2038 edad 35 29-10-0 (10 KO, 4 SUB) peleas jugadas 37 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 924: 2032 edad 28 14-6-1 (1 KO, 5 SUB) peleas jugadas 18 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== entrenador 925: 2027 edad 25 6-1-0 (3 KO, 2 SUB) peleas jugadas 3 vive de jaula retirado cargas 25 cambios 
+== promotor 925: 2042 edad 55 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 925: 2042 edad 55 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 926: 2028 edad 26 5-2-0 (2 KO, 1 SUB) peleas jugadas 6 vive de jaula retirado cargas 25 cambios 
+== promotor 926: 2042 edad 62 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 926: 2042 edad 62 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 927: 2027 edad 24 7-3-0 (2 KO, 4 SUB) peleas jugadas 3 vive de jaula retirado cargas 25 cambios 
+== promotor 927: 2038 edad 32 12-10-0 (5 KO, 1 SUB) peleas jugadas 35 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 927: 2042 edad 63 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 928: 2027 edad 25 9-1-0 (5 KO, 1 SUB) peleas jugadas 8 vive de jaula retirado cargas 25 cambios 
+== promotor 928: 2042 edad 52 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 928: 2042 edad 52 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 929: 2030 edad 29 12-5-0 (6 KO, 2 SUB) peleas jugadas 12 vive de jaula retirado cargas 25 cambios 
+== promotor 929: 2042 edad 57 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 929: 2042 edad 57 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 930: 2039 edad 36 29-6-0 (14 KO, 7 SUB) peleas jugadas 47 vive de jaula retirado cargas 25 cambios 
+== promotor 930: 2040 edad 24 6-5-0 (1 KO, 1 SUB) peleas jugadas 7 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 930: 2042 edad 55 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 931: 2037 edad 31 6-9-0 (4 KO, 0 SUB) peleas jugadas 32 vive de jaula retirado cargas 25 cambios 
+== promotor 931: 2042 edad 58 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 931: 2039 edad 25 5-6-0 (2 KO, 0 SUB) peleas jugadas 7 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== entrenador 932: 2028 edad 23 7-2-1 (3 KO, 2 SUB) peleas jugadas 9 vive de jaula retirado cargas 25 cambios 
+== promotor 932: 2038 edad 35 22-7-1 (6 KO, 12 SUB) peleas jugadas 34 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 932: 2042 edad 58 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 933: 2042 edad 29 10-7-0 (1 KO, 1 SUB) peleas jugadas 52 vive de jaula entrenando cargas 18 cambios 
+== promotor 933: 2037 edad 34 27-6-0 (10 KO, 2 SUB) peleas jugadas 32 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 933: 2042 edad 52 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 934: 2042 edad 37 28-15-1 (11 KO, 8 SUB) peleas jugadas 53 vive de jaula entrenando cargas 20 cambios 
+== promotor 934: 2042 edad 56 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 934: 2042 edad 56 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 935: 2031 edad 24 12-6-0 (5 KO, 0 SUB) peleas jugadas 18 vive de jaula retirado cargas 25 cambios 
+== promotor 935: 2038 edad 37 29-13-2 (12 KO, 9 SUB) peleas jugadas 35 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 935: 2042 edad 56 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 936: 2034 edad 30 17-4-0 (8 KO, 0 SUB) peleas jugadas 25 vive de jaula retirado cargas 25 cambios 
+== promotor 936: 2034 edad 33 15-7-0 (5 KO, 2 SUB) peleas jugadas 29 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 936: 2042 edad 31 13-13-0 (9 KO, 2 SUB) peleas jugadas 14 vive de jaula entrenando cargas 7 cambios hacerse entrenador×1
+== entrenador 937: 2041 edad 36 31-9-2 (20 KO, 4 SUB) peleas jugadas 50 vive de jaula retirado cargas 25 cambios 
+== promotor 937: 2042 edad 52 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== manager 937: 2042 edad 52 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 938: 2042 edad 35 23-10-0 (8 KO, 8 SUB) peleas jugadas 57 vive de sinGi entrenando cargas 20 cambios 
+== promotor 938: 2039 edad 27 7-2-0 (7 KO, 0 SUB) peleas jugadas 12 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 938: 2042 edad 61 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 939: 2031 edad 35 28-16-0 (9 KO, 7 SUB) peleas jugadas 16 vive de jaula retirado cargas 25 cambios 
+== promotor 939: 2038 edad 32 16-4-0 (1 KO, 1 SUB) peleas jugadas 26 vive de jaula retirado cargas 25 cambios hacerse entrenador×1
+== manager 939: 2042 edad 62 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+== entrenador 940: 2038 edad 35 17-10-0 (9 KO, 1 SUB) peleas jugadas 36 vive de jaula retirado cargas 25 cambios 
+== promotor 940: 2042 edad 34 20-13-0 (4 KO, 6 SUB) peleas jugadas 46 vive de jaula entrenando cargas 17 cambios hacerse entrenador×1
+== manager 940: 2042 edad 59 0-0-0 (0 KO, 0 SUB) peleas jugadas 0 vive de jaula retirado cargas 2 cambios 
+
+

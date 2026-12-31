@@ -1,0 +1,225 @@
+== boxeo 901: 2042 edad 41 8-1-0 (3 KO, 1 SUB) peleas jugadas 44 vive de jaula retirado cargas 14 cambios entrar por IMAF×1
+== sinGuantes 901: 2042 edad 28 10-9-0 (2 KO, 3 SUB) peleas jugadas 64 vive de jaula entrenando cargas 19 cambios vivir de boxeo×1, vivir de sinGuantes×1, entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== kickboxing 901: 2042 edad 33 14-9-0 (2 KO, 4 SUB) peleas jugadas 76 vive de jaula entrenando cargas 19 cambios entrar por IMAF×1, vivir de boxeo×1, vivir de taekwondo×1, hacerse entrenador×1
+== boxeo 902: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 7 vive de boxeo retirado cargas 4 cambios retirarse×1
+== sinGuantes 902: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 8 vive de sinGuantes retirado cargas 4 cambios retirarse×1
+== kickboxing 902: 2034 edad 31 14-7-0 (1 KO, 4 SUB) peleas jugadas 31 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== boxeo 903: 2042 edad 35 9-0-0 (0 KO, 9 SUB) peleas jugadas 73 vive de jaula cargas 20 cambios vivir de jiujitsu×1, entrar por IMAF×1
+== sinGuantes 903: 2042 edad 35 0-0-0 (0 KO, 0 SUB) peleas jugadas 8 vive de sinGuantes retirado cargas 3 cambios retirarse×1
+== kickboxing 903: 2042 edad 35 0-0-0 (0 KO, 0 SUB) peleas jugadas 2 vive de kickboxing retirado cargas 2 cambios retirarse×1
+== boxeo 904: 2042 edad 29 14-5-0 (6 KO, 3 SUB) peleas jugadas 65 vive de jaula entrenando cargas 18 cambios vivir de sinGuantes×1, vivir de boxeoAmateur×1, vivir de boxeo×1, retirarse×1, hacerse entrenador×1
+== sinGuantes 904: 2042 edad 41 0-0-0 (0 KO, 0 SUB) peleas jugadas 29 vive de sanda retirado cargas 7 cambios entrar por IMAF×1, vivir de sanda×1, retirarse×1
+== kickboxing 904: 2042 edad 41 0-0-0 (0 KO, 0 SUB) peleas jugadas 17 vive de jaula retirado cargas 6 cambios entrar por AKL×1, retirarse×1
+== boxeo 905: 2027 edad 21 3-0-0 (3 KO, 0 SUB) peleas jugadas 3 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sinGuantes 905: 2042 edad 40 2-0-0 (2 KO, 0 SUB) peleas jugadas 45 vive de jaula retirado cargas 13 cambios vivir de sanda×1, vivir de libre×1, entrar por OPF×1, retirarse×1
+== kickboxing 905: 2036 edad 23 3-2-0 (0 KO, 1 SUB) peleas jugadas 42 vive de jaula retirado cargas 25 cambios entrar por IMAF×1, vivir de judo×1, entrar por ALP×1, retirarse×1, hacerse entrenador×1
+== boxeo 906: 2042 edad 37 0-0-0 (0 KO, 0 SUB) peleas jugadas 13 vive de boxeo retirado cargas 6 cambios retirarse×1
+== sinGuantes 906: 2042 edad 37 5-1-0 (4 KO, 0 SUB) peleas jugadas 48 vive de jaula retirado cargas 16 cambios entrar por NZF×1, retirarse×1, volver a pelear×2
+== kickboxing 906: 2042 edad 37 0-0-0 (0 KO, 0 SUB) peleas jugadas 1 vive de kickboxing retirado cargas 2 cambios retirarse×1
+== boxeo 907: 2042 edad 36 21-0-0 (14 KO, 6 SUB) peleas jugadas 65 vive de jaula cargas 20 cambios entrar por IMAF×1, vivir de fullContact×1, entrar por SLV×1
+== sinGuantes 907: 2042 edad 36 0-0-0 (0 KO, 0 SUB) peleas jugadas 18 vive de taekwondo retirado cargas 4 cambios vivir de sambo×1, vivir de taekwondo×1, retirarse×1
+== kickboxing 907: 2042 edad 36 5-0-0 (5 KO, 0 SUB) peleas jugadas 61 vive de sinGi retirado cargas 19 cambios entrar por CBC×1, vivir de greco×1, entrar por PNK×1, retirarse×1
+== boxeo 908: 2042 edad 34 7-1-0 (6 KO, 1 SUB) peleas jugadas 36 vive de jaula retirado cargas 13 cambios entrar por IMAF×1, retirarse×1
+== sinGuantes 908: 2042 edad 34 26-5-0 (16 KO, 1 SUB) peleas jugadas 51 vive de jaula cargas 20 cambios entrar por IMAF×1, entrar por ALP×1
+== kickboxing 908: 2042 edad 34 10-1-0 (4 KO, 2 SUB) peleas jugadas 19 vive de jaula retirado cargas 8 cambios entrar por IMAF×1, retirarse×1
+== boxeo 909: 2042 edad 42 18-3-0 (4 KO, 5 SUB) peleas jugadas 47 vive de jaula retirado cargas 15 cambios vivir de libre×1, entrar por IMAF×1
+== sinGuantes 909: 2042 edad 42 0-0-0 (0 KO, 0 SUB) peleas jugadas 10 vive de sinGuantes retirado cargas 3 cambios retirarse×1
+== kickboxing 909: 2042 edad 30 10-6-0 (5 KO, 1 SUB) peleas jugadas 63 vive de jaula entrenando cargas 19 cambios vivir de sambo×1, hacerse entrenador×1
+== boxeo 910: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 79 vive de kickboxing retirado cargas 20 cambios vivir de kickboxing×1
+== sinGuantes 910: 2042 edad 40 1-1-0 (1 KO, 0 SUB) peleas jugadas 66 vive de jaula cargas 20 cambios entrar por PFC×1
+== kickboxing 910: 2042 edad 40 12-4-0 (4 KO, 4 SUB) peleas jugadas 40 vive de boxeo retirado cargas 16 cambios entrar por IMAF×1, entrar por UFA×1, volver a pelear×1
+== boxeo 911: 2042 edad 34 17-1-0 (11 KO, 2 SUB) peleas jugadas 54 vive de jaula cargas 20 cambios entrar por IMAF×1, vivir de boxeoAmateur×1, entrar por ALP×1
+== sinGuantes 911: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 3 vive de sinGuantes retirado cargas 3 cambios retirarse×1
+== kickboxing 911: 2042 edad 29 21-2-0 (13 KO, 4 SUB) peleas jugadas 76 vive de jaula entrenando cargas 20 cambios entrar por IMAF×1, vivir de sanda×1, vivir de fullContact×1, entrar por NZF×1, retirarse×1, hacerse entrenador×1
+== boxeo 912: 2042 edad 34 19-6-0 (13 KO, 0 SUB) peleas jugadas 55 vive de sinGi cargas 20 cambios entrar por NZF×1, vivir de sinGi×1
+== sinGuantes 912: 2042 edad 34 2-0-0 (0 KO, 0 SUB) peleas jugadas 10 vive de jaula retirado cargas 4 cambios entrar por IMAF×1, retirarse×1
+== kickboxing 912: 2042 edad 34 3-1-0 (1 KO, 1 SUB) peleas jugadas 73 vive de sinGuantes retirado cargas 20 cambios vivir de sinGuantes×2, vivir de kickboxing×1, vivir de sambo×1, entrar por UFA×1, vivir de karate×1
+== boxeo 913: 2042 edad 35 11-1-1 (7 KO, 3 SUB) peleas jugadas 67 vive de jaula cargas 18 cambios vivir de fullContact×1, entrar por NZF×1
+== sinGuantes 913: 2042 edad 35 0-0-0 (0 KO, 0 SUB) peleas jugadas 69 vive de jiujitsu cargas 18 cambios vivir de boxeo×1, vivir de jiujitsu×1
+== kickboxing 913: 2042 edad 35 1-1-0 (1 KO, 0 SUB) peleas jugadas 62 vive de jaula retirado cargas 14 cambios vivir de combateDeSuelo×1, entrar por UFA×1, retirarse×1
+== boxeo 914: 2042 edad 33 15-4-0 (0 KO, 0 SUB) peleas jugadas 70 vive de jaula entrenando cargas 20 cambios vivir de sinGuantes×1, vivir de combateDeSuelo×1, retirarse×1, hacerse entrenador×1
+== sinGuantes 914: 2042 edad 42 11-8-0 (5 KO, 1 SUB) peleas jugadas 24 vive de jaula retirado cargas 11 cambios entrar por IMAF×1
+== kickboxing 914: 2042 edad 42 0-0-0 (0 KO, 0 SUB) peleas jugadas 5 vive de kickboxing retirado cargas 3 cambios retirarse×1
+== boxeo 915: 2042 edad 34 13-0-0 (5 KO, 8 SUB) peleas jugadas 65 vive de jaula cargas 18 cambios entrar por IMAF×1, vivir de taekwondo×1, entrar por AKL×1
+== sinGuantes 915: 2042 edad 34 10-1-0 (4 KO, 4 SUB) peleas jugadas 61 vive de jaula retirado cargas 17 cambios entrar por UFA×1, retirarse×1
+== kickboxing 915: 2042 edad 34 15-1-0 (6 KO, 9 SUB) peleas jugadas 78 vive de jaula cargas 18 cambios vivir de combateDeSuelo×1, vivir de greco×1, entrar por ALP×1
+== boxeo 916: 2042 edad 29 11-5-0 (3 KO, 1 SUB) peleas jugadas 54 vive de jaula entrenando cargas 20 cambios entrar por IMAF×1, hacerse entrenador×1
+== sinGuantes 916: 2042 edad 41 9-5-0 (7 KO, 1 SUB) peleas jugadas 55 vive de jaula retirado cargas 16 cambios entrar por PFC×1
+== kickboxing 916: 2042 edad 26 12-7-0 (8 KO, 0 SUB) peleas jugadas 53 vive de jaula entrenando cargas 18 cambios entrar por IMAF×1, volver a pelear×1, hacerse entrenador×1
+== boxeo 917: 2042 edad 34 7-1-0 (4 KO, 1 SUB) peleas jugadas 82 vive de lethwei cargas 20 cambios vivir de lethwei×1, vivir de fullContact×1, entrar por PFC×1
+== sinGuantes 917: 2042 edad 27 8-2-0 (6 KO, 1 SUB) peleas jugadas 33 vive de jaula entrenando cargas 12 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== kickboxing 917: 2041 edad 23 3-1-0 (1 KO, 1 SUB) peleas jugadas 60 vive de jaula retirado cargas 25 cambios vivir de greco×1, vivir de muayThai×1, entrar por ALP×1, retirarse×2, volver a pelear×1, hacerse entrenador×1
+== boxeo 918: 2031 edad 30 16-5-0 (10 KO, 3 SUB) peleas jugadas 23 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sinGuantes 918: 2042 edad 43 18-2-0 (14 KO, 4 SUB) peleas jugadas 42 vive de jaula retirado cargas 15 cambios entrar por IMAF×1, volver a pelear×1
+== kickboxing 918: 2042 edad 43 17-6-0 (14 KO, 2 SUB) peleas jugadas 43 vive de jaula retirado cargas 15 cambios entrar por IMAF×1
+== boxeo 919: 2042 edad 42 9-3-0 (6 KO, 2 SUB) peleas jugadas 30 vive de jaula retirado cargas 11 cambios entrar por SLV×1
+== sinGuantes 919: 2042 edad 42 0-0-0 (0 KO, 0 SUB) peleas jugadas 77 vive de sinGuantes retirado cargas 17 cambios retirarse×1
+== kickboxing 919: 2042 edad 42 0-0-0 (0 KO, 0 SUB) peleas jugadas 69 vive de kickboxing retirado cargas 16 cambios 
+== boxeo 920: 2042 edad 35 19-0-0 (10 KO, 9 SUB) peleas jugadas 47 vive de jaula retirado cargas 15 cambios vivir de muayAmateur×1, entrar por IMAF×1, retirarse×2, volver a pelear×1
+== sinGuantes 920: 2042 edad 24 5-0-0 (2 KO, 0 SUB) peleas jugadas 74 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1
+== kickboxing 920: 2042 edad 35 29-0-0 (22 KO, 5 SUB) peleas jugadas 60 vive de jaula cargas 19 cambios entrar por IMAF×1, retirarse×1, volver a pelear×1
+== boxeo 921: 2034 edad 33 15-8-0 (7 KO, 1 SUB) peleas jugadas 28 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sinGuantes 921: 2042 edad 43 0-0-0 (0 KO, 0 SUB) peleas jugadas 42 vive de sinGuantes retirado cargas 11 cambios retirarse×1
+== kickboxing 921: 2035 edad 21 2-1-0 (1 KO, 0 SUB) peleas jugadas 33 vive de jaula retirado cargas 25 cambios vivir de muayAmateur×1, retirarse×1, hacerse entrenador×1
+== boxeo 922: 2042 edad 34 25-6-0 (19 KO, 3 SUB) peleas jugadas 55 vive de jaula cargas 20 cambios vivir de taekwondo×1, entrar por IMAF×1
+== sinGuantes 922: 2042 edad 34 22-3-1 (15 KO, 0 SUB) peleas jugadas 58 vive de boxeo cargas 18 cambios entrar por IMAF×1, retirarse×1, volver a pelear×1
+== kickboxing 922: 2039 edad 29 7-5-0 (4 KO, 1 SUB) peleas jugadas 45 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== boxeo 923: 2042 edad 36 32-9-2 (21 KO, 4 SUB) peleas jugadas 51 vive de jaula cargas 20 cambios vivir de fullContact×1, entrar por IMAF×1
+== sinGuantes 923: 2042 edad 36 32-4-0 (25 KO, 4 SUB) peleas jugadas 49 vive de jaula retirado cargas 17 cambios entrar por IMAF×1
+== kickboxing 923: 2042 edad 36 25-9-1 (16 KO, 4 SUB) peleas jugadas 43 vive de jaula retirado cargas 16 cambios entrar por CBC×1, retirarse×1, volver a pelear×1
+== boxeo 924: 2042 edad 42 5-1-0 (4 KO, 1 SUB) peleas jugadas 41 vive de jaula retirado cargas 16 cambios entrar por IMAF×1, retirarse×1, volver a pelear×1
+== sinGuantes 924: 2042 edad 42 0-0-0 (0 KO, 0 SUB) peleas jugadas 32 vive de sinGuantes retirado cargas 11 cambios retirarse×1
+== kickboxing 924: 2042 edad 42 13-2-0 (5 KO, 2 SUB) peleas jugadas 45 vive de jaula retirado cargas 14 cambios entrar por IMAF×1, volver a pelear×2
+== boxeo 925: 2042 edad 36 25-7-0 (14 KO, 1 SUB) peleas jugadas 50 vive de jaula entrenando cargas 18 cambios retirarse×1, hacerse entrenador×1, entrar por OCG×1
+== sinGuantes 925: 2042 edad 43 6-1-0 (4 KO, 1 SUB) peleas jugadas 48 vive de jaula retirado cargas 14 cambios entrar por IMAF×1, retirarse×1
+== kickboxing 925: 2042 edad 43 0-0-0 (0 KO, 0 SUB) peleas jugadas 37 vive de kickboxing retirado cargas 12 cambios retirarse×1
+== boxeo 926: 2042 edad 34 9-3-1 (7 KO, 1 SUB) peleas jugadas 65 vive de jaula cargas 20 cambios vivir de boxeoAmateur×1, vivir de boxeo×1, entrar por UFA×1
+== sinGuantes 926: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 67 vive de kickboxing cargas 20 cambios entrar por ALP×1, vivir de kickboxing×1
+== kickboxing 926: 2039 edad 28 10-8-1 (5 KO, 3 SUB) peleas jugadas 50 vive de jaula retirado cargas 25 cambios vivir de sinGuantes×1, entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== boxeo 927: 2042 edad 34 20-1-0 (15 KO, 3 SUB) peleas jugadas 63 vive de jaula cargas 20 cambios entrar por NZF×1
+== sinGuantes 927: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 37 vive de muayAmateur retirado cargas 9 cambios entrar por IMAF×1, vivir de lethwei×1, vivir de sinGi×1, vivir de muayAmateur×1, retirarse×1
+== kickboxing 927: 2042 edad 34 6-0-0 (2 KO, 4 SUB) peleas jugadas 66 vive de jaula cargas 19 cambios vivir de combateDeSuelo×1, entrar por JSK×1, retirarse×1, volver a pelear×1, vivir de fullContact×1, entrar por UFA×1
+== boxeo 928: 2030 edad 23 3-2-0 (1 KO, 1 SUB) peleas jugadas 16 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sinGuantes 928: 2042 edad 40 7-0-0 (4 KO, 3 SUB) peleas jugadas 43 vive de jaula retirado cargas 13 cambios entrar por IMAF×1, retirarse×1
+== kickboxing 928: 2042 edad 27 12-3-0 (7 KO, 1 SUB) peleas jugadas 56 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1
+== boxeo 929: 2037 edad 36 14-12-0 (3 KO, 7 SUB) peleas jugadas 35 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sinGuantes 929: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 74 vive de sinGuantes cargas 19 cambios 
+== kickboxing 929: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 22 vive de kickboxing retirado cargas 7 cambios retirarse×1
+== boxeo 930: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 36 vive de boxeo retirado cargas 11 cambios retirarse×1
+== sinGuantes 930: 2042 edad 34 13-2-0 (7 KO, 3 SUB) peleas jugadas 65 vive de sinGuantes retirado cargas 20 cambios entrar por MPL×1
+== kickboxing 930: 2039 edad 22 4-2-0 (0 KO, 2 SUB) peleas jugadas 37 vive de jaula retirado cargas 25 cambios entrar por JSK×1, retirarse×2, volver a pelear×1, hacerse entrenador×1
+== boxeo 931: 2042 edad 38 0-0-0 (0 KO, 0 SUB) peleas jugadas 72 vive de boxeo retirado cargas 17 cambios retirarse×1
+== sinGuantes 931: 2042 edad 38 2-0-0 (0 KO, 2 SUB) peleas jugadas 36 vive de jaula retirado cargas 8 cambios entrar por IMAF×1, vivir de combateDeSuelo×1, entrar por ALP×1, retirarse×1
+== kickboxing 931: 2042 edad 38 23-3-0 (8 KO, 9 SUB) peleas jugadas 57 vive de jaula retirado cargas 17 cambios entrar por IMAF×1, retirarse×1
+== boxeo 932: 2042 edad 25 11-2-1 (6 KO, 3 SUB) peleas jugadas 56 vive de jaula entrenando cargas 20 cambios entrar por IMAF×1, hacerse entrenador×1
+== sinGuantes 932: 2042 edad 35 24-12-0 (6 KO, 10 SUB) peleas jugadas 59 vive de jaula entrenando cargas 20 cambios entrar por IMAF×1, retirarse×1, hacerse entrenador×1
+== kickboxing 932: 2040 edad 24 7-3-0 (1 KO, 1 SUB) peleas jugadas 63 vive de jaula retirado cargas 25 cambios vivir de sinGi×1, retirarse×1, hacerse entrenador×1
+== boxeo 933: 2042 edad 34 15-3-0 (9 KO, 2 SUB) peleas jugadas 55 vive de kickboxing cargas 20 cambios entrar por IMAF×1, vivir de muayThai×1
+== sinGuantes 933: 2042 edad 34 7-1-0 (6 KO, 0 SUB) peleas jugadas 59 vive de jaula cargas 20 cambios entrar por BKC×1
+== kickboxing 933: 2042 edad 34 8-3-0 (4 KO, 2 SUB) peleas jugadas 17 vive de jaula retirado cargas 6 cambios entrar por IMAF×1, retirarse×1
+== boxeo 934: 2031 edad 22 5-2-0 (1 KO, 0 SUB) peleas jugadas 20 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sinGuantes 934: 2043 edad 39 19-3-0 (11 KO, 5 SUB) peleas jugadas 66 vive de sinGi retirado cargas 17 cambios vivir de karate×1, entrar por IMAF×1, volver a pelear×1
+== kickboxing 934: 2042 edad 38 0-0-0 (0 KO, 0 SUB) peleas jugadas 69 vive de kickboxing retirado cargas 17 cambios 
+== boxeo 935: 2042 edad 38 8-2-1 (4 KO, 2 SUB) peleas jugadas 49 vive de boxeo retirado cargas 18 cambios entrar por PFC×1
+== sinGuantes 935: 2042 edad 38 14-3-0 (2 KO, 5 SUB) peleas jugadas 65 vive de jaula retirado cargas 18 cambios vivir de muayThai×1, entrar por IMAF×1, vivir de lethwei×1, vivir de combatSambo×1, entrar por OPF×1
+== kickboxing 935: 2042 edad 38 4-0-0 (2 KO, 0 SUB) peleas jugadas 63 vive de boxeo retirado cargas 18 cambios entrar por UFA×1
+== boxeo 936: 2028 edad 23 2-1-0 (1 KO, 0 SUB) peleas jugadas 10 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sinGuantes 936: 2041 edad 22 5-1-0 (0 KO, 1 SUB) peleas jugadas 10 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== kickboxing 936: 2042 edad 36 5-4-0 (2 KO, 2 SUB) peleas jugadas 13 vive de jaula retirado cargas 6 cambios entrar por IMAF×1, retirarse×1
+== boxeo 937: 2042 edad 26 7-3-0 (0 KO, 2 SUB) peleas jugadas 55 vive de jaula entrenando cargas 16 cambios retirarse×1, hacerse entrenador×1
+== sinGuantes 937: 2042 edad 36 0-0-0 (0 KO, 0 SUB) peleas jugadas 46 vive de boxeo retirado cargas 12 cambios entrar por IMAF×1, vivir de muayAmateur×1, vivir de boxeo×1, retirarse×1
+== kickboxing 937: 2042 edad 36 0-0-0 (0 KO, 0 SUB) peleas jugadas 57 vive de sinGuantes retirado cargas 19 cambios vivir de sinGuantes×1, retirarse×1
+== boxeo 938: 2033 edad 31 17-11-1 (9 KO, 0 SUB) peleas jugadas 25 vive de jaula retirado cargas 25 cambios retirarse×1, hacerse entrenador×1
+== sinGuantes 938: 2042 edad 34 0-0-0 (0 KO, 0 SUB) peleas jugadas 77 vive de lethwei cargas 19 cambios vivir de combateDeSuelo×1, vivir de lethwei×1
+== kickboxing 938: 2042 edad 32 14-8-0 (10 KO, 0 SUB) peleas jugadas 56 vive de jaula entrenando cargas 20 cambios retirarse×1, hacerse entrenador×1
+== boxeo 939: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 56 vive de sinGi retirado cargas 16 cambios vivir de sinGi×1, retirarse×1
+== sinGuantes 939: 2042 edad 40 11-1-0 (7 KO, 2 SUB) peleas jugadas 59 vive de callejera retirado cargas 16 cambios entrar por IMAF×1, vivir de callejera×1, retirarse×1
+== kickboxing 939: 2042 edad 40 0-0-0 (0 KO, 0 SUB) peleas jugadas 16 vive de kickboxing retirado cargas 5 cambios retirarse×1
+== boxeo 940: 2042 edad 35 20-8-0 (15 KO, 2 SUB) peleas jugadas 59 vive de jaula cargas 20 cambios entrar por IMAF×1, vivir de libre×1, entrar por NZF×1
+== sinGuantes 940: 2042 edad 35 22-12-0 (15 KO, 1 SUB) peleas jugadas 52 vive de jaula retirado cargas 19 cambios entrar por IMAF×1, retirarse×1, volver a pelear×1
+== kickboxing 940: 2042 edad 30 11-5-0 (1 KO, 3 SUB) peleas jugadas 27 vive de jaula entrenando cargas 11 cambios retirarse×1, hacerse entrenador×1
+
+!! x3 ajeno a boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [kickboxing 912 2037/12 boxeo] Firmado contra Pere Esteban. / Tu contrato de la jaula queda en pausa: te guardan las 4 peleas dos años. El puesto, no.
+       antes: 2037/11 entrenar · 2037/12 decidir «Firma de Autógrafos» · 2037/12 entrenar · 2037/12 entrenar · 2037/12 entrenar · 2037/12 pedir a la casa cambio bx.zufa · 2037/12 entrenar · 2037/12 decidir «Setenta mil personas» · 2037/12 entrenar · 2037/12 entrenar · 2037/12 entrenar · 2037/12 firmar bx.zufa
+!! x3 de la jaula viviendo de boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [kickboxing 912 2037/12 boxeo] Firmado contra Pere Esteban. / Tu contrato de la jaula queda en pausa: te guardan las 4 peleas dos años. El puesto, no.
+       antes: 2037/11 entrenar · 2037/12 decidir «Firma de Autógrafos» · 2037/12 entrenar · 2037/12 entrenar · 2037/12 entrenar · 2037/12 pedir a la casa cambio bx.zufa · 2037/12 entrenar · 2037/12 decidir «Setenta mil personas» · 2037/12 entrenar · 2037/12 entrenar · 2037/12 entrenar · 2037/12 firmar bx.zufa
+!! x2 ajeno a boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [kickboxing 910 2039/9 boxeo] Firmado contra Sam Hill. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2039/8 entrenar en casa · 2039/9 decidir «La tarjeta del tercer juez» · 2039/9 pedir a la casa cambio bx.zufa · 2039/9 entrenar · 2039/9 entrenar · 2039/9 entrenar · 2039/9 representante · 2039/9 entrenar · 2039/9 decidir «Nathan Santos te pide dinero» · 2039/9 entrenar · 2039/9 descansar · 2039/9 firmar bx.zufa
+!! x2 de la jaula viviendo de boxeo en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan la pelea dos
+     [kickboxing 910 2039/9 boxeo] Firmado contra Sam Hill. / Tu contrato de la jaula queda en pausa: te guardan la pelea dos años. El puesto, no.
+       antes: 2039/8 entrenar en casa · 2039/9 decidir «La tarjeta del tercer juez» · 2039/9 pedir a la casa cambio bx.zufa · 2039/9 entrenar · 2039/9 entrenar · 2039/9 entrenar · 2039/9 representante · 2039/9 entrenar · 2039/9 decidir «Nathan Santos te pide dinero» · 2039/9 entrenar · 2039/9 descansar · 2039/9 firmar bx.zufa
+!! x2 ajeno a boxeo en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Su agente de marketing te llama directamente. 'X quiere
+     [sinGuantes 913 2027/3 boxeo] OFERTA DE PATROCINIO. Navix Athletes /  / Su agente de marketing te llama directamente. 'Navix Athletes quiere tu cara en su campaña. +$350/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $200 por cada victoria. / 4 publicaciones al mes en tus redes. [FIRMAR (+$350/mes)] [DECLINAR] []
+       antes: 2027/2 entrenar · 2027/2 descansar · 2027/2 entrenar · 2027/2 entrenar · 2027/2 entrenar · 2027/2 entrenar · 2027/2 noche de boxeo · 2027/2 logro dep.boxeo.primera · 2027/2 logro dep.boxeo.fin · 2027/2 entrenar · 2027/2 entrenar en casa · 2027/3 descansar
+!! x2 ajeno a sinGuantes en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Tu mánager te avisa: 'X ha hecho una oferta formal. +$#
+     [sinGuantes 920 2031/8 sinGuantes] OFERTA DE PATROCINIO. Navix Athletes /  / Tu mánager te avisa: 'Navix Athletes ha hecho una oferta formal. +$2240/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / 1 evento al mes con la marca (cansan). / Cláusula moral: tras un escándalo rescinde y reclama $4500. / Rendimiento: con 3 derrotas seguidas puede irse. [FIRMAR (+$2240/mes)] [DECLINAR] []
+       antes: 2031/7 entrenar · 2031/8 entrenar · 2031/8 firmar sg.trueno · 2031/8 entrenar · 2031/8 entrenar · 2031/8 entrenar · 2031/8 decidir «Semana de Fisio» · 2031/8 entrenar · 2031/8 descansar · 2031/8 entrenar · 2031/8 entrenar · 2031/8 entrenar
+!! x1 ajeno a boxeo en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Mensaje directo: 'X te ha enviado una propuesta de patr
+     [boxeo 908 2028/7 boxeo] OFERTA DE PATROCINIO. Navix Athletes /  / Mensaje directo: 'Navix Athletes te ha enviado una propuesta de patrocinio. +$750/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / 3 publicaciones al mes en tus redes. [FIRMAR (+$750/mes)] [DECLINAR] []
+       antes: 2028/7 representante · 2028/7 entrenar · 2028/7 entrenar en casa · 2028/7 entrenar · 2028/7 descansar · 2028/7 decidir «Magalov Fight Agency cumple su palabra» · 2028/7 entrenar · 2028/7 escribir a bx.ibq · 2028/7 entrenar · 2028/7 entrenar · 2028/7 entrenar · 2028/7 entrenar
+!! x1 ajeno a kickboxing en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Mensaje directo: 'X te ha enviado una propuesta de patr
+     [kickboxing 909 2028/1 kickboxing] OFERTA DE PATROCINIO. Navix Athletes /  / Mensaje directo: 'Navix Athletes te ha enviado una propuesta de patrocinio. +$350/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $350 si acabas antes del límite. [FIRMAR (+$350/mes)] [DECLINAR] []
+       antes: 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 descansar · 2028/1 decidir «Visita al Hospital» · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar
+!! x1 de la jaula viviendo de kickboxing en respuesta a «El gimnasio de antes»: «AFL» · Pagas $# y AFL te suelta.
+«La puerta queda cerrada con educación», dice el papel
+     [kickboxing 910 2033/7 kickboxing] Pagas $2400 y AFL te suelta. / «La puerta queda cerrada con educación», dice el papel. Con otras palabras. / Desde hoy vives de kickboxing. Clases en el gimnasio: $918 al mes. / Empiezas de cero, con gente que lleva en esto desde los seis años.
+       antes: 2033/6 entrenar · 2033/6 entrenar · 2033/6 descansar · 2033/6 entrenar · 2033/6 pelea en la jaula · 2033/6 logro trotamundos · 2033/6 decidir «Invitación desde Tailandia» · 2033/6 entrenar · 2033/6 entrenar · 2033/6 entrenar · 2033/7 entrenar · 2033/7 decidir «El gimnasio de antes»
+!! x1 ajeno a sambo en resultado de la noche: «mongkol» · Caes en la final ante X la foto, los dos miráis al mismo sitio.
+El premio son $#
+     [kickboxing 912 2034/12 sambo] Caes en la final ante Ruang Srisai-Chaimongkol. En la foto, los dos miráis al mismo sitio. / El premio son $40, menos $3 de tu representante. / Tu entrenador ha visto la grabación entera. Entrenar Sprawl y Llaves rinde más las próximas semanas.
+       antes: 2034/11 entrenar · 2034/11 entrenar · 2034/11 entrenar · 2034/12 decidir «Conoces a alguien» · 2034/12 renovar representante · 2034/12 entrenar · 2034/12 entrenar · 2034/12 entrenar · 2034/12 descansar · 2034/12 entrenar · 2034/12 entrenar · 2034/12 noche de sambo
+!! x1 ajeno a sambo en al firmar: «mongkol» · Firmado contra X
+     [kickboxing 912 2034/12 sambo] Firmado contra Montri Rattanaporn-Chaimongkol.
+       antes: 2034/12 renovar representante · 2034/12 entrenar · 2034/12 entrenar · 2034/12 entrenar · 2034/12 descansar · 2034/12 entrenar · 2034/12 entrenar · 2034/12 noche de sambo · 2034/12 decidir «Un Día con la Cámara» · 2034/12 entrenar · 2034/12 escribir a ma.velada · 2034/12 firmar ma.velada
+!! x1 ajeno a sambo en red: «mongkol» · Hilo: por qué YO contra X es más igualada de lo que dicen los expertos. #/#
+     [kickboxing 912 2035/1 sambo] Hilo: por qué Juan Prueba contra Montri Rattanaporn-Chaimongkol es más igualada de lo que dicen los expertos. 1/7
+       antes: 2034/12 escribir a ma.velada · 2034/12 firmar ma.velada · 2034/12 firmar sb.nacional · 2034/12 descansar · 2034/12 entrenar · 2034/12 entrenar · 2034/12 decidir «TURRÓN EN LA MESA» · 2034/12 entrenar · 2034/12 despedir al agente · 2034/12 entrenar en casa · 2034/12 entrenar · 2034/12 entrenar
+!! x1 ajeno a sambo en resultado de la noche: «mongkol» · Una sola pelea, sin cuadro y sin mañana. X te levanta el brazo.
+Cobras $#.
+     [kickboxing 912 2035/1 sambo] Una sola pelea, sin cuadro y sin mañana. Montri Rattanaporn-Chaimongkol te levanta el brazo. / Cobras $250.
+       antes: 2034/12 firmar ma.velada · 2034/12 firmar sb.nacional · 2034/12 descansar · 2034/12 entrenar · 2034/12 entrenar · 2034/12 decidir «TURRÓN EN LA MESA» · 2034/12 entrenar · 2034/12 despedir al agente · 2034/12 entrenar en casa · 2034/12 entrenar · 2034/12 entrenar · 2035/1 noche de muayAmateur
+!! x1 ajeno a kickboxing en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Un representante de X te espera en el hotel del evento.
+     [kickboxing 916 2028/3 kickboxing] OFERTA DE PATROCINIO. Navix Athletes /  / Un representante de Navix Athletes te espera en el hotel del evento. +$740/mes. /  / Relojes y sensores. Te miden hasta el sueño. [FIRMAR (+$740/mes)] [DECLINAR] []
+       antes: 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar en casa · 2028/3 representante · 2028/3 entrenar · 2028/3 pedir a la casa dos mt.loto · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar
+!! x1 ajeno a boxeo en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Un representante de X te espera en el hotel del evento.
+     [boxeo 920 2026/6 boxeo] OFERTA DE PATROCINIO. Navix Athletes /  / Un representante de Navix Athletes te espera en el hotel del evento. +$350/mes. /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $350 si acabas antes del límite. / 4 publicaciones al mes en tus redes. [FIRMAR (+$350/mes)] [DECLINAR] []
+       antes: 2026/6 entrenar · 2026/6 entrenar · 2026/6 entrenar · 2026/6 entrenar · 2026/6 entrenar · 2026/6 noche de boxeo · 2026/6 decidir «Boda de un Amigo» · 2026/6 representante · 2026/6 entrenar · 2026/6 entrenar · 2026/6 entrenar · 2026/6 entrenar
+!! x1 ajeno a kickboxing en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+'X te ha seguido durante tus últimos combates. Queremos
+     [kickboxing 926 2028/12 kickboxing] OFERTA DE PATROCINIO. Navix Athletes /  / 'Navix Athletes te ha seguido durante tus últimos combates. Queremos hablar. +$440/mes.' /  / Relojes y sensores. Te miden hasta el sueño. [FIRMAR (+$440/mes)] [DECLINAR] []
+       antes: 2028/12 decidir «Un banco del parque» · 2028/12 entrenar · 2028/12 entrenar · 2028/12 entrenar · 2028/12 entrenar · 2028/12 entrenar · 2028/12 decidir «Boda de un Amigo» · 2028/12 entrenar · 2028/12 entrenar · 2028/12 descansar lesionado · 2028/12 descansar lesionado · 2028/12 descansar lesionado
+!! x1 de la jaula viviendo de kickboxing en resultado de la noche: «UFA» · X gana por decisión unánime.
+Cobras $#K. Tu representante, $#.
+Son # seguidas aq
+     [kickboxing 928 2028/9 kickboxing] Patrick Lee gana por decisión unánime. / Cobras $40.0K. Tu representante, $5460. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena.
+       antes: 2028/9 decidir «A las seis, en la puerta» · 2028/9 (guardar y cargar) · 2028/9 entrenar · 2028/9 cambiar de imagen · 2028/9 entrenar · 2028/9 entrenar · 2028/9 entrenar · 2028/9 entrenar · 2028/9 entrenar · 2028/9 pedir a la casa perfil gr.ufa · 2028/9 entrenar · 2028/9 noche de boxeo
+!! x1 de la jaula viviendo de kickboxing en resultado de la noche: «UFA» · X gana por KO en el asalto #.
+Cobras $#K. Tu representante, $#.
+Son # seguidas a
+     [kickboxing 928 2029/4 kickboxing] Roman Nikolić gana por KO en el asalto 7. / Cobras $40.0K. Tu representante, $5460. / Son 3 seguidas aquí. En UFA ya preguntan si merece la pena. / La comisión te suspende 60 días por KO.
+       antes: 2029/3 entrenar · 2029/3 entrenar · 2029/3 entrenar en casa · 2029/3 pedir a la casa especial gr.ufa · 2029/3 entrenar · 2029/3 decidir «Tres meses de silencio» · 2029/3 entrenar · 2029/4 entrenar · 2029/4 entrenar · 2029/4 entrenar · 2029/4 entrenar · 2029/4 noche de boxeo
+!! x1 ajeno a sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [sinGuantes 934 2040/4 sinGi] Firmado contra Noah Martin. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2040/3 firmar con M2 · 2040/3 descansar · 2040/3 entrenar · 2040/3 entrenar · 2040/3 entrenar · 2040/3 entrenar · 2040/4 entrenar · 2040/4 entrenar · 2040/4 entrenar · 2040/4 pedir a la casa cambio gr.ufa · 2040/4 entrenar · 2040/4 firmar gr.ufa
+!! x1 de la jaula viviendo de sinGi en al firmar: «jaula» · Firmado contra X
+Tu contrato de la jaula queda en pausa: te guardan las # peleas
+     [sinGuantes 934 2040/4 sinGi] Firmado contra Noah Martin. / Tu contrato de la jaula queda en pausa: te guardan las 3 peleas dos años. El puesto, no.
+       antes: 2040/3 firmar con M2 · 2040/3 descansar · 2040/3 entrenar · 2040/3 entrenar · 2040/3 entrenar · 2040/3 entrenar · 2040/4 entrenar · 2040/4 entrenar · 2040/4 entrenar · 2040/4 pedir a la casa cambio gr.ufa · 2040/4 entrenar · 2040/4 firmar gr.ufa
+!! x1 de la jaula viviendo de sinGi en resultado de la noche: «UFA» · Ganas a X por KO en el asalto #. El cinturón de X se va contigo.
+Cobras $#M. Tu 
+     [sinGuantes 934 2040/9 sinGi] Ganas a Damian Jaworski por KO en el asalto 5. El cinturón de Zufa Boxing se va contigo. / Cobras $1.87M. Tu representante, $329.3K. / En UFA lo han visto todos, también los que llevan lo tuyo.
+       antes: 2040/9 entrenar · 2040/9 entrenar · 2040/9 entrenar · 2040/9 decidir «OFERTA DE PATROCINIO» · 2040/9 entrenar · 2040/9 descansar · 2040/9 entrenar · 2040/9 entrenar · 2040/9 entrenar · 2040/9 entrenar · 2040/9 decidir «OFERTA DE PATROCINIO» · 2040/9 noche de boxeo
+!! x1 ajeno a sinGi en suceso: «jaula» · Se acabó la prueba. X apaga el proyector. «No ha salido», dice.
+En la jaula de M
+     [sinGuantes 934 2041/2 sinGi] Se acabó la prueba. El de UFA BJJ apaga el proyector. «No ha salido», dice. / En la jaula de M2 te siguen guardando 3 peleas. [Volver a la jaula] [Seguir en esto por tu cuenta] []
+       antes: 2041/1 entrenar · 2041/1 entrenar · 2041/1 entrenar · 2041/1 entrenar · 2041/1 entrenar · 2041/1 entrenar · 2041/1 entrenar · 2041/1 entrenar · 2041/2 entrenar · 2041/2 descansar · 2041/2 escribir a gr.pulso · 2041/2 entrenar
+!! x1 de la jaula viviendo de sinGi en suceso: «jaula» · Se acabó la prueba. X apaga el proyector. «No ha salido», dice.
+En la jaula de M
+     [sinGuantes 934 2041/2 sinGi] Se acabó la prueba. El de UFA BJJ apaga el proyector. «No ha salido», dice. / En la jaula de M2 te siguen guardando 3 peleas. [Volver a la jaula] [Seguir en esto por tu cuenta] []
+       antes: 2041/1 entrenar · 2041/1 entrenar · 2041/1 entrenar · 2041/1 entrenar · 2041/1 entrenar · 2041/1 entrenar · 2041/1 entrenar · 2041/1 entrenar · 2041/2 entrenar · 2041/2 descansar · 2041/2 escribir a gr.pulso · 2041/2 entrenar
+!! x1 ajeno a lethwei en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Tu mánager te avisa: 'X ha hecho una oferta formal. +$#
+     [sinGuantes 938 2038/8 lethwei] OFERTA DE PATROCINIO. Navix Athletes /  / Tu mánager te avisa: 'Navix Athletes ha hecho una oferta formal. +$700/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $400 por cada victoria. / 2 publicaciones al mes en tus redes. [FIRMAR (+$700/mes)] [DECLINAR] []
+       antes: 2038/8 entrenar · 2038/8 decidir «Ya no pregunta a qué hora vuelves» · 2038/8 descansar · 2038/8 entrenar · 2038/8 entrenar · 2038/8 entrenar · 2038/8 entrenar · 2038/8 entrenar · 2038/8 entrenar · 2038/8 entrenar · 2038/8 entrenar · 2038/8 entrenar
