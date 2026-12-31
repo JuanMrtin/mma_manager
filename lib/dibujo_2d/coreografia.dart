@@ -1330,7 +1330,7 @@ class _Montador {
     if (!yaDentro) clave(ini, neutro());
     for (final (double f, _Par par) in fin
         ? [(0.14, l.agarrado), (0.30, l.apretando), (0.42, l.agarrado), (0.56, l.apretando), (0.74, l.apretando)]
-        : [(0.25, l.agarrado), (0.45, l.apretando), (0.62, l.agarrado), (0.80, l.apretando)]) {
+        : [(0.22, l.agarrado), (0.38, l.apretando), (0.53, l.agarrado), (0.70, l.apretando)]) {
       clave(ini + d * f, de(par), capas: capas, llave: l, de: q);
     }
     if (fin) {
@@ -1346,12 +1346,12 @@ class _Montador {
       cartel(ini + d * 0.79, '¡SE RINDE!');
     }
     // La llave que cierra no suelta hasta que el árbitro está encima.
-    final double desde = _t(ini + d * 0.18), hasta = _t(ini + (fin ? d + 900 : d * 0.86));
+    final double desde = _t(ini + d * 0.16), hasta = _t(ini + (fin ? d + 900 : d * 0.75));
     agarres.add(_Agarres(desde, hasta, q == 0 ? l.agarres : _delOtro(l.agarres)));
     apuro.addAll(fin
         ? [(desde, 0.0), (_t(ini + d * 0.30), 0.5), (_t(ini + d * 0.42), 0.4), (_t(ini + d * 0.56), 0.72),
             (_t(ini + d * 0.74), 1.0), (max(desde, hasta - 1e-4), 1.0), (hasta, 0.0)]
-        : [(desde, 0.0), (_t(ini + d * 0.45), 0.6), (_t(ini + d * 0.62), 0.45), (_t(ini + d * 0.80), 0.85), (hasta, 0.0)]);
+        : [(desde, 0.0), (_t(ini + d * 0.38), 0.6), (_t(ini + d * 0.53), 0.45), (_t(ini + d * 0.70), 0.85), (hasta, 0.0)]);
     apretones.add((desde: desde, hasta: hasta, junta: l.junta, quien: q));
     plano(ini + d * 0.35, zoom: fin ? 1.4 : 1.3);
     if (fin) plano(ini + d, zoom: 1.4);
@@ -1411,17 +1411,17 @@ class _Montador {
     final _Par tendidos = _enElSuelo(posSuelo, ver);
     if (tendidos.$2.mira > 0) {
       final _Postura de = _agacheP.con(y: 0.46, tronco: 34).en(-0.20);
-      pon(0.14, de, tendidos.$2);
-      pon(0.17, de, _lonaP.en(tendidos.$2.x, -1));
+      pon(0.12, de, tendidos.$2);
+      pon(0.18, de, _lonaP.en(tendidos.$2.x, -1));
     }
     if (empuja) {
-      pon(0.12, _atrasP.con(y: 0.40, tronco: -10).en(-0.04), tendidos.$2.con(hD: 96, cD: 100, hT: 90, cT: 96));
+      pon(0.22, _atrasP.con(y: 0.40, tronco: -10).en(-0.04), tendidos.$2.con(hD: 96, cD: 100, hT: 90, cT: 96));
     }
     sitio = _Sitio.pie;
-    pon(0.26, _agacheP.con(y: 0.44, tronco: 30).en(-0.24), sentado.en(0.34, -1));
-    pon(0.46, _guardia(-0.42), sentado.con(tronco: -22, cabeza: 6).en(0.36, -1));
-    pon(0.66, _guardia(-0.42, 1, 0.4), _rodillaP.con(tronco: 28, hD: 24, cD: 60).en(0.38, -1));
-    pon(0.84, _guardia(-0.38), _agacheP.con(y: 0.44, tronco: 24).en(0.36, -1));
+    pon(0.34, _agacheP.con(y: 0.44, tronco: 30).en(-0.24), sentado.en(0.34, -1));
+    pon(0.52, _guardia(-0.42), sentado.con(tronco: -22, cabeza: 6).en(0.36, -1));
+    pon(0.70, _guardia(-0.42, 1, 0.4), _rodillaP.con(tronco: 28, hD: 24, cD: 60).en(0.38, -1));
+    pon(0.87, _guardia(-0.38), _agacheP.con(y: 0.44, tronco: 24).en(0.36, -1));
   }
 
   /// Sin acción en el suelo: el árbitro les toca la espalda y los pone de pie.
