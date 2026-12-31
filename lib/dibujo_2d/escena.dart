@@ -712,8 +712,7 @@ class _Guion {
   /// Las demás llaves del asalto.
   final List<_Agarres> masAgarres;
 
-  /// Los ratos con alguien contra el borde, y los que van a cámara lenta.
-  final List<_Arrimado> arrimados;
+  /// Los ratos que van a cámara lenta.
   final List<(double, double)> lentos;
 
   /// Los rótulos de los grandes momentos: de cuándo a cuándo y qué dicen.
@@ -757,7 +756,6 @@ class _Guion {
     this.masAgarres = const [],
     this.soloHombro = false,
     this.losDosPegan = false,
-    this.arrimados = const [],
     this.lentos = const [],
     this.carteles = const [],
   });
@@ -2653,10 +2651,6 @@ class _Fotograma {
   /// saca fotos.
   final List<(int, double)> destellos;
 
-  /// El borde contra el que hay alguien (-1, 1 o 0 si nadie), cuánto se ve,
-  /// cuánto cede y cuánto tiembla.
-  final int borde;
-  final double bordeAlfa, bordeApoyo, bordeTiembla;
 
   const _Fotograma({
     required this.seg,
@@ -2691,10 +2685,6 @@ class _Fotograma {
     required this.colorConfeti,
     required this.bullicio,
     this.destellos = const [],
-    this.borde = 0,
-    this.bordeAlfa = 0,
-    this.bordeApoyo = 0,
-    this.bordeTiembla = 0,
   });
 }
 
@@ -2921,7 +2911,6 @@ class _Escena extends CustomPainter {
     canvas.translate(-f.foco.dx, -f.foco.dy);
     _laJaulaEn(canvas, s);
     if (deCerca) _luzSobreEllos(canvas);
-    _pintarElBorde(canvas, f.borde, f.bordeAlfa, apoyo: f.bordeApoyo, tiembla: f.bordeTiembla);
     _losDibujados(canvas);
     final Offset? aprieta = f.dondeAprieta;
     if (aprieta != null) _apuro(canvas, aprieta, f.apuro);

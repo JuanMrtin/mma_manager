@@ -630,7 +630,6 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       ..conBorde = _lugarDe2D(widget.deporte) != LugarDelVideo.tapiz
       ..pared = _estado.pared
       ..corre = _estado.corre
-      .._arrimadoDesde = _estado.pared == 0 ? null : 0
       ..plante0 = _semillaDeLaPelea('${widget.yo}|${widget.rival}|a') % 5
       ..plante1 = _semillaDeLaPelea('${widget.yo}|${widget.rival}|b') % 5
       ..desfase = _semillaDeLaPelea('${widget.rival}|${widget.yo}') % 28
@@ -689,7 +688,6 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         ..corre = m.corre
         ..reloj = _estado.reloj + total;
     }
-    m.cerrarElBorde();
     m.planos.sort((a, b) => a.t.compareTo(b.t));
     m.apuro.sort((a, b) => a.$1.compareTo(b.$1));
     final _Coreografia c = _Coreografia(
@@ -704,7 +702,6 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         rotulo: '',
         apuro: m.apuro,
         masAgarres: m.agarres,
-        arrimados: m.arrimados,
         lentos: m.lentos,
         carteles: m.carteles,
         losDosPegan: true,
@@ -1012,31 +1009,6 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     }
     _notar(_a, 0);
     _notar(_b, 1);
-    int borde = 0;
-    double bordeAlfa = 0, bordeApoyo = 0;
-    // La reja está donde está: según se acercan andando, va entrando en plano
-    // (y al volver al centro se queda atrás), no aparece de golpe.
-    if (_lugarDe2D(widget.deporte) != LugarDelVideo.tapiz) {
-      final double medio = (a.cadera.dx + b.cadera.dx) / 2;
-      final double cerca = ((medio.abs() - 0.22) / 0.5).clamp(0.0, 1.0);
-      if (cerca > 0) {
-        borde = medio < 0 ? -1 : 1;
-        bordeAlfa = cerca;
-      }
-    }
-    for (final _Arrimado x in g.arrimados) {
-      if (t < x.desde || t > x.hasta) continue;
-      // Entra y sale fundido; el que viene de antes o sigue después, entero.
-      final double entra = x.desde <= 0 ? 1 : (t - x.desde) * g.ms / 600;
-      final double sale = x.hasta >= 1 ? 1 : (x.hasta - t) * g.ms / 600;
-      final double alfa = max(0, min(1, min(entra, sale)));
-      bordeAlfa = borde == x.lado ? max(bordeAlfa, alfa) : alfa;
-      borde = x.lado;
-      for (final _Huesos h in [a, b]) {
-        final double espalda = max(h.cadera.dx * borde, h.cuello.dx * borde) + 0.09;
-        bordeApoyo = max(bordeApoyo, (espalda - _xDelBorde).clamp(0.0, 0.16));
-      }
-    }
     final (double zoom, Offset previsto) = g.camara(t);
     // De cerca, la cámara va con ellos: el centro, donde estén de verdad.
     final Offset foco = Offset(previsto.dx * 0.3 + (a.cadera.dx + b.cadera.dx) * 0.35, previsto.dy);
@@ -1066,10 +1038,6 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       rodea: k.rodea,
       arcos: estelas,
       destellos: destellos,
-      borde: borde,
-      bordeAlfa: bordeAlfa,
-      bordeApoyo: bordeApoyo,
-      bordeTiembla: sin(seg * 46) * min(0.05, temblor * 0.008),
       apuro: apuro,
       dondeAprieta: dondeAprieta,
       aspectoActor: _a,

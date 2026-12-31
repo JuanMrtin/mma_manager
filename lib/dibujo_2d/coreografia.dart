@@ -195,8 +195,6 @@ class _Montador {
   bool conBorde = false;
   int pared = 0;
   double corre = 0;
-  double? _arrimadoDesde;
-  final List<_Arrimado> arrimados = [];
   final List<(double, double)> lentos = [];
   final List<(double, double, String)> carteles = [];
 
@@ -218,19 +216,9 @@ class _Montador {
   void arrimar(num ms, int lado) {
     if (!conBorde) lado = 0;
     if (lado == pared) return;
-    final double t = _t(ms);
-    final double? d = _arrimadoDesde;
-    if (pared != 0 && d != null && t > d) arrimados.add((desde: d, hasta: t, lado: pared));
     pared = lado;
-    _arrimadoDesde = lado == 0 ? null : t;
     _contraElBordeVan = 0;
     if (lado != 0) rumbo = 0;
-  }
-
-  /// Al acabar el tramo: el que siga contra el borde, se queda.
-  void cerrarElBorde() {
-    final double? d = _arrimadoDesde;
-    if (pared != 0 && d != null) arrimados.add((desde: d, hasta: 1.0, lado: pared));
   }
 
   /// Repite la última clave tal cual, ya corrida.
