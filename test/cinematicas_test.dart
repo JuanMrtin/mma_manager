@@ -50,11 +50,15 @@ Future<void> _carga(WidgetTester tester) async {
 }
 
 void main() {
+  // Las texturas se cargan en la zona de verdad antes que nada: empezadas
+  // dentro de una prueba no acaban, y las pruebas van en orden al azar.
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await cargarTexturasDeEscena(vestidos: true);
+  });
   setUp(() => AppPrefs.cinematicas = true);
   tearDown(() => AppPrefs.cinematicas = false);
 
-  // La primera: las texturas se cargan en la zona de verdad y las demás pruebas
-  // las encuentran hechas.
   testWidgets('el luchador de una escena, vestido de cada deporte y de calle', (tester) async {
     await tester.runAsync(() async {
       await cargarTexturasDeEscena(vestidos: true);
