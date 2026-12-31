@@ -104,11 +104,11 @@ class _PestanasState extends State<Pestanas> {
         ]),
       );
 
-  Widget _cintas(List<Pestana> l, String id) => SizedBox(
-        height: 50,
-        child: ListView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.fromLTRB(14, 8, 8, 6),
+  // En varias líneas si hace falta: ninguna queda escondida a un lado.
+  Widget _cintas(List<Pestana> l, String id) => Padding(
+        padding: const EdgeInsets.fromLTRB(14, 8, 8, 6),
+        child: Wrap(
+          runSpacing: 6,
           children: [
             for (final p in l)
               Padding(

@@ -130,7 +130,7 @@ void main() {
         todas.add(_alturas(t));
         await _foto(t, '${nombre}_${i + 1}');
       }
-      expect(n, greaterThan(1));
+      expect(n, greaterThanOrEqualTo(1));
       final List<double> larga = todas.reduce((a, b) => b.length > a.length ? b : a);
       for (final p in todas) {
         expect(p, isNotEmpty, reason: '$todas');
