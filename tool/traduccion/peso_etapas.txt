@@ -1,0 +1,31 @@
+ES: El médico
+EN: The doctor
+PT: O médico
+
+ES: Cada corte te cuesta más que el anterior. Si sigues así, habrá que hablar de subir de categoría.
+EN: Each cut costs you more than the last one. Keep this up and we'll have to talk about moving up.
+PT: Cada corte está custando mais que o anterior. Se continuar assim, vamos ter que falar em subir de categoria.
+
+ES: EL MÉDICO TE RECOMIENDA SUBIR
+EN: THE DOCTOR SAYS MOVE UP
+PT: O MÉDICO RECOMENDA SUBIR
+
+ES: Llevas demasiado tiempo sacando peso: cada corte te cuesta más y llegas peor a la pelea. El médico lo tiene claro: en {0} estarías mejor.
+EN: You've been draining weight for too long: each cut costs more and you arrive worse to the fight. The doctor is clear: you'd be better off at {0}.
+PT: Você está tirando peso há tempo demais: cada corte custa mais e você chega pior à luta. O médico é claro: em {0} você estaria melhor.
+
+ES: Subir de categoría
+EN: Move up
+PT: Subir de categoria
+
+ES: Seguir en tu peso
+EN: Stay at your weight
+PT: Continuar no seu peso
+
+ES: Te quedas en tu peso. El médico lo deja por escrito: los próximos cortes van a ser duros.
+EN: You stay at your weight. The doctor puts it in writing: the next cuts are going to be hard.
+PT: Você fica no seu peso. O médico deixa por escrito: os próximos cortes vão ser duros.
+
+ES: Desgaste de tanto cortar: etapa {0} de 3. Dar el peso te cuesta más y recuperas peor.
+EN: Wear from so much cutting: stage {0} of 3. Making weight is harder and you recover worse.
+PT: Desgaste de tanto cortar: estágio {0} de 3. Bater o peso está mais difícil e a recuperação é pior.

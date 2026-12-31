@@ -5578,7 +5578,8 @@ class _CaraGuardadaState extends State<CaraGuardada> {
 
   void _mirar() {
     final int px = (widget.lado * min(2.5, MediaQuery.devicePixelRatioOf(context))).round();
-    final String clave = '${widget.nombre}|${widget.senales.clave}|${widget.esquina.toARGB32()}|$px';
+    final String clave = '${widget.nombre}|${widget.senales.clave}|${widget.esquina.toARGB32()}|'
+        '${AspectoElegido.registro[widget.nombre]?.toJson().values.join('.') ?? ''}|$px';
     if (clave == _clave && _imagen != null) return;
     _clave = clave;
     if (_hechas[clave] != null && _Texturas.cargadas) {

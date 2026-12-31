@@ -1415,6 +1415,15 @@ extension _TabInicio on _HomeScreenState {
                 const SizedBox(height: 8),
                 LineaDeConsejo('${m.entrenadorPrincipal?.nombre ?? 'Tu esquina'} iría a esto: ${traducir(nombreDelPlan(p)).toLowerCase()}.'),
               ],
+            if (m.scheduledFight case final ScheduledFight sf when sf.planFiltrado >= 0) ...[
+              const SizedBox(height: 8),
+              Tx(
+                  sf.senuelo
+                      ? 'Tu señuelo está en la calle. Elige lo que harás de verdad.'
+                      : 'Ese plan se ha visto en un vídeo: elige otro.',
+                  key: const Key('avisoFiltrado'),
+                  style: AppTheme.body(size: 12, color: AppColors.warning)),
+            ],
             const SizedBox(height: 10),
             for (final p in enOtro ? kPlanesDePie : kPlanesDeJaula)
               OctaCard(
@@ -1428,7 +1437,9 @@ extension _TabInicio on _HomeScreenState {
                       child: Tx(nombreDelPlan(p),
                           style: AppTheme.body(size: 13.5, color: AppColors.text, weight: FontWeight.w700)),
                     ),
-                    if (!enOtro && lectura.teTienenEstudiado && lectura.patron != null)
+                    if (m.scheduledFight?.planFiltrado == p.index)
+                      const TagChip('Filtrado', color: AppColors.danger)
+                    else if (!enOtro && lectura.teTienenEstudiado && lectura.patron != null)
                       TagChip(planEsperado(p, lectura.patron!) ? 'Lo esperan' : 'Sorpresa',
                           color: planEsperado(p, lectura.patron!) ? AppColors.warning : AppColors.success),
                   ]),

@@ -3075,7 +3075,11 @@ class _Texturas {
   static ui.Image? piel, tela, cuero;
   static Future<void>? _cargando;
 
-  static Future<void> cargar() => _cargando ??= _cargar();
+  static bool _hecho = false;
+
+  /// Ya cargadas, un Future nuevo: esperar uno de otra zona (otra prueba) no
+  /// acaba nunca.
+  static Future<void> cargar() => _hecho ? Future<void>.value() : _cargando ??= _cargar().then((_) => _hecho = true);
 
   static bool get cargadas => piel != null;
 
@@ -6127,7 +6131,8 @@ class _CaraGuardadaState extends State<CaraGuardada> {
 
   void _mirar() {
     final int px = (widget.lado * min(2.5, MediaQuery.devicePixelRatioOf(context))).round();
-    final String clave = '${widget.nombre}|${widget.senales.clave}|${widget.esquina.toARGB32()}|$px';
+    final String clave = '${widget.nombre}|${widget.senales.clave}|${widget.esquina.toARGB32()}|'
+        '${AspectoElegido.registro[widget.nombre]?.toJson().values.join('.') ?? ''}|$px';
     if (clave == _clave && _imagen != null) return;
     _clave = clave;
     if (_hechas[clave] != null && _Texturas.cargadas) {
@@ -6227,4 +6232,69 @@ class _Retrato extends CustomPainter {
 
   @override
   bool shouldRepaint(_Retrato o) => o.rebote != rebote || !identical(o.a, a) || o.busto != busto;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ── Para las cinemáticas (widgets/cinematica_ui.dart) ──
+
+/// Una postura suelta, para las escenas.
+enum PoseDeCine { guardia, victoria, espera, andar }
+
+/// Un luchador ya dibujado como imagen: moverlo no cuesta nada. Las posiciones
+/// van en píxeles de la imagen; [u] es lo que mide de pie.
+class LuchadorDeCine {
+  LuchadorDeCine(this.imagen, this.pies, this.manoD, this.manoT, this.pecho, this.u);
+  final ui.Image imagen;
+  final Offset pies, manoD, manoT, pecho;
+  final double u;
+  void dispose() => imagen.dispose();
+}
+
+/// Un paso de [fase] (de 0 a 1): la rodilla se dobla al adelantar la pierna.
+_Postura _paso(double fase) {
+  final double a = fase * 2 * pi;
+  double muslo(double x) => 24 * sin(x);
+  double espinilla(double x) => muslo(x) - 6 - 36 * max(0.0, cos(x));
+  return _Postura(
+      tronco: 5, cabeza: -4,
+      hD: -20 * sin(a), cD: -20 * sin(a) + 22, hT: 20 * sin(a), cT: 20 * sin(a) + 22,
+      mD: muslo(a), rD: espinilla(a), mT: muslo(a + pi), rT: espinilla(a + pi));
+}
+
+Future<void> cargarTexturasDeCine() => _Texturas.cargar();
+
+/// Dibuja a [nombre] (con su aspecto y sus cicatrices) en una imagen propia.
+LuchadorDeCine dibujarLuchadorDeCine(String nombre, Color esquina, PoseDeCine pose,
+    {required double alto, double fase = 0, AspectoElegido? aspecto}) {
+  final _Aspecto a = aspecto != null ? _Aspecto.elegido(aspecto, esquina, Senales.registro[nombre]) : _Aspecto.de(nombre, esquina);
+  final _Postura p = switch (pose) {
+    PoseDeCine.guardia => _guardia(0, 1, 0.3),
+    PoseDeCine.victoria => _victoriaP,
+    PoseDeCine.espera => _esperaP,
+    PoseDeCine.andar => _paso(fase),
+  };
+  final _Huesos h = _Huesos.de(p);
+  final _Escena e = _Escena(_Fotograma(
+    seg: 0, lento: 0, cortinilla: -1, dueleActor: 0, dueleReceptor: 0, zoom: 1,
+    foco: Offset.zero, temblor: Offset.zero, actor: h, receptor: h, arbitro: null,
+    capas: _Capas.normal, atrasDelante: 0, guantesEncima: const [], soloHombro: false,
+    arcos: const [], apuro: 0, dondeAprieta: null, aspectoActor: a, aspectoReceptor: a,
+    efectos: const [], fogonazo: 0, rayos: 0, segRotulo: 0, confeti: 0,
+    colorConfeti: Colors.transparent, bullicio: 0,
+  ));
+  final double u = alto;
+  final int ancho = (u * 1.1).ceil(), largo = (u * 1.5).ceil();
+  final Offset pies = Offset(u * 0.55, u * 1.44);
+  _Escena._pixelesDeCabeza = u;
+  final ui.PictureRecorder grabadora = ui.PictureRecorder();
+  final Canvas c = Canvas(grabadora, Rect.fromLTWH(0, 0, ancho.toDouble(), largo.toDouble()));
+  c.translate(pies.dx, pies.dy);
+  c.scale(u);
+  e._luchador(c, h, a, 0);
+  final ui.Picture dibujo = grabadora.endRecording();
+  final ui.Image imagen = dibujo.toImageSync(ancho, largo);
+  dibujo.dispose();
+  Offset enImagen(Offset o) => pies + o * u;
+  return LuchadorDeCine(
+      imagen, pies, enImagen(h.punoD), enImagen(h.punoT), enImagen(Offset.lerp(h.cuello, h.cadera, 0.28)!), u);
 }

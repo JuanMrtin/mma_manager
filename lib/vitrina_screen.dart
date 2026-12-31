@@ -2,6 +2,8 @@
 // uno con sus noches y lo que eres, medido de varias maneras. Lo que se enseña
 // sale de lib/historia_de_la_partida.dart. (test/historia_pantalla_test.dart)
 import 'package:flutter/material.dart';
+import 'portadas.dart';
+import 'widgets/portada_ui.dart';
 
 import 'fighter.dart' show metodoEnPalabras;
 import 'disciplinas.dart';
@@ -148,6 +150,7 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
               padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
               children: [
                 if (_p == _Pagina.pared && duenos.length > 1) _deQuien(duenos),
+                if (_p == _Pagina.pared && _de == m.tuId && m.portadas.isNotEmpty) _portadas(),
                 ...switch (_p) { _Pagina.pared => _pared(), _Pagina.honores => paginaDeHonores(m), _Pagina.eres => _eres(), _Pagina.pelicula => _pelicula() },
               ],
             ),
@@ -170,6 +173,34 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
             _sinFiltros();
           }),
         ),
+      );
+
+  /// Las portadas de tus títulos, la última primero.
+  Widget _portadas() => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Tx('PORTADAS', style: AppTheme.label(color: AppColors.gold)),
+          const SizedBox(height: 6),
+          SizedBox(
+            height: 150,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              itemCount: m.portadas.length,
+              itemBuilder: (context, i) {
+                final Portada p = m.portadas[m.portadas.length - 1 - i];
+                return Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: GestureDetector(
+                    key: Key('portada_${p.numero}'),
+                    onTap: () => Navigator.of(context)
+                        .push(MaterialPageRoute<void>(builder: (_) => PortadaScreen(p, quieta: true))),
+                    child: PortadaDeRevista(p, ancho: 110),
+                  ),
+                );
+              },
+            ),
+          ),
+        ]),
       );
 
   // ── Tu película ───────────────────────────────────────────────────────────

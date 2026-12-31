@@ -6,6 +6,8 @@
 //
 // Sin interfaz (test/cinco_por_oficio_test.dart). En el móvil, la app Imagen.
 
+import 'aspecto.dart';
+
 /// La canción con la que sale a la jaula.
 enum CancionDeEntrada { epica, rap, flamenco, rock, silencio }
 
@@ -50,3 +52,25 @@ int pagoPorAparicion({required int seguidores, required int tiron}) =>
 /// Avances antes de la pelea en los que el campamento es sagrado: ni
 /// apariciones ni encuentros.
 const int kAvancesSagrados = 7;
+
+// ── Cambiar de imagen entre peleas ─────────────────────────────────────────
+
+/// Zonas tatuadas de cada opción de [kNombresDeTatuajes].
+const List<Set<int>> _zonasTatuadas = [{}, {0}, {1}, {0, 1}, {2}];
+
+/// Cuántas zonas nuevas y cuántas borradas al pasar de un tatuaje a otro.
+(int, int) tatuajesQueCambian(int antes, int despues) {
+  final Set<int> a = _zonasTatuadas[antes], d = _zonasTatuadas[despues];
+  return (d.difference(a).length, a.difference(d).length);
+}
+
+/// Lo que cuesta pasar de [antes] a [despues]: el peluquero, el tinte, la
+/// barba, el tatuador y, para borrar, el láser.
+int costeDeCambiarDeImagen(AspectoElegido antes, AspectoElegido despues) {
+  int c = 0;
+  if (antes.peinado != despues.peinado) c += 40;
+  if (antes.pelo != despues.pelo) c += despues.pelo == kColoresDePelo.length - 1 ? 150 : 60;
+  if (antes.barba != despues.barba) c += 25;
+  final (int nuevas, int borradas) = tatuajesQueCambian(antes.tatuajes, despues.tatuajes);
+  return c + nuevas * 900 + borradas * 700;
+}

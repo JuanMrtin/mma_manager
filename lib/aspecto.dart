@@ -55,6 +55,24 @@ class AspectoElegido {
     );
   }
 
+  /// El que le sale a alguien de su nombre cuando no ha elegido: el mismo que
+  /// pintan los vídeos (`_Aspecto.de`).
+  static AspectoElegido delNombre(String nombre) {
+    int h = 7;
+    for (final int c in nombre.trim().toLowerCase().codeUnits) {
+      h = (h * 31 + c) & 0x3fffffff;
+    }
+    final int piel = h % kColoresDePiel.length;
+    final int tatuajes = (h ~/ 977) % 6;
+    return AspectoElegido(
+      piel: piel,
+      pelo: piel <= 1 ? (h ~/ 53) % (kColoresDePelo.length - 1) : ((h ~/ 53) % 9 == 0 ? 6 : (h ~/ 53) % 3),
+      peinado: (h ~/ 7) % kNombresDePeinado.length,
+      barba: (h ~/ 211) % kNombresDeBarba.length,
+      tatuajes: tatuajes < kNombresDeTatuajes.length ? tatuajes : 0,
+    );
+  }
+
   /// El aspecto elegido de cada peleador, por su nombre. Lo rellena
   /// `Fighter.aspecto`; lo lee el resumen animado.
   static final Map<String, AspectoElegido> registro = {};

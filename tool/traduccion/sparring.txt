@@ -1,0 +1,55 @@
+ES: Se filtra tu sparring
+EN: Your sparring leaks
+PT: Seu sparring vaza
+
+ES: Alguien ha subido el vídeo de tu último sparring y se ve claro lo que preparas. Plan: {0}.
+EN: Someone has uploaded the video of your last sparring and it's obvious what you're preparing. Plan: {0}.
+PT: Alguém publicou o vídeo do seu último sparring e dá para ver o que você está preparando. Plano: {0}.
+
+ES: {0} ya lo ha visto. {1}
+EN: {0} has already seen it. {1}
+PT: {0} já viu. {1}
+
+ES: Su esquina lo mira todo dos veces: un señuelo no les va a engañar.
+EN: His corner checks everything twice: a decoy won't fool them.
+PT: O córner dele confere tudo duas vezes: uma isca não vai enganar.
+
+ES: Su esquina suele creerse lo primero que ve.
+EN: His corner tends to believe the first thing it sees.
+PT: O córner dele costuma acreditar na primeira coisa que vê.
+
+ES: Cambiar de táctica
+EN: Change tactics
+PT: Mudar de tática
+
+ES: Dejarlo como señuelo
+EN: Leave it as a decoy
+PT: Deixar como isca
+
+ES: La pelea ya no está en pie.
+EN: That fight is off.
+PT: Essa luta não existe mais.
+
+ES: Tiras lo trabajado y empiezas otro plan. Contra el de antes ya está preparado: elige uno distinto.
+EN: You scrap the work and start another plan. He's ready for the old one: pick a different one.
+PT: Você joga fora o que treinou e começa outro plano. Para o antigo ele já está pronto: escolha outro.
+
+ES: Sigues enseñando ese plan delante del móvil y preparas otro a puerta cerrada. Elige el de verdad; el doble trabajo cansa.
+EN: You keep showing that plan on camera and drill another behind closed doors. Pick the real one; doing both wears you out.
+PT: Você continua mostrando esse plano na frente do celular e prepara outro a portas fechadas. Escolha o de verdade; trabalhar em dobro cansa.
+
+ES: {0}: se filtra un vídeo de su sparring antes de la pelea con {1}.
+EN: {0}: a sparring video leaks before the fight with {1}.
+PT: {0}: vaza um vídeo de sparring antes da luta com {1}.
+
+ES: Tu señuelo está en la calle. Elige lo que harás de verdad.
+EN: Your decoy is out there. Pick what you'll actually do.
+PT: Sua isca está na rua. Escolha o que você vai fazer de verdade.
+
+ES: Ese plan se ha visto en un vídeo: elige otro.
+EN: That plan was seen in a video: pick another.
+PT: Esse plano apareceu em um vídeo: escolha outro.
+
+ES: Filtrado
+EN: Leaked
+PT: Vazado

@@ -318,6 +318,14 @@ extension _TabGym on _HomeScreenState {
         else
           Tx('Sin pelea, con esta dieta y tu vida, tu cuerpo va hacia ${kg(fondo)}.',
               style: AppTheme.body(size: 12.5, color: AppColors.text)),
+        if (m.etapaDelPeso > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Tx(
+                'Desgaste de tanto cortar: etapa ${m.etapaDelPeso} de 3. Dar el peso te cuesta más y recuperas peor.',
+                key: const Key('etapaDelPeso'),
+                style: AppTheme.body(size: 12.5, color: m.etapaDelPeso >= 2 ? AppColors.danger : AppColors.gold)),
+          ),
         const SizedBox(height: 6),
         Tx('En ${nombrePeso(f.weightClass).toLowerCase()}', style: AppTheme.body(size: 12, color: AppColors.muted, weight: FontWeight.w700)),
         // En el campamento, el agua ya la dice el plan (con el margen de esta

@@ -9,6 +9,9 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import 'cinematicas.dart';
+import 'widgets/cinematica_ui.dart';
+
 import 'fight_engine.dart' show FightEngine, Tactic;
 import 'deportes_de_la_partida.dart';
 import 'deportistas.dart';
@@ -257,6 +260,7 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
         obediencia: m.obedienciaDelPupilo,
         entrenador: m.entrenando ? m.entrenador!.nombre : null,
         salida: antes == 0 ? widget.salida : null,
+        conSalida: antes == 0,
         alSonarCampana: () {
           if (antes == 0) widget.alEmpezar?.call();
         },
@@ -270,9 +274,21 @@ class _TatamiScreenState extends State<TatamiScreen> with TickerProviderStateMix
     await _seguir();
   }
 
+  bool _salidaVista = false;
+
   void _salir() {
     if (kRingDeTorneo[_x.deporte] case final ReglasDeRing r) {
       _pelearEnLaJaula(r);
+      return;
+    }
+    // El primer combate del día, con la salida al tapiz.
+    if (_c.hechos.isEmpty && !_salidaVista && hayCinematicas(context)) {
+      _salidaVista = true;
+      final Fighter yo = m.currentFighter;
+      verCine(context, Cine(tipo: TipoDeCine.salida, nombre: yo.name, apodo: yo.nickname, detalle: _c.nombre, deporte: _x.deporte))
+          .then((_) {
+        if (mounted) _salir();
+      });
       return;
     }
     if (_c.hechos.isEmpty) widget.alEmpezar?.call();

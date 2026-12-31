@@ -21,6 +21,9 @@ const int kAvancesParaElPlan = 6;
 const double kPremioDelPlan = 0.045;
 const double kCastigoDelPlan = 0.02;
 
+/// Lo que da un señuelo que el rival se traga.
+const double kPremioDelSenuelo = 0.025;
+
 String nombreDelPlan(PlanDePelea p) => switch (p) {
       PlanDePelea.derribo => 'Llevarle al suelo',
       PlanDePelea.ritmo => 'Hacerle correr',

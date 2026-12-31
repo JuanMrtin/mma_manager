@@ -1,0 +1,127 @@
+ES: PELEA POR EL TÍTULO
+EN: TITLE FIGHT
+PT: LUTA PELO CINTURÃO
+
+ES: ESTA NOCHE
+EN: TONIGHT
+PT: HOJE À NOITE
+
+ES: NUEVO CAMPEÓN
+EN: NEW CHAMPION
+PT: NOVO CAMPEÃO
+
+ES: Y SIGUE SIENDO CAMPEÓN
+EN: AND STILL CHAMPION
+PT: E SEGUE CAMPEÃO
+
+ES: CAMPEÓN INTERINO
+EN: INTERIM CHAMPION
+PT: CAMPEÃO INTERINO
+
+ES: MEDALLA DE ORO
+EN: GOLD MEDAL
+PT: MEDALHA DE OURO
+
+ES: DEBUT PROFESIONAL
+EN: PRO DEBUT
+PT: ESTREIA PROFISSIONAL
+
+ES: NUEVO CONTRATO
+EN: NEW CONTRACT
+PT: NOVO CONTRATO
+
+ES: HASTA SIEMPRE
+EN: FAREWELL
+PT: ATÉ SEMPRE
+
+ES: ABRE SUS PUERTAS
+EN: NOW OPEN
+PT: ABRE AS PORTAS
+
+ES: SÍ, QUIERO
+EN: I DO
+PT: SIM, ACEITO
+
+ES: ERES PADRE
+EN: YOU'RE A DAD
+PT: VOCÊ É PAI
+
+ES: FIRMADO
+EN: SIGNED
+PT: ASSINADO
+
+ES: contra {0}
+EN: vs {0}
+PT: contra {0}
+
+ES: Cinemáticas
+EN: Cinematics
+PT: Cinemáticas
+
+ES: La salida a la jaula, el cinturón y los momentos grandes, como una escena.
+EN: The cage walk, the belt and the big moments, as a scene.
+PT: A entrada na jaula, o cinturão e os grandes momentos, como uma cena.
+
+ES: Abre {0}
+EN: {0} opens
+PT: {0} abre
+
+ES: El cinturón del pueblo
+EN: The People's Belt
+PT: O cinturão do povo
+
+ES: La comisión ve discutible la decisión contra {0}: habrá revancha.
+EN: The commission finds the decision against {0} debatable: there will be a rematch.
+PT: A comissão considera discutível a decisão contra {0}: haverá revanche.
+
+ES: La comisión no anula la pelea, pero {0} te da la revancha contra {1}.
+EN: The commission does not overturn the fight, but {0} gives you the rematch against {1}.
+PT: A comissão não anula a luta, mas {0} te dá a revanche contra {1}.
+
+ES: REY INTERINO
+EN: INTERIM KING
+PT: REI INTERINO
+
+ES: ¡ORO!
+EN: GOLD!
+PT: OURO!
+
+ES: ¡CAMPEÓN!
+EN: CHAMPION!
+PT: CAMPEÃO!
+
+ES: Campeón interino de {0}
+EN: Interim champion of {0}
+PT: Campeão interino do {0}
+
+ES: EN PORTADA
+EN: COVER STAR
+PT: NA CAPA
+
+ES: ENTREVISTA EXCLUSIVA
+EN: EXCLUSIVE INTERVIEW
+PT: ENTREVISTA EXCLUSIVA
+
+ES: ASÍ SE GANÓ
+EN: HOW IT WAS WON
+PT: COMO FOI A CONQUISTA
+
+ES: Guardada en tu vitrina
+EN: Saved in your trophy case
+PT: Guardada na sua vitrine
+
+ES: PORTADAS
+EN: COVERS
+PT: CAPAS
+
+ES: LONA. {0}. {1}
+EN: =
+PT: =
+
+ES: Te casas con
+EN: You marry
+PT: Você casa com
+
+ES: Nace
+EN: Born
+PT: Nasce

@@ -1,10 +1,8 @@
-// Recurrir a la comisión una decisión que casi todo el mundo vio al revés.
-// Como en la vida real: casi nunca se cambia nada, y cuando pasa, lo normal es
-// que quede en "sin resultado". Aquí las reglas; lo aplica el Manager
+// Recurrir a la comisión una decisión que casi todo el mundo vio al revés. La
+// comisión repasa la pelea (`revisarLasImagenes`, lib/judges.dart): sin suerte.
+// Si el robo fue claro, queda en "sin resultado"; si fue discutible, te dan la
+// revancha; si no, la derrota se queda. Aquí los datos; lo aplica el Manager
 // (sección "RECURRIR UNA DECISIÓN"). (test/recurso_test.dart)
-
-/// De cada cien recursos, los que la comisión acepta.
-const int kRecursoAceptadoPorCien = 10;
 
 /// Lo que cobra el abogado: una décima de la bolsa, entre estos dos.
 const int kAbogadoMinimo = 500;
@@ -29,6 +27,9 @@ class Recurso {
   /// Mes en que se te pasa el plazo para presentarlo.
   final int plazo;
 
+  /// Lo que se ve en las imágenes: 2, sin resultado; 1, revancha; 0, se queda.
+  final int imagenes;
+
   Recurso({
     required this.rival,
     required this.liga,
@@ -39,6 +40,7 @@ class Recurso {
     required this.coste,
     required this.plazo,
     this.resuelve = 0,
+    this.imagenes = 0,
   });
 
   Map<String, dynamic> toJson() => {
@@ -51,6 +53,7 @@ class Recurso {
         'c': coste,
         'z': plazo,
         if (resuelve > 0) 'x': resuelve,
+        if (imagenes > 0) 'v': imagenes,
       };
 
   static Recurso? fromJson(Object? d) {
@@ -67,6 +70,7 @@ class Recurso {
         puestoAntes: n('p'),
         coste: n('c'),
         plazo: n('z'),
-        resuelve: n('x'));
+        resuelve: n('x'),
+        imagenes: n('v'));
   }
 }

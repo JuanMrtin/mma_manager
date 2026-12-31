@@ -14,6 +14,7 @@ class AppPrefs {
   static const _kSonido = 'mma_pref_sonido';
   static const _kVibracion = 'mma_pref_vibracion';
   static const _kAnimaciones = 'mma_pref_animaciones';
+  static const _kCinematicas = 'mma_pref_cinematicas';
   static const _kVestuario = 'mma_pref_vestuario';
   static const _kPeleas3d = 'mma_pref_peleas_3d';
   static const _kPelea2d = 'mma_pref_pelea_2d';
@@ -29,6 +30,12 @@ class AppPrefs {
   static bool sonido = true;
   static bool vibracion = true;
   static bool animaciones = true;
+
+  /// Las escenas de los momentos grandes (widgets/cinematica_ui.dart).
+  static bool cinematicas = true;
+
+  /// Cómo vienen de serie. Las pruebas las apagan: taparían el juego.
+  static bool cinematicasDeSalida = true;
 
   /// Pasar por el vestuario antes de cada pelea (lib/vestuario.dart).
   static bool vestuario = true;
@@ -76,6 +83,7 @@ class AppPrefs {
       sonido = p.getBool(_kSonido) ?? true;
       vibracion = p.getBool(_kVibracion) ?? true;
       animaciones = p.getBool(_kAnimaciones) ?? true;
+      cinematicas = p.getBool(_kCinematicas) ?? cinematicasDeSalida;
       vestuario = p.getBool(_kVestuario) ?? true;
       peleaEn2D = p.getBool(_kPelea2d) ?? enteraDeSalida;
       soloTexto = p.getBool(_kSoloTexto) ?? false;
@@ -168,6 +176,11 @@ class AppPrefs {
   static Future<void> setPeleas3d(bool v) async {
     peleas3d = v;
     await _guardar(_kPeleas3d, v);
+  }
+
+  static Future<void> setCinematicas(bool v) async {
+    cinematicas = v;
+    await _guardar(_kCinematicas, v);
   }
 
   static Future<void> setAnimaciones(bool v) async {

@@ -118,13 +118,29 @@ class _SecuenciaResultadoState extends State<_SecuenciaResultado> {
   late bool _leyendo = widget.engine.seLeenTarjetas;
 
   @override
+  void initState() {
+    super.initState();
+    if (!_leyendo) _verEscenas();
+  }
+
+  /// El cinturón y lo demás, cuando ya se sabe quién ha ganado.
+  void _verEscenas() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) verCinesPendientes(context, widget.manager.cinesPendientes);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     if (_leyendo) {
       return LecturaDecision(
         engine: widget.engine,
         yo: widget.yo,
         rival: widget.rival,
-        alTerminar: () => setState(() => _leyendo = false),
+        alTerminar: () {
+          setState(() => _leyendo = false);
+          _verEscenas();
+        },
       );
     }
     return ConfettiOverlay(

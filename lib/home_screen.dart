@@ -76,6 +76,8 @@ import 'actuacion.dart';
 import 'widgets/informe_rival.dart';
 import 'hitos.dart';
 import 'cartelera.dart';
+import 'cinematicas.dart';
+import 'widgets/cinematica_ui.dart';
 import 'entrevista.dart';
 import 'vida.dart';
 import 'campamento.dart';
@@ -843,6 +845,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
           referee: m.assignedReferee,
           cartel: cartel,
           asaltos: asaltos,
+          porTitulo: _esPorTitulo(opponent) || m.scheduledFight!.interino,
           sinEmpate: m.scheduledFight!.reality,
           pesos: m.pesaje == null ? null : (tu: m.pesaje!.jaula, rival: m.pesaje!.rivalJaula),
           alSonarCampana: () {
@@ -922,6 +925,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
               : m.scheduledFight!.kick ? '$noche  ·  Kickboxing, a 3 asaltos' : '$noche  ·  Boxeo, a 12 asaltos',
           asaltos: otro != null ? m.asaltosDeLaNoche : (m.scheduledFight!.kick ? 3 : 12),
           sinJueces: m.orgDeLaNoche?.sinJueces ?? false,
+          porTitulo: m.scheduledFight!.tituloDeporte,
           recinto: calle ? Recinto.calle : Recinto.deOrg(m.orgDeLaNoche),
           minutosPorAsalto: reglas?.minutos,
           guantes: reglas?.guantes,
@@ -1266,6 +1270,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
             originalContractSize: originalContractSize,
             detalle: resultEngine.resumenOficial,
             decisionPolemica: resultEngine.decisionPolemica,
+            revisionDelRobo: revisarLasImagenes(resultEngine.asaltos),
             bono: bono,
             segundoFinal: resultEngine.segundoFinal,
             sobreLaBocina: resultEngine.sobreLaBocina,
@@ -1408,6 +1413,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       if (resultEngine.wonBy(player) && !resultEngine.seLeenTarjetas) {
         sfx(Sfx.success);
         Haptics.exito();
+      }
+      // Las noches de cinturón tienen su escena: la del interino y la del
+      // pueblo no dejan hito y se apuntan aquí.
+      switch (cinturon) {
+        case _Cinturon.ganado || _Cinturon.puebloGanado:
+          m.cine(TipoDeCine.campeon, detalle: cinturon == _Cinturon.puebloGanado ? 'El cinturón del pueblo' : '');
+        case _Cinturon.interinoGanado:
+          m.cine(TipoDeCine.interino, detalle: m.currentLeague?.name ?? '', manda: true);
+          m.ponerEnPortada('Campeón interino de ${m.currentLeague?.name ?? ''}', interino: true);
+        case _Cinturon.retenido || _Cinturon.interinoRetenido || _Cinturon.puebloRetenido:
+          m.cine(TipoDeCine.retenido);
+        default:
+          break;
       }
       await _mostrarResultado(
         resultEngine,
@@ -1799,8 +1817,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
     _guardarTrasPintar();
     _actualizarPiel();
     // Usar addPostFrameCallback para mostrar diálogos DESPUÉS del rebuild
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
+      // Primero, la escena de lo que acaba de pasar (boda, hijo, contrato...).
+      if (widget.manager.cinesPendientes.isNotEmpty) {
+        if (hayCinematicas(context)) {
+          await verCinesPendientes(context, widget.manager.cinesPendientes);
+          if (!mounted) return;
+        } else {
+          widget.manager.cinesPendientes.clear();
+        }
+      }
       // El fin de carrera manda sobre cualquier otra notificación: si el
       // peleador se ha retirado esta semana no tiene sentido ofrecerle
       // patrocinios ni rescates de deuda.

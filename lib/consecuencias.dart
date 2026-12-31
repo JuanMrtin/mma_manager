@@ -175,6 +175,9 @@ class Consecuencias {
   /// El rival que sabe lo que preparas (0: nadie).
   int sabeTuPlan = 0;
 
+  /// El mes del último vídeo de sparring que se te filtró.
+  int filtracion = 0;
+
   /// Medio año en las montañas, si estás allí (lib/fuera_de_casa.dart).
   FueraDeCasa? fuera;
 
@@ -214,6 +217,7 @@ class Consecuencias {
         if (ultimaGranNoche >= 0) 'granNoche': ultimaGranNoche,
         if (agentesFuera.isNotEmpty) 'agentes': [...agentesFuera],
         if (sabeTuPlan != 0) 'plan': sabeTuPlan,
+        if (filtracion != 0) 'filtracion': filtracion,
         if (fuera != null) 'fuera': fuera!.toJson(),
         if (gimnasio.isNotEmpty) 'gimnasio': [gimnasio, gimnasioDesde],
         if (deQue.isNotEmpty) 'deQue': {...deQue},
@@ -286,6 +290,7 @@ class Consecuencias {
     c.alLimite = (raw['alLimite'] as num?)?.toInt() ?? 0;
     c.ultimaGranNoche = (raw['granNoche'] as num?)?.toInt() ?? -1;
     c.sabeTuPlan = (raw['plan'] as num?)?.toInt() ?? 0;
+    c.filtracion = (raw['filtracion'] as num?)?.toInt() ?? 0;
     c.fuera = FueraDeCasa.fromJson(raw['fuera']);
     if (raw['gimnasio'] case [final String g, final num d]) {
       c

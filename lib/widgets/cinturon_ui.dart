@@ -5,6 +5,7 @@
 // En el cinturón, cada defensa es una piedra más en la placa. Lo que ya no está
 // en casa se ve apagado, con su hueco.
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -480,4 +481,27 @@ class _Trofeo extends CustomPainter {
 
   @override
   bool shouldRepaint(_Trofeo o) => o.tipo != tipo || o.metal != metal || o.piel != piel || o.cual != cual || o.detalle != detalle;
+}
+
+/// La misma pieza como imagen, para las cinemáticas (widgets/cinematica_ui.dart).
+ui.Image dibujarPiezaDeCine({
+  required TipoDePieza tipo,
+  required Ambito ambito,
+  required double ancho,
+  String org = '',
+  String siglas = '',
+  String peso = '',
+}) {
+  final bool cinturon = tipo == TipoDePieza.cinturon;
+  final Size s = Size(ancho, cinturon ? ancho * 0.44 : ancho);
+  final PromoSkin piel = org.isEmpty ? PromoSkin.brand : PromoSkin.of(org);
+  final CustomPainter pintor = cinturon
+      ? _Cinturon(org, siglas, peso, _metalDe(ambito), ambito, piel, 0)
+      : _Trofeo(tipo, _metalDe(ambito), piel, 7, '');
+  final ui.PictureRecorder grabadora = ui.PictureRecorder();
+  pintor.paint(Canvas(grabadora, Offset.zero & s), s);
+  final ui.Picture dibujo = grabadora.endRecording();
+  final ui.Image imagen = dibujo.toImageSync(s.width.ceil(), s.height.ceil());
+  dibujo.dispose();
+  return imagen;
 }

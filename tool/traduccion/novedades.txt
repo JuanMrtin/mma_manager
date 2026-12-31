@@ -1844,9 +1844,9 @@ ES: Campeón interino
 EN: Interim champion
 PT: Campeão interino
 
-ES: Casi toda la prensa te vio ganar a {0} y los jueces se la dieron a él. Puedes recurrir a la comisión: casi nunca cambia nada y, cuando pasa, la pelea queda en "sin resultado". El abogado cobra ${1}.
-EN: Almost all the press had you beating {0} and the judges gave it to him. You can appeal to the commission: it almost never changes anything and, when it does, the fight becomes a "no contest". The lawyer charges ${1}.
-PT: Quase toda a imprensa viu você vencer {0} e os juízes deram para ele. Você pode recorrer à comissão: quase nunca muda nada e, quando muda, a luta fica "sem resultado". O advogado cobra ${1}.
+ES: Casi toda la prensa te vio ganar a {0} y los jueces se la dieron a él. Puedes recurrir a la comisión: repasará la pelea asalto a asalto. Si el robo está claro, queda en "sin resultado"; si es discutible, te dan la revancha. El abogado cobra ${1}.
+EN: Almost all the press had you beating {0} and the judges gave it to him. You can appeal to the commission: it will review the fight round by round. If the robbery is clear, it becomes a "no contest"; if it is debatable, you get the rematch. The lawyer charges ${1}.
+PT: Quase toda a imprensa viu você vencer {0} e os juízes deram para ele. Você pode recorrer à comissão: ela vai rever a luta assalto por assalto. Se o roubo for claro, fica "sem resultado"; se for discutível, você ganha a revanche. O advogado cobra ${1}.
 
 ES: Cinturón del Pueblo
 EN: People's Belt
@@ -2136,9 +2136,9 @@ ES: UNO QUIERE IRSE
 EN: ONE WANTS TO LEAVE
 PT: UM QUER IR EMBORA
 
-ES: Un robo se puede recurrir a la comisión: casi nunca cambia nada y, cuando pasa, queda en "sin resultado".
-EN: A robbery can be appealed to the commission: it almost never changes anything and, when it does, it becomes a "no contest".
-PT: Dá para recorrer de um roubo na comissão: quase nunca muda nada e, quando muda, fica "sem resultado".
+ES: Un robo se puede recurrir a la comisión: repasa los asaltos y, si está claro, queda en "sin resultado"; si es discutible, hay revancha.
+EN: A robbery can be appealed to the commission: it reviews the rounds and, if it is clear, it becomes a "no contest"; if debatable, there is a rematch.
+PT: Dá para recorrer de um roubo na comissão: ela revê os assaltos e, se for claro, fica "sem resultado"; se for discutível, há revanche.
 
 ES: Un sparring como él
 EN: A sparring partner like him

@@ -1,0 +1,87 @@
+ES: Con menos de dieciocho, sin tatuajes.
+EN: Under eighteen, no tattoos.
+PT: Com menos de dezoito, sem tatuagens.
+
+ES: Es la semana de la pelea: no toca cambiar nada.
+EN: It's fight week: no changes now.
+PT: É a semana da luta: nada de mudanças agora.
+
+ES: Un tatuaje nuevo tiene que curarse antes de entrenar fuerte: con la pelea tan cerca, no.
+EN: A new tattoo has to heal before hard training: not with the fight this close.
+PT: Uma tatuagem nova precisa cicatrizar antes do treino forte: com a luta tão perto, não.
+
+ES: No te llega el dinero para eso.
+EN: You can't afford that.
+PT: Você não tem dinheiro para isso.
+
+ES: Cambio hecho por ${0}. Las redes ya lo comentan.
+EN: Done for ${0}. Social media is already talking.
+PT: Mudança feita por ${0}. As redes já estão comentando.
+
+ES: {0} +{1} seguidores.
+EN: {0} +{1} followers.
+PT: {0} +{1} seguidores.
+
+ES: ¿Otro cambio de imagen, {0}? Ya no sé quién va a salir a pelear.
+EN: Another new look, {0}? I no longer know who's walking out to fight.
+PT: Outra mudança de visual, {0}? Já não sei quem vai sair para lutar.
+
+ES: Tatuaje nuevo para {0}. Ojalá traiga nuevas victorias.
+EN: New ink for {0}. Hope it brings new wins.
+PT: Tatuagem nova para {0}. Tomara que traga novas vitórias.
+
+ES: {0} estrena tatuaje. Ya lo quiero en una camiseta. 🔥
+EN: {0} shows off new ink. I want it on a T-shirt. 🔥
+PT: {0} estreia tatuagem. Já quero numa camiseta. 🔥
+
+ES: El platino de {0} se ve desde la última fila. Ahora a ganar con él 👀
+EN: You can spot {0}'s platinum from the back row. Now go win with it 👀
+PT: O platinado de {0} se vê da última fileira. Agora é ganhar com ele 👀
+
+ES: {0} se está borrando un tatuaje con láser. Cosas que pasan.
+EN: {0} is getting a tattoo lasered off. It happens.
+PT: {0} está apagando uma tatuagem a laser. Acontece.
+
+ES: {0} cambia de peinado después de perder. A mí me interesa más lo que cambie al competir.
+EN: {0} changes hairstyle after a loss. I care more about what changes when competing.
+PT: {0} muda o penteado depois de perder. Me interessa mais o que muda na hora de competir.
+
+ES: Nuevo peinado de {0}. Entra por los ojos antes de que suene la campana.
+EN: New haircut for {0}. Looks the part before the bell even rings.
+PT: Penteado novo de {0}. Já chama atenção antes do gongo.
+
+ES: {0} se quita la barba y parece otro. Cinco años menos.
+EN: {0} shaves the beard and looks like someone else. Five years younger.
+PT: {0} tira a barba e parece outro. Cinco anos a menos.
+
+ES: La barba de {0} ya impone más que su mirada. 😄
+EN: {0}'s beard is now scarier than the stare. 😄
+PT: A barba de {0} já impõe mais que o olhar. 😄
+
+ES: {0} llega con look nuevo a la cita con {1}. Que no sea lo único nuevo.
+EN: {0} shows up with a new look for the date with {1}. Hope that's not the only new thing.
+PT: {0} chega de visual novo ao encontro com {1}. Que não seja a única novidade.
+
+ES: Peinado, barba y tatuajes
+EN: Hair, beard and tattoos
+PT: Penteado, barba e tatuagens
+
+ES: Así se te ve en la jaula. En las redes se nota.
+EN: This is how you look in the cage. Social media notices.
+PT: É assim que você aparece no octógono. Nas redes se nota.
+
+ES: Cambiar de imagen
+EN: Change your look
+PT: Mudar o visual
+
+ES: Un tatuaje nuevo necesita unas semanas sin golpes. Borrarlo se hace con láser.
+EN: A new tattoo needs a few weeks without getting hit. Removing it takes a laser.
+PT: Uma tatuagem nova precisa de umas semanas sem pancada. Para apagar, só a laser.
+
+ES: Sin cambios
+EN: No changes
+PT: Sem mudanças
+
+ES: Hacer el cambio · {0}
+EN: Make the change · {0}
+PT: Fazer a mudança · {0}

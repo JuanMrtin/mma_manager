@@ -271,3 +271,26 @@ class Veredicto {
     return (null, tecnica ? 'Empate Técnico' : 'Empate Dividido');
   }
 }
+
+/// Lo que la comisión ve al repasar una derrota de A a las tarjetas, sin
+/// manías ni suerte: 2, un robo claro (ganó la mayoría de los asaltos con
+/// claridad y ninguno fue claramente del otro); 1, discutible (le sacó más
+/// asaltos y más en total); 0, la tarjeta se sostiene.
+int revisarLasImagenes(List<ResumenAsalto> asaltos) {
+  if (asaltos.isEmpty) return 0;
+  int mios = 0, suyos = 0;
+  double a = 0, b = 0;
+  for (final r in asaltos) {
+    final double ea = Juez.neutral._efectivo(r.a), eb = Juez.neutral._efectivo(r.b);
+    a += ea;
+    b += eb;
+    final double ventaja = (ea - eb) / (ea + eb + 1);
+    if (ventaja > 0.12) {
+      mios++;
+    } else if (ventaja < -0.12) {
+      suyos++;
+    }
+  }
+  if (mios * 2 > asaltos.length && suyos == 0) return 2;
+  return mios > suyos && a > b ? 1 : 0;
+}

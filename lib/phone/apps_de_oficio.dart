@@ -25,6 +25,7 @@ import '../widgets/tx.dart';
 import '../agencia_pro.dart' show valorDeMercado;
 import '../world_sim.dart' show ligaDeEtiqueta;
 import '../widgets/por_partes.dart';
+import 'cambio_de_imagen.dart';
 
 part 'apps_realismo.dart';
 
@@ -114,6 +115,18 @@ class _AppImagenState extends _EstadoDeApp<AppImagen> {
                 }()),
               ),
             ),
+        ],
+      ),
+      PanelCard(
+        etiqueta: 'Tu aspecto',
+        icono: Icons.content_cut,
+        children: [
+          linea('Peinado, barba y tatuajes', 'Así se te ve en la jaula. En las redes se nota.',
+              trailing: boton('Cambiar', () async {
+                await Navigator.of(context).push(MaterialPageRoute<void>(
+                    builder: (_) => CambioDeImagenScreen(manager: m, alCambiar: widget.alCambiar)));
+                if (mounted) setState(() {});
+              }, key: const Key('cambiarImagen'))),
         ],
       ),
       PanelCard(

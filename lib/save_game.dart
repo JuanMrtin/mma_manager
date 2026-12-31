@@ -51,6 +51,7 @@ import 'variador.dart';
 import 'videos.dart';
 import 'noche.dart';
 import 'hitos.dart';
+import 'portadas.dart';
 import 'cercanos.dart';
 import 'vida.dart';
 import 'campamento.dart';
@@ -1121,6 +1122,7 @@ class SaveGame {
     'ritmoCorte': m.ritmoDeCorte.index,
     'pesoReciente': m.pesoReciente,
     'fallosDePeso': m.fallosDePeso,
+    'cargaDePeso': [m.cargaDePeso, m.medicoRecomendoSubir ? 1 : 0],
     'anoHacienda': m.anoDeHacienda,
     'subidaObligada': m.subidaObligada,
     'rangosEnOtrosPesos': m.rangosEnOtrosPesos,
@@ -1209,6 +1211,7 @@ class SaveGame {
     'charlasRecientes': m.charlasRecientes,
     'semanaDePeleaAvisada': m.semanaDePeleaAvisada,
     'hitos': [for (final h in m.hitos) h.toJson()],
+    'portadas': [for (final p in m.portadas) p.toJson()],
     'fotosDelMes': [for (final f in m.fotosDelMes) f.toJson()],
     'vida': m.vida.toJson(),
     'casa': m.casa.toJson(),
@@ -1281,6 +1284,7 @@ class SaveGame {
     'desconectadoDeRedes': m.desconectadoDeRedes,
     'ultimoEncuentro': m.ultimoEncuentro,
     'ultimaAparicion': m.ultimaAparicion,
+    'cambioDeImagen': m.ultimoCambioDeImagen,
     'rivalesEstudiados': [...m.rivalesEstudiados],
     'candidatosDePrueba': m.candidatosDePrueba,
     'ultimasPruebas': m.ultimasPruebas,
@@ -1504,6 +1508,7 @@ class SaveGame {
       'nacional': s.nacional,
       'plan': s.plan,
       'avancesConPlan': s.avancesConPlan,
+      if (s.planFiltrado >= 0) 'filtrado': [s.planFiltrado, s.senuelo ? 1 : 0],
       'videoDelRival': s.videoDelRival,
       'ruedaCaliente': s.ruedaCaliente,
       'campamento': s.campamento,
@@ -1548,6 +1553,8 @@ class SaveGame {
       ..nacional = sf['nacional'] == true
       ..plan = _i(sf['plan'], -1)
       ..avancesConPlan = _i(sf['avancesConPlan'], 0)
+      ..planFiltrado = _i((sf['filtrado'] as List?)?.elementAtOrNull(0), -1)
+      ..senuelo = (sf['filtrado'] as List?)?.elementAtOrNull(1) == 1
       ..videoDelRival = sf['videoDelRival'] == true
       ..ruedaCaliente = sf['ruedaCaliente'] == true
       ..campamento = _i(sf['campamento'], 0)
@@ -1879,6 +1886,7 @@ class SaveGame {
     m.charlasRecientes = [for (final x in (d['charlasRecientes'] as List? ?? const [])) '$x'];
     m.semanaDePeleaAvisada = d['semanaDePeleaAvisada'] as String? ?? '';
     m.hitos = [for (final h in (d['hitos'] as List? ?? const [])) ?Hito.fromJson(h)];
+    m.portadas = [for (final p in (d['portadas'] as List? ?? const [])) ?Portada.fromJson(p)];
     m.fotosDelMes = [for (final f in (d['fotosDelMes'] as List? ?? const [])) ?FotoDelMes.fromJson(f)];
     m.vida = Vida.fromJson(d['vida']);
     m.casa = TuGente.fromJson(d['casa']);
@@ -2008,6 +2016,7 @@ class SaveGame {
     m.desconectadoDeRedes = d['desconectadoDeRedes'] == true;
     m.ultimoEncuentro = _i(d['ultimoEncuentro'], -99);
     m.ultimaAparicion = _i(d['ultimaAparicion'], -99);
+    m.ultimoCambioDeImagen = _i(d['cambioDeImagen'], -99);
     m.rivalesEstudiados = {for (final x in (d['rivalesEstudiados'] as List? ?? const [])) '$x'};
     m.candidatosDePrueba = [for (final x in (d['candidatosDePrueba'] as List? ?? const [])) '$x'];
     m.ultimasPruebas = _i(d['ultimasPruebas'], -99);
@@ -2157,6 +2166,10 @@ class SaveGame {
     m.ritmoDeCorte = RitmoDeCorte.values[_i(d['ritmoCorte'], 1).clamp(0, RitmoDeCorte.values.length - 1)];
     m.pesoReciente = [for (final x in (d['pesoReciente'] as List?) ?? const []) (x as num).toDouble()];
     m.fallosDePeso = _i(d['fallosDePeso'], 0);
+    if (d['cargaDePeso'] case [final num c, final num r]) {
+      m.cargaDePeso = c.toInt();
+      m.medicoRecomendoSubir = r == 1;
+    }
     m.anoDeHacienda = _i(d['anoHacienda'], 0);
     m.subidaObligada = d['subidaObligada'] as bool? ?? false;
     m.rangosEnOtrosPesos

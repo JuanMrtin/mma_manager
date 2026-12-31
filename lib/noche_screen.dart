@@ -104,6 +104,7 @@ class _NocheScreenState extends State<NocheScreen> {
     final NocheEnCurso n = m.nocheEnCurso!;
     final Object? fin = await Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => FightScreen(
+        conSalida: false,
         playerFighter: suyo,
         momentosEnVideo: true,
         opponentFighter: rival,

@@ -49,6 +49,8 @@ import 'name_editor_screen.dart';
 import 'dart:ui' as ui;
 import 'app_lang.dart';
 import 'app_prefs.dart';
+import 'cinematicas.dart';
+import 'widgets/cinematica_ui.dart';
 import 'crash_log.dart';
 import 'theme/app_theme.dart';
 import 'theme/marca.dart';
@@ -3003,7 +3005,14 @@ class FightScreen extends StatefulWidget {
     this.deporte,
     this.vigilaA = 0,
     this.salida,
+    this.porTitulo = false,
+    this.conSalida = true,
   });
+
+  /// Si es por un cinturón, y si se ve la salida a la jaula al sonar la
+  /// campana (en una noche de muchas peleas, no).
+  final bool porTitulo;
+  final bool conSalida;
 
   /// Con lo que sales del vestuario (lib/vestuario.dart); null, se decide aquí.
   final SalidaDelVestuario? salida;
@@ -3072,6 +3081,8 @@ class FightScreen extends StatefulWidget {
 
 class _FightScreenState extends State<FightScreen>
     with TickerProviderStateMixin {
+  /// La campana solo suena una vez, aunque se toque dos veces.
+  bool _saliendoALaJaula = false;
   late FightEngine engine;
 
   /// El dado de si el pupilo hace caso: aparte del de la pelea.
@@ -4939,13 +4950,31 @@ class _FightScreenState extends State<FightScreen>
                   sonido: Sfx.bell,
                   color: AppColors.oroLogo,
                   onColor: Marca.tinta,
-                  onPressed: () {
+                  onPressed: () async {
+                    if (_saliendoALaJaula) return;
+                    _saliendoALaJaula = true;
                     Haptics.confirma();
                     widget.alSonarCampana?.call();
                     _alVestuario();
                     if (widget.salida case final SalidaDelVestuario s) {
                       playerTactic = s.tactica;
                       _darConsejo(s.consejo);
+                    }
+                    if (widget.conSalida && hayCinematicas(context)) {
+                      final Fighter yo = widget.playerFighter;
+                      await verCine(
+                          context,
+                          Cine(
+                            tipo: TipoDeCine.salida,
+                            nombre: yo.name,
+                            apodo: yo.nickname,
+                            rival: widget.opponentFighter.name,
+                            detalle: widget.cartel,
+                            record: widget.deporte == null ? '${yo.wins}-${yo.losses}-${yo.draws}' : '',
+                            deporte: widget.deporte,
+                            porTitulo: widget.porTitulo,
+                          ));
+                      if (!mounted) return;
                     }
                     setState(() => _presentacion = false);
                   },
@@ -5419,6 +5448,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
             }),
             _interruptor('Animaciones', 'Apagadas, todo aparece ya colocado.', AppPrefs.animaciones, (v) async {
               await AppPrefs.setAnimaciones(v);
+              if (mounted) setState(() {});
+            }),
+            _interruptor('Cinemáticas', 'La salida a la jaula, el cinturón y los momentos grandes, como una escena.',
+                AppPrefs.cinematicas, (v) async {
+              await AppPrefs.setCinematicas(v);
               if (mounted) setState(() {});
             }),
             _interruptor('Vestuario', 'La charla y el estudio del rival antes de salir a pelear.', AppPrefs.vestuario, (v) async {

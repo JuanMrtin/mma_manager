@@ -2,7 +2,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mma_manager/azar.dart';
+import 'package:mma_manager/consecuencias.dart';
 import 'package:mma_manager/fighter.dart';
+import 'package:mma_manager/judges.dart';
 import 'package:mma_manager/league.dart';
 import 'package:mma_manager/manager.dart';
 import 'package:mma_manager/recurso.dart';
@@ -34,12 +36,12 @@ Manager _en() {
 }
 
 /// Pierde una decisión polémica contra el #4.
-Fighter _robo(Manager m) {
+Fighter _robo(Manager m, {int imagenes = 2}) {
   final Fighter rival = m.getLeagueRanking(m.currentLeague!).firstWhere((f) => f.rank == 4);
   m.scheduledFight = ScheduledFight(rival, m.week, m.month, m.year, 20000);
   m.resolveProfessionalFight(
       opponent: rival, playerWon: false, isDraw: false, winMethod: 'DEC', round: 3,
-      finalPurse: 20000, originalContractSize: 8, decisionPolemica: true);
+      finalPurse: 20000, originalContractSize: 8, decisionPolemica: true, revisionDelRobo: imagenes);
   return rival;
 }
 
@@ -104,29 +106,48 @@ void main() {
     expect(m.currentFighter.history.first.result, 'L');
   });
 
-  test('cuando la comisión lo acepta, la pelea queda sin resultado y recuperas el puesto', () {
-    bool visto = false;
-    for (int semilla = 1; semilla <= 80 && !visto; semilla++) {
-      sembrarAzar(semilla);
-      final m = _en();
-      final Fighter rival = _robo(m);
-      final int derrotas = m.currentFighter.losses;
-      final int suyas = rival.wins;
-      m.recurso!.resuelve = m.mesDeHoy;
-      m.pendingEvent = null;
-      m.advanceWeek();
-      expect(m.recurso, isNull);
-      final FightRecord mia = m.currentFighter.history.firstWhere((h) => h.opponentName == rival.name);
-      if (mia.result != 'NC') {
-        expect(mia.result, 'L');
-        continue;
-      }
-      visto = true;
-      expect(m.currentFighter.losses, derrotas - 1);
-      expect(m.delMundo(rival.name)!.wins, lessThanOrEqualTo(suyas - 1));
-      expect(m.currentFighter.rank, lessThanOrEqualTo(6));
-    }
-    expect(visto, isTrue, reason: 'una de cada diez: en ochenta intentos tiene que salir');
+  /// Presenta el recurso y deja que la comisión conteste.
+  FightRecord contesta(Manager m, Fighter rival) {
+    m.recurso!.resuelve = m.mesDeHoy;
+    m.pendingEvent = null;
+    m.advanceWeek();
+    expect(m.recurso, isNull);
+    return m.currentFighter.history.firstWhere((h) => h.opponentName == rival.name);
+  }
+
+  test('con un robo claro, sin resultado y recuperas el puesto', () {
+    final m = _en();
+    final Fighter rival = _robo(m);
+    final int derrotas = m.currentFighter.losses;
+    final int suyas = rival.wins;
+    expect(contesta(m, rival).result, 'NC');
+    expect(m.currentFighter.losses, derrotas - 1);
+    expect(m.delMundo(rival.name)!.wins, lessThanOrEqualTo(suyas - 1));
+    expect(m.currentFighter.rank, lessThanOrEqualTo(6));
+  });
+
+  test('si es discutible, la derrota se queda y hay revancha', () {
+    final m = _en();
+    final Fighter rival = _robo(m, imagenes: 1);
+    expect(contesta(m, rival).result, 'L');
+    expect(m.peleaHablada(rival.name) || m.scheduledFight?.opponent.name == rival.name, isTrue);
+  });
+
+  test('si la tarjeta se sostiene, no cambia nada', () {
+    final m = _en();
+    final Fighter rival = _robo(m, imagenes: 0);
+    expect(contesta(m, rival).result, 'L');
+    expect(m.consecuencias.prometida, isNull);
+  });
+
+  test('lo que ve la comisión sale de la pelea, sin suerte', () {
+    LadoAsalto lado(double dano, int golpes) => LadoAsalto(
+        dano: dano, golpes: golpes, derribos: 0, caidas: 0, sumisiones: 0, control: 0, presion: 0, ultimoMinuto: 0, minutos: 0);
+    ResumenAsalto asalto(double a, double b) => ResumenAsalto(numero: 1, a: lado(a, a.round()), b: lado(b, b.round()));
+    expect(revisarLasImagenes([asalto(30, 12), asalto(28, 14), asalto(25, 10)]), 2);
+    expect(revisarLasImagenes([asalto(30, 12), asalto(28, 14), asalto(10, 25)]), 1);
+    expect(revisarLasImagenes([asalto(10, 25), asalto(12, 28), asalto(30, 12)]), 0);
+    expect(revisarLasImagenes([]), 0);
   });
 
   test('el recurso se guarda', () async {
