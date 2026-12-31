@@ -8,7 +8,6 @@ part of 'escena.dart';
 Map<String, (double, String)> medirElMovimiento2D(int peleas, {int semilla = 1}) {
   final Map<String, (double, String)> peor = {};
   final Random r = Random(semilla);
-  int detalles = 0;
   const double paso = 16;
   for (int pelea = 0; pelea < peleas; pelea++) {
     int reloj = 0, pared = 0;
@@ -181,8 +180,8 @@ Map<String, (double, String)> medirElMovimiento2D(int peleas, {int semilla = 1})
           anota('$de cabeza', (h.cabeza - p.cabeza).distance / paso * 1000);
           final double salto = max((h.cadera - p.cadera).distance, (h.cabeza - p.cabeza).distance) / paso * 1000;
           final _Postura? pp = antesP[q];
-          if (q < 2 && salto > 7 && pp != null && detalles < 14) {
-            detalles++;
+          final String cual = 'detalle|${donde.split(' ').first}';
+          if (q < 2 && salto > 5 && pp != null && salto > (peor[cual]?.$1 ?? 0)) {
             String f(_Postura o) => 'x${o.x.toStringAsFixed(2)} h${o.alto.toStringAsFixed(2)} m${o.mira.toStringAsFixed(2)} '
                 't${o.tronco.round()} c${o.cabeza.round()}';
             final String claves = [
@@ -190,7 +189,7 @@ Map<String, (double, String)> medirElMovimiento2D(int peleas, {int semilla = 1})
                 if ((c.t * total - ms).abs() < 260)
                   '[${(c.t * total).round()} a:${f(c.a)} / r:${f(c.r)} ${c.capas.name}]'
             ].join(' ');
-            peor['detalle $detalles $caso q$q'] = (salto, '${f(pp)} -> ${f(po)} claves $claves');
+            peor[cual] = (salto, '$caso q$q ${f(pp)} -> ${f(po)} claves $claves');
           }
         }
         antesH = ahora;
