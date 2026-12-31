@@ -6,6 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mma_manager/app_lang.dart';
 import 'package:mma_manager/app_prefs.dart';
+import 'package:mma_manager/despues_screen.dart';
+import 'package:mma_manager/disciplinas.dart';
+import 'package:mma_manager/widgets/selector_de_rol.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/hitos.dart';
 import 'package:mma_manager/home_screen.dart';
@@ -141,11 +144,52 @@ void main() {
     Tutorial.instancia.saltar();
   });
 
+  testWidgets('tarjetas pegadas: negocios', (t) async {
+    t.view.physicalSize = const Size(360 * 3, 780 * 3);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    for (final Rol rol in [Rol.resumen, Rol.mesa, Rol.promotora, Rol.agencia]) {
+      Future<void> abre() async {
+        final m = carreraConDinero(dinero: 640000);
+        m.retire('Se retira', voluntaria: true);
+        m.empezarComoComentarista();
+        m.empezarComoPromotor(plantillaInicial: 12);
+        m.empezarComoManager(clientesIniciales: 2);
+        await t.pumpWidget(MaterialApp(key: UniqueKey(), theme: AppTheme.theme, home: DespuesScreen(manager: m, rolInicial: rol)));
+        await _esperar(t);
+      }
+
+      await abre();
+      await _recorre(t, 'negocios · ${rol.name}');
+      final List<String> paginas = [
+        for (final w in t.allWidgets)
+          if (w.key case ValueKey<String> k)
+            if (k.value.startsWith('pagina-')) k.value,
+      ];
+      for (final String pagina in paginas) {
+        await abre();
+        if (!await _toca(t, find.byKey(Key(pagina)))) continue;
+        await _recorre(t, 'negocios · ${rol.name} · $pagina');
+        for (final String chip in _chips(t)) {
+          await abre();
+          await _toca(t, find.byKey(Key(pagina)));
+          if (!await _toca(t, find.byKey(Key(chip)))) continue;
+          await _recorre(t, 'negocios · ${rol.name} · $pagina · $chip');
+        }
+      }
+    }
+    debugPrint('FIN negocios: ${_vistas.length} avisos en total');
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 8));
+  }, timeout: const Timeout(Duration(minutes: 8)));
+
   for (final (String caso, Manager Function() hacer) in [
     ('nueva', () => carreraConDinero(dinero: 640000)),
     ('veterano', _llena),
     ('con pelea', _conPelea),
     ('entrenador', _entrenador),
+    ('boxeo', () => _llena()..empezarEn(Deporte.boxeo)),
+    ('judo', () => carreraConDinero(dinero: 640000)..empezarEn(Deporte.judo)),
   ]) {
     testWidgets('tarjetas pegadas: $caso', (t) async {
       t.view.physicalSize = const Size(360 * 3, 780 * 3);
