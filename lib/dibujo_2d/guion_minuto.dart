@@ -316,7 +316,10 @@ Tramo guionDelMinuto({
     return hechos;
   }
 
-  final bool acabaEnElSuelo = gana != null && fin!.porGolpe && _enElSueloDe(acaba);
+  // Con suelo, una parada por golpes es siempre con el otro tendido y sin
+  // defenderse: si el final le pilla de pie, primero se va a la lona.
+  final bool aLaLona = gana != null && fin!.porGolpe && !fin.cae && armas.suelo && !_enElSueloDe(acaba);
+  final bool acabaEnElSuelo = gana != null && fin!.porGolpe && (_enElSueloDe(acaba) || aLaLona);
   final int golpesDeRemate = gana == null || !fin!.porGolpe ? 0 : (acabaEnElSuelo ? 4 : (fin.cae ? 1 : 3));
   final int delRemate = golpesDeRemate == 0 ? 0 : reserva(gana!, golpesDeRemate);
   final List<bool> conGolpeLaCaida = [for (int q = 0; q < 2; q++) caidas[q] > 0 && reserva(q, 1) == 1];
@@ -444,11 +447,21 @@ Tramo guionDelMinuto({
   // Cómo acaba.
   if (fin != null && gana != null) {
     if (fin.porLlave) {
-      pasos.add(paso(gana, Accion.intentoDeSumision, p, variante: _llaveDelArma(fin.arma)));
+      // Con su tiempo: se aprieta, el círculo se llena entero y se rinde.
+      pasos.add(paso(gana, Accion.intentoDeSumision, p, variante: _llaveDelArma(fin.arma), ritmo: 2.4));
     } else if (fin.porGolpe) {
+      if (aLaLona && !_enElSueloDe(p)) {
+        pasos.add(paso(gana, _golpeDe(Zona.cabeza, p, armas, r).$1, p, ritmo: 1.2));
+        p = FightState.groundMount;
+        pasos.add(paso(gana, Accion.caida, p, variante: 9, ritmo: 1.3));
+        arriba = gana;
+      }
       // Para acabarlo desde el suelo hay que estar encima.
       if (_enElSueloDe(p) && arriba != gana) pasos.add(paso(gana, Accion.raspado, p));
-      final (Accion a, Zona z, int? v) = _remate(fin.arma, p, armas);
+      final bool enLaLona = armas.suelo && _enElSueloDe(p);
+      // En la lona se remata con las manos (o el codo), encima de él.
+      final (Accion a, Zona z, int? v) =
+          enLaLona ? (Accion.golpeEnElSuelo, Zona.cabeza, null) : _remate(fin.arma, p, armas);
       // No es un golpe suelto. En el suelo, los que hacen falta; de pie, si no
       // lo tumba, la ráfaga que obliga al árbitro a meterse.
       final List<(Accion, Zona, int?)> remate = [
@@ -461,7 +474,8 @@ Tramo guionDelMinuto({
       // Cuentan los guardados; si sobran, van en los primeros.
       final int extra = max(0, delRemate - remate.length);
       for (int i = 0; i < remate.length; i++) {
-        final (Accion x, Zona zx, int? vx) = remate[i];
+        final (Accion x, Zona zx, int? base) = remate[i];
+        final int? vx = enLaLona ? 10 + (fin.arma == ArmaDeFinal.codo ? 1 : (i.isEven ? 0 : 2)) : base;
         final int cuenta = (i < delRemate ? 1 : 0) + (i == 0 ? extra : 0);
         final bool ultimo = i == remate.length - 1;
         pasos.add(paso(gana, x, p,

@@ -250,7 +250,16 @@ void main() {
         expect(fin.variante, greaterThan(1), reason: m);
         expect(fin.dura, greaterThan(Accion.celebracion.ms * 1.8), reason: m);
       }
-      // Parada de pie: antes, una ráfaga, no un golpe suelto.
+      // En la jaula una parada es con el otro en la lona: si le pillan de pie,
+      // cae, el que gana se le echa encima y remata.
+      final parada = con(FinDeLaPelea2D.del('TKO', true, null));
+      expect(parada.where((s) => s.accion == Accion.caida && s.variante == 9), hasLength(1));
+      expect(parada.sublist(parada.length - 5, parada.length - 1).map((s) => s.accion), everyElement(Accion.golpeEnElSuelo));
+      // La llave que acaba se ve entera: con su tiempo.
+      final llave = con(FinDeLaPelea2D.del('SUB', true, null), estado: FightState.groundBack);
+      expect(llave[llave.length - 2].accion, Accion.intentoDeSumision);
+      expect(llave[llave.length - 2].dura, greaterThan(Accion.intentoDeSumision.ms * 2));
+      // Antes de parar, una ráfaga, no un golpe suelto.
       final ko = con(FinDeLaPelea2D.del('TKO', true, null));
       expect(ko.sublist(ko.length - 4, ko.length - 1).map((s) => (s.quien, s.acierta)), everyElement((0, true)));
       expect(con(FinDeLaPelea2D.del('KO', false, null), estado: FightState.groundMount).last.accion, Accion.celebracion);
