@@ -275,6 +275,27 @@ class _Montador {
   _Capas _capasDelSuelo() => sitio == _Sitio.suelo && arriba == 1 ? _Capas.receptorDelante : _Capas.normal;
 
   /// Cómo están cuando nadie hace nada.
+  /// Elige la manera de estar en el suelo más parecida a la de la última
+  /// clave, para que volver a la postura de reposo no sea un salto.
+  void verComoEstan() {
+    if (claves.isEmpty || sitio != _Sitio.suelo) return;
+    final _Par u = (claves.last.a, claves.last.r);
+    final double ux = (u.$1.x + u.$2.x) / 2;
+    double lejos(int v) {
+      final _Par p = _lados(arriba, _enElSuelo(posSuelo, v).$1, _enElSuelo(posSuelo, v).$2);
+      final double px = (p.$1.x + p.$2.x) / 2;
+      double una(_Postura de, _Postura a) =>
+          ((de.x - ux) - (a.x - px)).abs() + (de.alto - a.alto).abs() * 2 + (de.mira - a.mira).abs();
+      return una(u.$1, p.$1) + una(u.$2, p.$2);
+    }
+
+    int mejor = ver;
+    for (int v = ver + 1; v < ver + 6; v++) {
+      if (lejos(v) < lejos(mejor) - 0.05) mejor = v;
+    }
+    ver = mejor;
+  }
+
   _Par neutro() => switch (sitio) {
         _Sitio.pie => (_mover(_suPlante(_base(-0.30), plante0), rumbo), _mover(_suPlante(_base(0.30, -1), plante1), rumbo)),
         _Sitio.clinch => (_mover(_clinchP.en(-0.17), rumbo), _mover(_clinchP.en(0.17, -1), rumbo)),

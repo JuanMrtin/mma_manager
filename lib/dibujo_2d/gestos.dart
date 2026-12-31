@@ -954,7 +954,7 @@ extension _Gestos on _Montador {
     }
 
     /// Sumisión: se agarran, aprieta dos veces.
-    void llave(_Llave l) => _llave(q, l, ini, d, fin: cierra);
+    void llave(_Llave l) => _llave(q, l, ini, d, fin: cierra, yaDentro: true);
 
     /// Golpe desde la guardia: se miden, entra en [f] y se sale.
     void seco(double f, _Postura golpeando, _Parte parte, double fuerza, _Postura recibe) {
@@ -3495,10 +3495,13 @@ extension _Gestos on _Montador {
       sitio = _Sitio.suelo;
       posicion(quedan);
       arriba = g.quedaDebajo ? o : q;
+      // De las maneras de estar así, la que más se parece a como ha quedado.
+      verComoEstan();
     } else if (!g.acaba && !g.enSuelo) {
       sitio = _Sitio.pie;
     }
     // Los que acaban dejan al otro tocado: lo que sigue lo pone el final.
+    if (quedan == null && g.enSuelo && sitio == _Sitio.suelo) verComoEstan();
     if (!g.acaba) clave(ini + d, neutro());
     arbitro = arbitroDeAntes;
     plano(ini + d);
