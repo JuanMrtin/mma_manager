@@ -285,6 +285,12 @@ void main() {
       // Lo que ha ido diciendo el rótulo de debajo mientras se dibujaba.
       final Set<String> rotulos = {};
       for (int i = 0; i < 200 && find.text('VER EL RESULTADO').evaluate().isEmpty; i++) {
+        // Un corte feo para el combate: se sigue.
+        if (find.byKey(const Key('medicoVeoBien')).evaluate().isNotEmpty) {
+          await tester.tap(find.byKey(const Key('medicoVeoBien')));
+          await tester.pump(const Duration(milliseconds: 500));
+          continue;
+        }
         // Si el rival se rompe algo, se decide antes de seguir.
         if (find.byKey(const Key('irAPorLaLesion')).evaluate().isNotEmpty) {
           await tester.tap(find.byKey(const Key('irAPorLaLesion')));

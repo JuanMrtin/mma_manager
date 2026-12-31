@@ -9,6 +9,7 @@ import 'disciplinas.dart';
 import 'fighter.dart';
 import 'manager.dart';
 import 'peso.dart';
+import 'vivir_del_deporte.dart';
 
 class DatosDeTarjeta {
   const DatosDeTarjeta({

@@ -3639,6 +3639,80 @@ class _FightScreenState extends State<FightScreen>
     Navigator.pop(context, engine);
   }
 
+  /// El árbitro para a que miren un corte feo: el tuyo lo decides tú (qué le
+  /// dices al médico); el suyo se resuelve solo y se cuenta.
+  bool get _hayParonMedico =>
+      widget.momentosEnVideo &&
+      widget.entrenador == null &&
+      !Tutorial.instancia.activo &&
+      (engine.pideMedico() || engine.pideMedico(tuyo: false));
+
+  Future<void> _paronMedico() async {
+    if (_decidiendoSuLesion) return;
+    _decidiendoSuLesion = true;
+    _pararAuto();
+    final bool tuyo = engine.pideMedico();
+    bool insisto = true;
+    if (tuyo) {
+      final bool feo = engine.gravedadDelCorte() >= 92;
+      insisto = await showDialog<bool>(
+            context: context,
+            barrierDismissible: false,
+            builder: (ctx) => AlertDialog(
+              title: Tx('El árbitro para el combate', style: AppTheme.display(size: 22)),
+              content: Tx(
+                  feo
+                      ? 'El médico te mira el corte y tuerce el gesto: tiene muy mala pinta. ¿Qué le dices?'
+                      : 'El médico te mira el corte: sangra, pero parece controlable. ¿Qué le dices?',
+                  style: AppTheme.body(size: 14, height: 1.45)),
+              actions: [
+                BotonesDeDialogo(
+                  no: 'Que lo mire bien',
+                  alNo: () => Navigator.of(ctx).pop(false),
+                  claveNo: const Key('medicoMiraBien'),
+                  si: 'Veo perfectamente',
+                  alSi: () => Navigator.of(ctx).pop(true),
+                  claveSi: const Key('medicoVeoBien'),
+                ),
+              ],
+            ),
+          ) ??
+          true;
+    }
+    _decidiendoSuLesion = false;
+    if (!mounted || engine.isFinished) return;
+    final bool parado =
+        engine.miraElMedico(widget.playerFighter, widget.opponentFighter, tuyo: tuyo, insisto: insisto);
+    final String suyo = widget.opponentFighter.name;
+    final String texto = tuyo
+        ? (parado
+            ? 'El médico niega con la cabeza: el árbitro para el combate.'
+            : insisto
+                ? 'Le dices que ves bien y te deja seguir. El corte sigue abierto.'
+                : 'El médico lo limpia a fondo y da el visto bueno: sigues, y has respirado un rato.')
+        : (parado
+            ? 'El médico mira el corte de $suyo y no le deja seguir. Se acabó: ganas.'
+            : 'El árbitro para para que miren el corte de $suyo. Le dejan seguir.');
+    setState(() {
+      playByPlay.insert(0, {
+        'text': texto,
+        'isRound': false,
+        'color': AppColors.danger,
+        'icon': Icons.healing,
+        'isHighlight': parado,
+      });
+      if (parado) {
+        _consejoPendiente = false;
+        _prepararTelon();
+      }
+    });
+    _alPrincipioDeLaNarracion();
+    if (!parado) return;
+    widget.alTerminar?.call(engine);
+    sfx(Sfx.bellEnd);
+    Haptics.hito();
+  }
+
   bool get _tocaDecidirSuLesion =>
       widget.momentosEnVideo &&
       widget.entrenador == null &&
@@ -3711,6 +3785,11 @@ class _FightScreenState extends State<FightScreen>
     // Con un vídeo en camino, este minuto aún no se ha contado.
     if (engine.isFinished || _viendoMomento) return;
     _marcadorAntes = _Marcador.de(engine, widget.playerFighter, widget.opponentFighter);
+    // Un corte feo: el árbitro para antes de seguir.
+    if (_hayParonMedico) {
+      _paronMedico();
+      return;
+    }
     // Tu rival se ha roto algo: lo que haces con eso lo decides tú.
     if (_tocaDecidirSuLesion) {
       _decidirSuLesion();

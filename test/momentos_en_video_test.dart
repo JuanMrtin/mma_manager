@@ -131,6 +131,11 @@ void main() {
           await _captura(t, 'momento_contado_$videos');
           continue;
         }
+        if (find.byKey(const Key('medicoVeoBien')).evaluate().isNotEmpty) {
+          await t.tap(find.byKey(const Key('medicoVeoBien')));
+          await t.pump(const Duration(milliseconds: 400));
+          continue;
+        }
         final boton = find.text('AVANZAR');
         if (boton.evaluate().isEmpty) break;
         await t.tap(boton, warnIfMissed: false);
@@ -208,6 +213,12 @@ void main() {
         await t.pump();
         await t.pump(const Duration(milliseconds: 400));
       }
+      // O un corte feo para el combate.
+      if (find.byKey(const Key('medicoVeoBien')).evaluate().isNotEmpty) {
+        await t.tap(find.byKey(const Key('medicoVeoBien')));
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 400));
+      }
       // En el descanso la pelea espera: se sale al siguiente asalto.
       final sigue = find.text('AVANZAR');
       if (acabada == null && sigue.evaluate().isNotEmpty && find.byKey(const Key('momentoEnVideo')).evaluate().isEmpty) {
@@ -253,6 +264,10 @@ void main() {
       final Finder clave = find.byKey(Key(avisar ? 'pedirQueLoParen' : 'irAPorLaLesion'));
       for (int i = 0; i < 80 && clave.evaluate().isEmpty && !motor.isFinished; i++) {
         motor.lesionB ??= LesionDePelea(ZonaLesionPelea.rodilla, 1);
+        if (find.byKey(const Key('medicoVeoBien')).evaluate().isNotEmpty) {
+          await t.tap(find.byKey(const Key('medicoVeoBien')));
+          await t.pump(const Duration(milliseconds: 400));
+        }
         final sigue = find.byKey(const Key('resumenSiguiente'));
         if (sigue.evaluate().isNotEmpty) {
           await t.pump(const Duration(seconds: 5));
