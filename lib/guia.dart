@@ -577,7 +577,7 @@ final List<Capitulo> kCapitulos = [
       decides: ['Qué llevas tú y qué dejas en manos de tu representante.', 'Mudarte.'],
       trae: ['Lo que se te pasa cuesta: una multa, una licencia caducada, una marca enfadada.'],
       toca: ['economia', 'realismo', 'representante'],
-      donde: 'Móvil, Agenda y Mensajes'),
+      donde: 'Móvil, Agenda y Buzón'),
   Capitulo('realismo', 'Cuánto quieres llevar tú', ParteDeGuia.fuera,
       que: 'Cada sistema se puede apagar, dejar en automático, simplificar o llevar a fondo.',
       como: [

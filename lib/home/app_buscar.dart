@@ -90,10 +90,8 @@ extension _AppBuscar on _HomeScreenState {
             Icons.sports_martial_arts, app('deportes')),
       h('agenda', 'Fechas, plazos y objetivos', 'Móvil · Agenda', 'calendario, próxima pelea, pagos',
           Icons.event, app('agenda')),
-      h('mensajes', 'Mensajes', 'Móvil · Mensajes', 'escribir, contestar, chat', Icons.chat_bubble,
-          app('mensajes', 'chats')),
-      h('buzon', 'Avisos y buzón', 'Móvil · Mensajes · Avisos', 'correo, premios, novedades', Icons.inbox,
-          app('mensajes', 'avisos')),
+      h('mensajes', 'Mensajes', 'Móvil · Mensajes', 'escribir, contestar, chat', Icons.chat_bubble, app('mensajes')),
+      h('buzon', 'Avisos y buzón', 'Móvil · Buzón', 'correo, premios, novedades', Icons.inbox, app('buzon')),
       h('noticias', 'Noticias y redes', 'Móvil · Prensa', 'periodistas, reportajes, seguidores', Icons.newspaper,
           app('prensa')),
       if (apps.contains('redes'))

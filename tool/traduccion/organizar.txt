@@ -557,9 +557,9 @@ ES: Logros, cinturones, cartas y récords, cada uno en su pestaña.
 EN: Achievements, belts, cards and records, each in its own tab.
 PT: Conquistas, cinturões, cartas e recordes, cada um na sua aba.
 
-ES: Móvil · Mensajes · Avisos
-EN: Phone · Messages · Notices
-PT: Celular · Mensagens · Avisos
+ES: Móvil · Buzón
+EN: Phone · Inbox
+PT: Celular · Caixa de entrada
 
 ES: Móvil · Trofeos · Cartas
 EN: Phone · Trophies · Cards

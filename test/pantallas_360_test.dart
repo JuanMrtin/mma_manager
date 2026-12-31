@@ -823,7 +823,7 @@ void _pruebas() {
     }
     await _sinDesbordes(t, 'móvil');
     for (final id in [
-      'buscar', 'mensajes', 'prensa', 'redes', 'tubo', 'marcas', 'dinero', 'promotora', 'esquina',
+      'buscar', 'mensajes', 'buzon', 'prensa', 'redes', 'tubo', 'marcas', 'dinero', 'promotora', 'esquina',
       'clinica', 'agenda', 'logros', 'guia',
     ]) {
       // Las apps que no caben en la primera página están en la siguiente: se

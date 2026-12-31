@@ -101,12 +101,17 @@ extension _Movil on _HomeScreenState {
             badge: () => widget.manager.entrenador!.puntosLibres,
             builder: (_) => _appEquipo(),
           ),
-        // Los chats y los avisos del buzón, juntos.
+        PhoneApp(
+          id: 'buzon', label: 'Buzón', icon: Icons.inbox,
+          colors: const [Color(0xFFFFD86B), Color(0xFFD98A00)],
+          badge: () => widget.manager.buzonSinLeer,
+          builder: (_) => AppBuzon(manager: widget.manager, alCambiar: () => _recarga(() {})),
+        ),
         PhoneApp(
           id: 'mensajes', label: 'Mensajes', icon: Icons.chat_bubble,
           colors: const [Color(0xFF5BE38C), Color(0xFF1E9E52)],
-          badge: () => widget.manager.mensajesSinLeer + widget.manager.buzonSinLeer,
-          builder: (_) => _appDeMensajes(),
+          badge: () => widget.manager.mensajesSinLeer,
+          builder: (_) => AppMensajes(manager: widget.manager, alCambiar: () => _recarga(() {})),
         ),
         PhoneApp(
           id: 'prensa', label: 'Prensa', icon: Icons.newspaper,
@@ -267,23 +272,6 @@ extension _Movil on _HomeScreenState {
           ),
         _buildMultiSponsorSection(),
       ]);
-
-  Widget _appDeMensajes() {
-    final m = widget.manager;
-    final (String? en, _) = _tomarDestino();
-    final int avisos = m.buzonSinLeer;
-    return Pestanas(
-      clave: 'mensajes',
-      inicial: en ?? (m.mensajesSinLeer == 0 && avisos > 0 ? 'avisos' : 'chats'),
-      pestanas: [
-        (id: 'chats', nombre: 'Chats', icono: Icons.chat_bubble),
-        (id: 'avisos', nombre: avisos > 0 ? '${traducir('Avisos')} · $avisos' : 'Avisos', icono: Icons.inbox),
-      ],
-      cuerpo: (id) => id == 'avisos'
-          ? AppBuzon(manager: m, alCambiar: () => _recarga(() {}))
-          : AppMensajes(manager: m, alCambiar: () => _recarga(() {})),
-    );
-  }
 
   Widget _appTrofeos() {
     final m = widget.manager;
