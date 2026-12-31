@@ -1,0 +1,29 @@
+== sambo→greco cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→judo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→combatSambo cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→karate cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→taekwondo cambió: edad 24 7-1-0 (0 KO, 0 SUB) vive de jaula entrenando
+== sambo→boxeoAmateur cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→muayAmateur cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→fullContact cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→lethwei cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→soloSumision cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→callejera cambió: edad 25 4-4-0 (3 KO, 0 SUB) vive de jaula entrenando
+== sambo→mma cambió: edad 27 7-0-0 (2 KO, 2 SUB) vive de sambo
+== sambo→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→muayThai cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→sanda cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→jiujitsu cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→sinGi cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de sambo
+== sambo→libre cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de sambo
+
+!! x1 ajeno a sambo en suceso: «mongkol» · Otra vez X # veces os habéis cruzado: # para ti, # para él. Ya os sabéis hasta l
+     [sambo→jiujitsu 5319 2032/10 sambo] Otra vez Anan Petchsiri-Chaimongkol. 3 veces os habéis cruzado: 2 para ti, 1 para él. Ya os sabéis hasta la manera de atar el cinturón. / Escribe un mensaje corto: «¿Y si este verano entrenamos juntos?» [Ir a su casa] [Contestar que os veis en la siguiente] [Colgar el mensaje]
+       antes: 2032/9 entrenar · 2032/9 entrenar · 2032/9 noche de sambo · 2032/9 entrenar · 2032/9 entrenar · 2032/9 descansar · 2032/9 decidir «Una Nutricionista Nueva» · 2032/9 descansar · 2032/9 entrenar · 2032/9 entrenar · 2032/9 entrenar en casa · 2032/9 entrenar
+!! x1 ajeno a sambo en resultado de suceso: «mongkol» · Otra vez X → Pone un puño y nada más. Los dos entrenáis ese verano como si el ot
+     [sambo→jiujitsu 5319 2032/10 sambo] Otra vez Anan Petchsiri-Chaimongkol → Pone un puño y nada más. Los dos entrenáis ese verano como si el otro estuviera mirando. / +7 fatiga
+       antes: 2032/9 entrenar · 2032/9 noche de sambo · 2032/9 entrenar · 2032/9 entrenar · 2032/9 descansar · 2032/9 decidir «Una Nutricionista Nueva» · 2032/9 descansar · 2032/9 entrenar · 2032/9 entrenar · 2032/9 entrenar en casa · 2032/9 entrenar · 2032/10 decidir «Otra vez Anan Petchsiri-Chaimongkol»

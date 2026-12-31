@@ -1,0 +1,30 @@
+== greco→judo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→sambo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→combatSambo cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→karate cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→taekwondo cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→boxeoAmateur no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de greco retirado
+== greco→muayAmateur cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→fullContact cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→lethwei cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→soloSumision cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→callejera cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→mma cambió: edad 27 5-0-0 (2 KO, 2 SUB) vive de greco
+== greco→boxeo cambió: edad 21 3-1-0 (2 KO, 0 SUB) vive de jaula entrenando
+== greco→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→muayThai cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→sanda cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→jiujitsu cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→sinGi cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de greco
+== greco→libre cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de greco
+
+!! x2 ajeno a greco en resultado de la noche: «mongkol» · Caes en la final ante X la foto, los dos miráis al mismo sitio.
+El premio son $#
+     [greco→soloSumision 5310 2032/5 greco] Caes en la final ante Chaiya Kaewmanee-Chaimongkol. En la foto, los dos miráis al mismo sitio. / El premio son $48, menos $5 de tu representante. / Tu entrenador ha visto la grabación entera. Entrenar Def. agarre y Control Suelo rinde más las próximas semanas.
+       antes: 2032/4 entrenar · 2032/4 entrenar · 2032/5 decidir «El último tren» · 2032/5 descansar · 2032/5 entrenar · 2032/5 despedir al agente · 2032/5 entrenar · 2032/5 entrenar · 2032/5 entrenar · 2032/5 representante · 2032/5 entrenar · 2032/5 noche de greco
+!! x1 ajeno a greco en suceso: «mongkol» · El segundo de la lista. Solo hay una plaza para X y es tuya. El siguiente es X, 
+     [greco→jiujitsu 5319 2027/2 greco] El segundo de la lista. Solo hay una plaza para Continental UWV de Grecorromana y es tuya. El siguiente es Suwan Boonmee-Chaimongkol, 21 años, que no ha hecho otra cosa en su vida. / Su madre te espera a la salida. No pide nada. Solo quería verte. [La plaza es tuya: vas tú] [Renunciar y que vaya él] []
+       antes: 2027/1 entrenar en casa · 2027/1 escribir a gc.continental · 2027/1 firmar gc.nacional · 2027/1 entrenar · 2027/1 (guardar y cargar) · 2027/1 entrenar · 2027/1 entrenar · 2027/1 decidir «Boda de un Amigo» · 2027/1 entrenar · 2027/1 entrenar · 2027/1 descansar · 2027/2 entrenar

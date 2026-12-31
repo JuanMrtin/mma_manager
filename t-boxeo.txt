@@ -1,0 +1,28 @@
+== boxeo→judo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de boxeo
+== boxeo→sambo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de boxeo
+== boxeo→combatSambo cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de boxeo
+== boxeo→karate cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de boxeo
+== boxeo→taekwondo no pudo: edad 21 8-3-1 (2 KO, 5 SUB) vive de jaula entrenando
+== boxeo→boxeoAmateur cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de boxeo
+== boxeo→muayAmateur cambió: edad 22 1-1-0 (0 KO, 0 SUB) vive de jaula entrenando
+== boxeo→fullContact cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de boxeo
+== boxeo→lethwei no pudo: edad 29 0-0-0 (0 KO, 0 SUB) vive de boxeo retirado
+== boxeo→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de boxeo
+== boxeo→soloSumision cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de boxeo
+== boxeo→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de boxeo
+== boxeo→callejera cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de boxeo
+== boxeo→mma cambió: edad 27 7-0-0 (2 KO, 4 SUB) vive de boxeo
+== boxeo→sinGuantes cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de boxeo retirado
+== boxeo→kickboxing cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de boxeo
+== boxeo→muayThai cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de boxeo
+== boxeo→sanda cambió: edad 25 5-4-1 (0 KO, 2 SUB) vive de jaula entrenando
+== boxeo→jiujitsu cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de boxeo
+== boxeo→sinGi no pudo: edad 26 4-2-0 (2 KO, 1 SUB) vive de jaula entrenando
+== boxeo→libre no pudo: edad 20 0-0-0 (0 KO, 0 SUB) vive de boxeo retirado
+== boxeo→greco cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de boxeo
+
+!! x1 ajeno a boxeo en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Un representante de X te espera en el hotel del evento.
+     [boxeo→sanda 5317 2027/2 boxeo] OFERTA DE PATROCINIO. Navix Athletes /  / Un representante de Navix Athletes te espera en el hotel del evento. +$440/mes. /  / Relojes y sensores. Te miden hasta el sueño. [FIRMAR (+$440/mes)] [DECLINAR] []
+       antes: 2027/1 entrenar · 2027/1 decidir «Clase para los Chavales» · 2027/1 entrenar · 2027/1 entrenar · 2027/1 descansar · 2027/1 entrenar · 2027/1 entrenar · 2027/1 entrenar · 2027/1 entrenar · 2027/1 entrenar · 2027/1 (guardar y cargar) · 2027/1 entrenar

@@ -1,0 +1,35 @@
+== judo→greco cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→sambo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→combatSambo cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→karate cambió: edad 30 2-0-0 (0 KO, 1 SUB) vive de jaula
+== judo→taekwondo cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→boxeoAmateur cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→muayAmateur cambió: edad 24 0-0-0 (0 KO, 0 SUB) vive de muayAmateur retirado
+== judo→fullContact cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→lethwei cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→soloSumision cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→callejera cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→mma cambió: edad 27 7-1-0 (1 KO, 3 SUB) vive de judo
+== judo→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de judo retirado
+== judo→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→muayThai cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de judo retirado
+== judo→sanda cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→jiujitsu cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→sinGi cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de judo
+== judo→libre cambió: edad 22 0-2-0 (0 KO, 0 SUB) vive de jaula entrenando
+
+!! x1 ajeno a judo en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Su agente de marketing te llama directamente. 'X quiere
+     [judo→lethwei 5308 2027/7 judo] OFERTA DE PATROCINIO. Navix Athletes /  / Su agente de marketing te llama directamente. 'Navix Athletes quiere tu cara en su campaña. +$440/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / 2 publicaciones al mes en tus redes. [FIRMAR (+$440/mes)] [DECLINAR] []
+       antes: 2027/7 entrenar · 2027/7 entrenar en casa · 2027/7 entrenar · 2027/7 entrenar · 2027/7 entrenar · 2027/7 noche de judo · 2027/7 logro dep.judo.fin · 2027/7 logro dep.judo.podio · 2027/7 logro dep.judo.oro · 2027/7 descansar · 2027/7 entrenar · 2027/7 entrenar
+!! x1 ajeno a judo en al firmar: «mongkol» · Firmado contra X
+     [judo→soloSumision 5310 2027/3 judo] Firmado contra Nakrob Thongchai-Chaimongkol.
+       antes: 2027/3 logro dep.judo.racha5 · 2027/3 firmar jd.copa · 2027/3 entrenar · 2027/3 decidir «Un Día con la Cámara» · 2027/3 escribir a ma.velada · 2027/3 pedir dinero en ma.velada · 2027/3 descansar · 2027/3 entrenar · 2027/3 entrenar · 2027/3 entrenar · 2027/3 decidir «Aquí no llama nadie» · 2027/3 firmar ma.velada
+!! x1 ajeno a judo en resultado de la noche: «mongkol» · Una sola pelea y es de X quedáis hablando en el centro, sentados.
+Cobras $#. Tu 
+     [judo→soloSumision 5310 2027/4 judo] Una sola pelea y es de Nakrob Thongchai-Chaimongkol. Os quedáis hablando en el centro, sentados. / Cobras $138. Tu representante, $12.
+       antes: 2027/3 decidir «Aquí no llama nadie» · 2027/3 firmar ma.velada · 2027/3 entrenar · 2027/3 entrenar · 2027/3 entrenar · 2027/4 entrenar · 2027/4 entrenar · 2027/4 entrenar · 2027/4 entrenar · 2027/4 entrenar · 2027/4 entrenar · 2027/4 noche de muayAmateur

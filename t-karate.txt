@@ -1,0 +1,30 @@
+== karate→greco cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→judo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→sambo cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→combatSambo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→taekwondo cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→boxeoAmateur cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→muayAmateur cambió: edad 24 6-3-0 (0 KO, 1 SUB) vive de jaula entrenando
+== karate→fullContact cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→lethwei cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→soloSumision cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→callejera cambió: edad 21 0-0-0 (0 KO, 0 SUB) vive de callejera retirado
+== karate→mma cambió: edad 24 6-2-0 (0 KO, 3 SUB) vive de jaula retirado
+== karate→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→muayThai cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→sanda cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de karate retirado
+== karate→jiujitsu cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de jiujitsu retirado
+== karate→sinGi cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de karate
+== karate→libre cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de karate retirado
+
+!! x1 ajeno a karate en al firmar: «mongkol» · Firmado contra X
+     [karate→soloSumision 5310 2027/3 karate] Firmado contra Nakrob Thongchai-Chaimongkol.
+       antes: 2027/3 entrenar · 2027/3 entrenar · 2027/3 decidir «Carta de Hacienda» · 2027/3 entrenar · 2027/3 entrenar · 2027/3 entrenar en casa · 2027/3 entrenar en casa · 2027/3 entrenar · 2027/3 escribir a ma.velada · 2027/3 pedir dinero en ma.velada · 2027/3 entrenar en casa · 2027/3 firmar ma.velada
+!! x1 ajeno a karate en resultado de la noche: «mongkol» · Una sola pelea y es de X quedáis hablando en el centro, sentados.
+Cobras $#. Tu 
+     [karate→soloSumision 5310 2027/6 karate] Una sola pelea y es de Nakrob Thongchai-Chaimongkol. Os quedáis hablando en el centro, sentados. / Cobras $135. Tu representante, $15.
+       antes: 2027/6 entrenar · 2027/6 entrenar · 2027/6 entrenar · 2027/6 decidir «Tu Familia Viene a Verte» · 2027/6 entrenar · 2027/6 entrenar · 2027/6 descansar · 2027/6 entrenar · 2027/6 entrenar · 2027/6 entrenar · 2027/6 entrenar · 2027/6 noche de muayAmateur

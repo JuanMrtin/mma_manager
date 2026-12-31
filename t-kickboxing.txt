@@ -1,0 +1,36 @@
+== kickboxing→judo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de kickboxing
+== kickboxing→sambo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de kickboxing
+== kickboxing→combatSambo cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de kickboxing
+== kickboxing→karate no pudo: edad 25 0-0-0 (0 KO, 0 SUB) vive de kickboxing retirado
+== kickboxing→taekwondo cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de kickboxing
+== kickboxing→boxeoAmateur cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de kickboxing
+== kickboxing→muayAmateur cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de kickboxing
+== kickboxing→fullContact cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de kickboxing
+== kickboxing→lethwei cambió: edad 26 3-5-0 (2 KO, 0 SUB) vive de jaula entrenando
+== kickboxing→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de kickboxing
+== kickboxing→soloSumision cambió: edad 31 0-0-0 (0 KO, 0 SUB) vive de soloSumision retirado
+== kickboxing→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de kickboxing
+== kickboxing→callejera cambió: edad 24 4-3-0 (1 KO, 1 SUB) vive de jaula entrenando
+== kickboxing→mma cambió: edad 27 6-0-0 (2 KO, 1 SUB) vive de kickboxing
+== kickboxing→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de kickboxing
+== kickboxing→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de kickboxing
+== kickboxing→muayThai cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de muayThai retirado
+== kickboxing→sanda no pudo: edad 24 0-0-0 (0 KO, 0 SUB) vive de kickboxing retirado
+== kickboxing→jiujitsu cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de kickboxing
+== kickboxing→sinGi cambió: edad 26 5-4-0 (1 KO, 2 SUB) vive de jaula entrenando
+== kickboxing→libre cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de kickboxing
+== kickboxing→greco cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de kickboxing
+
+!! x1 ajeno a kickboxing en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Tu mánager te avisa: 'X ha hecho una oferta formal. +$#
+     [kickboxing→muayAmateur 5306 2027/11 kickboxing] OFERTA DE PATROCINIO. Navix Athletes /  / Tu mánager te avisa: 'Navix Athletes ha hecho una oferta formal. +$350/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $200 por cada victoria. / 3 publicaciones al mes en tus redes. [FIRMAR (+$350/mes)] [DECLINAR] []
+       antes: 2027/11 firmar kb.kaminari · 2027/11 descansar · 2027/11 descansar · 2027/11 (guardar y cargar) · 2027/11 entrenar · 2027/11 entrenar · 2027/11 decidir «OFERTA DE PATROCINIO» · 2027/11 entrenar · 2027/11 entrenar · 2027/11 entrenar en casa · 2027/11 entrenar · 2027/11 entrenar
+!! x1 ajeno a kickboxing en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+'X te ha seguido durante tus últimos combates. Queremos
+     [kickboxing→combateDeSuelo 5311 2027/4 kickboxing] OFERTA DE PATROCINIO. Navix Athletes /  / 'Navix Athletes te ha seguido durante tus últimos combates. Queremos hablar. +$440/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. [FIRMAR (+$440/mes)] [DECLINAR] []
+       antes: 2027/4 entrenar · 2027/4 entrenar en casa · 2027/4 entrenar · 2027/4 entrenar · 2027/4 entrenar · 2027/4 entrenar · 2027/4 decidir «Sesión de Fotos» · 2027/4 entrenar · 2027/4 entrenar · 2027/4 descansar · 2027/4 entrenar en casa · 2027/4 entrenar
+!! x1 ajeno a kickboxing en suceso: «kimono» · La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-ji
+     [kickboxing→jiujitsu 5318 2032/6 kickboxing] La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-jitsu con kimono. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+       antes: 2032/5 entrenar · 2032/5 entrenar · 2032/5 entrenar · 2032/5 entrenar · 2032/5 entrenar · 2032/5 entrenar · 2032/5 entrenar · 2032/5 entrenar · 2032/5 entrenar · 2032/5 entrenar · 2032/5 despedir al agente · 2032/5 entrenar

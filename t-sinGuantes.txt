@@ -1,0 +1,38 @@
+== sinGuantes→judo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de sinGuantes
+== sinGuantes→sambo no pudo: edad 21 0-0-0 (0 KO, 0 SUB) vive de sinGuantes retirado
+== sinGuantes→combatSambo cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de sinGuantes
+== sinGuantes→karate no pudo: edad 25 0-0-0 (0 KO, 0 SUB) vive de sinGuantes retirado
+== sinGuantes→taekwondo cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de taekwondo retirado
+== sinGuantes→boxeoAmateur cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de sinGuantes
+== sinGuantes→muayAmateur cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de sinGuantes
+== sinGuantes→fullContact cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de sinGuantes
+== sinGuantes→lethwei no pudo: edad 29 0-0-0 (0 KO, 0 SUB) vive de sinGuantes retirado
+== sinGuantes→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de sinGuantes
+== sinGuantes→soloSumision cambió: edad 31 0-0-0 (0 KO, 0 SUB) vive de soloSumision retirado
+== sinGuantes→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de sinGuantes
+== sinGuantes→callejera cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de sinGuantes
+== sinGuantes→mma no pudo: edad 20 3-3-0 (0 KO, 0 SUB) vive de jaula entrenando
+== sinGuantes→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de sinGuantes
+== sinGuantes→kickboxing cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de sinGuantes
+== sinGuantes→muayThai cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de muayThai retirado
+== sinGuantes→sanda cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de sinGuantes
+== sinGuantes→jiujitsu cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de sinGuantes
+== sinGuantes→sinGi cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de sinGuantes
+== sinGuantes→libre cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de sinGuantes
+== sinGuantes→greco cambió: edad 24 2-1-0 (0 KO, 0 SUB) vive de jaula entrenando
+
+!! x2 ajeno a sinGuantes en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+'X te ha seguido durante tus últimos combates. Queremos
+     [sinGuantes→fullContact 5307 2027/5 sinGuantes] OFERTA DE PATROCINIO. Navix Athletes /  / 'Navix Athletes te ha seguido durante tus últimos combates. Queremos hablar. +$350/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $350 si acabas antes del límite. [FIRMAR (+$350/mes)] [DECLINAR] []
+       antes: 2027/5 entrenar en casa · 2027/5 entrenar · 2027/5 entrenar · 2027/5 entrenar · 2027/5 entrenar · 2027/5 entrenar · 2027/5 entrenar · 2027/5 entrenar · 2027/5 entrenar · 2027/5 descansar · 2027/5 entrenar en casa · 2027/5 entrenar
+!! x2 ajeno a sinGuantes en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Un representante de X te espera en el hotel del evento.
+     [sinGuantes→kickboxing 5315 2027/12 sinGuantes] OFERTA DE PATROCINIO. Navix Athletes /  / Un representante de Navix Athletes te espera en el hotel del evento. +$440/mes. /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / 4 publicaciones al mes en tus redes. [FIRMAR (+$440/mes)] [DECLINAR] []
+       antes: 2027/12 entrenar · 2027/12 entrenar · 2027/12 entrenar · 2027/12 noche de taekwondo · 2027/12 decidir «OFERTA DE PATROCINIO» · 2027/12 entrenar · 2027/12 entrenar en casa · 2027/12 entrenar · 2027/12 decidir «TURRÓN EN LA MESA» · 2027/12 entrenar · 2027/12 entrenar · 2027/12 entrenar en casa
+!! x1 ajeno a sinGuantes en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Tu mánager te avisa: 'X ha hecho una oferta formal. +$#
+     [sinGuantes→universitaria 5309 2028/4 sinGuantes] OFERTA DE PATROCINIO. Navix Athletes /  / Tu mánager te avisa: 'Navix Athletes ha hecho una oferta formal. +$350/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $200 por cada victoria. / 4 publicaciones al mes en tus redes. [FIRMAR (+$350/mes)] [DECLINAR] []
+       antes: 2028/3 entrenar · 2028/4 decidir «Sin lona en las sillas» · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 decidir «Visita al Hospital» · 2028/4 entrenar · 2028/4 descansar · 2028/4 entrenar · 2028/4 noche de sinGuantes · 2028/4 romper el contrato · 2028/4 entrenar en casa

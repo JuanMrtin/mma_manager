@@ -1,0 +1,33 @@
+== libre→judo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de libre
+== libre→sambo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de libre
+== libre→combatSambo cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de libre
+== libre→karate cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de libre
+== libre→taekwondo cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de libre
+== libre→boxeoAmateur cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de libre
+== libre→muayAmateur no pudo: edad 23 3-2-0 (1 KO, 0 SUB) vive de jaula entrenando
+== libre→fullContact cambió: edad 25 3-4-0 (1 KO, 0 SUB) vive de jaula retirado
+== libre→lethwei cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de libre
+== libre→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de libre
+== libre→soloSumision cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de libre
+== libre→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de libre
+== libre→callejera cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de libre
+== libre→mma cambió: edad 27 9-0-0 (1 KO, 5 SUB) vive de libre
+== libre→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de libre
+== libre→sinGuantes cambió: edad 21 3-0-0 (1 KO, 0 SUB) vive de jaula entrenando
+== libre→kickboxing cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de kickboxing retirado
+== libre→muayThai cambió: edad 24 5-2-0 (0 KO, 1 SUB) vive de jaula entrenando
+== libre→sanda cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de libre
+== libre→jiujitsu cambió: edad 28 1-0-0 (0 KO, 1 SUB) vive de jaula
+== libre→sinGi cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de libre
+== libre→greco cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de libre
+
+!! x1 ajeno a libre en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Un representante de X te espera en el hotel del evento.
+     [libre→sanda 5318 2028/3 libre] OFERTA DE PATROCINIO. Navix Athletes /  / Un representante de Navix Athletes te espera en el hotel del evento. +$400/mes. /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $250 por cada victoria. [FIRMAR (+$400/mes)] [DECLINAR] []
+       antes: 2028/2 entrenar · 2028/2 entrenar · 2028/2 decidir «Charla en un Colegio» · 2028/2 entrenar · 2028/2 entrenar · 2028/2 entrenar · 2028/2 entrenar · 2028/3 decidir «Un Día con la Cámara» · 2028/3 entrenar · 2028/3 descansar · 2028/3 entrenar · 2028/3 entrenar
+!! x1 ajeno a libre en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Su agente de marketing te llama directamente. 'X quiere
+     [libre→jiujitsu 5319 2027/11 libre] OFERTA DE PATROCINIO. Navix Athletes /  / Su agente de marketing te llama directamente. 'Navix Athletes quiere tu cara en su campaña. +$400/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $350 si acabas antes del límite. / 3 publicaciones al mes en tus redes. [FIRMAR (+$400/mes)] [DECLINAR] []
+       antes: 2027/10 entrenar en casa · 2027/10 descansar · 2027/10 entrenar · 2027/10 entrenar · 2027/11 decidir «La lista del seleccionador» · 2027/11 firmar lb.comarcal · 2027/11 entrenar · 2027/11 entrenar · 2027/11 entrenar · 2027/11 entrenar · 2027/11 entrenar · 2027/11 entrenar

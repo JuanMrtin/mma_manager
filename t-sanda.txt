@@ -1,0 +1,26 @@
+== sanda→judo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→sambo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→combatSambo cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→karate cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→taekwondo cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→boxeoAmateur no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de sanda retirado
+== sanda→muayAmateur cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→fullContact cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→lethwei cambió: edad 25 7-3-0 (3 KO, 1 SUB) vive de jaula entrenando
+== sanda→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→soloSumision cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→callejera cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→mma cambió: edad 27 7-0-0 (2 KO, 1 SUB) vive de sanda
+== sanda→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→muayThai cambió: edad 25 4-5-0 (2 KO, 0 SUB) vive de jaula entrenando
+== sanda→jiujitsu cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→sinGi cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→libre cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de sanda
+== sanda→greco cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de sanda
+
+!! x1 ajeno a sinGi en suceso: «mongkol» · El segundo de la lista. Solo hay una plaza para X y es tuya. El siguiente es X, 
+     [sanda→sinGi 5319 2030/4 sinGi] El segundo de la lista. Solo hay una plaza para Clasificatorio Continental ADKC y es tuya. El siguiente es Pichit Boonmee-Chaimongkol, 22 años, que no ha hecho otra cosa en su vida. / Su madre te espera a la salida. No pide nada. Solo quería verte. [La plaza es tuya: vas tú] [Renunciar y que vaya él] []
+       antes: 2030/3 entrenar · 2030/3 entrenar · 2030/3 entrenar · 2030/3 entrenar · 2030/3 entrenar · 2030/3 firmar gr.comarcal · 2030/3 entrenar · 2030/3 entrenar · 2030/3 entrenar · 2030/3 entrenar · 2030/3 entrenar · 2030/3 entrenar

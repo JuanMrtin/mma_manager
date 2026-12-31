@@ -1,0 +1,27 @@
+== taekwondo→greco cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→judo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→sambo cambió: edad 24 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→combatSambo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→karate cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→boxeoAmateur cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de jaula
+== taekwondo→muayAmateur cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→fullContact cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→lethwei cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→soloSumision no pudo: edad 28 0-0-0 (0 KO, 0 SUB) vive de taekwondo retirado
+== taekwondo→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→callejera cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→mma cambió: edad 27 5-0-0 (2 KO, 3 SUB) vive de taekwondo
+== taekwondo→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→muayThai cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→sanda cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→jiujitsu cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→sinGi cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== taekwondo→libre cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+
+!! x1 de la jaula viviendo de taekwondo en suceso: «UFA» · X se acuerda. Hace casi un año X te escribió para entrenar contigo.
+Hoy va #-# y
+     [taekwondo→mma 5313 2031/9 taekwondo] Genki Kondo se acuerda. Hace casi un año Genki Kondo te escribió para entrenar contigo. / Hoy va 7-1 y pelea en la UFA. / En su última entrevista ha contado que nunca tuviste tiempo. [Escribirle y pedir perdón] [No contestar] []
+       antes: 2031/8 entrenar · 2031/8 descansar · 2031/8 descansar · 2031/8 descansar · 2031/8 entrenar · 2031/8 entrenar · 2031/8 entrenar · 2031/8 entrenar · 2031/9 decidir «Una llamada de Saturnino Valcárcel» · 2031/9 entrenar · 2031/9 entrenar · 2031/9 descansar

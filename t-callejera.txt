@@ -1,0 +1,38 @@
+== callejera→greco cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de callejera
+== callejera→judo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de callejera
+== callejera→sambo cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de callejera
+== callejera→combatSambo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de callejera
+== callejera→karate cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de callejera
+== callejera→taekwondo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de callejera retirado
+== callejera→boxeoAmateur no pudo: edad 21 0-0-0 (0 KO, 0 SUB) vive de callejera retirado
+== callejera→muayAmateur cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de callejera
+== callejera→fullContact cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de callejera
+== callejera→lethwei cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de callejera
+== callejera→universitaria no pudo: edad 30 0-0-0 (0 KO, 0 SUB) vive de callejera
+== callejera→soloSumision cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de callejera
+== callejera→combateDeSuelo cambió: edad 23 1-1-0 (0 KO, 0 SUB) vive de jaula entrenando
+== callejera→mma cambió: edad 27 5-0-0 (2 KO, 2 SUB) vive de callejera
+== callejera→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de callejera
+== callejera→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de callejera
+== callejera→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de callejera retirado
+== callejera→muayThai cambió: edad 24 7-3-0 (2 KO, 1 SUB) vive de jaula entrenando
+== callejera→sanda cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de callejera
+== callejera→jiujitsu cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de callejera
+== callejera→sinGi cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de callejera
+== callejera→libre cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de callejera
+
+!! x1 de la jaula viviendo de callejera en resultado de la noche: «UFA» · Ganas a X por KO en el asalto #.
+Cobras $#K. Tu representante, $#.
+X lo han vist
+     [callejera→soloSumision 5311 2032/5 callejera] Ganas a Ricardo Arias por KO en el asalto 3. / Cobras $63.9K. Tu representante, $9555. / En UFA lo han visto todos.
+       antes: 2032/4 entrenar · 2032/4 entrenar · 2032/5 decidir «Veinte segundos» · 2032/5 entrenar · 2032/5 entrenar en casa · 2032/5 entrenar · 2032/5 escribir a cj.open · 2032/5 descansar · 2032/5 entrenar · 2032/5 entrenar · 2032/5 entrenar · 2032/5 noche de boxeo
+!! x1 de la jaula viviendo de callejera en resultado de la noche: «UFA» · X gana por decisión unánime.
+Cobras $#K. Tu representante, $#.
+Son # seguidas aq
+     [callejera→libre 5321 2032/2 callejera] Raúl Blanco gana por decisión unánime. / Cobras $44.0K. Tu representante, $6000. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena. / La comisión te suspende 14 días por daño acumulado.
+       antes: 2032/1 entrenar · 2032/1 descansar · 2032/1 entrenar en casa · 2032/1 decidir ««Contesta tú»» · 2032/1 entrenar · 2032/1 entrenar · 2032/1 entrenar · 2032/1 entrenar · 2032/1 entrenar · 2032/1 entrenar · 2032/1 entrenar · 2032/1 noche de boxeo
+!! x1 de la jaula viviendo de callejera en resultado de la noche: «UFA» · X gana por KO en el asalto #.
+Cobras $#K. Tu representante, $#.
+Son # seguidas a
+     [callejera→libre 5321 2032/7 callejera] Sito Iglesias gana por KO en el asalto 6. / Cobras $43.0K. Tu representante, $7000. / Son 3 seguidas aquí. En UFA ya preguntan si merece la pena. / La comisión te suspende 60 días por KO.
+       antes: 2032/6 entrenar · 2032/6 entrenar · 2032/6 decidir «Sin noticias de Silveira Fight Agency» · 2032/6 descansar lesionado · 2032/6 entrenar · 2032/6 entrenar · 2032/7 entrenar · 2032/7 decidir «Iros a vivir juntos» · 2032/7 entrenar en casa · 2032/7 descansar · 2032/7 descansar · 2032/7 noche de boxeo

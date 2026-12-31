@@ -1,0 +1,30 @@
+== combatSambo→greco cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→judo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→sambo cambió: edad 21 0-0-0 (0 KO, 0 SUB) vive de sambo retirado
+== combatSambo→karate cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→taekwondo cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→boxeoAmateur cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→muayAmateur cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→fullContact cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→lethwei cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→soloSumision cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→callejera cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→mma cambió: edad 27 4-2-0 (0 KO, 3 SUB) vive de combatSambo
+== combatSambo→boxeo cambió: edad 25 7-1-0 (1 KO, 1 SUB) vive de jaula entrenando
+== combatSambo→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→muayThai cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→sanda cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→jiujitsu cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→sinGi cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+== combatSambo→libre cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de combatSambo
+
+!! x1 ajeno a combatSambo en suceso: «mongkol» · El segundo de la lista. Solo hay una plaza para X y es tuya. El siguiente es X, 
+     [combatSambo→soloSumision 5310 2026/11 combatSambo] El segundo de la lista. Solo hay una plaza para Continental FIAZ de Combat Sambo y es tuya. El siguiente es Montri Phromsri-Chaimongkol, 20 años, que no ha hecho otra cosa en su vida. / Su madre te espera a la salida. No pide nada. Solo quería verte. [La plaza es tuya: vas tú] [Renunciar y que vaya él] []
+       antes: 2026/10 noche de combatSambo · 2026/10 descansar · 2026/10 entrenar · 2026/10 entrenar · 2026/10 entrenar · 2026/10 entrenar en casa · 2026/10 decidir «Lihua se ha quedado sin trabajo» · 2026/10 entrenar · 2026/10 entrenar · 2026/10 representante · 2026/10 entrenar en casa · 2026/11 descansar
+!! x1 ajeno a combatSambo en resultado de la noche: «mongkol» · Caes en la final ante X la foto, los dos miráis al mismo sitio.
+El premio son $#
+     [combatSambo→soloSumision 5310 2032/2 combatSambo] Caes en la final ante Ruang Phromsri-Chaimongkol. En la foto, los dos miráis al mismo sitio. / El premio son $80, menos $5 de tu representante.
+       antes: 2032/1 entrenar · 2032/1 entrenar · 2032/2 decidir «Medio segundo» · 2032/2 renovar representante · 2032/2 entrenar · 2032/2 entrenar · 2032/2 entrenar · 2032/2 entrenar · 2032/2 entrenar · 2032/2 entrenar · 2032/2 entrenar · 2032/2 noche de sanda

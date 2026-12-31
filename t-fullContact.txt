@@ -1,0 +1,29 @@
+== fullContact→greco cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→judo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→sambo cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→combatSambo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→karate cambió: edad 22 4-0-0 (3 KO, 0 SUB) vive de jaula entrenando
+== fullContact→taekwondo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→boxeoAmateur cambió: edad 25 4-2-0 (1 KO, 1 SUB) vive de jaula entrenando
+== fullContact→muayAmateur cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→lethwei cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→soloSumision cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→callejera cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→mma cambió: edad 27 4-0-0 (3 KO, 1 SUB) vive de fullContact
+== fullContact→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→muayThai cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de muayThai retirado
+== fullContact→sanda cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→jiujitsu cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→sinGi cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== fullContact→libre cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de fullContact
+
+!! x1 ajeno a fullContact en suceso: «jaula» · El papel de la zapatilla. Eoghan O'Flanain ha debutado en la jaula. Le llevaron 
+     [fullContact→mma 5313 2031/10 fullContact] El papel de la zapatilla. Eoghan O'Flanain ha debutado en la jaula. Le llevaron contra la reja y se levantó. Le preguntan dónde aprendió eso. / Saca un papel de la zapatilla. Es tu letra. [Invitarle otra semana] [Guardar el recorte] []
+       antes: 2031/9 entrenar · 2031/9 entrenar · 2031/9 entrenar · 2031/9 entrenar · 2031/9 despedir al agente · 2031/9 entrenar · 2031/9 decidir «OFERTA DE PATROCINIO» · 2031/9 descansar · 2031/9 entrenar · 2031/10 entrenar · 2031/10 escribir a fc.comarcal · 2031/10 entrenar
+!! x1 de la jaula viviendo de fullContact en suceso: «jaula» · El papel de la zapatilla. Eoghan O'Flanain ha debutado en la jaula. Le llevaron 
+     [fullContact→mma 5313 2031/10 fullContact] El papel de la zapatilla. Eoghan O'Flanain ha debutado en la jaula. Le llevaron contra la reja y se levantó. Le preguntan dónde aprendió eso. / Saca un papel de la zapatilla. Es tu letra. [Invitarle otra semana] [Guardar el recorte] []
+       antes: 2031/9 entrenar · 2031/9 entrenar · 2031/9 entrenar · 2031/9 entrenar · 2031/9 despedir al agente · 2031/9 entrenar · 2031/9 decidir «OFERTA DE PATROCINIO» · 2031/9 descansar · 2031/9 entrenar · 2031/10 entrenar · 2031/10 escribir a fc.comarcal · 2031/10 entrenar

@@ -1,0 +1,38 @@
+== combateDeSuelo→greco cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+== combateDeSuelo→judo cambió: edad 24 0-0-0 (0 KO, 0 SUB) vive de judo retirado
+== combateDeSuelo→sambo cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+== combateDeSuelo→combatSambo no pudo: edad 25 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo retirado
+== combateDeSuelo→karate cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+== combateDeSuelo→taekwondo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+== combateDeSuelo→boxeoAmateur cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+== combateDeSuelo→muayAmateur cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+== combateDeSuelo→fullContact cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+== combateDeSuelo→lethwei no pudo: edad 25 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo retirado
+== combateDeSuelo→universitaria no pudo: edad 24 3-0-0 (2 KO, 0 SUB) vive de jaula entrenando
+== combateDeSuelo→soloSumision cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+== combateDeSuelo→callejera cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de callejera retirado
+== combateDeSuelo→mma cambió: edad 27 6-1-0 (1 KO, 4 SUB) vive de combateDeSuelo
+== combateDeSuelo→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+== combateDeSuelo→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+== combateDeSuelo→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+== combateDeSuelo→muayThai cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+== combateDeSuelo→sanda cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+== combateDeSuelo→jiujitsu cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+== combateDeSuelo→sinGi cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+== combateDeSuelo→libre cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo
+
+!! x1 ajeno a combateDeSuelo en suceso: «jaula» · El papel de la zapatilla. X ha debutado en la jaula. Le llevaron contra la reja 
+     [combateDeSuelo→mma 5313 2031/8 combateDeSuelo] El papel de la zapatilla. Abel Rodríguez ha debutado en la jaula. Le llevaron contra la reja y se levantó. Le preguntan dónde aprendió eso. / Saca un papel de la zapatilla. Es tu letra. [Invitarle otra semana] [Guardar el recorte] []
+       antes: 2031/7 firmar cj.garaje · 2031/7 entrenar · 2031/7 entrenar · 2031/7 entrenar en casa · 2031/7 entrenar · 2031/7 entrenar · 2031/7 decidir «Coche Averiado» · 2031/7 entrenar · 2031/7 entrenar · 2031/8 despedir al agente · 2031/8 entrenar · 2031/8 descansar
+!! x1 de la jaula viviendo de combateDeSuelo en suceso: «jaula» · El papel de la zapatilla. X ha debutado en la jaula. Le llevaron contra la reja 
+     [combateDeSuelo→mma 5313 2031/8 combateDeSuelo] El papel de la zapatilla. Abel Rodríguez ha debutado en la jaula. Le llevaron contra la reja y se levantó. Le preguntan dónde aprendió eso. / Saca un papel de la zapatilla. Es tu letra. [Invitarle otra semana] [Guardar el recorte] []
+       antes: 2031/7 firmar cj.garaje · 2031/7 entrenar · 2031/7 entrenar · 2031/7 entrenar en casa · 2031/7 entrenar · 2031/7 entrenar · 2031/7 decidir «Coche Averiado» · 2031/7 entrenar · 2031/7 entrenar · 2031/8 despedir al agente · 2031/8 entrenar · 2031/8 descansar
+!! x1 ajeno a combateDeSuelo en noticia: «kimono» · YO competirá en X: jiu-jitsu con kimono.
+     [combateDeSuelo→jiujitsu 5319 2032/7 combateDeSuelo] Juan Prueba competirá en Abu Dabi AJK Pro: jiu-jitsu con kimono.
+       antes: 2032/7 descansar · 2032/7 decidir «Un Día con la Cámara» · 2032/7 entrenar · 2032/7 entrenar · 2032/7 escribir a jj.abudabi · 2032/7 entrenar · 2032/7 entrenar · 2032/7 decidir «Carta de Hacienda» · 2032/7 descansar · 2032/7 entrenar · 2032/7 firmar jj.abudabi · 2032/7 entrenar
+!! x1 ajeno a combateDeSuelo en prensa: «kimono» · INSCRITOS · YO competirá en X: jiu-jitsu con kimono. ·  · Un campeonato es un dí
+     [combateDeSuelo→jiujitsu 5319 2032/7 combateDeSuelo] INSCRITOS · Juan Prueba competirá en Abu Dabi AJK Pro: jiu-jitsu con kimono. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+       antes: 2032/7 descansar · 2032/7 decidir «Un Día con la Cámara» · 2032/7 entrenar · 2032/7 entrenar · 2032/7 escribir a jj.abudabi · 2032/7 entrenar · 2032/7 entrenar · 2032/7 decidir «Carta de Hacienda» · 2032/7 descansar · 2032/7 entrenar · 2032/7 firmar jj.abudabi · 2032/7 entrenar
+!! x1 ajeno a combateDeSuelo en red: «kimono» · YO competirá en X: jiu-jitsu con kimono.
+     [combateDeSuelo→jiujitsu 5319 2032/7 combateDeSuelo] Juan Prueba competirá en Abu Dabi AJK Pro: jiu-jitsu con kimono.
+       antes: 2032/7 descansar · 2032/7 decidir «Un Día con la Cámara» · 2032/7 entrenar · 2032/7 entrenar · 2032/7 escribir a jj.abudabi · 2032/7 entrenar · 2032/7 entrenar · 2032/7 decidir «Carta de Hacienda» · 2032/7 descansar · 2032/7 entrenar · 2032/7 firmar jj.abudabi · 2032/7 entrenar

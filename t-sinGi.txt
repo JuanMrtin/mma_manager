@@ -1,0 +1,37 @@
+== sinGi→judo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de sinGi retirado
+== sinGi→sambo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→combatSambo cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→karate cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→taekwondo cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→boxeoAmateur cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→muayAmateur cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→fullContact cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→lethwei cambió: edad 25 6-2-0 (0 KO, 0 SUB) vive de jaula entrenando
+== sinGi→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→soloSumision cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→callejera cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→mma cambió: edad 27 5-0-0 (1 KO, 4 SUB) vive de sinGi
+== sinGi→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→muayThai cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→sanda cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→jiujitsu cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== sinGi→libre cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de sinGi retirado
+== sinGi→greco cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de sinGi
+
+!! x1 ajeno a sinGi en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Un representante de X te espera en el hotel del evento.
+     [sinGi→judo 5300 2027/8 sinGi] OFERTA DE PATROCINIO. Navix Athletes /  / Un representante de Navix Athletes te espera en el hotel del evento. +$740/mes. /  / Relojes y sensores. Te miden hasta el sueño. [FIRMAR (+$740/mes)] [DECLINAR] []
+       antes: 2027/7 entrenar · 2027/7 entrenar · 2027/7 entrenar · 2027/7 entrenar en casa · 2027/7 entrenar · 2027/7 decidir «Carta de Hacienda» · 2027/7 entrenar · 2027/8 descansar · 2027/8 entrenar · 2027/8 entrenar · 2027/8 entrenar · 2027/8 entrenar
+!! x1 de la jaula viviendo de sinGi en resultado de la noche: «UFA» · Ganas a X por decisión unánime.
+Cobras $#K. Tu representante, $#K.
+X lo han vist
+     [sinGi→sinGuantes 5315 2032/10 sinGi] Ganas a Marcos Campos por decisión unánime. / Cobras $301.5K. Tu representante, $45.0K. / En UFA lo han visto todos, también los que llevan lo tuyo.
+       antes: 2032/9 entrenar · 2032/10 entrenar · 2032/10 entrenar · 2032/10 entrenar · 2032/10 descansar · 2032/10 entrenar · 2032/10 entrenar · 2032/10 entrenar · 2032/10 entrenar · 2032/10 entrenar · 2032/10 entrenar · 2032/10 noche de boxeo
+!! x1 de la jaula viviendo de kickboxing en resultado de la noche: «UFA» · Una sola pelea y es de X quedáis hablando en el centro, sentados.
+Cobras $#K. Tu
+     [sinGi→kickboxing 5316 2030/12 kickboxing] Una sola pelea y es de Shay Montagnac. Os quedáis hablando en el centro, sentados. / Cobras $50.2K. Tu representante, $6840. / Son 2 seguidas aquí. En UFA ya preguntan si merece la pena.
+       antes: 2030/11 entrenar · 2030/12 renovar representante · 2030/12 entrenar en casa · 2030/12 entrenar · 2030/12 decidir «Semana de Fisio» · 2030/12 entrenar · 2030/12 entrenar · 2030/12 entrenar · 2030/12 escribir a kb.wkm · 2030/12 entrenar · 2030/12 descansar · 2030/12 noche de sinGi

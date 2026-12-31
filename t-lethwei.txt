@@ -1,0 +1,24 @@
+== lethwei→greco cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de lethwei
+== lethwei→judo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de lethwei
+== lethwei→sambo cambió: edad 24 3-3-0 (0 KO, 1 SUB) vive de jaula entrenando
+== lethwei→combatSambo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de lethwei
+== lethwei→karate cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de lethwei
+== lethwei→taekwondo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de taekwondo retirado
+== lethwei→boxeoAmateur cambió: edad 23 7-2-0 (3 KO, 0 SUB) vive de jaula entrenando
+== lethwei→muayAmateur cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de lethwei
+== lethwei→fullContact cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de lethwei
+== lethwei→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de lethwei
+== lethwei→soloSumision cambió: edad 26 9-2-0 (1 KO, 1 SUB) vive de jaula entrenando
+== lethwei→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de lethwei
+== lethwei→callejera no pudo: edad 20 0-0-0 (0 KO, 0 SUB) vive de lethwei retirado
+== lethwei→mma cambió: edad 27 4-0-0 (3 KO, 1 SUB) vive de lethwei
+== lethwei→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de lethwei
+== lethwei→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de lethwei
+== lethwei→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de lethwei
+== lethwei→muayThai cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de lethwei
+== lethwei→sanda cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de lethwei
+== lethwei→jiujitsu cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de lethwei
+== lethwei→sinGi cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de lethwei
+== lethwei→libre cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de lethwei
+
+

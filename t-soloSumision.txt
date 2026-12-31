@@ -1,0 +1,29 @@
+== soloSumision→greco cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+== soloSumision→judo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+== soloSumision→sambo cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+== soloSumision→combatSambo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+== soloSumision→karate cambió: edad 27 6-3-0 (1 KO, 0 SUB) vive de jaula entrenando
+== soloSumision→taekwondo no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de soloSumision retirado
+== soloSumision→boxeoAmateur cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+== soloSumision→muayAmateur cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de soloSumision retirado
+== soloSumision→fullContact cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+== soloSumision→lethwei cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+== soloSumision→universitaria no pudo: edad 30 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+== soloSumision→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+== soloSumision→callejera no pudo: edad 20 0-0-0 (0 KO, 0 SUB) vive de soloSumision retirado
+== soloSumision→mma cambió: edad 27 6-0-0 (0 KO, 6 SUB) vive de soloSumision
+== soloSumision→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+== soloSumision→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+== soloSumision→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+== soloSumision→muayThai cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+== soloSumision→sanda cambió: edad 21 1-2-0 (0 KO, 0 SUB) vive de jaula entrenando
+== soloSumision→jiujitsu cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+== soloSumision→sinGi cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+== soloSumision→libre cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de soloSumision
+
+!! x1 ajeno a soloSumision en suceso: «jaula» · El papel de la zapatilla. X ha debutado en la jaula. Le llevaron contra la reja 
+     [soloSumision→mma 5313 2032/3 soloSumision] El papel de la zapatilla. Pangtor Por Lakbosen ha debutado en la jaula. Le llevaron contra la reja y se levantó. Le preguntan dónde aprendió eso. / Saca un papel de la zapatilla. Es tu letra. [Invitarle otra semana] [Guardar el recorte] []
+       antes: 2032/2 entrenar · 2032/2 entrenar en casa · 2032/2 decidir «OFERTA DE PATROCINIO» · 2032/2 entrenar · 2032/2 entrenar · 2032/2 entrenar · 2032/2 entrenar · 2032/2 decidir «Un mensaje de Erdogar Partners» · 2032/2 entrenar en casa · 2032/2 entrenar · 2032/2 entrenar · 2032/2 entrenar
+!! x1 de la jaula viviendo de soloSumision en suceso: «jaula» · El papel de la zapatilla. X ha debutado en la jaula. Le llevaron contra la reja 
+     [soloSumision→mma 5313 2032/3 soloSumision] El papel de la zapatilla. Pangtor Por Lakbosen ha debutado en la jaula. Le llevaron contra la reja y se levantó. Le preguntan dónde aprendió eso. / Saca un papel de la zapatilla. Es tu letra. [Invitarle otra semana] [Guardar el recorte] []
+       antes: 2032/2 entrenar · 2032/2 entrenar en casa · 2032/2 decidir «OFERTA DE PATROCINIO» · 2032/2 entrenar · 2032/2 entrenar · 2032/2 entrenar · 2032/2 entrenar · 2032/2 decidir «Un mensaje de Erdogar Partners» · 2032/2 entrenar en casa · 2032/2 entrenar · 2032/2 entrenar · 2032/2 entrenar

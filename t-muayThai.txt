@@ -1,0 +1,32 @@
+== muayThai→judo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→sambo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→combatSambo cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→karate cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→taekwondo cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→boxeoAmateur cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→muayAmateur cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→fullContact cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→lethwei cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→soloSumision cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→combateDeSuelo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de combateDeSuelo retirado
+== muayThai→callejera cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→mma cambió: edad 27 8-0-0 (3 KO, 3 SUB) vive de muayThai
+== muayThai→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→sanda cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de muayThai retirado
+== muayThai→jiujitsu cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→sinGi no pudo: edad 23 0-0-0 (0 KO, 0 SUB) vive de muayThai retirado
+== muayThai→libre cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de muayThai
+== muayThai→greco cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de muayThai
+
+!! x1 ajeno a muayThai en suceso: «jaula» · El papel de la zapatilla. X ha debutado en la jaula. Le llevaron contra la reja 
+     [muayThai→mma 5313 2031/12 muayThai] El papel de la zapatilla. Jonathan Haggerly ha debutado en la jaula. Le llevaron contra la reja y se levantó. Le preguntan dónde aprendió eso. / Saca un papel de la zapatilla. Es tu letra. [Invitarle otra semana] [Guardar el recorte] []
+       antes: 2031/11 entrenar · 2031/11 entrenar · 2031/11 entrenar · 2031/11 entrenar · 2031/11 entrenar · 2031/11 noche de muayThai · 2031/11 decidir «Coche Averiado» · 2031/11 descansar · 2031/11 entrenar · 2031/11 entrenar · 2031/12 pedir rival en sg.trueno · 2031/12 entrenar
+!! x1 de la jaula viviendo de muayThai en suceso: «jaula» · El papel de la zapatilla. X ha debutado en la jaula. Le llevaron contra la reja 
+     [muayThai→mma 5313 2031/12 muayThai] El papel de la zapatilla. Jonathan Haggerly ha debutado en la jaula. Le llevaron contra la reja y se levantó. Le preguntan dónde aprendió eso. / Saca un papel de la zapatilla. Es tu letra. [Invitarle otra semana] [Guardar el recorte] []
+       antes: 2031/11 entrenar · 2031/11 entrenar · 2031/11 entrenar · 2031/11 entrenar · 2031/11 entrenar · 2031/11 noche de muayThai · 2031/11 decidir «Coche Averiado» · 2031/11 descansar · 2031/11 entrenar · 2031/11 entrenar · 2031/12 pedir rival en sg.trueno · 2031/12 entrenar
+!! x1 ajeno a muayThai en suceso: «kimono» · La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-ji
+     [muayThai→jiujitsu 5318 2032/8 muayThai] La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-jitsu con kimono. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+       antes: 2032/7 entrenar · 2032/7 entrenar · 2032/7 noche de muayThai · 2032/7 logro dep.muayThai.defensa · 2032/7 firmar mt.furia · 2032/7 descansar · 2032/7 decidir «El trabajo de su vida» · 2032/7 entrenar · 2032/7 representante · 2032/7 entrenar · 2032/7 entrenar · 2032/8 entrenar en casa

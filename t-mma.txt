@@ -1,0 +1,44 @@
+== mma→judo cambió: edad 26 6-0-0 (1 KO, 4 SUB) vive de jaula retirado
+== mma→sambo cambió: edad 26 8-1-0 (3 KO, 2 SUB) vive de jaula
+== mma→combatSambo cambió: edad 29 9-0-0 (4 KO, 5 SUB) vive de jaula
+== mma→karate cambió: edad 26 7-0-0 (5 KO, 1 SUB) vive de jaula
+== mma→taekwondo cambió: edad 29 7-1-0 (0 KO, 1 SUB) vive de jaula
+== mma→boxeoAmateur cambió: edad 31 8-0-0 (1 KO, 6 SUB) vive de jaula
+== mma→muayAmateur cambió: edad 30 4-1-0 (3 KO, 0 SUB) vive de jaula retirado
+== mma→fullContact cambió: edad 29 8-2-0 (3 KO, 1 SUB) vive de jaula
+== mma→lethwei cambió: edad 30 8-0-0 (3 KO, 4 SUB) vive de jaula
+== mma→universitaria no pudo: edad 26 5-2-0 (0 KO, 5 SUB) vive de jaula retirado
+== mma→soloSumision cambió: edad 27 7-0-0 (4 KO, 2 SUB) vive de jaula retirado
+== mma→combateDeSuelo cambió: edad 30 6-0-0 (2 KO, 4 SUB) vive de jaula
+== mma→callejera cambió: edad 28 8-1-0 (4 KO, 2 SUB) vive de jaula
+== mma→boxeo no pudo: edad 26 1-0-0 (0 KO, 0 SUB) vive de jaula retirado
+== mma→sinGuantes cambió: edad 28 7-1-0 (2 KO, 3 SUB) vive de jaula
+== mma→kickboxing cambió: edad 27 7-0-0 (3 KO, 1 SUB) vive de jaula
+== mma→muayThai cambió: edad 28 6-1-0 (3 KO, 1 SUB) vive de jaula
+== mma→sanda cambió: edad 31 6-0-0 (2 KO, 3 SUB) vive de jaula
+== mma→jiujitsu cambió: edad 26 10-0-0 (2 KO, 6 SUB) vive de jaula
+== mma→sinGi cambió: edad 28 7-0-0 (1 KO, 5 SUB) vive de jaula
+== mma→libre cambió: edad 25 9-1-0 (5 KO, 3 SUB) vive de jaula
+== mma→greco cambió: edad 25 4-0-0 (3 KO, 1 SUB) vive de greco retirado
+
+!! x1 de la jaula viviendo de judo en suceso: «AFL» · X no se olvida. Hace casi un año X te escribió para entrenar contigo.
+Hoy va #-#
+     [mma→judo 5300 2028/3 judo] Maksym Chernov no se olvida. Hace casi un año Maksym Chernov te escribió para entrenar contigo. / Hoy va 4-0 y pelea en la AFL. / En su última entrevista ha contado lo de aquel sábado. [Repetir la sesión] [Compartir la entrevista] []
+       antes: 2028/2 entrenar · 2028/2 cambiar de imagen · 2028/2 entrenar · 2028/2 descansar · 2028/3 entrenar · 2028/3 decidir «El mismo lado del cuadro» · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 descansar · 2028/3 entrenar · 2028/3 noche de judo
+!! x1 de la jaula viviendo de sambo en suceso: «AFL» · X se acuerda. Hace casi un año X te escribió para entrenar contigo.
+Hoy va #-# y
+     [mma→sambo 5301 2028/12 sambo] Niko Coromines se acuerda. Hace casi un año Niko Coromines te escribió para entrenar contigo. / Hoy va 4-1 y pelea en la AFL. / En su última entrevista ha contado que nunca tuviste tiempo. [Escribirle y pedir perdón] [No contestar] []
+       antes: 2028/11 entrenar · 2028/11 entrenar · 2028/11 entrenar · 2028/12 entrenar · 2028/12 entrenar · 2028/12 descansar · 2028/12 entrenar · 2028/12 entrenar · 2028/12 entrenar · 2028/12 entrenar · 2028/12 noche de sambo · 2028/12 logro dep.sambo.oro
+!! x1 de la jaula viviendo de karate en suceso: «AFL» · X se acuerda. Hace casi un año X te escribió para entrenar contigo.
+Hoy va #-# y
+     [mma→karate 5303 2028/7 karate] Daniel Riella se acuerda. Hace casi un año Daniel Riella te escribió para entrenar contigo. / Hoy va 4-0 y pelea en la AFL. / En su última entrevista ha contado que nunca tuviste tiempo. [Escribirle y pedir perdón] [No contestar] []
+       antes: 2028/7 entrenar · 2028/7 entrenar · 2028/7 noche de karate · 2028/7 escribir a kr.copa · 2028/7 entrenar · 2028/7 firmar kr.ciudad · 2028/7 entrenar · 2028/7 descansar · 2028/7 entrenar · 2028/7 entrenar · 2028/7 entrenar · 2028/7 entrenar
+!! x1 ajeno a muayAmateur en suceso: «jaula» · El papel de la zapatilla. X ha debutado en la jaula. Le llevaron contra la reja 
+     [mma→muayAmateur 5306 2028/9 muayAmateur] El papel de la zapatilla. Aliff Sor Dechasyan ha debutado en la jaula. Le llevaron contra la reja y se levantó. Le preguntan dónde aprendió eso. / Saca un papel de la zapatilla. Es tu letra. [Invitarle otra semana] [Guardar el recorte] []
+       antes: 2028/8 entrenar · 2028/8 decidir «Un ladrillo con tu nombre» · 2028/8 entrenar · 2028/8 entrenar · 2028/8 descansar lesionado · 2028/8 descansar · 2028/8 entrenar · 2028/8 entrenar · 2028/8 despedir al agente · 2028/8 entrenar · 2028/8 entrenar · 2028/8 entrenar
+!! x1 de la jaula viviendo de muayAmateur en suceso: «jaula» · El papel de la zapatilla. X ha debutado en la jaula. Le llevaron contra la reja 
+     [mma→muayAmateur 5306 2028/9 muayAmateur] El papel de la zapatilla. Aliff Sor Dechasyan ha debutado en la jaula. Le llevaron contra la reja y se levantó. Le preguntan dónde aprendió eso. / Saca un papel de la zapatilla. Es tu letra. [Invitarle otra semana] [Guardar el recorte] []
+       antes: 2028/8 entrenar · 2028/8 decidir «Un ladrillo con tu nombre» · 2028/8 entrenar · 2028/8 entrenar · 2028/8 descansar lesionado · 2028/8 descansar · 2028/8 entrenar · 2028/8 entrenar · 2028/8 despedir al agente · 2028/8 entrenar · 2028/8 entrenar · 2028/8 entrenar
+!! x1 ajeno a sinGi en al firmar: «mongkol» · Firmado contra X
+     [mma→sinGi 5319 2030/2 sinGi] Firmado contra Somchai Klinhom-Chaimongkol.
+       antes: 2030/2 entrenar · 2030/2 entrenar · 2030/2 entrenar en casa · 2030/2 entrenar · 2030/2 entrenar · 2030/2 descansar · 2030/2 entrenar · 2030/2 entrenar · 2030/2 decidir «Iron Mind Agency habla de ti» · 2030/2 entrenar · 2030/2 escribir a lw.nueve · 2030/2 firmar lw.nueve

@@ -1,0 +1,43 @@
+== universitaria→greco cambió: edad 30 1-0-0 (1 KO, 0 SUB) vive de greco
+== universitaria→judo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de judo
+== universitaria→sambo cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de sambo
+== universitaria→combatSambo cambió: edad 30 1-0-0 (0 KO, 1 SUB) vive de combatSambo
+== universitaria→karate cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de karate
+== universitaria→taekwondo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de taekwondo
+== universitaria→boxeoAmateur cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== universitaria→muayAmateur cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== universitaria→fullContact cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de fullContact
+== universitaria→lethwei no pudo: edad 25 0-0-0 (0 KO, 0 SUB) vive de jaula retirado
+== universitaria→soloSumision cambió: edad 33 4-0-0 (2 KO, 2 SUB) vive de soloSumision
+== universitaria→combateDeSuelo no pudo: edad 29 0-0-0 (0 KO, 0 SUB) vive de jaula retirado
+== universitaria→callejera cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de callejera
+== universitaria→mma cambió: edad 26 4-1-0 (2 KO, 1 SUB) vive de jaula retirado
+== universitaria→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de boxeo
+== universitaria→sinGuantes no pudo: edad 22 3-1-0 (2 KO, 0 SUB) vive de jaula entrenando
+== universitaria→kickboxing cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de kickboxing retirado
+== universitaria→muayThai no pudo: edad 24 0-0-0 (0 KO, 0 SUB) vive de universitaria retirado
+== universitaria→sanda cambió: edad 24 0-0-0 (0 KO, 0 SUB) vive de sanda retirado
+== universitaria→jiujitsu cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== universitaria→sinGi cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de sinGi
+== universitaria→libre cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de libre
+
+!! x1 ajeno a judo en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Un representante de X te espera en el hotel del evento.
+     [universitaria→judo 5301 2033/8 judo] OFERTA DE PATROCINIO. Navix Athletes /  / Un representante de Navix Athletes te espera en el hotel del evento. +$650/mes. /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $600 si acabas antes del límite. / 3 publicaciones al mes en tus redes. [FIRMAR (+$650/mes)] [DECLINAR] []
+       antes: 2033/7 entrenar · 2033/8 entrenar · 2033/8 entrenar · 2033/8 entrenar · 2033/8 entrenar · 2033/8 entrenar · 2033/8 entrenar · 2033/8 entrenar · 2033/8 descansar lesionado · 2033/8 entrenar · 2033/8 entrenar · 2033/8 entrenar
+!! x1 ajeno a soloSumision en suceso: «mongkol» · El segundo de la lista. Solo hay una plaza para Continental sin Puntos y es tuya
+     [universitaria→soloSumision 5310 2032/12 soloSumision] El segundo de la lista. Solo hay una plaza para Continental sin Puntos y es tuya. El siguiente es Yod Srisai-Chaimongkol, 20 años, que no ha hecho otra cosa en su vida. / Su madre te espera a la salida. No pide nada. Solo quería verte. [La plaza es tuya: vas tú] [Renunciar y que vaya él] []
+       antes: 2032/11 entrenar · 2032/11 noche de soloSumision · 2032/11 decidir «Un Día con la Cámara» · 2032/11 descansar · 2032/11 entrenar · 2032/11 entrenar · 2032/11 entrenar · 2032/11 decidir «Clases Particulares» · 2032/11 entrenar · 2032/11 entrenar · 2032/11 entrenar · 2032/12 entrenar
+!! x1 ajeno a jiujitsu en al firmar: «mongkol» · Firmado contra X
+     [universitaria→jiujitsu 5319 2030/5 jiujitsu] Firmado contra Decha Wongsuwan-Chaimongkol.
+       antes: 2030/4 entrenar · 2030/4 entrenar · 2030/4 entrenar · 2030/4 entrenar · 2030/4 dejar de hablar con bj.velada · 2030/4 entrenar · 2030/4 entrenar · 2030/4 decidir «Charla en un Colegio» · 2030/4 entrenar en casa · 2030/4 entrenar en casa · 2030/4 descansar · 2030/5 firmar bj.velada
+!! x1 ajeno a jiujitsu en resultado de la noche: «mongkol» · Una sola pelea, sin cuadro y sin mañana. X te levanta el brazo.
+Cobras $#. Tu re
+     [universitaria→jiujitsu 5319 2030/5 jiujitsu] Una sola pelea, sin cuadro y sin mañana. Decha Wongsuwan-Chaimongkol te levanta el brazo. / Cobras $130. Tu representante, $20.
+       antes: 2030/5 entrenar en casa · 2030/5 entrenar · 2030/5 escribir a gc.mundial · 2030/5 entrenar · 2030/5 entrenar · 2030/5 entrenar · 2030/5 decidir «Una Nutricionista Nueva» · 2030/5 entrenar · 2030/5 entrenar · 2030/5 entrenar · 2030/5 entrenar · 2030/5 noche de jiujitsu
+!! x1 ajeno a universitaria en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Mensaje directo: 'X te ha enviado una propuesta de patr
+     [universitaria→sinGi 5320 2027/11 universitaria] OFERTA DE PATROCINIO. Navix Athletes /  / Mensaje directo: 'Navix Athletes te ha enviado una propuesta de patrocinio. +$590/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / 2 publicaciones al mes en tus redes. [FIRMAR (+$590/mes)] [DECLINAR] []
+       antes: 2027/10 descansar · 2027/10 entrenar · 2027/10 entrenar · 2027/10 entrenar · 2027/10 entrenar · 2027/10 descansar · 2027/10 entrenar · 2027/10 entrenar · 2027/10 entrenar · 2027/10 entrenar en casa · 2027/10 entrenar en casa · 2027/11 entrenar

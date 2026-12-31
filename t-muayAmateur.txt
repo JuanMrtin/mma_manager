@@ -1,0 +1,26 @@
+== muayAmateur→greco cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→judo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→sambo cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→combatSambo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→karate cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→taekwondo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→boxeoAmateur cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→fullContact cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→lethwei cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de lethwei retirado
+== muayAmateur→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→soloSumision cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→callejera cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→mma cambió: edad 27 8-0-0 (1 KO, 6 SUB) vive de muayAmateur
+== muayAmateur→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→muayThai cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→sanda cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→jiujitsu cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de jiujitsu retirado
+== muayAmateur→sinGi cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+== muayAmateur→libre cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de muayAmateur
+
+!! x1 ajeno a soloSumision en red: «mongkol» · YO llega con look nuevo a la cita con X no sea lo único nuevo.
+     [muayAmateur→soloSumision 5310 2028/5 soloSumision] Juan Prueba llega con look nuevo a la cita con Thanawat Srisai-Chaimongkol. Que no sea lo único nuevo.
+       antes: 2028/5 decidir «Visita al Hospital» · 2028/5 entrenar · 2028/5 entrenar · 2028/5 entrenar · 2028/5 entrenar · 2028/5 entrenar · 2028/5 entrenar · 2028/5 entrenar · 2028/5 decidir «Carta de Hacienda» · 2028/5 entrenar · 2028/5 cambiar de imagen · 2028/5 entrenar

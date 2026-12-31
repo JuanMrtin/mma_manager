@@ -1,0 +1,267 @@
+== jiujitsu→judo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→sambo cambió: edad 24 0-0-0 (0 KO, 0 SUB) vive de sambo retirado
+== jiujitsu→combatSambo cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→karate cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→taekwondo cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→boxeoAmateur cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→muayAmateur cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→fullContact cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→lethwei cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→soloSumision cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→callejera cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→mma cambió: edad 27 6-1-0 (1 KO, 3 SUB) vive de jiujitsu
+== jiujitsu→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→muayThai cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→sanda cambió: edad 24 6-2-0 (4 KO, 0 SUB) vive de jaula entrenando
+== jiujitsu→sinGi cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→libre cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+== jiujitsu→greco cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de jiujitsu
+
+!! x2 ajeno a jiujitsu en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+'X te ha seguido durante tus últimos combates. Queremos
+     [jiujitsu→sinGuantes 5315 2027/8 jiujitsu] OFERTA DE PATROCINIO. Navix Athletes /  / 'Navix Athletes te ha seguido durante tus últimos combates. Queremos hablar. +$350/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $200 por cada victoria. [FIRMAR (+$350/mes)] [DECLINAR] []
+       antes: 2027/7 descansar · 2027/7 entrenar · 2027/7 entrenar · 2027/7 entrenar · 2027/7 entrenar · 2027/7 descansar · 2027/7 entrenar · 2027/8 entrenar · 2027/8 descansar · 2027/8 entrenar · 2027/8 representante · 2027/8 entrenar
+!! x1 ajeno a lethwei en prensa: «kimono» · EN BREVE · YO deja jiu-jitsu con kimono por lethwei. ·  · El tema ya circula por
+     [jiujitsu→lethwei 5308 2028/1 lethwei] EN BREVE · Juan Prueba deja jiu-jitsu con kimono por lethwei. ·  · El tema ya circula por los foros y las redes. · []
+       antes: 2027/12 entrenar · 2027/12 entrenar en casa · 2028/1 entrenar · 2028/1 decidir «Visita al Hospital» · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 descansar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 vivir de lethwei · 2028/1 (guardar y cargar)
+!! x1 ajeno a judo en red: «kimono» · YO deja jiu-jitsu con kimono por judo.
+     [jiujitsu→judo 5300 2028/1 judo] Juan Prueba deja jiu-jitsu con kimono por judo.
+       antes: 2027/12 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 decidir «OFERTA DE PATROCINIO» · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 entrenar en casa · 2028/1 noche de jiujitsu · 2028/1 decidir «Clase para los Chavales» · 2028/1 vivir de judo · 2028/1 (guardar y cargar)
+!! x1 ajeno a judo en suceso: «kimono» · La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-ji
+     [jiujitsu→judo 5300 2029/10 judo] La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-jitsu con kimono. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+       antes: 2029/9 entrenar · 2029/9 entrenar · 2029/9 cambiar de gimnasio · 2029/9 entrenar · 2029/9 entrenar · 2029/9 decidir «Una Nutricionista Nueva» · 2029/9 entrenar · 2029/9 entrenar · 2029/9 descansar · 2029/9 entrenar · 2029/9 entrenar · 2029/9 entrenar
+!! x1 ajeno a sambo en noticia: «kimono» · YO deja jiu-jitsu con kimono por sambo.
+     [jiujitsu→sambo 5301 2028/1 sambo] Juan Prueba deja jiu-jitsu con kimono por sambo.
+       antes: 2028/1 logro season_perfect · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 descansar · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 logro dep.jiujitsu.racha5 · 2028/1 vivir de sambo · 2028/1 (guardar y cargar)
+!! x1 ajeno a sambo en prensa: «kimono» · AL MINUTO · YO deja jiu-jitsu con kimono por sambo. ·  · Seguiremos informando. 
+     [jiujitsu→sambo 5301 2028/1 sambo] AL MINUTO · Juan Prueba deja jiu-jitsu con kimono por sambo. ·  · Seguiremos informando. · []
+       antes: 2028/1 logro season_perfect · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 descansar · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 logro dep.jiujitsu.racha5 · 2028/1 vivir de sambo · 2028/1 (guardar y cargar)
+!! x1 ajeno a sambo en red: «kimono» · YO deja jiu-jitsu con kimono por sambo.
+     [jiujitsu→sambo 5301 2028/1 sambo] Juan Prueba deja jiu-jitsu con kimono por sambo.
+       antes: 2028/1 logro season_perfect · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 descansar · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 logro dep.jiujitsu.racha5 · 2028/1 vivir de sambo · 2028/1 (guardar y cargar)
+!! x1 ajeno a combatSambo en noticia: «kimono» · YO deja jiu-jitsu con kimono por combat sambo.
+     [jiujitsu→combatSambo 5302 2028/3 combatSambo] Juan Prueba deja jiu-jitsu con kimono por combat sambo.
+       antes: 2028/2 entrenar · 2028/3 entrenar en casa · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 descansar · 2028/3 noche de jiujitsu · 2028/3 logro dep.jiujitsu.veinte · 2028/3 vivir de combatSambo · 2028/3 (guardar y cargar)
+!! x1 ajeno a combatSambo en prensa: «kimono» · ÚLTIMA HORA · YO deja jiu-jitsu con kimono por combat sambo. ·  · El tema ya cir
+     [jiujitsu→combatSambo 5302 2028/3 combatSambo] ÚLTIMA HORA · Juan Prueba deja jiu-jitsu con kimono por combat sambo. ·  · El tema ya circula por los foros y las redes. · []
+       antes: 2028/2 entrenar · 2028/3 entrenar en casa · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 descansar · 2028/3 noche de jiujitsu · 2028/3 logro dep.jiujitsu.veinte · 2028/3 vivir de combatSambo · 2028/3 (guardar y cargar)
+!! x1 ajeno a combatSambo en red: «kimono» · YO deja jiu-jitsu con kimono por combat sambo.
+     [jiujitsu→combatSambo 5302 2028/3 combatSambo] Juan Prueba deja jiu-jitsu con kimono por combat sambo.
+       antes: 2028/2 entrenar · 2028/3 entrenar en casa · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 descansar · 2028/3 noche de jiujitsu · 2028/3 logro dep.jiujitsu.veinte · 2028/3 vivir de combatSambo · 2028/3 (guardar y cargar)
+!! x1 ajeno a karate en noticia: «kimono» · YO deja jiu-jitsu con kimono por karate.
+     [jiujitsu→karate 5303 2028/1 karate] Juan Prueba deja jiu-jitsu con kimono por karate.
+       antes: 2027/12 entrenar en casa · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 entrenar · 2028/1 descansar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 descansar lesionado · 2028/1 descansar lesionado · 2028/1 vivir de karate · 2028/1 (guardar y cargar)
+!! x1 ajeno a karate en prensa: «kimono» · ACTUALIDAD · YO deja jiu-jitsu con kimono por karate. ·  · El tema ya circula po
+     [jiujitsu→karate 5303 2028/1 karate] ACTUALIDAD · Juan Prueba deja jiu-jitsu con kimono por karate. ·  · El tema ya circula por los foros y las redes. · []
+       antes: 2027/12 entrenar en casa · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 entrenar · 2028/1 descansar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 descansar lesionado · 2028/1 descansar lesionado · 2028/1 vivir de karate · 2028/1 (guardar y cargar)
+!! x1 ajeno a karate en red: «kimono» · YO deja jiu-jitsu con kimono por karate.
+     [jiujitsu→karate 5303 2028/1 karate] Juan Prueba deja jiu-jitsu con kimono por karate.
+       antes: 2027/12 entrenar en casa · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 entrenar · 2028/1 descansar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 descansar lesionado · 2028/1 descansar lesionado · 2028/1 vivir de karate · 2028/1 (guardar y cargar)
+!! x1 ajeno a taekwondo en noticia: «kimono» · YO deja jiu-jitsu con kimono por taekwondo.
+     [jiujitsu→taekwondo 5304 2028/1 taekwondo] Juan Prueba deja jiu-jitsu con kimono por taekwondo.
+       antes: 2027/12 entrenar · 2027/12 entrenar · 2028/1 decidir «Iros a vivir juntos» · 2028/1 descansar · 2028/1 entrenar · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 vivir de taekwondo · 2028/1 (guardar y cargar)
+!! x1 ajeno a taekwondo en prensa: «kimono» · EN BREVE · YO deja jiu-jitsu con kimono por taekwondo. ·  · Seguiremos informand
+     [jiujitsu→taekwondo 5304 2028/1 taekwondo] EN BREVE · Juan Prueba deja jiu-jitsu con kimono por taekwondo. ·  · Seguiremos informando. · []
+       antes: 2027/12 entrenar · 2027/12 entrenar · 2028/1 decidir «Iros a vivir juntos» · 2028/1 descansar · 2028/1 entrenar · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 vivir de taekwondo · 2028/1 (guardar y cargar)
+!! x1 ajeno a taekwondo en red: «kimono» · YO deja jiu-jitsu con kimono por taekwondo.
+     [jiujitsu→taekwondo 5304 2028/1 taekwondo] Juan Prueba deja jiu-jitsu con kimono por taekwondo.
+       antes: 2027/12 entrenar · 2027/12 entrenar · 2028/1 decidir «Iros a vivir juntos» · 2028/1 descansar · 2028/1 entrenar · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 vivir de taekwondo · 2028/1 (guardar y cargar)
+!! x1 ajeno a boxeoAmateur en noticia: «kimono» · YO deja jiu-jitsu con kimono por boxeo amateur.
+     [jiujitsu→boxeoAmateur 5305 2028/1 boxeoAmateur] Juan Prueba deja jiu-jitsu con kimono por boxeo amateur.
+       antes: 2027/12 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 descansar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 decidir «OFERTA DE PATROCINIO» · 2028/1 vivir de boxeoAmateur · 2028/1 (guardar y cargar)
+!! x1 ajeno a boxeoAmateur en prensa: «kimono» · AL MINUTO · YO deja jiu-jitsu con kimono por boxeo amateur. ·  · Seguiremos info
+     [jiujitsu→boxeoAmateur 5305 2028/1 boxeoAmateur] AL MINUTO · Juan Prueba deja jiu-jitsu con kimono por boxeo amateur. ·  · Seguiremos informando. · []
+       antes: 2027/12 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 descansar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 decidir «OFERTA DE PATROCINIO» · 2028/1 vivir de boxeoAmateur · 2028/1 (guardar y cargar)
+!! x1 ajeno a boxeoAmateur en red: «kimono» · YO deja jiu-jitsu con kimono por boxeo amateur.
+     [jiujitsu→boxeoAmateur 5305 2028/1 boxeoAmateur] Juan Prueba deja jiu-jitsu con kimono por boxeo amateur.
+       antes: 2027/12 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 descansar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 decidir «OFERTA DE PATROCINIO» · 2028/1 vivir de boxeoAmateur · 2028/1 (guardar y cargar)
+!! x1 ajeno a muayAmateur en noticia: «kimono» · YO deja jiu-jitsu con kimono por muay thai amateur.
+     [jiujitsu→muayAmateur 5306 2028/3 muayAmateur] Juan Prueba deja jiu-jitsu con kimono por muay thai amateur.
+       antes: 2028/2 decidir «Boda de un Amigo» · 2028/2 entrenar · 2028/3 renovar representante · 2028/3 entrenar · 2028/3 descansar · 2028/3 entrenar · 2028/3 descansar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 noche de jiujitsu · 2028/3 vivir de muayAmateur · 2028/3 (guardar y cargar)
+!! x1 ajeno a muayAmateur en prensa: «kimono» · ACTUALIDAD · YO deja jiu-jitsu con kimono por muay thai amateur. ·  · Seguiremos
+     [jiujitsu→muayAmateur 5306 2028/3 muayAmateur] ACTUALIDAD · Juan Prueba deja jiu-jitsu con kimono por muay thai amateur. ·  · Seguiremos informando. · []
+       antes: 2028/2 decidir «Boda de un Amigo» · 2028/2 entrenar · 2028/3 renovar representante · 2028/3 entrenar · 2028/3 descansar · 2028/3 entrenar · 2028/3 descansar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 noche de jiujitsu · 2028/3 vivir de muayAmateur · 2028/3 (guardar y cargar)
+!! x1 ajeno a muayAmateur en red: «kimono» · YO deja jiu-jitsu con kimono por muay thai amateur.
+     [jiujitsu→muayAmateur 5306 2028/3 muayAmateur] Juan Prueba deja jiu-jitsu con kimono por muay thai amateur.
+       antes: 2028/2 decidir «Boda de un Amigo» · 2028/2 entrenar · 2028/3 renovar representante · 2028/3 entrenar · 2028/3 descansar · 2028/3 entrenar · 2028/3 descansar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 noche de jiujitsu · 2028/3 vivir de muayAmateur · 2028/3 (guardar y cargar)
+!! x1 ajeno a fullContact en noticia: «kimono» · YO deja jiu-jitsu con kimono por full contact.
+     [jiujitsu→fullContact 5307 2028/1 fullContact] Juan Prueba deja jiu-jitsu con kimono por full contact.
+       antes: 2027/12 descansar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 logro dep.jiujitsu.veinte · 2028/1 vivir de fullContact · 2028/1 (guardar y cargar)
+!! x1 ajeno a fullContact en prensa: «kimono» · ACTUALIDAD · YO deja jiu-jitsu con kimono por full contact. ·  · El tema ya circ
+     [jiujitsu→fullContact 5307 2028/1 fullContact] ACTUALIDAD · Juan Prueba deja jiu-jitsu con kimono por full contact. ·  · El tema ya circula por los foros y las redes. · []
+       antes: 2027/12 descansar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 logro dep.jiujitsu.veinte · 2028/1 vivir de fullContact · 2028/1 (guardar y cargar)
+!! x1 ajeno a fullContact en red: «kimono» · YO deja jiu-jitsu con kimono por full contact.
+     [jiujitsu→fullContact 5307 2028/1 fullContact] Juan Prueba deja jiu-jitsu con kimono por full contact.
+       antes: 2027/12 descansar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 logro dep.jiujitsu.veinte · 2028/1 vivir de fullContact · 2028/1 (guardar y cargar)
+!! x1 ajeno a lethwei en noticia: «kimono» · YO deja jiu-jitsu con kimono por lethwei.
+     [jiujitsu→lethwei 5308 2028/1 lethwei] Juan Prueba deja jiu-jitsu con kimono por lethwei.
+       antes: 2027/12 entrenar · 2027/12 entrenar en casa · 2028/1 entrenar · 2028/1 decidir «Visita al Hospital» · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 descansar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 vivir de lethwei · 2028/1 (guardar y cargar)
+!! x1 ajeno a judo en noticia: «kimono» · YO deja jiu-jitsu con kimono por judo.
+     [jiujitsu→judo 5300 2028/1 judo] Juan Prueba deja jiu-jitsu con kimono por judo.
+       antes: 2027/12 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 decidir «OFERTA DE PATROCINIO» · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 entrenar en casa · 2028/1 noche de jiujitsu · 2028/1 decidir «Clase para los Chavales» · 2028/1 vivir de judo · 2028/1 (guardar y cargar)
+!! x1 ajeno a lethwei en red: «kimono» · YO deja jiu-jitsu con kimono por lethwei.
+     [jiujitsu→lethwei 5308 2028/1 lethwei] Juan Prueba deja jiu-jitsu con kimono por lethwei.
+       antes: 2027/12 entrenar · 2027/12 entrenar en casa · 2028/1 entrenar · 2028/1 decidir «Visita al Hospital» · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 descansar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 vivir de lethwei · 2028/1 (guardar y cargar)
+!! x1 ajeno a lethwei en suceso: «kimono» · La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-ji
+     [jiujitsu→lethwei 5308 2030/10 lethwei] La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-jitsu con kimono. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+       antes: 2030/9 entrenar · 2030/9 decidir «Una Nutricionista Nueva» · 2030/9 entrenar · 2030/9 entrenar · 2030/9 entrenar · 2030/10 descansar · 2030/10 decidir «Vais a ser padres» · 2030/10 entrenar · 2030/10 escribir a lw.nacional · 2030/10 entrenar · 2030/10 entrenar · 2030/10 entrenar
+!! x1 ajeno a jiujitsu en suceso: «sensor» · OFERTA DE PATROCINIO. X
+
+Tu mánager te avisa: 'X ha hecho una oferta formal. +$#
+     [jiujitsu→universitaria 5309 2029/6 jiujitsu] OFERTA DE PATROCINIO. Navix Athletes /  / Tu mánager te avisa: 'Navix Athletes ha hecho una oferta formal. +$350/mes.' /  / Relojes y sensores. Te miden hasta el sueño. /  / Letra pequeña: / Prima de $350 si acabas antes del límite. [FIRMAR (+$350/mes)] [DECLINAR] []
+       antes: 2029/5 entrenar · 2029/6 entrenar · 2029/6 decidir «Carta de Hacienda» · 2029/6 entrenar · 2029/6 entrenar · 2029/6 descansar · 2029/6 entrenar · 2029/6 entrenar · 2029/6 entrenar · 2029/6 entrenar · 2029/6 entrenar · 2029/6 entrenar
+!! x1 ajeno a jiujitsu en resultado de la noche: «mongkol» · Caes en la final ante X la foto, los dos miráis al mismo sitio.
+El premio son $#
+     [jiujitsu→soloSumision 5310 2026/6 jiujitsu] Caes en la final ante Suwan Phromsri-Chaimongkol. En la foto, los dos miráis al mismo sitio. / El premio son $24, menos $1 de tu representante. / Tu entrenador ha visto la grabación entera. Entrenar Def. Sumision y Derribos rinde más las próximas semanas.
+       antes: 2026/5 entrenar · 2026/5 entrenar · 2026/6 cambiar de gimnasio · 2026/6 descansar · 2026/6 decidir «El mismo lado del cuadro» · 2026/6 entrenar · 2026/6 firmar bj.comarcal · 2026/6 entrenar · 2026/6 entrenar · 2026/6 entrenar · 2026/6 entrenar · 2026/6 noche de jiujitsu
+!! x1 ajeno a soloSumision en noticia: «kimono» · YO deja jiu-jitsu con kimono por solo sumisión.
+     [jiujitsu→soloSumision 5310 2028/1 soloSumision] Juan Prueba deja jiu-jitsu con kimono por solo sumisión.
+       antes: 2027/12 entrenar · 2028/1 logro season_perfect · 2028/1 descansar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 prueba en jj.mundialpro · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 vivir de soloSumision · 2028/1 (guardar y cargar)
+!! x1 ajeno a soloSumision en prensa: «kimono» · ÚLTIMA HORA · YO deja jiu-jitsu con kimono por solo sumisión. ·  · Seguiremos in
+     [jiujitsu→soloSumision 5310 2028/1 soloSumision] ÚLTIMA HORA · Juan Prueba deja jiu-jitsu con kimono por solo sumisión. ·  · Seguiremos informando. · []
+       antes: 2027/12 entrenar · 2028/1 logro season_perfect · 2028/1 descansar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 prueba en jj.mundialpro · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 vivir de soloSumision · 2028/1 (guardar y cargar)
+!! x1 ajeno a soloSumision en red: «kimono» · YO deja jiu-jitsu con kimono por solo sumisión.
+     [jiujitsu→soloSumision 5310 2028/1 soloSumision] Juan Prueba deja jiu-jitsu con kimono por solo sumisión.
+       antes: 2027/12 entrenar · 2028/1 logro season_perfect · 2028/1 descansar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 prueba en jj.mundialpro · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 vivir de soloSumision · 2028/1 (guardar y cargar)
+!! x1 ajeno a combateDeSuelo en noticia: «kimono» · YO deja jiu-jitsu con kimono por combat jiu-jitsu.
+     [jiujitsu→combateDeSuelo 5311 2028/3 combateDeSuelo] Juan Prueba deja jiu-jitsu con kimono por combat jiu-jitsu.
+       antes: 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 escribir a jj.pan · 2028/3 descansar · 2028/3 entrenar · 2028/3 noche de jiujitsu · 2028/3 descansar lesionado · 2028/3 descansar lesionado · 2028/3 decidir «Un Día con la Cámara» · 2028/3 vivir de combateDeSuelo · 2028/3 (guardar y cargar)
+!! x1 ajeno a combateDeSuelo en prensa: «kimono» · EN BREVE · YO deja jiu-jitsu con kimono por combat jiu-jitsu. ·  · El tema ya ci
+     [jiujitsu→combateDeSuelo 5311 2028/3 combateDeSuelo] EN BREVE · Juan Prueba deja jiu-jitsu con kimono por combat jiu-jitsu. ·  · El tema ya circula por los foros y las redes. · []
+       antes: 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 escribir a jj.pan · 2028/3 descansar · 2028/3 entrenar · 2028/3 noche de jiujitsu · 2028/3 descansar lesionado · 2028/3 descansar lesionado · 2028/3 decidir «Un Día con la Cámara» · 2028/3 vivir de combateDeSuelo · 2028/3 (guardar y cargar)
+!! x1 ajeno a combateDeSuelo en red: «kimono» · YO deja jiu-jitsu con kimono por combat jiu-jitsu.
+     [jiujitsu→combateDeSuelo 5311 2028/3 combateDeSuelo] Juan Prueba deja jiu-jitsu con kimono por combat jiu-jitsu.
+       antes: 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 escribir a jj.pan · 2028/3 descansar · 2028/3 entrenar · 2028/3 noche de jiujitsu · 2028/3 descansar lesionado · 2028/3 descansar lesionado · 2028/3 decidir «Un Día con la Cámara» · 2028/3 vivir de combateDeSuelo · 2028/3 (guardar y cargar)
+!! x1 ajeno a combateDeSuelo en noticia: «kimono» · YO competirá en X: jiu-jitsu con kimono.
+     [jiujitsu→combateDeSuelo 5311 2029/12 combateDeSuelo] Juan Prueba competirá en Brasileño CBJK: jiu-jitsu con kimono.
+       antes: 2029/11 entrenar · 2029/11 entrenar · 2029/11 decidir «Sesión de Fotos» · 2029/11 entrenar · 2029/11 entrenar · 2029/11 entrenar · 2029/12 entrenar · 2029/12 decidir «Conoces a alguien» · 2029/12 entrenar · 2029/12 entrenar · 2029/12 firmar jj.brasil · 2029/12 entrenar
+!! x1 ajeno a combateDeSuelo en prensa: «kimono» · CAMPEONATO · YO competirá en X: jiu-jitsu con kimono. ·  · Un campeonato es un d
+     [jiujitsu→combateDeSuelo 5311 2029/12 combateDeSuelo] CAMPEONATO · Juan Prueba competirá en Brasileño CBJK: jiu-jitsu con kimono. ·  · Un campeonato es un día entero: hay que llegar, pesar y volver a empezar en cada ronda. · []
+       antes: 2029/11 entrenar · 2029/11 entrenar · 2029/11 decidir «Sesión de Fotos» · 2029/11 entrenar · 2029/11 entrenar · 2029/11 entrenar · 2029/12 entrenar · 2029/12 decidir «Conoces a alguien» · 2029/12 entrenar · 2029/12 entrenar · 2029/12 firmar jj.brasil · 2029/12 entrenar
+!! x1 ajeno a combateDeSuelo en red: «kimono» · YO competirá en X: jiu-jitsu con kimono.
+     [jiujitsu→combateDeSuelo 5311 2029/12 combateDeSuelo] Juan Prueba competirá en Brasileño CBJK: jiu-jitsu con kimono.
+       antes: 2029/11 entrenar · 2029/11 entrenar · 2029/11 decidir «Sesión de Fotos» · 2029/11 entrenar · 2029/11 entrenar · 2029/11 entrenar · 2029/12 entrenar · 2029/12 decidir «Conoces a alguien» · 2029/12 entrenar · 2029/12 entrenar · 2029/12 firmar jj.brasil · 2029/12 entrenar
+!! x1 ajeno a combateDeSuelo en noticia: «kimono» · YO, bronce en X (jiu-jitsu con kimono).
+     [jiujitsu→combateDeSuelo 5311 2030/4 combateDeSuelo] Juan Prueba, bronce en Brasileño CBJK (jiu-jitsu con kimono).
+       antes: 2030/3 entrenar en casa · 2030/3 entrenar · 2030/3 entrenar · 2030/4 descansar · 2030/4 entrenar · 2030/4 decidir «Visita al Hospital» · 2030/4 entrenar · 2030/4 entrenar · 2030/4 descansar · 2030/4 descansar · 2030/4 firmar cj.continental · 2030/4 noche de jiujitsu
+!! x1 ajeno a combateDeSuelo en prensa: «kimono» · PODIO · YO, bronce en X (jiu-jitsu con kimono). ·  · Las medallas marcan las car
+     [jiujitsu→combateDeSuelo 5311 2030/4 combateDeSuelo] PODIO · Juan Prueba, bronce en Brasileño CBJK (jiu-jitsu con kimono). ·  · Las medallas marcan las carreras, y esta se va a recordar. · []
+       antes: 2030/3 entrenar en casa · 2030/3 entrenar · 2030/3 entrenar · 2030/4 descansar · 2030/4 entrenar · 2030/4 decidir «Visita al Hospital» · 2030/4 entrenar · 2030/4 entrenar · 2030/4 descansar · 2030/4 descansar · 2030/4 firmar cj.continental · 2030/4 noche de jiujitsu
+!! x1 ajeno a combateDeSuelo en red: «kimono» · YO, bronce en X (jiu-jitsu con kimono).
+     [jiujitsu→combateDeSuelo 5311 2030/4 combateDeSuelo] Juan Prueba, bronce en Brasileño CBJK (jiu-jitsu con kimono).
+       antes: 2030/3 entrenar en casa · 2030/3 entrenar · 2030/3 entrenar · 2030/4 descansar · 2030/4 entrenar · 2030/4 decidir «Visita al Hospital» · 2030/4 entrenar · 2030/4 entrenar · 2030/4 descansar · 2030/4 descansar · 2030/4 firmar cj.continental · 2030/4 noche de jiujitsu
+!! x1 ajeno a callejera en noticia: «kimono» · YO deja jiu-jitsu con kimono por pelea callejera.
+     [jiujitsu→callejera 5312 2028/4 callejera] Juan Prueba deja jiu-jitsu con kimono por pelea callejera.
+       antes: 2028/3 descansar lesionado · 2028/3 descansar lesionado · 2028/3 descansar lesionado · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 decidir «Carta de Hacienda» · 2028/4 vivir de callejera · 2028/4 (guardar y cargar)
+!! x1 ajeno a callejera en prensa: «kimono» · ÚLTIMA HORA · YO deja jiu-jitsu con kimono por pelea callejera. ·  · Seguiremos 
+     [jiujitsu→callejera 5312 2028/4 callejera] ÚLTIMA HORA · Juan Prueba deja jiu-jitsu con kimono por pelea callejera. ·  · Seguiremos informando. · []
+       antes: 2028/3 descansar lesionado · 2028/3 descansar lesionado · 2028/3 descansar lesionado · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 decidir «Carta de Hacienda» · 2028/4 vivir de callejera · 2028/4 (guardar y cargar)
+!! x1 ajeno a callejera en red: «kimono» · YO deja jiu-jitsu con kimono por pelea callejera.
+     [jiujitsu→callejera 5312 2028/4 callejera] Juan Prueba deja jiu-jitsu con kimono por pelea callejera.
+       antes: 2028/3 descansar lesionado · 2028/3 descansar lesionado · 2028/3 descansar lesionado · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 descansar lesionado · 2028/4 decidir «Carta de Hacienda» · 2028/4 vivir de callejera · 2028/4 (guardar y cargar)
+!! x1 ajeno a callejera en noticia: «kimono» · YO competirá en X: jiu-jitsu con kimono.
+     [jiujitsu→callejera 5312 2029/8 callejera] Juan Prueba competirá en Europeo IBJJK: jiu-jitsu con kimono.
+       antes: 2029/7 entrenar · 2029/7 entrenar · 2029/7 noche de callejera · 2029/7 logro dep.callejera.defensa · 2029/7 descansar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/8 decidir «Conoces a alguien» · 2029/8 descansar · 2029/8 firmar jj.kimono · 2029/8 entrenar
+!! x1 ajeno a callejera en prensa: «kimono» · INSCRITOS · YO competirá en X: jiu-jitsu con kimono. ·  · El cuadro se conocerá 
+     [jiujitsu→callejera 5312 2029/8 callejera] INSCRITOS · Juan Prueba competirá en Europeo IBJJK: jiu-jitsu con kimono. ·  · El cuadro se conocerá en el sorteo. · []
+       antes: 2029/7 entrenar · 2029/7 entrenar · 2029/7 noche de callejera · 2029/7 logro dep.callejera.defensa · 2029/7 descansar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/8 decidir «Conoces a alguien» · 2029/8 descansar · 2029/8 firmar jj.kimono · 2029/8 entrenar
+!! x1 ajeno a callejera en red: «kimono» · YO competirá en X: jiu-jitsu con kimono.
+     [jiujitsu→callejera 5312 2029/8 callejera] Juan Prueba competirá en Europeo IBJJK: jiu-jitsu con kimono.
+       antes: 2029/7 entrenar · 2029/7 entrenar · 2029/7 noche de callejera · 2029/7 logro dep.callejera.defensa · 2029/7 descansar · 2029/7 entrenar · 2029/7 entrenar · 2029/7 entrenar · 2029/8 decidir «Conoces a alguien» · 2029/8 descansar · 2029/8 firmar jj.kimono · 2029/8 entrenar
+!! x1 ajeno a boxeo en noticia: «kimono» · YO deja jiu-jitsu con kimono por boxeo.
+     [jiujitsu→boxeo 5314 2028/4 boxeo] Juan Prueba deja jiu-jitsu con kimono por boxeo.
+       antes: 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 escribir a tk.circuito · 2028/4 entrenar · 2028/4 noche de jiujitsu · 2028/4 decidir «Una Nutricionista Nueva» · 2028/4 vivir de boxeo · 2028/4 (guardar y cargar)
+!! x1 ajeno a boxeo en prensa: «kimono» · EN BREVE · YO deja jiu-jitsu con kimono por boxeo. ·  · Seguiremos informando. ·
+     [jiujitsu→boxeo 5314 2028/4 boxeo] EN BREVE · Juan Prueba deja jiu-jitsu con kimono por boxeo. ·  · Seguiremos informando. · []
+       antes: 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 escribir a tk.circuito · 2028/4 entrenar · 2028/4 noche de jiujitsu · 2028/4 decidir «Una Nutricionista Nueva» · 2028/4 vivir de boxeo · 2028/4 (guardar y cargar)
+!! x1 ajeno a boxeo en red: «kimono» · YO deja jiu-jitsu con kimono por boxeo.
+     [jiujitsu→boxeo 5314 2028/4 boxeo] Juan Prueba deja jiu-jitsu con kimono por boxeo.
+       antes: 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 escribir a tk.circuito · 2028/4 entrenar · 2028/4 noche de jiujitsu · 2028/4 decidir «Una Nutricionista Nueva» · 2028/4 vivir de boxeo · 2028/4 (guardar y cargar)
+!! x1 ajeno a greco en red: «kimono» · YO deja jiu-jitsu con kimono por lucha grecorromana.
+     [jiujitsu→greco 5321 2028/3 greco] Juan Prueba deja jiu-jitsu con kimono por lucha grecorromana.
+       antes: 2028/2 entrenar · 2028/2 entrenar · 2028/3 decidir «Conoces a alguien» · 2028/3 entrenar · 2028/3 descansar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 noche de jiujitsu · 2028/3 vivir de greco · 2028/3 (guardar y cargar)
+!! x1 ajeno a judo en prensa: «kimono» · ACTUALIDAD · YO deja jiu-jitsu con kimono por judo. ·  · El tema ya circula por 
+     [jiujitsu→judo 5300 2028/1 judo] ACTUALIDAD · Juan Prueba deja jiu-jitsu con kimono por judo. ·  · El tema ya circula por los foros y las redes. · []
+       antes: 2027/12 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 decidir «OFERTA DE PATROCINIO» · 2028/1 entrenar en casa · 2028/1 entrenar · 2028/1 entrenar en casa · 2028/1 noche de jiujitsu · 2028/1 decidir «Clase para los Chavales» · 2028/1 vivir de judo · 2028/1 (guardar y cargar)
+!! x1 ajeno a sinGuantes en noticia: «kimono» · YO deja jiu-jitsu con kimono por boxeo sin guantes.
+     [jiujitsu→sinGuantes 5315 2028/3 sinGuantes] Juan Prueba deja jiu-jitsu con kimono por boxeo sin guantes.
+       antes: 2028/2 entrenar · 2028/2 descansar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 descansar · 2028/3 noche de jiujitsu · 2028/3 vivir de sinGuantes · 2028/3 (guardar y cargar)
+!! x1 ajeno a sinGuantes en prensa: «kimono» · AL MINUTO · YO deja jiu-jitsu con kimono por boxeo sin guantes. ·  · Seguiremos 
+     [jiujitsu→sinGuantes 5315 2028/3 sinGuantes] AL MINUTO · Juan Prueba deja jiu-jitsu con kimono por boxeo sin guantes. ·  · Seguiremos informando. · []
+       antes: 2028/2 entrenar · 2028/2 descansar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 descansar · 2028/3 noche de jiujitsu · 2028/3 vivir de sinGuantes · 2028/3 (guardar y cargar)
+!! x1 ajeno a sinGuantes en red: «kimono» · YO deja jiu-jitsu con kimono por boxeo sin guantes.
+     [jiujitsu→sinGuantes 5315 2028/3 sinGuantes] Juan Prueba deja jiu-jitsu con kimono por boxeo sin guantes.
+       antes: 2028/2 entrenar · 2028/2 descansar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 descansar · 2028/3 noche de jiujitsu · 2028/3 vivir de sinGuantes · 2028/3 (guardar y cargar)
+!! x1 ajeno a kickboxing en noticia: «kimono» · YO deja jiu-jitsu con kimono por kickboxing.
+     [jiujitsu→kickboxing 5316 2028/1 kickboxing] Juan Prueba deja jiu-jitsu con kimono por kickboxing.
+       antes: 2027/12 entrenar · 2027/12 entrenar · 2027/12 entrenar en casa · 2027/12 entrenar · 2027/12 decidir «TURRÓN EN LA MESA» · 2027/12 entrenar · 2027/12 descansar · 2027/12 entrenar · 2027/12 decidir «OFERTA DE PATROCINIO» · 2027/12 entrenar · 2028/1 vivir de kickboxing · 2028/1 (guardar y cargar)
+!! x1 ajeno a kickboxing en prensa: «kimono» · EN BREVE · YO deja jiu-jitsu con kimono por kickboxing. ·  · El tema ya circula 
+     [jiujitsu→kickboxing 5316 2028/1 kickboxing] EN BREVE · Juan Prueba deja jiu-jitsu con kimono por kickboxing. ·  · El tema ya circula por los foros y las redes. · []
+       antes: 2027/12 entrenar · 2027/12 entrenar · 2027/12 entrenar en casa · 2027/12 entrenar · 2027/12 decidir «TURRÓN EN LA MESA» · 2027/12 entrenar · 2027/12 descansar · 2027/12 entrenar · 2027/12 decidir «OFERTA DE PATROCINIO» · 2027/12 entrenar · 2028/1 vivir de kickboxing · 2028/1 (guardar y cargar)
+!! x1 ajeno a kickboxing en red: «kimono» · YO deja jiu-jitsu con kimono por kickboxing.
+     [jiujitsu→kickboxing 5316 2028/1 kickboxing] Juan Prueba deja jiu-jitsu con kimono por kickboxing.
+       antes: 2027/12 entrenar · 2027/12 entrenar · 2027/12 entrenar en casa · 2027/12 entrenar · 2027/12 decidir «TURRÓN EN LA MESA» · 2027/12 entrenar · 2027/12 descansar · 2027/12 entrenar · 2027/12 decidir «OFERTA DE PATROCINIO» · 2027/12 entrenar · 2028/1 vivir de kickboxing · 2028/1 (guardar y cargar)
+!! x1 de la jaula viviendo de kickboxing en resultado de la noche: «UFA» · Ganas a X por decisión mayoritaria.
+Cobras $#K. Tu representante, $#.
+X lo han v
+     [jiujitsu→kickboxing 5316 2030/9 kickboxing] Ganas a Dmitri Kravchenko por decisión mayoritaria. / Cobras $61.6K. Tu representante, $8400. / En UFA lo han visto todos.
+       antes: 2030/9 entrenar · 2030/9 decidir «Un Día con la Cámara» · 2030/9 entrenar · 2030/9 entrenar · 2030/9 entrenar · 2030/9 entrenar · 2030/9 entrenar · 2030/9 decidir «El capítulo cuatro» · 2030/9 entrenar · 2030/9 descansar · 2030/9 entrenar en casa · 2030/9 noche de boxeo
+!! x1 ajeno a muayThai en noticia: «kimono» · YO deja jiu-jitsu con kimono por muay thai.
+     [jiujitsu→muayThai 5317 2028/4 muayThai] Juan Prueba deja jiu-jitsu con kimono por muay thai.
+       antes: 2028/3 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 descansar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 decidir «OFERTA DE PATROCINIO» · 2028/4 noche de jiujitsu · 2028/4 vivir de muayThai · 2028/4 (guardar y cargar)
+!! x1 ajeno a muayThai en prensa: «kimono» · ACTUALIDAD · YO deja jiu-jitsu con kimono por muay thai. ·  · El tema ya circula
+     [jiujitsu→muayThai 5317 2028/4 muayThai] ACTUALIDAD · Juan Prueba deja jiu-jitsu con kimono por muay thai. ·  · El tema ya circula por los foros y las redes. · []
+       antes: 2028/3 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 descansar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 decidir «OFERTA DE PATROCINIO» · 2028/4 noche de jiujitsu · 2028/4 vivir de muayThai · 2028/4 (guardar y cargar)
+!! x1 ajeno a muayThai en red: «kimono» · YO deja jiu-jitsu con kimono por muay thai.
+     [jiujitsu→muayThai 5317 2028/4 muayThai] Juan Prueba deja jiu-jitsu con kimono por muay thai.
+       antes: 2028/3 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 descansar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 entrenar · 2028/4 decidir «OFERTA DE PATROCINIO» · 2028/4 noche de jiujitsu · 2028/4 vivir de muayThai · 2028/4 (guardar y cargar)
+!! x1 ajeno a muayThai en suceso: «kimono» · La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-ji
+     [jiujitsu→muayThai 5317 2030/6 muayThai] La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-jitsu con kimono. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+       antes: 2030/5 decidir «Una litera en el salón» · 2030/5 entrenar · 2030/5 entrenar · 2030/5 descansar · 2030/5 entrenar · 2030/5 entrenar · 2030/5 decidir «Boda de un Amigo» · 2030/5 entrenar · 2030/5 entrenar · 2030/6 renovar representante · 2030/6 entrenar · 2030/6 entrenar
+!! x1 ajeno a sanda en noticia: «kimono» · YO deja jiu-jitsu con kimono por sanda.
+     [jiujitsu→sanda 5318 2028/1 sanda] Juan Prueba deja jiu-jitsu con kimono por sanda.
+       antes: 2028/1 decidir «Una Nutricionista Nueva» · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 logro dep.jiujitsu.veinte · 2028/1 descansar lesionado · 2028/1 descansar lesionado · 2028/1 descansar lesionado · 2028/1 vivir de sanda · 2028/1 (guardar y cargar)
+!! x1 ajeno a sanda en prensa: «kimono» · ÚLTIMA HORA · YO deja jiu-jitsu con kimono por sanda. ·  · El tema ya circula po
+     [jiujitsu→sanda 5318 2028/1 sanda] ÚLTIMA HORA · Juan Prueba deja jiu-jitsu con kimono por sanda. ·  · El tema ya circula por los foros y las redes. · []
+       antes: 2028/1 decidir «Una Nutricionista Nueva» · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 logro dep.jiujitsu.veinte · 2028/1 descansar lesionado · 2028/1 descansar lesionado · 2028/1 descansar lesionado · 2028/1 vivir de sanda · 2028/1 (guardar y cargar)
+!! x1 ajeno a sanda en red: «kimono» · YO deja jiu-jitsu con kimono por sanda.
+     [jiujitsu→sanda 5318 2028/1 sanda] Juan Prueba deja jiu-jitsu con kimono por sanda.
+       antes: 2028/1 decidir «Una Nutricionista Nueva» · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 logro dep.jiujitsu.veinte · 2028/1 descansar lesionado · 2028/1 descansar lesionado · 2028/1 descansar lesionado · 2028/1 vivir de sanda · 2028/1 (guardar y cargar)
+!! x1 ajeno a sanda en suceso: «kimono» · La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-ji
+     [jiujitsu→sanda 5318 2029/10 sanda] La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-jitsu con kimono. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+       antes: 2029/9 decidir «Charla en un Colegio» · 2029/9 (guardar y cargar) · 2029/9 cambiar de gimnasio · 2029/9 descansar · 2029/9 descansar · 2029/9 firmar sd.plataforma · 2029/9 entrenar en casa · 2029/9 entrenar · 2029/9 entrenar · 2029/9 entrenar · 2029/9 entrenar · 2029/9 entrenar
+!! x1 ajeno a sinGi en noticia: «kimono» · YO deja jiu-jitsu con kimono por grappling.
+     [jiujitsu→sinGi 5319 2028/1 sinGi] Juan Prueba deja jiu-jitsu con kimono por grappling.
+       antes: 2027/12 entrenar · 2028/1 decidir «Preguntan por ti» · 2028/1 descansar · 2028/1 entrenar · 2028/1 escribir a bj.velada · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 vivir de sinGi · 2028/1 (guardar y cargar)
+!! x1 ajeno a sinGi en prensa: «kimono» · AL MINUTO · YO deja jiu-jitsu con kimono por grappling. ·  · El tema ya circula 
+     [jiujitsu→sinGi 5319 2028/1 sinGi] AL MINUTO · Juan Prueba deja jiu-jitsu con kimono por grappling. ·  · El tema ya circula por los foros y las redes. · []
+       antes: 2027/12 entrenar · 2028/1 decidir «Preguntan por ti» · 2028/1 descansar · 2028/1 entrenar · 2028/1 escribir a bj.velada · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 vivir de sinGi · 2028/1 (guardar y cargar)
+!! x1 ajeno a sinGi en red: «kimono» · YO deja jiu-jitsu con kimono por grappling.
+     [jiujitsu→sinGi 5319 2028/1 sinGi] Juan Prueba deja jiu-jitsu con kimono por grappling.
+       antes: 2027/12 entrenar · 2028/1 decidir «Preguntan por ti» · 2028/1 descansar · 2028/1 entrenar · 2028/1 escribir a bj.velada · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 entrenar · 2028/1 noche de jiujitsu · 2028/1 vivir de sinGi · 2028/1 (guardar y cargar)
+!! x1 ajeno a sinGi en suceso: «kimono» · La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-ji
+     [jiujitsu→sinGi 5319 2029/3 sinGi] La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-jitsu con kimono. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+       antes: 2029/2 entrenar · 2029/2 noche de taekwondo · 2029/2 decidir «Takeshi baja la mirada» · 2029/2 descansar · 2029/2 descansar · 2029/2 escribir a gr.ufa · 2029/2 entrenar · 2029/2 entrenar · 2029/2 entrenar en casa · 2029/2 entrenar · 2029/2 representante · 2029/2 entrenar
+!! x1 ajeno a libre en noticia: «kimono» · YO deja jiu-jitsu con kimono por lucha libre olímpica.
+     [jiujitsu→libre 5320 2028/2 libre] Juan Prueba deja jiu-jitsu con kimono por lucha libre olímpica.
+       antes: 2028/2 renovar representante · 2028/2 descansar · 2028/2 entrenar · 2028/2 entrenar · 2028/2 descansar · 2028/2 entrenar · 2028/2 entrenar · 2028/2 despedir al agente · 2028/2 entrenar · 2028/2 noche de jiujitsu · 2028/2 vivir de libre · 2028/2 (guardar y cargar)
+!! x1 ajeno a libre en prensa: «kimono» · ÚLTIMA HORA · YO deja jiu-jitsu con kimono por lucha libre olímpica. ·  · Seguir
+     [jiujitsu→libre 5320 2028/2 libre] ÚLTIMA HORA · Juan Prueba deja jiu-jitsu con kimono por lucha libre olímpica. ·  · Seguiremos informando. · []
+       antes: 2028/2 renovar representante · 2028/2 descansar · 2028/2 entrenar · 2028/2 entrenar · 2028/2 descansar · 2028/2 entrenar · 2028/2 entrenar · 2028/2 despedir al agente · 2028/2 entrenar · 2028/2 noche de jiujitsu · 2028/2 vivir de libre · 2028/2 (guardar y cargar)
+!! x1 ajeno a libre en red: «kimono» · YO deja jiu-jitsu con kimono por lucha libre olímpica.
+     [jiujitsu→libre 5320 2028/2 libre] Juan Prueba deja jiu-jitsu con kimono por lucha libre olímpica.
+       antes: 2028/2 renovar representante · 2028/2 descansar · 2028/2 entrenar · 2028/2 entrenar · 2028/2 descansar · 2028/2 entrenar · 2028/2 entrenar · 2028/2 despedir al agente · 2028/2 entrenar · 2028/2 noche de jiujitsu · 2028/2 vivir de libre · 2028/2 (guardar y cargar)
+!! x1 ajeno a greco en noticia: «kimono» · YO deja jiu-jitsu con kimono por lucha grecorromana.
+     [jiujitsu→greco 5321 2028/3 greco] Juan Prueba deja jiu-jitsu con kimono por lucha grecorromana.
+       antes: 2028/2 entrenar · 2028/2 entrenar · 2028/3 decidir «Conoces a alguien» · 2028/3 entrenar · 2028/3 descansar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 noche de jiujitsu · 2028/3 vivir de greco · 2028/3 (guardar y cargar)
+!! x1 ajeno a greco en prensa: «kimono» · ÚLTIMA HORA · YO deja jiu-jitsu con kimono por lucha grecorromana. ·  · El tema 
+     [jiujitsu→greco 5321 2028/3 greco] ÚLTIMA HORA · Juan Prueba deja jiu-jitsu con kimono por lucha grecorromana. ·  · El tema ya circula por los foros y las redes. · []
+       antes: 2028/2 entrenar · 2028/2 entrenar · 2028/3 decidir «Conoces a alguien» · 2028/3 entrenar · 2028/3 descansar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 entrenar · 2028/3 noche de jiujitsu · 2028/3 vivir de greco · 2028/3 (guardar y cargar)
+!! x1 ajeno a boxeo en suceso: «kimono» · La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-ji
+     [jiujitsu→boxeo 5314 2029/11 boxeo] La lista del seleccionador. Tu nombre sale en la lista de la selección de jiu-jitsu con kimono. Tres semanas concentrados, sin sueldo, con literas. / Hay que contestar hoy. [Ir a la concentración] [Decir que este año no] [Ir solo los fines de semana]
+       antes: 2029/10 descansar · 2029/10 decidir «Norte Fight Management te pide dinero» · 2029/10 entrenar · 2029/10 despedir al agente · 2029/10 entrenar · 2029/10 entrenar · 2029/10 entrenar · 2029/10 entrenar · 2029/10 entrenar en casa · 2029/10 entrenar · 2029/10 entrenar · 2029/10 entrenar

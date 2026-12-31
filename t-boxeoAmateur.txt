@@ -1,0 +1,28 @@
+== boxeoAmateur→greco cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→judo cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur retirado
+== boxeoAmateur→sambo cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→combatSambo cambió: edad 30 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→karate cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→taekwondo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→muayAmateur cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→fullContact cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→lethwei cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→universitaria no pudo: edad 27 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→soloSumision cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→combateDeSuelo cambió: edad 34 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→callejera cambió: edad 23 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→mma cambió: edad 27 7-0-0 (4 KO, 2 SUB) vive de boxeoAmateur
+== boxeoAmateur→boxeo cambió: edad 32 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→sinGuantes cambió: edad 33 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→kickboxing cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→muayThai cambió: edad 29 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→sanda cambió: edad 26 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→jiujitsu cambió: edad 28 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→sinGi cambió: edad 25 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+== boxeoAmateur→libre cambió: edad 27 0-0-0 (0 KO, 0 SUB) vive de boxeoAmateur
+
+!! x2 de la jaula viviendo de boxeoAmateur en resultado de la noche: «UFA» · Ganas a X por KO en el asalto #.
+Cobras $#K. Tu representante, $#.
+X lo han vist
+     [boxeoAmateur→soloSumision 5310 2032/7 boxeoAmateur] Ganas a Moi Giménez por KO en el asalto 10. / Cobras $61.6K. Tu representante, $8400. / En UFA lo han visto todos.
+       antes: 2032/6 entrenar · 2032/6 entrenar · 2032/7 decidir «Un paso antes» · 2032/7 entrenar · 2032/7 entrenar · 2032/7 entrenar · 2032/7 entrenar · 2032/7 representante · 2032/7 entrenar · 2032/7 entrenar · 2032/7 descansar · 2032/7 noche de boxeo
