@@ -5014,7 +5014,7 @@ Manager({
     final sf = scheduledFight;
     if (sf == null) return;
     // Un torneo no se mueve por nadie.
-    if (esDiaDeTorneo) return seCaeTuPelea('El torneo no espera.');
+    if (torneoQueNoEspera) return seCaeTuPelea('El torneo no espera.');
     final f = _fechaDentroDe(weeksUntilFight() + avances);
     sf
       ..targetWeek = f.$1
