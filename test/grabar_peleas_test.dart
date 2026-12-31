@@ -105,18 +105,53 @@ Future<void> _pon(WidgetTester tester, Widget w) async {
   await tester.pump(const Duration(milliseconds: 400));
 }
 
-Fighter _f(String n, int nivel, {required int poder}) => Fighter(
+/// Pelea hasta el resultado. Antes del fotograma [desde] solo pasa, sin
+/// grabar. Devuelve en qué fotograma se supo el resultado.
+Future<int> _hastaElResultado(WidgetTester tester, _Camara camara, {required int desde}) async {
+  int i = 0, parada = 0;
+  Future<void> corre([int n = 1]) async {
+    for (int k = 0; k < n; k++, i++) {
+      if (i >= desde) {
+        await camara.rueda();
+      } else {
+        await tester.pump(Duration(microseconds: 1000000 ~/ _fps));
+      }
+    }
+  }
+
+  await tester.tap(find.text('QUE SUENE LA CAMPANA'));
+  await corre(_fps);
+  await tester.tap(find.byKey(const Key('avanzar')));
+  while (find.text('VER EL RESULTADO').evaluate().isEmpty && i < 14000) {
+    await corre();
+    expect(tester.takeException(), isNull);
+    for (final String clave in ['medicoVeoBien', 'irAPorLaLesion']) {
+      if (find.byKey(Key(clave)).evaluate().isNotEmpty) {
+        await tester.tap(find.byKey(Key(clave)));
+        await corre(_fps);
+      }
+    }
+    parada = find.text('AVANZAR').evaluate().isNotEmpty ? parada + 1 : 0;
+    if (parada > _fps * 2 && find.text('VER EL RESULTADO').evaluate().isEmpty) {
+      await tester.tap(find.byKey(const Key('avanzar')), warnIfMissed: false);
+      parada = 0;
+    }
+  }
+  return i;
+}
+
+Fighter _f(String n, int nivel, {required int poder, int? sumision, int? derribo, int? golpeo, int chin = 92}) => Fighter(
     name: n,
     nickname: '',
     age: 27,
     weightClass: 'Lightweight (155 lbs)',
-    striking: nivel,
-    grappling: nivel,
-    submissions: nivel - 8,
-    takedownDefense: nivel,
+    striking: golpeo ?? nivel,
+    grappling: derribo ?? nivel,
+    submissions: sumision ?? nivel - 8,
+    takedownDefense: derribo ?? nivel,
     power: poder,
     cardio: 82,
-    chin: 92,
+    chin: chin,
     discipline: 70,
     injuryProneness: 80,
     fightIq: nivel,
@@ -247,4 +282,54 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 3));
   }, skip: !_grabar, timeout: const Timeout(Duration(minutes: 40)));
+
+  // Solo los finales: un KO, una sumisión y un TKO por golpes.
+  testWidgets('graba los finales: KO, sumisión y TKO', (tester) async {
+    final Map<String, (Fighter Function(), Fighter Function())> casos = {
+      'ko': (
+        () => _f('Juan Martín', 76, poder: 95, golpeo: 88),
+        () => _f('Rubén Ortega', 72, poder: 60, chin: 55),
+      ),
+      'sumision': (
+        () => _f('Juan Martín', 76, poder: 45, sumision: 95, derribo: 92, golpeo: 55),
+        () => _f('Rubén Ortega', 72, poder: 45, sumision: 40, derribo: 45),
+      ),
+      'tko': (
+        () => _f('Juan Martín', 80, poder: 60, golpeo: 92, derribo: 84),
+        () => _f('Rubén Ortega', 62, poder: 45, chin: 78, derribo: 55),
+      ),
+    };
+    for (final MapEntry(key: que, value: (tu, rival)) in casos.entries) {
+      Future<(_Camara, int, String)> pelea(int semilla, String carpeta, int desde) async {
+        sembrarAzar(semilla);
+        final _Camara camara = _Camara(tester, carpeta);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 3));
+        await _pon(tester, FightScreen(key: ValueKey('$que$semilla$desde'), playerFighter: tu(), opponentFighter: rival(),
+            momentosEnVideo: true, recinto: Recinto.de('UFA', 100, 'UFA')));
+        await camara.asentar();
+        final int fin = await _hastaElResultado(tester, camara, desde: desde);
+        final dynamic e = (tester.state(find.byType(FightScreen)) as dynamic).engine;
+        final String como = switch (e.winMethod as String) {
+          'SUB' => 'sumision',
+          'KO' => e.detalleFinal == 'TKO' ? 'tko' : 'ko',
+          final String otro => otro,
+        };
+        return (camara, fin, e.fightWinner?.name == 'Juan Martín' ? como : 'otro');
+      }
+
+      for (int semilla = 1; semilla <= 40; semilla++) {
+        final (_, int fin, String como) = await pelea(semilla, 'build/grabacion/busca', 1 << 30);
+        if (como != que) continue;
+        // La misma, grabando solo el final.
+        final (_Camara camara, _, String otraVez) = await pelea(semilla, 'build/grabacion/$que', fin - _fps * 20);
+        await camara.rueda(_fps * 3);
+        debugPrint('$que: semilla $semilla, fotograma $fin, al repetirla $otraVez');
+        break;
+      }
+    }
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 3));
+  }, skip: !_grabar, timeout: const Timeout(Duration(minutes: 45)));
+
 }
