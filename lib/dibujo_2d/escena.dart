@@ -33,6 +33,7 @@ import '../widgets/tx.dart';
 part 'borde.dart';
 part 'coreografia.dart';
 part 'gestos.dart';
+part 'medidas.dart';
 part 'guion_minuto.dart';
 part 'variantes.dart';
 part 'tipos.dart';
