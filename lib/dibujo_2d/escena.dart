@@ -526,7 +526,7 @@ const _Postura _victoria2P = _Postura(tronco: 0, cabeza: -8, hD: 160, cD: 150, h
 /// Celebrando en una cinemática: los brazos en V, para que la cara se vea y el
 /// cinturón quede cogido por las dos puntas.
 const _Postura _victoriaDeCine = _Postura(tronco: -3, cabeza: -8, hD: 148, cD: 168, hT: 212, cT: 194, mD: 12, rD: 0, mT: -12, rT: 0);
-const _Postura _abatidoP = _Postura(tronco: 22, cabeza: 38, hD: 6, cD: 2, hT: -6, cT: 0, mD: 6, rD: 0, mT: -6, rT: 0);
+const _Postura _abatidoP = _Postura(tronco: 12, cabeza: 28, hD: 6, cD: 2, hT: -6, cT: 0, mD: 6, rD: 0, mT: -6, rT: 0);
 const _Postura _esperaP = _Postura(tronco: 3, cabeza: 0, hD: 12, cD: 18, hT: -6, cT: 8, mD: 8, rD: 0, mT: -8, rT: 0);
 
 // Los golpes que acaban peleas (con `armaDelFinal`).

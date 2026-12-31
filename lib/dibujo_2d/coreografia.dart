@@ -1666,9 +1666,6 @@ class _Montador {
     } else {
       sitio = _Sitio.pie;
       // Le fallan las piernas y luego cae.
-      clave(cae(0.07), _lados(q, _guardia(-0.10 + x), _tambaleoP.con(y: 0.40, tronco: 10).en(0.36 + x, -1)), capas: _Capas.normal);
-      clave(cae(0.16), _lados(q, _guardia(-0.12 + x), _cayendoP.en(0.40 + x, -1)), curva: Curves.easeIn, capas: _Capas.normal);
-      lentos.add((_t(ini), _t(cae(0.28))));
       // Cae de espaldas, de bruces o se queda sentado; contra la reja,
       // escurriéndose por ella.
       final bool enLaReja = pared != 0 && pared == (q == 0 ? 1 : -1);
@@ -1680,14 +1677,24 @@ class _Montador {
       // Lo que cuente la frase: de rodillas, o que intenta levantarse.
       if (s.gesto == Gesto.finGancho) quedaAsi = _arrodilladoP.con(tronco: 30, cabeza: 40);
       if (s.gesto == Gesto.finSeSienta || s.gesto == Gesto.finNoSigue) quedaAsi = _sentadoP.con(tronco: -20, cabeza: 34);
+      // De bruces o de rodillas cae hacia delante; si no, de espaldas. Antes
+      // se iba de espaldas y luego se doblaba hacia delante: se veía raro.
+      final bool alFrente = quedaAsi.tronco > 0 && quedaAsi.alto < 0.34;
+      // Tumbado boca abajo ocupa hacia el otro: un paso más allá, para no caerle encima.
+      final double cx = quedaAsi.tronco > 80 ? 0.62 : 0.46;
+      clave(cae(0.07), _lados(q, _guardia(-0.10 + x), _tambaleoP.con(y: 0.40, tronco: 10).en(0.36 + x, -1)), capas: _Capas.normal);
+      clave(cae(0.16),
+          _lados(q, _guardia(-0.12 + x), (alFrente ? _rodillaP.con(tronco: 34, cabeza: 34, hD: 14, cD: 40, hT: 6, cT: 30) : _cayendoP).en((cx - 0.06) + x, -1)),
+          curva: Curves.easeIn, capas: _Capas.normal);
+      lentos.add((_t(ini), _t(cae(0.28))));
       arbitro = juez(_juezAtentoP.con(tronco: 24), 0.80);
-      clave(cae(0.26), _lados(q, _guardia(-0.10 + x), quedaAsi.en(0.46 + x, -1)), curva: Curves.easeIn, capas: _Capas.normal);
+      clave(cae(0.26), _lados(q, _guardia(-0.10 + x), quedaAsi.en(cx + x, -1)), curva: Curves.easeIn, capas: _Capas.normal);
       porrazo(cae(0.26), 0.8, o);
       if (s.gesto == Gesto.finSeSienta) {
         // Se levanta a medias, las piernas no le aguantan y vuelve a sentarse.
         clave(cae(0.34), _lados(q, _guardia(-0.50 + x), _rodillaP.en(0.46 + x, -1)), capas: _Capas.normal);
         clave(cae(0.40), _lados(q, _guardia(-0.50 + x), _cojeaP.en(0.46 + x, -1)), capas: _Capas.normal);
-        clave(cae(0.46), _lados(q, _guardia(-0.40 + x), quedaAsi.en(0.46 + x, -1)), curva: Curves.easeIn, capas: _Capas.normal);
+        clave(cae(0.46), _lados(q, _guardia(-0.40 + x), quedaAsi.en(cx + x, -1)), curva: Curves.easeIn, capas: _Capas.normal);
         porrazo(cae(0.46), 0.4, o);
       } else if (s.gesto == Gesto.finNoSigue) {
         // Se pone de pie, pero el árbitro le mira y lo para.
@@ -1702,21 +1709,21 @@ class _Montador {
       if (deRing) {
         for (int i = 0; i < 6; i++) {
           arbitro = juez(i.isEven ? _esperaP.con(tronco: 14, hD: 160, cD: 178) : _esperaP.con(tronco: 22, hD: 86, cD: 96), 0.70);
-          clave(ini + 1400 + 260 * i, _lados(q, _esperaP.en(-0.72 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
+          clave(ini + 1400 + 260 * i, _lados(q, _esperaP.en(-0.72 + x), quedaAsi.en(cx + x, -1)), capas: _Capas.normal);
           if (i.isOdd) sonido(ini + 1400 + 260 * i, Sfx.whoosh);
         }
         despues = 1650;
       }
       // Se mete en medio y cruza los brazos, dos veces.
       arbitro = para;
-      clave(ini + despues + 1300, _lados(q, _guardia(-0.24 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
+      clave(ini + despues + 1300, _lados(q, _guardia(-0.24 + x), quedaAsi.en(cx + x, -1)), capas: _Capas.normal);
       arbitro = agita;
-      clave(ini + despues + 1500, _lados(q, _guardia(-0.30 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
+      clave(ini + despues + 1500, _lados(q, _guardia(-0.30 + x), quedaAsi.en(cx + x, -1)), capas: _Capas.normal);
       arbitro = para;
-      clave(ini + despues + 1700, _lados(q, _esperaP.en(-0.42 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
+      clave(ini + despues + 1700, _lados(q, _esperaP.en(-0.42 + x), quedaAsi.en(cx + x, -1)), capas: _Capas.normal);
       // Y se queda con el caído.
       arbitro = juez(quedaAsi.alto > 0.4 ? _juezAtentoP.con(tronco: 24, hD: 64, cD: 84) : atiende, 0.72);
-      clave(ini + despues + 2150, _lados(q, _esperaP.en(-0.52 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
+      clave(ini + despues + 2150, _lados(q, _esperaP.en(-0.52 + x), quedaAsi.en(cx + x, -1)), capas: _Capas.normal);
     }
     final _Par ultimo = (_mover(claves.last.a, -corre), _mover(claves.last.r, -corre));
     // Cada uno lo celebra a su manera, pero una cosa y sostenida: nada de ir
