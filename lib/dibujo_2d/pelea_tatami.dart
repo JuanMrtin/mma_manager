@@ -247,7 +247,9 @@ List<Suceso> _sucesosDelRelato(_Seguimos estado, List<Lance> lances, int desde,
             ..sitio = _Sitio.suelo
             ..arriba = g.quedaDebajo ? 1 - q : q
             ..posSuelo = g.en!;
-        } else {
+        } else if (!g.enSuelo) {
+          // Los que se trabajan en el tapiz sin cambiar de posición los dejan
+          // abajo: darlos por de pie los hacía saltar.
           estado.sitio = _Sitio.pie;
         }
         if (fin) {
@@ -302,6 +304,13 @@ List<Suceso> _sucesosDelRelato(_Seguimos estado, List<Lance> lances, int desde,
       // Un golpe cuya frase no habla de giro, sin giro.
       final bool golpea = d.accion.index < Accion.golpeEnElSuelo.index;
       pon(Suceso(ms, q, d.accion, zona: d.zona, variante: golpea ? v ?? 0 : v, posicion: en, lance: i));
+      // Una llave con su forma los deja donde se hace.
+      if (d.accion == Accion.intentoDeSumision && v != null) {
+        estado
+          ..sitio = _Sitio.suelo
+          ..arriba = q
+          ..posSuelo = v == 0 ? FightState.groundBack : FightState.groundGuard;
+      }
       if (d.accion == Accion.raspado && d.variante == 2) {
         estado.sitio = _Sitio.pie;
       }
