@@ -75,7 +75,12 @@ extension HistoriasDeDeportes on Manager {
         final y = deportesTocados.where((f) => f.dedicas >= 2).firstOrNull;
         return y == null || t == null || currentLeague == null ? null : _tuEntrenador(y, t);
       case EscenaDeDeporte.seleccion:
-        final y = deportesTocados.where((f) => disciplina(f.deporte).formato == Formato.torneo && f.v >= 6 && f.titulos.any((t) => t.puesto == 1)).firstOrNull;
+        // La selección solo llama por lo que sigues haciendo: viviendo de otro
+        // deporte, por el tuyo; desde la jaula, por uno al que aún le dedicas.
+        final y = deportesTocados
+            .where((f) => disciplina(f.deporte).formato == Formato.torneo && f.v >= 6 && f.titulos.any((t) => t.puesto == 1))
+            .where((f) => f.dejado == 0 && f.dedicas > 0 && (!viveDeOtroDeporte || f.deporte == deportePrincipal))
+            .firstOrNull;
         return y == null || (sf != null && weeksUntilFight() < 20) ? null : _seleccion(y);
       case EscenaDeDeporte.exhibicion:
         final o = kOrgsDeDeporte.where((o) => o.criterio == Acceso.taquilla && currentFighter.socialMediaFollowers >= seguidoresPara(o) && !losDeportes.abiertas.any((s) => s.org == o.clave)).toList();
