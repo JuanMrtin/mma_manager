@@ -577,11 +577,12 @@ class _Montador {
     final int haciaElOtro = q == 0 ? 1 : -1;
     if (s.accion == Accion.amonestacion) {
       clave(ini, neutro());
+      // Llega andando, amonesta y se vuelve: sin entrar de un salto.
       final _Postura? antes = arbitro;
       arbitro = _paraP.en(0, q == 0 ? 1 : -1);
       plano(ini);
-      clave(ini + d * 0.3, neutro());
-      clave(ini + d * 0.75, neutro());
+      clave(ini + d * 0.42, neutro());
+      clave(ini + d * 0.70, neutro());
       arbitro = antes;
       clave(ini + d, neutro());
       apoyar(ini, s.fin.toDouble());
@@ -1125,34 +1126,7 @@ class _Montador {
         clave(ini + d * 0.80, (_base(-0.30), _base(0.30, -1)), capas: _Capas.normal);
         if (estilo == Estilo2D.boxeo || estilo == Estilo2D.kick) sonido(ini + d * 0.32, Sfx.bell);
       case Accion.celebracion:
-        arrimar(ini, 0);
-        // Si acaba en el suelo, se levantan antes de celebrarlo.
-        final bool enLaLona = sitio == _Sitio.suelo;
-        if (enLaLona) clave(ini, neutro());
-        sitio = _Sitio.pie;
-        if (enLaLona) {
-          clave(ini + d * 0.14, _lados(q, _rodillaP.en(-0.30), _sentadoP.en(0.40, -1)), capas: _Capas.normal);
-        } else {
-          clave(ini, neutro());
-        }
-        // El árbitro, entre los dos y sin pisar a ninguno.
-        arbitro = _esperaP.en(-0.02, q == 0 ? -1 : 1);
-        clave(ini + d * 0.26, _lados(q, _victoriaP.en(-0.38), _abatidoP.en(0.42, -1)), capas: _Capas.normal);
-        clave(ini + d * 0.42, _lados(q, _victoria2P.en(-0.38), _abatidoP.en(0.42, -1)), capas: _Capas.normal);
-        sonido(ini + d * 0.2, Sfx.crowd, vibra: true);
-        if (estilo == Estilo2D.karate || estilo == Estilo2D.taekwondo || estilo == Estilo2D.judo) {
-          // Se colocan, se saludan y el árbitro señala al que ha ganado.
-          clave(ini + d * 0.60, _lados(q, _esperaP.en(-0.36), _esperaP.en(0.36, -1)), capas: _Capas.normal);
-          clave(ini + d * 0.78, _lados(q, _reverenciaP.en(-0.36), _reverenciaP.en(0.36, -1)), capas: _Capas.normal);
-          arbitro = _paraP.con(hD: 112, cD: 112, hT: 10, cT: 20).en(-0.02, q == 0 ? -1 : 1);
-          clave(ini + d, _lados(q, _esperaP.en(-0.36), _esperaP.en(0.36, -1)), capas: _Capas.normal);
-        } else {
-          // El árbitro en medio y le levanta la mano al que gana.
-          clave(ini + d * 0.62, _lados(q, _esperaP.en(-0.32), _abatidoP.en(0.36, -1)), capas: _Capas.normal);
-          arbitro = _esperaP.con(hD: 150, cD: 160).en(-0.02, q == 0 ? -1 : 1);
-          clave(ini + d * 0.80, _lados(q, _brazoArriba(0).en(-0.28), _abatidoP.en(0.36, -1)), capas: _Capas.normal);
-          clave(ini + d, _lados(q, _brazoArriba(0).en(-0.28), _abatidoP.en(0.36, -1)), capas: _Capas.normal);
-        }
+        _parada(s);
         return;
       case Accion.finDeLaPelea:
         _final(s, porSumision);
@@ -1235,13 +1209,78 @@ class _Montador {
     plano(ini + d * 0.35, zoom: fin ? 1.4 : 1.3);
   }
 
+  /// Se acabó sin golpe final: el árbitro llega andando, lo para, el que gana
+  /// lo celebra y al final se le levanta la mano. Todo por pasos, sin tirones.
+  /// [Suceso.variante] 1: es una parada (y no una victoria a los puntos).
+  void _parada(Suceso s) {
+    final int q = s.quien;
+    final double ini = s.ms.toDouble(), d = s.dura.toDouble();
+    final double lado = q == 0 ? 1 : -1;
+    final bool parada = s.variante == 1;
+    arrimar(ini, 0);
+    final bool enLaLona = sitio == _Sitio.suelo;
+    final _Postura? juezAntes = arbitro;
+    final bool yaEstaba = juezAntes != null && juezAntes.x.abs() <= 1.5;
+    arbitro = yaEstaba ? juezAntes : _esperaP.en(1.6 * lado, -lado);
+    final _Postura enMedio = _esperaP.en(-0.02, -lado);
+    void pon(double f, _Postura gana, _Postura pierde) =>
+        clave(ini + d * f, _lados(q, gana, pierde), capas: _Capas.normal);
+    // Un instante quietos: se ve cómo ha quedado.
+    clave(ini, neutro());
+    if (enLaLona) {
+      // Llega al suelo, se agacha a pararlo y luego se levanta el que gana.
+      arbitro = _esperaP.en(0.82 * lado, -lado);
+      clave(ini + d * 0.20, neutro());
+      arbitro = _arrodilladoP.con(tronco: 58, hD: 108, cD: 80).en(0.74 * lado, -lado);
+      clave(ini + d * 0.30, neutro());
+      clave(ini + d * 0.36, neutro());
+      sitio = _Sitio.pie;
+      final _Postura sentado = _sentadoP.con(tronco: -20, cabeza: 34);
+      pon(0.45, _arrodilladoP.en(-0.16), sentado.en(0.40, -1));
+      arbitro = enMedio;
+      pon(0.54, _rodillaP.en(-0.28), sentado.en(0.42, -1));
+      pon(0.66, _victoriaP.en(-0.40), sentado.en(0.42, -1));
+      pon(0.76, _esperaP.en(-0.34), _rodillaP.en(0.40, -1));
+    } else {
+      sitio = _Sitio.pie;
+      // El que pierde se duele mientras el árbitro se mete en medio.
+      pon(0.16, _guardia(-0.38), _tambaleoP.en(0.36, -1));
+      arbitro = parada ? _paraP.en(-0.02, -lado) : enMedio;
+      pon(0.30, _guardia(-0.44), _tambaleoP.en(0.40, -1));
+      pon(0.40, _esperaP.en(-0.44), _abatidoP.en(0.40, -1));
+      arbitro = enMedio;
+      pon(0.52, _victoriaP.en(-0.42), _abatidoP.en(0.42, -1));
+      pon(0.64, _victoria2P.en(-0.42), _abatidoP.en(0.42, -1));
+    }
+    sonido(ini + d * 0.5, Sfx.crowd, vibra: true);
+    if (parada) cartel(ini + d * 0.24, '¡SE ACABÓ!');
+    if (estilo == Estilo2D.karate || estilo == Estilo2D.taekwondo || estilo == Estilo2D.judo) {
+      // Se colocan, se saludan y el árbitro señala al que ha ganado.
+      pon(0.76, _esperaP.en(-0.36), _esperaP.en(0.36, -1));
+      pon(0.86, _reverenciaP.en(-0.36), _reverenciaP.en(0.36, -1));
+      arbitro = _paraP.con(hD: 112, cD: 112, hT: 10, cT: 20).en(-0.02, -lado);
+      pon(1.0, _esperaP.en(-0.36), _esperaP.en(0.36, -1));
+    } else {
+      // El árbitro en medio y le levanta la mano al que gana.
+      pon(0.80, _esperaP.en(-0.32), _abatidoP.en(0.36, -1));
+      arbitro = _esperaP.con(hD: 150, cD: 160).en(-0.02, -lado);
+      pon(0.90, _brazoArriba(0).en(-0.28), _abatidoP.en(0.36, -1));
+      pon(1.0, _brazoArriba(0).en(-0.28), _abatidoP.en(0.36, -1));
+    }
+  }
+
   /// El remate ya se ha visto (o la llave está puesta): cae, el árbitro para y
   /// el ganador lo celebra.
   void _final(Suceso s, bool porSumision) {
     final int q = s.quien, o = 1 - q;
     final double ini = s.ms.toDouble(), d = s.dura.toDouble();
     final double x = rumbo * (q == 0 ? 1 : -1);
-    arbitro = _esperaP.en(q == 0 ? 0.95 : -0.95, q == 0 ? -1 : 1);
+    final bool enLaLona = sitio == _Sitio.suelo;
+    // Si ya estaba encima parándolo, no se va para volver a entrar.
+    final _Postura? juezAntes = arbitro;
+    arbitro = enLaLona && juezAntes != null && juezAntes.x.abs() <= 1.5
+        ? juezAntes
+        : _esperaP.en(q == 0 ? 0.95 : -0.95, q == 0 ? -1 : 1);
     // Entre los dos, sin taparle: se ve bien cómo ha quedado el que pierde. Si
     // el que pierde se ha levantado, el árbitro le mira a él.
     final double px = q == 0 ? 0.17 + x : -0.17 - x;
@@ -1253,6 +1292,17 @@ class _Montador {
       sitio = _Sitio.pie;
       arbitro = para;
       clave(ini + d * 0.45, _lados(q, _victoriaP.en(-0.16), _sentadoP.en(0.40, -1)), capas: _Capas.normal);
+    } else if (enLaLona) {
+      // Ya estaban en el suelo: el que gana se levanta y el otro se queda donde
+      // está. Antes volvía a "caerse" desde de pie y los dos parecían flotar.
+      clave(ini, neutro());
+      sitio = _Sitio.pie;
+      final bool tumbado = s.gesto != Gesto.finSeSienta && s.gesto != Gesto.finNoSigue && (s.ms ~/ 100 + s.asalto).isEven;
+      final _Postura queda = tumbado ? _lonaP : _sentadoP.con(tronco: -20, cabeza: 34);
+      clave(ini + d * 0.14, _lados(q, _arrodilladoP.en(-0.14 + x), queda.en(0.40 + x, -1)), capas: _Capas.normal);
+      clave(ini + d * 0.28, _lados(q, _rodillaP.en(-0.18 + x), queda.en(0.42 + x, -1)), capas: _Capas.normal);
+      arbitro = para;
+      clave(ini + d * 0.50, _lados(q, _victoriaP.en(-0.24 + x), queda.en(0.44 + x, -1)), capas: _Capas.normal);
     } else {
       sitio = _Sitio.pie;
       clave(ini + d * 0.12, _lados(q, _guardia(-0.12 + x), _cayendoP.en(0.40 + x, -1)), curva: Curves.easeIn, capas: _Capas.normal);

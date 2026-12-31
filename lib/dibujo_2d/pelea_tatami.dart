@@ -186,6 +186,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   /// mitad no salta adelante ni atrás.
   double _msVistos = 0;
   Duration _ultimoTic = Duration.zero;
+  double _ritmo = 1, _ritmoObjetivo = 1;
 
   @override
   void initState() {
@@ -578,6 +579,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       m.quietos(total);
     } else {
       m.clave(total, m.neutro());
+      // La cámara vuelve a su sitio antes de lo siguiente, que si no salta.
+      m.plano(total);
     }
     if (tramo != null) {
       _estado
@@ -701,9 +704,14 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     // Lo gordo, a cámara lenta: se ve cómo llega y cómo cae.
     if (!MediaQuery.disableAnimationsOf(context) && c.guion.lentos.isNotEmpty && _msVistos < c.guion.ms) {
       final double t = c.guion.tDe(_msVistos / c.guion.ms);
-      if (c.guion.lentos.any((x) => t >= x.$1 && t <= x.$2)) deprisa *= 0.45;
+      _ritmoObjetivo = c.guion.lentos.any((x) => t >= x.$1 && t <= x.$2) ? 0.45 : 1;
+    } else {
+      _ritmoObjetivo = 1;
     }
-    _msVistos += (pasado - _ultimoTic).inMicroseconds * deprisa / 1000;
+    // La cámara lenta entra y sale poco a poco, sin frenazo.
+    final double seg = (pasado - _ultimoTic).inMicroseconds / 1e6;
+    _ritmo += (_ritmoObjetivo - _ritmo) * min(1.0, seg * 9);
+    _msVistos += (pasado - _ultimoTic).inMicroseconds * deprisa * _ritmo / 1000;
     _ultimoTic = pasado;
     final int dur = c.guion.ms;
     final int hasta = _quieta || MediaQuery.disableAnimationsOf(context) ? dur : dur + _msDeReposo;

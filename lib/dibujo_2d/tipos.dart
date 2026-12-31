@@ -31,9 +31,9 @@ enum Accion {
   /// Sacarlo del círculo o de la plataforma.
   empujonFuera(1100),
   /// El árbitro llama la atención.
-  amonestacion(900),
+  amonestacion(2200),
   /// Se acabó: uno lo celebra y el otro agacha la cabeza.
-  celebracion(2600),
+  celebracion(4600),
   /// Antes de empezar, como se saluda en cada deporte.
   saludo(1500);
 

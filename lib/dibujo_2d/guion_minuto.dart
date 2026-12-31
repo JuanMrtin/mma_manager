@@ -483,7 +483,8 @@ Tramo guionDelMinuto({
     if (gana != null) {
       // Solo un KO de pie tira al otro; en el suelo o parada, se celebra.
       final bool tira = fin.porLlave || (fin.porGolpe && fin.cae && !_enElSueloDe(p));
-      guion.add(Suceso(ms, gana, tira ? Accion.finDeLaPelea : Accion.celebracion, posicion: p));
+      // La parada se ve como tal: llega el árbitro y lo para.
+      guion.add(Suceso(ms, gana, tira ? Accion.finDeLaPelea : Accion.celebracion, posicion: p, variante: tira ? null : 1));
     } else {
       guion.add(Suceso(ms, manda, Accion.separacion, posicion: FightState.standing));
     }
