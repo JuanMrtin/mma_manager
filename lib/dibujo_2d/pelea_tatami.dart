@@ -131,7 +131,6 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
 
   /// Acabado el tramo, mientras llega el siguiente, siguen respirando (a menos
   /// dibujos, y un rato como mucho).
-  static const Duration _entreReposo = Duration(milliseconds: 32);
   static const int _msDeReposo = 20000;
   bool _quieta = false;
   Duration _ultimoDibujo = Duration.zero;
@@ -141,6 +140,90 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   static int _vivos = 0;
 
   late final Ticker _reloj = createTicker(_tic);
+
+  // ── El ritmo ──
+  // Lo que se ve seguido es un ritmo constante. Si el móvil no llega a pintar
+  // en cada refresco, se dibuja cada dos (o cada cuatro), y sin pedir los de en
+  // medio: un fotograma pedido se vuelve a pintar entero aunque nada cambie.
+
+  /// Cada cuántos refrescos se dibuja, aprendido de lo que tarda este aparato
+  /// (0, sin medir todavía). Vale para todas las peleas.
+  static int _cadaAprendido = 0;
+  final List<int> _costes = [];
+  double _refrescoUs = 1e6 / 60;
+  Timer? _pulso;
+  int _turno = 0;
+  bool _andando = false;
+
+  /// En las pantallas de 120, como mucho uno de cada dos.
+  int get _cadaMinimo => _refrescoUs < 9000 ? 2 : 1;
+  int get _cadaMaximo => max(_cadaMinimo, (33400 / _refrescoUs).floor());
+  int get _cada => _cadaAprendido == 0 ? _cadaMinimo : _cadaAprendido.clamp(_cadaMinimo, _cadaMaximo);
+
+  void _medir(List<ui.FrameTiming> ts) {
+    if (!_andando || _quieta || _ms.value >= (_coreo?.guion.ms ?? 0)) return;
+    for (final t in ts) {
+      _costes.add(max(t.buildDuration.inMicroseconds, t.rasterDuration.inMicroseconds));
+    }
+    if (_costes.length < 45) return;
+    // Tres de cada cuatro fotogramas tienen que caber de sobra.
+    _costes.sort();
+    final int caro = _costes[_costes.length * 3 ~/ 4];
+    _costes.clear();
+    final int cada = (caro / (_refrescoUs * 0.85)).ceil().clamp(_cadaMinimo, _cadaMaximo);
+    if (cada != _cada) {
+      _cadaAprendido = cada;
+      // Se cambia sin parar el dibujo.
+      if (_andando) _marcha(cada);
+    } else {
+      _cadaAprendido = cada;
+    }
+  }
+
+  /// Pone el reloj a dibujar uno de cada [cada] refrescos, siguiendo por donde
+  /// iba.
+  void _marcha(int cada) {
+    _reloj.stop();
+    _pulso?.cancel();
+    _turno++;
+    _andando = true;
+    _ultimoTic = Duration.zero;
+    _ultimoDibujo = Duration.zero;
+    _inicioDelPulso = null;
+    if (cada <= _cadaMinimo) {
+      _reloj.start();
+    } else {
+      _pulsar(_turno, cada);
+    }
+  }
+
+  Duration? _inicioDelPulso;
+
+  void _pulsar(int turno, int cada) {
+    final int espera = ((cada - 0.6) * _refrescoUs).round();
+    _pulso = Timer(Duration(microseconds: espera), () {
+      if (!mounted || turno != _turno) return;
+      SchedulerBinding.instance.scheduleFrameCallback((Duration ahora) {
+        if (!mounted || turno != _turno) return;
+        final Duration pasado = ahora - (_inicioDelPulso ??= ahora);
+        // Tapada por otra pantalla, ni se dibuja ni corre.
+        if (TickerMode.valuesOf(context).enabled) {
+          _tic(pasado);
+        } else {
+          _ultimoTic = pasado;
+        }
+        if (turno == _turno) _pulsar(turno, cada);
+      });
+      SchedulerBinding.instance.scheduleFrame();
+    });
+  }
+
+  void _parar() {
+    _andando = false;
+    _turno++;
+    _pulso?.cancel();
+    _reloj.stop();
+  }
   final ValueNotifier<int> _ms = ValueNotifier(0);
   late final _Seguimos _estado = _Seguimos()
     ..veces.addAll({
@@ -202,6 +285,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       _vestir(_b, d, _esquinaAzul, azul: true);
     }
     _preparar();
+    SchedulerBinding.instance.addTimingsCallback(_medir);
     _Texturas.cargar().then((_) {
       if (mounted) setState(() {});
     });
@@ -502,7 +586,9 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       };
 
   void _preparar() {
-    _reloj.stop();
+    _parar();
+    _crudos.clear();
+    _dondePego.clear();
     // Si se saltó el final del minuto, lo que entró cuenta igual.
     _castigar(double.infinity);
     final Tramo? tramo = widget.tramo;
@@ -669,13 +755,11 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     _mov = _Movimiento.alPaso(c.guion);
     _tAntes = 0;
     _msVistos = 0;
-    _ultimoTic = Duration.zero;
-    _ultimoDibujo = Duration.zero;
     _ms.value = 0;
     // Acabada la pelea, se quedan como han quedado.
     _quieta = sucesos.isNotEmpty &&
         (sucesos.last.accion == Accion.finDeLaPelea || sucesos.last.accion == Accion.celebracion);
-    _reloj.start();
+    _marcha(_cada);
   }
 
   void _contar(int n) {
@@ -692,8 +776,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
   @override
   void saltar() {
     final _Coreografia? c = _coreo;
-    if (c == null || !_reloj.isActive) return;
-    _reloj.stop();
+    if (c == null || !_andando) return;
+    _parar();
     _ms.value = c.guion.ms;
     _contar(_animados);
   }
@@ -717,7 +801,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     final int hasta = _quieta || MediaQuery.disableAnimationsOf(context) ? dur : dur + _msDeReposo;
     final int ms = min(hasta, _msVistos.round());
     final bool cruza = _ms.value < dur && ms >= dur;
-    if (!cruza && ms < hasta && pasado - _ultimoDibujo < (ms > dur ? _entreReposo : _entreDibujos)) return;
+    if (!cruza && ms < hasta && _reloj.isActive && pasado - _ultimoDibujo < _entreDibujos) return;
     _ultimoDibujo = pasado;
     _ms.value = ms;
     final int visto = min(ms, dur);
@@ -747,7 +831,12 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     }
     if (suma) widget.alSumar?.call(_llevan);
     if (ms >= dur) _contar(_animados);
-    if (ms >= hasta) _reloj.stop();
+    if (ms >= hasta) {
+      _parar();
+    } else if (cruza) {
+      // Ya solo respiran: a treinta, pidiendo solo esos fotogramas.
+      _marcha(max(_cada, (33000 / _refrescoUs).round()));
+    }
   }
 
   void _sonar(_Guion g, double real) {
@@ -763,6 +852,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
 
   @override
   void dispose() {
+    SchedulerBinding.instance.removeTimingsCallback(_medir);
+    _parar();
     _reloj.dispose();
     _ms.dispose();
     if (--_vivos == 0) _Escena._soltarCabezas();
@@ -810,6 +901,11 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       ..rojezPiernas = min(1.0, c[2] / 7);
   }
 
+  /// Cómo estaban los dos en cada golpe y dónde cayó: no cambia, así que no se
+  /// vuelve a calcular en cada fotograma mientras dura el destello.
+  final Map<double, (_Huesos, _Huesos)> _crudos = {};
+  final Map<int, Offset> _dondePego = {};
+
   _Fotograma _fotograma(double real) {
     final _Guion g = _coreo!.guion;
     final _Movimiento mov = _mov!;
@@ -825,9 +921,11 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       return (_Huesos.de(_respira(a, reposo, 0)), _Huesos.de(_respira(r, reposo, pi)));
     }
 
+    (_Huesos, _Huesos) guardado(double tt) => _crudos[tt] ??= crudo(tt);
+
     (_Huesos, _Huesos) pareja(double tt) {
       final (_Huesos a, _Huesos r) = crudo(tt);
-      return g.tocar(tt.clamp(0.0, 1.0), a, r, crudo);
+      return g.tocar(tt.clamp(0.0, 1.0), a, r, guardado);
     }
 
     final (_, _, _Postura? arbitro) = mov.en(t);
@@ -861,8 +959,11 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       final double edad = (t - golpe.t) * g.ms / 1000;
       if (edad < 0 || edad > 0.6) continue;
       if (golpe.fuerza >= 0.8) destellos.add((i * 977 + g.ms, edad));
-      final _Huesos quien = golpe.delActor ? pareja(golpe.t).$1 : pareja(golpe.t).$2;
-      final Offset p = golpe.suelo ? Offset(quien.cadera.dx, 0) : quien.parte(golpe.parte);
+      final Offset p = _dondePego[i] ??= () {
+        final (_Huesos en1, _Huesos en2) = pareja(golpe.t);
+        final _Huesos quien = golpe.delActor ? en1 : en2;
+        return golpe.suelo ? Offset(quien.cadera.dx, 0) : quien.parte(golpe.parte);
+      }();
       efectos.add(_Efecto(p, edad / 0.6, golpe.fuerza, golpe.suelo, i * 31, golpe.delActor ? 1 : -1));
       if (!golpe.suelo && edad < 0.45) {
         final double duele = golpe.fuerza * (1 - edad / 0.45) * 1.6;
@@ -881,16 +982,18 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     final List<(List<Offset>, double)> estelas = [];
     final double paso = 22 / g.ms;
     if (reposo <= 0 && t > 2 * paso && real < 1) {
-      final (_Huesos a1, _Huesos b1) = pareja(t - paso);
-      final (_Huesos a2, _Huesos b2) = pareja(t - 2 * paso);
-      for (final (_Huesos h0, _Huesos h1, _Huesos h2) in [(a, a1, a2), (b, b1, b2)]) {
+      // La estela solo enseña el viaje: sin ajustar el contacto, que es lo caro.
+      final (_Huesos a0, _Huesos b0) = crudo(t);
+      final (_Huesos a1, _Huesos b1) = crudo(t - paso);
+      final (_Huesos a2, _Huesos b2) = crudo(t - 2 * paso);
+      for (final (_Huesos h, _Huesos h0, _Huesos h1, _Huesos h2) in [(a, a0, a1, a2), (b, b0, b1, b2)]) {
         for (final _Parte p in const [_Parte.manoD, _Parte.manoT, _Parte.pieD, _Parte.pieT]) {
           final Offset p0 = h0.parte(p), p2 = h2.parte(p);
           final double corre = ((p0 - h0.cadera) - (p2 - h2.cadera)).distance;
           if (corre > 0.12) {
             // Sin tapar el puño: la estela empieza justo detrás.
             final Offset p1 = h1.parte(p);
-            estelas.add(([Offset.lerp(p0, p1, 0.6)!, p1, p2], min(1.0, 0.35 + (corre - 0.12) / 0.18)));
+            estelas.add(([Offset.lerp(h.parte(p), p1, 0.6)!, p1, p2], min(1.0, 0.35 + (corre - 0.12) / 0.18)));
           }
         }
       }
@@ -971,6 +1074,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
 
   @override
   Widget build(BuildContext context) {
+    final double hz = View.maybeOf(context)?.display.refreshRate ?? 60;
+    _refrescoUs = 1e6 / (hz.isFinite && hz >= 30 ? hz : 60);
     // Otra pantalla (el resumen de MMA) puede haber dejado otro sitio.
     _lugarDelOnline = _lugarDe2D(widget.deporte);
     _recinto = widget.recinto;

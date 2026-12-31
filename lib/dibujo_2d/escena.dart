@@ -4754,7 +4754,7 @@ class _Escena extends CustomPainter {
   /// doscientos trazados (el pelo y la barba, hebra a hebra) y no se dobla:
   /// se hace una vez por cada gesto e inclinación y luego solo se coloca.
   static final Map<Object, ui.Image> _cabezas = {};
-  static const int _topeDeCabezas = 64;
+  static const int _topeDeCabezas = 128;
 
   static void _soltarCabezas() {
     for (final ui.Image im in _cabezas.values) {
@@ -4771,8 +4771,10 @@ class _Escena extends CustomPainter {
     final double giro = atan2(h.arribaCabeza.dx, -h.arribaCabeza.dy);
     final int k = (giro / _giroDeCabeza).round();
     // Cuanto más cerca de la lona, más oscura (_caida).
-    final int nivel = (h.cabeza.dy / 0.12).round().clamp(-8, 0);
-    final int gesto = (duele.clamp(0.0, 1.0) * 6).round();
+    // Pocos escalones: cada cabeza nueva se dibuja hebra a hebra, y en mitad de
+    // un intercambio eso es un tirón.
+    final int nivel = (h.cabeza.dy / 0.18).round().clamp(-5, 0);
+    final int gesto = (duele.clamp(0.0, 1.0) * 3).round();
     final bool derecha = h.mira >= 0;
     final double px = _pixelesDeCabeza;
     final Object clave = (a.clave, k, nivel, gesto, derecha, px.round(), a.marcas, a.corte, a.sinAire);
@@ -4780,7 +4782,7 @@ class _Escena extends CustomPainter {
     final ui.Image im = _cabezas.remove(clave) ??
         () {
           final double g = k * _giroDeCabeza;
-          final Offset arriba = Offset(sin(g), -cos(g)), centro = Offset(0, nivel * 0.12);
+          final Offset arriba = Offset(sin(g), -cos(g)), centro = Offset(0, nivel * 0.18);
           final ui.PictureRecorder grabadora = ui.PictureRecorder();
           final Canvas cc = Canvas(grabadora)
             ..scale(px)
@@ -4790,7 +4792,7 @@ class _Escena extends CustomPainter {
             ..translate(base.dx, base.dy)
             ..scale(_escalaCabeza)
             ..translate(-base.dx, -base.dy);
-          _cabezaEntera(cc, h.conCabeza(centro, arriba), a, gesto / 6);
+          _cabezaEntera(cc, h.conCabeza(centro, arriba), a, gesto / 3);
           final ui.Picture dibujo = grabadora.endRecording();
           final ui.Image hecha = dibujo.toImageSync(lado, lado);
           dibujo.dispose();
