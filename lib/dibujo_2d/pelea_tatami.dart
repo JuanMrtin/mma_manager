@@ -646,9 +646,9 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     double libre = 0;
     for (int i = 0; i < sucesos.length; i++) {
       final Suceso s = sucesos[i];
-      m.bregar(libre, s.ms.toDouble());
-      libre = s.fin.toDouble();
       final bool porSumision = i > 0 && sucesos[i - 1].accion == Accion.intentoDeSumision;
+      if (!(porSumision && s.accion == Accion.finDeLaPelea)) m.bregar(libre, s.ms.toDouble());
+      libre = s.fin.toDouble();
       if (s.accion == Accion.finDeLaPelea && porSumision) {
         // En la jaula, el tapeo y a celebrarlo.
         if (tramo != null) {

@@ -1006,7 +1006,7 @@ class _Montador {
         sitio = _Sitio.pie;
       case Accion.levantarse:
         clave(ini, neutro());
-        if (sitio == _Sitio.suelo && pared != 0 && pared != haciaElOtro) {
+        if (sitio == _Sitio.suelo && pared != 0 && pared != haciaElOtro && q != arriba) {
           // Camina por la reja: apoya la espalda y sube pegado a ella.
           sitio = _Sitio.clinch;
           clave(ini + d * 0.28, _lados(q, _sentadoP.con(tronco: -22, hD: 40, cD: 120).en(-0.20), _enGuardiaP.en(0.20, -1)), capas: _Capas.normal);
@@ -1016,13 +1016,7 @@ class _Montador {
               capas: _Capas.normal);
           sonido(ini + d * 0.3, Sfx.whoosh);
         } else if (sitio == _Sitio.suelo) {
-          if (turno('levantarse').isEven) {
-            clave(ini + d * 0.55, _lados(q, _rodillaP.en(-0.30), _rodillaP.en(0.30, -1)), capas: _Capas.normal);
-          } else {
-            // Se apoya en la mano y sale hacia atrás mientras el otro lo suelta.
-            clave(ini + d * 0.40, _lados(q, _sentadoP.en(-0.20), _enGuardiaP.en(0.26, -1)), capas: _Capas.normal);
-            clave(ini + d * 0.70, _lados(q, _agacheP.en(-0.38), _rodillaP.en(0.32, -1)), capas: _Capas.normal);
-          }
+          _subir(ini + d * 0.06, ini + d * 0.96, empuja: q != arriba);
         }
         sitio = _Sitio.pie;
       case Accion.pase:
@@ -1350,6 +1344,26 @@ class _Montador {
   }
 
   /// Sin acción en el suelo: el árbitro les toca la espalda y los pone de pie.
+  /// Del suelo a de pie, sin revolverse: el de arriba se levanta y da un paso
+  /// atrás, y el de abajo se apoya en la mano, saca la pierna y sube. Con
+  /// [empuja] (es el de abajo quien lo busca), antes se lo quita de encima.
+  /// Cada uno por su lado, sin cruzarse. De [desde] a [hasta], en ms.
+  void _subir(double desde, double hasta, {bool empuja = false}) {
+    final double d = hasta - desde;
+    final _Postura sentado = _sentadoP.con(tronco: -30, cabeza: 14, hD: -36, cD: -10, hT: 60, cT: 140);
+    void pon(double f, _Postura deArriba, _Postura deAbajo) =>
+        clave(desde + d * f, _lados(arriba, deArriba, deAbajo), capas: _Capas.normal);
+    if (empuja) {
+      final _Par tendidos = _enElSuelo(posSuelo, ver);
+      pon(0.12, _atrasP.con(y: 0.40, tronco: -10).en(-0.04), tendidos.$2.con(hD: 96, cD: 100, hT: 90, cT: 96));
+    }
+    sitio = _Sitio.pie;
+    pon(0.26, _agacheP.con(y: 0.44, tronco: 30).en(-0.24), sentado.en(0.34, -1));
+    pon(0.46, _guardia(-0.42), sentado.con(tronco: -22, cabeza: 6).en(0.36, -1));
+    pon(0.66, _guardia(-0.42, 1, 0.4), _rodillaP.con(tronco: 28, hD: 24, cD: 60).en(0.38, -1));
+    pon(0.84, _guardia(-0.38), _agacheP.con(y: 0.44, tronco: 24).en(0.36, -1));
+  }
+
   void _dePie(Suceso s) {
     final int q = s.quien;
     final double ini = s.ms.toDouble(), d = s.dura.toDouble();
@@ -1363,11 +1377,10 @@ class _Montador {
     clave(ini + d * 0.30, neutro());
     cartel(ini + d * 0.25, '¡DE PIE!');
     // Se levantan y él se queda entre los dos con los brazos abiertos.
-    sitio = _Sitio.pie;
-    arbitro = _juezAtentoP.en(0.60 * lado, -lado);
-    clave(ini + d * 0.56, _lados(q, _rodillaP.en(-0.30), _rodillaP.en(0.30, -1)), capas: _Capas.normal);
+    arbitro = _juezAtentoP.en(0.66 * lado, -lado);
+    _subir(ini + d * 0.30, ini + d * 0.80);
     arbitro = _separaP.en(0, -lado);
-    clave(ini + d * 0.76, _lados(q, _guardia(-0.44), _guardia(0.44, -1)), capas: _Capas.normal);
+    clave(ini + d * 0.84, (_guardia(-0.44), _guardia(0.44, -1)), capas: _Capas.normal);
     arbitro = _esperaP.con(tronco: 18, hD: 70, cD: 50).en(0, -lado);
     clave(ini + d * 0.88, _lados(q, _guardia(-0.36), _guardia(0.36, -1)), capas: _Capas.normal);
     arbitro = null;
@@ -1417,14 +1430,17 @@ class _Montador {
       // El que pierde se queda tendido, sin moverse.
       final _Postura tendido = _lonaP.con(hD: -60, cD: -30);
       arbitro = _juezInclinadoP.en(0.20 * lado, -lado);
-      pon(0.38, _arrodilladoP.en(-0.34), tendido.en(0.42, -1));
+      // El que gana se levanta, se aparta y entonces lo celebra.
+      pon(0.36, _rodillaP.en(-0.34), tendido.en(0.42, -1));
       arbitro = _juezInclinadoP.con(cabeza: 8, hD: 56, cD: 72, hT: 40, cT: 60).en(0.64 * lado, -lado);
-      pon(0.50, _rodillaP.en(-0.40), tendido.en(0.42, -1));
-      pon(0.62, _victoriaP.en(-0.50), tendido.en(0.42, -1));
-      pon(0.70, _victoria2P.en(-0.50), tendido.en(0.42, -1));
-      arbitro = enMedio;
+      pon(0.45, _esperaP.en(-0.48), tendido.en(0.42, -1));
+      pon(0.53, _victoriaP.en(-0.52), tendido.en(0.42, -1));
+      pon(0.62, _victoriaP.con(cabeza: -28).en(-0.52), tendido.en(0.42, -1));
+      // Y el otro se incorpora poco a poco: sentado, rodilla y de pie.
       final _Postura sentado = _sentadoP.con(tronco: -20, cabeza: 34);
-      pon(0.76, _esperaP.en(-0.38), sentado.en(0.40, -1));
+      pon(0.70, _esperaP.en(-0.50), sentado.en(0.40, -1));
+      arbitro = enMedio;
+      pon(0.77, _esperaP.en(-0.40), _rodillaP.con(tronco: 26, cabeza: 30, hD: 20, cD: 40).en(0.40, -1));
     } else {
       sitio = _Sitio.pie;
       // El que pierde se duele mientras el árbitro se mete en medio.
@@ -1447,7 +1463,7 @@ class _Montador {
       }
       arbitro = enMedio;
       pon(0.52, _victoriaP.en(-0.42), _abatidoP.en(0.42, -1));
-      pon(0.64, _victoria2P.en(-0.42), _abatidoP.en(0.42, -1));
+      pon(0.66, _victoriaP.con(cabeza: -28).en(-0.42), _abatidoP.en(0.42, -1));
     }
     sonido(ini + d * 0.5, Sfx.crowd, vibra: true);
     if (parada && !enLaLona) cartel(ini + d * 0.24, '¡SE ACABÓ!');
@@ -1507,7 +1523,7 @@ class _Montador {
       clave(ini + d * 0.05, neutro());
       sitio = _Sitio.pie;
       arbitro = juez(_juezInclinadoP, 0.50);
-      pon(0.13, _arrodilladoP.en(-0.14), _sentadoHeridoP.en(0.40, -1));
+      pon(0.13, _rodillaP.en(-0.20), _sentadoHeridoP.en(0.40, -1));
       arbitro = juez(_separaP, 0.08);
       pon(0.22, _rodillaP.en(-0.34), _sentadoHeridoP.con(tronco: 30).en(0.42, -1));
       pon(0.30, _esperaP.en(-0.52), _sentadoHeridoP.en(0.42, -1));
@@ -1539,9 +1555,12 @@ class _Montador {
     pon(0.76, _victoriaP.en(-0.52), queda.en(0.44, -1));
     sonido(ini + d * 0.76, Sfx.crowd, vibra: true);
     // Se levanta como puede y el árbitro le alza la mano al que gana.
-    final _Postura enPie = motivo == 2 ? _cojeaP : _abatidoP;
+    final _Postura enPie = motivo == 2 ? _abatidoP.con(mD: 24, rD: -8, tronco: 16) : _abatidoP;
+    if (motivo == 2 || motivo == 4) {
+      pon(0.80, _esperaP.en(-0.46), _rodillaP.con(tronco: 26, cabeza: 28, hD: 20, cD: 40).en(0.42, -1));
+    }
     arbitro = juez(_juezAtentoP, 0.18, 1);
-    pon(0.84, _esperaP.en(-0.40), enPie.en(0.42, -1));
+    pon(0.86, _esperaP.en(-0.40), enPie.en(0.42, -1));
     arbitro = juez(_esperaP, -0.02);
     pon(0.91, _esperaP.en(-0.30), enPie.en(0.36, -1));
     arbitro = juez(_esperaP.con(hD: 150, cD: 160), -0.02);
@@ -1590,8 +1609,8 @@ class _Montador {
       sitio = _Sitio.pie;
       final _Postura queda = _sentadoP.con(tronco: -16, cabeza: 26).en(0.40 + x, -1);
       arbitro = juez(atiende, 0.66);
-      clave(ini + 1300, _lados(q, _arrodilladoP.en(-0.20 + x), queda), capas: _Capas.normal);
-      clave(ini + 1950, _lados(q, _victoriaP.en(-0.30 + x), queda), capas: _Capas.normal);
+      clave(ini + 1300, _lados(q, _rodillaP.en(-0.26 + x), queda), capas: _Capas.normal);
+      clave(ini + 1950, _lados(q, _esperaP.en(-0.46 + x), queda), capas: _Capas.normal);
     } else if (enLaLona) {
       // Entra, se mete entre los dos y para; el que gana se levanta y el otro
       // se queda donde está.
@@ -1606,10 +1625,10 @@ class _Montador {
       final bool tumbado = s.gesto != Gesto.finSeSienta && s.gesto != Gesto.finNoSigue && (s.ms ~/ 100 + s.asalto).isEven;
       final _Postura queda = tumbado ? _lonaP : _sentadoP.con(tronco: -20, cabeza: 34);
       arbitro = juez(rodillasAgita, 0.20);
-      clave(ini + 1050, _lados(q, _arrodilladoP.en(-0.26 + x), queda.en(0.40 + x, -1)), capas: _Capas.normal);
+      clave(ini + 1050, _lados(q, _rodillaP.en(-0.28 + x), queda.en(0.40 + x, -1)), capas: _Capas.normal);
       arbitro = juez(atiende, 0.66);
-      clave(ini + 1450, _lados(q, _rodillaP.en(-0.30 + x), queda.en(0.42 + x, -1)), capas: _Capas.normal);
-      clave(ini + 1950, _lados(q, _victoriaP.en(-0.36 + x), queda.en(0.44 + x, -1)), capas: _Capas.normal);
+      clave(ini + 1500, _lados(q, _agacheP.con(y: 0.44, tronco: 22).en(-0.38 + x), queda.en(0.42 + x, -1)), capas: _Capas.normal);
+      clave(ini + 1950, _lados(q, _esperaP.en(-0.48 + x), queda.en(0.44 + x, -1)), capas: _Capas.normal);
     } else {
       sitio = _Sitio.pie;
       // Le fallan las piernas y luego cae.
@@ -1660,28 +1679,26 @@ class _Montador {
       arbitro = agita;
       clave(ini + despues + 1500, _lados(q, _guardia(-0.30 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
       arbitro = para;
-      clave(ini + despues + 1700, _lados(q, _victoriaP.en(-0.34 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
+      clave(ini + despues + 1700, _lados(q, _esperaP.en(-0.42 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
       // Y se queda con el caído.
       arbitro = juez(quedaAsi.alto > 0.4 ? _juezAtentoP.con(tronco: 24, hD: 64, cD: 84) : atiende, 0.72);
-      clave(ini + despues + 2150, _lados(q, _victoriaP.en(-0.36 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
+      clave(ini + despues + 2150, _lados(q, _esperaP.en(-0.52 + x), quedaAsi.en(0.46 + x, -1)), capas: _Capas.normal);
     }
     final _Par ultimo = (_mover(claves.last.a, -corre), _mover(claves.last.r, -corre));
-    // El que gana no se queda quieto: salta con los brazos arriba.
+    // Cada uno lo celebra a su manera, pero una cosa y sostenida: nada de ir
+    // cambiando de postura como un muñeco.
     final double xg = q == 0 ? ultimo.$1.x : ultimo.$2.x;
     _Par salta(_Postura g) => q == 0 ? (g.en(xg), ultimo.$2) : (ultimo.$1, g.en(xg, -1));
-    final List<_Postura> fiesta = switch ((s.ms ~/ 7 + s.asalto) % 6) {
-      // Señala al cielo, saca músculo o se deja caer de rodillas rendido.
-      3 => [_brazoArriba(0).con(tronco: -12, cabeza: -30), _esperaP.con(cabeza: -34, hT: 172, cT: 178), _brazoArriba(0)],
-      4 => [
-          _retaP.con(hD: 92, cD: 186, hT: 88, cT: 184, tronco: -4),
-          _retaP.con(hD: 70, cD: 120, tronco: 18, cabeza: 6),
-          _retaP.con(hD: 92, cD: 186, hT: 88, cT: 184),
-        ],
-      5 => [_arrodilladoP.con(tronco: 34, cabeza: 40), _arrodilladoP.con(tronco: -16, cabeza: -34, hD: 40, cD: 60), _arrodilladoP],
-      // Salta, cae de rodillas o se encara con la grada.
-      0 => [_victoria2P, _victoriaP, _victoria2P],
-      1 => [_arrodilladoP.con(tronco: -8, cabeza: -26, hD: 160, cD: 178, hT: 150, cT: 170), _arrodilladoP, _victoriaP],
-      _ => [_retaP, _brazoArriba(0), _retaP],
+    final _Postura rodilla = _rodillaP.con(tronco: -6, cabeza: -30, hD: 18, cD: 40, hT: 8, cT: 30);
+    final _Postura musculo = _retaP.con(hD: 92, cD: 186, hT: 88, cT: 184, tronco: -4);
+    final List<_Postura> fiesta = switch ((s.ms ~/ 7 + s.asalto) % 5) {
+      // Los dos brazos arriba, uno al cielo, sacando músculo, o hincando una
+      // rodilla mirando hacia arriba.
+      0 => [_victoriaP, _victoriaP.con(cabeza: -28), _victoriaP.con(cabeza: -24)],
+      1 => [_brazoArriba(0).con(cabeza: -24), _brazoArriba(0).con(cabeza: -34), _brazoArriba(0).con(cabeza: -28)],
+      2 => [musculo, musculo.con(tronco: -8), musculo],
+      3 => [_victoriaP, _victoriaP.con(cabeza: -26), _esperaP.con(cabeza: -30)],
+      _ => [_esperaP.con(cabeza: -22), rodilla, rodilla.con(cabeza: -36)],
     };
     clave(ini + d * 0.66, salta(fiesta[0]), capas: _Capas.normal);
     // Desde al lado del caído, pide al médico con la mano.

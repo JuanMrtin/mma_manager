@@ -18,7 +18,7 @@ enum Accion {
   caida(1500),
   clinch(1000),
   separacion(800),
-  levantarse(1000),
+  levantarse(1600),
   pase(950),
   finDeLaPelea(4200),
   alSuelo(900),
