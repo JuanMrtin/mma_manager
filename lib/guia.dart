@@ -511,6 +511,7 @@ final List<Capitulo> kCapitulos = [
       que: 'Cuánta gente te conoce y qué piensa de ti. No es lo mismo que ser bueno.',
       como: [
         'Los seguidores suben con victorias, finales vistosos, polémicas y televisión.',
+        'En Tubo puedes abrir tu canal: cuatro vídeos al mes. Se ven más tras ganar o en campamento, y menos si repites; dan suscriptores y algo de dinero.',
         'La afición de verdad es otra cosa: se queda cuando pierdes.',
         'En la rueda de prensa y en la entrevista decides qué imagen das.',
         'Lo que quedas por Mensajes pasa de verdad: la entrevista sale en Prensa y el sparring o el viaje te quitan días de entreno.',

@@ -101,6 +101,7 @@ import 'desarrollo.dart';
 import 'llegada.dart';
 import 'records.dart';
 import 'en_casa.dart';
+import 'mi_canal.dart';
 import 'rehabilitacion.dart';
 import 'mentores.dart';
 import 'actuacion.dart';
@@ -1894,6 +1895,7 @@ Manager({
       mesDeLosTuyos();
       mesDeLasConsecuencias();
       mesDelPerro();
+      mesDeMiCanal();
 
       // ── EL TIRÓN se enfría si no peleas ──
       _tickTiron();
@@ -8060,6 +8062,9 @@ Manager({
   Perro? perro;
   int ultimasVacaciones = -999;
 
+  /// Tu canal de Tubo (lib/mi_canal.dart).
+  MiCanal? miCanal;
+
   /// La fase que toca decidir hoy, o null si no hay nada que decidir.
   int? get faseDeRehabPorDecidir {
     final Rehabilitacion? r = rehab;
@@ -10367,6 +10372,7 @@ Manager({
     mesDeLosTuyos();
     mesDeLasConsecuencias();
     mesDelPerro();
+    mesDeMiCanal();
     _historiasSinGimnasio();
   }
 

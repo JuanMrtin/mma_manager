@@ -738,3 +738,191 @@ ES: Toby
 EN: Toby
 PT: Toby
 
+ES: Diario del campamento
+EN: Camp diary
+PT: Diário do camp
+
+ES: Reacciono a mi pelea
+EN: I react to my fight
+PT: Reajo à minha luta
+
+ES: Preguntas y respuestas
+EN: Q&A
+PT: Perguntas e respostas
+
+ES: Un día de entrenamiento conmigo
+EN: A day of training with me
+PT: Um dia de treino comigo
+
+ES: Lo que nadie ve de mi preparación
+EN: What nobody sees of my prep
+PT: O que ninguém vê da minha preparação
+
+ES: Así trabajo en el gimnasio
+EN: How I work in the gym
+PT: Como eu trabalho na academia
+
+ES: Empieza el campamento
+EN: Camp begins
+PT: Começa o camp
+
+ES: La dieta, el peso y lo demás
+EN: The diet, the weight and the rest
+PT: A dieta, o peso e o resto
+
+ES: Cuenta atrás para la pelea
+EN: Countdown to the fight
+PT: Contagem regressiva para a luta
+
+ES: Reacciono a mi última pelea
+EN: I react to my last fight
+PT: Reajo à minha última luta
+
+ES: Lo que pasó de verdad en esa pelea
+EN: What really happened in that fight
+PT: O que aconteceu de verdade naquela luta
+
+ES: Mi pelea, asalto por asalto
+EN: My fight, round by round
+PT: Minha luta, round a round
+
+ES: Os contesto a todo
+EN: I answer everything
+PT: Respondo tudo
+
+ES: Vuestras preguntas, sin filtro
+EN: Your questions, unfiltered
+PT: Suas perguntas, sem filtro
+
+ES: Me preguntáis, yo respondo
+EN: You ask, I answer
+PT: Vocês perguntam, eu respondo
+
+ES: Qué pelea, crack. A por el siguiente.
+EN: What a fight, champ. On to the next one.
+PT: Que luta, craque. Agora o próximo.
+
+ES: Desde el primer asalto se te veía enchufado.
+EN: You looked switched on from round one.
+PT: Desde o primeiro round você estava ligado.
+
+ES: Este canal es oro.
+EN: This channel is gold.
+PT: Esse canal é ouro.
+
+ES: Mi favorito, sin discusión.
+EN: My favourite, no debate.
+PT: Meu favorito, sem discussão.
+
+ES: De las derrotas también se sale. Ánimo.
+EN: You come back from losses too. Keep your head up.
+PT: Das derrotas também se sai. Força.
+
+ES: La próxima es tuya.
+EN: The next one is yours.
+PT: A próxima é sua.
+
+ES: Valoro que lo cuentes sin excusas.
+EN: I respect that you tell it without excuses.
+PT: Respeito você contar sem desculpas.
+
+ES: Cambia algo en la defensa, hermano.
+EN: Change something in your defence, brother.
+PT: Muda alguma coisa na defesa, irmão.
+
+ES: Que no decaiga, se te ve fuerte.
+EN: Keep it up, you look strong.
+PT: Não para não, você está forte.
+
+ES: Ese saco no sabe lo que le espera.
+EN: That bag has no idea what is coming.
+PT: Esse saco não sabe o que o espera.
+
+ES: Cuenta los días, nosotros también.
+EN: You count the days, so do we.
+PT: Você conta os dias, a gente também.
+
+ES: Más vídeos así, por favor.
+EN: More videos like this, please.
+PT: Mais vídeos assim, por favor.
+
+ES: Se agradece ver la otra cara.
+EN: Nice to see the other side.
+PT: Legal ver o outro lado.
+
+ES: Sube más a menudo.
+EN: Upload more often.
+PT: Poste mais vezes.
+
+ES: Lo he visto dos veces.
+EN: I watched it twice.
+PT: Assisti duas vezes.
+
+ES: El gimnasio donde entrenas es una pasada.
+EN: The gym you train at is amazing.
+PT: A academia onde você treina é demais.
+
+ES: Primero abre el canal.
+EN: Open the channel first.
+PT: Abra o canal primeiro.
+
+ES: Ya has subido bastante este mes.
+EN: You have uploaded enough this month.
+PT: Você já postou bastante este mês.
+
+ES: Sin pelea firmada no hay campamento.
+EN: No camp without a signed fight.
+PT: Sem luta assinada não há camp.
+
+ES: No has peleado hace poco.
+EN: You have not fought recently.
+PT: Você não lutou recentemente.
+
+ES: De baja no entrenas.
+EN: You do not train while injured.
+PT: Lesionado você não treina.
+
+ES: Subido: en unos días verás cómo le va.
+EN: Uploaded: in a few days you will see how it does.
+PT: Postado: em alguns dias você vê como vai.
+
+ES: Canal de Tubo
+EN: Tubo channel
+PT: Canal no Tubo
+
+ES: Tu canal
+EN: Your channel
+PT: Seu canal
+
+ES: Abre tu canal: sube vídeos de tu día a día, gana suscriptores y algo de dinero.
+EN: Open your channel: upload videos of your daily life, gain subscribers and some money.
+PT: Abra seu canal: poste vídeos do seu dia a dia, ganhe inscritos e um dinheirinho.
+
+ES: Crear mi canal
+EN: Create my channel
+PT: Criar meu canal
+
+ES: Ganado con el canal: {0}
+EN: Earned with the channel: {0}
+PT: Ganho com o canal: {0}
+
+ES: Subir un vídeo · te quedan {0} este mes
+EN: Upload a video · {0} left this month
+PT: Postar um vídeo · restam {0} este mês
+
+ES: {0} visitas · {1}
+EN: {0} views · {1}
+PT: {0} visualizações · {1}
+
+ES: subir vídeo, youtube, suscriptores, comentarios
+EN: upload video, youtube, subscribers, comments
+PT: postar vídeo, youtube, inscritos, comentários
+
+ES: Arriba está tu canal: sube vídeos y gana suscriptores.
+EN: Your channel is at the top: upload videos and gain subscribers.
+PT: Seu canal está no topo: poste vídeos e ganhe inscritos.
+
+ES: En Tubo puedes abrir tu canal: cuatro vídeos al mes. Se ven más tras ganar o en campamento, y menos si repites; dan suscriptores y algo de dinero.
+EN: In Tubo you can open your channel: four videos a month. They do better after a win or during camp, and worse if you repeat yourself; they bring subscribers and some money.
+PT: No Tubo você pode abrir seu canal: quatro vídeos por mês. Vão melhor depois de vencer ou durante o camp, e pior se você repetir; trazem inscritos e um dinheiro.
+

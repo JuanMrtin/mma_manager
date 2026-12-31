@@ -107,6 +107,9 @@ extension _AppBuscar on _HomeScreenState {
             app('redes')),
       if (apps.contains('tubo'))
         h('tubo', 'Vídeos', 'Móvil · Tubo', 'canales, análisis, rankings', Icons.play_circle_fill, app('tubo')),
+      if (apps.contains('tubo'))
+        h('mi-canal', 'Tu canal', 'Móvil · Tubo', 'subir vídeo, youtube, suscriptores, comentarios',
+            Icons.account_circle_outlined, app('tubo')),
       if (!entrena && !widget.manager.isRetired && apps.contains('marcas'))
         h('estilo', 'Pantalón, salida, celebración y camiseta', 'Móvil · Marcas · Estilo',
             'música, canción, ropa, bandera, capucha, peinado, tatuajes, merchandising', Icons.checkroom, app('marcas', 'estilo')),

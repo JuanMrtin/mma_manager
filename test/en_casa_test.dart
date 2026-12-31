@@ -15,7 +15,7 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   test('el perro entra en casa, se pasea una vez al mes y envejece', () async {
-    final Manager m = await carreraConDinero(dinero: 100000);
+    final Manager m = carreraConDinero(dinero: 100000);
     expect(m.adoptarPerro(1), contains('Luna'));
     expect(m.money, 100000 - kCosteDelPerro);
     expect(m.pasearPerro(), isNotEmpty);
@@ -28,7 +28,7 @@ void main() {
   });
 
   test('las vacaciones descansan, cuestan y no se repiten enseguida', () async {
-    final Manager m = await carreraConDinero(dinero: 100000);
+    final Manager m = carreraConDinero(dinero: 100000);
     m.fatigue = 70;
     final int antes = m.currentAbsWeek;
     expect(m.porQueNoHayVacaciones, isNull);
@@ -42,7 +42,7 @@ void main() {
 
   testWidgets('Mi vida: el perro y las vacaciones, a 360', (t) async {
     await t.runAsync(fuentesDeVerdad);
-    final Manager m = (await t.runAsync(() => carreraConDinero(dinero: 100000)))!;
+    final Manager m = carreraConDinero(dinero: 100000);
     t.view.physicalSize = const Size(720, 1500);
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);

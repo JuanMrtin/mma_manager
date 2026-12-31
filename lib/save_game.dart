@@ -36,6 +36,7 @@ import 'establo.dart';
 import 'entrenador_pro.dart';
 import 'imagen.dart';
 import 'en_casa.dart';
+import 'mi_canal.dart';
 import 'rehabilitacion.dart';
 import 'realismo.dart';
 import 'despues.dart';
@@ -1291,6 +1292,7 @@ class SaveGame {
     'rehab': m.rehab?.toJson(),
     'perro': m.perro?.toJson(),
     'vacaciones': m.ultimasVacaciones,
+    'miCanal': m.miCanal?.toJson(),
     'rivalesEstudiados': [...m.rivalesEstudiados],
     'candidatosDePrueba': m.candidatosDePrueba,
     'ultimasPruebas': m.ultimasPruebas,
@@ -2027,6 +2029,7 @@ class SaveGame {
     m.rehab = Rehabilitacion.fromJson(d['rehab']);
     m.perro = Perro.fromJson(d['perro']);
     m.ultimasVacaciones = d['vacaciones'] as int? ?? -999;
+    m.miCanal = MiCanal.fromJson(d['miCanal']);
     m.rivalesEstudiados = {for (final x in (d['rivalesEstudiados'] as List? ?? const [])) '$x'};
     m.candidatosDePrueba = [for (final x in (d['candidatosDePrueba'] as List? ?? const [])) '$x'];
     m.ultimasPruebas = _i(d['ultimasPruebas'], -99);
