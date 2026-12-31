@@ -455,11 +455,11 @@ class SelectorDeOpcion<T> extends StatelessWidget {
             Tx(etiqueta.toUpperCase(), style: AppTheme.label(size: 9.5)),
             const SizedBox(height: 2),
             Tx(titulo(valor),
-                maxLines: 1,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.body(size: 14, color: AppColors.text, weight: FontWeight.w700)),
             if (d != null && d.isNotEmpty)
-              Tx(d, maxLines: 2, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
+              Tx(d, maxLines: 4, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 11.5, color: AppColors.muted)),
           ]),
         ),
         if (p != null && p.isNotEmpty) ...[

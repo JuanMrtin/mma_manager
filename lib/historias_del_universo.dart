@@ -456,7 +456,7 @@ extension HistoriasDelUniverso on Manager {
         return m._con2('«El tren no espera en la estación». Recogen hasta el bolígrafo.', Efecto(m).moral(-3));
       }),
       eco: [0, 12 - month, 12 - month],
-    );
+    )..viviendoDe = d.name;
   }
 
   RandomEvent _elSparringDelOtro(Deporte d, Atleta a) => _una(

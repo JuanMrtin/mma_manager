@@ -28,6 +28,11 @@ extension _AppBuscar on _HomeScreenState {
           _abrirDesarrollo(pagina: p);
         });
 
+    VoidCallback carrera(String pagina) => fuera(() {
+          _onItemTapped(1);
+          _abrirCarrera(pagina: pagina);
+        });
+
     Hallazgo h(String id, String titulo, String donde, String claves, IconData icono, VoidCallback abrir) =>
         (id: id, titulo: titulo, donde: donde, claves: claves, icono: icono, abrir: abrir);
 
@@ -85,12 +90,38 @@ extension _AppBuscar on _HomeScreenState {
             Icons.sports_martial_arts, app('deportes')),
       h('agenda', 'Fechas, plazos y objetivos', 'Móvil · Agenda', 'calendario, próxima pelea, pagos',
           Icons.event, app('agenda')),
-      h('mensajes', 'Mensajes', 'Móvil · Mensajes', 'escribir, contestar, chat', Icons.chat_bubble,
-          app('mensajes', 'chats')),
-      h('buzon', 'Avisos y buzón', 'Móvil · Mensajes · Avisos', 'correo, premios, novedades', Icons.inbox,
-          app('mensajes', 'avisos')),
+      h('mensajes', 'Mensajes', 'Móvil · Mensajes', 'escribir, contestar, chat', Icons.chat_bubble, app('mensajes')),
+      h('buzon', 'Avisos y buzón', 'Móvil · Buzón', 'correo, premios, novedades', Icons.inbox, app('buzon')),
       h('noticias', 'Noticias y redes', 'Móvil · Prensa', 'periodistas, reportajes, seguidores', Icons.newspaper,
           app('prensa')),
+      if (apps.contains('redes'))
+        h('redes', 'Tus redes y tus seguidores', 'Móvil · Redes', 'publicar, picar al rival, perfil', Icons.forum,
+            app('redes')),
+      if (apps.contains('tubo'))
+        h('tubo', 'Vídeos', 'Móvil · Tubo', 'canales, análisis, rankings', Icons.play_circle_fill, app('tubo')),
+      if (!entrena && !widget.manager.isRetired && apps.contains('marcas'))
+        h('imagen', 'Canción de entrada y apariciones', 'Móvil · Marcas · Imagen', 'música, firmas, fama', Icons.music_note,
+            app('marcas', 'imagen')),
+      if (apps.contains('video'))
+        h('video', 'Estudiar rivales', 'Móvil · Vídeo', 'vídeo, plan, preparar la pelea', Icons.ondemand_video,
+            app('video')),
+      if (apps.contains('tuGimnasio'))
+        h('tuNegocio', 'Clases, pruebas y cursos', 'Móvil · Tu negocio', 'socios, chavales, gimnasio',
+            Icons.store_mall_directory, app('tuGimnasio')),
+      if (apps.contains('equipo'))
+        h('tuEquipo', 'Quien trabaja contigo', 'Móvil · Equipo', 'entrenador, puntos, ayudantes', Icons.sports,
+            app('equipo')),
+      if (apps.contains('despacho'))
+        h('despacho', 'Tu promotora', 'Móvil · Despacho', 'patrocinador principal, derechos, gala', Icons.stadium,
+            app('despacho')),
+      if (apps.contains('contactos'))
+        h('contactos', 'Tu agencia', 'Móvil · Contactos', 'clientes, pujas, promotoras', Icons.contacts,
+            app('contactos')),
+      if (apps.contains('laMesa'))
+        h('laMesa', 'Comentar en televisión', 'Móvil · La mesa', 'comentarista, tele', Icons.mic, app('laMesa')),
+      if (apps.contains('cuentas'))
+        h('cuentasNegocio', 'Cuentas de tus negocios', 'Móvil · Cuentas', 'ingresos, gastos, mes', Icons.receipt_long,
+            app('cuentas')),
       h('logros', 'Logros', 'Móvil · Trofeos', 'retos, conseguido', Icons.emoji_events, app('logros', 'logros')),
       h('vitrina', 'Cinturones y portadas', 'Móvil · Trofeos · Vitrina', 'títulos, tu historia, película',
           Icons.workspace_premium, app('logros', 'vitrina')),
@@ -114,9 +145,18 @@ extension _AppBuscar on _HomeScreenState {
         h('atributos', 'Atributos y habilidades', 'Peleador · Desarrollo',
             'habilidades pasivas, puntos, media', Icons.bar_chart, desarrollo(_PaginaDesarrollo.atributos)),
         h('potencial', 'Techo y retirada', 'Peleador · Desarrollo · Potencial',
-            'potencial, retirarte, colgar los guantes, última pelea', Icons.auto_awesome,
+            'potencial, edad, declive', Icons.auto_awesome,
             desarrollo(_PaginaDesarrollo.potencial)),
-        h('historial', 'Tu historial de peleas', 'Pestaña Peleador', 'récord, ficha', Icons.history, pestana(1)),
+        h('historial', 'Tu historial de peleas', 'Peleador · Tu carrera · Peleas', 'récord, ficha, estadísticas',
+            Icons.history, carrera('peleas')),
+        if (_miDeporte == null)
+          h('publico', 'Tu tirón con el público', 'Peleador · Tu carrera · Público', 'taquilla, notas, seguidores',
+              Icons.groups_2, carrera('publico')),
+        if (widget.manager.hitos.isNotEmpty)
+          h('historia', 'Tu historia', 'Peleador · Tu carrera · Historia', 'momentos, línea del tiempo, logros',
+              Icons.auto_stories, carrera('historia')),
+        h('retirarte', 'Retirarte', 'Pestaña Peleador', 'colgar los guantes, última pelea, dejarlo',
+            Icons.flag_outlined, pestana(1)),
       ],
       h('ranking', 'Ranking y campeones', 'Pestaña Ranking', 'clasificación, puesto, cinturón', Icons.leaderboard,
           pestana(3)),

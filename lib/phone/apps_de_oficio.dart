@@ -121,7 +121,7 @@ class _AppImagenState extends _EstadoDeApp<AppImagen> {
         etiqueta: 'Tu aspecto',
         icono: Icons.content_cut,
         children: [
-          linea('Peinado, barba y tatuajes', 'Así se te ve en la jaula. En las redes se nota.',
+          linea('Peinado, barba y tatuajes', 'Así se te ve al competir. En las redes se nota.',
               trailing: boton('Cambiar', () async {
                 await Navigator.of(context).push(MaterialPageRoute<void>(
                     builder: (_) => CambioDeImagenScreen(manager: m, alCambiar: widget.alCambiar)));

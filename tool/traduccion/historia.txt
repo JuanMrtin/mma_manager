@@ -13219,9 +13219,9 @@ ES: Has leído {0} de {1} capítulos
 EN: You've read {0} of {1} chapters
 PT: Você leu {0} de {1} capítulos
 
-ES: Buscar: ippon, permiso, reja
-EN: Search: ippon, permission, fence
-PT: Buscar: ippon, permissão, grade
+ES: Buscar: dinero, permiso, lesión
+EN: Search: money, permission, injury
+PT: Buscar: dinheiro, permissão, lesão
 
 ES: Manual
 EN: Manual

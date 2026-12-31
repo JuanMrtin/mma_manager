@@ -74,9 +74,9 @@ ES: Tu equipo te espera en casa.
 EN: Your team is waiting for you back home.
 PT: Sua equipe te espera em casa.
 
-ES: ¿Qué buscas? Casa, deudas, dieta…
-EN: What are you looking for? House, debts, diet…
-PT: O que você procura? Casa, dívidas, dieta…
+ES: Buscar: casa, deudas…
+EN: Search: house, debts…
+PT: Buscar: casa, dívidas…
 
 ES: Nada con ese nombre. Prueba con otra palabra.
 EN: Nothing by that name. Try another word.
@@ -557,9 +557,9 @@ ES: Logros, cinturones, cartas y récords, cada uno en su pestaña.
 EN: Achievements, belts, cards and records, each in its own tab.
 PT: Conquistas, cinturões, cartas e recordes, cada um na sua aba.
 
-ES: Móvil · Mensajes · Avisos
-EN: Phone · Messages · Notices
-PT: Celular · Mensagens · Avisos
+ES: Móvil · Buzón
+EN: Phone · Inbox
+PT: Celular · Caixa de entrada
 
 ES: Móvil · Trofeos · Cartas
 EN: Phone · Trophies · Cards
@@ -692,3 +692,191 @@ PT: Aba Ranking; e celular, Troféus
 ES: Suman todas tus carreras. Los de cada carrera siguen en Trofeos, en el móvil de esa partida.
 EN: They add up all your careers. Each career's own achievements are still in Trophies, on that save's phone.
 PT: Somam todas as suas carreiras. As conquistas de cada carreira continuam em Troféus, no celular daquele jogo.
+
+ES: Canción de entrada y apariciones
+EN: Walkout song and appearances
+PT: Música de entrada e aparições
+
+ES: Clases, pruebas y cursos
+EN: Classes, tryouts and courses
+PT: Aulas, testes e cursos
+
+ES: Comentar en televisión
+EN: Commentate on TV
+PT: Comentar na televisão
+
+ES: Cuentas de tus negocios
+EN: Your business accounts
+PT: Contas dos seus negócios
+
+ES: Estudiar rivales
+EN: Study opponents
+PT: Estudar rivais
+
+ES: Móvil · Contactos
+EN: Phone · Contacts
+PT: Celular · Contatos
+
+ES: Móvil · Cuentas
+EN: Phone · Accounts
+PT: Celular · Contas
+
+ES: Móvil · Despacho
+EN: Phone · Office
+PT: Celular · Escritório
+
+ES: Móvil · Equipo
+EN: Phone · Team
+PT: Celular · Equipe
+
+ES: Móvil · Imagen
+EN: Phone · Image
+PT: Celular · Imagem
+
+ES: Móvil · La mesa
+EN: Phone · The desk
+PT: Celular · A bancada
+
+ES: Móvil · Redes
+EN: Phone · Social
+PT: Celular · Redes
+
+ES: Móvil · Tu negocio
+EN: Phone · Your business
+PT: Celular · Seu negócio
+
+ES: Móvil · Tubo
+EN: Phone · Tubo
+PT: Celular · Tubo
+
+ES: Móvil · Vídeo
+EN: Phone · Video
+PT: Celular · Vídeo
+
+ES: Quien trabaja contigo
+EN: Who works with you
+PT: Quem trabalha com você
+
+ES: Tus redes y tus seguidores
+EN: Your socials and followers
+PT: Suas redes e seguidores
+
+ES: canales, análisis, rankings
+EN: channels, analysis, rankings
+PT: canais, análises, rankings
+
+ES: clientes, pujas, promotoras
+EN: clients, bids, promotions
+PT: clientes, lances, promoções
+
+ES: colgar los guantes, última pelea, dejarlo
+EN: hang up the gloves, last fight, quit
+PT: pendurar as luvas, última luta, parar
+
+ES: comentarista, tele
+EN: commentator, TV
+PT: comentarista, TV
+
+ES: entrenador, puntos, ayudantes
+EN: coach, points, assistants
+PT: treinador, pontos, ajudantes
+
+ES: ingresos, gastos, mes
+EN: income, expenses, month
+PT: receitas, despesas, mês
+
+ES: música, firmas, fama
+EN: music, signings, fame
+PT: música, autógrafos, fama
+
+ES: patrocinador principal, derechos, gala
+EN: main sponsor, rights, gala
+PT: patrocinador principal, direitos, gala
+
+ES: potencial, edad, declive
+EN: potential, age, decline
+PT: potencial, idade, declínio
+
+ES: publicar, picar al rival, perfil
+EN: post, taunt your rival, profile
+PT: publicar, provocar o rival, perfil
+
+ES: socios, chavales, gimnasio
+EN: members, youngsters, gym
+PT: sócios, garotos, academia
+
+ES: vídeo, plan, preparar la pelea
+EN: video, game plan, prepare the fight
+PT: vídeo, plano, preparar a luta
+
+ES: Lo que has competido y tu historia
+EN: What you have competed in and your story
+PT: O que você competiu e sua história
+
+ES: Peleador · Tu carrera · Historia
+EN: Fighter · Your career · Story
+PT: Lutador · Sua carreira · História
+
+ES: Peleador · Tu carrera · Peleas
+EN: Fighter · Your career · Fights
+PT: Lutador · Sua carreira · Lutas
+
+ES: Peleador · Tu carrera · Público
+EN: Fighter · Your career · Fans
+PT: Lutador · Sua carreira · Público
+
+ES: Peleas, estadísticas, público e historia
+EN: Fights, stats, fans and story
+PT: Lutas, estatísticas, público e história
+
+ES: TU CARRERA
+EN: YOUR CAREER
+PT: SUA CARREIRA
+
+ES: SU CARRERA
+EN: THEIR CAREER
+PT: A CARREIRA DELE
+
+ES: Su carrera
+EN: Their career
+PT: A carreira dele
+
+ES: Tu tirón con el público
+EN: Your draw with the fans
+PT: Seu apelo com o público
+
+ES: momentos, línea del tiempo, logros
+EN: moments, timeline, achievements
+PT: momentos, linha do tempo, conquistas
+
+ES: récord, ficha, estadísticas
+EN: record, profile, stats
+PT: cartel, ficha, estatísticas
+
+ES: taquilla, notas, seguidores
+EN: gate, ratings, followers
+PT: bilheteria, notas, seguidores
+
+ES: Peleas, estadísticas y público
+EN: Fights, stats and fans
+PT: Lutas, estatísticas e público
+
+ES: Lo que ha competido
+EN: What they have competed in
+PT: O que ele competiu
+
+ES: Las marcas que te pagan y tu imagen.
+EN: The brands that pay you and your image.
+PT: As marcas que te pagam e sua imagem.
+
+ES: Patrocinios: firma hasta llenar los huecos y lee la letra pequeña.
+EN: Sponsorships: sign until your slots are full and read the small print.
+PT: Patrocínios: assine até preencher as vagas e leia as letras miúdas.
+
+ES: Imagen: tu canción de entrada, firmas y apariciones.
+EN: Image: your walkout song, signings and appearances.
+PT: Imagem: sua música de entrada, autógrafos e aparições.
+
+ES: Móvil · Marcas · Imagen
+EN: Phone · Sponsors · Image
+PT: Celular · Marcas · Imagem

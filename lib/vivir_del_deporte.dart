@@ -189,6 +189,7 @@ extension VivirDelDeporte on Manager {
       ..principal = d
       ..principalDe = idDe(f)
       ..jaulaDedicas = 0;
+    olvidarLoDeOtroDeporte();
     // Lo marcado para entrenar que aquí no se hace, se desmarca.
     selectedTrainSkills.removeWhere((k) => !seEntrena(k));
     campTrainSkills.removeWhere((k) => !seEntrena(k));

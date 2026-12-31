@@ -430,7 +430,7 @@ extension _Desarrollo on _HomeScreenState {
     final int? mes = m.cambiosEnLosUltimos(1)?['media'];
     final bool reloj = m.isProfessional && !m.isRetired && m.retirementWarning != null;
     return Padding(
-      padding: const EdgeInsets.only(top: AppSpace.md),
+      padding: const EdgeInsets.only(bottom: AppSpace.md),
       child: Pressable(
         key: const Key('entradaDesarrollo'),
         scale: 0.985,

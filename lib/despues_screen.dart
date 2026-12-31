@@ -3336,18 +3336,16 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
               child: Row(children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Row(children: [
-                      Flexible(
-                        child: Tx(f.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
-                      ),
-                      const SizedBox(width: 6),
-                      TagChip(m.deDondeEs(f), color: AppColors.success),
-                    ]),
+                    // El nombre, entero: la etiqueta va debajo, no a su lado.
+                    Tx(f.name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.body(size: 13, color: AppColors.text, weight: FontWeight.w700)),
+                    const SizedBox(height: 3),
+                    TagChip(m.deDondeEs(f), color: AppColors.success),
+                    const SizedBox(height: 3),
                     Tx('${traducir(nombrePeso(f.weightClass))} · ${_record(f)} · ${fmtDinero(bolsaDeMercado(f))} ${traducir('por pelea')}',
-                        maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 11, color: AppColors.muted)),
+                        maxLines: 2, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 11, color: AppColors.muted)),
                     if (m.porQueNoFirma(f) case final String no)
                       Tx(no, style: AppTheme.body(size: 11, color: AppColors.warning)),
                   ]),
