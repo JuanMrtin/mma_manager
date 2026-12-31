@@ -1184,7 +1184,7 @@ class _Simulador {
   List<double>? _x, _v;
 
   /// Hacia qué lado miraba la clave y hacia dónde mira el árbitro.
-  double? _lado, _miraJuez;
+  double? _miraAntes, _miraJuez;
 
   /// Los pies: dónde pisa cada uno y, si está dando un paso, desde dónde y cuándo.
   final List<Offset?> pisa = [null, null];
@@ -1222,8 +1222,10 @@ class _Simulador {
     // Abajo y de golpe del otro lado: es la misma silueta escrita al revés, así
     // que los muelles se dan la vuelta con ella.
     final double lado = k.mira < 0 ? -1 : 1;
-    final bool cambia = k.mira.abs() > 0.95 && _lado != null && _lado != lado;
-    if (k.mira.abs() > 0.95) _lado = lado;
+    // De golpe del otro lado (sin pasar por «de frente»): es la misma silueta
+    // escrita al revés, así que los muelles se dan la vuelta con ella.
+    final bool cambia = _miraAntes != null && _miraAntes!.abs() > 0.95 && k.mira.abs() > 0.95 && _miraAntes! * k.mira < 0;
+    _miraAntes = k.mira;
     // Lo que pide cada muelle, mirando un poco por delante.
     _Postura deEsteLado(_Postura p) {
       if (p.mira * k.mira >= 0) return p;
@@ -1246,16 +1248,9 @@ class _Simulador {
     final List<double> objetivo = [for (int c = 0; c < 10; c++) delante[adelanto[c]]![c]];
     if (x != null && v != null) {
       if (cambia) {
-        double tal = 0, alReves = 0;
         for (int c = 0; c < x.length; c++) {
-          tal += _giro(objetivo[c] - x[c]).abs();
-          alReves += _giro(objetivo[c] + x[c]).abs();
-        }
-        if (alReves < tal) {
-          for (int c = 0; c < x.length; c++) {
-            x[c] = -x[c];
-            v[c] = -v[c];
-          }
+          x[c] = -x[c];
+          v[c] = -v[c];
         }
       }
       // Y nunca da la vuelta por el camino largo.

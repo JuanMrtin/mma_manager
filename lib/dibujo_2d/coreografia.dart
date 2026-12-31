@@ -1061,6 +1061,14 @@ class _Montador {
         sonido(ini + d * 0.4, Sfx.whoosh);
       case Accion.separacion:
         clave(ini, neutro());
+        if (sitio == _Sitio.suelo) {
+          // Abajo no hay nada que separar: siguen peleando la posición. Antes
+          // se ponían de pie de golpe.
+          final _Par g1 = _bregaEnElSuelo(posSuelo, turno(('brega', posSuelo)), ver);
+          clave(ini + d * 0.45, _lados(arriba, g1.$1, g1.$2));
+          clave(ini + d * 0.90, neutro());
+          break;
+        }
         // Sale de la reja al soltarse.
         arrimar(ini, 0);
         _seguidos = 0;
