@@ -8914,9 +8914,9 @@ ES: Sonido
 EN: Sound
 PT: Som
 
-ES: Golpes, campana y grada.
-EN: Punches, bell and crowd.
-PT: Golpes, gongo e torcida.
+ES: Golpes, avisos y público.
+EN: Punches, cues and crowd.
+PT: Golpes, avisos e torcida.
 
 ES: Vibración
 EN: Vibration

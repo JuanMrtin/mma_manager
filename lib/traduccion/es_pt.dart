@@ -8208,7 +8208,7 @@ const Map<String, String> kEsPt = {
   'Golpes por fuera y de abajo arriba. Mandan en corto y castigan el cuerpo.': 'Golpes por fora e de baixo para cima. Mandam no curto e castigam o corpo.',
   'Golpes por pelea': 'Golpes por luta',
   'Golpes recibidos': 'Golpes recebidos',
-  'Golpes, campana y grada.': 'Golpes, gongo e torcida.',
+  'Golpes, avisos y público.': 'Golpes, avisos e torcida.',
   'Golpes, derribos y sumisiones, con chaqueta y casco. Es lo más parecido a la jaula.': 'Golpes, quedas e finalizações, com jaqueta e capacete. É o mais parecido com a jaula.',
   'Gomas, hielo y {0} al mes durante ocho meses.': 'Elásticos, gelo e {0} por mês durante oito meses.',
   'Gong, tambor y una grada que grita a cada caída.': 'Gongo, tambor e uma arquibancada que grita a cada queda.',

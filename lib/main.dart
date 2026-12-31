@@ -5437,7 +5437,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             const SizedBox(height: 10),
             AppTheme.sectionHeader('Sonido y movimiento'),
-            _interruptor('Sonido', 'Golpes, campana y grada.', AppPrefs.sonido, (v) async {
+            _interruptor('Sonido', 'Golpes, avisos y público.', AppPrefs.sonido, (v) async {
               await AppPrefs.setSonido(v);
               if (mounted) setState(() {});
             }),

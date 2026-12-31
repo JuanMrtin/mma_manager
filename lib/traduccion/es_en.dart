@@ -8208,7 +8208,7 @@ const Map<String, String> kEsEn = {
   'Golpes por fuera y de abajo arriba. Mandan en corto y castigan el cuerpo.': 'Punches from outside and from below. They rule up close and punish the body.',
   'Golpes por pelea': 'Strikes per fight',
   'Golpes recibidos': 'Strikes absorbed',
-  'Golpes, campana y grada.': 'Punches, bell and crowd.',
+  'Golpes, avisos y público.': 'Punches, cues and crowd.',
   'Golpes, derribos y sumisiones, con chaqueta y casco. Es lo más parecido a la jaula.': 'Strikes, takedowns and submissions, with a jacket and helmet. It\'s the closest thing to the cage.',
   'Gomas, hielo y {0} al mes durante ocho meses.': 'Bands, ice and {0} a month for eight months.',
   'Gong, tambor y una grada que grita a cada caída.': 'Gong, drum and a crowd that yells at every fall.',
