@@ -28,6 +28,11 @@ FightRecord _pelea(String rival, String resultado, String como, int asalto, Stri
         opponentName: rival, result: resultado, method: como, round: asalto, leagueName: 'AFL',
         ano: ano, mes: mes, porTitulo: titulo, lugar: lugar, evento: evento);
 
+EstadisticasPelea _stats(List<int> dados, List<int> recibidos) => EstadisticasPelea(
+    golpes: 40, golpesLanzados: 80, derribos: 1, derribosIntentados: 2, caidas: 0, sumisiones: 0, controlSeg: 60,
+    golpesRival: 30, golpesLanzadosRival: 70, derribosRival: 0, derribosIntentadosRival: 1, caidasRival: 0, sumisionesRival: 0,
+    controlSegRival: 20, zonas: dados, zonasRival: recibidos);
+
 void main() {
   setUpAll(fuentesDeVerdad);
   setUp(() async {
@@ -48,7 +53,7 @@ void main() {
     expect(ciudades.first.ganadas, 1);
     expect(ciudades.first.perdidas, 1);
 
-    final st = EstadisticasPelea(zonas: const [5, 3, 2], zonasRival: const [1, 1, 1]);
+    final st = _stats([5, 3, 2], [1, 1, 1]);
     final g = golpesPorZona([
       _pelea('A', 'W', 'KO', 1, '')..stats = st,
       _pelea('B', 'W', 'KO', 1, '')..stats = st,
@@ -59,7 +64,7 @@ void main() {
     expect(g.recibidos, [2, 2, 2]);
 
     // Se guardan y vuelven; las de antes, sin zonas, no se cuentan.
-    final vuelta = EstadisticasPelea.fromJson(st.toJson());
+    final vuelta = EstadisticasPelea.fromJson(st.toJson())!;
     expect(vuelta.zonas, [5, 3, 2]);
     expect(vuelta.zonasRival, [1, 1, 1]);
     expect(st.delRival.zonas, [1, 1, 1]);
@@ -88,8 +93,8 @@ void main() {
         _pelea('Paulo Lima', 'W', 'SUB', 2, 'Río de Janeiro, Brasil', mes: 2),
         _pelea('Viejo Rival', 'W', 'TKO', 2, '', ano: 0, mes: 0),
       ]);
-    m.currentFighter.history[0].stats = EstadisticasPelea(zonas: const [31, 14, 9], zonasRival: const [8, 12, 4]);
-    m.currentFighter.history[1].stats = EstadisticasPelea(zonas: const [12, 5, 6], zonasRival: const [22, 7, 15]);
+    m.currentFighter.history[0].stats = _stats([31, 14, 9], [8, 12, 4]);
+    m.currentFighter.history[1].stats = _stats([12, 5, 6], [22, 7, 15]);
 
     await t.pumpWidget(MaterialApp(theme: AppTheme.theme, debugShowCheckedModeBanner: false, builder: enmarcada, home: HomeScreen(manager: m)));
     await _esperar(t);

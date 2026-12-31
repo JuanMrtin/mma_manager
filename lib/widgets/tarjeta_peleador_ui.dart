@@ -2,6 +2,7 @@
 // ganado y el nombre del juego. Se ve en un diálogo y sale como imagen por la
 // hoja de compartir del móvil.
 import 'dart:math';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -57,7 +58,7 @@ class _DialogoDeTarjetaState extends State<_DialogoDeTarjeta> {
     // En un iPad la hoja sale de un punto de la pantalla: sin él, no se abre.
     final Rect origen = Rect.fromCenter(center: o.localToGlobal(o.size.center(Offset.zero)), width: 1, height: 1);
     setState(() => _enviando = true);
-    Haptics.light();
+    Haptics.confirma();
     try {
       // 1080 puntos de ancho: lo que piden las redes.
       final ui.Image imagen = await o.toImage(pixelRatio: 1080 / o.size.width);

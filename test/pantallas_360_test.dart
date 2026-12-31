@@ -1433,7 +1433,10 @@ void _pruebas() {
               opponentName: 'Maximiliano Alexander Fernández de la Fuente', result: i == 1 ? 'L' : 'W', method: 'SUB', round: 3,
               leagueName: 'AFL', ano: 2026, mes: i + 1, porTitulo: i == 2, lugar: lugar,
               evento: 'AFL Ciudad de México 128: Fernández de la Fuente contra todos')
-            ..stats = EstadisticasPelea(zonas: const [131, 114, 109], zonasRival: const [128, 112, 104]));
+            ..stats = EstadisticasPelea(
+                golpes: 354, golpesLanzados: 612, derribos: 11, derribosIntentados: 24, caidas: 3, sumisiones: 2, controlSeg: 790,
+                golpesRival: 344, golpesLanzadosRival: 655, derribosRival: 9, derribosIntentadosRival: 21, caidasRival: 2,
+                sumisionesRival: 1, controlSegRival: 610, zonas: const [131, 114, 109], zonasRival: const [128, 112, 104]));
     }
     await _montar(t, HomeScreen(manager: m));
     await t.tap(find.text(_t('PELEADOR')));

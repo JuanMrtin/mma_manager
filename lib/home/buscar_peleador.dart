@@ -11,8 +11,8 @@ extension _BuscarPeleadores on _HomeScreenState {
       if (contra == null || contra.name != yo.name) yo,
       for (final f in m.mundo)
         if (f.name != yo.name && f.name != contra?.name) f,
-      for (final f in m.reserva)
-        if (f.name != yo.name && f.name != contra?.name) f,
+      for (final r in m.reserva)
+        if (r.f.name != yo.name && r.f.name != contra?.name) r.f,
     ];
     // Tus últimos rivales, a mano sin escribir nada.
     final Map<String, Fighter> porNombre = {for (final f in todos) f.name: f};

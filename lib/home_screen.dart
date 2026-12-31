@@ -31,6 +31,7 @@ import 'oficios_screen.dart';
 import 'manager.dart';
 import 'tarjeta_de_peleador.dart';
 import 'recuerdos_de_carrera.dart';
+import 'salon_de_la_fama.dart' show ligaPorNombre;
 import 'widgets/recuerdos_ui.dart';
 import 'widgets/buscar_peleador_ui.dart';
 import 'realismo.dart' show estaturaDe, envergaduraDe, guardiaDe;
