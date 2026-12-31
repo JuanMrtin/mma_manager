@@ -4,7 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fight_engine.dart';
 import 'package:mma_manager/fighter.dart';
-import 'package:mma_manager/league.dart';
+
+import 'apoyo/mundo.dart';
 
 Fighter _f(String nombre) => Fighter(
       name: nombre, nickname: '', age: 27, weightClass: kLigero,

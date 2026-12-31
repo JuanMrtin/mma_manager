@@ -4,7 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fight_engine.dart';
 import 'package:mma_manager/fighter.dart';
-import 'package:mma_manager/league.dart';
+
+import 'apoyo/mundo.dart';
 import 'package:mma_manager/narrador_banco.dart';
 import 'package:mma_manager/narrador_minuto.dart';
 
