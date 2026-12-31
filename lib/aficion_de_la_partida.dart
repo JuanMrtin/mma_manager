@@ -87,6 +87,8 @@ extension AficionDeLaPartida on Manager {
       final int id = int.tryParse(p.clave) ?? 0;
       final String entero = nombreDeId(id);
       final String n = apellidoDe(entero);
+      // De quien ya no queda ni el nombre, sin él: «La grada de » no es nada.
+      if (n.isEmpty) return p.deAntes ? 'Los de antes' : 'Los de siempre';
       if (p.deAntes) return 'Los de antes, $n';
       if (p.nombre >= 100) {
         final String apodo = currentFighter.nickname.isEmpty ? n : currentFighter.nickname;
@@ -1133,7 +1135,13 @@ extension AficionDeLaPartida on Manager {
   }
 
   String contarMovida(({int mes, Movida que, int a, int b}) x) {
-    String n(int id) => aficion.penas[id] == null ? aficion.apagadas[id] ?? '' : nombreDeLaPena(aficion.penas[id]!);
+    String n(int id) {
+      final Pena? p = aficion.penas[id];
+      if (p == null) return aficion.apagadas[id] ?? '';
+      // Sin nombre no se cuenta: serían «los de siempre» contra «los de siempre».
+      final String s = nombreDeLaPena(p);
+      return s == 'Los de siempre' || s == 'Los de antes' ? '' : s;
+    }
     final String a = n(x.a), b = n(x.b);
     if (a.isEmpty || (b.isEmpty && x.b != 0)) return '';
     return switch (x.que) {

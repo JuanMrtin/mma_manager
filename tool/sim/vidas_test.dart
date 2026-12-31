@@ -369,7 +369,8 @@ class Vida {
         }
         if (que != null) {
           _quejado = true;
-          mal(que, 'al firmar: $_alFirmar\n       ahora: ${foto()}\n       ${m.socialNewsFeed.take(6).join(' | ')}');
+          final titulos = m.socialNewsFeed.where((n) => n.contains(x.name) || n.contains('interino')).take(8);
+          mal(que, 'al firmar: $_alFirmar\n       ahora: ${foto()}\n       ${titulos.join(' | ')}\n       ${m.socialNewsFeed.take(6).join(' | ')}');
         }
       }
     }

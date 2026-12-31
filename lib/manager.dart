@@ -2924,6 +2924,7 @@ Manager({
     patrimonio.mejorPuesto = puesto;
     if (puesto == 1) {
       _hito(TipoHito.otro, 'El más rico del MMA');
+      cine(TipoDeCine.rico, vida: true);
       _addSocialNews('${currentFighter.name} encabeza la lista de los más ricos del MMA.');
     } else if (antes == 0) {
       _hito(TipoHito.otro, 'Entras en la lista de los más ricos del MMA', detalle: 'Puesto $puesto');
@@ -7879,6 +7880,7 @@ Manager({
     fatigue = 0;
     f.morale = 90;
     vueltas++;
+    cine(TipoDeCine.regreso, detalle: oferta.league.name);
     _addSocialNews('¡VUELVE ${f.name.toUpperCase()}! A los ${f.age} años, ${oferta.league.name} le ofrece '
         '${oferta.fights} peleas para volver a la jaula.');
   }
@@ -10032,13 +10034,13 @@ Manager({
   List<Portada> portadas = [];
 
   /// La portada del título recién ganado: a la vitrina, y detrás de su escena.
-  void ponerEnPortada(String detalle, {bool interino = false}) {
+  void ponerEnPortada(String detalle, {bool interino = false, bool doble = false}) {
     final Fighter f = currentFighter;
     final Deporte? d = deportePrincipal;
     final League? l = currentLeague;
     final Portada p = Portada(
       nombre: f.name,
-      titular: interino ? 'REY INTERINO' : (detalle.startsWith('Oro') ? '¡ORO!' : '¡CAMPEÓN!'),
+      titular: interino ? 'REY INTERINO' : (detalle.startsWith('Oro') ? '¡ORO!' : (doble ? '¡DOBLE CAMPEÓN!' : '¡CAMPEÓN!')),
       detalle: detalle,
       ano: year,
       mes: month,
@@ -10056,7 +10058,7 @@ Manager({
   }
 
   /// Apunta la escena de un momento grande, con quién eres ahora.
-  void cine(TipoDeCine tipo, {String detalle = '', bool vida = false, bool manda = false}) {
+  void cine(TipoDeCine tipo, {String detalle = '', bool vida = false, bool manda = false, Portada? antes}) {
     final Fighter f = currentFighter;
     final Deporte? d = vida ? null : deportePrincipal;
     final League? l = currentLeague;
@@ -10072,9 +10074,20 @@ Manager({
         siglas: d == null ? (l?.siglas ?? '') : '',
         peso: nombrePeso(f.weightClass),
         deporte: d,
+        antes: antes,
       ),
       manda: manda,
     );
+  }
+
+  /// El título que ya tenías en otro peso, si con este eres campeón de dos.
+  Portada? _tituloDeOtroPeso() {
+    if (deportePrincipal != null) return null;
+    final String peso = nombrePeso(currentFighter.weightClass);
+    for (final p in portadas.reversed) {
+      if (!p.interino && p.deporte == null && p.titular != '¡ORO!' && p.peso.isNotEmpty && p.peso != peso) return p;
+    }
+    return null;
   }
 
   void _cineDelHito(TipoHito tipo, String titulo, String detalle) {
@@ -10082,8 +10095,10 @@ Manager({
       case TipoHito.debut:
         cine(TipoDeCine.debut, detalle: detalle);
       case TipoHito.titulo:
-        cine(titulo.startsWith('Oro') ? TipoDeCine.oro : TipoDeCine.campeon, detalle: titulo);
-        ponerEnPortada(titulo);
+        final bool oro = titulo.startsWith('Oro');
+        final Portada? antes = oro ? null : _tituloDeOtroPeso();
+        cine(oro ? TipoDeCine.oro : (antes != null ? TipoDeCine.doble : TipoDeCine.campeon), detalle: titulo, antes: antes);
+        ponerEnPortada(titulo, doble: antes != null);
       case TipoHito.defensa:
         cine(TipoDeCine.retenido, detalle: titulo);
       case TipoHito.retirada:
@@ -17367,6 +17382,17 @@ Manager({
       _enviar(pupiloTrasLaPelea(v, pupilo: f.name, gano: gano), desde: 22, hasta: 24);
       if (tituloGanado) {
         _hito(TipoHito.pupilo, '${f.name}, campeón de $liga', detalle: 'Contra $rival, con tu esquina.');
+        apuntarCine(
+            cinesPendientes,
+            Cine(
+              tipo: TipoDeCine.pupilo,
+              nombre: f.name,
+              junto: tuNombreDeSiempre,
+              detalle: 'Campeón de $liga',
+              org: currentLeague?.acronym ?? '',
+              siglas: currentLeague?.siglas ?? '',
+              peso: nombrePeso(f.weightClass),
+            ));
       }
       if (nota.nota >= 9.5) _hito(TipoHito.actuacion, '${f.name} saca un ${nota.nota}', detalle: 'Contra $rival.');
       return;
@@ -17623,6 +17649,8 @@ Manager({
     _leagueRosters.clear();
     hijosPeleadores.add(nombre);
     _hito(TipoHito.vida, 'Tu hijo $nombre se hace peleador', detalle: 'Debuta en ${liga.name} con 0-0.');
+    apuntarCine(cinesPendientes,
+        Cine(tipo: TipoDeCine.heredero, nombre: nombre, junto: padre, detalle: 'Debuta en ${liga.name} con 0-0.'));
     _mensaje(nombre, 'Papá, quiero pelear. Lo llevo viéndote toda la vida. ¿Me enseñas?');
     _addSocialNews('$nombre, hijo de $padre, se hace peleador: debuta en ${liga.name}.');
     final CarreraDeEntrenador? e = entrenador;
@@ -22382,6 +22410,9 @@ Manager({
     final Fighter? campeon = campeonTu ? currentFighter : delMundo(i.campeon);
     final bool sigue = reg?.fighterName == i.campeon && campeon != null && enLaDivision(campeon);
     if (!sigue) {
+      // Con tu pelea firmada contra el interino, lo hacen campeón después: lo
+      // firmado no era por el título y no se cambia por debajo.
+      if (i.nombre.isNotEmpty && i.nombre != yo && rivalesFirmados.contains(i.nombre)) return;
       interinosDeLiga.remove(clave);
       if (i.nombre.isNotEmpty) _elInterinoHereda(liga, peso, i.nombre, i.campeon);
       return;

@@ -375,8 +375,8 @@ extension HistoriasDelUniverso on Manager {
       'La federación de $pais te ofrece papeles, piso y un sitio en la selección. Allí serías el primero de tu peso. Aquí tienes $delante por delante.\nEl que te lo cuenta ha traído una camiseta de tu talla.',
       ('Firmar los papeles', (m) {
         m._p['pais.antes'] = 1;
-        m.paisDelJugador = pais;
-        m.currentFighter.pais = pais;
+        // Con su casa: si vivías en la tuya y entrenas fuera, vives allí.
+        m.cambiarDePais(pais);
         m.universo.plazas.removeWhere((k, _) => k.startsWith(d.name));
         m._sinLista(d, 12);
         m._losMios(-6);

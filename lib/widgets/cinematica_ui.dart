@@ -1,11 +1,14 @@
-// Las escenas de los momentos grandes (lib/cinematicas.dart): salir a la
-// jaula, ganar o defender un cinturón, el oro, el debut, firmar, retirarte,
-// abrir tu gimnasio, casarte y tener un hijo.
+// Las escenas de los momentos grandes (lib/cinematicas.dart): salir a la jaula
+// y el cara a cara, ganar o defender un cinturón, el segundo peso, el oro, el
+// debut, firmar, retirarte, volver, abrir tu gimnasio, tu pupilo, tu hijo, el
+// más rico, casarte y ser padre.
 //
-// Para que vayan fluidas: el fondo es una foto, cada luchador y cada cinturón
-// se dibujan una vez como imagen (luego solo se mueven), y el confeti, los
-// focos y los destellos van en una sola malla por capa. Un solo reloj. Se
-// saltan tocando, y con las animaciones quitadas no salen.
+// Para que vayan fluidas: el fondo se prepara una sola vez (foto, desenfoque y
+// sombra ya puestos), cada luchador y cada cinturón se dibujan una vez como
+// imagen (luego solo se mueven), los rayos y los focos son una malla que solo
+// se gira, el confeti, las chispas y los fuegos van en una única malla y los
+// rótulos se escalan sin reconstruirse. Un solo reloj. Se saltan tocando, y con
+// las animaciones quitadas no salen.
 import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -20,6 +23,7 @@ import '../theme/app_theme.dart';
 import '../theme/marca.dart';
 import '../vitrina.dart' show Ambito, TipoDePieza;
 import 'cinturon_ui.dart' show dibujarPiezaDeCine;
+import 'figura_de_cine.dart';
 import 'imagenes_apps.dart';
 import 'kit.dart';
 import 'portada_ui.dart';
@@ -55,15 +59,20 @@ Future<void> verCinesPendientes(BuildContext context, List<Cine> cola) async {
 }
 
 const Map<TipoDeCine, double> _kDura = {
-  TipoDeCine.salida: 4.8,
-  TipoDeCine.campeon: 5.6,
-  TipoDeCine.interino: 5.6,
-  TipoDeCine.retenido: 4.6,
-  TipoDeCine.oro: 5.0,
+  TipoDeCine.salida: 6.8,
+  TipoDeCine.campeon: 6.0,
+  TipoDeCine.interino: 6.0,
+  TipoDeCine.doble: 6.4,
+  TipoDeCine.retenido: 4.8,
+  TipoDeCine.oro: 5.4,
   TipoDeCine.debut: 4.4,
   TipoDeCine.fichaje: 4.4,
-  TipoDeCine.retirada: 5.4,
-  TipoDeCine.gimnasio: 4.6,
+  TipoDeCine.retirada: 5.6,
+  TipoDeCine.regreso: 5.2,
+  TipoDeCine.gimnasio: 4.8,
+  TipoDeCine.pupilo: 5.4,
+  TipoDeCine.heredero: 5.0,
+  TipoDeCine.rico: 5.0,
   TipoDeCine.boda: 4.6,
   TipoDeCine.hijo: 4.6,
   TipoDeCine.portada: 1.1,
@@ -71,34 +80,76 @@ const Map<TipoDeCine, double> _kDura = {
 
 /// El segundo en que cae el golpe (título, sonido y sacudida).
 const Map<TipoDeCine, double> _kGolpe = {
-  TipoDeCine.salida: 2.7,
-  TipoDeCine.campeon: 1.6,
-  TipoDeCine.interino: 1.6,
-  TipoDeCine.retenido: 0.9,
-  TipoDeCine.oro: 1.5,
+  TipoDeCine.salida: 2.5,
+  TipoDeCine.campeon: 2.0,
+  TipoDeCine.interino: 2.0,
+  TipoDeCine.doble: 2.4,
+  TipoDeCine.retenido: 1.0,
+  TipoDeCine.oro: 1.6,
   TipoDeCine.debut: 2.3,
   TipoDeCine.fichaje: 2.3,
   TipoDeCine.retirada: 1.4,
+  TipoDeCine.regreso: 2.4,
   TipoDeCine.gimnasio: 2.1,
+  TipoDeCine.pupilo: 1.8,
+  TipoDeCine.heredero: 2.0,
+  TipoDeCine.rico: 1.3,
   TipoDeCine.boda: 1.6,
   TipoDeCine.hijo: 1.4,
   TipoDeCine.portada: 1.1,
 };
 
+/// En la salida a la jaula, cuándo entra el cara a cara.
+const double _kCaraACara = 4.1;
+
+/// Lo que sigue moviéndose la escena mientras no se toca «Continuar».
+const double _kCola = 7;
+
 String _antetitulo(Cine c) => switch (c.tipo) {
       TipoDeCine.salida => c.porTitulo ? 'PELEA POR EL TÍTULO' : 'ESTA NOCHE',
       TipoDeCine.campeon => 'NUEVO CAMPEÓN',
+      TipoDeCine.doble => 'DOBLE CAMPEÓN',
       TipoDeCine.retenido => 'Y SIGUE SIENDO CAMPEÓN',
       TipoDeCine.interino => 'CAMPEÓN INTERINO',
       TipoDeCine.oro => 'MEDALLA DE ORO',
       TipoDeCine.debut => 'DEBUT PROFESIONAL',
       TipoDeCine.fichaje => 'NUEVO CONTRATO',
       TipoDeCine.retirada => 'HASTA SIEMPRE',
+      TipoDeCine.regreso => 'EL REGRESO',
       TipoDeCine.gimnasio => 'ABRE SUS PUERTAS',
+      TipoDeCine.pupilo => 'TU PUPILO, CAMPEÓN',
+      TipoDeCine.heredero => 'SIGUE TUS PASOS',
+      TipoDeCine.rico => 'EL MÁS RICO DEL MMA',
       TipoDeCine.boda => 'SÍ, QUIERO',
       TipoDeCine.hijo => 'ERES PADRE',
       TipoDeCine.portada => 'EN PORTADA',
     };
+
+bool _esSuave(TipoDeCine t) =>
+    t == TipoDeCine.retirada || t == TipoDeCine.boda || t == TipoDeCine.hijo || t == TipoDeCine.heredero;
+
+/// Entra de golpe en [desde]: antes no se ve (escala cero, no se pinta), luego
+/// cae desde [grande] hasta su tamaño. Sin reconstruir nada.
+class _Golpe extends Animatable<double> {
+  _Golpe(this.desde, this.hasta, this.grande);
+  final double desde, hasta, grande;
+
+  @override
+  double transform(double t) {
+    if (t < desde) return 0;
+    final double k = ((t - desde) / max(0.0001, hasta - desde)).clamp(0.0, 1.0);
+    return grande + (1 - grande) * Curves.easeOutBack.transform(k);
+  }
+}
+
+/// Se apaga entre [desde] y [hasta].
+class _Apaga extends Animatable<double> {
+  _Apaga(this.desde, this.hasta);
+  final double desde, hasta;
+
+  @override
+  double transform(double t) => 1 - ((t - desde) / max(0.0001, hasta - desde)).clamp(0.0, 1.0);
+}
 
 class CinematicaScreen extends StatefulWidget {
   const CinematicaScreen(this.cine, {super.key});
@@ -109,20 +160,26 @@ class CinematicaScreen extends StatefulWidget {
 }
 
 class _CinematicaScreenState extends State<CinematicaScreen> with SingleTickerProviderStateMixin {
-  late final AnimationController _reloj = AnimationController(
-      vsync: this, duration: Duration(milliseconds: (_dura * 1000).round()));
+  late final AnimationController _reloj =
+      AnimationController(vsync: this, duration: Duration(milliseconds: (_total * 1000).round()));
 
   Cine get c => widget.cine;
-  double get _dura => _kDura[c.tipo]!;
+  bool get _hayCaraACara => c.tipo == TipoDeCine.salida && c.rival.isNotEmpty;
+  double get _dura => c.tipo == TipoDeCine.salida && c.rival.isEmpty ? 4.8 : _kDura[c.tipo]!;
+  double get _total => c.tipo == TipoDeCine.salida ? _dura : _dura + _kCola;
   double get _golpe => _kGolpe[c.tipo]!;
-  double get _t => _reloj.value * _dura;
+  double get _t => _reloj.value * _total;
 
   ui.Image? _fondo;
-  LuchadorDeCine? _quieto, _otro;
+  ui.Image? _nube;
+  LuchadorDeCine? _quieto, _otro, _rival;
   final List<LuchadorDeCine> _pasos = [];
-  ui.Image? _pieza;
+  ui.Image? _pieza, _pieza2;
+  ui.Vertices? _rayos, _haz;
+  Size? _mallaPara;
+  final List<TextPainter> _letras = [];
   bool _listo = false, _preparando = false;
-  bool _sonoGolpe = false, _sonoInicio = false, _saliendo = false;
+  bool _sonoGolpe = false, _sonoInicio = false, _sonoCara = false, _saliendo = false;
 
   @override
   void initState() {
@@ -144,65 +201,142 @@ class _CinematicaScreenState extends State<CinematicaScreen> with SingleTickerPr
     }
   }
 
+  Future<ui.Image?> _foto(Escena escena, Object clave, int ancho) async {
+    try {
+      final data = await rootBundle.load(rutaDeEscena(escena, clave));
+      final codec = await ui.instantiateImageCodec(data.buffer.asUint8List(), targetWidth: ancho);
+      final ui.Image im = (await codec.getNextFrame()).image;
+      codec.dispose();
+      return im;
+    } catch (_) {
+      // Sin foto, el fondo pintado basta.
+      return null;
+    }
+  }
+
+  /// Una mancha de luz redonda, para el humo y los destellos.
+  static ui.Image _mancha() {
+    final ui.PictureRecorder rec = ui.PictureRecorder();
+    final Canvas cv = Canvas(rec);
+    cv.drawCircle(
+        const Offset(48, 48),
+        48,
+        Paint()
+          ..shader = ui.Gradient.radial(const Offset(48, 48), 48,
+              const [Color(0xFFFFFFFF), Color(0x80FFFFFF), Color(0x00FFFFFF)], const [0, 0.5, 1]));
+    final ui.Picture p = rec.endRecording();
+    final ui.Image im = p.toImageSync(96, 96);
+    p.dispose();
+    return im;
+  }
+
   Future<void> _preparar() async {
     final Size pantalla = MediaQuery.sizeOf(context);
     final double dpr = MediaQuery.devicePixelRatioOf(context);
-    final double alto = min(pantalla.height * 0.46 * dpr, 620);
+    final double alto = min(pantalla.height * 0.46 * dpr, 620.0);
     final Color esquina = AppTheme.skin.primary;
-    // La boda y el hijo van sobre una luz cálida, sin foto.
-    if (c.tipo != TipoDeCine.boda && c.tipo != TipoDeCine.hijo) {
-      try {
-        final (Escena escena, Object clave) = switch (c.tipo) {
-          TipoDeCine.debut || TipoDeCine.fichaje => (Escena.firma, c.nombre),
-          TipoDeCine.retirada => (Escena.historia, c.nombre),
-          TipoDeCine.gimnasio => (Escena.entreno, c.nombre),
-          _ => (Escena.pabellon, c.deporte ?? c.detalle),
-        };
-        final data = await rootBundle.load(rutaDeEscena(escena, clave));
-        final codec = await ui.instantiateImageCodec(data.buffer.asUint8List(), targetWidth: 896);
-        _fondo = (await codec.getNextFrame()).image;
-        codec.dispose();
-      } catch (_) {
-        // Sin foto, el fondo de tinta basta.
-      }
+    final Color delRival = AppTheme.rival;
+
+    final (Escena, Object)? escena = switch (c.tipo) {
+      TipoDeCine.boda || TipoDeCine.hijo || TipoDeCine.gimnasio || TipoDeCine.rico => null,
+      TipoDeCine.debut || TipoDeCine.fichaje => (Escena.firma, c.nombre),
+      TipoDeCine.retirada => (Escena.historia, c.nombre),
+      TipoDeCine.heredero => (Escena.entreno, c.nombre),
+      _ => (Escena.pabellon, c.deporte ?? c.detalle),
+    };
+    // El pabellón de la salida se ve nítido; detrás de una escena, desenfocado.
+    final bool nitido = c.tipo == TipoDeCine.salida;
+    final ui.Image? foto = escena == null ? null : await _foto(escena.$1, escena.$2, nitido ? 720 : 360);
+    if (!mounted) {
+      foto?.dispose();
+      return;
     }
-    await cargarTexturasDeCine();
+    _fondo = _Fondo.hornear(c.tipo, foto, pantalla, min(pantalla.width * dpr, nitido ? 720.0 : 420.0));
+    foto?.dispose();
+    _nube = _mancha();
+
+    // Quien no pelea va de calle: firmando, abriendo su gimnasio, de traje el
+    // más rico, y el entrenador o el padre al lado del suyo.
+    final (Color?, Color?) deCalle = switch (c.tipo) {
+      TipoDeCine.debut || TipoDeCine.fichaje => (const Color(0xFFE6E1D8), const Color(0xFF262B3A)),
+      TipoDeCine.gimnasio => (Color.lerp(esquina, const Color(0xFF15110F), 0.35), const Color(0xFF23222A)),
+      TipoDeCine.rico => (const Color(0xFF1B1A24), const Color(0xFF17161F)),
+      _ => (null, null),
+    };
+    final bool conOtro = c.tipo == TipoDeCine.pupilo || c.tipo == TipoDeCine.heredero;
+    await cargarTexturasDeEscena(vestidos: c.deporte != null || deCalle.$1 != null || conOtro);
     if (!mounted) return;
-    LuchadorDeCine dibuja(PoseDeCine p, {double fase = 0}) =>
-        dibujarLuchadorDeCine(c.nombre, esquina, p, alto: alto, fase: fase);
+    LuchadorDeCine dibuja(String nombre, Color color, PoseDeCine p,
+            {double fase = 0, double? mide, bool azul = false, Color? camiseta, Color? pantalon}) =>
+        luchadorDeEscena(nombre, color, p,
+            alto: mide ?? alto,
+            fase: fase,
+            deporte: c.deporte,
+            azul: azul,
+            camiseta: camiseta ?? deCalle.$1,
+            pantalon: pantalon ?? deCalle.$2);
     // De uno en uno, para que la pantalla no se quede pillada.
     switch (c.tipo) {
-      case TipoDeCine.salida || TipoDeCine.retirada:
+      case TipoDeCine.salida || TipoDeCine.retirada || TipoDeCine.regreso:
         for (int i = 0; i < 10; i++) {
-          _pasos.add(dibuja(PoseDeCine.andar, fase: i / 10));
+          _pasos.add(dibuja(c.nombre, esquina, PoseDeCine.andar, fase: i / 10));
           await Future<void>.delayed(Duration.zero);
           if (!mounted) return;
         }
-        if (c.tipo == TipoDeCine.salida) _quieto = dibuja(PoseDeCine.guardia);
-      case TipoDeCine.campeon || TipoDeCine.interino:
-        _quieto = dibuja(PoseDeCine.guardia);
-        _otro = dibuja(PoseDeCine.victoria);
-      case TipoDeCine.retenido:
-        _quieto = dibuja(PoseDeCine.victoria);
+        if (c.tipo != TipoDeCine.retirada) {
+          _quieto = dibuja(c.nombre, esquina, PoseDeCine.guardia, mide: min(pantalla.height * 0.52 * dpr, 760.0));
+        }
+        if (_hayCaraACara) {
+          await Future<void>.delayed(Duration.zero);
+          if (!mounted) return;
+          _rival =
+              dibuja(c.rival, delRival, PoseDeCine.guardia, mide: min(pantalla.height * 0.52 * dpr, 760.0), azul: true);
+        }
+      case TipoDeCine.campeon || TipoDeCine.interino || TipoDeCine.doble || TipoDeCine.retenido:
+        _otro = dibuja(c.nombre, esquina, PoseDeCine.victoria);
       case TipoDeCine.oro:
-        _quieto = dibuja(PoseDeCine.espera);
-        _otro = dibuja(PoseDeCine.victoria);
-      case TipoDeCine.debut || TipoDeCine.fichaje || TipoDeCine.gimnasio:
-        _quieto = dibuja(PoseDeCine.espera);
+        _quieto = dibuja(c.nombre, esquina, PoseDeCine.espera);
+        _otro = dibuja(c.nombre, esquina, PoseDeCine.victoria);
+      case TipoDeCine.debut || TipoDeCine.fichaje || TipoDeCine.gimnasio || TipoDeCine.rico:
+        _quieto = dibuja(c.nombre, esquina, PoseDeCine.espera);
+      case TipoDeCine.pupilo:
+        _otro = dibuja(c.nombre, esquina, PoseDeCine.victoria);
+        _quieto = dibuja(c.junto, delRival, PoseDeCine.espera,
+            camiseta: const Color(0xFF2A3350), pantalon: const Color(0xFF1D2233));
+      case TipoDeCine.heredero:
+        _otro = dibuja(c.nombre, esquina, PoseDeCine.guardia);
+        _quieto = dibuja(c.junto, delRival, PoseDeCine.espera,
+            camiseta: const Color(0xFF3A3F4A), pantalon: const Color(0xFF23222A));
       case TipoDeCine.boda || TipoDeCine.hijo || TipoDeCine.portada:
         break;
     }
-    if (c.tipo == TipoDeCine.campeon || c.tipo == TipoDeCine.retenido || c.tipo == TipoDeCine.interino) {
-      _pieza = dibujarPiezaDeCine(
-        tipo: TipoDePieza.cinturon,
-        ambito: c.tipo == TipoDeCine.interino ? Ambito.interino : Ambito.mundial,
-        ancho: alto * 0.95,
-        org: c.org,
-        siglas: c.siglas,
-        peso: c.peso,
-      );
-    } else if (c.tipo == TipoDeCine.oro) {
-      _pieza = dibujarPiezaDeCine(tipo: TipoDePieza.medalla, ambito: Ambito.mundial, ancho: alto * 0.3);
+    switch (c.tipo) {
+      case TipoDeCine.campeon || TipoDeCine.retenido || TipoDeCine.interino || TipoDeCine.doble || TipoDeCine.pupilo:
+        _pieza = dibujarPiezaDeCine(
+          tipo: TipoDePieza.cinturon,
+          ambito: c.tipo == TipoDeCine.interino ? Ambito.interino : Ambito.mundial,
+          // A lo ancho, que en el primer plano llena la pantalla.
+          ancho: min(pantalla.width * 0.92 * dpr, 900.0),
+          org: c.org,
+          siglas: c.siglas,
+          peso: c.peso,
+        );
+        if (c.antes != null) {
+          await Future<void>.delayed(Duration.zero);
+          if (!mounted) return;
+          _pieza2 = dibujarPiezaDeCine(
+            tipo: TipoDePieza.cinturon,
+            ambito: Ambito.mundial,
+            ancho: min(pantalla.width * 0.6 * dpr, 600.0),
+            org: c.antes!.org,
+            siglas: c.antes!.siglas,
+            peso: c.antes!.peso,
+          );
+        }
+      case TipoDeCine.oro:
+        _pieza = dibujarPiezaDeCine(tipo: TipoDePieza.medalla, ambito: Ambito.mundial, ancho: alto * 0.3);
+      default:
+        break;
     }
     if (!mounted) return;
     setState(() => _listo = true);
@@ -212,20 +346,27 @@ class _CinematicaScreenState extends State<CinematicaScreen> with SingleTickerPr
   void _suena() {
     if (!_sonoInicio && _reloj.value > 0) {
       _sonoInicio = true;
-      if (c.tipo == TipoDeCine.salida || esCineDeTitulo(c.tipo)) sfx(Sfx.crowd);
+      if (c.tipo == TipoDeCine.salida || c.tipo == TipoDeCine.regreso || esCineDeTitulo(c.tipo) || c.tipo == TipoDeCine.pupilo) {
+        sfx(Sfx.crowd);
+      }
     }
     if (!_sonoGolpe && _t >= _golpe) {
       _sonoGolpe = true;
       sfx(switch (c.tipo) {
         TipoDeCine.salida => Sfx.bell,
-        TipoDeCine.boda || TipoDeCine.hijo || TipoDeCine.retirada => Sfx.success,
+        TipoDeCine.boda || TipoDeCine.hijo || TipoDeCine.retirada || TipoDeCine.heredero => Sfx.success,
         _ => Sfx.impact,
       });
-      if (c.tipo == TipoDeCine.retirada || c.tipo == TipoDeCine.boda || c.tipo == TipoDeCine.hijo) {
+      if (_esSuave(c.tipo)) {
         Haptics.seleccion();
       } else {
         Haptics.confirma();
       }
+    }
+    if (_hayCaraACara && !_sonoCara && _t >= _kCaraACara + 0.45) {
+      _sonoCara = true;
+      sfx(Sfx.impact);
+      Haptics.confirma();
     }
   }
 
@@ -237,10 +378,11 @@ class _CinematicaScreenState extends State<CinematicaScreen> with SingleTickerPr
 
   void _toca() {
     // La salida a la jaula se salta entera; las demás van primero al final.
-    if (c.tipo == TipoDeCine.salida || !_listo || _reloj.value >= 0.98) {
+    if (c.tipo == TipoDeCine.salida || !_listo || _t >= _dura - 0.15) {
       _salir();
     } else {
-      _reloj.value = 1;
+      _reloj.value = (_dura - 0.1) / _total;
+      _reloj.forward();
     }
   }
 
@@ -248,29 +390,27 @@ class _CinematicaScreenState extends State<CinematicaScreen> with SingleTickerPr
   void dispose() {
     _reloj.dispose();
     _fondo?.dispose();
+    _nube?.dispose();
     _quieto?.dispose();
     _otro?.dispose();
+    _rival?.dispose();
     for (final p in _pasos) {
       p.dispose();
     }
     _pieza?.dispose();
+    _pieza2?.dispose();
+    _rayos?.dispose();
+    _haz?.dispose();
+    for (final t in _letras) {
+      t.dispose();
+    }
     super.dispose();
   }
 
-  /// Un rótulo que entra de golpe en [desde].
-  Widget _golpeado(double desde, Widget child, {double grande = 2.2}) => AnimatedBuilder(
-        animation: _reloj,
+  /// Un rótulo que entra de golpe en el segundo [desde].
+  Widget _golpeado(double desde, Widget child, {double grande = 2.2}) => ScaleTransition(
+        scale: _reloj.drive(_Golpe(desde / _total, (desde + 0.34) / _total, grande)),
         child: RepaintBoundary(child: child),
-        builder: (_, hijo) {
-          final double k = ((_t - desde) / 0.34).clamp(0.0, 1.0);
-          return Visibility(
-            visible: k > 0,
-            maintainSize: true,
-            maintainAnimation: true,
-            maintainState: true,
-            child: Transform.scale(scale: grande + (1 - grande) * Curves.easeOutBack.transform(k), child: hijo),
-          );
-        },
       );
 
   Widget _sombraDeLetra(Widget child) => DecoratedBox(
@@ -280,54 +420,117 @@ class _CinematicaScreenState extends State<CinematicaScreen> with SingleTickerPr
         child: Padding(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4), child: child),
       );
 
+  /// El nombre y el récord de una esquina del cara a cara.
+  Widget _esquinaDelCara(double desde, String nombre, String apodo, String record, Color color) => _golpeado(
+        desde,
+        _sombraDeLetra(Column(mainAxisSize: MainAxisSize.min, children: [
+          TituloMarca(nombre, size: 24, literal: true, maxLines: 2),
+          if (apodo.isNotEmpty)
+            Tx('«$apodo»', textAlign: TextAlign.center, maxLines: 1, style: AppTheme.label(size: 12, color: Colors.white70)),
+          if (record.isNotEmpty) Tx(record, textAlign: TextAlign.center, style: AppTheme.stat(size: 18, color: color)),
+        ])),
+        grande: 1.6,
+      );
+
   List<Widget> _rotulos(Size s) {
     final double base = _golpe;
     final bool salida = c.tipo == TipoDeCine.salida;
+    final bool cara = _hayCaraACara;
+    // Los rótulos de abajo de la salida se apagan cuando entra el cara a cara.
+    Widget abajo = Column(mainAxisSize: MainAxisSize.min, children: [
+      _golpeado(base + 0.35, _sombraDeLetra(TituloMarca(c.nombre, size: 38, literal: true, maxLines: 2)), grande: 1.7),
+      // El nombre del gimnasio ya va en su rótulo.
+      if (c.detalle.isNotEmpty && c.tipo != TipoDeCine.gimnasio)
+        _golpeado(
+            base + 0.65,
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Tx(c.detalle, textAlign: TextAlign.center, style: AppTheme.body(size: 16, color: Colors.white)),
+            ),
+            grande: 1.3),
+      if (c.rival.isNotEmpty && !salida)
+        _golpeado(
+            base + 0.75,
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Tx('contra ${c.rival}', textAlign: TextAlign.center, style: AppTheme.display(size: 22)),
+            ),
+            grande: 1.5),
+      if (c.record.isNotEmpty)
+        _golpeado(base + 0.9, Tx(c.record, textAlign: TextAlign.center, style: AppTheme.stat(size: 18, color: Marca.oro)),
+            grande: 1.3),
+      if (c.tipo == TipoDeCine.pupilo || c.tipo == TipoDeCine.heredero)
+        _golpeado(
+            base + 0.9,
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Tx('Con ${c.junto}', textAlign: TextAlign.center, style: AppTheme.label(color: Colors.white)),
+            ),
+            grande: 1.3),
+      if (!salida) ...[
+        const SizedBox(height: 14),
+        _golpeado(min(_dura - 0.9, base + 1.4),
+            CtaButton(key: const Key('seguirCine'), label: 'Continuar', siguiente: true, onPressed: _salir),
+            grande: 1.15),
+      ],
+    ]);
+    if (cara) {
+      abajo = FadeTransition(opacity: _reloj.drive(_Apaga((_kCaraACara - 0.25) / _total, _kCaraACara / _total)), child: abajo);
+    }
     return [
       Positioned(
         left: 16,
         right: 16,
-        top: s.height * 0.07,
+        top: s.height * 0.065,
         child: Column(children: [
-          _golpeado(base, _sombraDeLetra(TituloMarca(_antetitulo(c), size: 30, color: Marca.oro, maxLines: 2))),
-          if (salida && c.apodo.isNotEmpty)
+          _golpeado(base, _sombraDeLetra(TituloMarca(_antetitulo(c), size: 30, color: Marca.oro, maxLines: 2)),
+              // Cuanto más largo, menos grande entra: que no se corte.
+              grande: (22 / _antetitulo(c).length).clamp(1.15, 2.2)),
+          if (salida && c.apodo.isNotEmpty && !cara)
             _golpeado(base + 0.3, Tx('«${c.apodo}»', textAlign: TextAlign.center, style: AppTheme.label(color: Colors.white70))),
         ]),
       ),
-      Positioned(
-        left: 16,
-        right: 16,
-        bottom: s.height * 0.035,
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          _golpeado(base + 0.35, _sombraDeLetra(TituloMarca(c.nombre, size: 38, literal: true, maxLines: 2)), grande: 1.7),
-          // El nombre del gimnasio ya va en su rótulo.
-          if (c.detalle.isNotEmpty && c.tipo != TipoDeCine.gimnasio)
-            _golpeado(
-                base + 0.65,
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Tx(c.detalle, textAlign: TextAlign.center, style: AppTheme.body(size: 16, color: Colors.white)),
+      Positioned(left: 16, right: 16, bottom: s.height * 0.035, child: abajo),
+      if (cara) ...[
+        Positioned(
+          left: 0,
+          right: 0,
+          top: s.height * 0.43,
+          child: Center(
+              child: _golpeado(_kCaraACara + 0.45, const TituloMarca('VS', size: 86, color: Marca.oro, literal: true), grande: 4)),
+        ),
+        Positioned(
+          left: 6,
+          width: s.width * 0.48,
+          bottom: s.height * 0.045,
+          child: _esquinaDelCara(_kCaraACara + 0.55, c.nombre, c.apodo, c.record, AppTheme.skin.ink),
+        ),
+        Positioned(
+          right: 6,
+          width: s.width * 0.48,
+          bottom: s.height * 0.045,
+          child: _esquinaDelCara(_kCaraACara + 0.75, c.rival, c.apodoRival, c.recordRival, AppTheme.rival),
+        ),
+        if (c.detalle.isNotEmpty)
+          Positioned(
+            left: 16,
+            right: 16,
+            top: s.height * 0.155,
+            child: _golpeado(
+                _kCaraACara + 0.95,
+                Center(
+                  child: DecoratedBox(
+                    decoration: const BoxDecoration(color: Color(0xD9120508)),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                      child: Tx(c.detalle,
+                          textAlign: TextAlign.center, maxLines: 2, style: AppTheme.body(size: 15, color: Colors.white)),
+                    ),
+                  ),
                 ),
                 grande: 1.3),
-          if (c.rival.isNotEmpty)
-            _golpeado(
-                base + 0.75,
-                Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Tx('contra ${c.rival}', textAlign: TextAlign.center, style: AppTheme.display(size: 22)),
-                ),
-                grande: 1.5),
-          if (c.record.isNotEmpty)
-            _golpeado(base + 0.9, Tx(c.record, textAlign: TextAlign.center, style: AppTheme.stat(size: 18, color: Marca.oro)), grande: 1.3),
-          if (!salida) ...[
-            const SizedBox(height: 14),
-            _golpeado(
-                min(_dura - 0.9, base + 1.4),
-                CtaButton(key: const Key('seguirCine'), label: 'Continuar', siguiente: true, onPressed: _salir),
-                grande: 1.15),
-          ],
-        ]),
-      ),
+          ),
+      ],
       if (c.tipo == TipoDeCine.debut || c.tipo == TipoDeCine.fichaje)
         Positioned(
           right: s.width * 0.06,
@@ -361,23 +564,205 @@ class _CinematicaScreenState extends State<CinematicaScreen> with SingleTickerPr
           onTap: _toca,
           child: !_listo
               ? const SizedBox.expand()
-              : AnimatedBuilder(
-                  animation: _reloj,
-                  child: Stack(fit: StackFit.expand, children: [
-                    RepaintBoundary(child: CustomPaint(painter: _Pintor(this))),
-                    ..._rotulos(s),
-                  ]),
-                  // La sacudida del golpe: solo mueve, no repinta.
-                  builder: (_, hijo) {
-                    final double k = _t - _golpe;
-                    final bool tiembla = k > 0 && k < 0.35 && c.tipo != TipoDeCine.retirada && c.tipo != TipoDeCine.boda && c.tipo != TipoDeCine.hijo;
-                    final double a = tiembla ? (1 - k / 0.35) * 7 : 0;
-                    return Transform.translate(offset: Offset(a * sin(k * 90), a * cos(k * 71)), child: hijo);
-                  },
-                ),
+              : Stack(fit: StackFit.expand, children: [
+                  RepaintBoundary(child: CustomPaint(painter: _Pintor(this))),
+                  ..._rotulos(s),
+                ]),
         ),
       ),
     );
+  }
+}
+
+/// El fondo de cada escena, pintado una sola vez: la foto (o el decorado) con su
+/// sombra ya puesta. En cada fotograma es un solo recorte.
+class _Fondo {
+  static double _azar(int i, int k) => _Pintor._azar(i, k);
+
+  static ui.Image hornear(TipoDeCine tipo, ui.Image? foto, Size pantalla, double ancho) {
+    final int w = max(2, ancho.round());
+    final int h = max(2, (ancho * pantalla.height / max(1.0, pantalla.width)).round());
+    final Size s = Size(w.toDouble(), h.toDouble());
+    final ui.PictureRecorder rec = ui.PictureRecorder();
+    final Canvas c = Canvas(rec, Offset.zero & s);
+    switch (tipo) {
+      case TipoDeCine.boda || TipoDeCine.hijo:
+        _calido(c, s);
+        if (tipo == TipoDeCine.boda) _arco(c, s);
+      case TipoDeCine.gimnasio:
+        _calle(c, s);
+      case TipoDeCine.rico:
+        _camara(c, s);
+      default:
+        c.drawRect(Offset.zero & s, Paint()..color = Marca.tinta);
+        if (foto != null) {
+          final double iw = foto.width.toDouble(), ih = foto.height.toDouble();
+          final double k = max(s.width / iw, s.height / ih);
+          final double sw = s.width / k, sh = s.height / k;
+          final Paint p = Paint()..filterQuality = FilterQuality.medium;
+          if (tipo != TipoDeCine.salida) {
+            p.imageFilter = ui.ImageFilter.blur(sigmaX: s.width / 90, sigmaY: s.width / 90, tileMode: TileMode.clamp);
+          }
+          // Lo que ya pasó, en sepia.
+          if (tipo == TipoDeCine.retirada) {
+            p.colorFilter = const ColorFilter.matrix(<double>[
+              0.36, 0.55, 0.12, 0, 0, //
+              0.30, 0.50, 0.10, 0, 0, //
+              0.22, 0.38, 0.09, 0, 0, //
+              0, 0, 0, 1, 0,
+            ]);
+          }
+          c.drawImageRect(foto, Rect.fromLTWH((iw - sw) / 2, (ih - sh) / 2, sw, sh), Offset.zero & s, p);
+        }
+        c.drawRect(
+            Offset.zero & s,
+            Paint()
+              ..shader = ui.Gradient.linear(
+                  Offset.zero,
+                  Offset(0, s.height),
+                  const [Color(0xE6120508), Color(0x73120508), Color(0x99120508), Color(0xF5120508)],
+                  const [0, 0.34, 0.66, 1]));
+    }
+    final ui.Picture p = rec.endRecording();
+    final ui.Image im = p.toImageSync(w, h);
+    p.dispose();
+    return im;
+  }
+
+  static void _calido(Canvas c, Size s) {
+    c.drawRect(
+        Offset.zero & s,
+        Paint()
+          ..shader = ui.Gradient.radial(Offset(s.width * 0.5, s.height * 0.42), s.height * 0.55,
+              const [Color(0xFFB0573E), Color(0xFF5A1F2C), Color(0xFF1B080C)], const [0, 0.45, 1]));
+    // Luces desenfocadas.
+    for (int i = 0; i < 34; i++) {
+      final double r = s.width * (0.02 + 0.06 * _azar(i, 21));
+      final Offset o = Offset(s.width * _azar(i, 22), s.height * _azar(i, 23));
+      c.drawCircle(
+          o,
+          r,
+          Paint()
+            ..shader = ui.Gradient.radial(o, r, const [Color(0x40FFD9A0), Color(0x00FFD9A0)]));
+    }
+  }
+
+  /// El arco de flores de la boda.
+  static void _arco(Canvas c, Size s) {
+    final double cx = s.width * 0.5, cy = s.height * 0.46, r = s.width * 0.43;
+    final double piso = s.height * 0.76;
+    final Paint palo = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = s.width * 0.02
+      ..color = const Color(0xFF4A2A1E);
+    final Path marco = Path()
+      ..moveTo(cx - r, piso)
+      ..lineTo(cx - r, cy)
+      ..arcTo(Rect.fromCircle(center: Offset(cx, cy), radius: r), pi, pi, false)
+      ..lineTo(cx + r, piso);
+    c.drawPath(marco, palo);
+    final double largoLado = piso - cy;
+    final double largoArco = pi * r;
+    final double total = 2 * largoLado + largoArco;
+    const List<Color> petalos = [Color(0xFFFFFFFF), Color(0xFFF7C9D4), Color(0xFFE88BA0), Color(0xFFFFE9C8)];
+    for (int i = 0; i < 130; i++) {
+      final double d = total * i / 130;
+      Offset o;
+      if (d < largoLado) {
+        o = Offset(cx - r, piso - d);
+      } else if (d < largoLado + largoArco) {
+        final double a = pi + (d - largoLado) / r;
+        o = Offset(cx + cos(a) * r, cy + sin(a) * r);
+      } else {
+        o = Offset(cx + r, cy + (d - largoLado - largoArco));
+      }
+      o += Offset((_azar(i, 31) - 0.5) * s.width * 0.045, (_azar(i, 32) - 0.5) * s.width * 0.045);
+      final double tam = s.width * (0.008 + 0.014 * _azar(i, 33));
+      if (i % 3 == 0) {
+        c.drawOval(Rect.fromCenter(center: o, width: tam * 2.6, height: tam * 1.2), Paint()..color = const Color(0xFF3F6B45));
+      } else {
+        final Paint flor = Paint()..color = petalos[i % petalos.length];
+        for (int k = 0; k < 5; k++) {
+          final double a = k * 2 * pi / 5 + i;
+          c.drawCircle(o + Offset(cos(a), sin(a)) * tam * 0.7, tam * 0.62, flor);
+        }
+        c.drawCircle(o, tam * 0.4, Paint()..color = Marca.oro);
+      }
+    }
+  }
+
+  /// La calle de noche con el local de tu gimnasio (lo que no se mueve).
+  static void _calle(Canvas c, Size s) {
+    final double w = s.width, h = s.height;
+    final double piso = h * 0.76, alto = h * 0.40;
+    c.drawRect(
+        Offset.zero & s,
+        Paint()
+          ..shader = ui.Gradient.linear(Offset.zero, Offset(0, piso),
+              const [Color(0xFF0A0B1F), Color(0xFF2A1A36), Color(0xFF6A2E2E)], const [0, 0.6, 1]));
+    for (int i = 0; i < 70; i++) {
+      c.drawCircle(Offset(w * _azar(i, 41), h * 0.4 * _azar(i, 42)), w * 0.0018 + w * 0.002 * _azar(i, 43),
+          Paint()..color = Colors.white.withValues(alpha: 0.3 + 0.5 * _azar(i, 44)));
+    }
+    // La ciudad al fondo.
+    for (int i = 0; i < 9; i++) {
+      final double bw = w / 8, x = bw * i - bw * 0.4;
+      final double bh = h * (0.10 + 0.20 * _azar(i, 45));
+      c.drawRect(Rect.fromLTWH(x, piso - alto * 0.5 - bh, bw * 0.94, bh + alto * 0.5), Paint()..color = const Color(0xFF1A1124));
+      for (int k = 0; k < 8; k++) {
+        if (_azar(i * 9 + k, 46) > 0.55) {
+          c.drawRect(Rect.fromLTWH(x + bw * (0.18 + 0.4 * (k % 2)), piso - alto * 0.5 - bh + h * 0.022 * (k ~/ 2 + 1), bw * 0.18, h * 0.01),
+              Paint()..color = const Color(0x99FFD27A));
+        }
+      }
+    }
+    final Rect fachada = Rect.fromLTRB(w * 0.07, piso - alto * 1.25, w * 0.93, piso);
+    c.drawRect(fachada.shift(const Offset(10, 6)), Paint()..color = const Color(0x80000000));
+    c.drawRect(fachada, Paint()..color = const Color(0xFF5A2420));
+    // Los ladrillos.
+    final Paint junta = Paint()..color = const Color(0x59120508);
+    final double lh = alto * 0.045, lw = w * 0.09;
+    int fila = 0;
+    for (double y = fachada.top; y < fachada.bottom; y += lh, fila++) {
+      c.drawRect(Rect.fromLTWH(fachada.left, y, fachada.width, max(1.0, lh * 0.12)), junta);
+      for (double x = fachada.left + (fila.isOdd ? lw / 2 : 0); x < fachada.right; x += lw) {
+        c.drawRect(Rect.fromLTWH(x, y, max(1.0, lw * 0.05), lh), junta);
+      }
+    }
+    c.drawRect(Rect.fromLTWH(fachada.left - w * 0.02, fachada.top - alto * 0.05, fachada.width + w * 0.04, alto * 0.06),
+        Paint()..color = const Color(0xFF2A1416));
+    c.drawRect(Rect.fromLTWH(fachada.left, fachada.top, fachada.width, max(2.0, w * 0.008)), Paint()..color = Marca.oro);
+    // La acera.
+    c.drawRect(Rect.fromLTRB(0, piso, w, h), Paint()..color = const Color(0xFF1C1618));
+    final Paint baldosa = Paint()..color = const Color(0x33FFFFFF);
+    for (int i = 0; i < 5; i++) {
+      c.drawRect(Rect.fromLTWH(0, piso + (h - piso) * i * i / 25, w, 1.2), baldosa);
+    }
+    c.drawRect(Rect.fromLTWH(0, h * 0.82, w, h * 0.18),
+        Paint()..shader = ui.Gradient.linear(Offset(0, h * 0.82), Offset(0, h), const [Color(0x00120508), Color(0xF2120508)]));
+    c.drawRect(Rect.fromLTWH(0, 0, w, h * 0.18),
+        Paint()..shader = ui.Gradient.linear(Offset.zero, Offset(0, h * 0.18), const [Color(0xCC120508), Color(0x00120508)]));
+  }
+
+  /// La cámara acorazada del más rico.
+  static void _camara(Canvas c, Size s) {
+    c.drawRect(
+        Offset.zero & s,
+        Paint()
+          ..shader = ui.Gradient.radial(Offset(s.width * 0.5, s.height * 0.45), s.height * 0.6,
+              const [Color(0xFF6E5210), Color(0xFF2B1E0A), Color(0xFF0E0A08)], const [0, 0.5, 1]));
+    final Offset o = Offset(s.width * 0.5, s.height * 0.45);
+    final Paint aro = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = s.width * 0.02
+      ..color = const Color(0x40FFC21F);
+    for (final double r in [0.30, 0.46, 0.62]) {
+      c.drawCircle(o, s.width * r, aro);
+    }
+    for (int i = 0; i < 16; i++) {
+      final double a = i * 2 * pi / 16;
+      c.drawCircle(o + Offset(cos(a), sin(a)) * s.width * 0.54, s.width * 0.018, Paint()..color = const Color(0x55FFC21F));
+    }
   }
 }
 
@@ -386,14 +771,37 @@ class _Pintor extends CustomPainter {
   _Pintor(this.e) : super(repaint: e._reloj);
   final _CinematicaScreenState e;
 
-  static const int _nPapel = 150, _nMotas = 40;
-  static final Float32List _xy = Float32List((_nPapel + _nMotas) * 12);
-  static final Int32List _col = Int32List((_nPapel + _nMotas) * 6);
+  static const int _max = 620;
+  static final Float32List _xy = Float32List(_max * 12);
+  static final Int32List _col = Int32List(_max * 6);
+  static int _n = 0;
+  static const int _nNubes = 14;
+  static final Float32List _rst = Float32List(_nNubes * 4);
+  static final Float32List _rec = Float32List(_nNubes * 4);
+  static final Int32List _tintes = Int32List(_nNubes);
   static const List<int> _colores = [0xFFF2C14E, 0xFFFFFFFF, 0xFFE8622C, 0xFFB3202A, 0xFFFFE9A8];
 
-  Size? _para;
-  ui.Shader? _velo, _suelo, _calido;
-  TextPainter? _nombreDelRotulo;
+  /// Una estrella y un corazón de tamaño uno: se colocan y se escalan.
+  /// La luna del móvil del hijo, de radio uno: recortarla en cada fotograma sale caro.
+  static final Path _lunaUna = Path.combine(
+      ui.PathOperation.difference,
+      Path()..addOval(Rect.fromCircle(center: Offset.zero, radius: 1)),
+      Path()..addOval(Rect.fromCircle(center: const Offset(0.5, -0.3), radius: 0.86)));
+  static final Path _estrellaUno = Path()
+    ..moveTo(0, -1)
+    ..lineTo(0.14, -0.14)
+    ..lineTo(1, 0)
+    ..lineTo(0.14, 0.14)
+    ..lineTo(0, 1)
+    ..lineTo(-0.14, 0.14)
+    ..lineTo(-1, 0)
+    ..lineTo(-0.14, -0.14)
+    ..close();
+  static final Path _corazonUno = Path()
+    ..moveTo(0, 0.85)
+    ..cubicTo(-1.3, -0.1, -0.75, -1.05, 0, -0.4)
+    ..cubicTo(0.75, -1.05, 1.3, -0.1, 0, 0.85)
+    ..close();
 
   static double _azar(int i, int k) {
     final double v = sin(i * 127.1 + k * 311.7) * 43758.5453;
@@ -405,42 +813,65 @@ class _Pintor extends CustomPainter {
     return k * k * (3 - 2 * k);
   }
 
+  /// Los rayos y el haz de un foco: una malla por tamaño, que solo se gira.
+  void _mallas(Size s) {
+    if (e._mallaPara == s) return;
+    e._mallaPara = s;
+    e._rayos?.dispose();
+    e._haz?.dispose();
+    const int n = 16;
+    final Float32List xy = Float32List(n * 6);
+    final Int32List col = Int32List(n * 3);
+    final double r = s.height * 0.62;
+    for (int i = 0; i < n; i++) {
+      final double a = i * 2 * pi / n;
+      xy[i * 6 + 2] = cos(a - 0.09) * r;
+      xy[i * 6 + 3] = sin(a - 0.09) * r;
+      xy[i * 6 + 4] = cos(a + 0.09) * r;
+      xy[i * 6 + 5] = sin(a + 0.09) * r;
+      col[i * 3] = 0x8CFFE3A0;
+      col[i * 3 + 1] = 0x00FFE3A0;
+      col[i * 3 + 2] = 0x00FFE3A0;
+    }
+    e._rayos = ui.Vertices.raw(ui.VertexMode.triangles, xy, colors: col);
+    final double largo = s.height * 0.82, ancho = s.width * 0.13;
+    e._haz = ui.Vertices.raw(
+      ui.VertexMode.triangles,
+      Float32List.fromList([0, 0, -ancho, largo, ancho, largo]),
+      colors: Int32List.fromList([0xFFFFE3A0, 0x00FFE3A0, 0x00FFE3A0]),
+    );
+  }
+
   @override
   void paint(Canvas canvas, Size s) {
     final Cine c = e.c;
     final double t = e._t, w = s.width, h = s.height;
     final double golpe = e._golpe;
-    if (_para != s) {
-      _para = s;
-      _velo = ui.Gradient.linear(Offset.zero, Offset(0, h),
-          const [Color(0xE6120508), Color(0x59120508), Color(0x8C120508), Color(0xF2120508)], const [0, 0.34, 0.66, 1]);
-      _suelo = ui.Gradient.radial(Offset.zero, 1, const [Color(0x99FFD27A), Color(0x00FFD27A)]);
-      _calido = ui.Gradient.radial(Offset(w * 0.5, h * 0.42), h * 0.55,
-          const [Color(0xFFB0573E), Color(0xFF5A1F2C), Color(0xFF1B080C)], const [0, 0.45, 1]);
-      _nombreDelRotulo = null;
-    }
-
-    if (c.tipo == TipoDeCine.boda || c.tipo == TipoDeCine.hijo) {
-      canvas.drawRect(Offset.zero & s, Paint()..shader = _calido);
-    } else {
-      _pintaFondo(canvas, s, t / e._dura);
-      canvas.drawRect(Offset.zero & s, Paint()..shader = _velo);
-    }
-    _focos(canvas, s, t, c);
+    _mallas(s);
+    _n = 0;
 
     final double piso = h * 0.76;
     final double alto = h * 0.40;
-    // La luz del suelo.
+    final double k = t - golpe;
+
     canvas.save();
-    canvas.translate(w * 0.5, piso);
-    canvas.scale(w * 0.55, h * 0.045);
-    canvas.drawCircle(Offset.zero, 1, Paint()..shader = _suelo);
-    canvas.restore();
+    // La sacudida del golpe.
+    if (k > 0 && k < 0.35 && !_esSuave(c.tipo)) {
+      final double a = (1 - k / 0.35) * 6;
+      canvas.translate(a * sin(k * 90), a * cos(k * 71));
+    }
+    _pintaFondo(canvas, s, c.tipo == TipoDeCine.gimnasio ? 0.0 : (t / e._dura).clamp(0.0, 1.0));
+    if (c.tipo != TipoDeCine.gimnasio && c.tipo != TipoDeCine.boda) _focos(canvas, s, t, c);
+
+    // La luz del suelo.
+    if (c.tipo != TipoDeCine.gimnasio) {
+      _brillo(canvas, Offset(w * 0.5, piso), w * 0.62, h * 0.05, 0xFFFFD27A, 0.6);
+    }
 
     switch (c.tipo) {
       case TipoDeCine.salida:
         _salida(canvas, s, t, piso, alto);
-      case TipoDeCine.campeon || TipoDeCine.interino || TipoDeCine.retenido:
+      case TipoDeCine.campeon || TipoDeCine.interino || TipoDeCine.doble || TipoDeCine.retenido:
         _cinturonArriba(canvas, s, t, piso, alto);
       case TipoDeCine.oro:
         _oro(canvas, s, t, piso, alto);
@@ -448,21 +879,41 @@ class _Pintor extends CustomPainter {
         _firma(canvas, s, t, piso, alto);
       case TipoDeCine.retirada:
         _retirada(canvas, s, t, piso, alto);
+      case TipoDeCine.regreso:
+        _regreso(canvas, s, t, piso, alto);
       case TipoDeCine.gimnasio:
         _gimnasio(canvas, s, t, piso, alto);
+      case TipoDeCine.pupilo:
+        _pupilo(canvas, s, t, piso, alto);
+      case TipoDeCine.heredero:
+        _heredero(canvas, s, t, piso, alto);
+      case TipoDeCine.rico:
+        _rico(canvas, s, t, piso, alto);
       case TipoDeCine.boda:
         _anillos(canvas, s, t);
       case TipoDeCine.hijo:
-        _guantitos(canvas, s, t);
+        _movil(canvas, s, t);
       case TipoDeCine.portada:
         break;
     }
 
+    // La onda del golpe.
+    if ((esCineDeTitulo(c.tipo) || c.tipo == TipoDeCine.pupilo || c.tipo == TipoDeCine.regreso) && k > 0 && k < 0.7) {
+      final double q = k / 0.7;
+      canvas.drawCircle(
+          Offset(w * 0.5, h * 0.42),
+          Curves.easeOutCubic.transform(q) * h * 0.6,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 14 * (1 - q) + 1
+            ..color = const Color(0xFFFFE9A8).withValues(alpha: 0.7 * (1 - q)));
+    }
+
     _particulas(canvas, s, t, c);
+    canvas.restore();
 
     // El fogonazo del golpe y la entrada desde negro.
-    final double k = t - golpe;
-    if (k > 0 && k < 0.3 && c.tipo != TipoDeCine.retirada) {
+    if (k > 0 && k < 0.3 && !_esSuave(c.tipo)) {
       canvas.drawRect(Offset.zero & s, Paint()..color = Colors.white.withValues(alpha: 0.55 * (1 - k / 0.3)));
     }
     final double negro = 1 - _suave(0, 0.5, t);
@@ -474,118 +925,340 @@ class _Pintor extends CustomPainter {
     canvas.drawRect(Rect.fromLTWH(0, h - banda, w, banda), tinta);
   }
 
-  /// La foto, acercándose despacio.
+  /// El fondo ya preparado, acercándose despacio.
   void _pintaFondo(Canvas canvas, Size s, double p) {
     final ui.Image? im = e._fondo;
-    if (im == null) return;
+    if (im == null) {
+      canvas.drawRect(Offset.zero & s, Paint()..color = Marca.tinta);
+      return;
+    }
+    final double zoom = e.c.tipo == TipoDeCine.gimnasio ? 1.0 : 1.04 + 0.1 * p;
     final double iw = im.width.toDouble(), ih = im.height.toDouble();
-    final double escala = max(s.width / iw, s.height / ih) * (1.04 + 0.12 * p);
-    final double sw = s.width / escala, sh = s.height / escala;
+    final double sw = iw / zoom, sh = ih / zoom;
     canvas.drawImageRect(im, Rect.fromLTWH((iw - sw) / 2, (ih - sh) / 2, sw, sh), Offset.zero & s,
         Paint()..filterQuality = FilterQuality.low);
   }
 
   /// Tres focos que barren desde arriba.
   void _focos(Canvas canvas, Size s, double t, Cine c) {
-    final double fuerza = _suave(0.1, 0.9, t);
-    final int luz = ((c.tipo == TipoDeCine.boda || c.tipo == TipoDeCine.hijo ? 0x2A : 0x3C) * fuerza).round() << 24;
-    final List<double> xy = [];
-    final List<int> col = [];
+    final ui.Vertices? haz = e._haz;
+    if (haz == null) return;
+    final double fuerza = _suave(0.1, 0.9, t) * (c.tipo == TipoDeCine.hijo ? 0.6 : 1);
+    final Paint p = Paint()..color = Colors.white.withValues(alpha: 0.24 * fuerza);
     for (int i = 0; i < 3; i++) {
       final double ox = s.width * (0.08 + 0.42 * i);
       final double bx = s.width * (0.5 + 0.36 * sin(t * (0.7 + 0.13 * i) + i * 2.1));
-      final double wb = s.width * 0.13;
-      xy.addAll([ox, -10, bx - wb, s.height * 0.8, bx + wb, s.height * 0.8]);
-      col.addAll([luz | 0xFFE3A0, 0x00FFE3A0, 0x00FFE3A0]);
+      canvas.save();
+      canvas.translate(ox, -10);
+      canvas.rotate(-atan2(bx - ox, s.height * 0.8));
+      canvas.drawVertices(haz, BlendMode.modulate, p);
+      canvas.restore();
     }
-    final ui.Vertices v = ui.Vertices.raw(ui.VertexMode.triangles, Float32List.fromList(xy), colors: Int32List.fromList(col));
-    canvas.drawVertices(v, BlendMode.dst, Paint());
-    v.dispose();
   }
 
-  /// El luchador [l], con los pies en [pies] y [alto] de estatura.
-  void _pon(Canvas canvas, LuchadorDeCine? l, Offset pies, double alto, {double luz = 1, bool espejo = false}) {
-    if (l == null) return;
+  /// Los rayos que giran detrás de lo que se celebra.
+  void _sol(Canvas canvas, Offset centro, double t, double fuerza) {
+    final ui.Vertices? rayos = e._rayos;
+    if (rayos == null || fuerza <= 0) return;
+    canvas.save();
+    canvas.translate(centro.dx, centro.dy);
+    canvas.rotate(t * 0.16);
+    canvas.drawVertices(rayos, BlendMode.modulate, Paint()..color = Colors.white.withValues(alpha: 0.55 * fuerza));
+    canvas.restore();
+  }
+
+  /// Una mancha de luz (o de sombra) ovalada.
+  void _brillo(Canvas canvas, Offset p, double ancho, double alto, int color, double fuerza) {
+    final ui.Image? m = e._nube;
+    if (m == null || fuerza <= 0) return;
+    canvas.drawImageRect(
+      m,
+      const Rect.fromLTWH(0, 0, 96, 96),
+      Rect.fromCenter(center: p, width: ancho * 2, height: alto * 2),
+      Paint()
+        ..filterQuality = FilterQuality.low
+        ..colorFilter = ColorFilter.mode(Color(color).withValues(alpha: fuerza.clamp(0.0, 1.0)), BlendMode.srcIn),
+    );
+  }
+
+  /// El luchador [l], con los pies en [pies] y [alto] de estatura. [luz] lo
+  /// oscurece; [contra] le pone un contorno de contraluz.
+  void _pon(Canvas canvas, LuchadorDeCine? l, Offset pies, double alto,
+      {double luz = 1, bool espejo = false, Color? contra, double sombra = 1}) {
+    if (l == null || luz < 0) return;
     final double k = alto / l.u;
-    final Paint p = Paint()..filterQuality = FilterQuality.medium;
-    if (luz < 1) {
-      final int g = (40 + 215 * luz.clamp(0.0, 1.0)).round();
-      p.colorFilter = ColorFilter.mode(Color.fromARGB(255, g, g, g), BlendMode.modulate);
-    }
+    if (sombra > 0) _brillo(canvas, pies, alto * 0.24, alto * 0.035, 0xFF000000, 0.7 * sombra);
+    final Rect src = Rect.fromLTWH(0, 0, l.imagen.width.toDouble(), l.imagen.height.toDouble());
+    final Rect dst = Rect.fromLTWH(-l.pies.dx * k, -l.pies.dy * k, l.imagen.width * k, l.imagen.height * k);
     canvas.save();
     canvas.translate(pies.dx, pies.dy);
-    if (espejo) canvas.scale(-1, 1);
-    canvas.drawImageRect(
-      l.imagen,
-      Rect.fromLTWH(0, 0, l.imagen.width.toDouble(), l.imagen.height.toDouble()),
-      Rect.fromLTWH(-l.pies.dx * k, -l.pies.dy * k, l.imagen.width * k, l.imagen.height * k),
-      p,
-    );
+    // Respiran: nadie se queda como una foto. Desde los pies, y cada uno a su aire.
+    canvas.scale(espejo ? -1 : 1, 1 + 0.007 * sin(e._t * 2.7 + (espejo ? 1.9 : 0)));
+    if (contra != null) {
+      final Paint borde = Paint()
+        ..filterQuality = FilterQuality.low
+        ..colorFilter = ColorFilter.mode(contra, BlendMode.srcIn);
+      final double d = max(2.0, alto * 0.011);
+      canvas.drawImageRect(l.imagen, src, dst.shift(Offset(-d, -d * 0.6)), borde);
+      canvas.drawImageRect(l.imagen, src, dst.shift(Offset(d, -d * 0.6)), borde);
+    }
+    final Paint p = Paint()..filterQuality = FilterQuality.medium;
+    if (luz < 1) {
+      final int g = (30 + 225 * luz.clamp(0.0, 1.0)).round();
+      p.colorFilter = ColorFilter.mode(Color.fromARGB(255, g, g, g), BlendMode.modulate);
+    }
+    canvas.drawImageRect(l.imagen, src, dst, p);
     canvas.restore();
   }
 
   /// Dónde cae en la pantalla un punto de la imagen de [l].
   Offset _enPantalla(LuchadorDeCine l, Offset punto, Offset pies, double alto) => pies + (punto - l.pies) * (alto / l.u);
 
-  void _salida(Canvas canvas, Size s, double t, double piso, double alto) {
-    // La pasarela: dos filas de luces que van hacia el fondo y corren.
-    final Paint luz = Paint();
-    for (int i = 0; i < 9; i++) {
-      final double z = ((i + t * 1.6) % 9) / 9;
-      final double y = piso + (s.height * 0.085) * z - s.height * 0.015;
-      final double r = 2 + 4 * z;
-      // Se apagan antes de llegar a los textos.
-      final double brillo = z < 0.7 ? z / 0.7 : (1 - z) / 0.3;
-      luz.color = const Color(0xFFF2C14E).withValues(alpha: brillo.clamp(0.0, 1.0));
-      canvas.drawCircle(Offset(s.width * (0.24 - 0.2 * z), y), r, luz);
-      canvas.drawCircle(Offset(s.width * (0.76 + 0.2 * z), y), r, luz);
+  /// Una imagen centrada en [centro], a [ancho], girada [giro].
+  void _pieza(Canvas canvas, ui.Image im, Offset centro, double ancho, {double giro = 0, double opacidad = 1}) {
+    if (opacidad <= 0) return;
+    final double largo = ancho * im.height / im.width;
+    canvas.save();
+    canvas.translate(centro.dx, centro.dy);
+    canvas.rotate(giro);
+    canvas.drawImageRect(
+        im,
+        Rect.fromLTWH(0, 0, im.width.toDouble(), im.height.toDouble()),
+        Rect.fromCenter(center: Offset.zero, width: ancho, height: largo),
+        Paint()
+          ..filterQuality = FilterQuality.medium
+          ..color = Color.fromRGBO(0, 0, 0, opacidad.clamp(0.0, 1.0)));
+    canvas.restore();
+  }
+
+  /// Un reflejo que cruza el metal: tres franjas de la propia imagen, aclaradas.
+  void _barrido(Canvas canvas, ui.Image im, Offset centro, double ancho, double p, {double giro = 0}) {
+    if (p <= 0 || p >= 1) return;
+    final double largo = ancho * im.height / im.width;
+    canvas.save();
+    canvas.translate(centro.dx, centro.dy);
+    canvas.rotate(giro);
+    for (int i = 0; i < 3; i++) {
+      final double f = p * 1.2 - 0.1 + (i - 1) * 0.05;
+      if (f < 0 || f > 0.95) continue;
+      canvas.drawImageRect(
+        im,
+        Rect.fromLTWH(im.width * f, 0, im.width * 0.05, im.height.toDouble()),
+        Rect.fromLTWH(-ancho / 2 + ancho * f, -largo / 2, ancho * 0.05, largo),
+        Paint()
+          ..filterQuality = FilterQuality.low
+          ..colorFilter = ColorFilter.mode(Color.fromARGB(i == 1 ? 190 : 100, 255, 250, 226), BlendMode.srcATop),
+      );
     }
-    // Entra andando desde la izquierda y se planta en guardia.
-    final double llega = _suave(0.2, 2.6, t);
-    final double x = -s.width * 0.25 + s.width * 0.75 * llega;
-    final double crece = 0.86 + 0.14 * llega + 0.05 * _suave(2.7, 4.8, t);
-    final Offset pies = Offset(x, piso);
-    if (t < 2.6) {
-      final int i = (t * 14).floor() % max(1, e._pasos.length);
-      _pon(canvas, e._pasos.isEmpty ? null : e._pasos[i], pies, alto * crece, luz: llega);
-    } else {
-      _pon(canvas, e._quieto, pies, alto * crece * (1 + 0.012 * sin(t * 7)));
+    canvas.restore();
+  }
+
+  void _estrella(Canvas canvas, Offset p, double r, [Color color = const Color(0xF2FFF6D8)]) {
+    if (r <= 0.5) return;
+    canvas.save();
+    canvas.translate(p.dx, p.dy);
+    canvas.scale(r);
+    canvas.drawPath(_estrellaUno, Paint()..color = color);
+    canvas.restore();
+  }
+
+  /// Humo que rueda por la pasarela: una sola llamada.
+  void _humo(Canvas canvas, Size s, double t, double y, double fuerza) {
+    final ui.Image? m = e._nube;
+    if (m == null || fuerza <= 0) return;
+    for (int i = 0; i < _nNubes; i++) {
+      final bool izq = i.isEven;
+      final double p = (t * (0.05 + 0.08 * _azar(i, 51)) + _azar(i, 52)) % 1;
+      final double cx = izq ? s.width * (-0.15 + 0.7 * p) : s.width * (1.15 - 0.7 * p);
+      final double cy = y + s.height * 0.05 * (_azar(i, 53) - 0.5) - s.height * 0.05 * p;
+      final double lado = s.width * (0.35 + 0.35 * _azar(i, 54)) * (0.6 + 0.8 * p);
+      final double sc = lado / 96;
+      _rst[i * 4] = sc;
+      _rst[i * 4 + 1] = 0;
+      _rst[i * 4 + 2] = cx - lado / 2;
+      _rst[i * 4 + 3] = cy - lado / 2;
+      _rec[i * 4] = 0;
+      _rec[i * 4 + 1] = 0;
+      _rec[i * 4 + 2] = 96;
+      _rec[i * 4 + 3] = 96;
+      final int a = (60 * sin(p * pi) * fuerza).round().clamp(0, 255);
+      _tintes[i] = (a << 24) | 0x00E8E0F0;
+    }
+    canvas.drawRawAtlas(m, _rst, _rec, _tintes, BlendMode.modulate, null, Paint()..filterQuality = FilterQuality.low);
+  }
+
+  void _salida(Canvas canvas, Size s, double t, double piso, double alto) {
+    final double w = s.width, h = s.height;
+    final double cara = e._hayCaraACara ? _suave(_kCaraACara, _kCaraACara + 0.45, t) : 0;
+    if (cara < 1) {
+      // El contraluz de la puerta por la que sales.
+      _brillo(canvas, Offset(w * 0.5, piso - alto * 0.55), w * 0.6, alto * 0.95, 0xFFFFB45A, 0.45 * (1 - _suave(1.4, 3.0, t)) + 0.15);
+      _humo(canvas, s, t, piso - alto * 0.28, _suave(0.1, 0.8, t));
+      // La pasarela: dos filas de luces que van hacia el fondo y corren.
+      final Paint luz = Paint();
+      for (int i = 0; i < 9; i++) {
+        final double z = ((i + t * 1.6) % 9) / 9;
+        final double y = piso + (h * 0.085) * z - h * 0.015;
+        final double r = 2 + 4 * z;
+        // Se apagan antes de llegar a los textos.
+        final double brillo = z < 0.7 ? z / 0.7 : (1 - z) / 0.3;
+        luz.color = const Color(0xFFF2C14E).withValues(alpha: brillo.clamp(0.0, 1.0));
+        canvas.drawCircle(Offset(w * (0.24 - 0.2 * z), y), r, luz);
+        canvas.drawCircle(Offset(w * (0.76 + 0.2 * z), y), r, luz);
+      }
+      // Entra andando desde la izquierda y se planta en guardia.
+      final double llega = _suave(0.2, 2.4, t);
+      final double x = -w * 0.2 + w * 0.7 * llega;
+      final double crece = 0.82 + 0.2 * llega + 0.08 * _suave(2.5, _kCaraACara, t);
+      final Offset pies = Offset(x, piso);
+      if (t < 2.4) {
+        final int i = (t * 14).floor() % max(1, e._pasos.length);
+        _pon(canvas, e._pasos.isEmpty ? null : e._pasos[i], pies, alto * crece,
+            luz: 0.15 + 0.85 * _suave(0.8, 2.4, t), contra: const Color(0xCCFFC866));
+      } else {
+        _pon(canvas, e._quieto, pies, alto * crece * (1 + 0.012 * sin(t * 7)), contra: const Color(0x99FFC866));
+      }
+    }
+    if (cara > 0) _caraACara(canvas, s, t, cara);
+  }
+
+  /// Los dos, frente a frente, cada uno en su mitad.
+  void _caraACara(Canvas canvas, Size s, double t, double entra) {
+    final double w = s.width, h = s.height;
+    final double arriba = h * 0.14, abajo = h * 0.86;
+    final double q = Curves.easeOutCubic.transform(entra);
+    canvas.drawRect(Offset.zero & s, Paint()..color = Marca.tinta.withValues(alpha: 0.85 * entra));
+    final double alto = h * 0.50;
+    for (final int lado in [-1, 1]) {
+      final bool izq = lado < 0;
+      final Color color = izq ? AppTheme.skin.primary : AppTheme.rival;
+      final Path panel = Path()
+        ..moveTo(izq ? 0 : w * 0.62, arriba)
+        ..lineTo(izq ? w * 0.62 : w, arriba)
+        ..lineTo(izq ? w * 0.38 : w, abajo)
+        ..lineTo(izq ? 0 : w * 0.38, abajo)
+        ..close();
+      canvas.save();
+      canvas.translate(lado * w * 0.62 * (1 - q), 0);
+      canvas.clipPath(panel);
+      canvas.drawRect(
+          Rect.fromLTRB(0, arriba, w, abajo),
+          Paint()
+            ..shader = ui.Gradient.linear(Offset(izq ? 0 : w, arriba), Offset(w * 0.5, abajo),
+                [color, Color.lerp(color, Marca.tinta, 0.82)!]));
+      // Rayas de velocidad.
+      final Paint raya = Paint()..color = const Color(0x1FFFFFFF);
+      for (int i = 0; i < 9; i++) {
+        final double p = (t * (0.5 + 0.6 * _azar(i + lado * 7, 61)) + _azar(i, 62)) % 1;
+        final double y = arriba + (abajo - arriba) * _azar(i * 3 + lado, 63);
+        final double x = izq ? -w * 0.3 + w * 0.9 * p : w * 1.3 - w * 0.9 * p;
+        canvas.drawRect(Rect.fromLTWH(x, y, w * 0.22, 2), raya);
+      }
+      final Offset pies = Offset(w * (izq ? 0.24 : 0.76), h * 0.84);
+      _pon(canvas, izq ? e._quieto : e._rival, pies, alto * (1 + 0.04 * _suave(_kCaraACara + 0.4, e._dura, t)),
+          espejo: !izq, contra: const Color(0xB3FFFFFF), sombra: 0);
+      canvas.restore();
+    }
+    // El corte dorado.
+    final Offset a = Offset(w * 0.62, arriba), b = Offset(w * 0.38, abajo);
+    final double largo = Curves.easeOutCubic.transform(_suave(_kCaraACara + 0.2, _kCaraACara + 0.55, t));
+    if (largo > 0) {
+      canvas.drawLine(
+          a,
+          Offset.lerp(a, b, largo)!,
+          Paint()
+            ..strokeWidth = 7
+            ..color = Marca.oro);
+    }
+    final double k = t - (_kCaraACara + 0.45);
+    if (k > 0 && k < 0.3) {
+      canvas.drawRect(Offset.zero & s, Paint()..color = Colors.white.withValues(alpha: 0.5 * (1 - k / 0.3)));
+    }
+    if (k > 0 && k < 1.6) {
+      // Las chispas del choque.
+      for (int i = 0; i < 46; i++) {
+        final double ang = _azar(i, 64) * 2 * pi;
+        final double v = w * (0.25 + 0.7 * _azar(i, 65));
+        final double r = v * (1 - exp(-k * 3)) / 1.6;
+        final Offset o = Offset(w * 0.5 + cos(ang) * r, h * 0.49 + sin(ang) * r + k * k * h * 0.03);
+        _chispa(o, ang, 16 * (1 - k / 1.6), 2.4, i.isEven ? 0xFFFFE9A8 : 0xFFFF8A3D);
+      }
     }
   }
 
   void _cinturonArriba(Canvas canvas, Size s, double t, double piso, double alto) {
-    final bool defensa = e.c.tipo == TipoDeCine.retenido;
+    final TipoDeCine tipo = e.c.tipo;
+    final bool defensa = tipo == TipoDeCine.retenido;
     final double golpe = e._golpe;
-    final Offset pies = Offset(s.width * 0.5, piso);
-    final double zoom = 1 + 0.08 * _suave(golpe, e._dura, t);
-    final bool arriba = defensa || t >= golpe - 0.55;
-    final LuchadorDeCine? l = defensa ? e._quieto : (arriba ? e._otro : e._quieto);
-    // Un saltito al levantar los brazos.
-    final double salto = defensa ? 0 : sin(((t - (golpe - 0.55)) / 0.45).clamp(0.0, 1.0) * pi) * alto * 0.05;
-    _pon(canvas, l, pies - Offset(0, salto), alto * zoom, luz: defensa ? _suave(0.2, golpe, t) : 1);
+    final double w = s.width, h = s.height;
     final ui.Image? cinto = e._pieza;
-    final LuchadorDeCine? manos = defensa ? e._quieto : e._otro;
-    if (cinto == null || manos == null) return;
-    final Offset entre = _enPantalla(manos, Offset.lerp(manos.manoD, manos.manoT, 0.5)!, pies - Offset(0, salto), alto * zoom);
-    final double ancho = alto * zoom * 0.72, largo = ancho * cinto.height / cinto.width;
-    // Cae del cielo a sus manos.
-    final double cae = defensa ? 1 : _suave(0.5, golpe, t);
-    // Sujeto por abajo, para que no tape la cara.
-    final double sitio = entre.dy - largo * 0.34;
-    final double y = -largo + (sitio + largo) * cae * cae;
-    final double gira = defensa ? 0.03 * sin(t * 4) : (1 - cae) * 0.5;
-    canvas.save();
-    canvas.translate(entre.dx, defensa ? sitio + 3 * sin(t * 5) : y);
-    canvas.rotate(gira);
-    final Rect dst = Rect.fromCenter(center: Offset.zero, width: ancho, height: largo);
-    canvas.drawImageRect(cinto, Rect.fromLTWH(0, 0, cinto.width.toDouble(), cinto.height.toDouble()), dst,
-        Paint()..filterQuality = FilterQuality.medium);
-    canvas.restore();
-    // Un destello que recorre la placa.
-    final double k = ((t - golpe - 0.4) % 1.7) / 0.5;
-    if (t > golpe + 0.4 && k >= 0 && k < 1) {
-      _estrella(canvas, Offset(entre.dx - ancho * 0.18 + ancho * 0.36 * k, sitio - largo * 0.12), alto * 0.09 * sin(k * pi));
+    final LuchadorDeCine? l = e._otro;
+    // Primero el cinturón, grande; luego baja a tus manos.
+    final double baja = defensa ? 1 : _suave(golpe - 0.75, golpe, t);
+    final double aparece = defensa ? _suave(0.1, golpe, t) : _suave(golpe - 0.9, golpe - 0.1, t);
+    final double zoom = 1 + 0.08 * _suave(golpe, e._dura, t);
+    final Offset pies = Offset(w * 0.5, piso);
+    final Offset heroe = Offset(w * 0.5, h * 0.44);
+    final Offset centroDelSol = Offset.lerp(heroe, Offset(w * 0.5, piso - alto * zoom * 0.8), baja)!;
+    _sol(canvas, centroDelSol, t, _suave(0.2, 1.2, t));
+    _brillo(canvas, centroDelSol, w * 0.7, w * 0.6, 0xFFFFC866, 0.28 * _suave(0.1, 1.0, t));
+    if (l == null) return;
+    if (aparece > 0) {
+      final double salto = defensa ? 0 : sin(((t - golpe + 0.1) / 0.5).clamp(0.0, 1.0) * pi) * alto * 0.04;
+      _pon(canvas, l, pies - Offset(0, salto), alto * zoom,
+          luz: aparece, contra: Color.fromRGBO(255, 200, 102, 0.75 * aparece), sombra: aparece);
     }
+    if (cinto == null) return;
+    final Offset entre = _enPantalla(l, Offset.lerp(l.manoD, l.manoT, 0.5)!, pies, alto * zoom);
+    final double anchoEnMano = alto * zoom * 0.72;
+    final double largoEnMano = anchoEnMano * cinto.height / cinto.width;
+    // Sujeto por abajo, para que no tape la cara.
+    final Offset enMano = Offset(entre.dx, entre.dy - largoEnMano * 0.34 + 3 * sin(t * 5) * (t > golpe ? 1 : 0));
+    final ui.Image? otro = e._pieza2;
+    if (tipo == TipoDeCine.doble && otro != null) {
+      // Como los dobles campeones de verdad: el que ya tenías, a la cintura, y
+      // el nuevo, arriba.
+      final double llega = Curves.easeOutCubic.transform(_suave(0.9, golpe - 0.3, t));
+      final Offset cintura = _enPantalla(l, Offset.lerp(l.pecho, l.pies, 0.25)!, pies, alto * zoom);
+      final double enCintura = anchoEnMano * 0.6;
+      final Offset viejo = Offset.lerp(Offset.lerp(Offset(-w * 0.4, h * 0.52), Offset(w * 0.26, h * 0.52), llega)!, cintura, baja)!;
+      final double anchoViejo = w * 0.5 + (enCintura - w * 0.5) * baja;
+      if (llega > 0) {
+        _pieza(canvas, otro, viejo, anchoViejo, giro: -0.16 * llega * (1 - baja), opacidad: _suave(0.9, 1.2, t));
+        _barrido(canvas, otro, viejo, anchoViejo, ((t - golpe - 0.9) % 2.4) / 0.8, giro: 0);
+      }
+      final double anchoHeroe = w * 0.86 * (1.3 - 0.3 * Curves.easeOutCubic.transform(_suave(0, 0.8, t)));
+      final double ancho = anchoHeroe + (anchoEnMano - anchoHeroe) * baja;
+      final Offset centro = Offset.lerp(heroe, enMano, baja)!;
+      _pieza(canvas, cinto, centro, ancho, giro: -0.07 * (1 - _suave(0, 1.1, t)), opacidad: _suave(0.05, 0.4, t));
+      _barrido(canvas, cinto, centro, ancho, t < 1.3 ? (t - 0.35) / 0.8 : ((t - golpe - 0.3) % 2.4) / 0.8, giro: 0);
+    } else {
+      final double anchoHeroe = w * 0.9 * (1.32 - 0.32 * Curves.easeOutCubic.transform(_suave(0, 0.8, t)));
+      final double ancho = defensa ? anchoEnMano : anchoHeroe + (anchoEnMano - anchoHeroe) * baja;
+      final Offset centro = defensa ? enMano : Offset.lerp(heroe, enMano, baja)!;
+      final double giro = defensa ? 0.03 * sin(t * 4) : -0.07 * (1 - _suave(0, 1.1, t));
+      _pieza(canvas, cinto, centro, ancho, giro: giro, opacidad: defensa ? 1 : _suave(0.05, 0.4, t));
+      final double p = !defensa && t < 1.3 ? (t - 0.45) / 0.75 : ((t - golpe - 0.45) % 2.2) / 0.75;
+      _barrido(canvas, cinto, centro, ancho, p, giro: giro);
+      // Un destello en la placa.
+      final double q = ((t - golpe - 0.4) % 1.7) / 0.5;
+      if (t > golpe + 0.4 && q >= 0 && q < 1) {
+        _estrella(canvas, Offset(entre.dx - anchoEnMano * 0.18 + anchoEnMano * 0.36 * q, enMano.dy - largoEnMano * 0.14),
+            alto * 0.09 * sin(q * pi));
+      }
+    }
+  }
+
+  TextPainter _letra(int i, String texto, double tam, Color color) {
+    if (i < e._letras.length) return e._letras[i];
+    final TextPainter p = TextPainter(
+      text: TextSpan(text: texto, style: AppTheme.display(size: tam, color: color)),
+      textDirection: TextDirection.ltr,
+      maxLines: 1,
+      ellipsis: '…',
+    )..layout();
+    e._letras.add(p);
+    return p;
   }
 
   void _oro(Canvas canvas, Size s, double t, double piso, double alto) {
@@ -593,20 +1266,29 @@ class _Pintor extends CustomPainter {
     // El podio, que sube.
     final double sube = Curves.easeOutBack.transform(_suave(0.2, 1.1, t));
     final double podio = s.height * 0.07 * sube;
-    final Paint bloque = Paint()..color = const Color(0xFF3A141B);
+    _sol(canvas, Offset(s.width * 0.5, piso - podio - alto * 0.55), t, _suave(e._golpe - 0.3, e._golpe + 0.6, t));
+    final Paint bloque = Paint()..color = const Color(0xFF4A1A22);
     final Paint filo = Paint()..color = Marca.oro;
     final Rect centro = Rect.fromLTWH(s.width * 0.32, piso - podio, s.width * 0.36, podio);
     canvas.drawRect(centro, bloque);
     canvas.drawRect(Rect.fromLTWH(centro.left, centro.top, centro.width, 3), filo);
-    for (final double x in [0.04, 0.68]) {
-      final Rect r = Rect.fromLTWH(s.width * x, piso - podio * 0.6, s.width * 0.28, podio * 0.6);
+    for (int i = 0; i < 2; i++) {
+      final Rect r = Rect.fromLTWH(s.width * (i == 0 ? 0.04 : 0.68), piso - podio * 0.6, s.width * 0.28, podio * 0.6);
       canvas.drawRect(r, bloque);
       canvas.drawRect(Rect.fromLTWH(r.left, r.top, r.width, 2), Paint()..color = const Color(0x80FFFFFF));
+    }
+    if (podio > 24) {
+      for (int i = 0; i < 3; i++) {
+        final TextPainter n = _letra(i, const ['1', '2', '3'][i], s.height * 0.034, const Color(0xFFFFE9A8));
+        final double x = s.width * const [0.5, 0.18, 0.82][i];
+        final double y = piso - podio * (i == 0 ? 0.5 : 0.3);
+        n.paint(canvas, Offset(x - n.width / 2, y - n.height / 2));
+      }
     }
     final bool arriba = t >= e._golpe + 0.6;
     final LuchadorDeCine? l = arriba ? e._otro : e._quieto;
     final Offset p = pies - Offset(0, podio);
-    _pon(canvas, l, p, alto * 0.92);
+    _pon(canvas, l, p, alto * 0.92, contra: const Color(0x99FFC866));
     final ui.Image? medalla = e._pieza;
     if (medalla == null || l == null) return;
     final double cae = _suave(0.7, e._golpe, t);
@@ -621,12 +1303,13 @@ class _Pintor extends CustomPainter {
       ..strokeCap = StrokeCap.round;
     canvas.drawLine(pecho + Offset(-lado * 0.22, -lado * 0.62 - (1 - cae) * s.height * 0.35), m, cinta);
     canvas.drawLine(pecho + Offset(lado * 0.3, -lado * 0.62 - (1 - cae) * s.height * 0.35), m, cinta);
-    canvas.drawImageRect(medalla, Rect.fromLTWH(0, 0, medalla.width.toDouble(), medalla.height.toDouble()),
-        Rect.fromCenter(center: m, width: lado, height: lado), Paint()..filterQuality = FilterQuality.medium);
+    _pieza(canvas, medalla, m, lado);
+    _barrido(canvas, medalla, m, lado, ((t - e._golpe - 0.3) % 1.9) / 0.7);
   }
 
   void _firma(Canvas canvas, Size s, double t, double piso, double alto) {
-    _pon(canvas, e._quieto, Offset(s.width * 0.22, piso), alto * 0.92, luz: _suave(0.2, 1.2, t));
+    _pon(canvas, e._quieto, Offset(s.width * 0.22, piso), alto * 0.92,
+        luz: _suave(0.2, 1.2, t), contra: const Color(0x80FFC866));
     // El contrato, que sube a la mesa y se firma solo.
     final double sube = Curves.easeOutCubic.transform(_suave(0.3, 1.2, t));
     final double an = s.width * 0.54, la = an * 1.3;
@@ -648,6 +1331,10 @@ class _Pintor extends CustomPainter {
     canvas.drawPath(hoja, Paint()..color = const Color(0xFFF6EFE0));
     final Paint renglon = Paint()..color = const Color(0x66301418);
     canvas.drawRect(Rect.fromLTWH(an * 0.12, la * 0.08, an * 0.5, la * 0.035), Paint()..color = const Color(0xFF301418));
+    if (e.c.siglas.isNotEmpty) {
+      final TextPainter org = _letra(0, e.c.siglas, an * 0.11, Marca.sangre);
+      org.paint(canvas, Offset(an * 0.88 - org.width, la * 0.055));
+    }
     for (int i = 0; i < 9; i++) {
       canvas.drawRect(Rect.fromLTWH(an * 0.12, la * (0.18 + 0.055 * i), an * (0.76 - 0.2 * _azar(i, 3)), la * 0.014), renglon);
     }
@@ -665,8 +1352,30 @@ class _Pintor extends CustomPainter {
         ..strokeWidth = an * 0.012
         ..strokeCap = StrokeCap.round
         ..color = const Color(0xFF1C2A6B);
+      Offset? punta;
       for (final ui.PathMetric m in firma.computeMetrics()) {
         canvas.drawPath(m.extractPath(0, m.length * f), tinta);
+        punta = m.getTangentForOffset(m.length * f)?.position ?? punta;
+      }
+      // La pluma que va escribiendo, y se levanta al acabar.
+      if (punta != null) {
+        final double fuera = _suave(e._golpe - 0.1, e._golpe + 0.5, t);
+        final Offset p = punta + Offset(an * 0.4 * fuera, -la * 0.2 * fuera);
+        final double largo = an * 0.42;
+        canvas.save();
+        canvas.translate(p.dx, p.dy);
+        canvas.rotate(-0.95 + 0.04 * sin(t * 30) * (1 - fuera));
+        final Path pluma = Path()
+          ..moveTo(0, 0)
+          ..lineTo(largo * 0.14, -largo * 0.045)
+          ..lineTo(largo, -largo * 0.055)
+          ..lineTo(largo, largo * 0.055)
+          ..lineTo(largo * 0.14, largo * 0.045)
+          ..close();
+        canvas.drawPath(pluma, Paint()..color = const Color(0xFF17121A));
+        canvas.drawRect(Rect.fromLTWH(largo * 0.14, -largo * 0.05, largo * 0.06, largo * 0.1), Paint()..color = Marca.oro);
+        canvas.drawRect(Rect.fromLTWH(largo * 0.74, -largo * 0.056, largo * 0.04, largo * 0.112), Paint()..color = Marca.oro);
+        canvas.restore();
       }
     }
     canvas.restore();
@@ -675,17 +1384,16 @@ class _Pintor extends CustomPainter {
   void _retirada(Canvas canvas, Size s, double t, double piso, double alto) {
     // Se va andando hacia la luz de la puerta.
     final double va = _suave(0.6, e._dura, t);
-    final Offset puerta = Offset(s.width * 0.8, piso - alto * 0.35);
-    canvas.save();
-    canvas.translate(puerta.dx, puerta.dy);
-    canvas.scale(s.width * 0.34, alto * 0.8);
-    canvas.drawCircle(Offset.zero, 1, Paint()..shader = _suelo);
-    canvas.restore();
+    final Offset puerta = Offset(s.width * 0.8, piso - alto * 0.45);
+    _sol(canvas, puerta, t * 0.4, 0.55 * _suave(0.3, 1.6, t));
+    _brillo(canvas, puerta, s.width * 0.42, alto * 0.85, 0xFFFFE9B0, 0.7);
     final double x = s.width * (0.24 + 0.5 * va);
     final double k = 1 - 0.34 * va;
     if (e._pasos.isNotEmpty) {
+      // La sombra larga que deja hacia atrás.
+      _brillo(canvas, Offset(x - alto * 0.4 * va, piso - alto * 0.08 * va), alto * (0.2 + 0.45 * va), alto * 0.03, 0xFF000000, 0.55);
       _pon(canvas, e._pasos[(t * 9).floor() % e._pasos.length], Offset(x, piso - alto * 0.1 * va), alto * k,
-          luz: 1 - 0.75 * va);
+          luz: 1 - 0.8 * va, contra: const Color(0x99FFE9B0), sombra: 0);
     }
     // Los guantes, que suelta y se quedan en la lona.
     final double cae = _suave(0.7, 1.35, t);
@@ -693,6 +1401,33 @@ class _Pintor extends CustomPainter {
     final double arriba = (1 - cae * cae) * alto * 0.42;
     _guante(canvas, Offset(s.width * 0.3, piso - 6 - arriba), alto * 0.09, -0.3 - (1 - cae) * 1.4, false);
     _guante(canvas, Offset(s.width * 0.41, piso - 4 - arriba * 0.8), alto * 0.09, 0.5 + (1 - cae) * 1.1, true);
+  }
+
+  void _regreso(Canvas canvas, Size s, double t, double piso, double alto) {
+    final double w = s.width;
+    final Offset puerta = Offset(w * 0.82, piso - alto * 0.45);
+    _brillo(canvas, puerta, w * 0.4, alto * 0.85, 0xFFFF8A3D, 0.55);
+    _humo(canvas, s, t, piso - alto * 0.2, _suave(0.2, 1.0, t));
+    final double viene = _suave(0.3, e._golpe - 0.1, t);
+    final double x = w * (0.95 - 0.45 * viene);
+    // Los guantes que dejaste, esperando donde los dejaste.
+    final double coge = _suave(e._golpe - 0.5, e._golpe - 0.1, t);
+    if (coge < 1) {
+      final Offset a = Offset(w * 0.44, piso - 5), b = Offset(w * 0.55, piso - 3);
+      final Offset manos = Offset(w * 0.5, piso - alto * 0.6);
+      _guante(canvas, Offset.lerp(a, manos, coge)!, alto * 0.09 * (1 - 0.5 * coge), -0.3, false);
+      _guante(canvas, Offset.lerp(b, manos, coge)!, alto * 0.09 * (1 - 0.5 * coge), 0.5, true);
+    }
+    if (t < e._golpe) {
+      if (e._pasos.isNotEmpty) {
+        _pon(canvas, e._pasos[(t * 11).floor() % e._pasos.length], Offset(x, piso), alto * (0.85 + 0.15 * viene),
+            luz: 0.1 + 0.6 * viene, espejo: true, contra: const Color(0xCCFF8A3D));
+      }
+    } else {
+      _sol(canvas, Offset(w * 0.5, piso - alto * 0.6), t, _suave(e._golpe, e._golpe + 0.5, t));
+      _pon(canvas, e._quieto, Offset(w * 0.5, piso), alto * (1 + 0.1 * _suave(e._golpe, e._dura, t)) * (1 + 0.012 * sin(t * 7)),
+          contra: const Color(0xB3FFC866));
+    }
   }
 
   /// Un guante de MMA, visto de lado.
@@ -717,23 +1452,18 @@ class _Pintor extends CustomPainter {
     canvas.restore();
   }
 
+  /// El local de tu gimnasio: la fachada ya está en el fondo; aquí, el rótulo,
+  /// la puerta, lo de dentro y la cinta.
   void _gimnasio(Canvas canvas, Size s, double t, double piso, double alto) {
     final double w = s.width;
-    final Rect fachada = Rect.fromLTRB(w * 0.07, piso - alto * 1.25, w * 0.93, piso);
-    canvas.drawRect(fachada, Paint()..color = const Color(0xF22A1418));
-    canvas.drawRect(Rect.fromLTWH(fachada.left, fachada.top, fachada.width, 4), Paint()..color = Marca.oro);
+    final double arriba = piso - alto * 1.25;
     // El rótulo, que se enciende a trompicones.
     final bool luce = t > 1.9 || (t > 1.2 && sin(t * 47) > 0.2);
-    final Rect rotulo = Rect.fromLTRB(w * 0.17, fachada.top + alto * 0.08, w * 0.83, fachada.top + alto * 0.24);
+    final Rect rotulo = Rect.fromLTRB(w * 0.15, arriba + alto * 0.07, w * 0.85, arriba + alto * 0.25);
+    if (luce) _brillo(canvas, rotulo.center, w * 0.55, alto * 0.24, 0xFFFF6A2B, 0.55);
     canvas.drawRect(rotulo, Paint()..color = luce ? Marca.fuego : const Color(0xFF4A2A22));
     canvas.drawRect(rotulo.deflate(4), Paint()..color = luce ? Marca.oro : const Color(0xFF5A3A22));
-    final TextPainter nombre = _nombreDelRotulo ??= TextPainter(
-      text: TextSpan(text: e.c.detalle.toUpperCase(), style: AppTheme.display(size: rotulo.height * 0.5, color: Marca.tinta)),
-      textDirection: TextDirection.ltr,
-      textAlign: TextAlign.center,
-      maxLines: 1,
-      ellipsis: '…',
-    )..layout(maxWidth: rotulo.width * 2);
+    final TextPainter nombre = _letra(0, e.c.detalle.toUpperCase(), rotulo.height * 0.5, Marca.tinta);
     if (luce) {
       final double k = min(1.0, (rotulo.width - 16) / max(1.0, nombre.width));
       canvas.save();
@@ -743,18 +1473,32 @@ class _Pintor extends CustomPainter {
       canvas.restore();
     }
     // Dos ventanas a los lados de la puerta.
-    final Paint ventana = Paint()..color = luce ? const Color(0xFFFFC866) : const Color(0xFF3A2026);
+    final Paint ventana = Paint()..color = luce ? const Color(0xFFFFC866) : const Color(0xFF2A1418);
     for (final double x in [0.095, 0.835]) {
       for (int i = 0; i < 3; i++) {
-        canvas.drawRect(Rect.fromLTWH(w * x, fachada.top + alto * (0.42 + 0.24 * i), w * 0.07, alto * 0.14), ventana);
+        canvas.drawRect(Rect.fromLTWH(w * x, arriba + alto * (0.42 + 0.24 * i), w * 0.07, alto * 0.14), ventana);
       }
     }
-    // La puerta y el cierre metálico que sube.
-    final Rect puerta = Rect.fromLTRB(w * 0.19, fachada.top + alto * 0.34, w * 0.81, piso);
+    // La puerta, lo de dentro y el cierre metálico que sube.
+    final Rect puerta = Rect.fromLTRB(w * 0.19, arriba + alto * 0.34, w * 0.81, piso);
     canvas.drawRect(puerta, Paint()..color = const Color(0xFFFFC866));
     canvas.save();
     canvas.clipRect(puerta);
-    _pon(canvas, e._quieto, Offset(w * 0.5, piso), puerta.height * 0.92);
+    _brillo(canvas, Offset(puerta.center.dx, puerta.top), puerta.width * 0.6, puerta.height * 0.5, 0xFFFFFFFF, 0.55);
+    // El saco, meciéndose.
+    final double a = 0.09 * sin(t * 2.6);
+    canvas.save();
+    canvas.translate(puerta.left + puerta.width * 0.8, puerta.top);
+    canvas.rotate(a);
+    canvas.drawRect(Rect.fromLTWH(-1.5, 0, 3, puerta.height * 0.2), Paint()..color = const Color(0xFF301418));
+    canvas.drawRect(Rect.fromLTWH(-puerta.width * 0.09, puerta.height * 0.2, puerta.width * 0.18, puerta.height * 0.46),
+        Paint()..color = const Color(0xFF7A1620));
+    canvas.drawRect(Rect.fromLTWH(-puerta.width * 0.09, puerta.height * 0.3, puerta.width * 0.18, puerta.height * 0.04),
+        Paint()..color = const Color(0xFFF6EFE0));
+    canvas.restore();
+    canvas.drawRect(Rect.fromLTWH(puerta.left, piso - puerta.height * 0.07, puerta.width, puerta.height * 0.07),
+        Paint()..color = const Color(0xFF3A4A8A));
+    _pon(canvas, e._quieto, Offset(w * 0.45, piso - 2), puerta.height * 0.9);
     final double sube = Curves.easeInOutCubic.transform(_suave(0.7, e._golpe, t));
     final double borde = puerta.bottom - puerta.height * sube;
     canvas.drawRect(Rect.fromLTRB(puerta.left, puerta.top, puerta.right, borde), Paint()..color = const Color(0xFF6A6F78));
@@ -763,88 +1507,291 @@ class _Pintor extends CustomPainter {
       canvas.drawRect(Rect.fromLTWH(puerta.left, y, puerta.width, 3), junta);
     }
     canvas.restore();
-    canvas.drawRect(puerta.inflate(3), Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 5
-      ..color = const Color(0xFF120508));
+    canvas.drawRect(
+        puerta.inflate(3),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 5
+          ..color = const Color(0xFF120508));
+    // La luz que sale a la acera.
+    _brillo(canvas, Offset(w * 0.5, piso + 8), w * 0.5, alto * 0.09, 0xFFFFC866, 0.75 * sube);
+    // La cinta de inauguración, que se corta con el golpe.
+    final double y = piso - puerta.height * 0.3;
+    final double cae = _suave(e._golpe, e._golpe + 0.6, t);
+    final Paint cinta = Paint()..color = Marca.fuego;
+    for (final int lado in [-1, 1]) {
+      canvas.save();
+      canvas.translate(lado < 0 ? puerta.left : puerta.right, y);
+      canvas.rotate(-lado * cae * 1.35);
+      canvas.drawRect(Rect.fromLTWH(lado < 0 ? 0 : -puerta.width / 2, -w * 0.012, puerta.width / 2, w * 0.024), cinta);
+      canvas.restore();
+    }
+    if (t < e._golpe) _estrella(canvas, Offset(w * 0.5, y), w * 0.03 * (1 + 0.3 * sin(t * 9)));
+  }
+
+  void _pupilo(Canvas canvas, Size s, double t, double piso, double alto) {
+    final double w = s.width;
+    final double golpe = e._golpe;
+    final double zoom = 1 + 0.07 * _suave(golpe, e._dura, t);
+    final Offset pies = Offset(w * 0.6, piso);
+    _sol(canvas, Offset(w * 0.6, piso - alto * 0.75), t, _suave(0.2, 1.3, t));
+    // Tú, mirando desde un lado.
+    _pon(canvas, e._quieto, Offset(w * (-0.1 + 0.32 * Curves.easeOutCubic.transform(_suave(0.4, 1.4, t))), piso + 4), alto * 0.86,
+        luz: 0.75, contra: const Color(0x66FFC866));
+    final LuchadorDeCine? l = e._otro;
+    if (l == null) return;
+    _pon(canvas, l, pies, alto * zoom, luz: _suave(0.3, golpe, t), contra: const Color(0xB3FFC866));
+    final ui.Image? cinto = e._pieza;
+    if (cinto == null) return;
+    final Offset entre = _enPantalla(l, Offset.lerp(l.manoD, l.manoT, 0.5)!, pies, alto * zoom);
+    final double ancho = alto * zoom * 0.66;
+    final double largo = ancho * cinto.height / cinto.width;
+    final double cae = _suave(0.6, golpe, t);
+    final Offset centro = Offset(entre.dx, -largo + (entre.dy - largo * 0.34 + largo) * cae * cae + 3 * sin(t * 5));
+    _pieza(canvas, cinto, centro, ancho, giro: (1 - cae) * 0.5);
+    _barrido(canvas, cinto, centro, ancho, ((t - golpe - 0.3) % 2.2) / 0.75);
+  }
+
+  void _heredero(Canvas canvas, Size s, double t, double piso, double alto) {
+    final double w = s.width;
+    final double golpe = e._golpe;
+    final double viene = Curves.easeOutCubic.transform(_suave(0.8, golpe, t));
+    _brillo(canvas, Offset(w * 0.68, piso - alto * 0.55), w * 0.45, alto * 0.8, 0xFFFFC866, 0.4 * viene);
+    _sol(canvas, Offset(w * 0.68, piso - alto * 0.55), t, 0.8 * _suave(golpe, golpe + 0.8, t));
+    // Tú, y delante lo que le pasas.
+    _pon(canvas, e._quieto, Offset(w * 0.24, piso), alto * 0.94, luz: 1 - 0.4 * viene, contra: const Color(0x66FFC866));
+    _pon(canvas, e._otro, Offset(w * (1.25 - 0.55 * viene), piso + 6),
+        alto * 0.82 * (1 + 0.012 * sin(t * 7)), espejo: false, luz: viene, contra: const Color(0xCCFFC866));
+    final double pasa = Curves.easeInOutCubic.transform(_suave(0.5, golpe, t));
+    if (pasa > 0 && pasa < 1) {
+      final Offset a = Offset(w * 0.3, piso - alto * 0.55), b = Offset(w * 0.68, piso - alto * 0.5);
+      final Offset p = Offset.lerp(a, b, pasa)! - Offset(0, sin(pasa * pi) * alto * 0.4);
+      _brillo(canvas, p, alto * 0.16, alto * 0.16, 0xFFFFE9A8, 0.7);
+      _guante(canvas, p, alto * 0.07, pasa * 2 * pi, false);
+    }
+    if (t > golpe) {
+      final double k = t - golpe;
+      _estrella(canvas, Offset(w * 0.68, piso - alto * 1.02), alto * 0.1 * (k < 0.6 ? sin(k / 0.6 * pi) : 0));
+    }
+  }
+
+  void _rico(Canvas canvas, Size s, double t, double piso, double alto) {
+    final double w = s.width;
+    final double golpe = e._golpe;
+    _sol(canvas, Offset(w * 0.5, piso - alto * 0.75), t, _suave(0.3, 1.4, t));
+    // Las pilas de monedas, que crecen a los lados.
+    final Paint oro = Paint()..color = const Color(0xFFE2AE3A);
+    final Paint canto = Paint()..color = const Color(0xFF8A5E12);
+    const List<double> xs = [0.08, 0.2, 0.32, 0.68, 0.8, 0.92];
+    const List<int> cuantas = [7, 12, 8, 9, 14, 6];
+    for (int i = 0; i < xs.length; i++) {
+      final int n = (cuantas[i] * _suave(0.2 + i * 0.1, golpe + 0.6 + i * 0.1, t)).floor();
+      for (int k = 0; k < n; k++) {
+        final Offset o = Offset(w * xs[i] + (k.isEven ? 1.5 : -1.5), piso + 6 - k * s.height * 0.011);
+        final Rect r = Rect.fromCenter(center: o, width: w * 0.1, height: s.height * 0.016);
+        canvas.drawOval(r.shift(Offset(0, s.height * 0.005)), canto);
+        canvas.drawOval(r, oro);
+      }
+    }
+    final Offset pies = Offset(w * 0.5, piso);
+    final double zoom = 1 + 0.06 * _suave(golpe, e._dura, t);
+    _pon(canvas, e._quieto, pies, alto * zoom, luz: _suave(0.2, 1.0, t), contra: const Color(0xCCFFC21F));
+    // La corona, que cae sobre la cabeza.
+    final double cae = _suave(0.5, golpe, t);
+    final double an = alto * 0.2;
+    final double destino = piso - alto * zoom * 1.0;
+    final Offset o = Offset(w * 0.5, -an + (destino + an) * cae * cae + (t > golpe ? 2 * sin(t * 4) : 0));
+    canvas.save();
+    canvas.translate(o.dx, o.dy);
+    canvas.rotate((1 - cae) * -0.6);
+    final Path corona = Path()
+      ..moveTo(-an / 2, an * 0.2)
+      ..lineTo(-an * 0.56, -an * 0.32)
+      ..lineTo(-an * 0.26, -an * 0.06)
+      ..lineTo(0, -an * 0.46)
+      ..lineTo(an * 0.26, -an * 0.06)
+      ..lineTo(an * 0.56, -an * 0.32)
+      ..lineTo(an / 2, an * 0.2)
+      ..close();
+    canvas.drawPath(corona, Paint()..color = Marca.oro);
+    canvas.drawRect(Rect.fromLTWH(-an / 2, an * 0.2, an, an * 0.13), Paint()..color = Marca.oroHondo);
+    for (int i = -1; i <= 1; i++) {
+      canvas.drawCircle(Offset(i * an * 0.24, an * 0.06), an * 0.055, Paint()..color = i == 0 ? Marca.fuego : const Color(0xFF3D7BD9));
+    }
+    canvas.restore();
+    if (t > golpe) _estrella(canvas, o + Offset(an * 0.3, -an * 0.3), an * 0.35 * (0.5 + 0.5 * sin(t * 5)).abs());
   }
 
   void _anillos(Canvas canvas, Size s, double t) {
     final double r = s.width * 0.17;
     final double junta = Curves.easeOutBack.transform(_suave(0.4, e._golpe, t));
     final Offset centro = Offset(s.width * 0.5, s.height * 0.44 + 6 * sin(t * 2.4));
+    _sol(canvas, centro, t * 0.5, 0.6 * _suave(e._golpe - 0.3, e._golpe + 0.8, t));
+    _brillo(canvas, centro, r * 2.6, r * 2.2, 0xFFFFE3A0, 0.35 * junta.clamp(0.0, 1.0));
     for (final int lado in [-1, 1]) {
       final Offset o = centro + Offset(lado * (r * 0.62 + (1 - junta) * s.width * 0.5), lado * r * 0.12);
       final Paint oro = Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = r * 0.17
         ..color = const Color(0xFFE2AE3A);
-      canvas.drawCircle(o, r, Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = r * 0.24
-        ..color = const Color(0xFF7A4E0C));
+      canvas.drawCircle(
+          o,
+          r,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = r * 0.24
+            ..color = const Color(0xFF7A4E0C));
       canvas.drawCircle(o, r, oro);
       canvas.drawArc(Rect.fromCircle(center: o, radius: r), -2.4 + 0.3 * sin(t * 1.7), 1.0, false,
           oro..color = const Color(0xFFFFF1B8));
+      // El reflejo que corre por el aro.
+      final double a = t * 1.6 * lado;
+      _estrella(canvas, o + Offset(cos(a), sin(a)) * r, r * 0.16 * _suave(e._golpe, e._golpe + 0.5, t));
     }
     final double k = t - e._golpe;
     if (k > 0) _estrella(canvas, centro + Offset(0, -r * 0.82), r * 0.55 * (k < 0.5 ? sin(k * pi) : 0.25 + 0.1 * sin(t * 6)));
+    // Corazones que suben.
+    if (k > 0) {
+      for (int i = 0; i < 12; i++) {
+        final double p = ((k * (0.16 + 0.1 * _azar(i, 71))) + _azar(i, 72)) % 1;
+        final double x = s.width * (0.12 + 0.76 * _azar(i, 73)) + sin(t * 1.4 + i) * 12;
+        final double y = s.height * (0.78 - 0.55 * p);
+        canvas.save();
+        canvas.translate(x, y);
+        canvas.scale(s.width * (0.012 + 0.018 * _azar(i, 74)));
+        canvas.drawPath(
+            _corazonUno,
+            Paint()
+              ..color = (i.isEven ? const Color(0xFFE8486A) : const Color(0xFFF7C9D4))
+                  .withValues(alpha: 0.85 * sin(p * pi) * _suave(0, 0.6, k)));
+        canvas.restore();
+      }
+    }
   }
 
-  void _guantitos(Canvas canvas, Size s, double t) {
-    // Dos guantes pequeños colgados, meciéndose.
-    final Offset clavo = Offset(s.width * 0.5, s.height * 0.22);
+  /// El móvil de la cuna: gira despacio con dos guantes pequeños, una estrella,
+  /// una luna y un corazón.
+  void _movil(Canvas canvas, Size s, double t) {
+    final Offset clavo = Offset(s.width * 0.5, s.height * 0.2);
     final double baja = Curves.easeOutBack.transform(_suave(0.2, e._golpe, t));
-    final double largo = s.height * 0.2 * baja;
+    final double barra = s.width * 0.32 * baja;
     final Paint cordon = Paint()
       ..color = const Color(0xFFF6EFE0)
-      ..strokeWidth = 2.5;
-    for (final int lado in [-1, 1]) {
-      final double a = 0.24 * sin(t * 3 + lado) * exp(-max(0, t - 1) * 0.35) + lado * 0.2;
-      final Offset fin = clavo + Offset(sin(a), cos(a)) * (largo * (lado < 0 ? 1.0 : 0.82));
-      canvas.drawLine(clavo, fin, cordon);
-      _guante(canvas, fin + Offset(0, s.width * 0.08), s.width * 0.1, pi / 2 - a * 0.6, lado > 0);
+      ..strokeWidth = 2.2;
+    final double centroY = clavo.dy + s.height * 0.07 * baja;
+    canvas.drawLine(Offset(clavo.dx, 0), Offset(clavo.dx, centroY), cordon);
+    _brillo(canvas, Offset(clavo.dx, centroY + s.height * 0.12), s.width * 0.5, s.height * 0.2, 0xFFFFE3A0, 0.3);
+    const int n = 5;
+    final double giro = t * 0.75;
+    // Primero lo que queda detrás.
+    final List<int> orden = [0, 1, 2, 3, 4]..sort((a, b) => sin(giro + a * 2 * pi / n).compareTo(sin(giro + b * 2 * pi / n)));
+    for (final int i in orden) {
+      final double a = giro + i * 2 * pi / n;
+      final double fondo = sin(a);
+      final double esc = 0.82 + 0.18 * fondo;
+      final Offset arriba = Offset(clavo.dx + cos(a) * barra, centroY + fondo * s.height * 0.018);
+      final double largo = s.height * (0.09 + 0.035 * (i % 3)) * baja;
+      final double vaiven = 0.08 * sin(t * 2.2 + i);
+      final Offset fin = arriba + Offset(sin(vaiven), cos(vaiven)) * largo;
+      canvas.drawLine(Offset(clavo.dx, centroY), arriba, cordon);
+      canvas.drawLine(arriba, fin, cordon);
+      final double r = s.width * 0.065 * esc;
+      final Offset o = fin + Offset(0, r);
+      switch (i) {
+        case 0 || 3:
+          _guante(canvas, o, r, pi / 2 - vaiven, i == 3);
+        case 1:
+          _estrella(canvas, o, r * 1.35, Marca.oro);
+        case 2:
+          canvas.save();
+          canvas.translate(o.dx, o.dy);
+          canvas.scale(r);
+          canvas.drawPath(_lunaUna, Paint()..color = const Color(0xFFFFF3C4));
+          canvas.restore();
+        default:
+          canvas.save();
+          canvas.translate(o.dx, o.dy);
+          canvas.scale(r);
+          canvas.drawPath(_corazonUno, Paint()..color = const Color(0xFFE8486A));
+          canvas.restore();
+      }
     }
-    canvas.drawCircle(clavo, 6, Paint()..color = Marca.oro);
+    canvas.drawCircle(Offset(clavo.dx, centroY), 6, Paint()..color = Marca.oro);
   }
 
-  void _estrella(Canvas canvas, Offset p, double r) {
-    if (r <= 0.5) return;
-    final double f = r * 0.14;
-    final Path estrella = Path()
-      ..moveTo(p.dx, p.dy - r)
-      ..lineTo(p.dx + f, p.dy - f)
-      ..lineTo(p.dx + r, p.dy)
-      ..lineTo(p.dx + f, p.dy + f)
-      ..lineTo(p.dx, p.dy + r)
-      ..lineTo(p.dx - f, p.dy + f)
-      ..lineTo(p.dx - r, p.dy)
-      ..lineTo(p.dx - f, p.dy - f)
-      ..close();
-    canvas.drawPath(estrella, Paint()..color = const Color(0xF2FFF6D8));
+  // ── Las partículas, todas en una malla ──
+
+  void _cuad(double x, double y, double ax, double ay, double bx, double by, int color) {
+    if (_n >= _max) return;
+    final int i = _n * 12;
+    _xy[i] = x - ax;
+    _xy[i + 1] = y - ay;
+    _xy[i + 2] = x + bx;
+    _xy[i + 3] = y + by;
+    _xy[i + 4] = x + ax;
+    _xy[i + 5] = y + ay;
+    _xy[i + 6] = x - ax;
+    _xy[i + 7] = y - ay;
+    _xy[i + 8] = x + ax;
+    _xy[i + 9] = y + ay;
+    _xy[i + 10] = x - bx;
+    _xy[i + 11] = y - by;
+    _col.fillRange(_n * 6, _n * 6 + 6, color);
+    _n++;
   }
 
-  /// El confeti del que gana, las brasas de la salida, los pétalos de la boda y
-  /// las motas de la despedida: todo en una sola malla.
+  /// Una chispa: un rombo estirado en la dirección en la que va.
+  void _chispa(Offset p, double angulo, double largo, double ancho, int color) {
+    final double cx = cos(angulo), cy = sin(angulo);
+    _cuad(p.dx, p.dy, cx * largo / 2, cy * largo / 2, -cy * ancho, cx * ancho, color);
+  }
+
+  /// Fuegos artificiales: cada [cada] segundos revienta uno arriba.
+  void _fuegos(Size s, double desde) {
+    const List<double> cuando = [0.15, 0.75, 1.45, 2.4, 3.4, 4.6, 5.8, 7.0];
+    for (int b = 0; b < cuando.length; b++) {
+      final double a = desde - cuando[b];
+      if (a <= 0 || a >= 1.2) continue;
+      final Offset centro = Offset(s.width * (0.16 + 0.68 * _azar(b, 81)), s.height * (0.14 + 0.2 * _azar(b, 82)));
+      final int color = _colores[b % _colores.length];
+      final double r = s.width * (0.22 + 0.14 * _azar(b, 83)) * (1 - exp(-a * 3.4));
+      final int alfa = (255 * (1 - a / 1.2)).round().clamp(0, 255);
+      for (int i = 0; i < 34; i++) {
+        final double ang = i * 2 * pi / 34 + _azar(b * 40 + i, 84) * 0.2;
+        final double lejos = r * (i.isEven ? 1.0 : 0.66);
+        final Offset p = centro + Offset(cos(ang) * lejos, sin(ang) * lejos + a * a * s.height * 0.045);
+        _chispa(p, ang, 14 * (1 - a / 1.2) + 2, 1.8, (alfa << 24) | (color & 0x00FFFFFF));
+      }
+    }
+  }
+
+  /// Dos surtidores de fuego a los lados de la pasarela.
+  void _pirotecnia(Size s, double desde, double piso) {
+    if (desde <= 0 || desde > 1.9) return;
+    for (int i = 0; i < 90; i++) {
+      final double nace = _azar(i, 91) * 1.1;
+      final double a = desde - nace;
+      if (a <= 0 || a > 0.7) continue;
+      final double vx = (_azar(i, 92) - 0.5) * s.width * 0.22;
+      final double vy = -s.height * (0.55 + 0.3 * _azar(i, 93));
+      final double g = s.height * 0.9;
+      final double x = s.width * (i.isEven ? 0.07 : 0.93) + vx * a;
+      final double y = piso + s.height * 0.05 + vy * a + g * a * a / 2;
+      final double ang = atan2(vy + g * a, vx);
+      final int alfa = (255 * (1 - a / 0.7)).round().clamp(0, 255);
+      _chispa(Offset(x, y), ang, 18 * (1 - a) + 3, 2.2, (alfa << 24) | (i % 3 == 0 ? 0x00FFF3A6 : 0x00FF8A2B));
+    }
+  }
+
+  /// El confeti del que gana, las brasas de la salida, los pétalos de la boda,
+  /// los billetes y las motas de la despedida: todo en una sola malla.
   void _particulas(Canvas canvas, Size s, double t, Cine c) {
-    int n = 0;
-    void cuad(double x, double y, double ax, double ay, double bx, double by, int color) {
-      final int i = n * 12;
-      _xy[i] = x - ax; _xy[i + 1] = y - ay;
-      _xy[i + 2] = x + bx; _xy[i + 3] = y + by;
-      _xy[i + 4] = x + ax; _xy[i + 5] = y + ay;
-      _xy[i + 6] = x - ax; _xy[i + 7] = y - ay;
-      _xy[i + 8] = x + ax; _xy[i + 9] = y + ay;
-      _xy[i + 10] = x - bx; _xy[i + 11] = y - by;
-      _col.fillRange(n * 6, n * 6 + 6, color);
-      n++;
-    }
-
-    final bool papel = esCineDeTitulo(c.tipo) || c.tipo == TipoDeCine.boda || c.tipo == TipoDeCine.gimnasio;
     final double desde = t - e._golpe;
+    final bool celebra = esCineDeTitulo(c.tipo) || c.tipo == TipoDeCine.pupilo;
+    final bool papel = celebra || c.tipo == TipoDeCine.boda || c.tipo == TipoDeCine.gimnasio;
     if (papel && desde > 0) {
       final bool boda = c.tipo == TipoDeCine.boda;
-      final int cuantos = c.tipo == TipoDeCine.gimnasio || boda ? 80 : _nPapel;
+      final int cuantos = c.tipo == TipoDeCine.gimnasio || boda ? 80 : 150;
       final double frena = 1 - exp(-desde * 2.2);
       for (int i = 0; i < cuantos; i++) {
         double x, y;
@@ -854,6 +1801,7 @@ class _Pintor extends CustomPainter {
           final double v = s.width * (0.5 + _azar(i, 2) * 1.1) / 2.2;
           x = s.width * 0.5 + cos(a) * v * frena;
           y = s.height * 0.36 + sin(a) * v * frena + s.height * (0.08 + 0.1 * _azar(i, 3)) * (desde - frena / 2.2);
+          if (y > s.height + 20) continue;
         } else {
           // Los que caen del techo, sin parar.
           x = s.width * _azar(i, 1);
@@ -864,42 +1812,85 @@ class _Pintor extends CustomPainter {
         final double tam = (boda ? 6.0 : 4.5) + 3 * _azar(i, 6);
         // Girando sobre sí mismo, se ve más o menos ancho.
         final double cara = cos(giro * 1.3).abs() * 0.8 + 0.2;
-        final int color = boda
-            ? (i % 3 == 0 ? 0xFFF7C9D4 : 0xFFFFFFFF)
-            : _colores[i % _colores.length];
-        cuad(x, y, cos(giro) * tam, sin(giro) * tam, -sin(giro) * tam * 0.55 * cara, cos(giro) * tam * 0.55 * cara, color);
+        final int color = boda ? (i % 3 == 0 ? 0xFFF7C9D4 : 0xFFFFFFFF) : _colores[i % _colores.length];
+        _cuad(x, y, cos(giro) * tam, sin(giro) * tam, -sin(giro) * tam * 0.55 * cara, cos(giro) * tam * 0.55 * cara, color);
       }
     }
+    // La lluvia de billetes.
+    if (c.tipo == TipoDeCine.rico && desde > -0.6) {
+      for (int i = 0; i < 70; i++) {
+        final double y = (((desde + 0.6) * s.height * (0.14 + 0.12 * _azar(i, 3)) - s.height * _azar(i, 2)));
+        if (y < -30) continue;
+        final double yy = y % (s.height * 1.1) - s.height * 0.05;
+        final double x = s.width * _azar(i, 1) + sin(t * (1.4 + _azar(i, 4)) + i) * 18;
+        final double giro = sin(t * (1.2 + _azar(i, 5)) + i) * 0.9;
+        final double cara = 0.25 + 0.75 * cos(t * (2 + 2 * _azar(i, 6)) + i).abs();
+        final double a = s.width * 0.032, b = s.width * 0.016 * cara;
+        final double cg = cos(giro), sg = sin(giro);
+        // Cuatro esquinas de un rectángulo, en dos triángulos.
+        _billete(x, yy, cg * a, sg * a, -sg * b, cg * b, i % 4 == 0 ? 0xFF9ED29A : 0xFF4E9E5C);
+        _billete(x, yy, cg * a * 0.3, sg * a * 0.3, -sg * b * 0.55, cg * b * 0.55, 0xFFDFF0C8);
+      }
+    }
+    if (celebra || c.tipo == TipoDeCine.oro) _fuegos(s, desde);
+    if (c.tipo == TipoDeCine.salida && !(e._hayCaraACara && t > _kCaraACara)) _pirotecnia(s, desde, s.height * 0.76);
     // Motas que suben: brasas en la salida, polvo de luz en lo demás.
-    final bool brasas = c.tipo == TipoDeCine.salida || c.tipo == TipoDeCine.retirada || c.tipo == TipoDeCine.hijo;
+    final bool brasas = c.tipo == TipoDeCine.salida ||
+        c.tipo == TipoDeCine.retirada ||
+        c.tipo == TipoDeCine.regreso ||
+        c.tipo == TipoDeCine.heredero ||
+        c.tipo == TipoDeCine.hijo;
     if (brasas) {
-      for (int i = 0; i < _nMotas; i++) {
+      final bool naranja = c.tipo == TipoDeCine.salida || c.tipo == TipoDeCine.regreso;
+      for (int i = 0; i < 40; i++) {
         final double p = (t * (0.07 + 0.12 * _azar(i, 2)) + _azar(i, 3)) % 1;
         final double x = s.width * _azar(i, 1) + sin(t * 1.6 + i) * 14;
         final double y = s.height * (0.9 - 0.75 * p);
         final double r = (1.4 + 2.6 * _azar(i, 4)) * sin(p * pi);
-        final int alfa = (220 * sin(p * pi)).round() << 24;
-        cuad(x, y, r, 0, 0, r, alfa | (c.tipo == TipoDeCine.salida ? 0xFFA53D : 0xFFE9B0));
+        final int alfa = (220 * sin(p * pi)).round().clamp(0, 255) << 24;
+        _cuad(x, y, r, 0, 0, r, alfa | (naranja ? 0x00FFA53D : 0x00FFE9B0));
       }
     }
-    if (n > 0) {
-      final ui.Vertices v = ui.Vertices.raw(ui.VertexMode.triangles, Float32List.sublistView(_xy, 0, n * 12),
-          colors: Int32List.sublistView(_col, 0, n * 6));
+    if (_n > 0) {
+      final ui.Vertices v = ui.Vertices.raw(ui.VertexMode.triangles, Float32List.sublistView(_xy, 0, _n * 12),
+          colors: Int32List.sublistView(_col, 0, _n * 6));
       canvas.drawVertices(v, BlendMode.dst, Paint());
       v.dispose();
     }
     // Los flashes de los fotógrafos.
-    if (esCineDeTitulo(c.tipo) || c.tipo == TipoDeCine.salida) {
+    if (celebra || c.tipo == TipoDeCine.salida || c.tipo == TipoDeCine.debut || c.tipo == TipoDeCine.fichaje || c.tipo == TipoDeCine.oro) {
       for (int i = 0; i < 6; i++) {
         final double cada = 0.7 + _azar(i, 7);
         final double p = (t + _azar(i, 8) * cada) % cada;
         if (p < 0.16) {
           final int vez = ((t + _azar(i, 8) * cada) / cada).floor();
-          _estrella(canvas, Offset(s.width * _azar(i + vez * 11, 9), s.height * (0.2 + 0.28 * _azar(i + vez * 7, 10))),
-              14 * sin(p / 0.16 * pi));
+          final Offset o = Offset(s.width * _azar(i + vez * 11, 9), s.height * (0.2 + 0.28 * _azar(i + vez * 7, 10)));
+          final double f = sin(p / 0.16 * pi);
+          _brillo(canvas, o, 26 * f, 26 * f, 0xFFFFFFFF, 0.6 * f);
+          _estrella(canvas, o, 14 * f);
         }
       }
     }
+  }
+
+  /// Un rectángulo lleno (un billete), en la malla.
+  void _billete(double x, double y, double ax, double ay, double bx, double by, int color) {
+    if (_n >= _max) return;
+    final int i = _n * 12;
+    _xy[i] = x - ax - bx;
+    _xy[i + 1] = y - ay - by;
+    _xy[i + 2] = x + ax - bx;
+    _xy[i + 3] = y + ay - by;
+    _xy[i + 4] = x + ax + bx;
+    _xy[i + 5] = y + ay + by;
+    _xy[i + 6] = x - ax - bx;
+    _xy[i + 7] = y - ay - by;
+    _xy[i + 8] = x + ax + bx;
+    _xy[i + 9] = y + ay + by;
+    _xy[i + 10] = x - ax + bx;
+    _xy[i + 11] = y - ay + by;
+    _col.fillRange(_n * 6, _n * 6 + 6, color);
+    _n++;
   }
 
   @override

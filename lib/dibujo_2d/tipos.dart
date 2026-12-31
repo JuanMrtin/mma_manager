@@ -173,15 +173,22 @@ void _vestir(_Aspecto a, Deporte d, Color esquina, {required bool azul}) {
   final Color oscuro = Color.lerp(esquina, const Color(0xFF15110F), 0.45)!;
   final Color kimono = azul ? _azulDeKimono : _blancoDeKimono;
   switch (d) {
-    case Deporte.boxeo || Deporte.kickboxing || Deporte.muayThai:
+    case Deporte.boxeo:
       a.manos = 1;
-    case Deporte.sinGuantes || Deporte.lethwei || Deporte.callejera:
+      a.calzado = const Color(0xFF1E1C22);
+    case Deporte.kickboxing || Deporte.muayThai:
+      a.manos = 1;
+    case Deporte.sinGuantes:
+      a.manos = 1;
+      a.calzado = const Color(0xFF1E1C22);
+    case Deporte.lethwei || Deporte.callejera:
       a.manos = 1;
     case Deporte.boxeoAmateur || Deporte.muayAmateur:
       a.manos = 1;
       a.ropaTronco = esquina;
       // El muay amateur pelea con casco; el boxeo de élite, ya no.
       if (d == Deporte.muayAmateur) a.casco = esquina;
+      if (d == Deporte.boxeoAmateur) a.calzado = const Color(0xFF1E1C22);
     case Deporte.sanda:
       a.casco = esquina;
       a.manos = 1;
@@ -208,9 +215,11 @@ void _vestir(_Aspecto a, Deporte d, Color esquina, {required bool azul}) {
       a.manos = d == Deporte.combatSambo ? 0 : null;
       a.ropaTronco = a.ropaBrazos = azul ? _azulDeKimono : const Color(0xFFB02A22);
       a.cinturon = const Color(0xFF15110F);
+      a.calzado = oscuro;
     case Deporte.libre || Deporte.greco || Deporte.universitaria:
       a.manos = null;
       a.ropaTronco = esquina;
+      a.calzado = oscuro;
     case Deporte.sinGi || Deporte.soloSumision || Deporte.combateDeSuelo:
       a.manos = null;
       a.ropaTronco = a.ropaBrazos = oscuro;

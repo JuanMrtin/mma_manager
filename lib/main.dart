@@ -3330,6 +3330,7 @@ class _FightScreenState extends State<FightScreen>
   void initState() {
     super.initState();
     ResumenAnimado.lugar = _lugar = LugarDelVideo.de(_deporte);
+    ResumenAnimado.conBotas = _deporte == Deporte.boxeo || _deporte == Deporte.boxeoAmateur;
     // No se quita al salir: los vídeos del resultado son de la misma noche.
     ResumenAnimado.recinto = widget.recinto;
     peleaEnLaCalle = widget.recinto.tipo == TipoDeArena.calle;
@@ -3466,7 +3467,10 @@ class _FightScreenState extends State<FightScreen>
 
   @override
   void dispose() {
-    if (ResumenAnimado.lugar == _lugar) ResumenAnimado.lugar = LugarDelVideo.jaula;
+    if (ResumenAnimado.lugar == _lugar) {
+      ResumenAnimado.lugar = LugarDelVideo.jaula;
+      ResumenAnimado.conBotas = false;
+    }
     peleaEnLaCalle = false;
     _autoTimer?.cancel();
     _rotuloTimer?.cancel();
@@ -4969,9 +4973,13 @@ class _FightScreenState extends State<FightScreen>
                             nombre: yo.name,
                             apodo: yo.nickname,
                             rival: widget.opponentFighter.name,
+                            apodoRival: widget.opponentFighter.nickname,
+                            recordRival: widget.deporte == null
+                                ? '${widget.opponentFighter.wins}-${widget.opponentFighter.losses}-${widget.opponentFighter.draws}'
+                                : '',
                             detalle: widget.cartel,
                             record: widget.deporte == null ? '${yo.wins}-${yo.losses}-${yo.draws}' : '',
-                            deporte: widget.deporte,
+                            deporte: _deporte,
                             porTitulo: widget.porTitulo,
                           ));
                       if (!mounted) return;

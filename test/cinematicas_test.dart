@@ -7,6 +7,8 @@ import 'package:mma_manager/cinematicas.dart';
 import 'package:mma_manager/disciplinas.dart' show Deporte;
 import 'package:mma_manager/portadas.dart';
 import 'package:mma_manager/widgets/cinematica_ui.dart';
+import 'package:mma_manager/widgets/figura_de_cine.dart';
+import 'package:mma_manager/widgets/resumen_animado.dart' show PoseDeCine;
 
 const Portada _portada = Portada(
     nombre: 'Juan Prueba', titular: '¡CAMPEÓN!', detalle: 'Campeón de UFA', ano: 2031, mes: 4, org: 'UFA', siglas: 'UFA', peso: 'Ligero');
@@ -50,6 +52,27 @@ Future<void> _carga(WidgetTester tester) async {
 void main() {
   setUp(() => AppPrefs.cinematicas = true);
   tearDown(() => AppPrefs.cinematicas = false);
+
+  // La primera: las texturas se cargan en la zona de verdad y las demás pruebas
+  // las encuentran hechas.
+  testWidgets('el luchador de una escena, vestido de cada deporte y de calle', (tester) async {
+    await tester.runAsync(() async {
+      await cargarTexturasDeEscena(vestidos: true);
+      for (final Deporte d in Deporte.values) {
+        for (final PoseDeCine p in PoseDeCine.values) {
+          final l = luchadorDeEscena('Juan Prueba', const Color(0xFFC0342B), p, alto: 120, deporte: d, fase: 0.3);
+          expect(l.imagen.width, greaterThan(0), reason: '${d.name} ${p.name}');
+          expect(l.pecho.dy, lessThan(l.pies.dy), reason: '${d.name} ${p.name}');
+          l.dispose();
+        }
+      }
+      final calle = luchadorDeEscena('Juan Prueba', const Color(0xFFC0342B), PoseDeCine.espera,
+          alto: 120, camiseta: const Color(0xFF2A3350));
+      expect(calle.imagen.height, greaterThan(0));
+      calle.dispose();
+    });
+    expect(tester.takeException(), isNull);
+  });
 
   test('de ganar un título, solo una por noche; las demás, una de cada', () {
     final List<Cine> cola = [];

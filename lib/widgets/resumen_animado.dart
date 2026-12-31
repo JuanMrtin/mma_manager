@@ -68,6 +68,9 @@ class ResumenAnimado extends StatefulWidget {
   /// dibujado: el 3D es la jaula de MMA y sus guantillas.
   static LugarDelVideo lugar = LugarDelVideo.jaula;
 
+  /// El boxeo se pelea calzado; en el ring de las patadas, descalzo.
+  static bool conBotas = false;
+
   /// Dónde se celebra, según la promotora (lo pone la pantalla del combate).
   static Recinto recinto = Recinto.deSiempre;
 
@@ -736,6 +739,9 @@ const _Postura _atrapado2P =
 const _Postura _estrangulaP =
     _Postura(y: 0.1, tronco: 10, cabeza: 20, hD: 97, cD: -102, hT: 150, cT: -114, mD: 100, rD: 60, mT: 95, rT: 55);
 const _Postura _victoriaP = _Postura(tronco: -5, cabeza: -15, hD: 172, cD: 178, hT: 168, cT: 182, mD: 10, rD: 0, mT: -10, rT: 0);
+/// Celebrando en una cinemática: los brazos en V, para que la cara se vea y el
+/// cinturón quede cogido por las dos puntas.
+const _Postura _victoriaDeCine = _Postura(tronco: -3, cabeza: -8, hD: 148, cD: 168, hT: 212, cT: 194, mD: 12, rD: 0, mT: -12, rT: 0);
 const _Postura _victoria2P = _Postura(tronco: 0, cabeza: -8, hD: 160, cD: 150, hT: 35, cT: 140, mD: 24, rD: -10, mT: -20, rT: -18);
 const _Postura _abatidoP = _Postura(tronco: 22, cabeza: 38, hD: 6, cD: 2, hT: -6, cT: 0, mD: 6, rD: 0, mT: -6, rT: 0);
 const _Postura _esperaP = _Postura(tronco: 3, cabeza: 0, hD: 12, cD: 18, hT: -6, cT: 8, mD: 8, rD: 0, mT: -8, rT: 0);
@@ -4878,6 +4884,15 @@ class _Escena extends CustomPainter {
         sudor(h.cadera, rodilla, 0.62, 0.92, 0.04, 0.006, lejos);
         sudor(rodilla, pie, 0.14, 0.62, 0.026, 0.005, lejos);
       });
+      // Las botas, hasta media espinilla, con su tira arriba.
+      final Color? deBota = ResumenAnimado.conBotas ? const Color(0xFF1E1C22) : null;
+      if (deBota != null) {
+        final Color cuero = tono(deBota);
+        _capa(c, [pieza(Offset.lerp(rodilla, pie, 0.62)!, pie, 0.064, 0.051)], tinta, cuero,
+            material: _Material.cuero, brillo: false);
+        _capa(c, [pieP], tinta, cuero, material: _Material.cuero, brillo: false);
+        _pincel(c, en(rodilla, pie, 0.66, 0.036), en(rodilla, pie, 0.66, -0.036), 0.009, tono(const Color(0xFFE9E4DC)));
+      }
       // El pantalón: una sola pieza de la cinturilla, recta, al bajo de la
       // pernera, también recto, que envuelve toda la cadera (y el glúteo) sea
       // cual sea el ángulo del muslo. Sin contorno arriba, donde se junta con
@@ -6269,7 +6284,7 @@ LuchadorDeCine dibujarLuchadorDeCine(String nombre, Color esquina, PoseDeCine po
   final _Aspecto a = aspecto != null ? _Aspecto.elegido(aspecto, esquina, Senales.registro[nombre]) : _Aspecto.de(nombre, esquina);
   final _Postura p = switch (pose) {
     PoseDeCine.guardia => _guardia(0, 1, 0.3),
-    PoseDeCine.victoria => _victoriaP,
+    PoseDeCine.victoria => _victoriaDeCine,
     PoseDeCine.espera => _esperaP,
     PoseDeCine.andar => _paso(fase),
   };

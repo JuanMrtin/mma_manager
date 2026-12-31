@@ -1,6 +1,7 @@
-// Los momentos grandes que se ven como una escena: salir a la jaula, ganar un
-// cinturón, defenderlo, el oro, el debut, firmar, retirarte, abrir tu gimnasio,
-// casarte y tener un hijo. El jugador (diciembre de 2026): "animaciones como
+// Los momentos grandes que se ven como una escena: salir a la jaula (y el cara a
+// cara con el rival), ganar un cinturón, el segundo peso, defenderlo, el oro, el
+// debut, firmar, retirarte, volver, abrir tu gimnasio, tu pupilo campeón, tu
+// hijo peleador, el más rico, casarte y tener un hijo. El jugador (diciembre de 2026): "animaciones como
 // cuando ganas un cinturón... cinemáticas chulas, nada cutre y que vayan
 // fluidas".
 //
@@ -23,11 +24,20 @@ enum TipoDeCine {
   boda,
   hijo,
   portada,
+  doble,
+  pupilo,
+  heredero,
+  rico,
+  regreso,
 }
 
 /// Las de ganar algo: de la misma noche, una sola.
 bool esCineDeTitulo(TipoDeCine t) =>
-    t == TipoDeCine.campeon || t == TipoDeCine.retenido || t == TipoDeCine.interino || t == TipoDeCine.oro;
+    t == TipoDeCine.campeon ||
+    t == TipoDeCine.doble ||
+    t == TipoDeCine.retenido ||
+    t == TipoDeCine.interino ||
+    t == TipoDeCine.oro;
 
 class Cine {
   const Cine({
@@ -44,6 +54,10 @@ class Cine {
     this.deporte,
     this.porTitulo = false,
     this.portada,
+    this.junto = '',
+    this.recordRival = '',
+    this.apodoRival = '',
+    this.antes,
   });
 
   final TipoDeCine tipo;
@@ -67,6 +81,15 @@ class Cine {
 
   /// La portada de revista de ese título (lib/portadas.dart).
   final Portada? portada;
+
+  /// Quien sale a su lado: tú, junto a tu pupilo o a tu hijo.
+  final String junto;
+
+  /// Para el cara a cara de la salida a la jaula.
+  final String recordRival, apodoRival;
+
+  /// El cinturón que ya tenías, al ser campeón de dos pesos.
+  final Portada? antes;
 }
 
 /// Lo que se junta en la cola: como mucho unas pocas, y de ganar un título una.

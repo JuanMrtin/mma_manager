@@ -13,6 +13,7 @@ import '../theme/marca.dart';
 import '../vitrina.dart' show Ambito, TipoDePieza;
 import 'cinturon_ui.dart' show dibujarPiezaDeCine;
 import 'kit.dart';
+import 'figura_de_cine.dart';
 import 'resumen_animado.dart';
 import 'tx.dart';
 
@@ -39,15 +40,15 @@ class _PortadaDeRevistaState extends State<PortadaDeRevista> {
   }
 
   Future<void> _dibuja() async {
-    await cargarTexturasDeCine();
-    if (!mounted) return;
     final Portada p = widget.portada;
+    await cargarTexturasDeEscena(vestidos: p.deporte != null);
+    if (!mounted) return;
     final double dpr = View.of(context).devicePixelRatio;
     // Lo justo para como se va a ver: una miniatura no necesita mil píxeles.
     final double alto = min(_alto * 0.62 * widget.ancho / _ancho * dpr, 620);
     setState(() {
-      _figura = dibujarLuchadorDeCine(p.nombre, AppTheme.skin.primary, PoseDeCine.victoria,
-          alto: alto, aspecto: p.aspecto);
+      _figura = luchadorDeEscena(p.nombre, AppTheme.skin.primary, PoseDeCine.victoria,
+          alto: alto, aspecto: p.aspecto, deporte: p.deporte);
       _cinto = dibujarPiezaDeCine(
         tipo: p.titular == '¡ORO!' ? TipoDePieza.medalla : TipoDePieza.cinturon,
         ambito: p.interino ? Ambito.interino : Ambito.mundial,

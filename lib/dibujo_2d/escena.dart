@@ -522,6 +522,9 @@ const _Postura _estrangulaP =
     _Postura(y: 0.1, tronco: 10, cabeza: 20, hD: 97, cD: -102, hT: 150, cT: -114, mD: 100, rD: 60, mT: 95, rT: 55);
 const _Postura _victoriaP = _Postura(tronco: -5, cabeza: -15, hD: 172, cD: 178, hT: 168, cT: 182, mD: 10, rD: 0, mT: -10, rT: 0);
 const _Postura _victoria2P = _Postura(tronco: 0, cabeza: -8, hD: 160, cD: 150, hT: 35, cT: 140, mD: 24, rD: -10, mT: -20, rT: -18);
+/// Celebrando en una cinemática: los brazos en V, para que la cara se vea y el
+/// cinturón quede cogido por las dos puntas.
+const _Postura _victoriaDeCine = _Postura(tronco: -3, cabeza: -8, hD: 148, cD: 168, hT: 212, cT: 194, mD: 12, rD: 0, mT: -12, rT: 0);
 const _Postura _abatidoP = _Postura(tronco: 22, cabeza: 38, hD: 6, cD: 2, hT: -6, cT: 0, mD: 6, rD: 0, mT: -6, rT: 0);
 const _Postura _esperaP = _Postura(tronco: 3, cabeza: 0, hD: 12, cD: 18, hT: -6, cT: 8, mD: 8, rD: 0, mT: -8, rT: 0);
 
@@ -2421,6 +2424,9 @@ class _Aspecto {
   /// empeineras con espinillera y guantillas.
   Color? casco, espinillera, manopla;
 
+  /// Las zapatillas de quien va de calle (cinemáticas); descalzo, null.
+  Color? calzado;
+
   /// Qué lleva en las manos: null, nada; 0, guantillas de MMA; 1, guantes.
   int? manos = 0;
 
@@ -4199,7 +4205,9 @@ class _Escena extends CustomPainter {
       final Color? largo = a.ropaPiernas;
       if (largo != null) {
         final Color tela = tono(largo);
-        _capa(c, [pieP], tinta, piel, material: _Material.piel);
+        final Color? zapato = a.calzado;
+        _capa(c, [pieP], tinta, zapato == null ? piel : tono(zapato),
+            material: zapato == null ? _Material.piel : _Material.cuero);
         _capa(c, [muslo, espinilla], tinta, tela, material: _Material.tela, brillo: false, dentro: (_) {
           final Color arruga = _enSombra(tela).withValues(alpha: 0.7);
           _pincel(c, en(h.cadera, rodilla, 0.55, 0.05), en(h.cadera, rodilla, 0.98, -0.02), 0.006, arruga);
@@ -4241,6 +4249,15 @@ class _Escena extends CustomPainter {
         sudor(h.cadera, rodilla, 0.62, 0.92, 0.04, 0.006, lejos);
         sudor(rodilla, pie, 0.14, 0.62, 0.026, 0.005, lejos);
       });
+      // Las botas, hasta media espinilla, con su tira arriba.
+      final Color? deBota = a.calzado;
+      if (deBota != null) {
+        final Color cuero = tono(deBota);
+        _capa(c, [pieza(Offset.lerp(rodilla, pie, 0.62)!, pie, 0.064, 0.051)], tinta, cuero,
+            material: _Material.cuero, brillo: false);
+        _capa(c, [pieP], tinta, cuero, material: _Material.cuero, brillo: false);
+        _pincel(c, en(rodilla, pie, 0.66, 0.036), en(rodilla, pie, 0.66, -0.036), 0.009, tono(const Color(0xFFE9E4DC)));
+      }
       // El pantalón: una sola pieza de la cinturilla, recta, al bajo de la
       // pernera, también recto, que envuelve toda la cadera (y el glúteo) sea
       // cual sea el ángulo del muslo. Sin contorno arriba, donde se junta con
@@ -5679,4 +5696,82 @@ class _Retrato extends CustomPainter {
 
   @override
   bool shouldRepaint(_Retrato o) => o.rebote != rebote || !identical(o.a, a) || o.busto != busto;
+}
+
+// ── Para las cinemáticas (widgets/figura_de_cine.dart) ──
+
+/// Las texturas de este dibujo, cargadas antes de pintar.
+Future<void> cargarTexturasDe2D() => _Texturas.cargar();
+
+/// Un paso de [fase] (de 0 a 1): la rodilla se dobla al adelantar la pierna.
+_Postura _pasoDeCine(double fase) {
+  final double a = fase * 2 * pi;
+  double muslo(double x) => 24 * sin(x);
+  double espinilla(double x) => muslo(x) - 6 - 36 * max(0.0, cos(x));
+  return _Postura(
+      tronco: 5, cabeza: -4,
+      hD: -20 * sin(a), cD: -20 * sin(a) + 22, hT: 20 * sin(a), cT: 20 * sin(a) + 22,
+      mD: muslo(a), rD: espinilla(a), mT: muslo(a + pi), rT: espinilla(a + pi));
+}
+
+/// [nombre] vestido como toca y ya dibujado como imagen: con la ropa de
+/// [deporte] o, si se da [camiseta], de calle. [pose]: 0 guardia, 1 victoria,
+/// 2 de pie, 3 andando (en su [fase]). Las posiciones, en píxeles de la imagen.
+({ui.Image imagen, Offset pies, Offset manoD, Offset manoT, Offset pecho, double u}) dibujarVestidoDeCine(
+    String nombre, Color esquina, int pose,
+    {required double alto,
+    double fase = 0,
+    AspectoElegido? aspecto,
+    Deporte? deporte,
+    bool azul = false,
+    Color? camiseta,
+    Color? pantalon}) {
+  final Color color = deporte == null || camiseta != null ? esquina : (azul ? _esquinaAzul : _esquinaRoja);
+  final _Aspecto a = aspecto != null
+      ? _Aspecto.elegido(aspecto, color, Senales.registro[nombre], pantalonElegido[nombre])
+      : _Aspecto.de(nombre, color);
+  if (camiseta != null) {
+    // Quien no pelea: camiseta, pantalón largo y zapatillas.
+    a.manos = null;
+    a.ropaTronco = a.ropaBrazos = camiseta;
+    a.ropaPiernas = pantalon ?? const Color(0xFF23222A);
+    a.calzado = const Color(0xFF17151A);
+  } else if (deporte != null) {
+    _vestir(a, deporte, color, azul: azul);
+  }
+  final _Huesos h = _Huesos.de(switch (pose) {
+    1 => _victoriaDeCine,
+    2 => _esperaP,
+    3 => _pasoDeCine(fase),
+    _ => _guardia(0, 1, 0.3),
+  });
+  final _Escena e = _Escena(_Fotograma(
+    seg: 0, lento: 0, cortinilla: -1, dueleActor: 0, dueleReceptor: 0, zoom: 1,
+    foco: Offset.zero, temblor: Offset.zero, actor: h, receptor: h, arbitro: null,
+    capas: _Capas.normal, atrasDelante: 0, guantesEncima: const [], soloHombro: false,
+    arcos: const [], apuro: 0, dondeAprieta: null, aspectoActor: a, aspectoReceptor: a,
+    efectos: const [], fogonazo: 0, rayos: 0, segRotulo: 0, confeti: 0,
+    colorConfeti: Colors.transparent, bullicio: 0,
+  ));
+  final double u = alto;
+  final int ancho = (u * 1.1).ceil(), largo = (u * 1.5).ceil();
+  final Offset pies = Offset(u * 0.55, u * 1.44);
+  _Escena._pixelesDeCabeza = u;
+  final ui.PictureRecorder grabadora = ui.PictureRecorder();
+  final Canvas c = Canvas(grabadora, Rect.fromLTWH(0, 0, ancho.toDouble(), largo.toDouble()));
+  c.translate(pies.dx, pies.dy);
+  c.scale(u);
+  e._luchador(c, h, a, 0);
+  final ui.Picture dibujo = grabadora.endRecording();
+  final ui.Image imagen = dibujo.toImageSync(ancho, largo);
+  dibujo.dispose();
+  Offset enImagen(Offset o) => pies + o * u;
+  return (
+    imagen: imagen,
+    pies: pies,
+    manoD: enImagen(h.punoD),
+    manoT: enImagen(h.punoT),
+    pecho: enImagen(Offset.lerp(h.cuello, h.cadera, 0.28)!),
+    u: u,
+  );
 }
