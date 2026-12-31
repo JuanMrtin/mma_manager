@@ -142,6 +142,7 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
   m.arbitro = null;
   m.plano(0);
   double libre = 0;
+  final List<String> sitios = ['empieza:${m.sitio.name}'];
   for (int i = 0; i < sucesos.length; i++) {
     final Suceso s = sucesos[i];
     final bool porSumision = i > 0 && sucesos[i - 1].accion == Accion.intentoDeSumision;
@@ -159,6 +160,7 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
               (i + 1 < sucesos.length && sucesos[i + 1].accion == Accion.finDeLaPelea && sucesos[i + 1].quien == s.quien));
       m.accion(s, cierra, i);
     }
+    sitios.add('${s.accion.name}/${s.gesto?.name ?? ''}>${m.sitio.name}');
   }
   final bool acabada =
       sucesos.isNotEmpty && (sucesos.last.accion == Accion.finDeLaPelea || sucesos.last.accion == Accion.celebracion);
@@ -170,7 +172,7 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
     m.clave(total, m.neutro());
     m.plano(total);
   }
-  if (relato != null) return _recorre(peor, m, total, sucesos, deporte, caso);
+  if (relato != null) return _recorre(peor, m, total, sucesos, deporte, '$caso $sitios');
   estado
     ..sitio = m.sitio
     ..arriba = m.arriba
