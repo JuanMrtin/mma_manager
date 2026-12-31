@@ -26,7 +26,7 @@ jobs:
           - karate,taekwondo,boxeoAmateur
           - muayAmateur,fullContact,lethwei
           - universitaria,soloSumision,combateDeSuelo
-        semilla: [201, 301]
+        semilla: [401, 501]
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -69,7 +69,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build/vidas
-          COMIENZO='${{ matrix.comienzo }}' SEMILLA=${{ strategy.job-index }} CUANTAS=12 TOQUES=500 MINUTOS=28 \
+          COMIENZO='${{ matrix.comienzo }}' SEMILLA=$(( ${{ strategy.job-index }} + 40 )) CUANTAS=12 TOQUES=500 MINUTOS=28 \
             SALIDA=build/vidas/dedos${{ strategy.job-index }}.txt flutter test tool/sim/dedos_test.dart 2>&1 | grep -v "^\s*#" | tail -60
       - uses: actions/upload-artifact@v4
         if: always()

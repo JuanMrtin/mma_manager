@@ -28,7 +28,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build/vidas
-          DESDE=${{ matrix.desde }} SEMILLA=7 MINUTOS=45 SALIDA=build/vidas/t-${{ matrix.desde }}.txt \
+          DESDE=${{ matrix.desde }} SEMILLA=29 MINUTOS=45 SALIDA=build/vidas/t-${{ matrix.desde }}.txt \
             flutter test tool/sim/transiciones_test.dart 2>&1 | tail -40
       - uses: actions/upload-artifact@v4
         if: always()
