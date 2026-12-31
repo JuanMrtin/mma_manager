@@ -2834,8 +2834,6 @@ extension _Gestos on _Montador {
         // Empieza ya de costado: desde boca abajo el cuerpo giraba por el aire.
         posSuelo = FightState.groundSideControl;
         arriba = q;
-        verComoEstan();
-        clave(ini, neutro());
         final _Postura aplasta = _pechoAPechoP.con(tronco: 80, y: 0.17).en(0.22);
         final _Postura pegado = _abajo2P.en(0.30, -1);
         coge(0.10, 0.52, const [_Agarre(_Parte.manoD, _Blanco.pecho), _Agarre(_Parte.manoT, _Blanco.brazoD)]);

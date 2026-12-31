@@ -1148,7 +1148,9 @@ class _Movimiento {
     final _Postura? p = l[i];
     if (i >= n || p == null) return p;
     final _Postura? q = l[i + 1];
-    return q == null ? p : _Postura.lerp(p, q, f - i);
+    // Entre dos muestras, un ángulo escrito con una vuelta de más no da la
+    // vuelta: se lee por el camino corto.
+    return q == null ? p : _Postura.lerp(p, p.mira * q.mira < 0 ? q : q.cercaDe(p), f - i);
   }
 
   /// Cómo están los tres en el instante [t] del guion.
