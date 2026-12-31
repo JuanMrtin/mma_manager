@@ -145,6 +145,12 @@ class _Postura {
 
   static _Postura lerp(_Postura a, _Postura b, double f) {
     double l(double p, double q) => p + (q - p) * f;
+    // De pie, quien se gira pasa por «de frente». Abajo no: un cuerpo tumbado
+    // que cambiaba de lado se plegaba sobre sí mismo.
+    if (a.mira * b.mira < 0 && (a.alto < _altoDeAbajo || b.alto < _altoDeAbajo)) {
+      final _Postura m = lerp(a, b.alOtroLado(), f);
+      return f < 0.5 ? m : m.alOtroLado();
+    }
     return _Postura(
       x: l(a.x, b.x), y: l(a.alto, b.alto), mira: l(a.mira, b.mira),
       tronco: l(a.tronco, b.tronco), cabeza: l(a.cabeza, b.cabeza),
@@ -152,6 +158,33 @@ class _Postura {
       mD: l(a.mD, b.mD), rD: l(a.rD, b.rD), mT: l(a.mT, b.mT), rT: l(a.rT, b.rT),
     );
   }
+
+  /// La misma silueta mirando al otro lado.
+  _Postura alOtroLado() => _Postura(
+      x: x, y: y, mira: -mira, tronco: -tronco, cabeza: -cabeza,
+      hD: -hD, cD: -cD, hT: -hT, cT: -cT, mD: -mD, rD: -rD, mT: -mT, rT: -rT);
+}
+
+/// Por debajo de esta altura de cadera se está abajo: sentado, de rodillas o
+/// tumbado.
+const double _altoDeAbajo = 0.36;
+
+/// La rodilla que une [cadera] con [pie], del mismo lado que estaba y sin
+/// hundirse en la lona.
+Offset _rodillaSobreLaLona(Offset cadera, Offset pie, Offset antes) {
+  final Offset d = pie - cadera;
+  final double dist = d.distance;
+  if (dist < 1e-6) return antes;
+  final Offset medio = cadera + d / 2;
+  final double alto = sqrt(max(0.0, _lMuslo * _lMuslo - dist * dist / 4));
+  Offset n = Offset(-d.dy, d.dx) / dist;
+  if ((antes - medio).dx * n.dx + (antes - medio).dy * n.dy < 0) n = -n;
+  Offset r = medio + n * alto;
+  if (r.dy > 0) {
+    final Offset otra = medio - n * alto;
+    r = otra.dy <= 0 ? otra : Offset(r.dx, 0);
+  }
+  return r;
 }
 
 /// Lo mínimo que se dobla una rodilla: ni de pie va bloqueada.
@@ -189,12 +222,23 @@ class _Huesos {
     final Offset cuello = cadera + eje * _lTronco;
     final Offset hombro = cadera + eje * (_lTronco * 0.88);
     final Offset arribaCab = arriba(p.tronco + p.cabeza);
-    final Offset cabeza = cuello + arribaCab * (_lCuello + _rCabeza);
-    final Offset codoD = hombro + abajo(p.hD) * _lBrazo, codoT = hombro + abajo(p.hT) * _lBrazo;
+    // Nada atraviesa la lona: a medio camino entre dos posturas, los pies, las
+    // manos o la cabeza se quedaban por debajo del suelo.
+    Offset sobre(Offset o, [double margen = 0]) => o.dy > -margen ? Offset(o.dx, -margen) : o;
+    final Offset cabeza = sobre(cuello + arribaCab * (_lCuello + _rCabeza), 0.05);
+    final Offset codoD = sobre(hombro + abajo(p.hD) * _lBrazo), codoT = sobre(hombro + abajo(p.hT) * _lBrazo);
     final (double mD, double rD) = _rodillaNatural(p.mD, p.rD);
     final (double mT, double rT) = _rodillaNatural(p.mT, p.rT);
-    final Offset rodD = cadera + abajo(mD) * _lMuslo, rodT = cadera + abajo(mT) * _lMuslo;
-    final Offset pieD = rodD + abajo(rD) * _lEspinilla, pieT = rodT + abajo(rT) * _lEspinilla;
+    Offset rodD = cadera + abajo(mD) * _lMuslo, rodT = cadera + abajo(mT) * _lMuslo;
+    Offset pieD = rodD + abajo(rD) * _lEspinilla, pieT = rodT + abajo(rT) * _lEspinilla;
+    if (pieD.dy > 0.004 || rodD.dy > 0.004) {
+      pieD = sobre(pieD);
+      rodD = _rodillaSobreLaLona(cadera, pieD, rodD);
+    }
+    if (pieT.dy > 0.004 || rodT.dy > 0.004) {
+      pieT = sobre(pieT);
+      rodT = _rodillaSobreLaLona(cadera, pieT, rodT);
+    }
     // La punta sigue a la espinilla en el aire; con el pie en la lona y la
     // pierna de pie, se queda plana (el pie pisa, no se clava).
     Offset punta(Offset pie, double r) {
@@ -205,8 +249,8 @@ class _Huesos {
 
     return _Huesos(
       cadera, cuello, hombro, cabeza,
-      codoD, codoD + abajo(p.cD) * _lAntebrazo,
-      codoT, codoT + abajo(p.cT) * _lAntebrazo,
+      codoD, sobre(codoD + abajo(p.cD) * _lAntebrazo),
+      codoT, sobre(codoT + abajo(p.cT) * _lAntebrazo),
       rodD, pieD, punta(pieD, rD),
       rodT, pieT, punta(pieT, rT),
       arribaCab, p.mira,
@@ -1124,6 +1168,9 @@ class _Simulador {
   /// Los ángulos y lo deprisa que van.
   List<double>? _x, _v;
 
+  /// Hacia qué lado miraba la clave y hacia dónde mira el árbitro.
+  double? _lado, _miraJuez;
+
   /// Los pies: dónde pisa cada uno y, si está dando un paso, desde dónde y cuándo.
   final List<Offset?> pisa = [null, null];
   final List<Offset> desde = [Offset.zero, Offset.zero];
@@ -1157,9 +1204,20 @@ class _Simulador {
       _x = x = null;
       return;
     }
+    // Abajo y de golpe del otro lado: es la misma silueta escrita al revés, así
+    // que los muelles se dan la vuelta con ella.
+    final double lado = k.mira < 0 ? -1 : 1;
+    if (x != null && v != null && k.mira.abs() > 0.95 && _lado != null && _lado != lado && k.alto < _altoDeAbajo) {
+      for (int c = 0; c < x.length; c++) {
+        x[c] = -x[c];
+        v[c] = -v[c];
+      }
+    }
+    if (k.mira.abs() > 0.95) _lado = lado;
     // Lo que pide cada muelle, mirando un poco por delante.
+    _Postura deEsteLado(_Postura p) => p.mira * k.mira < 0 && min(p.alto, k.alto) < _altoDeAbajo ? p.alOtroLado() : p;
     final Map<double, List<double>> delante = {
-      for (final d in distintos) d: _angulos(_Movimiento._de(g.en(min(1, t + d)), quien) ?? k),
+      for (final d in distintos) d: _angulos(deEsteLado(_Movimiento._de(g.en(min(1, t + d)), quien) ?? k)),
     };
     final List<double> objetivo = [for (int c = 0; c < 10; c++) delante[adelanto[c]]![c]];
     final bool enredados = g.capasEn(t) != _Capas.normal;
@@ -1251,6 +1309,12 @@ class _Simulador {
       final (_Postura a, _Postura b, _) = g.en(t);
       final double hacia = (a.x + b.x) / 2 - xs;
       if (hacia.abs() > 0.3) mira = hacia > 0 ? 1 : -1;
+      // Girarse le lleva un cuarto de segundo: de un fotograma a otro, la
+      // cabeza le saltaba medio cuerpo.
+      final double paso = dur / n * 8;
+      final double antes = _miraJuez ?? mira;
+      mira = antes + (mira - antes).clamp(-paso, paso);
+      _miraJuez = mira;
     }
     _Postura p = _conAngulos(k, x, y).en(xs, mira);
     // Los pies: de pie pisan siempre; solo en una carrera o un salto se sueltan.
