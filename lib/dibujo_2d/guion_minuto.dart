@@ -71,10 +71,11 @@ class CuentasDePelea {
 
 /// Cómo acaba la pelea, si acaba en este minuto.
 class FinDeLaPelea2D {
-  const FinDeLaPelea2D({required this.gana, this.porGolpe = false, this.porLlave = false, this.cae = false, this.arma});
+  const FinDeLaPelea2D(
+      {required this.gana, this.porGolpe = false, this.porLlave = false, this.cae = false, this.arma, this.motivo = 0});
 
   /// Lo que dice el motor que ha pasado; [ganaA] null, sin ganador.
-  factory FinDeLaPelea2D.del(String metodo, bool? ganaA, ArmaDeFinal? arma) {
+  factory FinDeLaPelea2D.del(String metodo, bool? ganaA, ArmaDeFinal? arma, {ZonaLesionPelea? zona}) {
     final bool aLosPuntos = metodo == 'DEC' || metodo == 'DRAW' || metodo == 'NC';
     final bool llave = metodo == 'SUB';
     // Toalla, cortes, lesión o descalificación paran la pelea sin golpe final.
@@ -85,6 +86,17 @@ class FinDeLaPelea2D {
       porLlave: llave,
       cae: metodo == 'KO',
       arma: arma,
+      motivo: switch (metodo) {
+        'TKO (Lesión)' => switch (zona) {
+            ZonaLesionPelea.mano || ZonaLesionPelea.hombro => 3,
+            ZonaLesionPelea.costillas => 4,
+            _ => 2,
+          },
+        'TKO (Cortes)' => 5,
+        'TKO (Toalla)' => 6,
+        'DQ' => 7,
+        _ => 0,
+      },
     );
   }
 
@@ -95,6 +107,10 @@ class FinDeLaPelea2D {
   /// [cae]: se queda en la lona (un KO); si no, lo para el árbitro de pie.
   final bool porGolpe, porLlave, cae;
   final ArmaDeFinal? arma;
+
+  /// Por qué no puede seguir, sin golpe final: 2 la pierna, 3 el brazo, 4 las
+  /// costillas, 5 un corte, 6 la toalla, 7 descalificado; 0, nada de eso.
+  final int motivo;
 }
 
 /// Lo que se puede hacer en cada deporte al pegar. Null es MMA.
@@ -356,7 +372,7 @@ Tramo guionDelMinuto({
       final bool patada = x == Accion.patadaBaja || x == Accion.patadaCuerpo || x == Accion.patadaAlta;
       final bool flojo = t.acierta && !t.limpio;
       // Con sitio para verlo entrar y para ver lo que le hace al otro.
-      final double ritmo = patada ? 1.0 : (i == 0 ? 1.1 : 0.96) * (flojo ? 0.9 : 1);
+      final double ritmo = patada ? 1.12 : (i == 0 ? 1.22 : 1.08) * (flojo ? 0.9 : 1);
       pasos.add(paso(q, x, p,
           acierta: t.acierta,
           zona: t.zona,
@@ -455,10 +471,6 @@ Tramo guionDelMinuto({
             ritmo: i > 0 ? 0.9 : 1.1,
             suma: Suma(golpes: cuenta, limpios: cuenta, caidas: ultimo && caeAlFinal ? 1 : 0)));
       }
-    } else {
-      // Lo paran el médico, la esquina o las reglas: sin golpe final, el árbitro
-      // se mete con quien no sigue.
-      pasos.add(paso(1 - gana, Accion.amonestacion, p, variante: 5));
     }
   }
 
@@ -496,9 +508,16 @@ Tramo guionDelMinuto({
       final bool tira = fin.porLlave || (fin.porGolpe && fin.cae && !_enElSueloDe(p));
       // La parada se ve como tal: llega el árbitro y lo para.
       guion.add(Suceso(ms, gana, tira ? Accion.finDeLaPelea : Accion.celebracion,
-          posicion: p, variante: tira ? null : 1,
-          // En el ring, un K.O. lleva su cuenta.
-          ritmo: tira && !armas.suelo ? 1.35 : 1));
+          posicion: p, variante: tira ? null : (fin.motivo == 0 ? 1 : fin.motivo),
+          // En el ring, un K.O. lleva su cuenta; y quien no puede seguir se ve
+          // con calma.
+          ritmo: tira
+              ? (armas.suelo ? 1 : 1.35)
+              : switch (fin.motivo) {
+                  0 => 1,
+                  2 || 3 || 4 => 2.3,
+                  _ => 2,
+                }));
     } else {
       guion.add(Suceso(ms, manda, Accion.separacion, posicion: FightState.standing));
     }

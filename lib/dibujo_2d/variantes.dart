@@ -88,7 +88,7 @@ const _Postura _altaSaltoP =
 const _Postura _codoSubeP = _Postura(tronco: 2, cabeza: -10, hD: 40, cD: 164, hT: 140, cT: 270, mD: 30, rD: -6, mT: -24, rT: -18);
 
 // ── Cómo encaja ──
-const _Postura _caraGiradaP = _Postura(tronco: -10, cabeza: -48, hD: 18, cD: 60, hT: 60, cT: 90, mD: 20, rD: 0, mT: -34, rT: -20);
+const _Postura _caraGiradaP = _Postura(tronco: -8, cabeza: -30, hD: 18, cD: 60, hT: 60, cT: 90, mD: 20, rD: 0, mT: -34, rT: -20);
 const _Postura _cojeaP = _Postura(y: 0.42, tronco: 22, cabeza: 14, hD: 34, cD: 110, hT: 12, cT: 100, mD: 54, rD: -30, mT: -20, rT: -30);
 const _Postura _apartaP = _Postura(tronco: 2, cabeza: -4, hD: 88, cD: 120, hT: 34, cT: 166, mD: 26, rD: 2, mT: -26, rT: -14);
 const _Postura _ladeoP =

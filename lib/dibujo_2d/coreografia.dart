@@ -315,11 +315,11 @@ class _Montador {
   _Postura _ronda(double centro, double ms) {
     final double reloj = (msAntes + ms) / 1000;
     // Con ellos contra la reja, siempre por dentro.
-    final double s = pared != 0 ? -pared.toDouble() : (sin(reloj * 0.4 + desfase) >= 0 ? 1.0 : -1.0);
-    final double lejos = switch (sitio) { _Sitio.pie => 0.86, _Sitio.clinch => 0.68, _Sitio.suelo => 0.74 } +
+    final double s = pared != 0 ? -pared.toDouble() : (sin(reloj * 0.13 + desfase) >= 0 ? 1.0 : -1.0);
+    final double lejos = switch (sitio) { _Sitio.pie => 0.86, _Sitio.clinch => 0.70, _Sitio.suelo => 0.90 } +
         0.07 * sin(reloj * 1.3 + desfase);
     final _Postura p = switch (sitio) {
-      _Sitio.suelo => _juezAgachadoP,
+      _Sitio.suelo => _juezSueloP,
       _Sitio.clinch => _juezAtentoP.con(tronco: 24, cabeza: -16),
       _Sitio.pie => _juezAtentoP,
     };
@@ -642,7 +642,9 @@ class _Montador {
         if (pared != 0 && pared != haciaElOtro) arrimar(ini, 0);
         if (pared == 0 && turno('derriboEnElBorde', s.asalto) % 3 == 0) arrimar(ini, haciaElOtro);
         clave(ini, neutro());
-        final int cual = s.variante ?? turno('derribo') % 7;
+        // Con golpes (jaula y ring), nada de voltearlo por los aires: se cruzaban
+        // los cuerpos. Se le lleva abajo pegado a él.
+        final int cual = s.variante ?? (estilo.agarra ? turno('derribo') % 7 : const [1, 5, 3, 12, 13, 7][turno('derribo') % 6]);
         // Como de verdad: baja el nivel, entra pegado, le quita el apoyo y
         // caen los dos juntos. Levantar, lo justo, y solo en algunos.
         // Entre la entrada y la caída se pelea: el otro se resiste.
@@ -914,7 +916,8 @@ class _Montador {
         };
         clave(ini + d * 0.14, _lados(q, tumba.en(-0.04 + x), _guardia(0.30 + x, -1)), curva: Curves.easeIn);
         golpe(ini + d * 0.14, con, 1, q);
-        clave(ini + d * 0.32, _lados(q, _guardia(-0.14 + x), _cayendoP.en(0.40 + x, -1)), curva: Curves.easeIn);
+        clave(ini + d * 0.22, _lados(q, _guardia(-0.10 + x), _tambaleoP.con(y: 0.40, tronco: 10).en(0.36 + x, -1)));
+        clave(ini + d * 0.33, _lados(q, _guardia(-0.14 + x), _cayendoP.en(0.40 + x, -1)), curva: Curves.easeIn);
         if (deRing) {
           // Al rincón neutral el que la ha dado, y el árbitro le cuenta.
           final double donde = dir * (x + 0.70);
@@ -936,7 +939,7 @@ class _Montador {
           clave(ini + d * 0.46, _lados(q, _guardia(-0.14 + x), enElSuelo.en(0.44 + x, -1)), curva: Curves.easeIn);
           porrazo(ini + d * 0.46, 0.6, o);
           // Se echa encima a mirar si hay que pararlo, y se aparta si no.
-          arbitro = _juezAgachadoP.en(dir * (x + 0.76), -dir);
+          arbitro = _juezSueloP.en(dir * (x + 0.80), -dir);
           clave(ini + d * 0.72, _lados(q, _guardia(-0.16 + x, 1, 0.5), _rodillaP.en(0.44 + x, -1)));
           arbitro = null;
         }
@@ -1272,27 +1275,16 @@ class _Montador {
     final double ini = s.ms.toDouble(), d = s.dura.toDouble();
     final double lado = q == 0 ? 1 : -1;
     arrimar(ini, 0);
-    if (sitio == _Sitio.suelo && s.variante != 5) {
-      // En el suelo para el tiempo, se agacha, avisa y siguen donde estaban.
+    if (sitio == _Sitio.suelo) {
+      // En el suelo para el tiempo, avisa y siguen donde estaban.
       clave(ini, neutro());
-      arbitro = _arrodilladoP.con(tronco: 48, cabeza: 16, hD: 84, cD: 84).en(0.56 * lado, -lado);
+      arbitro = _juezInclinadoP.en(0.58 * lado, -lado);
       clave(ini + d * 0.30, neutro());
-      arbitro = _arrodilladoP.con(tronco: 30, hD: 165, cD: 178).en(0.60 * lado, -lado);
+      arbitro = _senalaP.en(0.64 * lado, -lado);
       clave(ini + d * 0.65, neutro());
       arbitro = null;
       clave(ini + d, neutro());
       apoyar(ini, s.fin.toDouble());
-      return;
-    }
-    if (sitio == _Sitio.suelo) {
-      // No puede seguir: se agacha a mirarle y llama al médico.
-      clave(ini, neutro());
-      arbitro = _arrodilladoP.con(tronco: 56, cabeza: 26, hD: 60, cD: 90).en(0.5 * lado, -lado);
-      clave(ini + d * 0.40, neutro());
-      arbitro = _arrodilladoP.con(tronco: 40, hT: 160, cT: 176).en(0.5 * lado, -lado);
-      clave(ini + d * 0.75, neutro());
-      clave(ini + d, neutro());
-      arbitro = null;
       return;
     }
     clave(ini, neutro());
@@ -1302,17 +1294,7 @@ class _Montador {
     // Se mete en medio y los separa con un brazo a cada lado.
     arbitro = _separaP.en(0, lado);
     pon(0.22, _guardia(-0.46), _guardia(0.46, -1));
-    pon(0.34, _esperaP.en(-0.54), s.variante == 5 ? _abatidoP.en(0.52, -1) : _esperaP.en(0.54, -1));
-    if (s.variante == 5) {
-      // Para que lo miren: se acerca, le mira y llama al médico.
-      arbitro = _juezAtentoP.con(tronco: 24).en(0.20 * lado, lado);
-      pon(0.60, _esperaP.en(-0.56), _abatidoP.en(0.52, -1));
-      arbitro = _esperaP.con(hD: 158, cD: 176).en(0.12 * lado, lado);
-      pon(0.82, _esperaP.en(-0.56), _abatidoP.en(0.52, -1));
-      pon(1.0, _esperaP.en(-0.54), _abatidoP.en(0.52, -1));
-      arbitro = null;
-      return;
-    }
+    pon(0.34, _esperaP.en(-0.54), _esperaP.en(0.54, -1));
     // Se gira al que la ha hecho y le señala.
     arbitro = _senalaP.en(-0.06 * lado, -lado);
     pon(0.50, _abatidoP.en(-0.54), _esperaP.en(0.54, -1));
@@ -1336,9 +1318,9 @@ class _Montador {
     arrimar(ini, 0);
     clave(ini, neutro());
     // Se agacha a su lado y les da el toque.
-    arbitro = _arrodilladoP.con(tronco: 52, cabeza: 18, hD: 84, cD: 80).en(0.52 * lado, -lado);
+    arbitro = _juezInclinadoP.en(0.60 * lado, -lado);
     clave(ini + d * 0.22, neutro());
-    arbitro = _arrodilladoP.con(tronco: 62, cabeza: 22, hD: 96, cD: 90).en(0.46 * lado, -lado);
+    arbitro = _juezInclinadoP.con(tronco: 44, hD: 90, cD: 88).en(0.52 * lado, -lado);
     clave(ini + d * 0.30, neutro());
     cartel(ini + d * 0.25, '¡DE PIE!');
     // Se levantan y él se queda entre los dos con los brazos abiertos.
@@ -1362,7 +1344,12 @@ class _Montador {
     final int q = s.quien;
     final double ini = s.ms.toDouble(), d = s.dura.toDouble();
     final double lado = q == 0 ? 1 : -1;
-    final bool parada = s.variante == 1;
+    final int motivo = s.variante ?? 0;
+    if (motivo >= 2) {
+      _paradaPorDano(s, motivo);
+      return;
+    }
+    final bool parada = motivo == 1;
     arrimar(ini, 0);
     final bool enLaLona = sitio == _Sitio.suelo;
     final _Postura? juezAntes = arbitro ?? (claves.isEmpty ? null : claves.last.arbitro);
@@ -1377,18 +1364,18 @@ class _Montador {
       // Entra, se mete entre los dos y le sujeta: se acabó.
       arbitro = _juezAtentoP.con(tronco: 30).en(0.62 * lado, -lado);
       clave(ini + d * 0.16, neutro());
-      arbitro = _arrodilladoP.con(tronco: 58, hD: 108, cD: 80).en(0.30 * lado, -lado);
+      arbitro = _juezInclinadoP.en(0.40 * lado, -lado);
       clave(ini + d * 0.24, neutro());
       // Los brazos abriéndose y cruzándose: parado.
-      arbitro = _arrodilladoP.con(tronco: 40, hD: 120, cD: 150, hT: 96, cT: 40).en(0.24 * lado, -lado);
+      arbitro = _juezInclinadoP.con(tronco: 14, y: 0.46, hD: 92, cD: 92, hT: 80, cT: 60).en(0.36 * lado, -lado);
       clave(ini + d * 0.30, neutro());
-      arbitro = _arrodilladoP.con(tronco: 58, hD: 108, cD: 80, hT: 60, cT: 110).en(0.30 * lado, -lado);
+      arbitro = _juezInclinadoP.en(0.40 * lado, -lado);
       clave(ini + d * 0.36, neutro());
       sitio = _Sitio.pie;
       final _Postura sentado = _sentadoP.con(tronco: -20, cabeza: 34);
       pon(0.46, _arrodilladoP.en(-0.30), sentado.en(0.40, -1));
       // Se queda con el caído, atendiéndole.
-      arbitro = _arrodilladoP.con(tronco: 46, cabeza: 20, hD: 64, cD: 80).en(0.62 * lado, -lado);
+      arbitro = _juezInclinadoP.con(cabeza: 8, hD: 56, cD: 72, hT: 40, cT: 60).en(0.64 * lado, -lado);
       pon(0.56, _rodillaP.en(-0.34), sentado.en(0.42, -1));
       pon(0.66, _victoriaP.en(-0.44), sentado.en(0.42, -1));
       arbitro = enMedio;
@@ -1434,6 +1421,85 @@ class _Montador {
     }
   }
 
+  /// No puede seguir (lesión, corte, toalla o descalificación). Sin prisas:
+  /// se ve el daño, el árbitro para, el otro se aparta, le miran, el árbitro
+  /// cruza los brazos, y al final le levanta la mano al que gana.
+  /// [motivo]: 2 la pierna, 3 el brazo, 4 las costillas, 5 un corte, 6 la
+  /// toalla, 7 descalificado.
+  void _paradaPorDano(Suceso s, int motivo) {
+    final int q = s.quien;
+    final double ini = s.ms.toDouble(), d = s.dura.toDouble();
+    final double lado = q == 0 ? 1 : -1;
+    final bool enLaLona = sitio == _Sitio.suelo;
+    arrimar(ini, 0);
+    // El que no sigue, a la derecha del que gana.
+    void pon(double f, _Postura gana, _Postura herido, {Curve curva = Curves.easeInOut}) =>
+        clave(ini + d * f, _lados(q, gana, herido), curva: curva, capas: _Capas.normal);
+    _Postura juez(_Postura p, double px, [double mira = -1]) => p.en(px * lado, mira * lado);
+
+    // Cómo lo lleva según dónde le duele: el primer gesto, y cómo se queda.
+    final (_Postura queja, _Postura queda) = switch (motivo) {
+      2 => (_pataTocadaP, _sentadoHeridoP),
+      3 => (_brazoHeridoP, _brazoHeridoP.con(y: 0.44, tronco: 28)),
+      4 => (_dolorP, _arrodilladoP.con(tronco: 56, cabeza: 24, hD: 24, cD: 120, hT: 18, cT: 110)),
+      5 => (_manosACaraP, _manosACaraP.con(tronco: 24, cabeza: 34)),
+      _ => (_abatidoP, _abatidoP),
+    };
+    final bool alSuelo = motivo == 2;
+
+    arbitro = juez(_juezAtentoP, 0.84);
+    clave(ini, neutro());
+    if (enLaLona) {
+      // Se queja desde abajo; el árbitro se mete y el de arriba se levanta.
+      clave(ini + d * 0.05, neutro());
+      sitio = _Sitio.pie;
+      arbitro = juez(_juezInclinadoP, 0.50);
+      pon(0.13, _arrodilladoP.en(-0.14), _sentadoHeridoP.en(0.40, -1));
+      arbitro = juez(_separaP, 0.08);
+      pon(0.22, _rodillaP.en(-0.34), _sentadoHeridoP.con(tronco: 30).en(0.42, -1));
+      pon(0.30, _esperaP.en(-0.52), _sentadoHeridoP.en(0.42, -1));
+    } else {
+      sitio = _Sitio.pie;
+      // Se le nota: se queja y da un paso atrás.
+      pon(0.07, _guardia(-0.34), queja.en(0.34, -1));
+      pon(0.14, _guardia(-0.34), motivo == 2 ? _cojeaP.en(0.40, -1) : queja.en(0.40, -1));
+      // El árbitro se mete entre los dos, con calma, y manda apartarse.
+      arbitro = juez(_juezAtentoP, 0.30, -1);
+      pon(0.21, _guardia(-0.38), queda.en(0.42, -1), curva: alSuelo ? Curves.easeIn : Curves.easeInOut);
+      arbitro = juez(_separaP, 0.02);
+      pon(0.30, _esperaP.en(-0.52), queda.en(0.42, -1));
+    }
+    // El que gana espera apartado; el árbitro se acerca a mirarle.
+    arbitro = juez(_juezInclinadoP.con(cabeza: 6, hD: 50, cD: 66, hT: 36, cT: 56), 0.14, 1);
+    pon(0.40, _esperaP.en(-0.62), queda.en(0.44, -1));
+    pon(0.48, _esperaP.en(-0.64), queda.con(cabeza: queda.cabeza - 14).en(0.44, -1));
+    pon(0.55, _esperaP.en(-0.64), queda.con(cabeza: queda.cabeza + 6).en(0.44, -1));
+    // No sigue: se vuelve y cruza los brazos dos veces.
+    cartel(ini + d * 0.60, '¡SE ACABÓ!');
+    for (final (double f, _Postura brazos) in [(0.60, _paraP), (0.63, _para2P), (0.66, _paraP), (0.69, _para2P)]) {
+      arbitro = juez(brazos, 0.04);
+      pon(f, _esperaP.en(-0.62), queda.en(0.44, -1));
+    }
+    sonido(ini + d * 0.62, Sfx.bellEnd);
+    // El que gana levanta los brazos; el árbitro vuelve con el otro.
+    arbitro = juez(_juezInclinadoP.con(cabeza: 6, hD: 56, cD: 72, hT: 40, cT: 60), 0.16, 1);
+    pon(0.76, _victoriaP.en(-0.52), queda.en(0.44, -1));
+    sonido(ini + d * 0.76, Sfx.crowd, vibra: true);
+    // Se levanta como puede y el árbitro le alza la mano al que gana.
+    final _Postura enPie = motivo == 2 ? _cojeaP : _abatidoP;
+    arbitro = juez(_juezAtentoP, 0.18, 1);
+    pon(0.84, _esperaP.en(-0.40), enPie.en(0.42, -1));
+    arbitro = juez(_esperaP, -0.02);
+    pon(0.91, _esperaP.en(-0.30), enPie.en(0.36, -1));
+    arbitro = juez(_esperaP.con(hD: 150, cD: 160), -0.02);
+    pon(0.96, _brazoArriba(0).en(-0.28), enPie.en(0.36, -1));
+    pon(1.0, _brazoArriba(0).en(-0.28), enPie.en(0.36, -1));
+    // La cámara se acerca al que se ha hecho daño y luego se abre.
+    planos.add(_Plano(_t(ini + d * 0.14), 1.2, 0.16 * lado, -0.42));
+    planos.add(_Plano(_t(ini + d * 0.45), 1.3, 0.2 * lado, -0.36));
+    planos.add(_Plano(_t(ini + d * 0.75), 1.12, 0, -0.46));
+  }
+
   /// El remate ya se ha visto (o la llave está puesta): cae, el árbitro para y
   /// el ganador lo celebra.
   void _final(Suceso s, bool porSumision) {
@@ -1454,9 +1520,9 @@ class _Montador {
     // Entre los dos, sin taparle: se ve bien cómo ha quedado el que pierde.
     final _Postura para = juez(_paraP, 0.17, s.gesto == Gesto.finNoSigue ? 1 : -1);
     final _Postura agita = juez(_para2P, 0.17, s.gesto == Gesto.finNoSigue ? 1 : -1);
-    final _Postura rodillas = _arrodilladoP.con(tronco: 58, hD: 108, cD: 80);
-    final _Postura rodillasAgita = _arrodilladoP.con(tronco: 40, hD: 120, cD: 150, hT: 96, cT: 40);
-    final _Postura atiende = _arrodilladoP.con(tronco: 46, cabeza: 20, hD: 64, cD: 80);
+    final _Postura rodillas = _juezInclinadoP;
+    final _Postura rodillasAgita = _juezInclinadoP.con(tronco: 14, y: 0.46, hD: 92, cD: 92, hT: 80, cT: 60);
+    final _Postura atiende = _juezInclinadoP.con(cabeza: 8, hD: 56, cD: 72, hT: 40, cT: 60);
     cartel(ini + d * 0.22, porSumision ? '¡SE RINDE!' : '¡SE ACABÓ!');
     if (porSumision) {
       // Se tira a su lado, le toca la espalda para que suelte y lo cruza.
@@ -1491,7 +1557,9 @@ class _Montador {
       clave(ini + 1950, _lados(q, _victoriaP.en(-0.36 + x), queda.en(0.44 + x, -1)), capas: _Capas.normal);
     } else {
       sitio = _Sitio.pie;
-      clave(cae(0.12), _lados(q, _guardia(-0.12 + x), _cayendoP.en(0.40 + x, -1)), curva: Curves.easeIn, capas: _Capas.normal);
+      // Le fallan las piernas y luego cae.
+      clave(cae(0.07), _lados(q, _guardia(-0.10 + x), _tambaleoP.con(y: 0.40, tronco: 10).en(0.36 + x, -1)), capas: _Capas.normal);
+      clave(cae(0.16), _lados(q, _guardia(-0.12 + x), _cayendoP.en(0.40 + x, -1)), curva: Curves.easeIn, capas: _Capas.normal);
       lentos.add((_t(ini), _t(cae(0.28))));
       // Cae de espaldas, de bruces o se queda sentado; contra la reja,
       // escurriéndose por ella.
@@ -1563,7 +1631,7 @@ class _Montador {
     clave(ini + d * 0.66, salta(fiesta[0]), capas: _Capas.normal);
     // Desde al lado del caído, pide al médico con la mano.
     final bool enPie = (q == 0 ? ultimo.$2 : ultimo.$1).alto > 0.4;
-    arbitro = juez(enPie ? _juezAtentoP.con(tronco: 18, hD: 158, cD: 176) : atiende.con(tronco: 28, hT: 160, cT: 176), 0.72);
+    arbitro = juez(enPie ? _juezAtentoP.con(tronco: 18) : _senalaP, 0.72, 1);
     clave(ini + d * 0.82, salta(fiesta[1]), capas: _Capas.normal);
     arbitro = juez(enPie ? _juezAtentoP.con(tronco: 24, hD: 64, cD: 84) : atiende, 0.72);
     clave(ini + d, salta(fiesta[2]), capas: _Capas.normal);
