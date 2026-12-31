@@ -1,6 +1,9 @@
 // El perro de casa y las vacaciones: lo de Mi vida que no es gente. Sin sorteo.
+import 'consecuencias.dart';
+import 'fuera_de_casa.dart';
 import 'huevos.dart';
 import 'manager.dart';
+import 'tu_gente.dart';
 
 /// Los nombres que se le pueden poner.
 const List<String> kNombresDePerro = ['Rocky', 'Luna', 'Coco', 'Toby', 'Nala', 'Thor', 'Kira', 'Max'];
