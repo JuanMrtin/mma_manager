@@ -195,6 +195,11 @@ class _Montador {
   bool conBorde = false;
   int pared = 0;
   double corre = 0;
+
+  /// Por dónde iban (sin contar lo corrido al borde) y lo que aún les separa
+  /// de donde los pondría la postura nueva.
+  double? lugar;
+  double ancla = 0;
   final List<(double, double)> lentos = [];
   final List<(double, double, String)> carteles = [];
 
@@ -295,9 +300,19 @@ class _Montador {
     final double meta = pared == 0 ? 0 : _correHasta(pared, sitio);
     // Andando, no deslizándose: el centro a la reja, en algo más de un segundo.
     corre += (meta - corre).clamp(-0.95 * pasa, 0.95 * pasa);
+    // Nadie aparece en otro sitio: al darse la vuelta, un raspado o un pase
+    // cambiaban de lado de golpe. Lo que sobre se deshace poco a poco.
+    final double medio = (p.$1.x + p.$2.x) / 2;
+    final double? estaban = lugar;
+    if (estaban != null) {
+      final double vel = sitio == _Sitio.suelo ? 0.45 : 1.1;
+      final double falta = estaban - medio;
+      ancla = falta - falta.clamp(-vel * pasa, vel * pasa);
+    }
     _Postura? juez = arbitro;
+    if (juez != null && juez.x.abs() <= 1.5 && ancla != 0) juez = juez.en((juez.x + ancla).clamp(-1.4, 1.4), juez.mira);
     if (juez == null) {
-      final double centro = (p.$1.x + p.$2.x) / 2 + corre;
+      final double centro = medio + ancla + corre;
       juez = _ronda(centro, ms.toDouble());
       final double? antes = _juezX;
       if (antes != null) {
@@ -317,7 +332,8 @@ class _Montador {
       juez = juez.en(x.clamp(-1.4, 1.4), k > 0.5 ? (corre > 0 ? 1 : -1) : juez.mira);
     }
     _juezX = juez.x;
-    final _Par puestos = _dentro(_mover(p.$1, corre), _mover(p.$2, corre));
+    final _Par puestos = _dentro(_mover(p.$1, corre + ancla), _mover(p.$2, corre + ancla));
+    lugar = (puestos.$1.x + puestos.$2.x) / 2 - corre;
     claves.add(_Clave(t, puestos.$1, puestos.$2,
         arbitro: juez,
         curva: curva,
@@ -350,7 +366,7 @@ class _Montador {
       _Sitio.clinch => (1.3, rumbo, -0.52),
       _Sitio.suelo => (1.36, arriba == 0 ? 0.3 : -0.3, -0.26),
     };
-    planos.add(_Plano(_t(ms), zoom ?? z, x + corre, y));
+    planos.add(_Plano(_t(ms), zoom ?? z, x + corre + ancla, y));
   }
 
   void golpe(num ms, _Parte parte, double fuerza, int quien, {bool apunta = false}) =>
