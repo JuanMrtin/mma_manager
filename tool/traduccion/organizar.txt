@@ -512,3 +512,183 @@ PT: No celular, Dinheiro · Investir, você pode colocar dinheiro em negócios o
 ES: Mensajes, noticias, redes, patrocinios, dinero, contrato, tu equipo, clínica, agenda y logros viven en el móvil. El botón central de la barra lo abre. Si no encuentras algo, búscalo en Buscar.
 EN: Messages, news, social, sponsorships, money, contract, your team, clinic, calendar and achievements live on the phone. The middle button of the bar opens it. If you can't find something, look it up in Search.
 PT: Mensagens, notícias, redes, patrocínios, dinheiro, contrato, sua equipe, clínica, agenda e conquistas vivem no celular. O botão central da barra abre. Se não encontrar algo, procure em Buscar.
+
+ES: Atributos, cuerpo, evolución y potencial
+EN: Attributes, body, progress and potential
+PT: Atributos, corpo, evolução e potencial
+
+ES: Atributos, peso, cuerpo y potencial
+EN: Attributes, weight, body and potential
+PT: Atributos, peso, corpo e potencial
+
+ES: Avisos y buzón
+EN: Notices and inbox
+PT: Avisos e caixa de entrada
+
+ES: Avisos
+EN: Notices
+PT: Avisos
+
+ES: Avisos: récords y premios, solo para enterarte.
+EN: Notices: records and awards, just so you know.
+PT: Avisos: recordes e prêmios, só para você saber.
+
+ES: Cabeza, cicatrices y golpe de firma
+EN: Head, scars and signature strike
+PT: Cabeça, cicatrizes e golpe de assinatura
+
+ES: Chats: lo que contestas cuenta, lo recuerdan.
+EN: Chats: your replies count, people remember them.
+PT: Chats: o que você responde conta, eles lembram.
+
+ES: Cuerpo
+EN: Body
+PT: Corpo
+
+ES: Lo que has ganado.
+EN: What you have won.
+PT: O que você conquistou.
+
+ES: Lo que te llega.
+EN: What reaches you.
+PT: O que chega até você.
+
+ES: Logros, cinturones, cartas y récords, cada uno en su pestaña.
+EN: Achievements, belts, cards and records, each in its own tab.
+PT: Conquistas, cinturões, cartas e recordes, cada um na sua aba.
+
+ES: Móvil · Mensajes · Avisos
+EN: Phone · Messages · Notices
+PT: Celular · Mensagens · Avisos
+
+ES: Móvil · Trofeos · Cartas
+EN: Phone · Trophies · Cards
+PT: Celular · Troféus · Cartas
+
+ES: Móvil · Trofeos · Récords
+EN: Phone · Trophies · Records
+PT: Celular · Troféus · Recordes
+
+ES: Móvil · Trofeos · Vitrina
+EN: Phone · Trophies · Trophy case
+PT: Celular · Troféus · Vitrine
+
+ES: Móvil · Trofeos
+EN: Phone · Trophies
+PT: Celular · Troféus
+
+ES: Peleador · Desarrollo · Cuerpo
+EN: Fighter · Development · Body
+PT: Lutador · Desenvolvimento · Corpo
+
+ES: Peleador · Desarrollo · Potencial
+EN: Fighter · Development · Potential
+PT: Lutador · Desenvolvimento · Potencial
+
+ES: Peleador · Desarrollo
+EN: Fighter · Development
+PT: Lutador · Desenvolvimento
+
+ES: Peso, dieta y vida
+EN: Weight, diet and lifestyle
+PT: Peso, dieta e estilo de vida
+
+ES: Récords y estadísticas
+EN: Records and stats
+PT: Recordes e estatísticas
+
+ES: Techo y retirada
+EN: Ceiling and retirement
+PT: Teto e aposentadoria
+
+ES: Trofeos
+EN: Trophies
+PT: Troféus
+
+ES: Tu peso, tu categoría y tu dieta. Llegar muy por encima del límite se paga en el pesaje.
+EN: Your weight, your division and your diet. Arriving far above the limit costs you at the weigh-in.
+PT: Seu peso, sua categoria e sua dieta. Chegar muito acima do limite custa caro na pesagem.
+
+ES: confianza, dudas, lesiones, cara, rivales que te estudian
+EN: confidence, doubts, injuries, face, rivals who study you
+PT: confiança, dúvidas, lesões, rosto, rivais que te estudam
+
+ES: correo, premios, novedades
+EN: mail, awards, news
+PT: correio, prêmios, novidades
+
+ES: habilidades pasivas, puntos, media
+EN: passive skills, points, rating
+PT: habilidades passivas, pontos, média
+
+ES: potencial, retirarte, colgar los guantes, última pelea
+EN: potential, retire, hang up the gloves, last fight
+PT: potencial, aposentar, pendurar as luvas, última luta
+
+ES: retos, conseguido
+EN: challenges, achieved
+PT: desafios, conquistado
+
+ES: títulos, tu historia, película
+EN: titles, your story, film
+PT: títulos, sua história, filme
+
+ES: Móvil, Agenda y Mensajes
+EN: Phone, Calendar and Messages
+PT: Celular, Agenda e Mensagens
+
+ES: Móvil, Dinero
+EN: Phone, Money
+PT: Celular, Dinheiro
+
+ES: Móvil, Mi equipo, Representante
+EN: Phone, My team, Agent
+PT: Celular, Minha equipe, Empresário
+
+ES: Móvil, Mi equipo; y pestaña Gimnasio
+EN: Phone, My team; and Gym tab
+PT: Celular, Minha equipe; e aba Academia
+
+ES: Móvil, Trofeos, Cartas
+EN: Phone, Trophies, Cards
+PT: Celular, Troféus, Cartas
+
+ES: Móvil, Trofeos, Vitrina, Honores
+EN: Phone, Trophies, Trophy case, Honours
+PT: Celular, Troféus, Vitrine, Honras
+
+ES: Móvil, Trofeos, Vitrina, Legado
+EN: Phone, Trophies, Trophy case, Legacy
+PT: Celular, Troféus, Vitrine, Legado
+
+ES: Móvil, Trofeos; y el trofeo del menú
+EN: Phone, Trophies; and the trophy on the menu
+PT: Celular, Troféus; e o troféu do menu
+
+ES: Peleador, Tu desarrollo, Cuerpo
+EN: Fighter, Your development, Body
+PT: Lutador, Seu desenvolvimento, Corpo
+
+ES: Peleador, Tu desarrollo, Cuerpo; se operan en Móvil, Clínica
+EN: Fighter, Your development, Body; surgery is in Phone, Clinic
+PT: Lutador, Seu desenvolvimento, Corpo; a cirurgia é em Celular, Clínica
+
+ES: Peleador, Tu desarrollo, Cuerpo; y el día de la pelea
+EN: Fighter, Your development, Body; and on fight day
+PT: Lutador, Seu desenvolvimento, Corpo; e no dia da luta
+
+ES: Peleador, Tu desarrollo, Potencial
+EN: Fighter, Your development, Potential
+PT: Lutador, Seu desenvolvimento, Potencial
+
+ES: Peleador, Tu desarrollo; y el informe del rival
+EN: Fighter, Your development; and the opponent report
+PT: Lutador, Seu desenvolvimento; e o relatório do rival
+
+ES: Pestaña Ranking; y móvil, Trofeos
+EN: Rankings tab; and phone, Trophies
+PT: Aba Ranking; e celular, Troféus
+
+ES: Suman todas tus carreras. Los de cada carrera siguen en Trofeos, en el móvil de esa partida.
+EN: They add up all your careers. Each career's own achievements are still in Trophies, on that save's phone.
+PT: Somam todas as suas carreiras. As conquistas de cada carreira continuam em Troféus, no celular daquele jogo.

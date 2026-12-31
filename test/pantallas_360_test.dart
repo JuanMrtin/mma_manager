@@ -625,6 +625,19 @@ void _pruebas() {
     await t.tap(find.text(_t('GIMNASIO')));
     await t.pump(const Duration(milliseconds: 400));
     final subir = find.byKey(const Key('subirDeCategoria'));
+    final entrada = find.byKey(const Key('entradaPeso'));
+    for (int i = 0; i < 30 && subir.evaluate().isEmpty && entrada.evaluate().isEmpty; i++) {
+      await t.dragFrom(const Offset(180, 450), const Offset(0, -250));
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    // Sin campamento, el peso está en el centro de desarrollo.
+    if (entrada.evaluate().isNotEmpty) {
+      await t.ensureVisible(entrada);
+      await t.pumpAndSettle();
+      await t.tap(entrada);
+      await t.pumpAndSettle();
+      await _sinDesbordes(t, 'centro de desarrollo, cuerpo');
+    }
     for (int i = 0; i < 30 && subir.evaluate().isEmpty; i++) {
       await t.dragFrom(const Offset(180, 450), const Offset(0, -250));
       await t.pump(const Duration(milliseconds: 100));
@@ -782,18 +795,18 @@ void _pruebas() {
     }
     // A 360 x 640, un grupo de apps por página: tres.
     expect(find.byKey(const Key('paginasApps')), findsOneWidget);
-    expect(find.byKey(const Key('app-archivo')), findsNothing, reason: 'está en la tercera página');
+    expect(find.byKey(const Key('app-logros')), findsNothing, reason: 'está en la tercera página');
     expect(find.byType(SingleChildScrollView), findsNothing, reason: 'la rejilla no se desliza en vertical');
     for (int i = 2; i <= 3; i++) {
       await t.drag(find.byKey(const Key('paginasApps')), const Offset(-300, 0));
       await t.pumpAndSettle();
       await _sinDesbordes(t, 'móvil, página $i');
     }
-    expect(find.byKey(const Key('app-archivo')), findsOneWidget);
+    expect(find.byKey(const Key('app-logros')), findsOneWidget);
     // El botón de inicio vuelve a la primera página.
     await t.tap(find.byKey(const Key('phoneHomeBar')));
     await t.pumpAndSettle();
-    expect(find.byKey(const Key('app-archivo')), findsNothing);
+    expect(find.byKey(const Key('app-logros')), findsNothing);
     expect(find.byKey(const Key('app-promotora')), findsOneWidget);
   });
 
@@ -810,8 +823,8 @@ void _pruebas() {
     }
     await _sinDesbordes(t, 'móvil');
     for (final id in [
-      'buscar', 'buzon', 'prensa', 'redes', 'tubo', 'marcas', 'dinero', 'promotora', 'esquina',
-      'clinica', 'agenda', 'logros', 'archivo', 'guia',
+      'buscar', 'mensajes', 'prensa', 'redes', 'tubo', 'marcas', 'dinero', 'promotora', 'esquina',
+      'clinica', 'agenda', 'logros', 'guia',
     ]) {
       // Las apps que no caben en la primera página están en la siguiente: se
       // pasa de página como haría el jugador.

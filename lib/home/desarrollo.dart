@@ -1,11 +1,12 @@
 part of '../home_screen.dart';
 
-/// Las tres páginas del centro de desarrollo.
-enum _PaginaDesarrollo { atributos, evolucion, potencial }
+/// Las páginas del centro de desarrollo.
+enum _PaginaDesarrollo { atributos, cuerpo, evolucion, potencial }
 
-/// El centro de desarrollo: cómo es el peleador, cómo ha cambiado y hasta
-/// dónde puede llegar. Los atributos, las habilidades, la evolución, el
-/// informe del techo y el reloj de la retirada viven aquí, no en la ficha.
+/// El centro de desarrollo: todo lo de tu peleador en un sitio. Cómo es, su
+/// cuerpo y su cabeza, el peso y la dieta, cómo ha cambiado y hasta dónde
+/// puede llegar. Los atributos, las habilidades, la evolución, el informe del
+/// techo y el reloj de la retirada viven aquí, no en la ficha.
 /// Se repinta con [_revision], como el centro de prepelea.
 extension _Desarrollo on _HomeScreenState {
   Future<void> _abrirDesarrollo({_PaginaDesarrollo pagina = _PaginaDesarrollo.atributos}) {
@@ -51,6 +52,7 @@ extension _Desarrollo on _HomeScreenState {
                             sliver: SliverList.list(
                               children: switch (p) {
                                 _PaginaDesarrollo.atributos => _paginaAtributos(),
+                                _PaginaDesarrollo.cuerpo => _paginaCuerpo(),
                                 _PaginaDesarrollo.evolucion => _paginaEvolucion(),
                                 _PaginaDesarrollo.potencial => _paginaPotencial(),
                               },
@@ -128,27 +130,70 @@ extension _Desarrollo on _HomeScreenState {
   }
 
   Widget _pestanasDelDesarrollo(_PaginaDesarrollo actual, ValueChanged<_PaginaDesarrollo> elegir) {
-    Widget una(_PaginaDesarrollo p, String texto, IconData icono) => Expanded(
-          child: ChipCinta(texto,
-              key: Key('desarrollo_${p.name}'),
-              icono: icono,
-              elegida: actual == p,
-              onTap: () {
-                if (actual != p) elegir(p);
-              }),
-        );
+    Widget una(_PaginaDesarrollo p, String texto, IconData icono) {
+      final bool puesta = actual == p;
+      return Expanded(
+        child: Semantics(
+          button: true,
+          selected: puesta,
+          child: Pressable(
+            key: Key('desarrollo_${p.name}'),
+            sonido: Sfx.select,
+            scale: 0.96,
+            onTap: () {
+              if (!puesta) elegir(p);
+            },
+            child: Container(
+              decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(color: puesta ? AppTheme.skin.ink : Colors.transparent, width: 3)),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 3),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Icon(icono, size: 18, color: puesta ? AppTheme.skin.ink : AppColors.muted),
+                const SizedBox(height: 2),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Tx(texto,
+                      maxLines: 1,
+                      style: AppTheme.body(
+                          size: 11.5,
+                          color: puesta ? AppColors.text : AppColors.muted,
+                          weight: puesta ? FontWeight.w800 : FontWeight.w600)),
+                ),
+              ]),
+            ),
+          ),
+        ),
+      );
+    }
+
     return Container(
       height: _PestanasFijas.alto,
       color: AppColors.surface,
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
       child: Row(children: [
         una(_PaginaDesarrollo.atributos, 'Atributos', Icons.bar_chart),
-        const SizedBox(width: 6),
+        una(_PaginaDesarrollo.cuerpo, 'Cuerpo', Icons.monitor_weight),
         una(_PaginaDesarrollo.evolucion, 'Evolución', Icons.show_chart),
-        const SizedBox(width: 6),
         una(_PaginaDesarrollo.potencial, 'Potencial', Icons.auto_awesome),
       ]),
     );
+  }
+
+  // ── CUERPO ─────────────────────────────────────────────────────────────
+
+  /// El peso, la dieta y la vida; la cabeza, las marcas, el golpe de firma y
+  /// cómo te estudian. Entrenando, el peso de tu pupilo sigue en su ficha.
+  List<Widget> _paginaCuerpo() {
+    final m = widget.manager;
+    final Fighter f = m.currentFighter;
+    return [
+      // Cómo estás, arriba; luego lo que se cambia.
+      _tarjetaCabeza(f),
+      _tarjetaCuerpo(f),
+      if (!m.entrenando) ...[const SizedBox(height: AppSpace.md), _seccionPeso(), _seccionDieta(), _seccionVida()],
+      _tarjetaFirma(f),
+      _tarjetaEstudio(),
+    ];
   }
 
   // ── ATRIBUTOS ──────────────────────────────────────────────────────────
@@ -406,7 +451,8 @@ extension _Desarrollo on _HomeScreenState {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Tx('CENTRO DE DESARROLLO', style: AppTheme.display(size: 15)),
                 const SizedBox(height: 2),
-                Tx('Atributos, evolución y potencial', style: AppTheme.body(size: 12, color: AppColors.muted)),
+                Tx(m.entrenando ? 'Atributos, cuerpo, evolución y potencial' : 'Atributos, peso, cuerpo y potencial',
+                    style: AppTheme.body(size: 12, color: AppColors.muted)),
                 if ((mes != null && mes != 0) || (f.perkPoints > 0 && _pasivasQueCuentan(f).isNotEmpty) || reloj) ...[
                   const SizedBox(height: 6),
                   Wrap(spacing: 6, runSpacing: 4, children: [

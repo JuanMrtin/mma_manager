@@ -14,15 +14,14 @@ extension _TabPeleador on _HomeScreenState {
       children: [
         TutorialAncla(AnclaTutorial.ficha, margen: kMargenDeTarjeta, child: _fichaPeleador(f)),
         if (m.entrenador != null) _tarjetaEntrenador(m.entrenador!),
+        // Atributos, peso, cuerpo, habilidades, evolución, informe y retirada:
+        // en el centro de desarrollo (home/desarrollo.dart), arriba y a la vista.
+        TutorialAncla(AnclaTutorial.atributos, child: _entradaAlDesarrollo()),
         // Entrenando, el peso y la dieta de tu pupilo van en su ficha.
         if (m.entrenando) ...[
           TutorialAncla(AnclaTutorial.peso, margen: kMargenDeTarjeta, child: _seccionPeso()),
           _seccionDieta(),
         ],
-        _tarjetaCabeza(f),
-        _tarjetaCuerpo(f),
-        _tarjetaFirma(f),
-        _tarjetaEstudio(),
         _tarjetaNemesis(),
         if (_miDeporte case final Deporte d?) _numerosDeTuDeporte(d) else ...[_tarjetaLegado(f), _tarjetaTiron(f)],
         if (widget.manager.hitos.isNotEmpty && !widget.manager.entrenando) _tarjetaHistoria(),
@@ -59,9 +58,6 @@ extension _TabPeleador on _HomeScreenState {
             padding: const EdgeInsets.only(top: AppSpace.sm),
             child: _notaEstado(Icons.sports_martial_arts, 'Récord de kickboxing: ${m.recordKick}. No cuenta en el de MMA.'),
           ),
-        // Atributos, habilidades, evolución, informe y retirada: en el centro
-        // de desarrollo (home/desarrollo.dart).
-        TutorialAncla(AnclaTutorial.atributos, child: _entradaAlDesarrollo()),
       ],
     );
   }

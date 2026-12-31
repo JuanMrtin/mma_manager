@@ -107,17 +107,12 @@ extension _Movil on _HomeScreenState {
             badge: () => widget.manager.entrenador!.puntosLibres,
             builder: (_) => _appEquipo(),
           ),
-        PhoneApp(
-          id: 'buzon', label: 'Buzón', icon: Icons.inbox,
-          colors: const [Color(0xFFFFD86B), Color(0xFFD98A00)],
-          badge: () => widget.manager.buzonSinLeer,
-          builder: (_) => AppBuzon(manager: widget.manager, alCambiar: () => _recarga(() {})),
-        ),
+        // Los chats y los avisos del buzón, juntos.
         PhoneApp(
           id: 'mensajes', label: 'Mensajes', icon: Icons.chat_bubble,
           colors: const [Color(0xFF5BE38C), Color(0xFF1E9E52)],
-          badge: () => widget.manager.mensajesSinLeer,
-          builder: (_) => AppMensajes(manager: widget.manager, alCambiar: () => _recarga(() {})),
+          badge: () => widget.manager.mensajesSinLeer + widget.manager.buzonSinLeer,
+          builder: (_) => _appDeMensajes(),
         ),
         PhoneApp(
           id: 'prensa', label: 'Prensa', icon: Icons.newspaper,
@@ -221,22 +216,12 @@ extension _Movil on _HomeScreenState {
           colors: const [Color(0xFFFF7BAC), Color(0xFFC2306B)],
           builder: (_) => _appAgenda(),
         ),
+        // Logros, cinturones, cartas y récords, juntos.
         PhoneApp(
-          id: 'cartas', label: 'Cartas', icon: Icons.style,
-          colors: const [Color(0xFFE8574A), Color(0xFF7A1230)],
-          badge: () => widget.manager.cartas.nuevas,
-          builder: (_) => CartasScreen(
-            manager: widget.manager,
-            alCambiar: () {
-              _recarga(() {});
-              _autoSave();
-            },
-          ),
-        ),
-        PhoneApp(
-          id: 'logros', label: 'Logros', icon: Icons.emoji_events,
+          id: 'logros', label: 'Trofeos', icon: Icons.emoji_events,
           colors: const [Color(0xFFB07CFF), Color(0xFF6B3CD6)],
-          builder: (_) => _appLogros(),
+          badge: () => widget.manager.cartas.nuevas,
+          builder: (_) => _appTrofeos(),
         ),
         if (widget.manager.modoDeDeportes != Modo.apagado)
           PhoneApp(
@@ -245,16 +230,6 @@ extension _Movil on _HomeScreenState {
             badge: () => widget.manager.losDeportes.abiertas.where((s) => s.propuesta != null || s.estado == EstadoDeSolicitud.prueba).length,
             builder: (_) => DeportesScreen(manager: widget.manager, alCambiar: () => _recarga(() {})),
           ),
-        PhoneApp(
-          id: 'vitrina', label: 'Vitrina', icon: Icons.workspace_premium,
-          colors: const [Color(0xFFFFD76A), Color(0xFF8A4B00)],
-          builder: (_) => VitrinaScreen(manager: widget.manager),
-        ),
-        PhoneApp(
-          id: 'archivo', label: 'Archivo', icon: Icons.inventory_2,
-          colors: const [Color(0xFFC6CAD1), Color(0xFF6A707A)],
-          builder: (_) => _appArchivo(),
-        ),
         PhoneApp(
           id: 'guia', label: 'Guía', icon: Icons.menu_book,
           colors: const [Color(0xFFB4E26B), Color(0xFF5E9A1F)],
@@ -271,6 +246,51 @@ extension _Movil on _HomeScreenState {
             builder: (_) => _appVestuario(),
           ),
       ];
+
+  Widget _appDeMensajes() {
+    final m = widget.manager;
+    final (String? en, _) = _tomarDestino();
+    final int avisos = m.buzonSinLeer;
+    return Pestanas(
+      clave: 'mensajes',
+      inicial: en ?? (m.mensajesSinLeer == 0 && avisos > 0 ? 'avisos' : 'chats'),
+      pestanas: [
+        (id: 'chats', nombre: 'Chats', icono: Icons.chat_bubble),
+        (id: 'avisos', nombre: avisos > 0 ? '${traducir('Avisos')} · $avisos' : 'Avisos', icono: Icons.inbox),
+      ],
+      cuerpo: (id) => id == 'avisos'
+          ? AppBuzon(manager: m, alCambiar: () => _recarga(() {}))
+          : AppMensajes(manager: m, alCambiar: () => _recarga(() {})),
+    );
+  }
+
+  Widget _appTrofeos() {
+    final m = widget.manager;
+    final (String? en, _) = _tomarDestino();
+    final int nuevas = m.cartas.nuevas;
+    return Pestanas(
+      clave: 'trofeos',
+      inicial: en,
+      pestanas: [
+        (id: 'logros', nombre: 'Logros', icono: Icons.emoji_events),
+        (id: 'vitrina', nombre: 'Vitrina', icono: Icons.workspace_premium),
+        (id: 'cartas', nombre: nuevas > 0 ? '${traducir('Cartas')} · $nuevas' : 'Cartas', icono: Icons.style),
+        (id: 'archivo', nombre: 'Récords', icono: Icons.inventory_2),
+      ],
+      cuerpo: (id) => switch (id) {
+        'vitrina' => VitrinaScreen(manager: m),
+        'cartas' => CartasScreen(
+            manager: m,
+            alCambiar: () {
+              _recarga(() {});
+              _autoSave();
+            },
+          ),
+        'archivo' => _appArchivo(),
+        _ => _appLogros(),
+      },
+    );
+  }
 
   void _abrirMovil({String? app}) {
     final m = widget.manager;

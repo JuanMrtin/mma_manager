@@ -660,9 +660,9 @@ class _Globo extends StatelessWidget {
 /// Las apps, por para qué son. Lo que no esté aquí va al final, en «Más».
 const List<(String, List<String>)> kGruposDeApps = [
   // Ocho como mucho: lo del día a día se ve entero en la primera página.
-  ('Cada día', ['buscar', 'mensajes', 'buzon', 'agenda', 'mi-vida', 'promotora', 'esquina', 'clinica', 'video']),
+  ('Cada día', ['buscar', 'mensajes', 'agenda', 'mi-vida', 'promotora', 'esquina', 'clinica', 'video']),
   ('Tu vida fuera', ['imagen', 'tuGimnasio', 'despacho', 'contactos', 'laMesa', 'cuentas', 'equipo', 'deportes']),
-  ('Ver y consultar', ['tubo', 'cartas', 'guia', 'logros', 'vitrina', 'archivo', 'vestuario']),
+  ('Ver y consultar', ['tubo', 'logros', 'guia', 'vestuario']),
 ];
 
 /// Una página: el título de su grupo y sus filas.

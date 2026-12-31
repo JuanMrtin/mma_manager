@@ -717,7 +717,7 @@ final List<PasoTutorial> kGuionDelTutorial = [
     pestana: 2,
     ancla: AnclaTutorial.peso,
     titulo: 'El peso',
-    cuerpo: 'Tu cuerpo, tu categoría y, más abajo, la dieta. Llegar muy por encima del límite se paga en el pesaje.',
+    cuerpo: 'Tu peso, tu categoría y tu dieta. Llegar muy por encima del límite se paga en el pesaje.',
     visibleSi: (m, t) => !m.entrenando,
   ),
   const PasoTutorial(

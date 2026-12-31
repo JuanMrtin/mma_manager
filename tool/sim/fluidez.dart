@@ -461,7 +461,7 @@ Future<void> _cortas() async {
   for (final int i in const [1, 2, 0]) {
     await _paso('pestaña $i', () => Tutorial.instancia.pestanaPedida.value = i);
   }
-  await _movil('campeón', solo: const {'prensa', 'dinero', 'tubo', 'vitrina'});
+  await _movil('campeón', solo: const {'prensa', 'dinero', 'tubo', 'logros'});
   await _suelta('mi perfil', const MiPerfilScreen());
   await _suelta('deportes', DeportesScreen(manager: m, pagina: PaginaDeDeportes.donde, deporte: Deporte.judo));
 }

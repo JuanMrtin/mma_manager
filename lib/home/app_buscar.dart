@@ -23,6 +23,10 @@ extension _AppBuscar on _HomeScreenState {
           luego();
         };
     VoidCallback pestana(int i) => fuera(() => _onItemTapped(i));
+    VoidCallback desarrollo(_PaginaDesarrollo p) => fuera(() {
+          _onItemTapped(1);
+          _abrirDesarrollo(pagina: p);
+        });
 
     Hallazgo h(String id, String titulo, String donde, String claves, IconData icono, VoidCallback abrir) =>
         (id: id, titulo: titulo, donde: donde, claves: claves, icono: icono, abrir: abrir);
@@ -81,15 +85,18 @@ extension _AppBuscar on _HomeScreenState {
             Icons.sports_martial_arts, app('deportes')),
       h('agenda', 'Fechas, plazos y objetivos', 'Móvil · Agenda', 'calendario, próxima pelea, pagos',
           Icons.event, app('agenda')),
-      h('mensajes', 'Mensajes', 'Móvil · Mensajes', 'escribir, contestar, chat', Icons.chat_bubble, app('mensajes')),
+      h('mensajes', 'Mensajes', 'Móvil · Mensajes', 'escribir, contestar, chat', Icons.chat_bubble,
+          app('mensajes', 'chats')),
+      h('buzon', 'Avisos y buzón', 'Móvil · Mensajes · Avisos', 'correo, premios, novedades', Icons.inbox,
+          app('mensajes', 'avisos')),
       h('noticias', 'Noticias y redes', 'Móvil · Prensa', 'periodistas, reportajes, seguidores', Icons.newspaper,
           app('prensa')),
-      if (apps.contains('vitrina'))
-        h('vitrina', 'Cinturones y portadas', 'Móvil · Vitrina', 'títulos, trofeos, tu historia', Icons.emoji_events,
-            app('vitrina')),
-      h('cartas', 'Cartas', 'Móvil · Cartas', 'sobres, colección', Icons.style, app('cartas')),
-      h('logros', 'Logros y récords', 'Móvil · Logros', 'números, archivo, marcas de cada promotora',
-          Icons.military_tech, app('logros')),
+      h('logros', 'Logros', 'Móvil · Trofeos', 'retos, conseguido', Icons.emoji_events, app('logros', 'logros')),
+      h('vitrina', 'Cinturones y portadas', 'Móvil · Trofeos · Vitrina', 'títulos, tu historia, película',
+          Icons.workspace_premium, app('logros', 'vitrina')),
+      h('cartas', 'Cartas', 'Móvil · Trofeos · Cartas', 'sobres, colección', Icons.style, app('logros', 'cartas')),
+      h('archivo', 'Récords y estadísticas', 'Móvil · Trofeos · Récords',
+          'números, archivo, marcas de cada promotora', Icons.inventory_2, app('logros', 'archivo')),
       h('guia', 'Cómo se juega', 'Móvil · Guía', 'ayuda, tutorial, reglas, glosario', Icons.menu_book, app('guia')),
       if (entrena) ...[
         h('establo', 'Tus peleadores', 'Pestaña Establo', 'fichar, ojear, pupilos', Icons.groups, pestana(1)),
@@ -99,10 +106,16 @@ extension _AppBuscar on _HomeScreenState {
             Icons.fitness_center, pestana(2)),
         h('mudarte', 'Cambiar de gimnasio o mudarte', 'Pestaña Gimnasio', 'ciudad, país, base, dónde vives',
             Icons.home_work, pestana(2)),
-        h('peso', 'Peso, dieta y estilo de vida', 'Pestaña Gimnasio, abajo', 'categoría, subir de peso, comida',
-            Icons.monitor_weight, pestana(2)),
-        h('atributos', 'Atributos, techo y retirada', 'Pestaña Peleador · Desarrollo',
-            'habilidades pasivas, evolución, retirarte, colgar los guantes', Icons.bar_chart, pestana(1)),
+        h('peso', 'Peso, dieta y estilo de vida', 'Peleador · Desarrollo · Cuerpo',
+            'categoría, subir de peso, comida', Icons.monitor_weight, desarrollo(_PaginaDesarrollo.cuerpo)),
+        h('cabeza', 'Cabeza, cicatrices y golpe de firma', 'Peleador · Desarrollo · Cuerpo',
+            'confianza, dudas, lesiones, cara, rivales que te estudian', Icons.psychology,
+            desarrollo(_PaginaDesarrollo.cuerpo)),
+        h('atributos', 'Atributos y habilidades', 'Peleador · Desarrollo',
+            'habilidades pasivas, puntos, media', Icons.bar_chart, desarrollo(_PaginaDesarrollo.atributos)),
+        h('potencial', 'Techo y retirada', 'Peleador · Desarrollo · Potencial',
+            'potencial, retirarte, colgar los guantes, última pelea', Icons.auto_awesome,
+            desarrollo(_PaginaDesarrollo.potencial)),
         h('historial', 'Tu historial de peleas', 'Pestaña Peleador', 'récord, ficha', Icons.history, pestana(1)),
       ],
       h('ranking', 'Ranking y campeones', 'Pestaña Ranking', 'clasificación, puesto, cinturón', Icons.leaderboard,

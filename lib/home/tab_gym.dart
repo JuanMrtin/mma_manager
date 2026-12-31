@@ -108,9 +108,10 @@ extension _TabGym on _HomeScreenState {
           if (!enCamp || _campAction == 'train') _listaHabilidades(enCamp),
           _seccionEquipo(),
         ],
-        TutorialAncla(AnclaTutorial.peso, margen: kMargenDeTarjeta, child: _seccionPeso()),
-        _seccionDieta(),
-        _seccionVida(),
+        // El peso, la dieta y la vida, en el centro de desarrollo. En el
+        // campamento, el peso se queda también aquí: es parte del corte.
+        TutorialAncla(AnclaTutorial.peso,
+            margen: kMargenDeTarjeta, child: enCamp ? _seccionPeso() : _entradaPesoYDieta()),
         _seccionBase(),
       ],
     );
@@ -278,6 +279,22 @@ extension _TabGym on _HomeScreenState {
       _resultadoTexto = texto;
     });
     _postActionChecks();
+  }
+
+  /// El atajo desde el gimnasio a la página del cuerpo.
+  Widget _entradaPesoYDieta() {
+    final m = widget.manager;
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpace.md),
+      child: FilaLinea(
+        key: const Key('entradaPeso'),
+        titulo: 'Peso, dieta y vida',
+        detalle: '${kg(m.pesoNatural)}  ·  ${traducir(m.currentDiet.displayName)}  ·  ${traducir(m.lifestyle.displayName)}',
+        icono: Icons.monitor_weight,
+        margin: EdgeInsets.zero,
+        onTap: () => _abrirDesarrollo(pagina: _PaginaDesarrollo.cuerpo),
+      ),
+    );
   }
 
   /// Tu cuerpo, el plan de dieta del campamento y el cambio de categoría.

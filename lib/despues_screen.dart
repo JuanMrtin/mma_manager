@@ -264,17 +264,19 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
           colors: const [Color(0xFFFF9A5C), Color(0xFF8C2F0D)],
           builder: (_) => DeportesScreen(manager: m, alCambiar: cambio),
         ),
-      if (!m.vitrina.vacia || m.modoDeHistoria != Modo.apagado)
-        PhoneApp(
-          id: 'vitrina', label: 'Vitrina', icon: Icons.workspace_premium,
-          colors: const [Color(0xFFFFD76A), Color(0xFF8A4B00)],
-          builder: (_) => VitrinaScreen(manager: m),
-        ),
       PhoneApp(
-        id: 'cartas', label: 'Cartas', icon: Icons.style,
-        colors: const [Color(0xFFE8574A), Color(0xFF7A1230)],
+        id: 'logros', label: 'Trofeos', icon: Icons.emoji_events,
+        colors: const [Color(0xFFB07CFF), Color(0xFF6B3CD6)],
         badge: () => m.cartas.nuevas,
-        builder: (_) => CartasScreen(manager: m, alCambiar: cambio),
+        builder: (_) => Pestanas(
+          clave: 'trofeos',
+          pestanas: [
+            if (!m.vitrina.vacia || m.modoDeHistoria != Modo.apagado)
+              (id: 'vitrina', nombre: 'Vitrina', icono: Icons.workspace_premium),
+            (id: 'cartas', nombre: 'Cartas', icono: Icons.style),
+          ],
+          cuerpo: (id) => id == 'vitrina' ? VitrinaScreen(manager: m) : CartasScreen(manager: m, alCambiar: cambio),
+        ),
       ),
       PhoneApp(
         id: 'guia', label: 'Guía', icon: Icons.menu_book,
