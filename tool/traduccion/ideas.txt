@@ -1014,3 +1014,59 @@ ES: De rodillas
 EN: On your knees
 PT: De joelhos
 
+ES: Cuenta atrás para el combate
+EN: Countdown to the bout
+PT: Contagem regressiva para o combate
+
+ES: Reacciono a mi último combate
+EN: I react to my last bout
+PT: Reajo ao meu último combate
+
+ES: Lo que pasó de verdad en ese combate
+EN: What really happened in that bout
+PT: O que aconteceu de verdade naquele combate
+
+ES: Mi combate, paso a paso
+EN: My bout, step by step
+PT: Meu combate, passo a passo
+
+ES: Qué combate, crack. A por el siguiente.
+EN: What a bout, champ. On to the next one.
+PT: Que combate, craque. Agora o próximo.
+
+ES: Desde el principio se te veía enchufado.
+EN: You looked switched on from the start.
+PT: Desde o começo você estava ligado.
+
+ES: Tus rivales no saben lo que les espera.
+EN: Your rivals have no idea what is coming.
+PT: Seus rivais não sabem o que os espera.
+
+ES: Reacciono a mi combate
+EN: I react to my bout
+PT: Reajo ao meu combate
+
+ES: Sin combate firmado no hay campamento.
+EN: No camp without a signed bout.
+PT: Sem combate assinado não há camp.
+
+ES: No has competido hace poco.
+EN: You have not competed recently.
+PT: Você não competiu recentemente.
+
+ES: {0} ya tiene una oferta sobre la mesa.
+EN: {0} already has an offer on the table.
+PT: {0} já tem uma proposta na mesa.
+
+ES: Se cae lo de {0}: te coincide con la otra fecha.
+EN: {0} is off: it clashes with your other date.
+PT: {0} foi cancelado: coincide com a outra data.
+
+ES: Dos noches te caían el mismo día: se retrasa la de {0}.
+EN: Two nights fell on the same day: {0} is pushed back.
+PT: Duas noites caíam no mesmo dia: a de {0} foi adiada.
+
+ES: Dos noches te caían el mismo día: se retrasa la pelea contra {0}.
+EN: Two nights fell on the same day: the fight against {0} is pushed back.
+PT: Duas noites caíam no mesmo dia: a luta contra {0} foi adiada.
+

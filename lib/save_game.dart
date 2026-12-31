@@ -2130,6 +2130,8 @@ class SaveGame {
       m
         ..segundaFecha = _fechaFromJson(otra, m)
         ..ligaDeLaSegunda = '${otra['liga'] ?? ''}';
+      // Una partida de antes puede traer las dos el mismo día.
+      m.ordenarLasFechas();
     }
 
     final investList = (d['investments'] as List?) ?? [];

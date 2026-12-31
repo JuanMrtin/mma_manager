@@ -19,7 +19,7 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Pruebas
         if: always()
-        run: flutter test --reporter expanded test/paron_medico_test.dart test/rehab_test.dart test/en_casa_test.dart test/mi_canal_test.dart test/secretos_nuevos_test.dart test/huevos_test.dart test/pelea_en_2d_test.dart test/deportes_pantalla_test.dart test/momentos_en_video_test.dart test/apps_de_oficio_test.dart test/recuerdos_test.dart test/traduccion_test.dart test/tarjeta_test.dart test/buscar_peleador_test.dart test/estilo_test.dart test/narrador_memoria_test.dart test/minijuegos_test.dart test/pantallas_360_test.dart test/guia_test.dart test/zz_cortados_test.dart
+        run: flutter test --reporter expanded test/paron_medico_test.dart test/rehab_test.dart test/en_casa_test.dart test/mi_canal_test.dart test/secretos_nuevos_test.dart test/huevos_test.dart test/pelea_en_2d_test.dart test/deportes_pantalla_test.dart test/momentos_en_video_test.dart test/apps_de_oficio_test.dart test/recuerdos_test.dart test/traduccion_test.dart test/tarjeta_test.dart test/buscar_peleador_test.dart test/estilo_test.dart test/narrador_memoria_test.dart test/minijuegos_test.dart test/pantallas_360_test.dart test/guia_test.dart test/agencia_pro_test.dart test/casas_test.dart test/zz_cortados_test.dart
         env:
           CAPTURAS: '1'
       - name: Subir capturas

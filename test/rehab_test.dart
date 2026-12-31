@@ -9,7 +9,7 @@ import 'package:mma_manager/rehabilitacion.dart';
 import 'apoyo/inversiones.dart';
 
 Future<Manager> _lesionado() async {
-  final Manager m = await carreraConDinero(dinero: 100000);
+  final Manager m = carreraConDinero(dinero: 100000);
   m.lesionarseEnLaPelea(const LesionDePelea(ZonaLesionPelea.rodilla, 1));
   // La cirugía se decide aparte: aquí se deja sin contestar.
   m.pendingEvent = null;
