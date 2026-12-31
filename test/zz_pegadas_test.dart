@@ -2,6 +2,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mma_manager/app_lang.dart';
@@ -52,7 +53,16 @@ void _mira(WidgetTester t, String donde) {
   for (final e in find.byWidgetPredicate(_esTarjeta).evaluate()) {
     final RenderObject? r = e.renderObject;
     if (r is! RenderBox || !r.attached || !r.hasSize) continue;
-    final Rect rect = r.localToGlobal(Offset.zero) & r.size;
+    Rect rect = r.localToGlobal(Offset.zero) & r.size;
+    // Lo que queda fuera de su lista no se ve: se recorta a ella.
+    RenderObject? padre = r.parent;
+    while (padre != null) {
+      if (padre is RenderAbstractViewport && padre is RenderBox) {
+        final RenderBox v = padre as RenderBox;
+        rect = rect.intersect(v.localToGlobal(Offset.zero) & v.size);
+      }
+      padre = padre.parent;
+    }
     if (rect.width < 120 || rect.height < 30) continue;
     l.add((rect, _nombre(e)));
   }
