@@ -2129,8 +2129,9 @@ Manager({
 
     // 3. RUTINA PROFESIONAL: Ofertas normales de ligas o peleas bajo contrato
     if (currentLeague == null && currentLeagueOffer == null && _firstLeagueOfferSent) {
-      avancesSinNadie++;
-      if (nuevoAzar().nextInt(100) < 35) _generateLeagueOffer();
+      // En la negociación exclusiva no puede llamar nadie: no cuenta.
+      if (exclusivaHasta <= currentAbsWeek) avancesSinNadie++;
+      if (nuevoAzar().nextInt(100) < (nombreGrande ? 70 : 35)) _generateLeagueOffer();
       if (currentLeagueOffer == null && avancesSinNadie >= kAvancesHastaLaUltimaPuerta) _laUltimaPuerta();
       // Pista al jugador si lleva muchas semanas sin ofertas
       if (currentLeagueOffer != null) {
@@ -2177,6 +2178,32 @@ Manager({
     }
   }
 
+  /// Has sido campeón en una de las grandes y sigues ganando: tu nombre vende
+  /// aunque pesen los años, y el mercado no te deja parado.
+  bool get nombreGrande =>
+      currentFighter.wins - currentFighter.losses >= 5 &&
+      currentFighter.history.any((h) =>
+          h.porTitulo && h.result == 'W' &&
+          availableLeagues.any((l) => (l.name == h.leagueName || l.acronym == h.leagueName) && l.acronym != 'DWC' && _leagueTier(l) >= 4));
+
+  /// Por qué no te llama nadie, cuando ya debería; vacío mientras es normal.
+  String get porQueNadieLlama {
+    if (exclusivaHasta > currentAbsWeek) {
+      final String quien = availableLeagues.where((l) => l.acronym == exclusivaDe).firstOrNull?.siglas ?? '';
+      return 'Negociación exclusiva: durante ${(exclusivaHasta - currentAbsWeek) * 2} días solo puede hablar contigo $quien.';
+    }
+    if (avancesSinNadie < 14) return '';
+    if (currentFighter.wins - currentFighter.losses < 3) {
+      return 'Con este récord llaman pocas promotoras. Sigue entrenando: alguna de las pequeñas te dará otra oportunidad.';
+    }
+    // La grande a la que dijiste que no, todavía dolida.
+    final League? dolida = availableLeagues
+        .where((l) => _leagueTier(l) >= 4 && (_leagueCooldowns[l.acronym] ?? 0) > currentAbsWeek && comoTeFuisteDe(l) != null)
+        .firstOrNull;
+    if (dolida != null) return '${dolida.siglas} tardará en volver a llamar. Las demás se lo están pensando: sigue avanzando días.';
+    return 'Las promotoras se lo están pensando. Sigue avanzando días: no tardarán.';
+  }
+
   /// Nadie te quiere: ni la promotora que te cortó (te pide ganar fuera) ni las
   /// demás (te piden ganar algo antes). Sin esto se entrenaba para siempre sin
   /// volver a pelear (una reseña, diciembre de 2026). Una de las pequeñas que
@@ -2194,7 +2221,11 @@ Manager({
     // La de debut no es para quien ya tiene carrera y viene ganando.
     final bool sinDebut = currentFighter.wins - currentFighter.losses >= 4 && currentFighter.wins + currentFighter.losses >= 8;
     bool sirve(League l) => !(sinDebut && l.acronym == 'AFL');
-    bool vale(League l) => !fueAlguien
+    // A un campeón de las grandes le recoge otra grande, no una de barrio.
+    final bool grande = nombreGrande;
+    bool vale(League l) => grande
+        ? prestigioDeFabrica(l) >= 70 && l.acronym != 'UFA'
+        : !fueAlguien
         ? prestigioDeFabrica(l) < 20 && sirve(l)
         : prestigioDeFabrica(l) >= 20 && (ganando ? !esLigaDeEntrada(l) && prestigioDeFabrica(l) <= 75 : esLigaDeEntrada(l));
     bool espera(League l) => (_leagueCooldowns[l.acronym] ?? 0) > currentAbsWeek;
@@ -19361,6 +19392,7 @@ Manager({
     final int myTier = _currentTier;
     final int avgStats = _playerStatAvg;
 
+    final bool grande = nombreGrande;
     final candidates = availableLeagues.where((l) {
       // Una promotora cerrada no ofrece nada.
       if (!ligaActiva(l)) return false;
@@ -19391,12 +19423,15 @@ Manager({
           || (netWins >= 12 && l.prestige <= 95)
           || (netWins >= 8  && l.prestige <= 82)  // ya no incluye DWCS (85) ni PFL (88)
           || (netWins >= 5  && avgStats >= 60 && l.prestige <= 75);
-      if (!meetsRep && !cartel.sonado) return false;
+      // Un campeón de las grandes vende aunque los años le hayan bajado el
+      // nivel: fuera de la UFA le quieren todas, y la UFA hasta los 38.
+      final bool porNombre = grande && l.acronym != 'DWC' && (l.prestige < 95 || currentFighter.age < 39);
+      if (!meetsRep && !cartel.sonado && !porNombre) return false;
 
       // DWCS/PFL/RISING: incluso con bypass, se exige un mínimo de stats reales
-      if (l.prestige >= 82 && l.prestige < 95 && avgStats < 62 && !cartel.sonado) return false;
+      if (l.prestige >= 82 && l.prestige < 95 && avgStats < 62 && !cartel.sonado && !porNombre) return false;
       
-      if (!leConocen && !cartel.sonado && !_playerFitsLeague(l)) return false;
+      if (!leConocen && !cartel.sonado && !porNombre && !_playerFitsLeague(l)) return false;
 
       final int lt = _leagueTier(l);
 

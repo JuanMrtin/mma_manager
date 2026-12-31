@@ -66,6 +66,33 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
   tearDown(() => sembrarAzar(null));
 
+  Manager tricampeon() {
+    final m = _m(nivel: 68, g: 35, p: 4, edad: 36, ultima: 'UFA');
+    m.currentFighter.history.insert(
+        0, FightRecord(opponentName: 'R', result: 'W', method: 'DEC', round: 5, leagueName: _liga('UFA').name, ano: 2026, mes: 1, porTitulo: true));
+    return m;
+  }
+
+  test('a un campeón de la UFA le llama una grande, no una de barrio', () {
+    for (int s = 1; s <= 6; s++) {
+      sembrarAzar(s);
+      final m = tricampeon();
+      expect(m.nombreGrande, isTrue);
+      final int tarda = _cuantoTarda(m, tope: 30);
+      expect(tarda, isNot(-1), reason: 'semilla $s');
+      expect(m.currentLeagueOffer!.league.prestige, greaterThanOrEqualTo(70), reason: 'semilla $s: ${m.currentLeagueOffer!.league.acronym}');
+    }
+  });
+
+  test('en la negociación exclusiva el aviso dice por qué no llaman', () {
+    final m = tricampeon()
+      ..exclusivaDe = 'UFA'
+      ..avancesSinNadie = 20;
+    m.exclusivaHasta = m.currentAbsWeek + 10;
+    expect(m.porQueNadieLlama, contains('Negociación exclusiva'));
+    expect(m.porQueNadieLlama, isNot(contains('récord')));
+  });
+
   final casos = <String, (Manager Function(), int?)>{
     'flojo, 0-4, cortado de la de entrada': (() => _m(nivel: 50, g: 0, p: 4)..rachaParaVolver['AFL'] = 2, null),
     'normal, 0-4, cortado de la de entrada': (() => _m(nivel: 60, g: 0, p: 4)..rachaParaVolver['AFL'] = 2, null),
