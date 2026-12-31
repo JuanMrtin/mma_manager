@@ -1111,7 +1111,11 @@ class _Simulador {
   final List<Offset?> pisa = [null, null];
   final List<Offset> desde = [Offset.zero, Offset.zero];
   final List<double> pasoDesde = [-1, -1];
-  double? _xAntes;
+
+  /// Por dónde va el cuerpo y lo deprisa que va: de pie no salta de clave en
+  /// clave, camina con su inercia.
+  double? _xs;
+  double _vx = 0;
   int _hechos = 0;
 
   /// Deja calculado hasta el paso [i].
@@ -1120,6 +1124,9 @@ class _Simulador {
       _dar(_hechos++);
     }
   }
+
+  /// Lo que dura un paso: cuanto más deprisa, más corto.
+  static double _duraPaso(double va) => (0.19 - 0.04 * va.abs()).clamp(0.12, 0.19);
 
   void _dar(int i) {
     List<double>? x = _x, v = _v;
@@ -1138,6 +1145,31 @@ class _Simulador {
     final bool enredados = g.capasEn(t) != _Capas.normal;
     final double dePie = ((k.alto - 0.38) / 0.06).clamp(0.0, 1.0) * (enredados ? 0 : 1);
     double y = k.alto;
+    // El desplazamiento, con inercia: un muelle que mira por delante para
+    // llegar a tiempo, así no arranca ni frena en seco en cada clave.
+    const _Muelle andar = _Muelle(5, 1);
+    final double meta = (_Movimiento._de(g.en(min(1, t + andar.retraso / dur)), quien) ?? k).x;
+    double xs = _xs ?? k.x;
+    if (_xs == null || (meta - xs).abs() > 0.6) {
+      xs = k.x;
+      _vx = 0;
+    } else {
+      final double dt = dur / n;
+      _vx += (andar.w * andar.w * (meta - xs) - 2 * andar.amorti * andar.w * _vx) * dt;
+      xs += _vx * dt;
+    }
+    _xs = xs;
+    // Tumbado o enredado manda la clave tal cual: el agarre no se descuadra.
+    xs = k.x + (xs - k.x) * dePie;
+    final double va = _vx * dePie;
+    // Se inclina hacia donde va: adelante al avanzar, atrás al retroceder.
+    objetivo[0] += (va * k.mira * 6).clamp(-7.0, 7.0);
+    // Al pisar, la cadera baja un poco: andar pesa.
+    for (int pie = 0; pie < 2; pie++) {
+      if (pasoDesde[pie] < 0) continue;
+      final double s = ((seg - pasoDesde[pie]) / _duraPaso(va)).clamp(0.0, 1.0);
+      y -= dePie * 0.007 * sin(pi * s);
+    }
     if (vivo && dePie > 0) {
       // Respira: rebota sobre las rodillas y mueve la guardia.
       y -= dePie * 0.008 * (0.5 + 0.5 * sin(seg * 2 * pi * 1.55 + fase));
@@ -1190,16 +1222,21 @@ class _Simulador {
         x[c] += v[c] * dt;
       }
     }
-    _Postura p = _conAngulos(k, x, y);
-    // Los pies: de pie y sin ir corriendo, pisan.
-    final double? antes = _xAntes;
-    final double velocidad = antes == null ? 0 : (k.x - antes).abs() / (dur / n);
-    _xAntes = k.x;
-    if (k.alto > 0.40 && velocidad < 0.9) {
+    _Postura p = _conAngulos(k, x, y).en(xs, k.mira);
+    // Los pies: de pie pisan siempre; solo en una carrera o un salto se sueltan.
+    if (k.alto > 0.40 && va.abs() < 2.2) {
       final _Huesos h = _Huesos.de(p);
       final List<double> nuevo = [...x];
-      for (int pie = 0; pie < 2; pie++) {
-        final Offset quiere = pie == 0 ? h.pieD : h.pieT;
+      final double duraPaso = _duraPaso(va);
+      final List<Offset> quieren = [h.pieD, h.pieT];
+      // Cuál toca mover: avanzando, el de delante; retrocediendo, el de atrás.
+      final List<double> lejos = [
+        for (int pie = 0; pie < 2; pie++) pisa[pie] == null ? 0 : (quieren[pie].dx - pisa[pie]!.dx).abs()
+      ];
+      final double avanza = va * k.mira;
+      final int primero = avanza > 0.08 ? 0 : (avanza < -0.08 ? 1 : (lejos[0] >= lejos[1] ? 0 : 1));
+      for (final int pie in [primero, 1 - primero]) {
+        final Offset quiere = quieren[pie];
         final Offset rodilla = pie == 0 ? h.rodillaD : h.rodillaT;
         if (quiere.dy < -0.045) {
           pisa[pie] = null;
@@ -1213,20 +1250,23 @@ class _Simulador {
           pisa[pie] = suelo;
           donde = suelo;
         } else if (pasoDesde[pie] >= 0) {
-          const double duraPaso = 0.12;
           final double s = (seg - pasoDesde[pie]) / duraPaso;
           if (s >= 1) {
             pisa[pie] = suelo;
             pasoDesde[pie] = -1;
             donde = suelo;
           } else {
+            // Cae donde el cuerpo va a estar, no donde estaba.
+            final double caeEn = suelo.dx + va * (1 - s) * duraPaso * 0.7;
             final double e = Curves.easeInOut.transform(s);
-            donde = Offset(desde[pie].dx + (suelo.dx - desde[pie].dx) * e, -0.032 * sin(pi * s));
+            final double largo = (caeEn - desde[pie].dx).abs();
+            donde = Offset(desde[pie].dx + (caeEn - desde[pie].dx) * e,
+                -(0.02 + min(0.032, largo * 0.22)) * sin(pi * s));
           }
         } else {
-          final double lejos = (suelo.dx - clavado.dx).abs();
+          final double d = lejos[pie];
           final bool elOtroAnda = pasoDesde[1 - pie] >= 0;
-          if (lejos > 0.05 && (!elOtroAnda || lejos > 0.12)) {
+          if (d > 0.05 && (!elOtroAnda || d > 0.17)) {
             desde[pie] = clavado;
             pasoDesde[pie] = seg;
           }
@@ -1239,7 +1279,7 @@ class _Simulador {
         nuevo[pie == 0 ? 6 : 8] = m;
         nuevo[pie == 0 ? 7 : 9] = r;
       }
-      p = _conAngulos(k, nuevo, y);
+      p = _conAngulos(k, nuevo, y).en(xs, k.mira);
     } else {
       pisa[0] = pisa[1] = null;
       pasoDesde[0] = pasoDesde[1] = -1;

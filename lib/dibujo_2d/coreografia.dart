@@ -275,7 +275,8 @@ class _Montador {
     final double pasa = max(0, ms - _msDeLaClave) / 1000;
     _msDeLaClave = ms.toDouble();
     final double meta = pared == 0 ? 0 : _correHasta(pared, sitio);
-    corre += (meta - corre).clamp(-1.6 * pasa, 1.6 * pasa);
+    // Andando, no deslizándose: el centro a la reja, en algo más de un segundo.
+    corre += (meta - corre).clamp(-0.95 * pasa, 0.95 * pasa);
     _Postura? juez = arbitro;
     if (juez != null && corre != 0) {
       // Si está encima de ellos (para, separa), se mueve con ellos; si mira de
