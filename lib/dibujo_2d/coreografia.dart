@@ -1241,7 +1241,12 @@ class _Montador {
     final int q = s.quien, o = 1 - q;
     final double ini = s.ms.toDouble(), d = s.dura.toDouble();
     final double x = rumbo * (q == 0 ? 1 : -1);
-    arbitro = _esperaP.en(q == 0 ? 0.95 : -0.95, q == 0 ? -1 : 1);
+    final bool enLaLona = sitio == _Sitio.suelo;
+    // Si ya estaba encima parándolo, no se va para volver a entrar.
+    final _Postura? juezAntes = arbitro;
+    arbitro = enLaLona && juezAntes != null && juezAntes.x.abs() <= 1.5
+        ? juezAntes
+        : _esperaP.en(q == 0 ? 0.95 : -0.95, q == 0 ? -1 : 1);
     // Entre los dos, sin taparle: se ve bien cómo ha quedado el que pierde. Si
     // el que pierde se ha levantado, el árbitro le mira a él.
     final double px = q == 0 ? 0.17 + x : -0.17 - x;
@@ -1253,6 +1258,17 @@ class _Montador {
       sitio = _Sitio.pie;
       arbitro = para;
       clave(ini + d * 0.45, _lados(q, _victoriaP.en(-0.16), _sentadoP.en(0.40, -1)), capas: _Capas.normal);
+    } else if (enLaLona) {
+      // Ya estaban en el suelo: el que gana se levanta y el otro se queda donde
+      // está. Antes volvía a "caerse" desde de pie y los dos parecían flotar.
+      clave(ini, neutro());
+      sitio = _Sitio.pie;
+      final bool tumbado = s.gesto != Gesto.finSeSienta && s.gesto != Gesto.finNoSigue && (s.ms ~/ 100 + s.asalto).isEven;
+      final _Postura queda = tumbado ? _lonaP : _sentadoP.con(tronco: -20, cabeza: 34);
+      clave(ini + d * 0.14, _lados(q, _arrodilladoP.en(-0.14 + x), queda.en(0.40 + x, -1)), capas: _Capas.normal);
+      clave(ini + d * 0.28, _lados(q, _rodillaP.en(-0.18 + x), queda.en(0.42 + x, -1)), capas: _Capas.normal);
+      arbitro = para;
+      clave(ini + d * 0.50, _lados(q, _victoriaP.en(-0.24 + x), queda.en(0.44 + x, -1)), capas: _Capas.normal);
     } else {
       sitio = _Sitio.pie;
       clave(ini + d * 0.12, _lados(q, _guardia(-0.12 + x), _cayendoP.en(0.40 + x, -1)), curva: Curves.easeIn, capas: _Capas.normal);
