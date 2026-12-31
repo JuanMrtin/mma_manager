@@ -1,0 +1,49 @@
+# Medida: de cada deporte a todos los demás y vuelta
+# (tool/sim/transiciones_test.dart). Lo que no cuadra, a transiciones-salida.
+name: Transiciones
+
+on:
+  push:
+    branches: [transiciones]
+
+permissions:
+  contents: write
+
+jobs:
+  cambiar:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        desde: [mma, boxeo, sinGuantes, kickboxing, muayThai, sanda, jiujitsu, sinGi, libre, greco, judo, sambo, combatSambo, karate, taekwondo, boxeoAmateur, muayAmateur, fullContact, lethwei, universitaria, soloSumision, combateDeSuelo, peleaCallejera]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Cambiar
+        run: |
+          mkdir -p build/vidas
+          DESDE=${{ matrix.desde }} SEMILLA=7 MINUTOS=45 SALIDA=build/vidas/t-${{ matrix.desde }}.txt \
+            flutter test tool/sim/transiciones_test.dart 2>&1 | tail -40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t-${{ matrix.desde }}
+          path: build/vidas
+  juntar:
+    needs: [cambiar]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: todo
+          merge-multiple: true
+      - run: |
+          cd todo && git init -q && git add .
+          git -c user.name=CI -c user.email=ci@users.noreply.github.com commit -qm transiciones
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:transiciones-salida

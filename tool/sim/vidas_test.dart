@@ -76,6 +76,9 @@ class Vida {
   int _pasos = 0;
   Object? _ofertaVista;
   Object? _firmaVista;
+  /// Las transiciones forzadas (transiciones_test.dart) deciden ellas cuándo
+  /// se cambia de deporte.
+  bool quieto = false;
   bool _firmadaPorTitulo = false;
   String _rivalVisto = '', _alFirmar = '';
   ScheduledFight? _nueva;
@@ -608,26 +611,26 @@ class Vida {
   void deportes() {
     final Deporte? d = m.deportePrincipal;
     // Cambiar de lo que vives.
-    if (si(d == null ? 6 : 4)) {
+    if (!quieto && si(d == null ? 6 : 4)) {
       final libres = [for (final x in Deporte.values) if (m.trabaParaVivirDe(x) == null) x];
       if (libres.isNotEmpty) {
         final x = alguno(libres);
         intenta('vivir de ${x.name}', () => texto('al cambiar', m.vivirDe(x)));
       }
     }
-    if (m.universo.oferta != null && si(120)) {
+    if (!quieto && m.universo.oferta != null && si(120)) {
       if (m.trabaParaDejarTuDeporte == null) {
         intenta('aceptar el salto a la jaula', () => texto('al cambiar', m.aceptarElCambio()));
       }
     }
-    if (d != null && si(5)) {
+    if (!quieto && d != null && si(5)) {
       final p = m.puertasDeLaJaula;
       if (p.isNotEmpty && m.trabaParaDejarTuDeporte == null) {
         final x = alguno(p);
         intenta('entrar por ${x.liga.acronym}', () => texto('al cambiar', m.entrarPor(x)));
       }
     }
-    if (d == null && m.isProfessional && m.currentLeague != null && m.scheduledFight == null && si(3)) {
+    if (!quieto && d == null && m.isProfessional && m.currentLeague != null && m.scheduledFight == null && si(3)) {
       intenta('comprar tu salida', () => texto('al salir', m.comprarTuSalida()));
     }
     // Llamar a puertas de cualquier deporte.
