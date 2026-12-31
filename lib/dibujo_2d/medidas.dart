@@ -90,6 +90,8 @@ void medirElRelato2D(Peores2D peor, Deporte deporte, List<Lance> relato, {int pe
   }
 }
 
+int depurando = 0;
+
 /// Monta un tramo como [_Combate2DState._preparar] y lo recorre midiendo.
 void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte? deporte, int pelea,
     {required bool abre, required String caso}) {
@@ -176,6 +178,7 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
   );
   final _Movimiento mov = _Movimiento.alPaso(g);
   List<_Huesos?> antes = [null, null, null];
+  List<_Postura?> antesP = [null, null, null];
   for (double ms = 0; ms <= total; ms += paso) {
     final (_Postura a, _Postura b, _Postura? arb) = mov.en(ms / total);
     String donde = 'entre';
@@ -207,7 +210,21 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
       final String de = q == 2 ? 'arbitro' : 'luchador';
       anota('$de cadera', (h.cadera - p.cadera).distance / paso * 1000);
       anota('$de cabeza', (h.cabeza - p.cabeza).distance / paso * 1000);
+      // DEPURAR
+      final double v = max((h.cabeza - p.cabeza).distance, (h.cadera - p.cadera).distance) / paso * 1000;
+      if (v > (q == 2 ? 3 : 9) && depurando < 60 && deporte != null) {
+        depurando++;
+        String pz(_Postura z) => 'x${z.x.toStringAsFixed(2)} y${z.alto.toStringAsFixed(2)} tr${z.tronco.round()} m${z.mira.toStringAsFixed(1)}';
+        final List<String> cl = [
+          for (final k in m.claves)
+            if ((k.t * total - ms).abs() < 500)
+              '[${(k.t * total).round()} a(${pz(k.a)}) r(${pz(k.r)}) j(${k.arbitro == null ? '-' : pz(k.arbitro!)})]'
+        ];
+        // ignore: avoid_print
+        print('VEL q$q ${v.toStringAsFixed(1)} ms${ms.round()} $donde $caso antes(${pz(antesP[q]!)}) ahora(${pz(po)}) ${cl.join(' ')}');
+      }
     }
     antes = ahora;
+    antesP = [a, b, arb];
   }
 }

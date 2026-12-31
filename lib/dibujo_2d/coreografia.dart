@@ -1482,14 +1482,41 @@ class _Montador {
       final _Par tenida = claves.isEmpty ? neutro() : (_mover(claves.last.a, -corre), _mover(claves.last.r, -corre));
       final _Capas capas = claves.isEmpty ? _Capas.normal : claves.last.capas;
       clave(ini, tenida, capas: capas);
-      arbitro = _juezAtentoP.con(tronco: 30).en(0.62 * lado, -lado);
-      clave(ini + d * 0.08, tenida, capas: capas);
-      arbitro = _juezInclinadoP.en(0.36 * lado, -lado);
-      clave(ini + d * 0.16, tenida, capas: capas);
-      cartel(ini + d * 0.16, '¡SE ACABÓ!');
-      // Los brazos abriéndose y cruzándose: parado.
-      arbitro = _juezInclinadoP.con(tronco: 14, y: 0.46, hD: 92, cD: 92, hT: 80, cT: 60).en(0.30 * lado, -lado);
-      clave(ini + d * 0.26, tenida, capas: capas);
+      if (parada && arriba == q) {
+        // El de arriba no para por su cuenta: sigue pegando hasta que el
+        // árbitro le agarra.
+        final double desde = (arbitro?.x.abs() ?? 1.3).clamp(0.34, 1.5);
+        _Postura llega(double ms) {
+          final double f = (ms / 980).clamp(0.0, 1.0);
+          return _juezInclinadoP.en((desde + (0.34 - desde) * f) * lado, -lado);
+        }
+        _Par ultimo = tenida;
+        for (int i = 0; i < 3; i++) {
+          final g = _golpeDesdeArriba(posSuelo, i.isEven ? 10 : 12, true, ver);
+          final double t = 340.0 * i;
+          arbitro = llega(t + 130);
+          clave(ini + t + 130, _lados(q, g.carga.$1, g.carga.$2));
+          arbitro = llega(t + 300);
+          ultimo = _lados(q, g.cae.$1, g.cae.$2);
+          clave(ini + t + 300, ultimo, curva: Curves.easeIn);
+          golpe(ini + t + 300, g.parte, 0.5, q);
+        }
+        // Le agarra, y ahí se acaban los golpes.
+        cartel(ini + 1080, '¡SE ACABÓ!');
+        arbitro = _juezInclinadoP.con(tronco: 30, hD: 92, cD: 78, hT: 80, cT: 70).en(0.18 * lado, -lado);
+        clave(ini + 1120, ultimo);
+        arbitro = _juezInclinadoP.con(tronco: 14, y: 0.46, hD: 92, cD: 92, hT: 80, cT: 60).en(0.30 * lado, -lado);
+        clave(ini + max(d * 0.27, 1420), tenida, capas: capas);
+      } else {
+        arbitro = _juezAtentoP.con(tronco: 30).en(0.62 * lado, -lado);
+        clave(ini + d * 0.08, tenida, capas: capas);
+        arbitro = _juezInclinadoP.en(0.36 * lado, -lado);
+        clave(ini + d * 0.16, tenida, capas: capas);
+        cartel(ini + d * 0.16, '¡SE ACABÓ!');
+        // Los brazos abriéndose y cruzándose: parado.
+        arbitro = _juezInclinadoP.con(tronco: 14, y: 0.46, hD: 92, cD: 92, hT: 80, cT: 60).en(0.30 * lado, -lado);
+        clave(ini + d * 0.26, tenida, capas: capas);
+      }
       sitio = _Sitio.pie;
       // El que pierde se queda tendido, sin moverse.
       final _Postura tendido = _lonaP.con(hD: -60, cD: -30);
@@ -1508,7 +1535,25 @@ class _Montador {
     } else {
       sitio = _Sitio.pie;
       // El que pierde se duele mientras el árbitro se mete en medio.
-      pon(0.14, _guardia(-0.38), _tambaleoP.en(0.36, -1));
+      if (parada) {
+        // Y el que gana le sigue pegando hasta que se interpone.
+        final _Postura viene = arbitro ?? _esperaP.en(1.3 * lado, -lado);
+        double x = viene.x;
+        void golpea(double ms, _Postura gana, _Postura pierde) {
+          x = viene.x + (0.55 * lado - viene.x) * (ms / 700).clamp(0.0, 1.0);
+          arbitro = _juezAtentoP.con(tronco: 24).en(x, -lado);
+          clave(ini + ms, _lados(q, gana, pierde), capas: _Capas.normal);
+        }
+        final _Postura dolido = _tambaleoP.en(0.36, -1);
+        golpea(150, _guardia(-0.32), dolido);
+        golpea(300, _directoP.en(-0.28), _tambaleoP.con(cabeza: 46, tronco: -14).en(0.37, -1));
+        golpe(ini + 300, _Parte.manoT, 0.5, q);
+        golpea(470, _guardia(-0.32), dolido);
+        golpea(650, _ganchoP.en(-0.26), _tambaleoP.con(cabeza: 8, tronco: -16).en(0.38, -1));
+        golpe(ini + 650, _Parte.manoT, 0.55, q);
+      } else {
+        pon(0.14, _guardia(-0.38), _tambaleoP.en(0.36, -1));
+      }
       if (parada) {
         // Se interpone de un paso y agita los brazos cruzándolos.
         arbitro = _paraP.en(-0.02, -lado);
