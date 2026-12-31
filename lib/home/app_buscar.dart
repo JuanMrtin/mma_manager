@@ -101,9 +101,9 @@ extension _AppBuscar on _HomeScreenState {
             app('redes')),
       if (apps.contains('tubo'))
         h('tubo', 'Vídeos', 'Móvil · Tubo', 'canales, análisis, rankings', Icons.play_circle_fill, app('tubo')),
-      if (apps.contains('imagen'))
-        h('imagen', 'Canción de entrada y apariciones', 'Móvil · Imagen', 'música, firmas, fama', Icons.music_note,
-            app('imagen')),
+      if (!entrena && !widget.manager.isRetired && apps.contains('marcas'))
+        h('imagen', 'Canción de entrada y apariciones', 'Móvil · Marcas · Imagen', 'música, firmas, fama', Icons.music_note,
+            app('marcas', 'imagen')),
       if (apps.contains('video'))
         h('video', 'Estudiar rivales', 'Móvil · Vídeo', 'vídeo, plan, preparar la pelea', Icons.ondemand_video,
             app('video')),

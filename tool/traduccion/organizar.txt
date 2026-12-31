@@ -864,3 +864,19 @@ PT: Lutas, estatísticas e público
 ES: Lo que ha competido
 EN: What they have competed in
 PT: O que ele competiu
+
+ES: Las marcas que te pagan y tu imagen.
+EN: The brands that pay you and your image.
+PT: As marcas que te pagam e sua imagem.
+
+ES: Patrocinios: firma hasta llenar los huecos y lee la letra pequeña.
+EN: Sponsorships: sign until your slots are full and read the small print.
+PT: Patrocínios: assine até preencher as vagas e leia as letras miúdas.
+
+ES: Imagen: tu canción de entrada, firmas y apariciones.
+EN: Image: your walkout song, signings and appearances.
+PT: Imagem: sua música de entrada, autógrafos e aparições.
+
+ES: Móvil · Marcas · Imagen
+EN: Phone · Sponsors · Image
+PT: Celular · Marcas · Imagem

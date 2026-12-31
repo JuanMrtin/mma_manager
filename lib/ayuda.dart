@@ -110,7 +110,6 @@ extension PrimerosPasos on Manager {
 
 /// Para qué sirve cada app del móvil: una frase y lo que se hace en ella.
 const Map<String, (String, List<String>)> kParaQueSirve = {
-  'imagen': ('Lo que haces fuera del gimnasio.', ['Elige tu canción de entrada.', 'Firmas y apariciones: seguidores o dinero, a cambio de cansarte un poco.']),
   'video': ('Estudiar a los rivales de tu gente.', ['Mira cómo pelea el próximo rival y prepara el plan.', 'Un rival estudiado es ventaja para el tuyo en la jaula.']),
   'tuGimnasio': ('El gimnasio como negocio.', ['Abre clases: los socios pagan cada mes.', 'Haz pruebas para encontrar chavales, y cursos para saber más tú.']),
   'despacho': ('Tu promotora, a mano.', ['Patrocinador principal, derechos de fuera, la gala del año.', 'El cartel y los fichajes se llevan desde el selector de arriba.']),
@@ -122,7 +121,7 @@ const Map<String, (String, List<String>)> kParaQueSirve = {
   'prensa': ('Lo que se cuenta del mundo y de ti.', ['Crónicas, fichajes y reportajes.', 'Toca una noticia para leerla entera.']),
   'redes': ('Tus seguidores y lo que dicen de ti.', ['Aquí se mira lo que se habla; con pelea firmada, puedes picar a tu rival o respetarle.', 'Los seguidores suben ganando y dando que hablar.']),
   'tubo': ('Vídeos del mundo de la pelea.', ['Análisis, previas y lo que opinan de ti.', 'Es para mirar: aquí no se decide nada.']),
-  'marcas': ('Marcas que te pagan cada mes.', ['Firma hasta llenar los huecos.', 'Lee la letra pequeña: algunas exigen cosas a cambio.']),
+  'marcas': ('Las marcas que te pagan y tu imagen.', ['Patrocinios: firma hasta llenar los huecos y lee la letra pequeña.', 'Imagen: tu canción de entrada, firmas y apariciones.']),
   'dinero': ('Todo tu dinero, en un sitio.', ['Resumen: lo que entra, lo que sale y lo que vales.', 'Invertir: negocios, promotoras, a medias, academia y marca.', 'Comprar: casa, coche y lo de tu familia.', 'Deudas y gastos: cómo vives y lo que debes.']),
   'buscar': ('¿No encuentras algo?', ['Escribe lo que buscas y toca el resultado: te lleva allí.']),
   'mi-vida': ('Los tuyos y tu tiempo.', ['Ve a ver a tu gente con las tardes libres del mes.', 'Si faltas mucho, en casa se nota.', 'Y cómo te ven los demás.']),
