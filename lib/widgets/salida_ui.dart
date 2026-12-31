@@ -29,7 +29,8 @@ class Decorado {
 
   static Path octogono(Offset c, double r) => Marca.octogono(c, r);
 
-  static ui.Image hornear(Size pantalla, double escala, Color esquina) {
+  /// [camiseta] y [publico]: parte de la grada va con tu camiseta.
+  static ui.Image hornear(Size pantalla, double escala, Color esquina, {Color? camiseta, double publico = 0}) {
     final double w = pantalla.width, h = pantalla.height;
     final double total = w * ancho;
     final double piso = h * 0.76, alto = h * 0.40;
@@ -38,7 +39,7 @@ class Decorado {
     final Canvas c = Canvas(rec, Rect.fromLTWH(0, 0, pw.toDouble(), ph.toDouble()));
     c.scale(escala);
     _fondo(c, total, h, piso);
-    _grada(c, w, total, h, piso, alto, esquina);
+    _grada(c, w, total, h, piso, alto, esquina, camiseta, publico);
     _estructura(c, w, total, h, piso);
     _puerta(c, Offset(w * puerta, piso - alto * radio * 0.924), alto * radio, piso, h, esquina);
     _jaula(c, w, total, h, piso, alto, esquina);
@@ -59,7 +60,8 @@ class Decorado {
   }
 
   /// La grada, fila a fila, de lo lejano a lo cercano.
-  static void _grada(Canvas c, double w, double total, double h, double piso, double alto, Color esquina) {
+  static void _grada(
+      Canvas c, double w, double total, double h, double piso, double alto, Color esquina, Color? camiseta, double publico) {
     const int filas = 8;
     final double arriba = h * 0.25, abajo = piso - alto * 0.16;
     final Paint p = Paint();
@@ -73,7 +75,11 @@ class Decorado {
         final int n = f * 97 + i;
         final Offset o = Offset(x + (_azar(n, 4) - 0.5) * r, y + (_azar(n, 5) - 0.5) * r * 0.9);
         final double z = 0.85 + 0.3 * _azar(n, 6);
-        final Color suyo = Color.lerp(tela, _azar(n, 7) > 0.82 ? esquina : const Color(0xFF4A3A4E), 0.18 * _azar(n, 8) + 0.05)!;
+        final bool tuyo = camiseta != null && _azar(n, 12) < publico * 0.45;
+        final Color suyo = tuyo
+            // Más apagados cuanto más lejos.
+            ? Color.lerp(camiseta, const Color(0xFF140F1A), 0.62 - 0.34 * q)!
+            : Color.lerp(tela, _azar(n, 7) > 0.82 ? esquina : const Color(0xFF4A3A4E), 0.18 * _azar(n, 8) + 0.05)!;
         // Uno de cada nueve, en pie con los brazos arriba.
         if (_azar(n, 9) > 0.89) {
           final Paint brazo = Paint()
