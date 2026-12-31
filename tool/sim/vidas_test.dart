@@ -10,6 +10,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mma_manager/aspecto.dart';
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/cambio_de_deporte.dart';
 import 'package:mma_manager/carrera_deportes.dart';
@@ -702,6 +703,10 @@ class Vida {
     if (si(2)) intenta('comprar casa', () => texto('casa', m.comprarCasa(r.nextInt(4))));
     if (si(2) && m.deportePrincipal == null) intenta('cambiar de categoría', () => texto('categoría', m.cambiarDeCategoria(r.nextBool() ? 1 : -1)));
     if (m.agentContract != null && si(3)) intenta('despedir al agente', () => texto('agente', m.fireAgent()));
+    if (si(3) && !m.isRetired) {
+      final a = m.tuAspecto.con(pelo: r.nextInt(kColoresDePelo.length), peinado: r.nextInt(kNombresDePeinado.length), barba: r.nextInt(kNombresDeBarba.length), tatuajes: r.nextInt(kNombresDeTatuajes.length));
+      intenta('cambiar de imagen', () => texto('imagen', m.cambiarDeImagen(a)));
+    }
     if (m.playerGym case final g? when g.coaches.isNotEmpty && si(3)) intenta('despedir a un técnico', () => texto('técnico', m.fireCoach(alguno(g.coaches).name)));
   }
 
