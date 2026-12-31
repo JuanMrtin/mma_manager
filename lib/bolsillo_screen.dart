@@ -17,7 +17,7 @@ import 'widgets/kit.dart';
 import 'widgets/tx.dart';
 import 'widgets/por_partes.dart';
 
-enum PaginaDelBolsillo { vives, debes, aMedias }
+enum PaginaDelBolsillo { vives, debes, aMedias, coche }
 
 IconData _iconoDe(NegocioAMedias n) => switch (n) {
       NegocioAMedias.gimnasio => Icons.fitness_center,
@@ -40,14 +40,32 @@ class BolsilloScreen extends StatefulWidget {
   final Manager manager;
   final PaginaDelBolsillo pagina;
   final VoidCallback? alCambiar;
-  const BolsilloScreen({super.key, required this.manager, this.pagina = PaginaDelBolsillo.vives, this.alCambiar});
+
+  /// Dentro de la app Dinero: sin marco ni cabecera propios.
+  final bool incrustada;
+
+  /// Qué pestañas enseña. Sin decirlo, las de siempre.
+  final List<PaginaDelBolsillo>? paginas;
+
+  /// El coche va en «Cómo vives», salvo que ya esté en «Comprar».
+  final bool conCoche;
+
+  const BolsilloScreen(
+      {super.key,
+      required this.manager,
+      this.pagina = PaginaDelBolsillo.vives,
+      this.alCambiar,
+      this.incrustada = false,
+      this.paginas,
+      this.conCoche = true});
 
   @override
   State<BolsilloScreen> createState() => _BolsilloScreenState();
 }
 
 class _BolsilloScreenState extends State<BolsilloScreen> {
-  late PaginaDelBolsillo _p = widget.pagina;
+  late PaginaDelBolsillo _p =
+      (widget.paginas?.contains(widget.pagina) ?? true) ? widget.pagina : widget.paginas!.first;
 
   Manager get m => widget.manager;
   Bolsillo get b => m.bolsillo;
@@ -80,10 +98,10 @@ class _BolsilloScreenState extends State<BolsilloScreen> {
           padding: const EdgeInsets.only(right: 6),
           child: ChipCinta(texto, key: Key('bolsillo_${p.name}'), elegida: _p == p, onTap: () => setState(() => _p = p)),
         );
-    return Scaffold(
-      backgroundColor: AppColors.bg,
-      body: SafeArea(
-        child: Column(children: [
+    final List<PaginaDelBolsillo> paginas = widget.paginas ??
+        [PaginaDelBolsillo.vives, PaginaDelBolsillo.debes, if (m.conPatrimonio) PaginaDelBolsillo.aMedias];
+    final Widget cuerpo = Column(children: [
+          if (!widget.incrustada)
           Padding(
             padding: const EdgeInsets.only(left: 4, right: 14),
             child: Row(children: [
@@ -97,12 +115,17 @@ class _BolsilloScreenState extends State<BolsilloScreen> {
               ),
             ]),
           ),
+          if (paginas.length > 1)
           SizedBox(
             height: 50,
             child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(14, 8, 8, 6), children: [
-              chip(PaginaDelBolsillo.vives, 'Cómo vives'),
-              chip(PaginaDelBolsillo.debes, 'Lo que debes'),
-              if (m.conPatrimonio) chip(PaginaDelBolsillo.aMedias, 'A medias'),
+              for (final p in paginas)
+                chip(p, switch (p) {
+                  PaginaDelBolsillo.vives => 'Cómo vives',
+                  PaginaDelBolsillo.debes => 'Lo que debes',
+                  PaginaDelBolsillo.aMedias => 'A medias',
+                  PaginaDelBolsillo.coche => 'Coche',
+                }),
             ]),
           ),
           Expanded(
@@ -113,12 +136,13 @@ class _BolsilloScreenState extends State<BolsilloScreen> {
                 PaginaDelBolsillo.vives => _vives(),
                 PaginaDelBolsillo.debes => _debes(),
                 PaginaDelBolsillo.aMedias => _aMedias(),
+                PaginaDelBolsillo.coche => [_elCoche()],
               },
             ),
           ),
-        ]),
-      ),
-    );
+        ]);
+    if (widget.incrustada) return cuerpo;
+    return Scaffold(backgroundColor: AppColors.bg, body: SafeArea(child: cuerpo));
   }
 
   Widget _nota(String s, {double arriba = 6, Color color = AppColors.muted}) => Padding(
@@ -209,7 +233,7 @@ class _BolsilloScreenState extends State<BolsilloScreen> {
             ),
           if (de.values.any((v) => v > 0.8)) _nota('Todo cuelga de un sitio.', color: AppColors.warning),
         ]),
-      if (m.conPatrimonio) _elCoche(),
+      if (m.conPatrimonio && widget.conCoche) _elCoche(),
       PanelCard(key: const Key('tusPapeles'), etiqueta: 'Quién lleva los papeles', icono: Icons.folder_open, children: [
         SelectorDeOpcion<LosPapeles>(
           etiqueta: 'Los papeles',

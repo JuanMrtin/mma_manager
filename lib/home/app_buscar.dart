@@ -1,0 +1,117 @@
+part of '../home_screen.dart';
+
+/// El índice del buscador del móvil (widgets/buscador_ui.dart): cada cosa del
+/// juego, dónde está y el camino para llegar. **Algo nuevo que se pueda hacer,
+/// con su línea aquí.**
+extension _AppBuscar on _HomeScreenState {
+  Widget _appBuscar(BuildContext ctx) {
+    final m = widget.manager;
+    final bool entrena = m.entrenando;
+    final bool economia = m.modoDeEconomia != Modo.apagado;
+    final bool aMedias = economia && m.conPatrimonio;
+    final Set<String> apps = {for (final a in _appsDelMovil()) a.id};
+
+    // Abre una app del móvil, en su pestaña.
+    VoidCallback app(String id, [String? en, String? sub]) => () {
+          _destinoEn = en;
+          _destinoSub = sub;
+          PhoneHubScreen.abrirApp(ctx, id);
+        };
+    // Guarda el móvil y hace [luego] en el juego.
+    VoidCallback fuera(VoidCallback luego) => () {
+          Navigator.of(ctx, rootNavigator: true).pop();
+          luego();
+        };
+    VoidCallback pestana(int i) => fuera(() => _onItemTapped(i));
+
+    Hallazgo h(String id, String titulo, String donde, String claves, IconData icono, VoidCallback abrir) =>
+        (id: id, titulo: titulo, donde: donde, claves: claves, icono: icono, abrir: abrir);
+
+    final List<Hallazgo> todo = [
+      h('saldo', 'Lo que tienes y lo que gastas', 'Móvil · Dinero · Resumen',
+          'saldo, banco, cuentas, balance, ingresos, patrimonio, los más ricos', Icons.account_balance,
+          app('dinero', 'resumen')),
+      h('negocios', 'Invertir en negocios', 'Móvil · Dinero · Invertir', 'inversión, inversiones, rentabilidad',
+          Icons.trending_up, app('dinero', 'invertir', 'negocios')),
+      h('promotoras', 'Comprar parte de una promotora', 'Móvil · Dinero · Invertir',
+          'socio, participación, acciones, inversión', Icons.pie_chart, app('dinero', 'invertir', 'promotoras')),
+      if (aMedias)
+        h('aMedias', 'Negocios a medias', 'Móvil · Dinero · Invertir', 'bar, piso, escuela, socio',
+            Icons.handshake, app('dinero', 'invertir', 'aMedias')),
+      h('academia', 'Academia y marca personal', 'Móvil · Dinero · Invertir',
+          'clases, registrar marca, promotora propia, agencia', Icons.school, app('dinero', 'invertir', 'academia')),
+      h('casa', 'Comprar casa o piso', 'Móvil · Dinero · Comprar',
+          'vivienda, mansión, alquiler, sauna, jaula en casa, cámara hiperbárica, vender casa', Icons.home,
+          app('dinero', 'comprar', 'casa')),
+      if (aMedias)
+        h('coche', 'Comprar o vender coche', 'Móvil · Dinero · Comprar', 'moto, furgoneta, vehículo',
+            Icons.directions_car, app('dinero', 'comprar', 'coche')),
+      h('familia', 'Familia, fundación y documental', 'Móvil · Dinero · Comprar',
+          'donar, donación, casa de tus padres, hijos, viaje en pareja', Icons.volunteer_activism,
+          app('dinero', 'comprar', 'gente')),
+      if (economia) ...[
+        h('deudas', 'Deudas y préstamos', 'Móvil · Dinero · Deudas y gastos', 'préstamo, adelanto, embargo, pagar',
+            Icons.money_off, app('dinero', 'deudas', 'debes')),
+        h('tren', 'Tren de vida y gastos', 'Móvil · Dinero · Deudas y gastos',
+            'gasto, ahorrar, apretarse el cinturón, los papeles', Icons.restaurant_menu,
+            app('dinero', 'deudas', 'vives')),
+      ],
+      if (apps.contains('marcas'))
+        h('marcas', 'Patrocinios y marcas', 'Móvil · Marcas', 'sponsor, patrocinador, contrato de marca',
+            Icons.workspace_premium, app('marcas')),
+      if (!entrena) ...[
+        h('esquina', 'Tu esquina', 'Móvil · Mi equipo · Esquina', 'entrenador, cutman, cortes, equipo técnico',
+            Icons.groups, app('esquina', 'esquina')),
+        h('personal', 'Contratar personal', 'Móvil · Mi equipo · Personal',
+            'nutricionista, fisio, médico, psicólogo, preparador físico', Icons.medical_services,
+            app('esquina', 'personal')),
+      ],
+      h('agente', 'Tu representante', 'Móvil · Mi equipo · Representante', 'agente, mánager, comisión',
+          Icons.business_center, app('esquina', 'agente')),
+      if (apps.contains('promotora'))
+        h('contrato', 'Tu contrato con la promotora', 'Móvil · Promotora', 'bolsa, peleas que quedan, renovar',
+            Icons.assignment, app('promotora')),
+      h('clinica', 'Lesiones, médicos y tu cabeza', 'Móvil · Clínica',
+          'operar, tratamiento, servicio médico, psicólogo, suspensión', Icons.local_hospital, app('clinica')),
+      if (apps.contains('mi-vida'))
+        h('vida', 'Pareja, hijos y tiempo libre', 'Móvil · Mi vida', 'novia, boda, familia, tardes, separarse',
+            Icons.favorite, app('mi-vida')),
+      if (apps.contains('deportes'))
+        h('deportes', 'Cambiar de deporte', 'Móvil · Deportes', 'boxeo, judo, jiu-jitsu, lucha, kickboxing',
+            Icons.sports_martial_arts, app('deportes')),
+      h('agenda', 'Fechas, plazos y objetivos', 'Móvil · Agenda', 'calendario, próxima pelea, pagos',
+          Icons.event, app('agenda')),
+      h('mensajes', 'Mensajes', 'Móvil · Mensajes', 'escribir, contestar, chat', Icons.chat_bubble, app('mensajes')),
+      h('noticias', 'Noticias y redes', 'Móvil · Prensa', 'periodistas, reportajes, seguidores', Icons.newspaper,
+          app('prensa')),
+      if (apps.contains('vitrina'))
+        h('vitrina', 'Cinturones y portadas', 'Móvil · Vitrina', 'títulos, trofeos, tu historia', Icons.emoji_events,
+            app('vitrina')),
+      h('cartas', 'Cartas', 'Móvil · Cartas', 'sobres, colección', Icons.style, app('cartas')),
+      h('logros', 'Logros y récords', 'Móvil · Logros', 'números, archivo, marcas de cada promotora',
+          Icons.military_tech, app('logros')),
+      h('guia', 'Cómo se juega', 'Móvil · Guía', 'ayuda, tutorial, reglas, glosario', Icons.menu_book, app('guia')),
+      if (entrena) ...[
+        h('establo', 'Tus peleadores', 'Pestaña Establo', 'fichar, ojear, pupilos', Icons.groups, pestana(1)),
+        h('gimnasio', 'El gimnasio', 'Pestaña Gimnasio', 'sede, mudarte, normas', Icons.fitness_center, pestana(2)),
+      ] else ...[
+        h('entrenar', 'Entrenar y descansar', 'Pestaña Gimnasio', 'sparring, habilidades, campamento',
+            Icons.fitness_center, pestana(2)),
+        h('mudarte', 'Cambiar de gimnasio o mudarte', 'Pestaña Gimnasio', 'ciudad, país, base, dónde vives',
+            Icons.home_work, pestana(2)),
+        h('peso', 'Peso, dieta y estilo de vida', 'Pestaña Gimnasio, abajo', 'categoría, subir de peso, comida',
+            Icons.monitor_weight, pestana(2)),
+        h('atributos', 'Atributos, techo y retirada', 'Pestaña Peleador · Desarrollo',
+            'habilidades pasivas, evolución, retirarte, colgar los guantes', Icons.bar_chart, pestana(1)),
+        h('historial', 'Tu historial de peleas', 'Pestaña Peleador', 'récord, ficha', Icons.history, pestana(1)),
+      ],
+      h('ranking', 'Ranking y campeones', 'Pestaña Ranking', 'clasificación, puesto, cinturón', Icons.leaderboard,
+          pestana(3)),
+      h('tienda', 'Tienda', 'Arriba, la bolsa', 'comprar, ventajas, segunda oportunidad', Icons.shopping_bag,
+          fuera(_abrirTienda)),
+      h('ajustes', 'Ajustes', 'Arriba, el engranaje', 'idioma, sonido, vibración, animaciones, guardar, salir',
+          Icons.settings, fuera(_abrirAjustes)),
+    ];
+    return Buscador(todo: todo);
+  }
+}

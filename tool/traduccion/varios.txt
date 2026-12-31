@@ -9906,10 +9906,6 @@ ES: Tu carrera, en el bolsillo
 EN: Your career, in your pocket
 PT: Sua carreira, no bolso
 
-ES: Mensajes, noticias, redes, patrocinios, banco, contrato, agente, esquina, negocios, clínica, agenda y logros viven en el móvil. El botón central de la barra lo abre.
-EN: Messages, news, social, sponsorships, bank, contract, agent, corner, business, clinic, calendar and achievements live on the phone. The middle button of the bar opens it.
-PT: Mensagens, notícias, redes, patrocínios, banco, contrato, empresário, córner, negócios, clínica, agenda e conquistas vivem no celular. O botão central da barra abre.
-
 ES: Globos rojos
 EN: Red badges
 PT: Balões vermelhos

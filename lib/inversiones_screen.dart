@@ -22,7 +22,24 @@ class InversionesScreen extends StatefulWidget {
   final Manager manager;
   final PaginaDeInversiones pagina;
   final VoidCallback? alCambiar;
-  const InversionesScreen({super.key, required this.manager, this.pagina = PaginaDeInversiones.tuyas, this.alCambiar});
+
+  /// Dentro de la app Dinero: sin marco ni cabecera propios.
+  final bool incrustada;
+
+  /// Más pestañas detrás de las tres, con lo suyo (a medias, academia).
+  final List<(String, String, Widget Function())> extras;
+
+  /// Con qué pestaña de [extras] se abre.
+  final String? extra;
+
+  const InversionesScreen(
+      {super.key,
+      required this.manager,
+      this.pagina = PaginaDeInversiones.tuyas,
+      this.alCambiar,
+      this.incrustada = false,
+      this.extras = const [],
+      this.extra});
 
   @override
   State<InversionesScreen> createState() => _InversionesScreenState();
@@ -30,6 +47,7 @@ class InversionesScreen extends StatefulWidget {
 
 class _InversionesScreenState extends State<InversionesScreen> {
   late PaginaDeInversiones _p = widget.pagina;
+  late String? _extra = widget.extra;
 
   Manager get m => widget.manager;
 
@@ -61,15 +79,19 @@ class _InversionesScreenState extends State<InversionesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final (String, String, Widget Function())? otra = widget.extras.where((e) => e.$1 == _extra).firstOrNull;
     Widget chip(PaginaDeInversiones p, String texto) => Padding(
           padding: const EdgeInsets.only(right: 6),
-          child: ChipCinta(texto, key: Key('inversiones_${p.name}'), elegida: _p == p, onTap: () => setState(() => _p = p)),
+          child: ChipCinta(texto,
+              key: Key('inversiones_${p.name}'),
+              elegida: otra == null && _p == p,
+              onTap: () => setState(() {
+                    _p = p;
+                    _extra = null;
+                  })),
         );
-    return Scaffold(
-      backgroundColor: AppColors.bg,
-      body: SafeArea(
-        child: Column(children: [
-          Padding(
+    final Widget cuerpo = Column(children: [
+          if (!widget.incrustada) Padding(
             padding: const EdgeInsets.only(left: 4, right: 14),
             child: Row(children: [
               IconButton(
@@ -89,22 +111,29 @@ class _InversionesScreenState extends State<InversionesScreen> {
               chip(PaginaDeInversiones.tuyas, 'Tuyas'),
               chip(PaginaDeInversiones.negocios, 'Negocios'),
               chip(PaginaDeInversiones.promotoras, 'Promotoras'),
+              for (final (String id, String nombre, _) in widget.extras)
+                Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: ChipCinta(nombre, key: Key('inversiones_$id'), elegida: otra?.$1 == id, onTap: () => setState(() => _extra = id)),
+                ),
             ]),
           ),
           Expanded(
-            child: ListaPorPartes(
-              clave: PageStorageKey(_p),
-              padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
-              children: switch (_p) {
-                PaginaDeInversiones.tuyas => _tuyas(),
-                PaginaDeInversiones.negocios => _negocios(),
-                PaginaDeInversiones.promotoras => _promotoras(),
-              },
-            ),
+            child: otra != null
+                ? otra.$3()
+                : ListaPorPartes(
+                    clave: PageStorageKey(_p),
+                    padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
+                    children: switch (_p) {
+                      PaginaDeInversiones.tuyas => _tuyas(),
+                      PaginaDeInversiones.negocios => _negocios(),
+                      PaginaDeInversiones.promotoras => _promotoras(),
+                    },
+                  ),
           ),
-        ]),
-      ),
-    );
+        ]);
+    if (widget.incrustada) return cuerpo;
+    return Scaffold(backgroundColor: AppColors.bg, body: SafeArea(child: cuerpo));
   }
 
   Widget _nota(String s, {Color color = AppColors.muted}) => Padding(

@@ -55,6 +55,7 @@ import 'guia.dart';
 import 'guia_screen.dart';
 import 'historia_de_la_partida.dart';
 import 'vitrina_screen.dart';
+import 'widgets/pestanas_ui.dart';
 import 'widgets/tx.dart';
 import 'world_sim.dart' show ligaDeEtiqueta;
 
@@ -250,18 +251,12 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
           colors: const [Color(0xFFFF7D8E), Color(0xFFB4234E)],
           builder: (_) => MiVida(manager: m, alCambiar: cambio),
         ),
-      if (m.modoDeEconomia != Modo.apagado)
-        PhoneApp(
-          id: 'bolsillo', label: 'Bolsillo', icon: Icons.account_balance_wallet,
-          colors: const [Color(0xFFF2C14E), Color(0xFF8A5A00)],
-          badge: () => m.bolsillo.deudas.where((d) => d.impagos > 0).length,
-          builder: (_) => BolsilloScreen(manager: m, alCambiar: cambio),
-        ),
       if (m.modoDeEconomia != Modo.apagado || m.activeInvestments.isNotEmpty || m.participaciones.isNotEmpty)
         PhoneApp(
-          id: 'inversiones', label: 'Inversiones', icon: Icons.trending_up,
-          colors: const [Color(0xFF5FE0B0), Color(0xFF0F6B57)],
-          builder: (_) => InversionesScreen(manager: m, alCambiar: cambio),
+          id: 'dinero', label: 'Dinero', icon: Icons.account_balance,
+          colors: const [Color(0xFF7FD66A), Color(0xFF2F8F2A)],
+          badge: () => m.bolsillo.deudas.where((d) => d.impagos > 0).length,
+          builder: (_) => _appDineroDeNegocios(cambio),
         ),
       if (m.modoDeDeportes != Modo.apagado)
         PhoneApp(
@@ -345,6 +340,40 @@ class _DespuesScreenState extends State<DespuesScreen> with GuardaAlCerrar {
       });
       guardarAlAcabarDeCerrar(_guardar);
     });
+  }
+
+  /// La app Dinero fuera de la jaula: invertir y las deudas, como la del
+  /// peleador (home/app_dinero.dart).
+  Widget _appDineroDeNegocios(VoidCallback cambio) {
+    final bool economia = m.modoDeEconomia != Modo.apagado;
+    return Pestanas(
+      clave: 'dinero',
+      pestanas: [
+        (id: 'invertir', nombre: 'Invertir', icono: Icons.trending_up),
+        if (economia) (id: 'deudas', nombre: 'Deudas y gastos', icono: Icons.account_balance_wallet),
+      ],
+      cuerpo: (id) => id == 'deudas'
+          ? BolsilloScreen(
+              manager: m,
+              incrustada: true,
+              alCambiar: cambio,
+              paginas: const [PaginaDelBolsillo.vives, PaginaDelBolsillo.debes],
+            )
+          : InversionesScreen(
+              manager: m,
+              incrustada: true,
+              alCambiar: cambio,
+              extras: [
+                if (economia && m.conPatrimonio)
+                  (
+                    'aMedias',
+                    'A medias',
+                    () => BolsilloScreen(
+                        manager: m, incrustada: true, alCambiar: cambio, paginas: const [PaginaDelBolsillo.aMedias]),
+                  ),
+              ],
+            ),
+    );
   }
 
   /// El inicio del móvil de los negocios: tu dinero y cómo va cada negocio.

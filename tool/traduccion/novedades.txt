@@ -2372,10 +2372,6 @@ ES: Edificio de Pisos
 EN: Apartment Building
 PT: Prédio de Apartamentos
 
-ES: En Inversiones puedes poner dinero en negocios o comprar parte de una promotora. Siguen siendo tuyas cuando dejes de pelear.
-EN: In Investments you can put money into businesses or buy part of a promotion. They stay yours after you stop fighting.
-PT: Em Investimentos você pode aplicar dinheiro em negócios ou comprar parte de uma promotora. Continuam sendo suas quando parar de lutar.
-
 ES: En negocios
 EN: In businesses
 PT: Em negócios

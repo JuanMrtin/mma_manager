@@ -244,7 +244,7 @@ void main() {
     final ids = {for (final x in RegExp(r"\bid: '([\w-]+)', label").allMatches(fuente)) x.group(1)!};
     final puestas = [for (final g in kGruposDeApps) ...g.$2];
     expect(puestas.toSet().length, puestas.length);
-    expect(ids.difference({...puestas, 'prensa', 'redes', 'marcas', 'banco'}), isEmpty);
+    expect(ids.difference({...puestas, 'prensa', 'redes', 'marcas', 'dinero'}), isEmpty);
   });
 
   test('toda app del móvil tiene su explicación', () {

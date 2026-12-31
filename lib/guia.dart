@@ -526,7 +526,7 @@ final List<Capitulo> kCapitulos = [
         'De cada bolsa se va una parte antes de que la veas: representante, impuestos y esquina.',
         'Se vive a la altura de lo que se gana, y bajar de vida cuesta más que subir.',
         'Con números rojos llegan los préstamos y los plazos.',
-        'En Inversiones puedes poner dinero en negocios o comprar parte de una promotora. Siguen siendo tuyas cuando dejes de pelear.',
+        'En el móvil, Dinero · Invertir, puedes poner dinero en negocios o comprar parte de una promotora. Siguen siendo tuyas cuando dejes de pelear.',
         'La parte de una promotora vale más y rinde más si gana puestos en popularidad; si los pierde, vale menos y rinde menos.',
       ],
       decides: ['Invertir en tu cuerpo, en tu equipo o en tu casa.', 'Cuánto guardar para cuando no haya peleas.'],

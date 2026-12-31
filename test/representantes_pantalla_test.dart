@@ -172,7 +172,9 @@ void main() {
       await _pasos(tester);
       await tester.tap(find.byKey(const Key('botonMovil')));
       await _pasos(tester);
-      await tester.tap(find.byKey(const Key('app-agente')));
+      await tester.tap(find.byKey(const Key('app-esquina')));
+      await _pasos(tester);
+      await tester.tap(find.byKey(const Key('equipo_agente')));
       await _pasos(tester);
       expect(find.byKey(const Key('verRepresentantes')), findsOneWidget);
       expect(find.byKey(const Key('encargo_marcas')), findsOneWidget);

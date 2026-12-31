@@ -518,8 +518,8 @@ void _pruebas() {
     for (int i = 0; i < 6; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
-    await _irAlApp(t, 'patrimonio');
-    await t.tap(find.byKey(const Key('app-patrimonio')), warnIfMissed: false);
+    await _irAlApp(t, 'dinero');
+    await t.tap(find.byKey(const Key('app-dinero')), warnIfMissed: false);
     for (int i = 0; i < 6; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
@@ -810,8 +810,8 @@ void _pruebas() {
     }
     await _sinDesbordes(t, 'móvil');
     for (final id in [
-      'buzon', 'prensa', 'redes', 'tubo', 'marcas', 'banco', 'patrimonio', 'promotora', 'agente', 'esquina',
-      'negocios', 'clinica', 'agenda', 'logros', 'archivo', 'guia',
+      'buscar', 'buzon', 'prensa', 'redes', 'tubo', 'marcas', 'dinero', 'promotora', 'esquina',
+      'clinica', 'agenda', 'logros', 'archivo', 'guia',
     ]) {
       // Las apps que no caben en la primera página están en la siguiente: se
       // pasa de página como haría el jugador.
@@ -1019,8 +1019,12 @@ void _pruebas() {
     for (int i = 0; i < 6; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
-    await _irAlApp(t, 'agente');
-    await t.tap(find.byKey(const Key('app-agente')), warnIfMissed: false);
+    await _irAlApp(t, 'esquina');
+    await t.tap(find.byKey(const Key('app-esquina')), warnIfMissed: false);
+    for (int i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await t.tap(find.byKey(const Key('equipo_agente')));
     for (int i = 0; i < 6; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }

@@ -896,27 +896,33 @@ extension _TabGym on _HomeScreenState {
         icono: Icons.people,
         resumen: m.personal.isEmpty ? 'Puedes tener a varios a la vez' : m.personal.map((s) => s.name).join(' · '),
         cifra: m.personal.isEmpty ? null : '${m.personal.length}',
-        children: [
-          for (final s in availableStaff.skip(1))
-            if (!m.noVolveria(s.name))
-              FichaDeAcademia(
-                icono: _iconoDelPersonal(s),
-                tuyo: m.personal.contains(s),
-                titulo: s.name,
-                junto: Tx(s.role, style: AppTheme.body(size: 12, color: AppColors.silver)),
-                detalle: s.description,
-                precio: traducir(m.textoDeLaPaga(s.name)),
-                boton: GhostButton(
-                  key: Key(m.personal.contains(s) ? 'despedir-${s.name}' : 'contratar-${s.name}'),
-                  label: m.personal.contains(s) ? 'Despedir' : 'Contratar',
-                  height: 40,
-                  color: m.personal.contains(s) ? AppColors.danger : AppColors.gold,
-                  onPressed: () => _recarga(() => m.personal.contains(s) ? m.despedirPersonal(s) : m.contratarPersonal(s)),
-                ),
-              ),
-        ],
+        children: _fichasDelPersonal(),
       ),
     );
+  }
+
+  /// Uno por ficha, con su botón. También en la app Mi equipo del móvil.
+  List<Widget> _fichasDelPersonal() {
+    final m = widget.manager;
+    return [
+      for (final s in availableStaff.skip(1))
+        if (!m.noVolveria(s.name))
+          FichaDeAcademia(
+            icono: _iconoDelPersonal(s),
+            tuyo: m.personal.contains(s),
+            titulo: s.name,
+            junto: Tx(s.role, style: AppTheme.body(size: 12, color: AppColors.silver)),
+            detalle: s.description,
+            precio: traducir(m.textoDeLaPaga(s.name)),
+            boton: GhostButton(
+              key: Key(m.personal.contains(s) ? 'despedir-${s.name}' : 'contratar-${s.name}'),
+              label: m.personal.contains(s) ? 'Despedir' : 'Contratar',
+              height: 40,
+              color: m.personal.contains(s) ? AppColors.danger : AppColors.gold,
+              onPressed: () => _recarga(() => m.personal.contains(s) ? m.despedirPersonal(s) : m.contratarPersonal(s)),
+            ),
+          ),
+    ];
   }
 
   IconData _iconoDelPersonal(GymStaff s) => s.weightCutBonus > 0
