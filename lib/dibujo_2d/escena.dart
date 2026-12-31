@@ -557,6 +557,16 @@ const _Postura _tortugaP =
 const _Postura _paraP = _Postura(tronco: 6, cabeza: 0, hD: 92, cD: 92, hT: 80, cT: 60, mD: 8, rD: 0, mT: -8, rT: 0);
 const _Postura _para2P = _Postura(tronco: 6, cabeza: 0, hD: 72, cD: 40, hT: 98, cT: 112, mD: 8, rD: 0, mT: -8, rT: 0);
 
+// Mirando de cerca: un poco inclinado, las manos preparadas.
+const _Postura _juezAtentoP = _Postura(tronco: 13, cabeza: -8, hD: 34, cD: 62, hT: 8, cT: 44, mD: 16, rD: -6, mT: -16, rT: -12);
+// En cuclillas junto a los del suelo, sin quitarles ojo.
+const _Postura _juezAgachadoP =
+    _Postura(y: 0.37, tronco: 40, cabeza: -26, hD: 34, cD: 30, hT: 18, cT: 22, mD: 48, rD: -14, mT: -26, rT: -30);
+// Separando: un brazo hacia cada uno.
+const _Postura _separaP = _Postura(tronco: 2, cabeza: 0, hD: 92, cD: 92, hT: -86, cT: -88, mD: 14, rD: 0, mT: -14, rT: 0);
+// Señalando al que ha hecho la falta.
+const _Postura _senalaP = _Postura(tronco: 8, cabeza: 6, hD: 88, cD: 90, hT: -6, cT: 12, mD: 10, rD: 0, mT: -10, rT: 0);
+
 // Las llaves. El que la hace (a) y el que la sufre (r), sacadas con un
 // visor de posturas por objetivos (dónde va cada mano y cada pie).
 const _Postura _armbarP =
@@ -1228,7 +1238,14 @@ class _Simulador {
         x[c] += v[c] * dt;
       }
     }
-    _Postura p = _conAngulos(k, x, y).en(xs, k.mira);
+    // El árbitro no les da nunca la espalda: según va rondando, se gira.
+    double mira = k.mira;
+    if (juez) {
+      final (_Postura a, _Postura b, _) = g.en(t);
+      final double hacia = (a.x + b.x) / 2 - xs;
+      if (hacia.abs() > 0.3) mira = hacia > 0 ? 1 : -1;
+    }
+    _Postura p = _conAngulos(k, x, y).en(xs, mira);
     // Los pies: de pie pisan siempre; solo en una carrera o un salto se sueltan.
     if (k.alto > 0.40 && va.abs() < 2.2) {
       final _Huesos h = _Huesos.de(p);
@@ -1285,7 +1302,7 @@ class _Simulador {
         nuevo[pie == 0 ? 6 : 8] = m;
         nuevo[pie == 0 ? 7 : 9] = r;
       }
-      p = _conAngulos(k, nuevo, y).en(xs, k.mira);
+      p = _conAngulos(k, nuevo, y).en(xs, mira);
     } else {
       pisa[0] = pisa[1] = null;
       pasoDesde[0] = pasoDesde[1] = -1;
@@ -2947,10 +2964,20 @@ class _Escena extends CustomPainter {
   /// Los luchadores dibujados, con sus sombras y estelas.
   void _losDibujados(Canvas canvas) {
     final _Huesos? arb = f.arbitro;
-    for (final h in [f.receptor, f.actor, ?arb]) {
+    // El árbitro va por detrás de ellos: un paso al fondo y algo más pequeño,
+    // como se ve en una retransmisión.
+    if (arb != null) {
+      canvas.save();
+      canvas.translate(arb.cadera.dx, -0.05);
+      canvas.scale(0.93);
+      canvas.translate(-arb.cadera.dx, 0);
+      _sombra(canvas, arb);
+      _luchador(canvas, arb, _ref, 0);
+      canvas.restore();
+    }
+    for (final h in [f.receptor, f.actor]) {
       _sombra(canvas, h);
     }
-    if (arb != null) _luchador(canvas, arb, _ref, 0);
     final _Huesos ha = f.actor, hr = f.receptor;
     final _Aspecto aa = f.aspectoActor, ar = f.aspectoReceptor;
     final double da = f.dueleActor, dr = f.dueleReceptor;
