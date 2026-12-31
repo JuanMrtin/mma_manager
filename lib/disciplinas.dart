@@ -1073,3 +1073,23 @@ OrgDeporte? escalonDeAbajo(OrgDeporte o) => escalonesDeAbajo(o).firstOrNull;
 const String kLosJuegos = 'Los Juegos';
 const int kMesDeLosJuegos = 7;
 bool hayJuegos(int ano) => ano >= 2028 && ano % 4 == 0;
+
+/// Cómo se llama cada habilidad en cada deporte: un judoca no «derriba»,
+/// proyecta, y en el tatami nadie habla de clinch.
+const Map<String, String> _deAgarre = {kClinch: 'Agarre', kDefClinch: 'Def. agarre'};
+const Map<Deporte, Map<String, String>> _nombresPorDeporte = {
+  Deporte.judo: {kClinch: 'Agarre', kDefClinch: 'Def. agarre', kDerribo: 'Proyecciones', kSprawl: 'Def. proyecciones'},
+  Deporte.sambo: _deAgarre,
+  Deporte.libre: _deAgarre,
+  Deporte.greco: _deAgarre,
+  Deporte.universitaria: _deAgarre,
+  Deporte.jiujitsu: _deAgarre,
+  Deporte.sinGi: _deAgarre,
+  Deporte.soloSumision: _deAgarre,
+  Deporte.combateDeSuelo: _deAgarre,
+  Deporte.karate: {kClinch: 'Agarre', kDefClinch: 'Def. agarre', kDerribo: 'Barridos', kSprawl: 'Def. barridos'},
+  Deporte.taekwondo: {kClinch: 'Agarre', kDefClinch: 'Def. agarre'},
+};
+
+/// El nombre de la habilidad [k] para quien vive de [d] (null, la jaula).
+String nombreDeHabilidadEn(String k, Deporte? d) => _nombresPorDeporte[d]?[k] ?? kSubSkillNames[k] ?? k;

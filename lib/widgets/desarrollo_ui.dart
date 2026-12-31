@@ -6,6 +6,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../desarrollo.dart';
+import '../disciplinas.dart' show Deporte;
 import '../theme/app_theme.dart';
 import '../traduccion/traducir.dart';
 import 'glow_bar.dart';
@@ -57,7 +58,10 @@ class FilaDeAtributo extends StatelessWidget {
 class BarrasDeCambio extends StatelessWidget {
   final List<MapEntry<String, int>> cambios;
 
-  const BarrasDeCambio(this.cambios, {super.key});
+  /// De qué vives: cada habilidad, con su nombre de allí.
+  final Deporte? deporte;
+
+  const BarrasDeCambio(this.cambios, {this.deporte, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +73,7 @@ class BarrasDeCambio extends StatelessWidget {
           child: Row(children: [
             SizedBox(
               width: 112,
-              child: Tx(nombreDelValor(e.key),
+              child: Tx(nombreDelValor(e.key, deporte),
                   maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTheme.body(size: 12.5, color: AppColors.silver)),
             ),
             Expanded(

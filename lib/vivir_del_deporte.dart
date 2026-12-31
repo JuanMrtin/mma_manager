@@ -157,6 +157,9 @@ extension VivirDelDeporte on Manager {
 
   /// Lo que tiene sentido entrenar. Viviendo de otro deporte, solo lo que se
   /// hace en él; si te preparas para la jaula, todo.
+  /// Cómo se llama una habilidad en lo tuyo.
+  String nombreDeHabilidad(String k) => nombreDeHabilidadEn(k, deportePrincipal);
+
   bool seEntrena(String k) {
     final Deporte? d = deportePrincipal;
     if (!viveDeOtroDeporte || d == null || universo.jaulaDedicas > 0) return true;

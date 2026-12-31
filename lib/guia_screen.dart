@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 
 import 'deportes_screen.dart' show iconoDeDeporte;
 import 'disciplinas.dart';
-import 'fighter.dart' show kSubSkillNames;
 import 'guia.dart';
 import 'manager.dart';
 import 'theme/app_theme.dart';
@@ -354,7 +353,7 @@ class GuiaDeDeporte extends StatelessWidget {
     final x = disciplina(d);
     final r = x.ring, t = x.tapiz;
     final orgs = [for (final o in kOrgsDeDeporte) if (o.deporte == d) o]..sort((a, b) => a.nivel.index.compareTo(b.nivel.index));
-    String lista(List<String> l) => [for (final k in l) traducir(kSubSkillNames[k] ?? k)].join(', ');
+    String lista(List<String> l) => [for (final k in l) traducir(nombreDeHabilidadEn(k, d))].join(', ');
     return _pantalla(x.nombre, x.formato == Formato.torneo ? 'Torneos de un día' : 'Una noche, un rival', Escena.golpe, d, [
       _parrafo(x.reglas, color: AppColors.text, peso: FontWeight.w600),
       const SizedBox(height: 10),

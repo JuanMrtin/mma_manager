@@ -917,7 +917,7 @@ extension _TabInicio on _HomeScreenState {
             _campAction == 'train'
                 ? (skills.isEmpty
                     ? 'Elige en el Gimnasio qué trabajar'
-                    : skills.map((k) => kSubSkillNames[k] ?? k).join(' + '))
+                    : skills.map(widget.manager.nombreDeHabilidad).join(' + '))
                 : (_campAction == 'rest'
                     ? 'Hoy, descanso'
                     : 'Sparring${_campSparringPartner != null ? ' con ${_campSparringPartner!.name}' : ''}'),
@@ -1044,7 +1044,7 @@ extension _TabInicio on _HomeScreenState {
         _resumenSeleccion(
           skills.isEmpty
               ? 'Elige en el Gimnasio qué quieres entrenar'
-              : skills.map((k) => kSubSkillNames[k] ?? k).join(' + '),
+              : skills.map(widget.manager.nombreDeHabilidad).join(' + '),
           vacio: skills.isEmpty,
         ),
         if (widget.manager.deberes != null) ...[
@@ -1249,7 +1249,7 @@ extension _TabInicio on _HomeScreenState {
         const SizedBox(width: 8),
         Expanded(
           child: Tx(
-            'Deberes: ${d.claves.map((k) => kSubSkillNames[k] ?? k).join(' o ')} '
+            'Deberes: ${d.claves.map(widget.manager.nombreDeHabilidad).join(' o ')} '
             '(${d.sesiones}/$kSesionesDeDeberes)',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,

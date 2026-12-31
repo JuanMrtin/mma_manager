@@ -1,6 +1,7 @@
 // El desarrollo del peleador, sin UI: una foto de sus atributos al empezar
 // cada mes, para ver cómo ha cambiado (lib/home/desarrollo.dart la pinta).
 // Solo mira: no usa el azar ni toca nada del peleador.
+import 'disciplinas.dart' show Deporte, nombreDeHabilidadEn;
 import 'fighter.dart';
 
 /// Los atributos que se enseñan, con su nombre, en el orden de la ficha.
@@ -102,12 +103,12 @@ Map<String, int> cambiosDesde(FotoDelMes antes, Fighter f) {
 }
 
 /// El nombre de cualquier valor guardado: atributo, habilidad o la media.
-String nombreDelValor(String clave) {
+String nombreDelValor(String clave, [Deporte? d]) {
   if (clave == 'media') return 'Media';
   for (final (k, nombre) in kAtributosDeLaFicha) {
     if (k == clave) return nombre;
   }
-  return kSubSkillNames[clave] ?? clave;
+  return nombreDeHabilidadEn(clave, d);
 }
 
 /// En qué punto de la carrera está: sube, en su mejor momento o cuesta

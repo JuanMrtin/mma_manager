@@ -1596,7 +1596,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver, Gu
       return;
     }
     final double? precision = await jugarSesion(context, minijuegoPara(skills),
-        entrenando: skills.map((k) => kSubSkillNames[k] ?? k).join(' + '));
+        entrenando: skills.map(widget.manager.nombreDeHabilidad).join(' + '));
     if (precision == null || !mounted) return;
     final double calidad = calidadDeSesion(precision);
     setState(() {

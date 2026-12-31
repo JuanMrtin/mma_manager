@@ -47,7 +47,7 @@ extension _TabGym on _HomeScreenState {
               String? cual;
               _recarga(() => cual = m.darSesionExtra());
               _autoSave();
-              if (cual != null) _avisarArriba('${traducir('Sesión extra')}: ${traducir(kSubSkillNames[cual!] ?? cual!)} +1');
+              if (cual != null) _avisarArriba('${traducir('Sesión extra')}: ${traducir(widget.manager.nombreDeHabilidad(cual!))} +1');
             },
           ),
         if (m.puedesEntrenarConCampeon)
@@ -63,7 +63,7 @@ extension _TabGym on _HomeScreenState {
               _autoSave();
               if (cual != null) {
                 sfx(Sfx.success);
-                _avisarArriba('${traducir('Un campeón de visita')}: ${traducir(kSubSkillNames[cual!] ?? cual!)} +1');
+                _avisarArriba('${traducir('Un campeón de visita')}: ${traducir(widget.manager.nombreDeHabilidad(cual!))} +1');
               }
             },
           ),
@@ -482,7 +482,7 @@ extension _TabGym on _HomeScreenState {
     if (m.entrenaTuEntrenador) {
       return PanelCard(key: const Key('entrenaTuEntrenador'), etiqueta: 'Lo que toca hoy', icono: Icons.assignment_ind_outlined, children: [
         for (final k in m.loQueTocaEntrenar(cuantas: maximo))
-          StatLine(kSubSkillNames[k] ?? k, f.subSkills[k] ?? 60),
+          StatLine(widget.manager.nombreDeHabilidad(k), f.subSkills[k] ?? 60),
         const SizedBox(height: 6),
         Tx('Lo elige ${m.entrenadorPrincipal?.nombre ?? 'tu equipo'}. Si quieres elegirlo tú, se cambia en Ajustes, en Realismo.',
             style: AppTheme.body(size: 12, color: AppColors.muted)),
@@ -526,7 +526,7 @@ extension _TabGym on _HomeScreenState {
           child: OctaCard(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Tx((kSubSkillCategoryLabel[cat.key] ?? cat.key).toUpperCase(),
+              Tx(_categoria(cat.key),
                   style: AppTheme.label(size: 10)),
               const SizedBox(height: 6),
               for (final skill in cat.value)
@@ -537,13 +537,24 @@ extension _TabGym on _HomeScreenState {
     ]));
   }
 
+  /// El rótulo de cada grupo. Fuera de la jaula, sin «BJJ» ni «derribo».
+  String _categoria(String clave) => _miDeporte == null
+      ? (kSubSkillCategoryLabel[clave] ?? clave).toUpperCase()
+      : switch (clave) {
+          'striking' => 'GOLPEO',
+          'grappling' => 'LUCHA',
+          'submissions' => 'SUMISIONES',
+          'defense' => 'DEFENSA',
+          _ => clave.toUpperCase(),
+        };
+
   void _queEsCadaHabilidad() => explicar(context, 'Qué es cada habilidad', [
         'Marca las que quieras y avanza días: van subiendo solas.',
         'El precio de la derecha es para subirla ya, pagando.',
         // Solo las que salen en la pantalla: a un boxeador no se le habla de llaves.
         for (final cat in _categoriasDeHabilidad())
           for (final k in cat.value)
-            if (kQueHaceCadaHabilidad[k] case final String que) '${traducir(kSubSkillNames[k]!)}: ${traducir(que)}',
+            if (kQueHaceCadaHabilidad[k] case final String que) '${traducir(widget.manager.nombreDeHabilidad(k))}: ${traducir(que)}',
       ]);
 
   /// El precio sube la habilidad al momento. La primera vez se dice, para que
@@ -589,7 +600,7 @@ extension _TabGym on _HomeScreenState {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 Flexible(
-                  child: Tx(kSubSkillNames[skill] ?? skill,
+                  child: Tx(m.nombreDeHabilidad(skill),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.body(size: 12.5, color: marcada ? AppColors.text : AppColors.silver,

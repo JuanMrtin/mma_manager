@@ -9477,7 +9477,7 @@ Manager({
       final int mas = mejoraDeLaClinica(v, f.potentialCap);
       if (mas > 0) {
         f.subSkills[k] = (v + mas).clamp(1, 100);
-        subidas.add('${kSubSkillNames[k] ?? k} +$mas');
+        subidas.add('${nombreDeHabilidad(k)} +$mas');
       }
     }
     f.syncStatsFromSubSkills();
@@ -16786,7 +16786,7 @@ Manager({
       if (v < f.potentialCap && r.nextInt(100) < 60) {
         f.subSkills[k] = (v + 1).clamp(1, 100);
         mejoras++;
-        claves.add(kSubSkillNames[k] ?? k);
+        claves.add(nombreDeHabilidad(k));
       }
     }
     f.syncStatsFromSubSkills();
@@ -17979,7 +17979,7 @@ Manager({
     if (d == null) return null;
     final String quien = entrenando ? 'Para ${currentFighter.name.split(' ').first}' : 'Tu esquina te pone deberes';
     return '$quien: ${d.foco}. ${d.motivo} Entrenar '
-        '${d.claves.map((k) => kSubSkillNames[k] ?? k).join(' y ')} rinde más las próximas semanas.';
+        '${d.claves.map((k) => nombreDeHabilidad(k)).join(' y ')} rinde más las próximas semanas.';
   }
 
   /// Anota una sesión que toca lo que hay que trabajar. Hechas las que
@@ -18002,7 +18002,7 @@ Manager({
     if (entrenando) entrenador!.confianza = (entrenador!.confianza + 3).clamp(0, 100);
     _maybeUnlock('homework', deberesHechos >= 5);
     alBuzon(kTuEntrenador, 'Deberes hechos (${d.foco}): la lección se queda. '
-        '${d.claves.map((k) => kSubSkillNames[k] ?? k).join(' y ')} +1.', tipo: 'deberes');
+        '${d.claves.map((k) => nombreDeHabilidad(k)).join(' y ')} +1.', tipo: 'deberes');
   }
 
   /// Revisa los objetivos ya, tras una pelea: no espera a la semana.
@@ -24612,7 +24612,7 @@ Manager({
       s
         ..quedan -= 1
         ..ultima = hoy.isNotEmpty
-            ? hoy.map((k) => 'Hoy mejoras en ${kSubSkillNames[k] ?? k}: +1.').join('\n')
+            ? hoy.map((k) => 'Hoy mejoras en ${nombreDeHabilidad(k)}: +1.').join('\n')
             : (ritmo == Ritmo.conCabeza
                     ? const [
                         'Asaltos tranquilos. Sales entero y con poco nuevo.',
@@ -24640,7 +24640,7 @@ Manager({
 
   List<String> _cuentasDelSparring(DiasDeSparring s) => [
         // Una por línea: cada una se traduce entera.
-        for (final e in s.mejoras.entries) 'De allí te traes ${kSubSkillNames[e.key] ?? e.key}: +${e.value}.',
+        for (final e in s.mejoras.entries) 'De allí te traes ${nombreDeHabilidad(e.key)}: +${e.value}.',
         if (s.cobrado > 0) 'Has cobrado ${enDolares(s.cobrado)}.',
       ];
 
@@ -24692,7 +24692,7 @@ Manager({
       int current = currentFighter.subSkills[key] ?? 60;
       if (rng.nextInt(100) < _subSkillImproveChance(current, clave: key)) {
         currentFighter.subSkills[key] = (current + 1).clamp(1, 100);
-        improved.add(kSubSkillNames[key] ?? key);
+        improved.add(nombreDeHabilidad(key));
       }
     }
 
@@ -24745,7 +24745,7 @@ Manager({
     apuntar('Entrenamiento', -cost);
     currentFighter.subSkills[subSkillKey] = (current + 1).clamp(1, 100);
     currentFighter.syncStatsFromSubSkills();
-    return 'Inversion completada. ${kSubSkillNames[subSkillKey]} sube a ${currentFighter.subSkills[subSkillKey]!}.';
+    return 'Inversion completada. ${nombreDeHabilidad(subSkillKey)} sube a ${currentFighter.subSkills[subSkillKey]!}.';
   }
 
   // ========================================================================
@@ -24776,7 +24776,7 @@ Manager({
     _sesionDeFuerza = true;
     advanceWeek();
 
-    String skillName = kSubSkillNames[subSkillKey] ?? subSkillKey;
+    String skillName = nombreDeHabilidad(subSkillKey);
     return improved
         ? 'Sesion de camp excelente. $skillName sube a ${currentFighter.subSkills[subSkillKey]!}. (Fatiga: ${fatigue.toInt()}%)'
         : 'Sesión de camp intensa. Sin mejoras visibles en $skillName. (Fatiga: ${fatigue.toInt()}%)';
@@ -24811,7 +24811,7 @@ Manager({
     int chance = (_subSkillImproveChance(current) * 1.15).toInt().clamp(1, 35);
       if (rng.nextInt(100) < chance) {
         currentFighter.subSkills[key] = (current + 1).clamp(1, 100);
-        improved.add(kSubSkillNames[key] ?? key);
+        improved.add(nombreDeHabilidad(key));
       }
     }
     // Mismo derrame por disciplina que en el entrenamiento normal, pero a
@@ -24909,7 +24909,7 @@ Manager({
 
       if (rng.nextInt(100) < chance) {
         currentFighter.subSkills[key] = (current + gain).clamp(1, 100);
-        improved.add(kSubSkillNames[key] ?? key);
+        improved.add(nombreDeHabilidad(key));
       }
     }
     currentFighter.syncStatsFromSubSkills();

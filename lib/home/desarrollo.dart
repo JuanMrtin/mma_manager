@@ -236,7 +236,7 @@ extension _Desarrollo on _HomeScreenState {
         OctaCard(
           key: const Key('cambiosDelAno'),
           padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
-          child: BarrasDeCambio(cambios.take(7).toList()),
+          child: BarrasDeCambio(cambios.take(7).toList(), deporte: widget.manager.deportePrincipal),
         ),
       ],
       if (peleas.length >= 3) ...[

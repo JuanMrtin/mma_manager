@@ -101,7 +101,7 @@ extension _TuDeporte on _HomeScreenState {
     final c = disciplina(d).cuenta.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     return {
       for (final e in c.take(6))
-        cortos[e.key] ?? kSubSkillNames[e.key] ?? e.key: (f.subSkills[e.key] ??
+        cortos[e.key] ?? nombreDeHabilidadEn(e.key, d): (f.subSkills[e.key] ??
                 switch (e.key) { 'cardio' => f.cardio, 'chin' => f.chin, 'fightIq' => f.fightIq, 'power' => f.power, 'submissions' => f.submissions, _ => f.striking })
             .toDouble(),
     };
@@ -322,7 +322,7 @@ extension _TuDeporte on _HomeScreenState {
       children: [
         Tx(m.comoSeTeVe(d), style: AppTheme.display(size: 17)),
         const SizedBox(height: 4),
-        Tx('Lo que más cuenta aquí: ${[for (final e in c.take(3)) traducir(kSubSkillNames[e.key]!).toLowerCase()].join(', ')}. Va marcado abajo.',
+        Tx('Lo que más cuenta aquí: ${[for (final e in c.take(3)) traducir(nombreDeHabilidadEn(e.key, widget.manager.deportePrincipal)).toLowerCase()].join(', ')}. Va marcado abajo.',
             style: AppTheme.body(size: 12.5, color: AppColors.silver)),
         const SizedBox(height: 10),
         SelectorDeOpcion<int>(

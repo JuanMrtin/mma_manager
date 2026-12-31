@@ -1621,7 +1621,7 @@ extension _Movil on _HomeScreenState {
         Tx(d.motivo, style: AppTheme.body(size: 12, color: AppColors.muted)),
         const SizedBox(height: 4),
         Tx(
-          'Entrena ${d.claves.map((k) => kSubSkillNames[k] ?? k).join(' o ')}: rinde un '
+          'Entrena ${d.claves.map(widget.manager.nombreDeHabilidad).join(' o ')}: rinde un '
           '${((kMejoraConDeberes - 1) * 100).round()}% más. Llevas ${d.sesiones} de $kSesionesDeDeberes sesiones; '
           'quedan ${d.quedan * 2} días.',
           style: AppTheme.body(size: 12),

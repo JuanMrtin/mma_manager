@@ -491,9 +491,9 @@ ES: Escándalos
 EN: Scandals
 PT: Escândalos
 
-ES: Polémicas fuera de la jaula.
-EN: Controversies outside the cage.
-PT: Polêmicas fora da jaula.
+ES: Polémicas fuera de la competición.
+EN: Controversies outside competition.
+PT: Polêmicas fora da competição.
 
 ES: Farmacia especializada en deportistas: vendas, cremas y fisioterapia.
 EN: A pharmacy for athletes: wraps, creams and physiotherapy.

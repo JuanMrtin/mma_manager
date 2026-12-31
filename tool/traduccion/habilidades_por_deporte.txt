@@ -1,0 +1,24 @@
+ES: Agarre
+EN: Grip
+PT: Pegada
+
+ES: Def. agarre
+EN: Grip defense
+PT: Def. de pegada
+
+ES: Proyecciones
+EN: Throws
+PT: Projeções
+
+ES: Def. proyecciones
+EN: Throw defense
+PT: Def. de projeções
+
+ES: Barridos
+EN: Sweeps
+PT: Rasteiras
+
+ES: Def. barridos
+EN: Sweep defense
+PT: Def. de rasteiras
+

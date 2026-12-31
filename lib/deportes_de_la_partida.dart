@@ -417,7 +417,7 @@ extension DeportesDeLaPartida on Manager {
         final s = f.moverUnaHabilidad(disciplina(x.deporte).ensena, 1, r);
         if (s != null && s.$2 > 0) {
           x.subidas++;
-          final String que = kSubSkillNames[s.$1] ?? s.$1;
+          final String que = nombreDeHabilidad(s.$1);
           alBuzon('Tu maestro', viveDeOtroDeporte ? 'Se te nota lo que has trabajado: $que +1.' : 'Algo de esto sí te lo llevas a la jaula: $que +1.', tipo: 'aviso');
         }
       }
@@ -1266,7 +1266,7 @@ extension DeportesDeLaPartida on Manager {
     final l = [for (final k in x.cuenta.keys) if (f.subSkills.containsKey(k)) k]..sort((a, b) => f.subSkills[a]!.compareTo(f.subSkills[b]!));
     if (l.length < 2 || entrenando || x.deporte != deportePrincipal) return '';
     deberes = Deberes(foco: 'lo que falló', motivo: 'Lo ha visto en la grabación.', claves: l.take(2).toList());
-    return '\nTu entrenador ha visto la grabación entera. Entrenar ${kSubSkillNames[l[0]]} y ${kSubSkillNames[l[1]]} rinde más las próximas semanas.';
+    return '\nTu entrenador ha visto la grabación entera. Entrenar ${nombreDeHabilidad(l[0])} y ${nombreDeHabilidad(l[1])} rinde más las próximas semanas.';
   }
 
   /// Hasta la noche, lo que vales es lo que vales en ese deporte.

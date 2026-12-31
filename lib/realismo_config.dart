@@ -406,7 +406,7 @@ const Map<Sistema, OpcionDeRealismo> kOpciones = {
   Sistema.caracter: OpcionDeRealismo(Apartado.vida, 'Tu carácter', 'Lo que decides te va haciendo de una manera.', apagado: 'Eres como eres hoy, decidas lo que decidas.'),
   Sistema.acontecimientos: OpcionDeRealismo(Apartado.vida, 'Sucesos del día a día', 'Lo que pasa cualquier semana y pide que elijas.',
       solo: 'Los pequeños los resuelve tu gente y te los cuenta.', apagado: 'No te interrumpe nada que no sea una pelea, una oferta o una historia.', asistida: true, cuenta: true, todo: true),
-  Sistema.escandalos: OpcionDeRealismo(Apartado.vida, 'Escándalos', 'Polémicas fuera de la jaula.', apagado: 'No te metes en ninguna.'),
+  Sistema.escandalos: OpcionDeRealismo(Apartado.vida, 'Escándalos', 'Polémicas fuera de la competición.', apagado: 'No te metes en ninguna.'),
   Sistema.relaciones: OpcionDeRealismo(Apartado.relaciones, 'Relaciones', 'Cada uno se acuerda de lo que hiciste, tiene sus metas y cambia con los años.',
       apagado: 'Nadie cambia de idea sobre nadie y no empieza ninguna historia.', asistida: true),
   Sistema.historias: OpcionDeRealismo(Apartado.relaciones, 'Historias que siguen', 'Lo que decides hoy vuelve meses o años después.',

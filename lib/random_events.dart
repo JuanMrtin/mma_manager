@@ -115,7 +115,7 @@ class Efecto {
       m.apuntarMejoraDeSuceso(n);
     }
     final r = _f.moverUnaHabilidad(claves, n, nuevoAzar());
-    if (r != null) _partes.add('${_s(r.$2)} ${kSubSkillNames[r.$1]}');
+    if (r != null) _partes.add('${_s(r.$2)} ${m.nombreDeHabilidad(r.$1)}');
     return this;
   }
 
