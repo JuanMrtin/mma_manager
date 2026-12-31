@@ -93,6 +93,7 @@ class _Seguimos {
   /// Contra qué borde estaban y cuánto corridos.
   int pared = 0;
   double corre = 0;
+  double? lugar;
   FightState posSuelo = FightState.groundGuard;
 
   /// Qué golpes y qué llaves se llevan vistos, para seguir el turno.
@@ -608,7 +609,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       if (tramo.nuevoAsalto) {
         _estado
           ..pared = 0
-          ..corre = 0;
+          ..corre = 0
+          ..lugar = null;
       }
     }
     final int desde = min(_animados, widget.lances.length);
@@ -630,6 +632,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       ..conBorde = _lugarDe2D(widget.deporte) != LugarDelVideo.tapiz
       ..pared = _estado.pared
       ..corre = _estado.corre
+      ..lugar = _estado.lugar
       ..plante0 = _semillaDeLaPelea('${widget.yo}|${widget.rival}|a') % 5
       ..plante1 = _semillaDeLaPelea('${widget.yo}|${widget.rival}|b') % 5
       ..desfase = _semillaDeLaPelea('${widget.rival}|${widget.yo}') % 28
@@ -686,6 +689,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         ..rumbo = m.rumbo
         ..pared = m.pared
         ..corre = m.corre
+        ..lugar = m.lugar
         ..reloj = _estado.reloj + total;
     }
     m.planos.sort((a, b) => a.t.compareTo(b.t));

@@ -13,6 +13,7 @@ Map<String, (double, String)> medirElMovimiento2D(int peleas, {int semilla = 1})
   for (int pelea = 0; pelea < peleas; pelea++) {
     int reloj = 0, pared = 0;
     double rumbo = 0, corre = 0;
+    double? lugar;
     FightState posSuelo = FightState.groundGuard;
     final Map<Object, int> veces = {};
     CuentasDePelea antes = CuentasDePelea(minuto: 1);
@@ -68,6 +69,7 @@ Map<String, (double, String)> medirElMovimiento2D(int peleas, {int semilla = 1})
       if (tramo.nuevoAsalto) {
         pared = 0;
         corre = 0;
+        lugar = null;
       }
       int total = _kMsDeSalida;
       for (final s in sucesos) {
@@ -86,6 +88,7 @@ Map<String, (double, String)> medirElMovimiento2D(int peleas, {int semilla = 1})
         ..conBorde = true
         ..pared = pared
         ..corre = corre
+        ..lugar = lugar
         ..plante0 = pelea % 5
         ..plante1 = (pelea ~/ 5) % 5
         ..desfase = pelea % 28
@@ -123,6 +126,7 @@ Map<String, (double, String)> medirElMovimiento2D(int peleas, {int semilla = 1})
       rumbo = m.rumbo;
       pared = m.pared;
       corre = m.corre;
+      lugar = m.lugar;
       reloj += total;
       m.planos.sort((a, b) => a.t.compareTo(b.t));
       final _Guion g = _Guion(
