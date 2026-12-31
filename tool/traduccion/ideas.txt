@@ -1074,3 +1074,15 @@ ES: {0} retira la revancha inmediata: {1} ha perdido antes de que llegara.
 EN: {0} withdraws the immediate rematch: {1} lost before it came.
 PT: {0} retira a revanche imediata: {1} perdeu antes de ela chegar.
 
+ES: {0} tardará en volver a llamar. Las demás se lo están pensando: sigue avanzando días.
+EN: {0} won't be calling again for a while. The others are thinking it over: keep moving the days on.
+PT: {0} vai demorar a voltar a ligar. As outras estão a pensar: continua a avançar dias.
+
+ES: Las promotoras se lo están pensando. Sigue avanzando días: no tardarán.
+EN: The promotions are thinking it over. Keep moving the days on: it won't be long.
+PT: As promotoras estão a pensar. Continua a avançar dias: não vão demorar.
+
+ES: Negociación exclusiva: durante {0} días solo puede hablar contigo {1}.
+EN: Exclusive negotiating window: for {0} days only {1} can talk to you.
+PT: Negociação exclusiva: durante {0} dias só {1} pode falar contigo.
+

@@ -119,9 +119,9 @@ extension _TabInicio on _HomeScreenState {
               else if (m.viveDeOtroDeporte)
                 _loSiguienteDeTuDeporte()
               else if (m.fightsLeftOnContract <= 0 && m.currentLeagueOffer == null && !m.entrenando)
-                _notaEstado(Icons.work_off, m.avancesSinNadie < 14
+                _notaEstado(Icons.work_off, m.porQueNadieLlama.isEmpty
                     ? 'Eres agente libre. Avanza días para recibir ofertas de ligas.'
-                    : 'Con este récord llaman pocas promotoras. Sigue entrenando: alguna de las pequeñas te dará otra oportunidad.')
+                    : m.porQueNadieLlama)
               else if (m.fightsLeftOnContract > 0 && m.money < -1000 && m.scheduledFight == null && m.currentOffer == null && m.isProfessional && !m.entrenando)
                 _notaEstado(Icons.money_off, 'Con deudas, tu promotora tarda más en ponerte pelea.'),
               if (m.entrenando) TutorialAncla(AnclaTutorial.semana, margen: const EdgeInsets.only(top: AppSpace.md), child: _tarjetaGimnasioDeLaSemana()),
