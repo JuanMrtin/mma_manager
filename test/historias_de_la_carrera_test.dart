@@ -5,7 +5,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mma_manager/app_lang.dart';
-import 'package:mma_manager/archivo.dart' show TipoDeHecho;
+import 'package:mma_manager/archivo.dart' show Hecho, TipoDeHecho;
 import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/career_legacy.dart';
 import 'package:mma_manager/consecuencias.dart';
