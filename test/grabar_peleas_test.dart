@@ -15,6 +15,8 @@
 // el ritmo que se adapta al móvil y el árbitro dentro toda la pelea.
 // Y los finales claros: la llave llena el círculo y se rinde, y la parada
 // es con el otro en la lona sin defenderse.
+// El que gana sigue pegando hasta que el árbitro le separa, y los movimientos
+// ya no dan saltos.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
