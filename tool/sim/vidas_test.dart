@@ -50,7 +50,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 final Map<String, (int, String)> casos = {};
 
 final RegExp kRaro = RegExp(
-    r'(?<![\p{L}\p{N}_])(de de|el el|la la|en en|del el|con con|un un|por por|de el|a el)(?![\p{L}\p{N}_])|\bnull\b|Instance of|#99\b|#0\b|(?<![\d.,])1 (años|peleas|victorias|derrotas|meses|semanas|puestos|combates|días|seguidores|cinturones|defensas)\b|\bNaN\b|Infinity|\{[a-zA-Z0-9]+\}|\$\{|--|(?<![\w\d])-\d+ (años|peleas|combates|meses|días|semanas)|(?<![·\s])  [a-záéíóú]|\( *\)|«»| ,|(?<!\.)\.\.(?!\.)', unicode: true);
+    r'(?<![\p{L}\p{N}_])(de de|el el|la la|en en|del el|con con|un un|por por|de el|a el)(?![\p{L}\p{N}_])|\bnull\b|Instance of|#99\b|#0\b|(?<![\d.,])1 (años|peleas|victorias|derrotas|meses|semanas|puestos|combates|días|seguidores|cinturones|defensas)\b|\bNaN\b|Infinity|\{[a-zA-Z0-9]+\}|\$\{|--|(?<![\w\d])-\d+ (años|peleas|combates|meses|días|semanas)|(?<![·\s])  (?!vs )[a-záéíóú]|\( *\)|«»| ,|(?<!\.)\.\.(?!\.)', unicode: true);
 
 /// Palabras que solo tienen sentido en la jaula.
 final RegExp kJaula = RegExp(r'\bUFA\b|\bAFL\b|\bIMAF\b|Ansgard|Contender|K\.O\.T\.S|\bMMA\b|jaula|octógono|artes marciales mixtas');
