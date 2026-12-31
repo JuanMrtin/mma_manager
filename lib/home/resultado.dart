@@ -472,7 +472,7 @@ class _PantallaResultadoState extends State<_PantallaResultado> {
       );
     }
 
-    String puesto(int r) => r == 0 ? 'C' : '#$r';
+    String puesto(int r) => r == 0 ? 'C' : (r > 15 ? '–' : '#$r');
     final int? antes = widget.rangoAntes;
 
     return OctaCard(
