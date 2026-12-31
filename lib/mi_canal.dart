@@ -3,10 +3,13 @@
 // repetirte.
 import 'dart:math';
 
+import 'carrera_deportes.dart';
+import 'deportes_de_la_partida.dart';
 import 'fighter.dart';
 import 'huevos.dart';
 import 'manager.dart';
 import 'tu_gente.dart';
+import 'vivir_del_deporte.dart';
 
 enum TipoDeVideoTuyo { entreno, campamento, reaccion, preguntas }
 
@@ -32,6 +35,17 @@ const Map<String, List<String>> kComentariosTuyos = {
   'normal': ['Se agradece ver la otra cara.', 'Sube más a menudo.', 'Lo he visto dos veces.', 'El gimnasio donde entrenas es una pasada.'],
 };
 
+/// Viviendo de otro deporte no se habla de «pelea» ni del saco.
+const Map<TipoDeVideoTuyo, List<String>> kTitulosDeOtroDeporte = {
+  TipoDeVideoTuyo.campamento: ['Empieza el campamento', 'La dieta, el peso y lo demás', 'Cuenta atrás para el combate'],
+  TipoDeVideoTuyo.reaccion: ['Reacciono a mi último combate', 'Lo que pasó de verdad en ese combate', 'Mi combate, paso a paso'],
+};
+
+const Map<String, List<String>> kComentariosDeOtroDeporte = {
+  'ganas': ['Qué combate, crack. A por el siguiente.', 'Desde el principio se te veía enchufado.', 'Este canal es oro.', 'Mi favorito, sin discusión.'],
+  'camp': ['Que no decaiga, se te ve fuerte.', 'Tus rivales no saben lo que les espera.', 'Cuenta los días, nosotros también.', 'Más vídeos así, por favor.'],
+};
+
 const int kVideosAlMes = 4;
 const int kSuscriptoresParaPatrocinio = 10000;
 
@@ -45,6 +59,9 @@ class VideoTuyo {
   /// Las visitas ya cobradas.
   int cobradas;
 
+  /// Se subió viviendo de otro deporte.
+  final bool otro;
+
   VideoTuyo({
     required this.tipo,
     required this.titulo,
@@ -53,6 +70,7 @@ class VideoTuyo {
     required this.objetivo,
     required this.numero,
     this.cobradas = 0,
+    this.otro = false,
   });
 
   int visitasA(int hoy) {
@@ -62,12 +80,13 @@ class VideoTuyo {
   }
 
   List<String> get comentarios {
-    final List<String> l = kComentariosTuyos[ambiente] ?? kComentariosTuyos['normal']!;
+    final List<String> l =
+        (otro ? kComentariosDeOtroDeporte[ambiente] : null) ?? kComentariosTuyos[ambiente] ?? kComentariosTuyos['normal']!;
     return [for (int i = 0; i < 3; i++) l[(numero + i) % l.length]];
   }
 
   Map<String, dynamic> toJson() => {
-        't': tipo.name, 'h': titulo, 'a': ambiente, 'd': dia, 'o': objetivo, 'n': numero, 'c': cobradas,
+        't': tipo.name, 'h': titulo, 'a': ambiente, 'd': dia, 'o': objetivo, 'n': numero, 'c': cobradas, if (otro) 'x': true,
       };
 
   static VideoTuyo? fromJson(Object? d) {
@@ -82,6 +101,7 @@ class VideoTuyo {
       objetivo: d['o'] as int? ?? 100,
       numero: d['n'] as int? ?? 0,
       cobradas: d['c'] as int? ?? 0,
+      otro: d['x'] == true,
     );
   }
 }
@@ -120,12 +140,28 @@ extension ElCanalTuyo on Manager {
     miCanal ??= MiCanal(suscriptores: currentFighter.socialMediaFollowers ~/ 50, mes: mesDeHoy);
   }
 
-  /// La última pelea, si fue hace poco.
-  FightRecord? get _peleaReciente {
+  /// Cómo quedó lo último que competiste, si fue hace poco: en la jaula o en
+  /// el deporte del que vives.
+  ({bool gana, bool pierde, bool finaliza})? get _peleaReciente {
+    if (viveDeOtroDeporte) {
+      CombateDeporte? ultimo;
+      for (final f in deportesTocados) {
+        for (final c in f.combates) {
+          if (mesDeHoy - c.cuando <= 1 && (ultimo == null || c.cuando >= ultimo.cuando)) ultimo = c;
+        }
+      }
+      if (ultimo == null) return null;
+      return (gana: ultimo.salio == Salio.gana, pierde: ultimo.salio == Salio.pierde, finaliza: isFinishMethod(ultimo.como));
+    }
     if (currentFighter.history.isEmpty) return null;
     final FightRecord r = currentFighter.history.first;
-    return mesDeHoy - (r.ano * 12 + r.mes - 1) <= 1 ? r : null;
+    if (mesDeHoy - (r.ano * 12 + r.mes - 1) > 1) return null;
+    return (gana: r.result == 'W', pierde: r.result == 'L', finaliza: isFinishMethod(r.method));
   }
+
+  String nombreDeTuVideo(TipoDeVideoTuyo t) => t == TipoDeVideoTuyo.reaccion && viveDeOtroDeporte
+      ? 'Reacciono a mi combate'
+      : kNombreDelVideoTuyo[t]!;
 
   int get videosQuedanEsteMes {
     final MiCanal? c = miCanal;
@@ -137,8 +173,10 @@ extension ElCanalTuyo on Manager {
   String? porQueNoSubir(TipoDeVideoTuyo t) {
     if (miCanal == null) return 'Primero abre el canal.';
     if (videosQuedanEsteMes <= 0) return 'Ya has subido bastante este mes.';
-    if (t == TipoDeVideoTuyo.campamento && scheduledFight == null) return 'Sin pelea firmada no hay campamento.';
-    if (t == TipoDeVideoTuyo.reaccion && _peleaReciente == null) return 'No has peleado hace poco.';
+    if (t == TipoDeVideoTuyo.campamento && scheduledFight == null) {
+      return viveDeOtroDeporte ? 'Sin combate firmado no hay campamento.' : 'Sin pelea firmada no hay campamento.';
+    }
+    if (t == TipoDeVideoTuyo.reaccion && _peleaReciente == null) return 'No has competido hace poco.';
     if ((t == TipoDeVideoTuyo.entreno || t == TipoDeVideoTuyo.campamento) && injuredWeeks > 0) return 'De baja no entrenas.';
     return null;
   }
@@ -148,11 +186,11 @@ extension ElCanalTuyo on Manager {
     final MiCanal? c = miCanal;
     if (c == null) return 0;
     final double base = 400 + c.suscriptores * 0.25 + currentFighter.socialMediaFollowers * 0.06;
-    final FightRecord? r = _peleaReciente;
+    final r = _peleaReciente;
     double m = switch (t) {
       TipoDeVideoTuyo.entreno => scheduledFight != null ? 1.3 : 1.0,
       TipoDeVideoTuyo.campamento => 1.6,
-      TipoDeVideoTuyo.reaccion => r == null ? 1.0 : (r.result == 'W' ? (isFinishMethod(r.method) ? 2.2 : 1.8) : 1.2),
+      TipoDeVideoTuyo.reaccion => r == null ? 1.0 : (r.gana ? (r.finaliza ? 2.2 : 1.8) : 1.2),
       TipoDeVideoTuyo.preguntas => currentFighter.rank == 0 ? 1.5 : 0.9,
     };
     if (c.videos.isNotEmpty && c.videos.first.tipo == t) m *= 0.6;
@@ -166,11 +204,12 @@ extension ElCanalTuyo on Manager {
       c.mes = mesDeHoy;
       c.subidosEsteMes = 0;
     }
-    final FightRecord? r = _peleaReciente;
+    final r = _peleaReciente;
     final String ambiente = scheduledFight != null
         ? 'camp'
-        : (r == null ? 'normal' : (r.result == 'W' ? 'ganas' : (r.result == 'L' ? 'pierdes' : 'normal')));
-    final List<String> titulos = kTitulosTuyos[t]!;
+        : (r == null ? 'normal' : (r.gana ? 'ganas' : (r.pierde ? 'pierdes' : 'normal')));
+    final bool otro = viveDeOtroDeporte;
+    final List<String> titulos = (otro ? kTitulosDeOtroDeporte[t] : null) ?? kTitulosTuyos[t]!;
     final VideoTuyo v = VideoTuyo(
       tipo: t,
       titulo: titulos[c.contador % titulos.length],
@@ -178,6 +217,7 @@ extension ElCanalTuyo on Manager {
       dia: diaAbsoluto,
       objetivo: visitasQueHara(t),
       numero: ++c.contador,
+      otro: otro,
     );
     c.videos.insert(0, v);
     if (c.videos.length > MiCanal.kGuardados) c.videos.removeLast();

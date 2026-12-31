@@ -65,7 +65,7 @@ class _PaginaMiCanalState extends State<PaginaMiCanal> {
                 const SizedBox(height: 8),
                 for (final t in TipoDeVideoTuyo.values) ...[
                   _boton(
-                    kNombreDelVideoTuyo[t]!,
+                    m.nombreDeTuVideo(t),
                     _iconoDe(t),
                     m.porQueNoSubir(t) != null
                         ? null
