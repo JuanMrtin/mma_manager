@@ -3,7 +3,6 @@
 //
 // Sin UI: la pinta widgets/tarjeta_peleador_ui.dart.
 import 'aspecto.dart';
-import 'cambio_de_deporte.dart';
 import 'deportes_de_la_partida.dart';
 import 'disciplinas.dart';
 import 'en_casa.dart';

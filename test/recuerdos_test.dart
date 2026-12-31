@@ -109,12 +109,12 @@ void main() {
     await toca(find.text('PELEADOR').last);
     await t.scrollUntilVisible(find.byKey(const Key('entradaCarrera')), 300, scrollable: find.byType(Scrollable).first);
     await toca(find.byKey(const Key('entradaCarrera')));
-    await toca(find.text('CARTELES'));
+    await toca(find.byKey(const Key('carrera_carteles')));
     expect(find.byType(CartelDeRecuerdo), findsWidgets);
     await foto(t, 'recuerdos', '01_carteles');
     expect(t.takeException(), isNull);
 
-    await toca(find.text('MAPAS'));
+    await toca(find.byKey(const Key('carrera_mapas')));
     expect(find.byType(MapaDelMundo), findsOneWidget);
     await foto(t, 'recuerdos', '02_mapas');
     expect(t.takeException(), isNull);

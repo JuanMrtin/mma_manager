@@ -4023,6 +4023,7 @@ const Map<String, String> kEsPt = {
   'De quién fue cada cinturón': 'De quem foi cada cinturão',
   'De qué manera ganas, y contra quién te cuesta.': 'De que maneira você ganha, e contra quem custa.',
   'De qué vives': 'De que vives',
+  'De rodillas': 'De joelhos',
   'De rodillas, seoi-nage de {0}. No cae plano del todo: waza-ari.': 'De joelhos, seoi-nage de {0}. Não cai totalmente reto: waza-ari.',
   'De serie': 'De série',
   'De siempre': 'A de sempre',

@@ -626,7 +626,7 @@ extension _TabGym on _HomeScreenState {
               Row(children: [
                 Flexible(
                   child: Tx(m.nombreDeHabilidad(skill),
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppTheme.body(size: 12.5, color: marcada ? AppColors.text : AppColors.silver,
                           weight: marcada ? FontWeight.w700 : FontWeight.w400)),

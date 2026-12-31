@@ -4023,6 +4023,7 @@ const Map<String, String> kEsEn = {
   'De quién fue cada cinturón': 'Who each belt belonged to',
   'De qué manera ganas, y contra quién te cuesta.': 'The way you win, and who gives you trouble.',
   'De qué vives': 'What you live on',
+  'De rodillas': 'On your knees',
   'De rodillas, seoi-nage de {0}. No cae plano del todo: waza-ari.': 'From his knees, seoi-nage by {0}. Not quite flat: waza-ari.',
   'De serie': 'Standard',
   'De siempre': 'The usual',

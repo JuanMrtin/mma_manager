@@ -1010,3 +1010,7 @@ ES: 🐶 {0} pasa las campanadas debajo de la mesa: los petardos no le hacen gra
 EN: 🐶 {0} spends the midnight chimes under the table: fireworks are not funny.
 PT: 🐶 {0} passa as badaladas debaixo da mesa: os fogos não têm graça nenhuma.
 
+ES: De rodillas
+EN: On your knees
+PT: De joelhos
+
