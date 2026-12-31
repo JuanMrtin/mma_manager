@@ -107,7 +107,6 @@ extension _InicioEntrenador on _HomeScreenState {
         fotoClave: 3,
         icono: Icons.fitness_center,
         extra: '${1 + establo.length}',
-        margin: EdgeInsets.zero,
         children: [
           _filaDelGimnasio(m.currentFighter, principal: true),
           for (final f in establo) _filaDelGimnasio(f),
