@@ -369,7 +369,8 @@ void pintarBanderaEnManos(Canvas canvas, String pais, Offset izq, Offset der, do
       contorno,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = max(1.2, ancho * 0.012)
+        // En proporción: aquí puede venir en puntos o en estaturas.
+        ..strokeWidth = ancho * 0.012
         ..strokeJoin = StrokeJoin.round
         ..color = Marca.tinta.withValues(alpha: alfa));
 }

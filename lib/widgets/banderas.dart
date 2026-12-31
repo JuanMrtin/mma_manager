@@ -1,5 +1,5 @@
-/// Las banderas de las nacionalidades del juego, ondeando. Cada una se dibuja
-/// una vez en una imagen y se mueve como una malla: barato en cada fotograma.
+/// Las banderas de las nacionalidades del juego. Cada una se dibuja una vez en
+/// una imagen; quien la hace ondear es [pintarBanderaEnManos] (salida_ui.dart).
 library;
 
 import 'dart:math';
@@ -154,28 +154,3 @@ const List<String> kPaisesConBandera = [
   'España', 'Brasil', 'EE.UU.', 'Rusia', 'Japón', 'Corea del Sur', 'Polonia', 'Reino Unido', 'Rep. Checa', 'Irlanda', 'México',
   'Kazajistán', 'Georgia', 'Francia', 'Australia', 'Canadá', 'Daguestán', 'Chechenya',
 ];
-
-/// Pinta la bandera de [pais] sobre la malla que da [en] (u a lo ancho y v
-/// a lo alto, de 0 a 1). [sombra] oscurece los pliegues según [fase].
-void pintarBandera(Canvas canvas, String pais, Offset Function(double u, double v) en, {double fase = 0, double alfa = 1}) {
-  const int nc = 12, nf = 2;
-  final ui.Image im = imagenDeBandera(pais);
-  final List<Offset> pos = [], tex = [];
-  final List<Color> tonos = [];
-  for (int i = 0; i < nc; i++) {
-    for (int j = 0; j < nf; j++) {
-      final double u0 = i / nc, u1 = (i + 1) / nc, v0 = j / nf, v1 = (j + 1) / nf;
-      for (final (double u, double v) in [(u0, v0), (u1, v0), (u0, v1), (u1, v0), (u1, v1), (u0, v1)]) {
-        pos.add(en(u, v));
-        tex.add(Offset(u * _ancho, v * _alto));
-        // Los pliegues: más oscuros donde la tela se hunde.
-        final double luz = 0.82 + 0.18 * cos(u * 3 * pi - fase);
-        tonos.add(Color.fromRGBO((255 * luz).round(), (255 * luz).round(), (255 * luz).round(), alfa));
-      }
-    }
-  }
-  final Paint pintura = Paint()..shader = ui.ImageShader(im, TileMode.clamp, TileMode.clamp, Matrix4.identity().storage);
-  final ui.Vertices malla = ui.Vertices(VertexMode.triangles, pos, textureCoordinates: tex, colors: tonos);
-  canvas.drawVertices(malla, BlendMode.modulate, pintura);
-  malla.dispose();
-}

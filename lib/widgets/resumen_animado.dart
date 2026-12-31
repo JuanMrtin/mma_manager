@@ -35,8 +35,8 @@ import '../sfx_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/marca.dart';
 import '../traduccion/traducir.dart';
-import 'banderas.dart';
 import 'kit.dart';
+import 'salida_ui.dart';
 import 'tx.dart';
 
 part 'resumen_3d.dart';
@@ -3708,11 +3708,9 @@ class _Escena extends CustomPainter {
     final _Huesos ha = f.actor, hr = f.receptor;
     // La bandera, entre tus dos puños y por detrás de ti.
     if (f.bandera > 0) {
-      final Offset de = ha.punoT, a = ha.punoD;
-      pintarBandera(canvas, ResumenAnimado.miPais, (u, v) {
-        final Offset arriba = Offset.lerp(de, a, u)! + Offset(0, sin(u * pi) * 0.035);
-        return arriba + Offset(v * sin(u * 5 - f.seg * 5) * 0.012, v * (0.36 + sin(u * 7 - f.seg * 6) * 0.022));
-      }, fase: f.seg * 6, alfa: f.bandera);
+      final Offset una = ha.punoT, otra = ha.punoD;
+      final bool alReves = una.dx > otra.dx;
+      pintarBanderaEnManos(canvas, ResumenAnimado.miPais, alReves ? otra : una, alReves ? una : otra, f.seg, alfa: f.bandera);
     }
     final _Aspecto aa = f.aspectoActor, ar = f.aspectoReceptor;
     final double da = f.dueleActor, dr = f.dueleReceptor;
@@ -6400,7 +6398,7 @@ _Postura _paso(double fase) {
 
 /// Los brazos de quien lleva la bandera: abiertos y en alto, una esquina en
 /// cada mano.
-_Postura _conLaTela(_Postura p) => p.con(tronco: 1, cabeza: -5, hD: 108, cD: 146, hT: 252, cT: 214);
+_Postura _conLaTela(_Postura p) => p.con(tronco: 1, cabeza: -5, hD: 90, cD: 108, hT: 270, cT: 252);
 
 Future<void> cargarTexturasDeCine() => _Texturas.cargar();
 

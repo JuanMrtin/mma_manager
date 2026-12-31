@@ -19,7 +19,7 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Pruebas
         if: always()
-        run: flutter test --reporter expanded test/estilo_test.dart test/cinematicas_test.dart test/novedades_capturas_test.dart test/zz_cortados_test.dart
+        run: flutter test --reporter expanded test/estilo_test.dart test/cinematicas_test.dart test/pelea_en_2d_test.dart
         env:
           CAPTURAS: '1'
       - name: Subir capturas
