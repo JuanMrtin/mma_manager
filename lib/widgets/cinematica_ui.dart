@@ -262,7 +262,10 @@ class _CinematicaScreenState extends State<CinematicaScreen> with SingleTickerPr
     }
     // La salida tiene su propio decorado, pintado a mano y nítido.
     _fondo = c.tipo == TipoDeCine.salida
-        ? Decorado.hornear(pantalla, min(dpr, 2.2), esquina)
+        ? Decorado.hornear(pantalla, min(dpr, 2.2), esquina,
+            // Tu camiseta se ve en la grada: cuanta más gente te sigue, más.
+            camiseta: c.camiseta < 0 ? null : kColoresDeRopa[c.camiseta.clamp(0, kColoresDeRopa.length - 1)],
+            publico: c.publico)
         : _Fondo.hornear(c.tipo, foto, pantalla, min(pantalla.width * dpr, 420.0));
     foto?.dispose();
     _nube = _mancha();
@@ -1188,7 +1191,6 @@ class _Pintor extends CustomPainter {
         _pon(canvas, e._arriba, pies, a * (1 + 0.014 * sin(t * 9)), contra: const Color(0xB3FFC866));
       }
       if (e.c.efecto == EfectoDeSalida.niebla) _humo(canvas, s, t * 1.3 + 11, piso + h * 0.045, 0.75);
-      if (e.c.camiseta >= 0 && e.c.publico > 0) _tuGente(canvas, s, t);
     }
     if (cara > 0) _caraACara(canvas, s, t, cara);
   }
@@ -1290,86 +1292,6 @@ class _Pintor extends CustomPainter {
       final double r = w * (0.075 - 0.038 * q) * (1 + 0.18 * sin(t * 21 + k * 2.7));
       final int tono = q < 0.22 ? 0xFFFFF0B0 : (q < 0.55 ? 0xFFFF9A24 : 0xFFD8381A);
       _brillo(canvas, o, r, r * 1.5, tono, 0.85 * fuerza * (1 - q * 0.45), BlendMode.plus);
-    }
-  }
-
-  /// Los tuyos en las primeras filas, con tu camiseta: cuanta más gente te
-  /// sigue, más se ven.
-  void _tuGente(Canvas canvas, Size s, double t) {
-    final double w = s.width, h = s.height;
-    final Color tela = Color.lerp(kColoresDeRopa[e.c.camiseta.clamp(0, kColoresDeRopa.length - 1)], Marca.tinta, 0.40)!;
-    final int n = (e.c.publico * 12).round().clamp(0, 12);
-    if (n == 0) return;
-    final double r = w * 0.021;
-    final Paint relleno = Paint();
-    final Paint linea = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = r * 0.2
-      ..strokeJoin = StrokeJoin.round
-      ..color = Marca.tinta;
-    final Paint manga = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
-    // Medio torso de frente, con hombros y cuello, medido en cabezas.
-    final Path torso = Path()
-      ..moveTo(-1.75 * r, 4.4 * r)
-      ..lineTo(-1.6 * r, 2.2 * r)
-      ..quadraticBezierTo(-1.45 * r, 1.35 * r, -0.5 * r, 1.0 * r)
-      ..quadraticBezierTo(0, 1.55 * r, 0.5 * r, 1.0 * r)
-      ..quadraticBezierTo(1.45 * r, 1.35 * r, 1.6 * r, 2.2 * r)
-      ..lineTo(1.75 * r, 4.4 * r)
-      ..close();
-    final Path sombra = Path()
-      ..moveTo(0.3 * r, 1.4 * r)
-      ..quadraticBezierTo(1.45 * r, 1.35 * r, 1.6 * r, 2.2 * r)
-      ..lineTo(1.75 * r, 4.4 * r)
-      ..lineTo(0.6 * r, 4.4 * r)
-      ..close();
-    final Path emblema = Path()
-      ..moveTo(0, 2.0 * r)
-      ..lineTo(0.5 * r, 2.55 * r)
-      ..lineTo(0, 3.1 * r)
-      ..lineTo(-0.5 * r, 2.55 * r)
-      ..close();
-    final Color marca = tela.computeLuminance() > 0.4 ? Marca.tinta : const Color(0xFFF4F2EC);
-    // De la fila del fondo a la de delante.
-    for (int fila = 0; fila < 3; fila++) {
-      for (int i = fila * 2; i < n * 2; i += 6) {
-        for (final int j in [i, i + 1]) {
-          if (j >= n * 2) continue;
-          final bool izq = j.isEven;
-          final int k = j ~/ 2;
-          final double col = (k ~/ 3).toDouble();
-          final double borde = 0.02 + col * 0.068 + (fila.isOdd ? 0.034 : 0) + 0.012 * _azar(k, izq ? 71 : 72);
-          final double x = w * (izq ? borde : 1 - borde);
-          final double y = h * (0.79 + 0.048 * fila) + sin(t * 6 + j * 1.7) * r * 0.25;
-          final Color piel = Color.lerp(kColoresDePiel[(k * 3 + (izq ? 0 : 1)) % kColoresDePiel.length], Marca.tinta, 0.34)!;
-          canvas.save();
-          canvas.translate(x, y);
-          canvas.scale(1 + 0.1 * fila);
-          // Uno de cada tres, con los brazos en alto.
-          if ((k + (izq ? 0 : 1)) % 3 == 0) {
-            final double va = sin(t * 7 + j) * r * 0.3;
-            for (final double lado in const [-1.0, 1.0]) {
-              final Offset hombro = Offset(lado * 1.25 * r, 1.9 * r), codo = Offset(lado * 2.1 * r + va, 0.5 * r);
-              final Offset mano = Offset(lado * 1.8 * r + va * 2, -1.2 * r);
-              canvas.drawLine(codo, mano, manga..strokeWidth = r * 0.95..color = Marca.tinta);
-              canvas.drawLine(codo, mano, manga..strokeWidth = r * 0.6..color = piel);
-              canvas.drawLine(hombro, codo, manga..strokeWidth = r * 1.15..color = Marca.tinta);
-              canvas.drawLine(hombro, codo, manga..strokeWidth = r * 0.8..color = tela);
-            }
-          }
-          canvas.drawPath(torso, relleno..color = tela);
-          canvas.drawPath(sombra, relleno..color = const Color(0x3D000000));
-          canvas.drawPath(emblema, relleno..color = marca);
-          canvas.drawPath(torso, linea);
-          canvas.drawCircle(Offset.zero, r, relleno..color = piel);
-          canvas.drawArc(Rect.fromCircle(center: Offset.zero, radius: r), pi * 0.92, pi * 1.16, false,
-              relleno..color = k % 4 == 0 ? const Color(0xFF6B4A2A) : const Color(0xFF1E1712));
-          canvas.drawCircle(Offset.zero, r, linea);
-          canvas.restore();
-        }
-      }
     }
   }
 
