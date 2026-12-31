@@ -57,10 +57,11 @@ class _CambioDeImagenScreenState extends State<CambioDeImagenScreen> {
       appBar: AppBar(title: const Tx('Cambiar de imagen')),
       body: Column(children: [
         Expanded(
-          child: ListView(
+          // Todo se monta a la vez: son cuatro filas y la figura.
+          child: SingleChildScrollView(
             key: const Key('cambioDeImagen'),
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-            children: [
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               SizedBox(
                 height: 230,
                 child: Align(
@@ -79,7 +80,7 @@ class _CambioDeImagenScreenState extends State<CambioDeImagenScreen> {
               const SizedBox(height: 8),
               Tx('Un tatuaje nuevo necesita unas semanas sin golpes. Borrarlo se hace con láser.',
                   style: AppTheme.body(size: 12, color: AppColors.muted)),
-            ],
+            ]),
           ),
         ),
         SafeArea(

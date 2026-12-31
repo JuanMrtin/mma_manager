@@ -18597,7 +18597,7 @@ Manager({
       }
       if (plan.pct >= 9.5) partes.add(_corteExtremo());
       // El desgaste: los cortes duros y los fallos se quedan en el cuerpo.
-      _sumarCargaDePeso((plan.pct >= 9.5 ? 2 : (plan.pct >= 7 ? 1 : (plan.pct < 5 ? -1 : 0))) +
+      _sumarCargaDePeso((plan.pct >= 10 ? 2 : (plan.pct >= 8 ? 1 : (plan.pct < 5 ? -1 : 0))) +
           (p.sobra > 0 || p.pendiente == DecisionDePeso.reintentar ? 2 : 0));
     }
     // Has fallado y no hay vuelta atrás: la multa, el cinturón y tu rival.

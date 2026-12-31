@@ -43,6 +43,8 @@ void _preparar(Manager m, double peso, {bool pro = false}) {
     ..fatigue = 0
     ..injuredWeeks = 0
     ..fallosDePeso = 0
+    // Cada prueba es un corte suelto: sin el desgaste de los anteriores.
+    ..cargaDePeso = 0
     ..isProfessional = pro
     ..currentLeagueOffer = null
     ..currentLeague = availableLeagues.firstWhere((l) => l.acronym == (pro ? 'AFL' : 'IMAF'));
