@@ -307,6 +307,9 @@ enum Gesto {
   final bool quedaDebajo;
 
   bool get acaba => index >= Gesto.finUppercut.index;
+
+  /// Empiezan en el tapiz y acaban de pie.
+  bool get seLevanta => this == Gesto.saleBajoElBrazo || this == Gesto.seEscapaDelPin || this == Gesto.escapadaEnPie;
 }
 
 /// Qué trozo de qué frase se dibuja con qué movimiento: (técnica, trozo,
@@ -1878,6 +1881,7 @@ extension _Gestos on _Montador {
         final _Postura mete = _pechoAPechoP.con(tronco: 66, y: 0.19, hD: 50, cD: 140).en(0.14);
         k(0.32, mete, _bocaAbajoP.con(tronco: 84, y: 0.13, hD: 130, cD: 150, cabeza: 26).en(0.30, -1), curva: Curves.easeIn);
         k(0.50, mete.con(tronco: 76), _lonaP.con(tronco: -130, y: 0.17, cabeza: 30, hD: 150, cD: 170, mD: 40, rD: 10).en(0.32, -1));
+        arbitroEn(_juezInclinadoP, 0.92);
         k(0.66, mete.con(tronco: 82), _lonaP.con(tronco: -124, y: 0.16, cabeza: 36, hD: 160, cD: 150, mD: 90, rD: 20).en(0.32, -1));
         k(0.80, mete.con(tronco: 78), _lonaP.con(tronco: -132, y: 0.18, cabeza: 30, hD: 140, cD: 170, mD: 40, rD: -10).en(0.32, -1));
         arbitroEn(_arrodilladoP.con(tronco: 70, hD: 100, cD: 70), 0.82);
@@ -1894,6 +1898,7 @@ extension _Gestos on _Montador {
         final _Postura cierra = _lateralP.con(tronco: 76, y: 0.20, cabeza: 30, hD: 70, cD: 20, hT: 100, cT: 60).en(0.16);
         final _Postura bola = _lonaP.con(tronco: -108, y: 0.14, cabeza: 52, mD: 196, rD: 120, mT: 176, rT: 100, hD: 30, cD: 110);
         k(0.34, cierra, bola.en(0.28, -1), curva: Curves.easeIn);
+        arbitroEn(_juezInclinadoP, 0.92);
         k(0.52, cierra.con(tronco: 60, y: 0.22), bola.con(tronco: -96, mD: 204, rD: 130).en(0.28, -1));
         arbitroEn(_arrodilladoP.con(tronco: 80, hD: 40, cD: 10), 0.80);
         k(0.68, cierra, bola.en(0.28, -1));

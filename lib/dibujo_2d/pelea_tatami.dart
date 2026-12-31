@@ -247,7 +247,7 @@ List<Suceso> _sucesosDelRelato(_Seguimos estado, List<Lance> lances, int desde,
             ..sitio = _Sitio.suelo
             ..arriba = g.quedaDebajo ? 1 - q : q
             ..posSuelo = g.en!;
-        } else if (!g.enSuelo) {
+        } else if (!g.enSuelo || g.seLevanta) {
           // Los que se trabajan en el tapiz sin cambiar de posición los dejan
           // abajo: darlos por de pie los hacía saltar.
           estado.sitio = _Sitio.pie;
