@@ -19,7 +19,7 @@ enum Accion {
   clinch(1000),
   separacion(800),
   levantarse(1600),
-  pase(950),
+  pase(1300),
   finDeLaPelea(4200),
   alSuelo(900),
   /// Aguantarlo contra el tapiz.
@@ -27,7 +27,7 @@ enum Accion {
   /// Hacerlo rodar desde arriba.
   volteo(1500),
   /// El de abajo lo da la vuelta y queda encima.
-  raspado(1300),
+  raspado(1650),
   /// Sacarlo del círculo o de la plataforma.
   empujonFuera(1100),
   /// El árbitro llama la atención.

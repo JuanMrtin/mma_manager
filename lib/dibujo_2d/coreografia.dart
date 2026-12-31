@@ -842,6 +842,7 @@ class _Montador {
         // Muchas veces el que defiende acaba con la espalda en la reja.
         if (pared != 0 && pared != haciaElOtro) arrimar(ini, 0);
         if (pared == 0 && turno('derriboEnElBorde', s.asalto) % 2 == 0) arrimar(ini, haciaElOtro);
+        sitio = _Sitio.pie;
         clave(ini, neutro());
         // Baja el nivel (se ve venir) y dispara a las piernas.
         k(0.12, _agacheP.con(y: 0.38, tronco: 34, hD: 70, cD: 70, hT: 60, cT: 60).en(-0.24), _guardia(0.30, -1));
@@ -894,6 +895,14 @@ class _Montador {
         if (sitio == _Sitio.suelo || s.variante != null) arrimar(ini, 0);
         final int? cual = s.variante;
         if (cual != null) {
+          final bool dePie = sitio != _Sitio.suelo;
+          if (dePie) {
+            // Desde de pie primero se enganchan y se dejan caer.
+            clave(ini, neutro());
+            clave(ini + d * 0.07,
+                _lados(q, _clinchP.con(y: 0.36, tronco: 34, hD: 80, cD: 60).en(-0.10), _clinchP.con(y: 0.38, tronco: 40).en(0.15, -1)),
+                capas: _Capas.normal);
+          }
           sitio = _Sitio.suelo;
           posSuelo = cual == 0 ? FightState.groundBack : FightState.groundGuard;
           arriba = q;
@@ -926,7 +935,8 @@ class _Montador {
               },
               ini,
               d,
-              fin: porSumision);
+              fin: porSumision,
+              yaDentro: dePie);
           return;
         }
         final List<_Llave> llaves = sitio == _Sitio.suelo
@@ -949,9 +959,9 @@ class _Montador {
         clave(ini, neutro());
         clave(ini + d * 0.20, _lados(q, _guardia(-0.14 + x), _tambaleoP.con(y: 0.40, tronco: 10).en(0.34 + x, -1)));
         clave(ini + d * 0.38, _lados(q, _guardia(-0.14 + x), _cayendoP.en(0.36 + x, -1)), curva: Curves.easeIn);
-        clave(ini + d * 0.52, _lados(q, _guardia(-0.12 + x), _lonaP.en(0.34 + x, -1)), curva: Curves.easeIn);
-        porrazo(ini + d * 0.52, 0.7, o);
-        clave(ini + d * 0.72, _lados(q, _agacheP.con(y: 0.36, tronco: 40).en(0.02 + x), _lonaP.en(0.32 + x, -1)), capas: _Capas.normal);
+        clave(ini + d * 0.60, _lados(q, _guardia(-0.12 + x), _lonaP.en(0.34 + x, -1)), curva: Curves.easeIn);
+        porrazo(ini + d * 0.60, 0.7, o);
+        clave(ini + d * 0.78, _lados(q, _agacheP.con(y: 0.36, tronco: 40).en(0.02 + x), _lonaP.en(0.32 + x, -1)), capas: _Capas.normal);
         sitio = _Sitio.suelo;
         arriba = q;
         posSuelo = FightState.groundMount;
@@ -982,15 +992,15 @@ class _Montador {
         clave(ini + d * 0.14, _lados(q, tumba.en(-0.04 + x), _guardia(0.30 + x, -1)), curva: Curves.easeIn);
         golpe(ini + d * 0.14, con, 1, q);
         clave(ini + d * 0.22, _lados(q, _guardia(-0.10 + x), _tambaleoP.con(y: 0.40, tronco: 10).en(0.36 + x, -1)));
-        clave(ini + d * 0.33, _lados(q, _guardia(-0.14 + x), _cayendoP.en(0.40 + x, -1)), curva: Curves.easeIn);
+        clave(ini + d * 0.36, _lados(q, _guardia(-0.14 + x), _cayendoP.en(0.40 + x, -1)), curva: Curves.easeIn);
         if (deRing) {
           // Al rincón neutral el que la ha dado, y el árbitro le cuenta.
           final double donde = dir * (x + 0.70);
           arbitro = _juezAtentoP.en(donde, -dir);
-          clave(ini + d * 0.38, _lados(q, _guardia(-0.36 + x), enElSuelo.en(0.44 + x, -1)), curva: Curves.easeIn);
-          porrazo(ini + d * 0.38, 0.6, o);
+          clave(ini + d * 0.48, _lados(q, _guardia(-0.36 + x), enElSuelo.en(0.44 + x, -1)), curva: Curves.easeIn);
+          porrazo(ini + d * 0.48, 0.6, o);
           for (int i = 0; i < 6; i++) {
-            final double f = 0.44 + i * 0.07;
+            final double f = 0.54 + i * 0.062;
             arbitro = (i.isEven ? _esperaP.con(tronco: 14, hD: 160, cD: 178) : _esperaP.con(tronco: 22, hD: 86, cD: 96))
                 .en(donde, -dir);
             clave(ini + d * f, _lados(q, _esperaP.en(-0.74 + x), (i < 3 ? enElSuelo : _rodillaP).en(0.44 + x, -1)));
@@ -1001,15 +1011,15 @@ class _Montador {
           clave(ini + d * 0.90, _lados(q, _esperaP.en(-0.62 + x), _guardia(0.44 + x, -1)));
           arbitro = null;
         } else {
-          clave(ini + d * 0.46, _lados(q, _guardia(-0.14 + x), enElSuelo.en(0.44 + x, -1)), curva: Curves.easeIn);
-          porrazo(ini + d * 0.46, 0.6, o);
+          clave(ini + d * 0.56, _lados(q, _guardia(-0.14 + x), enElSuelo.en(0.44 + x, -1)), curva: Curves.easeIn);
+          porrazo(ini + d * 0.56, 0.6, o);
           // Se echa encima a mirar si hay que pararlo, y se aparta si no.
           arbitro = _juezSueloP.en(dir * (x + 0.80), -dir);
-          clave(ini + d * 0.72, _lados(q, _guardia(-0.16 + x, 1, 0.5), _rodillaP.en(0.44 + x, -1)));
+          clave(ini + d * 0.80, _lados(q, _guardia(-0.16 + x, 1, 0.5), _rodillaP.en(0.44 + x, -1)));
           arbitro = null;
         }
         plano(ini + d * 0.2, zoom: 1.26);
-        sonido(ini + d * 0.46, Sfx.crowd, vibra: true);
+        sonido(ini + d * 0.56, Sfx.crowd, vibra: true);
       case Accion.clinch:
         if (sitio == _Sitio.pie && pared == 0 && turno('reja', s.asalto) % 3 != 2) arrimar(ini, haciaElOtro);
         clave(ini, neutro());
@@ -1311,13 +1321,13 @@ class _Montador {
         _ => (_manoP, _manoP),
       };
 
-  void _llave(int q, _Llave l, double ini, double d, {required bool fin}) {
+  void _llave(int q, _Llave l, double ini, double d, {required bool fin, bool yaDentro = false}) {
     _Par de(_Par p) => _lados(q, p.$1, p.$2);
     // Vista desde B, la capa que iba delante cambia de dueño.
     final _Capas capas = q == 0
         ? l.capas
         : (l.capas == _Capas.receptorDelante ? _Capas.normal : _Capas.receptorDelante);
-    clave(ini, neutro());
+    if (!yaDentro) clave(ini, neutro());
     for (final (double f, _Par par) in fin
         ? [(0.14, l.agarrado), (0.30, l.apretando), (0.42, l.agarrado), (0.56, l.apretando), (0.74, l.apretando)]
         : [(0.25, l.agarrado), (0.45, l.apretando), (0.62, l.agarrado), (0.80, l.apretando)]) {
