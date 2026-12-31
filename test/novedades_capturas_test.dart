@@ -137,8 +137,16 @@ void main() {
   });
 
   testWidgets('entrenador en La Casa, tal como llega', (t) async {
-    final m = estrellaDeLaUfa(rank: 3);
-    expect(avanzarHasta(m, () => m.pendingEvent?.title.startsWith('ENTRENADOR EN') ?? false, tope: 2400, rank: 3), isTrue);
+    // La Casa llama un julio sí y otros no: con una sola semilla, cualquier
+    // cambio en el azar de la partida la dejaba sin salir en toda la carrera.
+    late Manager m;
+    bool llama = false;
+    for (int semilla = 5; semilla < 15 && !llama; semilla++) {
+      sembrarAzar(semilla);
+      m = estrellaDeLaUfa(rank: 3);
+      llama = avanzarHasta(m, () => m.pendingEvent?.title.startsWith('ENTRENADOR EN') ?? false, tope: 2400, rank: 3);
+    }
+    expect(llama, isTrue);
     await _montar(t, m, 'casa');
     await _foto(t, '8_entrenador_en_la_casa');
     await _fin(t);
