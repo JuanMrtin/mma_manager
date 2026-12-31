@@ -25546,6 +25546,7 @@ const Map<String, String> kEsEn = {
   '{0} retiene el cinturón interino del {1}.': '{0} retains the {1} interim belt.',
   '{0} retiene el cinturón y espera al siguiente': '{0} retains the belt and waits for the next one',
   '{0} retiene el {1} ante {2}.': '{0} retains the {1} against {2}.',
+  '{0} retira la revancha inmediata: {1} ha perdido antes de que llegara.': '{0} withdraws the immediate rematch: {1} lost before it came.',
   '{0} revanchas que pide': '{0} rematches requested',
   '{0} rinde un {1}% más': '{0} pays off {1}% more',
   '{0} rinde un {1}% más.': '{0} improves {1}% more.',

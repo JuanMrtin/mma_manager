@@ -2,6 +2,7 @@
 // me quitan el cinturón es normal que me den la revancha automática".
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mma_manager/azar.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/league.dart';
@@ -47,7 +48,11 @@ void _hastaLaOferta(Manager m) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() {
+    sembrarAzar(3);
+    SharedPreferences.setMockInitialValues({});
+  });
+  tearDown(() => sembrarAzar(null));
 
   test('el campeón con tres defensas que pierde el cinturón tiene la revancha inmediata', () {
     final m = _campeon(3);
@@ -58,12 +63,24 @@ void main() {
     _hastaLaOferta(m);
     // La revancha, si sigue siendo campeón; si lo perdió entretanto, ya no hay.
     final campeon = m.mundo.firstWhere((f) => f.weightClass == _fw && f.leagueTag == 'UFA' && f.rank == 0);
-    if (campeon.name == rival.name) {
+    if (campeon.name != rival.name) {
+      expect(m.revanchaPorElTitulo, isNull);
+    } else if (m.interinoDeTuDivision != null) {
+      // Con el campeón de baja se pelea por el interino y la revancha espera.
+      expect(m.revanchaPorElTitulo, rival.name);
+    } else {
       expect(m.currentOffer?.opponent.name, rival.name);
       expect(m.esPeleaPorTitulo(m.currentOffer!.opponent), isTrue);
-    } else {
-      expect(m.revanchaPorElTitulo, isNull);
     }
+  });
+
+  test('si antes de la revancha pierde con otro, ya no hay revancha', () {
+    final m = _campeon(3);
+    final rival = _aspirante(m);
+    m.checkAndUpdateChampion(false, rival);
+    final otro = m.mundo.firstWhere((f) => f.weightClass == _fw && f.leagueTag == 'UFA' && f.rank == 5);
+    m.checkAndUpdateChampion(false, otro);
+    expect(m.revanchaPorElTitulo, isNull);
   });
 
   test('el doble campeón también la tiene', () {
