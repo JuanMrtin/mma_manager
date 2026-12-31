@@ -110,3 +110,139 @@ ES: Puedes buscar a cualquiera por su nombre y comparar a dos: récord, físico 
 EN: You can search for anyone by name and compare two fighters: record, physique and rank.
 PT: Você pode buscar qualquer um pelo nome e comparar dois: cartel, físico e posição.
 
+ES: Carteles
+EN: Posters
+PT: Cartazes
+
+ES: Mapas
+EN: Maps
+PT: Mapas
+
+ES: Tu primer cartel llega con tu primera pelea.
+EN: Your first poster arrives with your first fight.
+PT: Seu primeiro cartaz chega com sua primeira luta.
+
+ES: Dónde has peleado
+EN: Where you have fought
+PT: Onde você lutou
+
+ES: Aún no hay ciudades: llegan con las veladas con nombre.
+EN: No cities yet: they come with named fight nights.
+PT: Ainda não há cidades: elas chegam com as noites com nome.
+
+ES: Y {0} ciudades más.
+EN: And {0} more cities.
+PT: E mais {0} cidades.
+
+ES: Dónde pegas y te pegan
+EN: Where you hit and get hit
+PT: Onde você bate e apanha
+
+ES: Se cuentan desde tu próxima pelea en la jaula.
+EN: They are counted from your next cage fight.
+PT: São contados a partir da sua próxima luta na jaula.
+
+ES: En {0} {1}.
+EN: In {0} {1}.
+PT: Em {0} {1}.
+
+ES: pelea contada
+EN: counted fight
+PT: luta contada
+
+ES: peleas contadas
+EN: counted fights
+PT: lutas contadas
+
+ES: Mapa: {0}
+EN: Map: {0}
+PT: Mapa: {0}
+
+ES: Su primer cartel llega con su primera pelea.
+EN: The first poster arrives with their first fight.
+PT: O primeiro cartaz chega com a primeira luta.
+
+ES: Dónde ha peleado
+EN: Where they have fought
+PT: Onde lutou
+
+ES: Dónde pega y le pegan
+EN: Where they hit and get hit
+PT: Onde bate e apanha
+
+ES: Se cuentan en las peleas de jaula a partir de ahora.
+EN: They are counted in cage fights from now on.
+PT: São contados nas lutas de jaula a partir de agora.
+
+ES: LOS QUE DIO
+EN: THE ONES THEY LANDED
+PT: OS QUE DEU
+
+ES: LOS QUE RECIBIÓ
+EN: THE ONES THEY TOOK
+PT: OS QUE LEVOU
+
+ES: Tus recuerdos
+EN: Your memories
+PT: Suas lembranças
+
+ES: Lo que guardas de tus peleas: la tarjeta, los carteles y los mapas.
+EN: What you keep from your fights: the card, the posters and the maps.
+PT: O que você guarda das suas lutas: o cartão, os cartazes e os mapas.
+
+ES: La tarjeta junta tu cara, tu récord y tu cinturón en una imagen que puedes enviar a quien quieras.
+EN: The card puts your face, your record and your belt in one picture you can send to anyone.
+PT: O cartão junta seu rosto, seu cartel e seu cinturão numa imagem que você pode enviar a quem quiser.
+
+ES: Cada pelea deja su cartel, con el rival, cómo acabó, dónde fue y cuándo.
+EN: Every fight leaves its poster, with the opponent, how it ended, where it was and when.
+PT: Cada luta deixa seu cartaz, com o rival, como acabou, onde foi e quando.
+
+ES: El mapa marca las ciudades donde has peleado y cómo te fue en cada una.
+EN: The map marks the cities where you have fought and how you did in each one.
+PT: O mapa marca as cidades onde você lutou e como foi em cada uma.
+
+ES: Las siluetas cuentan dónde pegas y dónde te pegan en la jaula: cabeza, cuerpo y piernas.
+EN: The silhouettes count where you hit and get hit in the cage: head, body and legs.
+PT: As silhuetas contam onde você bate e apanha na jaula: cabeça, corpo e pernas.
+
+ES: Enviar tu tarjeta o guardarla para ti.
+EN: Send your card or keep it to yourself.
+PT: Enviar seu cartão ou guardar para você.
+
+ES: Mirar dónde te pegan para cambiar cómo te cubres.
+EN: See where you get hit to change how you cover up.
+PT: Ver onde você apanha para mudar como se protege.
+
+ES: No dan ni quitan nada: son para mirar atrás.
+EN: They give and take nothing: they are for looking back.
+PT: Não dão nem tiram nada: são para olhar para trás.
+
+ES: Peleador · Tu carrera
+EN: Fighter · Your career
+PT: Lutador · Sua carreira
+
+ES: Peleador · Tu carrera · Carteles
+EN: Fighter · Your career · Posters
+PT: Lutador · Sua carreira · Cartazes
+
+ES: Peleador · Tu carrera · Mapas
+EN: Fighter · Your career · Maps
+PT: Lutador · Sua carreira · Mapas
+
+ES: Tus carteles
+EN: Your posters
+PT: Seus cartazes
+
+ES: Tus mapas
+EN: Your maps
+PT: Seus mapas
+
+ES: mundo, ciudades, dónde has peleado, golpes, cabeza, cuerpo, piernas
+EN: world, cities, where you have fought, strikes, head, body, legs
+PT: mundo, cidades, onde você lutou, golpes, cabeça, corpo, pernas
+
+ES: póster, pared, peleas, recuerdos, veladas
+EN: poster, wall, fights, memories, fight nights
+PT: pôster, parede, lutas, lembranças, noites
+

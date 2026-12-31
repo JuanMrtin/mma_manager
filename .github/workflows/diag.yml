@@ -19,14 +19,14 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Pruebas
         if: always()
-        run: flutter test --reporter expanded test/tarjeta_test.dart test/buscar_peleador_test.dart test/traduccion_test.dart test/pantallas_360_test.dart test/zz_cortados_test.dart
+        run: flutter test --reporter expanded test/recuerdos_test.dart test/tarjeta_test.dart test/buscar_peleador_test.dart test/pantallas_360_test.dart test/traduccion_test.dart test/guia_test.dart test/zz_cortados_test.dart
         env:
           CAPTURAS: '1'
       - name: Subir capturas
         if: always()
         run: |
           mkdir /tmp/c
-          for d in tarjeta buscar; do [ -d build/capturas/$d ] && for f in build/capturas/$d/*.png; do cp "$f" /tmp/c/${d}_$(basename "$f"); done; done
+          for d in recuerdos tarjeta buscar; do [ -d build/capturas/$d ] && for f in build/capturas/$d/*.png; do cp "$f" /tmp/c/${d}_$(basename "$f"); done; done
           [ -n "$(ls /tmp/c)" ] || exit 0
           cd /tmp/c && git init -q && git checkout -q -b diag-capturas && git add . && git -c user.name=ci -c user.email=ci@x commit -qm capturas
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" diag-capturas

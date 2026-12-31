@@ -154,6 +154,10 @@ extension _AppBuscar on _HomeScreenState {
             desarrollo(_PaginaDesarrollo.potencial)),
         h('historial', 'Tu historial de peleas', 'Peleador · Tu carrera · Peleas', 'récord, ficha, estadísticas',
             Icons.history, carrera('peleas')),
+        h('carteles', 'Tus carteles', 'Peleador · Tu carrera · Carteles', 'póster, pared, peleas, recuerdos, veladas',
+            Icons.collections, carrera('carteles')),
+        h('mapas', 'Tus mapas', 'Peleador · Tu carrera · Mapas', 'mundo, ciudades, dónde has peleado, golpes, cabeza, cuerpo, piernas',
+            Icons.map, carrera('mapas')),
         if (_miDeporte == null)
           h('publico', 'Tu tirón con el público', 'Peleador · Tu carrera · Público', 'taquilla, notas, seguidores',
               Icons.groups_2, carrera('publico')),

@@ -30,6 +30,8 @@ import 'oficios.dart';
 import 'oficios_screen.dart';
 import 'manager.dart';
 import 'tarjeta_de_peleador.dart';
+import 'recuerdos_de_carrera.dart';
+import 'widgets/recuerdos_ui.dart';
 import 'widgets/buscar_peleador_ui.dart';
 import 'realismo.dart' show estaturaDe, envergaduraDe, guardiaDe;
 import 'widgets/tarjeta_peleador_ui.dart';

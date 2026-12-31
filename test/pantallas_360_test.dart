@@ -16,6 +16,7 @@ import 'package:mma_manager/app_lang.dart';
 import 'package:mma_manager/despues.dart';
 import 'package:mma_manager/despues_screen.dart';
 import 'package:mma_manager/widgets/kit.dart';
+import 'package:mma_manager/estadisticas.dart';
 import 'package:mma_manager/fighter.dart';
 import 'package:mma_manager/fighter_database.dart';
 import 'package:mma_manager/gym.dart';
@@ -1413,6 +1414,16 @@ void _pruebas() {
     m.currentFighter
       ..wins = 14
       ..kos = 9;
+    // Carteles con de todo, también un nombre y una velada muy largos.
+    for (final (int i, String lugar) in ['Madrid, España', 'Ciudad de México, México', 'Las Vegas, EE.UU.'].indexed) {
+      m.currentFighter.history.insert(
+          0,
+          FightRecord(
+              opponentName: 'Maximiliano Alexander Fernández de la Fuente', result: i == 1 ? 'L' : 'W', method: 'SUB', round: 3,
+              leagueName: 'AFL', ano: 2026, mes: i + 1, porTitulo: i == 2, lugar: lugar,
+              evento: 'AFL Ciudad de México 128: Fernández de la Fuente contra todos')
+            ..stats = EstadisticasPelea(zonas: const [131, 114, 109], zonasRival: const [128, 112, 104]));
+    }
     await _montar(t, HomeScreen(manager: m));
     await t.tap(find.text(_t('PELEADOR')));
     await t.pump(const Duration(milliseconds: 400));
@@ -1423,7 +1434,7 @@ void _pruebas() {
     await t.tap(entrada);
     await t.pumpAndSettle();
     await _sinDesbordes(t, 'carrera, peleas');
-    for (final String pagina in ['publico', 'historia']) {
+    for (final String pagina in ['carteles', 'mapas', 'publico', 'historia']) {
       final pestana = find.byKey(Key('carrera_$pagina'));
       if (pestana.evaluate().isEmpty) continue;
       await t.tap(pestana);
