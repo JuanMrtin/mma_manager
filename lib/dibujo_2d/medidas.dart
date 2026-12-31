@@ -84,9 +84,23 @@ void medirElRelato2D(Peores2D peor, Deporte deporte, List<Lance> relato, {int pe
   final _Seguimos estado = _Seguimos();
   for (int desde = 0; desde < relato.length; desde += 3) {
     final int hasta = min(relato.length, desde + 3);
+    // Como en la pantalla: se monta desde como estaban antes de contar esto.
+    final (_Sitio, int, FightState) antes = (estado.sitio, estado.arriba, estado.posSuelo);
     final List<Suceso> sucesos = _sucesosDelRelato(estado, relato.sublist(0, hasta), desde,
         deporte: deporte, rival: 'Rival $pelea', saludo: true, lleno: true);
-    _montaYMide(peor, estado, sucesos, deporte, pelea, abre: false, caso: '${deporte.name} pelea$pelea linea$desde');
+    // En la pantalla, lo que queda para la siguiente es lo que deja el reparto
+    // de sucesos, no lo que deja el montaje.
+    final (_Sitio, int, FightState) despues = (estado.sitio, estado.arriba, estado.posSuelo);
+    estado
+      ..sitio = antes.$1
+      ..arriba = antes.$2
+      ..posSuelo = antes.$3;
+    _montaYMide(peor, estado, sucesos, deporte, pelea,
+        abre: false, relato: relato.sublist(0, hasta), caso: '${deporte.name} pelea$pelea linea$desde');
+    estado
+      ..sitio = despues.$1
+      ..arriba = despues.$2
+      ..posSuelo = despues.$3;
   }
 }
 
@@ -94,8 +108,7 @@ final Map<String, int> _dep = {};
 
 /// Monta un tramo como [_Combate2DState._preparar] y lo recorre midiendo.
 void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte? deporte, int pelea,
-    {required bool abre, required String caso}) {
-  const double paso = 16;
+    {required bool abre, required String caso, List<Lance>? relato}) {
   if (abre) {
     estado
       ..pared = 0
@@ -134,11 +147,18 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
     final bool porSumision = i > 0 && sucesos[i - 1].accion == Accion.intentoDeSumision;
     if (!(porSumision && s.accion == Accion.finDeLaPelea)) m.bregar(libre, s.ms.toDouble());
     libre = s.fin.toDouble();
-    final bool cierra = s.accion == Accion.intentoDeSumision &&
-        i + 1 < sucesos.length &&
-        sucesos[i + 1].accion == Accion.finDeLaPelea &&
-        sucesos[i + 1].quien == s.quien;
-    m.accion(s, s.accion == Accion.finDeLaPelea && porSumision ? true : cierra, i);
+    if (s.accion == Accion.finDeLaPelea && porSumision) {
+      if (relato == null) {
+        m.accion(s, true, i);
+      } else {
+        m.accion(Suceso(s.ms, s.quien, Accion.celebracion), false, i);
+      }
+    } else {
+      final bool cierra = s.accion == Accion.intentoDeSumision &&
+          ((relato != null && s.lance >= 0 && s.lance < relato.length && relato[s.lance].tipo == TipoDeLance.final_) ||
+              (i + 1 < sucesos.length && sucesos[i + 1].accion == Accion.finDeLaPelea && sucesos[i + 1].quien == s.quien));
+      m.accion(s, cierra, i);
+    }
   }
   final bool acabada =
       sucesos.isNotEmpty && (sucesos.last.accion == Accion.finDeLaPelea || sucesos.last.accion == Accion.celebracion);
@@ -150,6 +170,7 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
     m.clave(total, m.neutro());
     m.plano(total);
   }
+  if (relato != null) return _recorre(peor, m, total, sucesos, deporte, caso);
   estado
     ..sitio = m.sitio
     ..arriba = m.arriba
@@ -159,6 +180,11 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
     ..corre = m.corre
     ..lugar = m.lugar
     ..reloj = estado.reloj + total;
+  _recorre(peor, m, total, sucesos, deporte, caso);
+}
+
+void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, Deporte? deporte, String caso) {
+  const double paso = 16;
   m.planos.sort((a, b) => a.t.compareTo(b.t));
   final _Guion g = _Guion(
     ms: total,
