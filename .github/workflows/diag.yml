@@ -2,49 +2,29 @@ name: diag
 on:
   push:
     branches: [diag]
+permissions:
+  contents: write
 jobs:
-  transiciones:
+  ideas:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        desde: [mma, boxeo, kickboxing, muayThai, judo, libre, jiujitsu, sinGi, karate, sambo, taekwondo, sanda]
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
-        with: {flutter-version: '3.41.6', channel: stable, cache: true}
+        with:
+          flutter-version: '3.41.6'
+          channel: stable
+          cache: true
       - run: flutter pub get
-      - name: Transiciones
+      - name: Analizar
+        run: flutter analyze --no-fatal-infos
+      - name: Pruebas
+        if: always()
+        run: flutter test --reporter expanded test/revancha_test.dart test/traduccion_test.dart test/a_mitad_de_todo_test.dart
+      - name: Subir capturas
+        if: always()
         run: |
-          DESDE='${{ matrix.desde }}' SEMILLA=1231 MINUTOS=40 SALIDA=build/t.txt flutter test tool/sim/transiciones_test.dart 2>&1 | tail -30
-      - if: always()
-        run: sed 's/^/SIM| /' build/t.txt || true
-  coherencia:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        partida: [peleador, campeon, entrenador, promotor, agente, retirado]
-        semilla: [1231, 1271, 1311]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with: {flutter-version: '3.41.6', channel: stable, cache: true}
-      - run: flutter pub get
-      - name: Coherencia
-        run: |
-          PARTIDA='${{ matrix.partida }}' SEMILLA=${{ matrix.semilla }} CUANTAS=1 ANOS=20 flutter test tool/sim/coherencia_test.dart 2>&1 | grep -v "^\s*#" | tail -80 | sed 's/^/SIM| /'
-  decadas:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        partida: [peleador, campeon, entrenador, promotor, agente]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with: {flutter-version: '3.41.6', channel: stable, cache: true}
-      - run: flutter pub get
-      - name: Decadas
-        run: |
-          PARTIDA='${{ matrix.partida }}' SEMILLA=1231 ANOS=40 CADA=10 flutter test tool/sim/decadas_test.dart 2>&1 | grep -v "^\s*#" | tail -60 | sed 's/^/SIM| /'
+          mkdir /tmp/c
+          for d in nada; do [ -d build/capturas/$d ] && for f in build/capturas/$d/*.png; do cp "$f" /tmp/c/${d}_$(basename "$f"); done; done
+          [ -n "$(ls /tmp/c)" ] || exit 0
+          cd /tmp/c && git init -q && git checkout -q -b diag-capturas && git add . && git -c user.name=ci -c user.email=ci@x commit -qm capturas
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" diag-capturas

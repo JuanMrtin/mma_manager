@@ -1070,3 +1070,7 @@ ES: Dos noches te caían el mismo día: se retrasa la pelea contra {0}.
 EN: Two nights fell on the same day: the fight against {0} is pushed back.
 PT: Duas noites caíam no mesmo dia: a luta contra {0} foi adiada.
 
+ES: {0} retira la revancha inmediata: {1} ha perdido antes de que llegara.
+EN: {0} withdraws the immediate rematch: {1} lost before it came.
+PT: {0} retira a revanche imediata: {1} perdeu antes de ela chegar.
+

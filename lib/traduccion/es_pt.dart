@@ -25546,6 +25546,7 @@ const Map<String, String> kEsPt = {
   '{0} retiene el cinturón interino del {1}.': '{0} mantém o cinturão interino do {1}.',
   '{0} retiene el cinturón y espera al siguiente': '{0} mantém o cinturão e espera o próximo',
   '{0} retiene el {1} ante {2}.': '{0} mantém o {1} contra {2}.',
+  '{0} retira la revancha inmediata: {1} ha perdido antes de que llegara.': '{0} retira a revanche imediata: {1} perdeu antes de ela chegar.',
   '{0} revanchas que pide': '{0} revanches que pede',
   '{0} rinde un {1}% más': '{0} rende {1}% mais',
   '{0} rinde un {1}% más.': '{0} rende {1}% a mais.',

@@ -23101,6 +23101,12 @@ Manager({
       }
     } else {
       opponent.wins++; // Actualizar record real del rival
+      // La revancha inmediata es contra quien te quitó el cinturón: si antes
+      // pierdes con otro (el interino, con el campeón de baja), se esfuma.
+      if (!eraCampeon && revanchaPorElTitulo != null && opponent.name != revanchaPorElTitulo) {
+        revanchaPorElTitulo = null;
+        _addSocialNews('${currentLeague!.name} retira la revancha inmediata: ${currentFighter.name} ha perdido antes de que llegara.');
+      }
       // Lógica de derrota
       if (currentFighter.rank == 0) {
         // PIERDES EL TÍTULO si eres campeón. Un campeón dominante (tres
