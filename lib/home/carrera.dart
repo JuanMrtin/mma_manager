@@ -4,18 +4,15 @@ part of '../home_screen.dart';
 /// estadísticas, tu tirón con el público y tu historia. La ficha se queda con
 /// quién eres y un toque lleva aquí, como al centro de desarrollo.
 extension _Carrera on _HomeScreenState {
-  Widget _entradaALaCarrera() => Padding(
-        padding: const EdgeInsets.only(top: AppSpace.sm),
-        child: FilaLinea(
-          key: const Key('entradaCarrera'),
-          titulo: widget.manager.entrenando ? 'Su carrera' : 'Tu carrera',
-          detalle: widget.manager.entrenando
-              ? (_miDeporte == null ? 'Peleas, estadísticas y público' : 'Lo que ha competido')
-              : (_miDeporte == null ? 'Peleas, estadísticas, público e historia' : 'Lo que has competido y tu historia'),
-          icono: Icons.timeline,
-          margin: EdgeInsets.zero,
-          onTap: () => _abrirCarrera(),
-        ),
+  Widget _entradaALaCarrera() => FilaLinea(
+        key: const Key('entradaCarrera'),
+        titulo: widget.manager.entrenando ? 'Su carrera' : 'Tu carrera',
+        detalle: widget.manager.entrenando
+            ? (_miDeporte == null ? 'Peleas, estadísticas y público' : 'Lo que ha competido')
+            : (_miDeporte == null ? 'Peleas, estadísticas, público e historia' : 'Lo que has competido y tu historia'),
+        icono: Icons.timeline,
+        margin: const EdgeInsets.only(bottom: AppSpace.md),
+        onTap: () => _abrirCarrera(),
       );
 
   void _abrirCarrera({String pagina = 'peleas'}) {
