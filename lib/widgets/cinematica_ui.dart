@@ -1203,7 +1203,7 @@ class _Pintor extends CustomPainter {
         andando ? e._rincon[(fase * 8 + 3).floor() % e._rincon.length] : e._rinconQuieto;
     if (l == null) return;
     final double alto = a * 0.92;
-    final Offset pies = tuyos + Offset(-a * (bandera ? 0.62 : 0.46), -s.height * 0.006);
+    final Offset pies = tuyos + Offset(-a * (bandera ? 0.58 : 0.46), -s.height * 0.006);
     _pon(canvas, l, pies, alto, luz: 0.25 + 0.65 * _suave(0.9, 2.3, t), contra: const Color(0x80FFC866));
     if (!bandera) return;
     final Offset una = _enPantalla(l, l.manoD, pies, alto), otra = _enPantalla(l, l.manoT, pies, alto);
