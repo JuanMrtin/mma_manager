@@ -1125,6 +1125,9 @@ class _Simulador {
     }
   }
 
+  /// Lo más deprisa que se mueve el árbitro, en unidades de lona por segundo.
+  static const double _maxDelJuez = 1.7;
+
   /// Lo que dura un paso: cuanto más deprisa, más corto.
   static double _duraPaso(double va) => (0.19 - 0.04 * va.abs()).clamp(0.12, 0.19);
 
@@ -1150,18 +1153,21 @@ class _Simulador {
     const _Muelle andar = _Muelle(5, 1);
     final double meta = (_Movimiento._de(g.en(min(1, t + andar.retraso / dur)), quien) ?? k).x;
     double xs = _xs ?? k.x;
-    if (_xs == null || (meta - xs).abs() > 0.6) {
+    // El árbitro no salta nunca de sitio: va andando (o trotando) a donde toca.
+    final bool juez = quien == 2;
+    if (_xs == null || (!juez && (meta - xs).abs() > 0.6)) {
       xs = k.x;
       _vx = 0;
     } else {
       final double dt = dur / n;
       _vx += (andar.w * andar.w * (meta - xs) - 2 * andar.amorti * andar.w * _vx) * dt;
+      if (juez) _vx = _vx.clamp(-_maxDelJuez, _maxDelJuez);
       xs += _vx * dt;
     }
     _xs = xs;
     // Tumbado o enredado manda la clave tal cual: el agarre no se descuadra.
-    xs = k.x + (xs - k.x) * dePie;
-    final double va = _vx * dePie;
+    if (!juez) xs = k.x + (xs - k.x) * dePie;
+    final double va = _vx * (juez ? 1 : dePie);
     // Se inclina hacia donde va: adelante al avanzar, atrás al retroceder.
     objetivo[0] += (va * k.mira * 6).clamp(-7.0, 7.0);
     // Al pisar, la cadera baja un poco: andar pesa.
