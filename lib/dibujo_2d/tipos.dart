@@ -14,7 +14,7 @@ enum Accion {
   golpeEnElSuelo(450),
   derribo(2200),
   derriboParado(2400),
-  intentoDeSumision(1800),
+  intentoDeSumision(2100),
   caida(1500),
   clinch(1000),
   separacion(800),
