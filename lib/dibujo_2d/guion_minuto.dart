@@ -500,7 +500,7 @@ Tramo guionDelMinuto({
     guion.add(Suceso(ms, 0, Accion.saludo));
     ms += Accion.saludo.ms + _msDeRespiro2D;
   }
-  if (pasos.isEmpty) {
+  if (pasos.isEmpty && fin == null) {
     guion.add(Suceso(ms + kMsMinimoDelMinuto ~/ 2, manda, Accion.separacion, posicion: p));
     ms += kMsMinimoDelMinuto;
   }

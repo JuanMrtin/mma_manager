@@ -11,6 +11,7 @@ import 'package:mma_manager/deportes_banco.dart';
 import 'package:mma_manager/dibujo_2d/escena.dart';
 import 'package:mma_manager/disciplinas.dart' show Deporte;
 import 'package:mma_manager/fight_engine.dart' show FightState;
+import 'package:mma_manager/firma.dart' show ArmaDeFinal;
 import 'package:mma_manager/recintos.dart';
 
 final GlobalKey _marco = GlobalKey();
@@ -84,7 +85,59 @@ final List<_Caso> _maneras = [
       }(),
 ];
 
+/// El final de una pelea tal como lo arma el guion, sin lo de antes.
+_Caso _fin(String nombre, String metodo, {ArmaDeFinal? arma, FightState estado = FightState.standing}) {
+  final List<Suceso> guion = guionDelMinuto(
+          n: 1,
+          antes: CuentasDePelea(minuto: 2, estado: estado),
+          despues: CuentasDePelea(estado: estado, minuto: 3),
+          fin: FinDeLaPelea2D.del(metodo, true, arma),
+          semilla: 3)
+      .sucesos;
+  int ms = 0;
+  final List<Suceso> l = [];
+  for (final s in guion) {
+    l.add(Suceso(ms, s.quien, s.accion,
+        zona: s.zona, acierta: s.acierta, posicion: s.posicion, variante: s.variante, ritmo: s.ritmo));
+    ms += s.dura + 80;
+  }
+  return (nombre: nombre, deporte: null, empieza: estado, arriba: 0, sucesos: l, asalto: 1);
+}
+
 final Map<String, List<_Caso>> _laminas = {
+  'finales_1': [
+    _fin('ko de pie', 'KO', arma: ArmaDeFinal.cruzado),
+    _fin('ko patada', 'KO', arma: ArmaDeFinal.patadaAlta),
+    _fin('ko en el suelo', 'KO', arma: ArmaDeFinal.gnp, estado: FightState.groundMount),
+    _fin('tko de pie', 'TKO', arma: ArmaDeFinal.gancho),
+    _fin('tko montada', 'TKO', arma: ArmaDeFinal.gnp, estado: FightState.groundMount),
+    _fin('tko lateral', 'TKO', arma: ArmaDeFinal.codo, estado: FightState.groundSideControl),
+    _fin('tko espalda', 'TKO', arma: ArmaDeFinal.gnp, estado: FightState.groundBack),
+  ],
+  'finales_2': [
+    _fin('mataleon', 'SUB', arma: ArmaDeFinal.mataleon, estado: FightState.groundBack),
+    _fin('triangulo', 'SUB', arma: ArmaDeFinal.triangulo, estado: FightState.groundGuard),
+    _fin('armbar', 'SUB', arma: ArmaDeFinal.armbar, estado: FightState.groundSideControl),
+    _fin('guillotina', 'SUB', arma: ArmaDeFinal.guillotina, estado: FightState.clinch),
+    _fin('kimura', 'SUB', arma: ArmaDeFinal.kimura, estado: FightState.groundSideControl),
+  ],
+  'finales_3': [
+    _fin('pierna', 'TKO (Lesión)'),
+    _fin('corte', 'TKO (Cortes)'),
+    _fin('toalla en el suelo', 'TKO (Toalla)', estado: FightState.groundMount),
+    _fin('descalificado', 'DQ'),
+  ],
+  'levantadas': [
+    _c('de guardia', [(0, Accion.levantarse)], empieza: FightState.groundGuard),
+    _c('el de abajo', [(1, Accion.levantarse)], empieza: FightState.groundGuard),
+    _c('de lateral', [(1, Accion.levantarse)], empieza: FightState.groundSideControl),
+    _c('de montada', [(1, Accion.levantarse)], empieza: FightState.groundMount),
+    _c('de la espalda', [(1, Accion.levantarse)], empieza: FightState.groundBack),
+    _c('el arbitro', [(1, Accion.levantarse)], empieza: FightState.groundGuard, variante: 9),
+    _c('caida', [(0, Accion.caida)]),
+    _c('caida otra', [(0, Accion.caida), (0, Accion.caida)]),
+    _c('derribo y arriba', [(0, Accion.derribo), (1, Accion.levantarse)], acaba: FightState.groundGuard),
+  ],
   for (int i = 0; i * 7 < _maneras.length; i++)
     'maneras_${(i + 1).toString().padLeft(2, '0')}': _maneras.sublist(i * 7, i * 7 + 7 > _maneras.length ? _maneras.length : i * 7 + 7),
   for (int i = 0; i * 7 < Gesto.values.length; i++)
@@ -460,8 +513,9 @@ void main() {
           await tester.pump();
         }
         final List<ui.Image> fila = [];
-        for (int i = 0; i < _momentos; i++) {
-          await tester.pump(Duration(milliseconds: (total - 500) ~/ _momentos));
+        final int momentos = lamina.startsWith('finales') || lamina == 'levantadas' ? 24 : _momentos;
+        for (int i = 0; i < momentos; i++) {
+          await tester.pump(Duration(milliseconds: (total - 500) ~/ momentos));
           expect(tester.takeException(), isNull, reason: '${caso.nombre} $i');
           await tester.runAsync(() async {
             final ro = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
@@ -486,9 +540,9 @@ void main() {
             textDirection: TextDirection.ltr,
           )..layout();
           t.paint(c, Offset(4, f * 200.0 + 3));
-          c.drawRect(Rect.fromLTWH(0, f * 200.0 - 1, 264.0 * _momentos, 2), Paint()..color = Colors.white);
+          c.drawRect(Rect.fromLTWH(0, f * 200.0 - 1, 264.0 * filas[f].length, 2), Paint()..color = Colors.white);
         }
-        final ui.Image hoja = await rec.endRecording().toImage(264 * _momentos, 200 * filas.length);
+        final ui.Image hoja = await rec.endRecording().toImage(264 * filas.first.length, 200 * filas.length);
         final data = await hoja.toByteData(format: ui.ImageByteFormat.png);
         Directory('build/laminas').createSync(recursive: true);
         File('build/laminas/$lamina.png').writeAsBytesSync(data!.buffer.asUint8List());

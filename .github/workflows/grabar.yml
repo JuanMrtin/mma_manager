@@ -46,7 +46,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: timeout 3600 flutter test --reporter expanded --name finales test/grabar_peleas_test.dart
+      - run: timeout 7000 flutter test --reporter expanded --name finales test/grabar_peleas_test.dart
         env:
           GRABAR: '1'
       - name: Montar y guardar los vídeos
