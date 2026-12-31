@@ -288,10 +288,6 @@ void main() {
   // Un KO con su pelea entera, y solo el final de una sumisión y de un TKO.
   testWidgets('graba los finales: KO, sumisión y TKO', (tester) async {
     final Map<String, (Fighter Function(), Fighter Function())> casos = {
-      'ko': (
-        () => _f('Juan Martín', 76, poder: 86, golpeo: 82),
-        () => _f('Rubén Ortega', 75, poder: 64, chin: 66),
-      ),
       'sumision': (
         () => _f('Juan Martín', 76, poder: 45, sumision: 95, derribo: 92, golpeo: 55),
         () => _f('Rubén Ortega', 72, poder: 45, sumision: 40, derribo: 45),
@@ -299,6 +295,10 @@ void main() {
       'tko': (
         () => _f('Juan Martín', 80, poder: 60, golpeo: 92, derribo: 84),
         () => _f('Rubén Ortega', 62, poder: 45, chin: 78, derribo: 55),
+      ),
+      'ko': (
+        () => _f('Juan Martín', 76, poder: 86, golpeo: 82),
+        () => _f('Rubén Ortega', 75, poder: 64, chin: 66),
       ),
     };
     for (final MapEntry(key: que, value: (tu, rival)) in casos.entries) {
@@ -321,20 +321,25 @@ void main() {
       }
 
       final bool entera = que == 'ko';
-      for (int semilla = 1; semilla <= 60; semilla++) {
+      int elegida = 0, dura = 0;
+      for (int semilla = 1; semilla <= 120; semilla++) {
         final (_, int fin, String como) = await pelea(semilla, 'build/grabacion/busca', 1 << 30);
-        // El KO, que la pelea dure algo: se ve entera.
-        if (como != que || (entera && fin < _fps * 75)) continue;
+        debugPrint('$que? semilla $semilla: $como en el fotograma $fin');
+        if (como != que) continue;
+        // El KO se ve entero: el primero que dure algo; si no lo hay, el más largo.
+        if (fin > dura) (elegida, dura) = (semilla, fin);
+        if (!entera || fin >= _fps * 60) break;
+      }
+      if (elegida > 0) {
         // La misma, ahora grabando: entera o solo el final.
         final (_Camara camara, _, String otraVez) =
-            await pelea(semilla, 'build/grabacion/$que', entera ? 0 : fin - _fps * 18);
+            await pelea(elegida, 'build/grabacion/$que', entera ? 0 : dura - _fps * 18);
         await camara.rueda(_fps * 3);
-        debugPrint('$que: semilla $semilla, fotograma $fin, al repetirla $otraVez');
-        break;
+        debugPrint('$que: semilla $elegida, fotograma $dura, al repetirla $otraVez');
       }
     }
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 3));
-  }, skip: !_grabar, timeout: const Timeout(Duration(minutes: 45)));
+  }, skip: !_grabar, timeout: const Timeout(Duration(minutes: 100)));
 
 }
