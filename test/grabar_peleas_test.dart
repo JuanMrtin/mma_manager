@@ -283,12 +283,12 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
   }, skip: !_grabar, timeout: const Timeout(Duration(minutes: 40)));
 
-  // Solo los finales: un KO, una sumisión y un TKO por golpes.
+  // Un KO con su pelea entera, y solo el final de una sumisión y de un TKO.
   testWidgets('graba los finales: KO, sumisión y TKO', (tester) async {
     final Map<String, (Fighter Function(), Fighter Function())> casos = {
       'ko': (
-        () => _f('Juan Martín', 76, poder: 95, golpeo: 88),
-        () => _f('Rubén Ortega', 72, poder: 60, chin: 55),
+        () => _f('Juan Martín', 76, poder: 86, golpeo: 82),
+        () => _f('Rubén Ortega', 75, poder: 64, chin: 66),
       ),
       'sumision': (
         () => _f('Juan Martín', 76, poder: 45, sumision: 95, derribo: 92, golpeo: 55),
@@ -318,11 +318,14 @@ void main() {
         return (camara, fin, e.fightWinner?.name == 'Juan Martín' ? como : 'otro');
       }
 
-      for (int semilla = 1; semilla <= 40; semilla++) {
+      final bool entera = que == 'ko';
+      for (int semilla = 1; semilla <= 60; semilla++) {
         final (_, int fin, String como) = await pelea(semilla, 'build/grabacion/busca', 1 << 30);
-        if (como != que) continue;
-        // La misma, grabando solo el final.
-        final (_Camara camara, _, String otraVez) = await pelea(semilla, 'build/grabacion/$que', fin - _fps * 20);
+        // El KO, que la pelea dure algo: se ve entera.
+        if (como != que || (entera && fin < _fps * 75)) continue;
+        // La misma, ahora grabando: entera o solo el final.
+        final (_Camara camara, _, String otraVez) =
+            await pelea(semilla, 'build/grabacion/$que', entera ? 0 : fin - _fps * 18);
         await camara.rueda(_fps * 3);
         debugPrint('$que: semilla $semilla, fotograma $fin, al repetirla $otraVez');
         break;

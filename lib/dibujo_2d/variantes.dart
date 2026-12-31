@@ -375,7 +375,9 @@ _Par _enElSuelo(FightState p, [int ver = 0]) => switch (p) {
 
 /// Un golpe en el suelo desde arriba: cómo se carga, cómo cae y con qué.
 ({_Par carga, _Par cae, _Parte parte}) _golpeDesdeArriba(FightState p, int v, bool entra, [int ver = 0]) {
-  final _Par base = _enElSuelo(p, ver);
+  final _Par normal = _enElSuelo(p, ver);
+  final bool rendido = v >= 10;
+  final _Par base = rendido ? (normal.$1, normal.$2.con(hD: -96, cD: -104, hT: -74, cT: -58)) : normal;
   _Postura abajo(_Postura q) => entra ? q.con(cabeza: q.cabeza - 22) : q.con(hD: 165, cD: 176, hT: 158, cT: 172);
   if (p == FightState.groundSideControl && v % 3 == 0) {
     // Rodillazo al costado.

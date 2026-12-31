@@ -659,7 +659,9 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         }
       } else {
         // La llave que acaba el combate se aprieta hasta el final.
-        final bool cierra = s.accion == Accion.intentoDeSumision && s.lance >= 0 && s.lance < widget.lances.length && widget.lances[s.lance].tipo == TipoDeLance.final_;
+        final bool cierra = s.accion == Accion.intentoDeSumision &&
+            ((s.lance >= 0 && s.lance < widget.lances.length && widget.lances[s.lance].tipo == TipoDeLance.final_) ||
+                (i + 1 < sucesos.length && sucesos[i + 1].accion == Accion.finDeLaPelea && sucesos[i + 1].quien == s.quien));
         m.accion(s, cierra, i);
       }
     }
