@@ -148,7 +148,7 @@ class _Postura {
     // De pie, quien se gira pasa por «de frente». Abajo no: un cuerpo tumbado
     // que cambiaba de lado se plegaba sobre sí mismo.
     if (a.mira * b.mira < 0 && (a.alto < _altoDeAbajo || b.alto < _altoDeAbajo)) {
-      final _Postura m = lerp(a, b.alOtroLado(), f);
+      final _Postura m = lerp(a, b.alOtroLado().cercaDe(a), f);
       return f < 0.5 ? m : m.alOtroLado();
     }
     return _Postura(
@@ -163,7 +163,22 @@ class _Postura {
   _Postura alOtroLado() => _Postura(
       x: x, y: y, mira: -mira, tronco: -tronco, cabeza: -cabeza,
       hD: -hD, cD: -cD, hT: -hT, cT: -cT, mD: -mD, rD: -rD, mT: -mT, rT: -rT);
+
+  /// Los mismos ángulos, escritos por el camino corto desde [a].
+  _Postura cercaDe(_Postura a) {
+    double c(double v, double de) => (v - de).abs() > _giroLargo ? v - 360 * ((v - de) / 360).roundToDouble() : v;
+    return _Postura(
+        x: x, y: y, mira: mira, tronco: c(tronco, a.tronco), cabeza: c(cabeza, a.cabeza),
+        hD: c(hD, a.hD), cD: c(cD, a.cD), hT: c(hT, a.hT), cT: c(cT, a.cT),
+        mD: c(mD, a.mD), rD: c(rD, a.rD), mT: c(mT, a.mT), rT: c(rT, a.rT));
+  }
 }
+
+/// A partir de aquí un giro va por el camino largo (media vuelta justa se deja).
+const double _giroLargo = 210;
+
+/// El giro más corto que da lo mismo que [grados].
+double _giro(double grados) => grados - 360 * (grados / 360).roundToDouble();
 
 /// Por debajo de esta altura de cadera se está abajo: sentado, de rodillas o
 /// tumbado.
@@ -1207,19 +1222,48 @@ class _Simulador {
     // Abajo y de golpe del otro lado: es la misma silueta escrita al revés, así
     // que los muelles se dan la vuelta con ella.
     final double lado = k.mira < 0 ? -1 : 1;
-    if (x != null && v != null && k.mira.abs() > 0.95 && _lado != null && _lado != lado && k.alto < _altoDeAbajo) {
-      for (int c = 0; c < x.length; c++) {
-        x[c] = -x[c];
-        v[c] = -v[c];
-      }
-    }
+    final bool cambia = k.mira.abs() > 0.95 && _lado != null && _lado != lado;
     if (k.mira.abs() > 0.95) _lado = lado;
     // Lo que pide cada muelle, mirando un poco por delante.
-    _Postura deEsteLado(_Postura p) => p.mira * k.mira < 0 && min(p.alto, k.alto) < _altoDeAbajo ? p.alOtroLado() : p;
+    _Postura deEsteLado(_Postura p) {
+      if (p.mira * k.mira >= 0) return p;
+      final _Postura r = p.alOtroLado();
+      double lejos(_Postura q) {
+        final List<double> a = _angulos(q), b = _angulos(k);
+        double s = 0;
+        for (int c = 0; c < a.length; c++) {
+          s += _giro(a[c] - b[c]).abs();
+        }
+        return s;
+      }
+
+      return lejos(r) < lejos(p) ? r : p;
+    }
+
     final Map<double, List<double>> delante = {
       for (final d in distintos) d: _angulos(deEsteLado(_Movimiento._de(g.en(min(1, t + d)), quien) ?? k)),
     };
     final List<double> objetivo = [for (int c = 0; c < 10; c++) delante[adelanto[c]]![c]];
+    if (x != null && v != null) {
+      if (cambia) {
+        double tal = 0, alReves = 0;
+        for (int c = 0; c < x.length; c++) {
+          tal += _giro(objetivo[c] - x[c]).abs();
+          alReves += _giro(objetivo[c] + x[c]).abs();
+        }
+        if (alReves < tal) {
+          for (int c = 0; c < x.length; c++) {
+            x[c] = -x[c];
+            v[c] = -v[c];
+          }
+        }
+      }
+      // Y nunca da la vuelta por el camino largo.
+      for (int c = 0; c < x.length; c++) {
+        final double falta = objetivo[c] - x[c];
+        if (falta.abs() > _giroLargo) x[c] += 360 * (falta / 360).roundToDouble();
+      }
+    }
     final bool enredados = g.capasEn(t) != _Capas.normal;
     final double dePie = ((k.alto - 0.38) / 0.06).clamp(0.0, 1.0) * (enredados ? 0 : 1);
     double y = k.alto;

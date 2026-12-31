@@ -1577,9 +1577,10 @@ class _Montador {
     sonido(ini + d * 0.5, Sfx.crowd, vibra: true);
     if (parada && !enLaLona) cartel(ini + d * 0.24, '¡SE ACABÓ!');
     if (estilo == Estilo2D.karate || estilo == Estilo2D.taekwondo || estilo == Estilo2D.judo) {
-      // Se colocan, se saludan y el árbitro señala al que ha ganado.
-      pon(0.76, _esperaP.en(-0.36), _esperaP.en(0.36, -1));
-      pon(0.86, _reverenciaP.en(-0.36), _reverenciaP.en(0.36, -1));
+      // Se colocan, se saludan y el árbitro señala al que ha ganado. Si venían
+      // del tapiz, cuando el otro ya se ha puesto en pie.
+      pon(enLaLona ? 0.84 : 0.76, _esperaP.en(-0.36), _esperaP.en(0.36, -1));
+      pon(enLaLona ? 0.91 : 0.86, _reverenciaP.en(-0.36), _reverenciaP.en(0.36, -1));
       arbitro = _paraP.con(hD: 112, cD: 112, hT: 10, cT: 20).en(-0.02, -lado);
       pon(1.0, _esperaP.en(-0.36), _esperaP.en(0.36, -1));
     } else {

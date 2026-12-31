@@ -2400,7 +2400,10 @@ extension _Gestos on _Montador {
         k(0.84, sobre, sube.con(hD: 126, cD: 130));
       case Gesto.miraAlArbitro:
         // Levanta la cabeza y la mano: el árbitro, agachado, lo mira.
-        arbitroEn(_rodillaP.con(tronco: 34, cabeza: 16), 0.72);
+        // Se agacha por el lado en el que ya está: sin cruzar el tapiz.
+        final double donde = (arbitroDeAntes ?? (claves.isEmpty ? null : claves.last.arbitro))?.x ?? (q == 0 ? 1 : -1);
+        final bool mismo = (donde >= 0) == (q == 0);
+        arbitroEn(_rodillaP.con(tronco: 34, cabeza: 16), mismo ? 0.72 : -0.72, mismo ? -1 : 1);
         final _Postura mira = abajo.con(cabeza: 56, hD: 168, cD: 182);
         k(0.26, sobre, mira);
         k(0.50, sobre.con(cabeza: sobre.cabeza - 26), mira.con(hD: 160, cD: 176));
@@ -3483,7 +3486,10 @@ extension _Gestos on _Montador {
     }
 
     abrazando = false;
-    arbitro = arbitroDeAntes;
+    // Si el árbitro se ha agachado a mirar, se incorpora sin dar un salto.
+    final _Postura? juezDelGesto = arbitro;
+    final bool seHaMovido = !identical(juezDelGesto, arbitroDeAntes) && juezDelGesto != null;
+    arbitro = seHaMovido ? _juezAtentoP.con(tronco: 30).en(juezDelGesto.x, juezDelGesto.mira) : arbitroDeAntes;
     final FightState? quedan = g.en;
     if (quedan != null) {
       sitio = _Sitio.suelo;
@@ -3494,6 +3500,7 @@ extension _Gestos on _Montador {
     }
     // Los que acaban dejan al otro tocado: lo que sigue lo pone el final.
     if (!g.acaba) clave(ini + d, neutro());
+    arbitro = arbitroDeAntes;
     plano(ini + d);
     if (quedan != null) apoyar(ini + d * 0.96, s.fin.toDouble());
   }
