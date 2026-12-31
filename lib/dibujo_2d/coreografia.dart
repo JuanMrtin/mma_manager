@@ -245,6 +245,28 @@ class _Montador {
 
   _Postura _mover(_Postura p, double dx) => p.en(p.x + dx, p.mira);
 
+  /// Nadie se sale de la jaula: si algo de cualquiera de los dos pasa de la
+  /// reja, se corren los dos hacia dentro lo que sobre.
+  _Par _dentro(_Postura a, _Postura b) {
+    if (!conBorde) return (a, b);
+    final double borde = _xDelBorde - 0.03;
+    double der = 0, izq = 0;
+    for (final _Postura p in [a, b]) {
+      final _Huesos h = _Huesos.de(p);
+      for (final Offset o in [h.cadera, h.punoD, h.punoT, h.pieD, h.pieT, h.rodillaD, h.rodillaT]) {
+        der = max(der, o.dx + 0.02 - borde);
+        izq = max(izq, 0.02 - borde - o.dx);
+      }
+      der = max(der, h.cabeza.dx + _rCabeza - borde);
+      izq = max(izq, _rCabeza - borde - h.cabeza.dx);
+    }
+    final double dx = der > 0 ? -der : izq;
+    return dx == 0 ? (a, b) : (_mover(a, dx), _mover(b, dx));
+  }
+
+  /// Dónde quedó el árbitro: cuando va por libre, anda; no salta.
+  double? _juezX;
+
   _Capas _capasDelSuelo() => sitio == _Sitio.suelo && arriba == 1 ? _Capas.receptorDelante : _Capas.normal;
 
   /// Cómo están cuando nadie hace nada.
@@ -275,7 +297,13 @@ class _Montador {
     corre += (meta - corre).clamp(-0.95 * pasa, 0.95 * pasa);
     _Postura? juez = arbitro;
     if (juez == null) {
-      juez = _ronda((p.$1.x + p.$2.x) / 2 + corre, ms.toDouble());
+      final double centro = (p.$1.x + p.$2.x) / 2 + corre;
+      juez = _ronda(centro, ms.toDouble());
+      final double? antes = _juezX;
+      if (antes != null) {
+        final double x = antes + (juez.x - antes).clamp(-0.8 * pasa, 0.8 * pasa);
+        juez = juez.en(x, x > centro ? -1 : 1);
+      }
     } else if (corre != 0 && juez.x.abs() > 1.5) {
       // Fuera de plano se queda fuera: la cámara se va hacia el borde y no
       // tiene que colarse (antes cruzaba la pantalla de un salto).
@@ -288,7 +316,9 @@ class _Montador {
       final double x = (juez.x + corre) * (1 - k) + lejos * k;
       juez = juez.en(x.clamp(-1.4, 1.4), k > 0.5 ? (corre > 0 ? 1 : -1) : juez.mira);
     }
-    claves.add(_Clave(t, _mover(p.$1, corre), _mover(p.$2, corre),
+    _juezX = juez.x;
+    final _Par puestos = _dentro(_mover(p.$1, corre), _mover(p.$2, corre));
+    claves.add(_Clave(t, puestos.$1, puestos.$2,
         arbitro: juez,
         curva: curva,
         capas: capas ?? _capasDelSuelo(),
@@ -303,7 +333,7 @@ class _Montador {
   _Postura _ronda(double centro, double ms) {
     final double reloj = (msAntes + ms) / 1000;
     // Con ellos contra la reja, siempre por dentro.
-    final double s = pared != 0 ? -pared.toDouble() : (sin(reloj * 0.13 + desfase) >= 0 ? 1.0 : -1.0);
+    final double s = pared != 0 ? -pared.toDouble() : (desfase.isEven ? 1.0 : -1.0);
     final double lejos = switch (sitio) { _Sitio.pie => 0.86, _Sitio.clinch => 0.70, _Sitio.suelo => 0.90 } +
         0.07 * sin(reloj * 1.3 + desfase);
     final _Postura p = switch (sitio) {
@@ -1343,7 +1373,6 @@ class _Montador {
     sonido(ini + d * 0.2, Sfx.crowd);
   }
 
-  /// Sin acción en el suelo: el árbitro les toca la espalda y los pone de pie.
   /// Del suelo a de pie, sin revolverse: el de arriba se levanta y da un paso
   /// atrás, y el de abajo se apoya en la mano, saca la pierna y sube. Con
   /// [empuja] (es el de abajo quien lo busca), antes se lo quita de encima.
@@ -1353,8 +1382,13 @@ class _Montador {
     final _Postura sentado = _sentadoP.con(tronco: -30, cabeza: 14, hD: -36, cD: -10, hT: 60, cT: 140);
     void pon(double f, _Postura deArriba, _Postura deAbajo) =>
         clave(desde + d * f, _lados(arriba, deArriba, deAbajo), capas: _Capas.normal);
+    final _Par tendidos = _enElSuelo(posSuelo, ver);
+    if (tendidos.$2.mira > 0) {
+      final _Postura de = _agacheP.con(y: 0.46, tronco: 34).en(-0.20);
+      pon(0.14, de, tendidos.$2);
+      pon(0.17, de, _lonaP.en(tendidos.$2.x, -1));
+    }
     if (empuja) {
-      final _Par tendidos = _enElSuelo(posSuelo, ver);
       pon(0.12, _atrasP.con(y: 0.40, tronco: -10).en(-0.04), tendidos.$2.con(hD: 96, cD: 100, hT: 90, cT: 96));
     }
     sitio = _Sitio.pie;
@@ -1364,6 +1398,7 @@ class _Montador {
     pon(0.84, _guardia(-0.38), _agacheP.con(y: 0.44, tronco: 24).en(0.36, -1));
   }
 
+  /// Sin acción en el suelo: el árbitro les toca la espalda y los pone de pie.
   void _dePie(Suceso s) {
     final int q = s.quien;
     final double ini = s.ms.toDouble(), d = s.dura.toDouble();
@@ -1376,13 +1411,12 @@ class _Montador {
     arbitro = _juezInclinadoP.con(tronco: 44, hD: 90, cD: 88).en(0.52 * lado, -lado);
     clave(ini + d * 0.30, neutro());
     cartel(ini + d * 0.25, '¡DE PIE!');
-    // Se levantan y él se queda entre los dos con los brazos abiertos.
+    // Se levantan y él se aparta a un lado, sin meterse entre ellos.
     arbitro = _juezAtentoP.en(0.66 * lado, -lado);
     _subir(ini + d * 0.30, ini + d * 0.80);
-    arbitro = _separaP.en(0, -lado);
+    arbitro = _juezAtentoP.en(0.80 * lado, -lado);
     clave(ini + d * 0.84, (_guardia(-0.44), _guardia(0.44, -1)), capas: _Capas.normal);
-    arbitro = _esperaP.con(tronco: 18, hD: 70, cD: 50).en(0, -lado);
-    clave(ini + d * 0.88, _lados(q, _guardia(-0.36), _guardia(0.36, -1)), capas: _Capas.normal);
+    clave(ini + d * 0.90, _lados(q, _guardia(-0.38), _guardia(0.38, -1)), capas: _Capas.normal);
     arbitro = null;
     clave(ini + d, neutro());
     plano(ini + d);
