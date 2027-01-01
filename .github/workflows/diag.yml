@@ -19,12 +19,14 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Pruebas
         if: always()
-        run: flutter test --reporter expanded test/zz_dep_test.dart
+        run: flutter test --reporter expanded test/zz_tira_test.dart
+        env:
+          CAPTURAS: '1'
       - name: Subir capturas
         if: always()
         run: |
           mkdir /tmp/c
-          for d in nada; do [ -d build/capturas/$d ] && for f in build/capturas/$d/*.png; do cp "$f" /tmp/c/${d}_$(basename "$f"); done; done
+          for d in tiras; do [ -d build/capturas/$d ] && for f in build/capturas/$d/*.png; do cp "$f" /tmp/c/${d}_$(basename "$f"); done; done
           [ -n "$(ls /tmp/c)" ] || exit 0
           cd /tmp/c && git init -q && git checkout -q -b diag-capturas && git add . && git -c user.name=ci -c user.email=ci@x commit -qm capturas
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" diag-capturas
