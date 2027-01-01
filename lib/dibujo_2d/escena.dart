@@ -1282,7 +1282,7 @@ class _Simulador {
   /// grados por segundo del tronco, la cabeza y las piernas. Los brazos no:
   /// los golpes tienen que llegar.
   static const double _vSitio = 1.9, _vAltura = 2.6;
-  static const List<double> _vGiro = [600, 800, 0, 0, 0, 0, 720, 720, 720, 720];
+  static const List<double> _vGiro = [600, 800, 0, 0, 0, 0, 1100, 1100, 1100, 1100];
 
   /// Deja calculado hasta el paso [i].
   void hasta(int i) {

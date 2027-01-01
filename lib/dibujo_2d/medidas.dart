@@ -244,20 +244,6 @@ _Movimiento _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos
     for (final s in sucesos) {
       if (s.ms <= go.t * total && go.t * total < s.fin) donde = s.accion.name;
     }
-    String donde0 = 'entre';
-    for (final sx in sucesos) {
-      if (sx.ms <= go.t * total && go.t * total < sx.fin) donde0 = sx.accion.name;
-    }
-    if (hueco > 0.05 && go.parte.name == 'rodillaT' && donde0 == 'golpeEnElSuelo') {
-      String pos(_Postura p) => 'x${p.x.toStringAsFixed(2)} y${p.alto.toStringAsFixed(2)} m${p.mira.toStringAsFixed(1)} tr${p.tronco.round()} ca${p.cabeza.round()} hT${p.hT.round()} mD${p.mD.round()} rD${p.rD.round()} mT${p.mT.round()} rT${p.rT.round()} patas${p.patas != null}';
-      print('DEP codo $caso ms${(go.t * total).round()} hueco $hueco delActor ${go.delActor} suelo ${go.suelo}');
-      for (final c in m.claves) {
-        final double cms = c.t * total;
-        if (cms > go.t * total - 900 && cms < go.t * total + 400) print('DEP clave ${cms.round()} A ${pos(c.a)} | R ${pos(c.r)}');
-      }
-      final (_Postura x, _Postura y, _) = mov.en(go.t);
-      print('DEP pinta A ${pos(x)} | R ${pos(y)}');
-    }
     final String clave = 'no toca|$donde ${go.parte.name}';
     final (double, String)? p = peor[clave];
     if (p == null || hueco > p.$1) peor[clave] = (hueco, '$donde ${go.parte.name} $caso');
