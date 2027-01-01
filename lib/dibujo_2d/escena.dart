@@ -19,7 +19,7 @@ import 'package:flutter/services.dart';
 import '../aspecto.dart';
 import '../cicatrices.dart';
 import '../disciplinas.dart' hide Accion;
-import '../fight_engine.dart' show FightEngine, FightState;
+import '../fight_engine.dart' show FightEngine, FightState, Tactic;
 import '../firma.dart';
 import '../lesion_pelea.dart' show ZonaLesionPelea;
 import '../momentos.dart';

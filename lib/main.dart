@@ -3884,6 +3884,7 @@ class _FightScreenState extends State<FightScreen>
       _dibujarElMinuto(
           cuentas,
           faltasAntes,
+          [tacticaDelMinuto, opponentTactic],
           () => _contarElMinuto(result, minuto,
               isFinish: isFinish,
               isKnock: isKnock,
@@ -3951,7 +3952,7 @@ class _FightScreenState extends State<FightScreen>
   }
 
   /// El minuto, primero se ve y al acabar se cuenta.
-  void _dibujarElMinuto(CuentasDePelea antes, int faltasAntes, VoidCallback contar) {
+  void _dibujarElMinuto(CuentasDePelea antes, int faltasAntes, List<Tactic> planes, VoidCallback contar) {
     final Tramo tramo;
     try {
       tramo = guionDelMinuto(
@@ -3967,6 +3968,7 @@ class _FightScreenState extends State<FightScreen>
                 zona: engine.lesionDe(engine.fightWinner == widget.playerFighter ? widget.opponentFighter : widget.playerFighter)?.zona)
             : null,
         amonestado: engine.faltas.length > faltasAntes ? (engine.faltas.last.deA ? 0 : 1) : null,
+        planes: planes,
         semilla: Object.hash(_tramo.n, widget.opponentFighter.name),
       );
     } catch (e, s) {

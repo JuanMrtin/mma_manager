@@ -1,0 +1,28 @@
+# Lo que intenta cada peleador según el plan elegido.
+ES: {0} busca las piernas, pero {1} se defiende.
+EN: {0} shoots for the legs, but {1} defends.
+PT: {0} busca as pernas, mas {1} se defende.
+
+ES: {0} caza el hueco, cambia de nivel y lleva a {1} al suelo.
+EN: {0} finds the opening, changes levels and takes {1} down.
+PT: {0} acha a brecha, muda de nível e leva {1} ao chão.
+
+ES: {0} no espera: sale a buscar a {1} con las dos manos.
+EN: {0} won't wait: he goes after {1} with both hands.
+PT: {0} não espera: parte para cima de {1} com as duas mãos.
+
+ES: {0} suelta el agarre y vuelve a su distancia.
+EN: {0} lets go of the clinch and goes back to his range.
+PT: {0} solta a pegada e volta para a sua distância.
+
+ES: {0} se zafa del agarre y vuelve a su distancia.
+EN: {0} slips out of the clinch and goes back to his range.
+PT: {0} se livra da pegada e volta para a sua distância.
+
+ES: {0} intenta tirarle desde el agarre, sin premio.
+EN: {0} tries to take him down from the clinch, with no luck.
+PT: {0} tenta derrubar da pegada, sem sucesso.
+
+ES: {0} se levanta: quiere la pelea de pie, y deja que {1} se ponga en guardia.
+EN: {0} stands up: he wants it on the feet, and lets {1} get his guard up.
+PT: {0} se levanta: quer a luta em pé e deixa {1} montar a guarda.
