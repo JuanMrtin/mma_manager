@@ -1247,14 +1247,14 @@ class _Simulador {
   double _vx = 0;
   int _hechos = 0;
 
-  /// En la lona, por dónde iba: altura, sitio y hacia dónde miraba.
-  double? _ySuelo, _xSuelo, _miraSuelo;
+  /// En la lona, por dónde iba: altura y sitio.
+  double? _ySuelo, _xSuelo;
 
   /// Lo más deprisa que cambia un cuerpo abajo. Por mucho que se junten dos
-  /// poses, no se teletransporta: sitio y altura (unidades por segundo), giro
-  /// de frente (la vuelta entera es 2) y grados por segundo del tronco, la
-  /// cabeza y las piernas. Los brazos no: los golpes tienen que llegar.
-  static const double _vSitio = 1.9, _vAltura = 2.6, _vVuelta = 6;
+  /// poses, no se teletransporta: sitio y altura (unidades por segundo) y
+  /// grados por segundo del tronco, la cabeza y las piernas. Los brazos no:
+  /// los golpes tienen que llegar.
+  static const double _vSitio = 1.9, _vAltura = 2.6;
   static const List<double> _vGiro = [420, 620, 0, 0, 0, 0, 720, 720, 720, 720];
 
   /// Deja calculado hasta el paso [i].
@@ -1425,17 +1425,14 @@ class _Simulador {
     if (!juez) {
       final double dt = dur / n;
       final bool abajo = min(y, _ySuelo ?? y) < 0.40;
-      final double? ya = _ySuelo, xa = _xSuelo, ma = _miraSuelo;
-      if (abajo && ya != null && xa != null && ma != null) {
+      final double? ya = _ySuelo, xa = _xSuelo;
+      if (abajo && ya != null && xa != null) {
         y = ya + (y - ya).clamp(-_vAltura * dt, _vAltura * dt);
         // Lejos es que empieza otra cosa en otro sitio, no un paso.
         if ((xs - xa).abs() < 0.9) xs = xa + (xs - xa).clamp(-_vSitio * dt, _vSitio * dt);
-        // La misma silueta escrita al revés no es un giro (ver `cambia`).
-        if (!cambia) mira = ma + (mira - ma).clamp(-_vVuelta * dt, _vVuelta * dt);
       }
       _ySuelo = y;
       _xSuelo = xs;
-      _miraSuelo = mira;
     }
     _Postura p = _conAngulos(k, x, y).en(xs, mira);
     // Los pies: de pie pisan siempre; solo en una carrera o un salto se sueltan.
