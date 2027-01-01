@@ -1036,7 +1036,10 @@ class FightEngine {
         * fatigueA * moraleModA * momBonusA + rng.nextInt(40);
     double initB = (fighterB.fightIq * 0.35 + bestOffenseB * 0.40 + fighterB.cardio * 0.25)
         * fatigueB * moraleModB * momBonusB + rng.nextInt(40);
-    aHasInitiative = initA > initB || (initA == initB && rng.nextBool());
+    // En la lona manda quien está encima: solo lo cambia una reversión. Sorteado
+    // cada minuto, el de abajo aparecía arriba sin haber hecho nada.
+    final bool llevaA = initA > initB || (initA == initB && rng.nextBool());
+    if (!isFightOnGround) aHasInitiative = llevaA;
 
     // PRESIÓN: quién dicta el ritmo cada minuto. Es la "agresividad efectiva"
     // de las Reglas Unificadas y hasta ahora no puntuaba en absoluto: un
@@ -2128,6 +2131,7 @@ String _executeStriking(
       return clinchEvents[rng.nextInt(clinchEvents.length)] + deAbajo;
     } else {
       currentState = FightState.groundSideControl;
+      aHasInitiative = aDominates;
       _groundStaleMinutes = 0;
       if (aDominates) {
         takedownsA++;
