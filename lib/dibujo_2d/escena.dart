@@ -1198,7 +1198,11 @@ class _Movimiento {
     final _Postura? q = l[i + 1];
     // Entre dos muestras, un ángulo escrito con una vuelta de más no da la
     // vuelta: se lee por el camino corto.
-    return q == null ? p : _Postura.lerp(p, p.mira * q.mira < 0 ? q : q.cercaDe(p), f - i);
+    if (q == null) return p;
+    // Dada la vuelta de una muestra a otra no hay nada en medio: mezclarlas
+    // dibujaba un fotograma con el cuerpo plegado.
+    if (p.mira * q.mira < 0 && p.mira.abs() > 0.95 && q.mira.abs() > 0.95) return f - i < 0.5 ? p : q;
+    return _Postura.lerp(p, p.mira * q.mira < 0 ? q : q.cercaDe(p), f - i);
   }
 
   /// Cómo están los tres en el instante [t] del guion.
@@ -1256,7 +1260,7 @@ class _Simulador {
   /// grados por segundo del tronco, la cabeza y las piernas. Los brazos no:
   /// los golpes tienen que llegar.
   static const double _vSitio = 1.9, _vAltura = 2.6;
-  static const List<double> _vGiro = [420, 620, 0, 0, 0, 0, 720, 720, 720, 720];
+  static const List<double> _vGiro = [600, 800, 0, 0, 0, 0, 720, 720, 720, 720];
 
   /// Deja calculado hasta el paso [i].
   void hasta(int i) {
