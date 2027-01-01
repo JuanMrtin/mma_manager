@@ -152,7 +152,8 @@ El juego sale con los nombres retocados. Los reales van en `paquetes/nombres_rea
 - [ ] Jugar un rato el build de release en el emulador: una pelea, el resultado y el móvil.
 
 ## 9. iOS (publicado; esto es para actualizar)
-- Paquete `com.bestar.mma`. Desde el 28-4-2026 Apple pide **Xcode 26** o posterior; mínimo iOS 13.
+- Paquete `com.bestar.mma`. Desde el 28-4-2026 Apple pide **Xcode 26** o posterior; mínimo iOS 15
+  (lo exige Flutter 3.47; la 1.2.0 se subió con Flutter 3.47.2).
 - [x] Lista completa de SKAdNetwork de Google (50), y nada de Google Play en pantalla en un iPhone (`enIos` en
       `lib/cuenta.dart`, `test/iphone_test.dart`).
 - En el Mac: `git pull`, `flutter clean`, `flutter pub get`, `cd ios`, `pod install --repo-update`, `cd ..`,
