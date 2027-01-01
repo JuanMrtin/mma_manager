@@ -2,6 +2,7 @@ import 'dart:math';
 import 'azar.dart';
 import 'cicatrices.dart';
 import 'fighter.dart';
+import 'plan_de_pelea.dart';
 import 'huevos.dart';
 import 'judges.dart';
 import 'reglas.dart';
@@ -1117,6 +1118,7 @@ class FightEngine {
       return "$tension$narrative${_coletilla(fighterA)}\n\n*** FIN DEL COMBATE ***";
     }
     narrative = "$tension$narrative";
+    _correr(fighterA, tacticA, fighterB, tacticB);
 
     // Quien no lleva el ritmo también intenta lo suyo, en lo que deja la pelea.
     if (_suyo == null && antesDeActuar == FightState.standing && currentState == FightState.standing) {
@@ -1150,6 +1152,47 @@ class FightEngine {
     _advanceClock(fighterA, fighterB);
 
     return timeInfo + narrative;
+  }
+
+  // ── EL PLAN DEL CAMPAMENTO ─────────────────────────────────────────
+  // No cambia lo que puedes: cambia lo que intentas, y que salga sigue siendo
+  // cosa de los dos. Sin plan puesto, el motor no tira ni un dado de más.
+  PlanDePelea? planA, planB;
+  double trabajoA = 0, trabajoB = 0;
+
+  void ponerPlan(PlanDePelea? p, {required bool deA, required double trabajo}) {
+    if (deA) {
+      planA = p;
+      trabajoA = p == null ? 0 : trabajo.clamp(0.0, 1.0).toDouble();
+    } else {
+      planB = p;
+      trabajoB = p == null ? 0 : trabajo.clamp(0.0, 1.0).toDouble();
+    }
+  }
+
+  /// Lo que pesa el plan [p] de ese lado este minuto: entero si la orden va con
+  /// él (o es «equilibrio»), y poco si mandas otra cosa.
+  double _delPlan(bool deA, PlanDePelea p, Tactic orden) {
+    if ((deA ? planA : planB) != p) return 0;
+    final double t = deA ? trabajoA : trabajoB;
+    return orden == Tactic.balanced || orden == tacticaDelPlan(p) ? t : t * 0.35;
+  }
+
+  /// Con cuánto cuentas para el plan contra lo suyo: 1 igualados, 0,25 si no
+  /// tienes con qué y 1,6 si le sacas mucho.
+  double _conQue(PlanDePelea p, Fighter yo, Fighter otro) =>
+      (1 + (tuNumero(p, yo) - suNumero(p, otro)) / 20).clamp(0.25, 1.6).toDouble();
+
+  /// Hacerle correr: cada minuto, al de enfrente se le va el aire (según los
+  /// dos fondos), y a ti también algo.
+  void _correr(Fighter a, Tactic ta, Fighter b, Tactic tb) {
+    for (final bool esA in [true, false]) {
+      final double peso = _delPlan(esA, PlanDePelea.ritmo, esA ? ta : tb);
+      if (peso == 0) continue;
+      final Fighter yo = esA ? a : b, otro = esA ? b : a;
+      otro.currentStamina = max(0.0, otro.currentStamina - 1.3 * peso * _conQue(PlanDePelea.ritmo, yo, otro));
+      yo.currentStamina = max(0.0, yo.currentStamina - 0.35 * peso);
+    }
   }
 
   /// Cuánto puede [yo] imponer el plan a [otro]: 0,5 igualados, y más cuanto
@@ -1400,6 +1443,9 @@ class FightEngine {
         : grapplingEdge >= 5 ? 45
         : 32;
     if (attTactic == Tactic.takedownHeavy) takedownUrgency += (60 * mandoDelPlan(attacker, defender, attTactic)).round();
+    takedownUrgency += (16 * _delPlan(aHasInitiative, PlanDePelea.derribo, attTactic) +
+            9 * _delPlan(aHasInitiative, PlanDePelea.sumision, attTactic))
+        .round();
     if (attacker.currentHeadHealth < 40) takedownUrgency += 20;
 
     if (_suyo == Deporte.sanda && rng.nextInt(100) < 24) {
@@ -1473,8 +1519,12 @@ String _executeStriking(
     final double iqEdge = (attacker.fightIq - defender.fightIq) * 0.45;
     // En boxeo todo es golpeo, durante 36 minutos: la técnica manda más que en
     // la jaula, donde un mal intercambio se arregla con un derribo.
-    final double hitChance =
-        (55.0 + (strikeDiff + iqEdge) * (kick ? 1.4 : (boxeo ? 1.8 : 1.1))).clamp(boxeo ? 12.0 : 20.0, 88.0);
+    // Con fintas: entra más lo tuyo y él se come el aire.
+    final double finta = 7 * _delPlan(aHasInitiative, PlanDePelea.engano, attTactic) *
+            _conQue(PlanDePelea.engano, attacker, defender) -
+        5 * _delPlan(!aHasInitiative, PlanDePelea.engano, defTactic) * _conQue(PlanDePelea.engano, defender, attacker);
+    final double hitChance = (55.0 + (strikeDiff + iqEdge) * (kick ? 1.4 : (boxeo ? 1.8 : 1.1)) + finta)
+        .clamp(boxeo ? 12.0 : 20.0, 88.0);
     if (rng.nextInt(100) < hitChance.toInt()) {
       _updateMomentum(aHasInitiative);
       // UFC real: ~100-200 golpes por pelea, ~15-25 por minuto activo
@@ -1483,7 +1533,7 @@ String _executeStriking(
       // por peleador en una pelea de tres asaltos.
       int numStrikes = 10 + rng.nextInt(attTactic == Tactic.seekKnockout ? 12 : 10);
       // Jabs de exploración (no daño, sí conteo)
-      int extraJabs = 3 + rng.nextInt(6);
+      int extraJabs = 3 + rng.nextInt(6) + (4 * _delPlan(aHasInitiative, PlanDePelea.ritmo, attTactic)).round();
 
       // ── Narrativa de contestación: cuando hay gran ventaja de stats, el rival
       // no se queda quieto. Con ~40% de probabilidad lanza algo antes de recibir,
@@ -1540,6 +1590,8 @@ String _executeStriking(
       // En boxeo no hay patadas a la pierna: cabeza o cuerpo.
       // En full contact no se patea por debajo de la cintura.
       int target = rng.nextInt(_soloPunos || _suyo == Deporte.fullContact ? 80 : 100);
+      final double aPorElla = _delPlan(aHasInitiative, PlanDePelea.barbilla, attTactic);
+      if (aPorElla > 0 && target >= 55 && rng.nextDouble() < 0.45 * aPorElla) target = rng.nextInt(55);
       _enZona(aHasInitiative, sigAtacante, target < 55 ? 0 : (target < 80 ? 1 : 2));
       _enZona(!aHasInitiative, sigDefensor);
 
@@ -1578,6 +1630,9 @@ String _executeStriking(
       if (attacker.hasPerk(Perk.manosDePiedra) && damage > 20) damage += 5;
       // Los guantes de boxeo (diez onzas, no cuatro) acolchan cada golpe.
       damage *= _guantes;
+      if (aPorElla > 0 && target < 55) {
+        damage *= 1 + 0.08 * aPorElla * _conQue(PlanDePelea.barbilla, attacker, defender);
+      }
 
       if (aHasInitiative) {
         roundDamageA += damage;
@@ -2090,6 +2145,11 @@ String _executeStriking(
         return "${dominated.name} se zafa del agarre y vuelve a su distancia.";
       }
       if (suTactica == Tactic.takedownHeavy && action >= 35 && action < 70 && _logra(dominator, dominated, suTactica, 50)) action = 99;
+      final PlanDePelea? abajo = aDominates ? planA : planB;
+      if (abajo == PlanDePelea.derribo || abajo == PlanDePelea.sumision) {
+        final double peso = _delPlan(aDominates, abajo!, suTactica);
+        if (action >= 35 && action < 70 && rng.nextDouble() < 0.28 * peso * _conQue(abajo, dominator, dominated)) action = 99;
+      }
       if (suTactica == Tactic.seekKnockout && action >= 70 && _logra(dominator, dominated, suTactica, 50)) action = 50;
       if (laOtra == Tactic.takedownHeavy && action >= 35 && _logra(dominated, dominator, laOtra, 40)) {
         aDominates ? derribosIntentadosB++ : derribosIntentadosA++;
@@ -2210,6 +2270,7 @@ String _executeStriking(
     // El del derribo busca mejorar la posición; el del KO, pegar desde arriba.
     final int pasar = arriba == Tactic.takedownHeavy ? 25 + (30 * mandoArriba).round() : (arriba == Tactic.seekKnockout ? 12 : 25);
     if (arriba == Tactic.seekKnockout) subUrgency = subUrgency ~/ 2;
+    subUrgency += (16 * _delPlan(aHasInitiative, PlanDePelea.sumision, arriba)).round();
 
     if (action < pasar && currentState != FightState.groundBack) {
       _groundStaleMinutes = 0;
@@ -2252,6 +2313,8 @@ String _executeStriking(
     double subDef = bottom.submissions * (bottom.currentStamina / 100)
         * bottom.finishResistance * _formaDe(bottom) + rng.nextInt(38);
 
+    final double buscada = _delPlan(aHasInitiative, PlanDePelea.sumision, Tactic.balanced);
+    if (buscada > 0) subAtk += 5 * buscada * _conQue(PlanDePelea.sumision, top, bottom);
     top.currentStamina -= 6.0;
     _groundStaleMinutes = 0;
 

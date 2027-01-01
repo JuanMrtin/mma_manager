@@ -6,6 +6,7 @@
 //
 // No hay pistas escondidas: el jugador ve sus números y los del rival y
 // decide (test/plan_de_pelea_test.dart).
+import 'fight_engine.dart' show Tactic;
 import 'fighter.dart';
 
 enum PlanDePelea { derribo, ritmo, barbilla, sumision, engano }
@@ -31,6 +32,18 @@ String nombreDelPlan(PlanDePelea p) => switch (p) {
       PlanDePelea.sumision => 'Buscar la sumisión',
       PlanDePelea.engano => 'Engañarle con fintas',
     };
+
+/// La orden con la que se pelea ese plan: con la que sales si no dices otra.
+Tactic tacticaDelPlan(PlanDePelea p) => switch (p) {
+      PlanDePelea.derribo || PlanDePelea.sumision => Tactic.takedownHeavy,
+      PlanDePelea.ritmo => Tactic.keepDistance,
+      PlanDePelea.barbilla => Tactic.seekKnockout,
+      PlanDePelea.engano => Tactic.balanced,
+    };
+
+/// Con cuánto trabajo detrás sales, de 0,3 a 1, por los [avances] de
+/// campamento que lleva el plan.
+double trabajoDelPlan(int avances) => (avances / kAvancesParaElPlan).clamp(0.3, 1.0).toDouble();
 
 /// Qué se le mira al rival para cada plan.
 String queSeLeMira(PlanDePelea p) => switch (p) {
@@ -79,7 +92,7 @@ double efectoDelPlan(PlanDePelea p, Fighter yo, Fighter rival, int avances, {boo
   if (a == 0) return 0;
   // Atacar un punto débil con algo que no tienes no sirve de mucho.
   final double ejecucion = ((tuNumero(p, yo) - suNumero(p, rival) + 15) / 30).clamp(0.2, 1.0);
-  final double trabajo = (avances / kAvancesParaElPlan).clamp(0.3, 1.0);
+  final double trabajo = trabajoDelPlan(avances);
   return kPremioDelPlan * a * ejecucion * trabajo;
 }
 

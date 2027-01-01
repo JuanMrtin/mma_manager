@@ -79,13 +79,6 @@ String porQueSaleAsi(PlanDePelea p) => switch (p) {
       PlanDePelea.engano => 'Finta, espera y pega cuando se mueva.',
     };
 
-Tactic _tacticaDe(PlanDePelea p) => switch (p) {
-      PlanDePelea.derribo || PlanDePelea.sumision => Tactic.takedownHeavy,
-      PlanDePelea.ritmo => Tactic.keepDistance,
-      PlanDePelea.barbilla => Tactic.seekKnockout,
-      PlanDePelea.engano => Tactic.balanced,
-    };
-
 ConsejoDeEsquina _consejoDe(PlanDePelea p) => switch (p) {
       PlanDePelea.barbilla => ConsejoDeEsquina.presion,
       PlanDePelea.ritmo => ConsejoDeEsquina.cuidado,
@@ -270,7 +263,7 @@ extension ElVestuario on Manager {
         nivel,
         notas.take(cuantas).toList(),
         ve,
-        (tactica: puedes ? _tacticaDe(ve) : Tactic.balanced, consejo: puedes ? _consejoDe(ve) : ConsejoDeEsquina.ajuste),
+        (tactica: puedes ? tacticaDelPlan(ve) : Tactic.balanced, consejo: puedes ? _consejoDe(ve) : ConsejoDeEsquina.ajuste),
         acierta);
   }
 

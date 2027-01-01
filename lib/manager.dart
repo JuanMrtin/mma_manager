@@ -5435,6 +5435,14 @@ Manager({
     return i < 0 || i >= PlanDePelea.values.length ? null : PlanDePelea.values[i];
   }
 
+  /// Con cuánto trabajo detrás llega el plan a la pelea; con el vídeo del
+  /// rival estudiado, entero.
+  double get trabajoDelPlanActual {
+    final ScheduledFight? sf = scheduledFight;
+    if (sf == null || planActual == null) return 0;
+    return sf.videoDelRival ? 1 : trabajoDelPlan(sf.avancesConPlan);
+  }
+
   /// Lo que dará o quitará el plan esta noche.
   double? get efectoDelPlanActual {
     final ScheduledFight? sf = scheduledFight;
