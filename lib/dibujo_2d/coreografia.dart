@@ -456,7 +456,10 @@ class _Montador {
     final _Clave u = claves.last;
     final double t0 = u.t;
     final bool va = _cambiaDeCabeza(u.a, p.$1), vb = _cambiaDeCabeza(u.r, p.$2);
-    if (!(va || vb) || (t - t0) * total < 240) return;
+    // Solo cuando hay tiempo y nadie viene por el aire: en un volteo o un
+    // suplex se gira rodando, y levantarse a medio camino era un salto.
+    if (!(va || vb) || (t - t0) * total < 600) return;
+    if ([u.a, u.r, p.$1, p.$2].any((q) => q.alto > 0.5)) return;
     for (final (double f, bool girado) in const [(0.3, false), (0.7, true)]) {
       _Postura medio(_Postura de, _Postura a, bool gira) {
         if (!gira) return _Postura.lerp(de, a, f);
