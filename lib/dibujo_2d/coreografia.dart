@@ -189,6 +189,9 @@ class _Montador {
   /// La manera de estar en la posición.
   int ver = 0;
 
+  /// La escena del suelo, en espejo (ver [_comoEstabanTumbados]).
+  bool alReves = false;
+
   /// Si aquí hay borde contra el que quedarse (en el tapiz, no), quién está
   /// contra él (-1 el de la izquierda, 1 el de la derecha, 0 nadie) y cuánto
   /// se han corrido los dos hacia allí.
@@ -436,9 +439,19 @@ class _Montador {
 
   /// Tumbado, nadie cambia de golpe de lado la cabeza: si la postura que viene
   /// le pone al revés de como ha caído (al acabar una proyección se veía dar
-  /// la vuelta sobre sí mismo), la escena entera se monta en espejo.
+  /// la vuelta sobre sí mismo), la escena entera se monta en espejo, y así
+  /// sigue hasta que se levantan.
   _Par _comoEstabanTumbados(_Par p) {
-    if (claves.isEmpty) return p;
+    if (sitio != _Sitio.suelo && p.$1.alto >= _altoDeAbajo && p.$2.alto >= _altoDeAbajo) {
+      alReves = false;
+      return p;
+    }
+    _Par espejo(_Par q) {
+      final double medio = (q.$1.x + q.$2.x) / 2;
+      _Postura una(_Postura r) => r.en(2 * medio - r.x, -r.mira);
+      return (una(q.$1), una(q.$2));
+    }
+
     double lado(_Postura q) {
       if (q.alto > 0.16) return 0;
       final _Huesos h = _Huesos.de(q);
@@ -446,17 +459,17 @@ class _Montador {
       return dx.abs() > 0.2 ? dx.sign : 0;
     }
 
-    final _Clave u = claves.last;
-    final int abajo = arriba == 0 ? 1 : 0;
-    for (final int i in [abajo, 1 - abajo]) {
-      final double antes = lado(i == 0 ? u.a : u.r), ahora = lado(i == 0 ? p.$1 : p.$2);
-      if (antes == 0 || ahora == 0) continue;
-      if (antes == ahora) return p;
-      final double medio = (p.$1.x + p.$2.x) / 2;
-      _Postura espejar(_Postura q) => q.en(2 * medio - q.x, -q.mira);
-      return (espejar(p.$1), espejar(p.$2));
+    if (claves.isNotEmpty) {
+      final _Clave u = claves.last;
+      final int abajo = arriba == 0 ? 1 : 0;
+      for (final int i in [abajo, 1 - abajo]) {
+        final double antes = lado(i == 0 ? u.a : u.r), ahora = lado(i == 0 ? p.$1 : p.$2);
+        if (antes == 0 || ahora == 0) continue;
+        alReves = antes != ahora;
+        break;
+      }
     }
-    return p;
+    return alReves ? espejo(p) : p;
   }
 
   /// Dónde está el de debajo (sin contar lo corrido al borde).

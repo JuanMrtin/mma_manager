@@ -127,6 +127,8 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
     ..pared = estado.pared
     ..corre = estado.corre
     ..lugar = estado.lugar
+    ..ver = estado.ver
+    ..alReves = estado.alReves
     ..plante0 = pelea % 5
     ..plante1 = (pelea ~/ 5) % 5
     ..desfase = pelea % 28
@@ -168,20 +170,41 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
     m.clave(total, m.neutro());
     m.plano(total);
   }
-  if (relato != null) return _recorre(peor, m, total, sucesos, caso);
+  if (relato == null) {
+    estado
+      ..sitio = m.sitio
+      ..arriba = m.arriba
+      ..posSuelo = m.posSuelo;
+  }
   estado
-    ..sitio = m.sitio
-    ..arriba = m.arriba
-    ..posSuelo = m.posSuelo
     ..rumbo = m.rumbo
     ..pared = m.pared
     ..corre = m.corre
     ..lugar = m.lugar
+    ..ver = m.ver
+    ..alReves = m.alReves
     ..reloj = estado.reloj + total;
-  _recorre(peor, m, total, sucesos, caso);
+  final _Movimiento mov = _recorre(peor, m, total, sucesos, caso);
+  // De una línea a la siguiente tampoco se salta.
+  final (_Postura a0, _Postura b0, _) = mov.en(0);
+  final List<_Huesos?> primero = [_Huesos.de(a0), _Huesos.de(b0)];
+  final List<_Huesos?>? ultimos = estado.ultimos;
+  if (ultimos != null && !abre) {
+    for (int q = 0; q < 2; q++) {
+      final _Huesos antes = ultimos[q]!, ahora = primero[q]!;
+      final double salto = max((ahora.cadera - antes.cadera).distance, (ahora.cabeza - antes.cabeza).distance);
+      final String clave = 'suelo tramo|${q == 0 ? 'a' : 'b'}';
+      final (double, String)? w = peor[clave];
+      if (salto > 0.08 && ahora.cadera.dy > -0.36 && (w == null || salto > w.$1)) {
+        peor[clave] = (salto, '$caso ${sucesos.isEmpty ? '' : sucesos.first.accion.name}');
+      }
+    }
+  }
+  final (_Postura a1, _Postura b1, _) = mov.en(1);
+  estado.ultimos = [_Huesos.de(a1), _Huesos.de(b1)];
 }
 
-void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, String caso) {
+_Movimiento _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, String caso) {
   const double paso = 16;
   m.planos.sort((a, b) => a.t.compareTo(b.t));
   final _Guion g = _Guion(
@@ -288,4 +311,5 @@ void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, Strin
     }
     antes = ahora;
   }
+  return mov;
 }

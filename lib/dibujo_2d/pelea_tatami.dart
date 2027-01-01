@@ -96,6 +96,14 @@ class _Seguimos {
   double? lugar;
   FightState posSuelo = FightState.groundGuard;
 
+  /// La manera de estar en el suelo y si la escena va en espejo: lo siguiente
+  /// empieza como ha acabado esto, no en otra postura.
+  int ver = 0;
+  bool alReves = false;
+
+  /// Cómo han quedado (solo lo usa la medida de las pruebas).
+  List<_Huesos?>? ultimos;
+
   /// Qué golpes y qué llaves se llevan vistos, para seguir el turno.
   final Map<Object, int> veces = {};
 
@@ -649,6 +657,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       ..pared = _estado.pared
       ..corre = _estado.corre
       ..lugar = _estado.lugar
+      ..ver = _estado.ver
+      ..alReves = _estado.alReves
       ..plante0 = _semillaDeLaPelea('${widget.yo}|${widget.rival}|a') % 5
       ..plante1 = _semillaDeLaPelea('${widget.yo}|${widget.rival}|b') % 5
       ..desfase = _semillaDeLaPelea('${widget.rival}|${widget.yo}') % 28
@@ -697,17 +707,23 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       // La cámara vuelve a su sitio antes de lo siguiente, que si no salta.
       m.plano(total);
     }
+    // En el tapiz la posición la manda el reparto de sucesos; dónde y cómo se
+    // han quedado, el montaje, siempre: si no, cada línea empezaba en otro
+    // sitio y con otra postura.
     if (tramo != null) {
       _estado
         ..sitio = m.sitio
         ..arriba = m.arriba
-        ..posSuelo = m.posSuelo
-        ..rumbo = m.rumbo
-        ..pared = m.pared
-        ..corre = m.corre
-        ..lugar = m.lugar
-        ..reloj = _estado.reloj + total;
+        ..posSuelo = m.posSuelo;
     }
+    _estado
+      ..rumbo = m.rumbo
+      ..pared = m.pared
+      ..corre = m.corre
+      ..lugar = m.lugar
+      ..ver = m.ver
+      ..alReves = m.alReves
+      ..reloj = _estado.reloj + total;
     m.planos.sort((a, b) => a.t.compareTo(b.t));
     m.apuro.sort((a, b) => a.$1.compareTo(b.$1));
     final _Coreografia c = _Coreografia(
