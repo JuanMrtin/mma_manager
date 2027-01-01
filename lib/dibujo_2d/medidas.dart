@@ -305,7 +305,7 @@ _Movimiento _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos
               print('ESP q$q DESPU ${j(h)}');
               final (_Postura x, _Postura y, _) = mov.en(ms / total);
               final (_Postura xa, _Postura ya, _) = mov.en((ms - paso) / total);
-              String pp(_Postura w) => 'm${w.mira.toStringAsFixed(1)} x${w.x.toStringAsFixed(2)} y${w.alto.toStringAsFixed(2)} tr${w.tronco.round()} ca${w.cabeza.round()} hD${w.hD.round()} cD${w.cD.round()} hT${w.hT.round()} cT${w.cT.round()}';
+              String pp(_Postura w) => 'm${w.mira.toStringAsFixed(1)} x${w.x.toStringAsFixed(2)} y${w.alto.toStringAsFixed(2)} tr${w.tronco.round()} ca${w.cabeza.round()} hD${w.hD.round()} cD${w.cD.round()} hT${w.hT.round()} cT${w.cT.round()} mD${w.mD.round()} rD${w.rD.round()} mT${w.mT.round()} rT${w.rT.round()}';
               print('ESP q$q POST ${pp(q == 0 ? xa : ya)} => ${pp(q == 0 ? x : y)}');
             }
           }
