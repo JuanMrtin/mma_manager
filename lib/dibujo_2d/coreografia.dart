@@ -1151,7 +1151,7 @@ class _Montador {
                 _llaveNorteSur,
               ]
             : [_llaveDe(ArmaDeFinal.guillotina)];
-        _llave(q, llaves[turno('llave', s.asalto - 1) % llaves.length], ini, d, fin: false);
+        _llave(q, llaves[turno('llave', s.asalto - 1) % llaves.length], ini, d, fin: porSumision);
       case Accion.caida when s.variante == 8:
         // En la MMA no se cuenta: le tumba de un golpe y se le echa encima.
         cartel(ini + d * 0.24, '¡AL SUELO!');
@@ -1469,7 +1469,7 @@ class _Montador {
         clave(ini + d * 0.80, (_base(-0.30), _base(0.30, -1)), capas: _Capas.normal);
         if (estilo == Estilo2D.boxeo || estilo == Estilo2D.kick) sonido(ini + d * 0.32, Sfx.bell);
       case Accion.celebracion:
-        _parada(s);
+        _parada(s, porSumision);
         return;
       case Accion.finDeLaPelea:
         _final(s, porSumision);
@@ -1555,8 +1555,8 @@ class _Montador {
       final (_Postura yo, _Postura el) = l.apretando;
       final bool cerca = l.capas == _Capas.cabezaDelReceptor;
       _Postura toca(double f) => cerca ? el.con(hD: 33 + 70 * f, cD: -4 + 150 * f) : el.con(hT: 105 + 45 * f, cT: 30 + 115 * f);
-      for (int i = 0; i < 6; i++) {
-        final double f = 0.77 + 0.045 * i;
+      for (int i = 0; i < 4; i++) {
+        final double f = 0.76 + 0.075 * i;
         clave(ini + d * f, de((yo, toca(i.isEven ? 0 : 1))), capas: capas, llave: l, de: q);
         if (i.isOdd) sonido(ini + d * f, Sfx.whoosh);
       }
@@ -1670,7 +1670,7 @@ class _Montador {
   /// Se acabó sin golpe final: el árbitro llega andando, lo para, el que gana
   /// lo celebra y al final se le levanta la mano. Todo por pasos, sin tirones.
   /// [Suceso.variante] 1: es una parada (y no una victoria a los puntos).
-  void _parada(Suceso s) {
+  void _parada(Suceso s, bool rendido) {
     final int q = s.quien;
     final double ini = s.ms.toDouble(), d = s.dura.toDouble();
     final double lado = q == 0 ? 1 : -1;
@@ -1688,13 +1688,21 @@ class _Montador {
     final _Postura enMedio = _esperaP.en(-0.02, -lado);
     void pon(double f, _Postura gana, _Postura pierde) =>
         clave(ini + d * f, _lados(q, gana, pierde), capas: _Capas.normal);
-    // Un instante quietos: se ve cómo ha quedado.
-    clave(ini, neutro());
+    // Un instante quietos: se ve cómo ha quedado. Con el que se ha rendido, la
+    // llave sigue puesta: volver a la postura de antes la soltaba de golpe, con
+    // el círculo recién lleno, y parecía que seguían peleando.
+    final _Par llave = claves.isEmpty ? neutro() : (_mover(claves.last.a, -corre), _mover(claves.last.r, -corre));
+    final _Capas suyas = claves.isEmpty ? _Capas.normal : claves.last.capas;
+    if (rendido) {
+      clave(ini, llave, capas: suyas);
+    } else {
+      clave(ini, neutro());
+    }
     if (enLaLona) {
       // El de abajo ya no se defiende y el de arriba sigue: el árbitro se
       // lanza, le sujeta y se lo quita de encima.
-      final _Par tenida = claves.isEmpty ? neutro() : (_mover(claves.last.a, -corre), _mover(claves.last.r, -corre));
-      final _Capas capas = claves.isEmpty ? _Capas.normal : claves.last.capas;
+      final _Par tenida = rendido ? llave : (claves.isEmpty ? neutro() : (_mover(claves.last.a, -corre), _mover(claves.last.r, -corre)));
+      final _Capas capas = rendido ? suyas : (claves.isEmpty ? _Capas.normal : claves.last.capas);
       clave(ini, tenida, capas: capas);
       if (parada && arriba == q) {
         // El de arriba no para por su cuenta: sigue pegando hasta que el
@@ -1726,14 +1734,15 @@ class _Montador {
         clave(ini + d * 0.08, tenida, capas: capas);
         arbitro = _juezInclinadoP.en(0.36 * lado, -lado);
         clave(ini + d * 0.16, tenida, capas: capas);
-        cartel(ini + d * 0.16, '¡SE ACABÓ!');
+        cartel(ini + d * 0.16, rendido ? '¡SE RINDE!' : '¡SE ACABÓ!');
         // Los brazos abriéndose y cruzándose: parado.
         arbitro = _juezInclinadoP.con(tronco: 14, y: 0.46, hD: 92, cD: 92, hT: 80, cT: 60).en(0.30 * lado, -lado);
         clave(ini + d * 0.26, tenida, capas: capas);
       }
       sitio = _Sitio.pie;
       // El que pierde se queda tendido, sin moverse.
-      final _Postura tendido = _lonaP.con(hD: -60, cD: -30);
+      // Quien se rinde no está noqueado: se queda sentado, dolido.
+      final _Postura tendido = rendido ? _sentadoP.con(tronco: -20, cabeza: 34) : _lonaP.con(hD: -60, cD: -30);
       arbitro = _juezInclinadoP.en(0.20 * lado, -lado);
       // El que gana se levanta, se aparta y entonces lo celebra.
       pon(0.36, _rodillaP.en(-0.34), tendido.en(0.42, -1));
@@ -1748,6 +1757,8 @@ class _Montador {
       pon(0.77, _esperaP.en(-0.40), _rodillaP.con(tronco: 26, cabeza: 30, hD: 20, cD: 40).en(0.40, -1));
     } else {
       sitio = _Sitio.pie;
+      // De pie (una guillotina), la llave aguanta un momento antes de soltar.
+      if (rendido) clave(ini + d * 0.10, llave, capas: suyas);
       // El que pierde se duele mientras el árbitro se mete en medio.
       if (parada) {
         // Y el que gana le sigue pegando hasta que se interpone.

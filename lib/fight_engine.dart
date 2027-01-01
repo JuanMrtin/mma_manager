@@ -1036,10 +1036,11 @@ class FightEngine {
         * fatigueA * moraleModA * momBonusA + rng.nextInt(40);
     double initB = (fighterB.fightIq * 0.35 + bestOffenseB * 0.40 + fighterB.cardio * 0.25)
         * fatigueB * moraleModB * momBonusB + rng.nextInt(40);
-    // En la lona manda quien está encima: solo lo cambia una reversión. Sorteado
-    // cada minuto, el de abajo aparecía arriba sin haber hecho nada.
     final bool llevaA = initA > initB || (initA == initB && rng.nextBool());
-    if (!isFightOnGround) aHasInitiative = llevaA;
+    // En la lona manda quien está encima, y para quitarle de ahí no basta con
+    // ganarle el minuto por poco: hay que ganárselo claro. Sorteado a secas, se
+    // cambiaban de sitio uno de cada dos minutos sin venir a cuento.
+    if (!isFightOnGround || (initA - initB).abs() > 11) aHasInitiative = llevaA;
 
     // PRESIÓN: quién dicta el ritmo cada minuto. Es la "agresividad efectiva"
     // de las Reglas Unificadas y hasta ahora no puntuaba en absoluto: un

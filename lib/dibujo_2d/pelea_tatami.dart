@@ -678,7 +678,10 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     for (int i = 0; i < sucesos.length; i++) {
       final Suceso s = sucesos[i];
       final bool porSumision = i > 0 && sucesos[i - 1].accion == Accion.intentoDeSumision;
-      if (!(porSumision && s.accion == Accion.finDeLaPelea)) m.bregar(libre, s.ms.toDouble());
+      // Tras la llave que acaba no se brega ni se recoloca nadie: sigue puesta
+      // hasta que el árbitro los separa.
+      final bool rendido = porSumision && (s.accion == Accion.finDeLaPelea || s.accion == Accion.celebracion);
+      if (!rendido) m.bregar(libre, s.ms.toDouble());
       libre = s.fin.toDouble();
       if (s.accion == Accion.finDeLaPelea && porSumision) {
         // En la jaula, el tapeo y a celebrarlo.
@@ -692,7 +695,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         final bool cierra = s.accion == Accion.intentoDeSumision &&
             ((s.lance >= 0 && s.lance < widget.lances.length && widget.lances[s.lance].tipo == TipoDeLance.final_) ||
                 (i + 1 < sucesos.length && sucesos[i + 1].accion == Accion.finDeLaPelea && sucesos[i + 1].quien == s.quien));
-        m.accion(s, cierra, i);
+        m.accion(s, cierra || rendido, i);
       }
     }
     // Acabada la pelea se quedan como han quedado: el que ha caído no se
