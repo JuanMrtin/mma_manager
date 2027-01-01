@@ -678,7 +678,10 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
     for (int i = 0; i < sucesos.length; i++) {
       final Suceso s = sucesos[i];
       final bool porSumision = i > 0 && sucesos[i - 1].accion == Accion.intentoDeSumision;
-      if (!(porSumision && s.accion == Accion.finDeLaPelea)) m.bregar(libre, s.ms.toDouble());
+      // Tras la llave que acaba no se brega ni se recoloca nadie: sigue puesta
+      // hasta que el árbitro los separa.
+      final bool rendido = porSumision && (s.accion == Accion.finDeLaPelea || s.accion == Accion.celebracion);
+      if (!rendido) m.bregar(libre, s.ms.toDouble());
       libre = s.fin.toDouble();
       if (s.accion == Accion.finDeLaPelea && porSumision) {
         // En la jaula, el tapeo y a celebrarlo.
@@ -692,10 +695,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         final bool cierra = s.accion == Accion.intentoDeSumision &&
             ((s.lance >= 0 && s.lance < widget.lances.length && widget.lances[s.lance].tipo == TipoDeLance.final_) ||
                 (i + 1 < sucesos.length && sucesos[i + 1].accion == Accion.finDeLaPelea && sucesos[i + 1].quien == s.quien));
-        if (s.accion == Accion.intentoDeSumision || s.accion == Accion.finDeLaPelea || s.accion == Accion.celebracion) {
-          print('DIAG ${s.accion} q=${s.quien} ms=${s.ms} lance=${s.lance}/${widget.lances.length} ${s.lance >= 0 ? widget.lances[s.lance].tipo : ''} cierra=$cierra ${s.lance >= 0 ? widget.lances[s.lance].texto : ''}');
-        }
-        m.accion(s, cierra, i);
+        if (s.accion == Accion.intentoDeSumision || s.accion == Accion.celebracion) print('DIAG ${s.accion} ms=${s.ms} dura=${s.dura} cierra=$cierra rendido=$rendido');
+        m.accion(s, cierra || rendido, i);
       }
     }
     // Acabada la pelea se quedan como han quedado: el que ha caído no se
@@ -1002,6 +1003,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       }
     }
 
+    if (g.ms > 0 && t > 0.3) print('APURO ${widget.hashCode % 1000} t=${(t * g.ms).round()}/${g.ms} v=${apuro.toStringAsFixed(2)} a=${a.cadera.dx.toStringAsFixed(2)},${a.cadera.dy.toStringAsFixed(2)} b=${b.cadera.dx.toStringAsFixed(2)},${b.cadera.dy.toStringAsFixed(2)}');
     final List<_Efecto> efectos = [];
     final List<(int, double)> destellos = [];
     double temblor = 0, fogonazo = 0;
