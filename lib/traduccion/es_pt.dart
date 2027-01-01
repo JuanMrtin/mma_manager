@@ -15827,6 +15827,7 @@ const Map<String, String> kEsPt = {
   'Plan de carrera de': 'Plano de carreira de',
   'Plan de pelea': 'Plano de luta',
   'Plan de retirada para {0}: asesor, ahorro y cursos, \${1} al mes.': 'Plano de aposentadoria para {0}: assessor, poupança e cursos, \${1} por mês.',
+  'Plan del campamento': 'Plano do camp',
   'Plan: {0} · {1} días trabajado{2}': 'Plano: {0} · {1} dia{2?s:} trabalhado{2?s:}',
   'Planes de retirada': 'Planos de aposentadoria',
   'Plantarle cara': 'Encarar',

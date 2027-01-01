@@ -15827,6 +15827,7 @@ const Map<String, String> kEsEn = {
   'Plan de carrera de': 'Career plan for',
   'Plan de pelea': 'Game plan',
   'Plan de retirada para {0}: asesor, ahorro y cursos, \${1} al mes.': 'Retirement plan for {0}: adviser, savings and courses, \${1} a month.',
+  'Plan del campamento': 'Camp game plan',
   'Plan: {0} · {1} días trabajado{2}': 'Plan: {0} · {1} day{2?s:} worked',
   'Planes de retirada': 'Retirement plans',
   'Plantarle cara': 'Stand up to him',

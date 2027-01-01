@@ -3120,6 +3120,10 @@ class _FightScreenState extends State<FightScreen>
   CuentasDeLaOrden _alEmpezarElAsalto = const CuentasDeLaOrden();
   final Map<Tactic, int> _ordenesDelAsalto = {};
 
+  /// El parte del último asalto, para el descanso: con la pelea en 2D no hay
+  /// relato en el que leerlo.
+  List<String> _parte = const [];
+
   /// El descanso entre asaltos: hay que decir algo en la esquina
   /// (lib/esquina.dart). Si no se elige, se hace lo que sugiere la esquina.
   bool _consejoPendiente = false;
@@ -4350,6 +4354,7 @@ class _FightScreenState extends State<FightScreen>
             aireSuyo: widget.opponentFighter.currentStamina);
         _alEmpezarElAsalto = ahora;
         _ordenesDelAsalto.clear();
+        _parte = parte;
         for (final String linea in parte.reversed) {
           playByPlay.insert(0, {
             'text': traducir(linea),
@@ -4916,6 +4921,23 @@ class _FightScreenState extends State<FightScreen>
               ? (entrenas ? 'VESTUARIO · ¿QUÉ LE DICES ANTES DE SALIR?' : 'VESTUARIO · ¿CÓMO SALES?')
               : (entrenas ? 'DESCANSO · ¿QUÉ LE DICES?' : 'DESCANSO · ¿QUÉ HACES ESTE ASALTO?'),
           style: AppTheme.label(size: 9.5, color: AppColors.gold)),
+      // Qué ha salido de lo que mandaste (y, antes de salir, con qué plan vas).
+      if (vestuario ? widget.plan != null : _parte.isNotEmpty) ...[
+        const SizedBox(height: 5),
+        Row(key: const Key('parteDelAsalto'), crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Icon(Icons.flag_outlined, size: 14, color: AppColors.gold),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              for (final String linea in vestuario ? [_lineaDelPlan(widget.plan!)] : _parte)
+                Tx(linea,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.body(size: 11.5, color: AppColors.gold, height: 1.25)),
+            ]),
+          ),
+        ]),
+      ],
       const SizedBox(height: 6),
       Row(children: [
         _botonConsejo(ConsejoDeEsquina.respira, Icons.air, sugerido),
@@ -4938,6 +4960,8 @@ class _FightScreenState extends State<FightScreen>
           style: AppTheme.body(size: 11, color: AppColors.muted)),
     ]);
   }
+
+  String _lineaDelPlan(PlanDePelea p) => '${traducir('Plan del campamento')}: ${traducir(nombreDelPlan(p))}.';
 
   /// El cutman de élite, con anuncio: un botón estrecho al lado de los consejos.
   Widget _botonCutman() {
