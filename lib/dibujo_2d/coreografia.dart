@@ -1866,13 +1866,19 @@ class _Montador {
       sitio = _Sitio.pie;
       // Le fallan las piernas y luego cae.
       // Cae de espaldas, de bruces o se queda sentado; contra la reja,
-      // escurriéndose por ella.
+      // escurriéndose por ella. Noqueado de un golpe no se queda sentado
+      // mirando: cae tendido, y contra la reja, desmadejado.
       final bool enLaReja = pared != 0 && pared == (q == 0 ? 1 : -1);
-      _Postura quedaAsi = switch (enLaReja ? 2 : (s.ms ~/ 100 + s.asalto) % 3) {
-        0 => _lonaP,
-        1 => _bocaAbajoP,
-        _ => _sentadoP.con(tronco: -20, cabeza: 34),
-      };
+      final bool noqueado = (s.variante ?? 0) >= 5;
+      _Postura quedaAsi = enLaReja
+          ? (noqueado
+              ? _sentadoP.con(tronco: -34, cabeza: 66, hD: -8, cD: 4, hT: -14, cT: -4)
+              : _sentadoP.con(tronco: -20, cabeza: 34))
+          : switch ((s.ms ~/ 100 + s.asalto) % (noqueado ? 2 : 3)) {
+              0 => _lonaP,
+              1 => _bocaAbajoP,
+              _ => _sentadoP.con(tronco: -20, cabeza: 34),
+            };
       // Lo que cuente la frase: de rodillas, o que intenta levantarse.
       if (s.gesto == Gesto.finGancho) quedaAsi = _arrodilladoP.con(tronco: 30, cabeza: 40);
       if (s.gesto == Gesto.finSeSienta || s.gesto == Gesto.finNoSigue) quedaAsi = _sentadoP.con(tronco: -20, cabeza: 34);
@@ -1901,7 +1907,8 @@ class _Montador {
       }
       final double suelo = koCon >= 5 ? pum + 350 : cae(0.16);
       lentos.add((_t(pum + 60), _t(suelo + 60)));
-      arbitro = juez(_juezAtentoP.con(tronco: 24), 0.80);
+      // Si cae tendido, el árbitro no está donde va a caer la cabeza.
+      arbitro = juez(_juezAtentoP.con(tronco: 24), noqueado && !enLaReja ? 1.02 : 0.80);
       clave(suelo, _lados(q, _guardia(-0.10 + x), quedaAsi.en(cx + x, -1)), curva: Curves.easeIn, capas: _Capas.normal);
       porrazo(suelo, 0.8, o);
       if (s.gesto == Gesto.finSeSienta) {
