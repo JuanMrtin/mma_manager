@@ -1445,7 +1445,7 @@ class _Simulador {
       // De pie, darse la vuelta lleva su tiempo (abajo no: la silueta se
       // escribe al revés de golpe y no se nota).
       final double? ma = _miraDePie;
-      if (y >= _altoDeAbajo && ma != null && !cambia) mira = ma + (mira - ma).clamp(-11 * dt, 11 * dt);
+      if (y >= _altoDeAbajo && ma != null && !cambia) mira = ma + (mira - ma).clamp(-16 * dt, 16 * dt);
       _miraDePie = y >= _altoDeAbajo ? mira : null;
     }
     _Postura p = _conAngulos(k, x, y).en(xs, mira);
