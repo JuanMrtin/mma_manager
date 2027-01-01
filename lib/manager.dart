@@ -11865,7 +11865,13 @@ Manager({
           if (delMundo(b) case final Fighter fb)
             if (_disponible(fa) && _disponible(fb)) (fa, fb, false),
     ];
-    final Set<String> enElTorneo = {for (final c in delTorneo) ...[c.$1.name, c.$2.name]};
+    // Quien tiene un cruce por pelear se guarda para él, aunque su rival aún no
+    // pueda: si pelea otra cosa entretanto, la comisión lo para a él y el cruce
+    // puede no llegar nunca. Con una baja de meses, no se le deja parado.
+    final Set<String> enElTorneo = {
+      for (final (a, b) in p.torneo?.crucesPendientes ?? const <(String, String)>[])
+        if ([a, b].every((n) => (p.contratos[n]?.bajaHasta ?? -1) - _mesAbs <= 4)) ...[a, b],
+    };
     for (final n in p.plantilla) {
       final Fighter? f = delMundo(n);
       if (f != null && _disponible(f) && !enElTorneo.contains(n)) porPeso.putIfAbsent(f.weightClass, () => []).add(f);
