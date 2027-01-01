@@ -224,6 +224,7 @@ void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, Strin
     if (p == null || hueco > p.$1) peor[clave] = (hueco, '$donde ${go.parte.name} $caso');
   }
   List<_Huesos?> antes = [null, null, null];
+  final List<double> lado = [0, 0], espejo = [0, 0];
   for (double ms = 0; ms <= total; ms += paso) {
     final (_Postura a, _Postura b, _Postura? arb) = mov.en(ms / total);
     String donde = 'entre';
@@ -252,6 +253,38 @@ void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, Strin
         if (fuera > 0 && m.conBorde) anota('fuera', fuera);
       }
       if (p == null || h.cadera.dx.abs() > 1.6) continue;
+      // En la lucha de suelo no se resbala por la lona, no se da uno la vuelta
+      // de golpe ni se salta de una postura a otra.
+      if (q < 2) {
+        void suelo(String que, double valor) {
+          final String clave = '$que|${donde.replaceAll(RegExp(r' q\d$'), '')}';
+          final (double, String)? w = peor[clave];
+          if (w == null || valor > w.$1) peor[clave] = (valor, '$donde ms${ms.round()} $caso');
+        }
+
+        final _Huesos otro = ahora[1 - q]!;
+        final bool abajo = h.cadera.dy > -0.24 && p.cadera.dy > -0.24;
+        if (abajo) {
+          suelo('suelo desliza', (h.cadera.dx - p.cadera.dx).abs() / paso * 1000);
+        }
+        if (abajo || (otro.cadera.dy > -0.24 && h.cadera.dy > -0.4)) {
+          suelo('suelo salto', max((h.cadera - p.cadera).distance, (h.cabeza - p.cabeza).distance) / paso * 1000);
+          final double s = po.mira.sign;
+          if (espejo[q] != 0 && s != espejo[q]) suelo('suelo espejo', 1);
+          espejo[q] = s;
+        } else {
+          espejo[q] = 0;
+        }
+        final double dx = h.cabeza.dx - h.cadera.dx;
+        if (h.cabeza.dy > -0.3 && h.cadera.dy > -0.24) {
+          if (dx.abs() > 0.15) {
+            if (lado[q] != 0 && dx.sign != lado[q]) suelo('suelo vuelta', 1);
+            lado[q] = dx.sign;
+          }
+        } else {
+          lado[q] = 0;
+        }
+      }
       final String de = q == 2 ? 'arbitro' : 'luchador';
       anota('$de cadera', (h.cadera - p.cadera).distance / paso * 1000);
       anota('$de cabeza', (h.cabeza - p.cabeza).distance / paso * 1000);
