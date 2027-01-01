@@ -101,6 +101,12 @@ void main() {
           await tester.runAsync(() async {
             final ro = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
             fila.add(await ro.toImage(pixelRatio: 1));
+            if ((caso.nombre == 'guardia a lateral' && i == 14) || (caso.nombre == 'derribo y brega' && i == 6) || (caso.nombre == 'raspado' && i == 7)) {
+              final ui.Image gr = await ro.toImage(pixelRatio: 5);
+              final d = await gr.toByteData(format: ui.ImageByteFormat.png);
+              Directory('build/capturas/tiras').createSync(recursive: true);
+              File('build/capturas/tiras/grande_${caso.nombre.replaceAll(' ', '_')}.png').writeAsBytesSync(d!.buffer.asUint8List());
+            }
           });
         }
         filas.add(fila);
