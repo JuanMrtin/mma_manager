@@ -1,4 +1,1 @@
-PELEAS=1500 flutter test tool/sim/ordenes_sim_test.dart 2>&1 | grep "ORD| *plan\|ORD| *balanced\|ORD| *keep\|rror" | sed 's/^/SIM| /'
-PARTIDA=campeon SEMILLA=6058 CUANTAS=1 ANOS=20 flutter test tool/sim/coherencia_test.dart 2>&1 | grep -v '^\s*#' | tail -20 | sed 's/^/SIM| /'
-flutter analyze lib tool test 2>&1 | grep -v "zz_\| info " | tail -15
-flutter test test/plan_en_la_jaula_test.dart test/gameplan_test.dart test/suelo_quien_manda_test.dart test/vestuario_test.dart test/traduccion_test.dart test/esquina_test.dart test/boxeo_test.dart test/deportes_2d_test.dart test/fight_screen_test.dart test/mandos_de_pelea_test.dart test/pelea_en_2d_test.dart test/peleas_npc_justas_test.dart test/coherencia_test.dart 2>&1 | grep -v "^\s*#" | grep -B3 -A25 "\[E\]\|All tests passed\|Some tests failed" | tail -60
+PARTIDA=campeon SEMILLA=6058 CUANTAS=1 ANOS=20 flutter test tool/sim/coherencia_test.dart 2>&1 | grep -A4 '!!' | cut -c1-700 | sed 's/^/SIM| /'

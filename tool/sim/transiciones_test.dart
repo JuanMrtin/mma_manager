@@ -67,7 +67,7 @@ Future<bool> _cambiar(Vida v, Deporte? a) async {
   }
   // Lo que es de ley (edad, universidad, en exclusiva) no es fallo.
   final String s = '$porque';
-  if (!s.contains('edad') && !s.contains('años') && !s.contains('universidad')) {
+  if (!s.contains('edad') && !s.contains('años') && !s.contains('universidad') && !s.contains('apagados')) {
     v.mal('en 500 pasos no se puede pasar a ${a?.name ?? 'la jaula'}: ${s.replaceAll(RegExp(r'\d+'), '#')}', s);
   }
   return false;

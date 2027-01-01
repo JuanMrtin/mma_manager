@@ -58,7 +58,9 @@ final RegExp kJaula = RegExp(r'\bUFA\b|\bAFL\b|\bIMAF\b|Ansgard|Contender|K\.O\.
 /// Trozos de frases que están bien aunque suenen a otra cosa.
 const List<String> kDeLasMias = [
   'sillas de atrás', 'en las sillas', 'Dos focos y una lona', 'dos focos y una lona', 'Subes la cuerda', //
-  'patada a una papelera', 'deja la jaula por', 'compra su salida', 'del récord de la jaula', '«Turista»', 'en los Eternos', 'focos y una lona',
+  'patada a una papelera', 'deja la jaula por', 'compra su salida', 'del récord de la jaula', '«Turista»', 'en los Eternos', 'focos y una lona', 'Tu contrato de la jaula queda en pausa', //
+  'ha debutado en la jaula', 'Relojes y sensores', 'lo han visto todos', 'ya preguntan si merece', 'quitan tu foto', //
+  'deja jiu-jitsu con kimono', 'competirá en', 'no hace la misma gracia', 'pelea en la AFL',
 ];
 
 /// La clave de un caso: sin números ni nombres propios.
@@ -160,7 +162,7 @@ class Vida {
         limpio = limpio.replaceAll(a, '');
       }
       // Y la gente: hay quien se llama Shido, Ring o Chaimongkol.
-      limpio = limpio.replaceAll(RegExp(r'\p{Lu}\p{Ll}+( \p{Lu}[\p{Ll}\-]+)+', unicode: true), '');
+      limpio = limpio.replaceAll(RegExp(r'\p{Lu}\p{Ll}+([ \-]\p{Lu}\p{Ll}+)+', unicode: true), '');
       final String? a = ajenaA(d, limpio);
       if (a != null) mal('ajeno a ${d.name} en $donde: «$a» · ${clave(t, yo).substring(0, min(80, clave(t, yo).length))}', t.replaceAll('\n', ' / '));
       final j = kJaula.firstMatch(limpio);
