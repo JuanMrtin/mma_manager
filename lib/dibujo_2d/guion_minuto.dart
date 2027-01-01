@@ -7,10 +7,17 @@ part of 'escena.dart';
 /// cómo están al empezarlo.
 class Tramo {
   const Tramo(this.n, this.sucesos,
-      {this.posicion = FightState.standing, this.arriba = 0, this.nuevoAsalto = false, this.planes = kSinPlan});
+      {this.posicion = FightState.standing,
+      this.arriba = 0,
+      this.nuevoAsalto = false,
+      this.planes = kSinPlan,
+      this.mandos = kIgualados});
 
   /// Lo que intenta cada uno este minuto (0 eres tú): se le ve intentarlo.
   final List<Tactic> planes;
+
+  /// Cuánto puede imponerlo cada uno (0,5 igualados).
+  final List<double> mandos;
 
   /// El primer minuto de un asalto: empiezan en el centro.
   final bool nuevoAsalto;
@@ -23,6 +30,7 @@ class Tramo {
 }
 
 const List<Tactic> kSinPlan = [Tactic.balanced, Tactic.balanced];
+const List<double> kIgualados = [0.5, 0.5];
 
 /// Los contadores del motor en un momento, para restar los de antes de un
 /// minuto. Las listas van por lado (0 eres tú).
@@ -233,6 +241,7 @@ Tramo guionDelMinuto({
   int? amonestado,
   required int semilla,
   List<Tactic> planes = kSinPlan,
+  List<double> mandos = kIgualados,
 }) {
   final Random r = Random(semilla);
   final _Armas armas = _Armas.de(deporte);
@@ -545,5 +554,5 @@ Tramo guionDelMinuto({
       guion.add(Suceso(ms, manda, Accion.separacion, posicion: FightState.standing));
     }
   }
-  return Tramo(n, guion, posicion: empieza, arriba: empiezaArriba, nuevoAsalto: antes.minuto == 1, planes: planes);
+  return Tramo(n, guion, posicion: empieza, arriba: empiezaArriba, nuevoAsalto: antes.minuto == 1, planes: planes, mandos: mandos);
 }
