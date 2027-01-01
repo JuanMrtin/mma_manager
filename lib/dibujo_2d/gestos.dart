@@ -882,11 +882,58 @@ Gesto? gestoDe(String tecnica, String frase) {
 
 const Set<Gesto> _barridos = {Gesto.barridoDeTobillo, Gesto.kouchi, Gesto.piernaHastaLaAxila, Gesto.barridoConCintura};
 
+/// Los gestos que, si cierran el combate, ya aprietan hasta el final y tapean.
+const Set<Gesto> _cierranSolas = {
+  Gesto.arcoYFlecha,
+  Gesto.porLaNuca,
+  Gesto.cerrarPorLaEspalda,
+  Gesto.mataleonConSolapa,
+  Gesto.brazoYCabeza,
+  Gesto.kimura,
+  Gesto.trianguloDesdeAbajo,
+  Gesto.llaveDeRodilla,
+};
+
 extension _Gestos on _Montador {
+  /// La llave que acaba el combate tiene que llegar al final: el círculo lleno
+  /// y el que la sufre rindiéndose. Los gestos que no lo hacen solos se cuentan
+  /// antes y dejan el último cuarto para eso.
   void gesto(Suceso s, bool cierra) {
+    if (!cierra || s.gesto!.accion != Accion.intentoDeSumision || _cierranSolas.contains(s.gesto)) {
+      _hazGesto(s, cierra, s.dura.toDouble());
+      return;
+    }
+    final int antes = apretones.length;
+    _hazGesto(s, cierra, s.dura * 0.72);
+    if (apretones.length > antes) _remata(s);
+  }
+
+  void _remata(Suceso s) {
+    final int o = 1 - s.quien;
+    final double ini = s.ms.toDouble(), d = s.dura.toDouble();
+    final _Apreton suyo = apretones.removeLast();
+    final double hasta = _t(ini + d + 900);
+    apretones.add((desde: suyo.desde, hasta: hasta, junta: suyo.junta, quien: suyo.quien));
+    if (agarres.isNotEmpty) agarres.add(_Agarres(_t(ini + d * 0.68), hasta, agarres.last.lista));
+    apuro.addAll([(_t(ini + d * 0.78), 1.0), (max(suyo.desde, hasta - 1e-4), 1.0), (hasta, 0.0)]);
+    final _Par tenida = (_mover(claves.last.a, -corre), _mover(claves.last.r, -corre));
+    final _Capas capas = claves.last.capas;
+    final _Postura rendido = o == 0 ? tenida.$1 : tenida.$2;
+    // Golpea varias veces con la mano libre: se rinde, y se ve.
+    for (int i = 0; i < 4; i++) {
+      final double f = 0.76 + 0.06 * i;
+      final _Postura toca = rendido.con(hT: i.isEven ? 105 : 150, cT: i.isEven ? 30 : 145);
+      clave(ini + d * f, o == 0 ? (toca, tenida.$2) : (tenida.$1, toca), capas: capas);
+      if (i.isOdd) sonido(ini + d * f, Sfx.whoosh);
+    }
+    cartel(ini + d * 0.79, '¡SE RINDE!');
+    plano(ini + d, zoom: 1.4);
+  }
+
+  void _hazGesto(Suceso s, bool cierra, double d) {
     final Gesto g = s.gesto!;
     final int q = s.quien, o = 1 - q;
-    final double ini = s.ms.toDouble(), d = s.dura.toDouble();
+    final double ini = s.ms.toDouble();
     // De pie se mueven por el tapiz; en el suelo, donde están.
     final bool enPie = !g.enSuelo;
     // Lo que acaba en el suelo, va donde se queda el suelo.

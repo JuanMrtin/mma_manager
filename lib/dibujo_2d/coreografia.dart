@@ -1151,7 +1151,7 @@ class _Montador {
                 _llaveNorteSur,
               ]
             : [_llaveDe(ArmaDeFinal.guillotina)];
-        _llave(q, llaves[turno('llave', s.asalto - 1) % llaves.length], ini, d, fin: false);
+        _llave(q, llaves[turno('llave', s.asalto - 1) % llaves.length], ini, d, fin: porSumision);
       case Accion.caida when s.variante == 8:
         // En la MMA no se cuenta: le tumba de un golpe y se le echa encima.
         cartel(ini + d * 0.24, '¡AL SUELO!');
