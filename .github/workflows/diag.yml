@@ -3,89 +3,12 @@ on:
   push:
     branches: [diag]
 jobs:
-  vidas:
+  orden:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
-    strategy:
-      fail-fast: false
-      matrix:
-        comienzo: [mma, existente, jaula, entrenador, promotor, manager, boxeo, sinGuantes, kickboxing, muayThai, sanda, jiujitsu, sinGi, libre, greco, judo, sambo, combatSambo, karate, taekwondo, boxeoAmateur, muayAmateur, fullContact, lethwei, universitaria, soloSumision, combateDeSuelo, callejera]
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with: {flutter-version: '3.41.6', channel: stable, cache: true}
       - run: flutter pub get
-      - name: vidas
-        run: |
-          COMIENZO='${{ matrix.comienzo }}' SEMILLA=6007 CUANTAS=4 ANOS=22 MINUTOS=45 SALIDA=build/v.txt flutter test tool/sim/vidas_test.dart 2>&1 | tail -30
-      - if: always()
-        run: for f in build/*.txt; do [ -f "$f" ] && sed 's/^/SIM| /' "$f"; done; true
-  transiciones:
-    runs-on: ubuntu-latest
-    timeout-minutes: 70
-    strategy:
-      fail-fast: false
-      matrix:
-        desde: [mma, boxeo, sinGuantes, kickboxing, muayThai, sanda, jiujitsu, sinGi, libre, greco, judo, sambo, combatSambo, karate, taekwondo, boxeoAmateur, muayAmateur, fullContact, lethwei, universitaria, soloSumision, combateDeSuelo, callejera]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with: {flutter-version: '3.41.6', channel: stable, cache: true}
-      - run: flutter pub get
-      - name: transiciones
-        run: |
-          DESDE='${{ matrix.desde }}' SEMILLA=6007 MINUTOS=40 SALIDA=build/t.txt flutter test tool/sim/transiciones_test.dart 2>&1 | tail -30
-      - if: always()
-        run: for f in build/*.txt; do [ -f "$f" ] && sed 's/^/SIM| /' "$f"; done; true
-  coherencia:
-    runs-on: ubuntu-latest
-    timeout-minutes: 70
-    strategy:
-      fail-fast: false
-      matrix:
-        partida: [peleador, campeon, entrenador, promotor, agente, retirado]
-        semilla: [6007, 6024, 6041, 6058]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with: {flutter-version: '3.41.6', channel: stable, cache: true}
-      - run: flutter pub get
-      - name: coherencia
-        run: |
-          PARTIDA='${{ matrix.partida }}' SEMILLA=${{ matrix.semilla }} CUANTAS=1 ANOS=20 flutter test tool/sim/coherencia_test.dart 2>&1 | grep -v '^\s*#' | tail -80 | sed 's/^/SIM| /'
-      - if: always()
-        run: for f in build/*.txt; do [ -f "$f" ] && sed 's/^/SIM| /' "$f"; done; true
-  decadas:
-    runs-on: ubuntu-latest
-    timeout-minutes: 70
-    strategy:
-      fail-fast: false
-      matrix:
-        partida: [peleador, campeon, entrenador, promotor, agente]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with: {flutter-version: '3.41.6', channel: stable, cache: true}
-      - run: flutter pub get
-      - name: decadas
-        run: |
-          PARTIDA='${{ matrix.partida }}' SEMILLA=6007 ANOS=40 CADA=10 flutter test tool/sim/decadas_test.dart 2>&1 | grep -v '^\s*#' | tail -60 | sed 's/^/SIM| /'
-      - if: always()
-        run: for f in build/*.txt; do [ -f "$f" ] && sed 's/^/SIM| /' "$f"; done; true
-  medidas:
-    runs-on: ubuntu-latest
-    timeout-minutes: 70
-    strategy:
-      fail-fast: false
-      matrix:
-        sim: [historias, casas, deportes, gimnasios, promotoras, tecnicos, oficios, historia, aficion, bolsillo, records, mundo_largo, perfiles]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with: {flutter-version: '3.41.6', channel: stable, cache: true}
-      - run: flutter pub get
-      - name: medidas
-        run: |
-          F=$(ls tool/sim/${{ matrix.sim }}_sim_test.dart tool/sim/${{ matrix.sim }}_test.dart 2>/dev/null | head -1); SEMILLA=6007 flutter test $F 2>&1 | grep -v '^\s*#' | tail -60 | sed 's/^/SIM| /'
-      - if: always()
-        run: for f in build/*.txt; do [ -f "$f" ] && sed 's/^/SIM| /' "$f"; done; true
+      - run: bash tool/orden_diag.sh
