@@ -481,9 +481,10 @@ Tramo guionDelMinuto({
       pasos.add(paso(gana, Accion.intentoDeSumision, p, variante: _llaveDelArma(fin.arma), ritmo: 2.4));
     } else if (fin.porGolpe) {
       if (aLaLona && !_enElSueloDe(p)) {
-        pasos.add(paso(gana, _golpeDe(Zona.cabeza, p, armas, r).$1, p, ritmo: 1.2));
+        // El golpe que le tumba va dentro de la caída: cae según le llega y el
+        // otro se le echa encima. Antes eran dos cosas y se caía al rato.
         p = FightState.groundMount;
-        pasos.add(paso(gana, Accion.caida, p, variante: 9, ritmo: 1.3));
+        pasos.add(paso(gana, Accion.caida, p, variante: 8, ritmo: 1.1));
         arriba = gana;
       }
       // Para acabarlo desde el suelo hay que estar encima.
