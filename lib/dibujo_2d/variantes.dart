@@ -407,8 +407,8 @@ _Par _enElSuelo(FightState p, [int ver = 0]) => switch (p) {
         cae: (a.con(hT: 66, cT: 62, tronco: a.tronco + 14), abajo(base.$2)),
         parte: _Parte.manoT,
       ),
-    // Codo.
-    1 => (
+    // Codo (desde la espalda no llega: ahí va el puño).
+    1 when p != FightState.groundBack => (
         carga: (a.con(hT: 150, cT: 272, tronco: a.tronco - 8), base.$2),
         cae: (a.con(hT: 62, cT: 208, tronco: a.tronco + 24, cabeza: 30), abajo(base.$2)),
         parte: _Parte.codoT,
