@@ -381,6 +381,7 @@ class _Montador {
     corre += (meta - corre).clamp(-0.95 * pasa, 0.95 * pasa);
     // Nadie aparece en otro sitio: al darse la vuelta, un raspado o un pase
     // cambiaban de lado de golpe. Lo que sobre se deshace poco a poco.
+    p = _comoEstabanTumbados(p);
     final double medio = (p.$1.x + p.$2.x) / 2;
     // En la lona el que está debajo no resbala: manda su sitio, y el de arriba
     // se mueve alrededor.
@@ -431,6 +432,31 @@ class _Montador {
         detrasB: llave != null ? rodeaAlgo && de == 1 : juntos && suelta != 1,
         abrazo: llave == null && juntos,
         rodea: cuello ? de : null));
+  }
+
+  /// Tumbado, nadie cambia de golpe de lado la cabeza: si la postura que viene
+  /// le pone al revés de como ha caído (al acabar una proyección se veía dar
+  /// la vuelta sobre sí mismo), la escena entera se monta en espejo.
+  _Par _comoEstabanTumbados(_Par p) {
+    if (claves.isEmpty) return p;
+    double lado(_Postura q) {
+      if (q.alto > 0.16) return 0;
+      final _Huesos h = _Huesos.de(q);
+      final double dx = h.cabeza.dx - h.cadera.dx;
+      return dx.abs() > 0.2 ? dx.sign : 0;
+    }
+
+    final _Clave u = claves.last;
+    final int abajo = arriba == 0 ? 1 : 0;
+    for (final int i in [abajo, 1 - abajo]) {
+      final double antes = lado(i == 0 ? u.a : u.r), ahora = lado(i == 0 ? p.$1 : p.$2);
+      if (antes == 0 || ahora == 0) continue;
+      if (antes == ahora) return p;
+      final double medio = (p.$1.x + p.$2.x) / 2;
+      _Postura espejar(_Postura q) => q.en(2 * medio - q.x, -q.mira);
+      return (espejar(p.$1), espejar(p.$2));
+    }
+    return p;
   }
 
   /// Dónde está el de debajo (sin contar lo corrido al borde).
