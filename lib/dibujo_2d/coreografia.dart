@@ -214,6 +214,52 @@ class _Montador {
   int _seguidos = 0, _ultimoQuePega = -1, _contraElBordeVan = 0;
   double _msDeLaClave = 0;
 
+  /// Lo que intenta cada uno (0 eres tú).
+  List<Tactic> planes = kSinPlan;
+  bool get _conPlan => planes[0] != Tactic.balanced || planes[1] != Tactic.balanced;
+
+  /// De pie, cada uno como quiere pelear: el que presiona va encima, el de la
+  /// distancia se sale y da vueltas, y el del derribo amaga a las piernas.
+  _Par _bregaDelPlan(int vez) {
+    (double, _Postura) de(int q) {
+      final int v = vez + q * 2;
+      return switch (planes[q]) {
+        Tactic.seekKnockout => (
+            0.25,
+            [_cargaP, _guardia(0, 1, 1).con(tronco: 20, cabeza: 8), _jabP.con(hD: 70, cD: 130, tronco: 16), _agacheP.con(tronco: 30, y: 0.43)][v % 4]
+          ),
+        Tactic.keepDistance => (
+            0.46,
+            [_atrasP, _guardia(0, 1, 1), _jabLargoP.con(hD: 82, cD: 112, tronco: 14), _ladeoP][v % 4]
+          ),
+        Tactic.takedownHeavy => (
+            0.31,
+            [_agacheP, _guardia(0, 1, 1), _agacheP.con(tronco: 34, y: 0.42), _jabP.con(hD: 72, cD: 128, tronco: 20)][v % 4]
+          ),
+        Tactic.balanced => (0.34, _guardia(0, 1, v.isEven ? 1 : 0)),
+      };
+    }
+
+    final (double lejosA, _Postura a) = de(0);
+    final (double lejosB, _Postura b) = de(1);
+    return (a.en(-lejosA, 1), b.en(lejosB, -1));
+  }
+
+  /// El que presiona lleva al otro andando hacia el borde; el de la distancia
+  /// se sale de él en cuanto puede.
+  void _mandaElPlan(double ms, int vez) {
+    if (pared == 0) {
+      for (int q = 0; q < 2; q++) {
+        if (planes[q] == Tactic.seekKnockout && planes[1 - q] != Tactic.seekKnockout && vez % 3 == 1) {
+          arrimar(ms, q == 0 ? 1 : -1);
+        }
+      }
+      return;
+    }
+    final int acorralado = pared > 0 ? 1 : 0;
+    if (planes[acorralado] == Tactic.keepDistance) arrimar(ms, 0);
+  }
+
   /// Cómo se planta cada uno (sale de la pelea) y por dónde empieza a amagar.
   int plante0 = 0, plante1 = 0, desfase = 0;
 
@@ -590,8 +636,12 @@ class _Montador {
     }
     int vez = (desde ~/ 900) + desfase;
     for (double t = desde + 520; t < hasta - 450; t += 900) {
-      // De pie y agarrados, además, se van moviendo por la jaula.
-      final double r = pared != 0 ? 0 : rumbo + 0.08 * sin(t / 1300);
+      final bool conPlan = _conPlan && sitio == _Sitio.pie && !estilo.agarra;
+      if (conPlan) _mandaElPlan(t, vez);
+      // De pie y agarrados, además, se van moviendo por la jaula: el de la
+      // distancia, dando vueltas.
+      final bool gira = conPlan && (planes[0] == Tactic.keepDistance || planes[1] == Tactic.keepDistance);
+      final double r = pared != 0 ? 0 : rumbo + (gira ? 0.16 : 0.08) * sin(t / 1300);
       _Par par(_Postura a, _Postura b) => (_mover(a, r), _mover(b, r));
       if (estilo.agarra || estilo == Estilo2D.karate || estilo == Estilo2D.taekwondo) {
         clave(t, _bregaSuya(vez, r));
@@ -600,7 +650,10 @@ class _Montador {
       }
       final _Par p = switch (sitio) {
         _Sitio.pie => () {
-            final _Par c = pared != 0 ? _bregaContraElBorde(vez, pared) : _bregaDePie(vez);
+            // Con un plan, dos de cada tres veces se le ve intentarlo.
+            final _Par c = pared != 0
+                ? _bregaContraElBorde(vez, pared)
+                : (conPlan && vez % 3 != 2 ? _bregaDelPlan(vez) : _bregaDePie(vez));
             return par(_suPlante(c.$1, plante0), _suPlante(c.$2, plante1));
           }(),
         _Sitio.clinch => () {
@@ -1331,7 +1384,9 @@ class _Montador {
     if (!entra) return;
     _seguidos = q == _ultimoQuePega ? _seguidos + 1 : 1;
     _ultimoQuePega = q;
-    if (_seguidos >= 3 && turno('acorrala', s.asalto).isEven) {
+    final bool aprieta = planes[q] == Tactic.seekKnockout;
+    final bool escurre = planes[1 - q] == Tactic.keepDistance;
+    if (_seguidos >= (aprieta ? 2 : (escurre ? 4 : 3)) && (aprieta || turno('acorrala', s.asalto).isEven)) {
       arrimar(s.ms, q == 0 ? 1 : -1);
       cartel(s.ms, _lugarDelOnline.esRing
           ? '¡CONTRA LAS CUERDAS!'

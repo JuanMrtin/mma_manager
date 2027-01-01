@@ -1077,6 +1077,7 @@ class FightEngine {
     }
 
     String narrative = "";
+    final FightState antesDeActuar = currentState;
 
     // La primera vez: el narrador cuenta quién sale tenso. Va en su propia
     // línea para que se traduzca aparte.
@@ -1113,6 +1114,12 @@ class FightEngine {
     }
     narrative = "$tension$narrative";
 
+    // Quien no lleva el ritmo también intenta lo suyo, en lo que deja la pelea.
+    if (_suyo == null && antesDeActuar == FightState.standing && currentState == FightState.standing) {
+      final String? plan = _loSuyoDelOtro(fighterA, tacticA, fighterB, tacticB);
+      if (plan != null) narrative += "\n$plan";
+    }
+
     final String? falta = _revisarFaltas(fighterA, tacticA, fighterB, tacticB);
     if (falta != null) {
       narrative += "\n$falta";
@@ -1139,6 +1146,60 @@ class FightEngine {
     _advanceClock(fighterA, fighterB);
 
     return timeInfo + narrative;
+  }
+
+  /// De pie, el que no lleva el ritmo no se queda mirando: si su plan es el
+  /// derribo, lo intenta; si es buscarle, sale a por él. Mantener la distancia
+  /// ya cuenta en su defensa.
+  String? _loSuyoDelOtro(Fighter a, Tactic ta, Fighter b, Tactic tb) {
+    final bool esA = !aHasInitiative;
+    final Fighter yo = esA ? a : b, otro = esA ? b : a;
+    final Tactic mio = esA ? ta : tb, suyo = esA ? tb : ta;
+
+    if (mio == Tactic.takedownHeavy) {
+      if (rng.nextInt(100) >= 50) return null;
+      final double entra = yo.grappling * (yo.currentStamina / 100) * _formaDe(yo) + rng.nextInt(34) + 4;
+      double aguanta = otro.takedownDefense * (otro.currentStamina / 100) * (otro.currentLegHealth / 100) * _formaDe(otro) +
+          rng.nextInt(34);
+      if (suyo == Tactic.keepDistance) aguanta -= 10;
+      if (suyo == Tactic.takedownHeavy) aguanta += 6;
+      if (reglas.ring) aguanta += 4;
+      yo.currentStamina -= 3.0 * _roundFatigueMult;
+      esA ? derribosIntentadosA++ : derribosIntentadosB++;
+      if (entra <= aguanta + 12) return "${yo.name} busca las piernas, pero ${otro.name} se defiende.";
+      currentState = FightState.groundGuard;
+      _groundStaleMinutes = 0;
+      aHasInitiative = esA;
+      _updateMomentum(esA);
+      if (esA) {
+        takedownsA++;
+        roundControlA += 3;
+      } else {
+        takedownsB++;
+        roundControlB += 3;
+      }
+      return "${yo.name} caza el hueco, cambia de nivel y lleva a ${otro.name} al suelo.";
+    }
+
+    if (mio == Tactic.seekKnockout) {
+      if (rng.nextInt(100) >= 55) return null;
+      final int manos = 1 + rng.nextInt(3);
+      final double dano = (yo.power / max(40, otro.chin)) * (0.6 + rng.nextDouble() * 1.4);
+      // Toques: duelen, pero no acaban la pelea.
+      otro.currentHeadHealth = max(min(otro.currentHeadHealth, 1.0), otro.currentHeadHealth - dano);
+      yo.currentStamina -= 2.0 * _roundFatigueMult;
+      if (esA) {
+        strikesA += manos + 1;
+        sigStrikesA += _enZona(true, manos);
+        roundDamageA += dano;
+      } else {
+        strikesB += manos + 1;
+        sigStrikesB += _enZona(false, manos);
+        roundDamageB += dano;
+      }
+      return "${yo.name} no espera: sale a buscar a ${otro.name} con las dos manos.";
+    }
+    return null;
   }
 
   /// Cada minuto, cada uno puede lesionarse: según lo que estaba pasando y lo
@@ -1989,6 +2050,28 @@ String _executeStriking(
 
     int action = rng.nextInt(100);
 
+    // Lo que quiere cada uno agarrados.
+    final Tactic suTactica = aDominates ? tA : tB, laOtra = aDominates ? tB : tA;
+    String deAbajo = '';
+    if (_suyo == null) {
+      // El que quiere distancia intenta soltarse; al que manda le cuesta menos.
+      if (suTactica == Tactic.keepDistance && rng.nextInt(100) < 55) {
+        currentState = FightState.standing;
+        return "${dominator.name} suelta el agarre y vuelve a su distancia.";
+      }
+      if (laOtra == Tactic.keepDistance && rng.nextInt(100) < 30) {
+        currentState = FightState.standing;
+        return "${dominated.name} se zafa del agarre y vuelve a su distancia.";
+      }
+      if (suTactica == Tactic.takedownHeavy && action >= 35 && action < 70 && rng.nextBool()) action = 99;
+      if (suTactica == Tactic.seekKnockout && action >= 70 && rng.nextBool()) action = 50;
+      if (laOtra == Tactic.takedownHeavy && action >= 35 && rng.nextInt(100) < 40) {
+        aDominates ? derribosIntentadosB++ : derribosIntentadosA++;
+        dominated.currentStamina -= 2.0;
+        deAbajo = "\n${dominated.name} intenta tirarle desde el agarre, sin premio.";
+      }
+    }
+
     if (action < 25) {
       currentState = FightState.standing;
       return "${dominated.name} se separa con fuerza y vuelve al centro.";
@@ -2020,7 +2103,7 @@ String _executeStriking(
       final List<String> clinchEvents = narrativa('clinch')
           .map((f) => tf2(f, dominator.name, dominated.name))
           .toList();
-      return clinchEvents[rng.nextInt(clinchEvents.length)];
+      return clinchEvents[rng.nextInt(clinchEvents.length)] + deAbajo;
     } else {
       currentState = FightState.groundSideControl;
       _groundStaleMinutes = 0;
@@ -2061,11 +2144,15 @@ String _executeStriking(
     top.currentStamina    -= groundStaminaCostTop;
     bottom.currentStamina -= groundStaminaCostBot;
 
-    if (defBottom > ctrlTop + 15) {
+    // Lo que quiere cada uno en el suelo.
+    final Tactic arriba = aHasInitiative ? tA : tB, debajo = aHasInitiative ? tB : tA;
+    final bool quiereSalir = debajo == Tactic.keepDistance || debajo == Tactic.seekKnockout;
+
+    if (defBottom > ctrlTop + (quiereSalir ? 5 : 15)) {
       currentState = FightState.standing;
       _groundStaleMinutes = 0;
       return "${bottom.name} explota con las caderas y logra ponerse de pie.";
-    } else if (defBottom > ctrlTop + 5) {
+    } else if (defBottom > ctrlTop + (debajo == Tactic.takedownHeavy ? 0 : 5)) {
       currentState = FightState.groundMount;
       aHasInitiative = !aHasInitiative;
       _groundStaleMinutes = 0;
@@ -2085,8 +2172,17 @@ String _executeStriking(
     // es al revés —33% de KO contra 20% de sumisión— porque el suelo es sobre
     // todo control y codos, con la llave como amenaza de fondo.
     int subUrgency = top.submissions > 85 ? 36 : 23;
+    // Quien quiere la pelea de pie no se queda encima.
+    if (arriba == Tactic.keepDistance && rng.nextInt(100) < 55) {
+      currentState = FightState.standing;
+      _groundStaleMinutes = 0;
+      return "${top.name} se levanta: quiere la pelea de pie, y deja que ${bottom.name} se ponga en guardia.";
+    }
+    // El del derribo busca mejorar la posición; el del KO, pegar desde arriba.
+    final int pasar = arriba == Tactic.takedownHeavy ? 40 : (arriba == Tactic.seekKnockout ? 12 : 25);
+    if (arriba == Tactic.seekKnockout) subUrgency = subUrgency ~/ 2;
 
-    if (action < 25 && currentState != FightState.groundBack) {
+    if (action < pasar && currentState != FightState.groundBack) {
       _groundStaleMinutes = 0;
       if (currentState == FightState.groundGuard) {
         currentState = FightState.groundSideControl;
@@ -2098,7 +2194,7 @@ String _executeStriking(
         currentState = FightState.groundBack;
         return "${bottom.name} intenta girarse y ${top.name} le toma la espalda con los ganchos.";
       }
-    } else if (action < 25 + subUrgency) {
+    } else if (action < pasar + subUrgency) {
       return _executeSubmission(top, bottom, topChin, botChin);
     } else {
       return _executeGroundAndPound(top, bottom, botChin);
