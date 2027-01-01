@@ -1,0 +1,43 @@
+ES: Pediste derribo. Entradas: {0}. Al suelo: {1}.
+EN: You called for the takedown. Shots: {0}. Down to the mat: {1}.
+PT: Você pediu queda. Entradas: {0}. No chão: {1}.
+
+ES: Pediste presión. Golpes limpios: tú {0}, él {1}.
+EN: You called for pressure. Clean strikes: you {0}, him {1}.
+PT: Você pediu pressão. Golpes limpos: você {0}, ele {1}.
+
+ES: Pediste distancia. Golpes limpios: tú {0}, él {1}.
+EN: You called for distance. Clean strikes: you {0}, him {1}.
+PT: Você pediu distância. Golpes limpos: você {0}, ele {1}.
+
+ES: Tu plan, llevarle al suelo. Entradas: {0}. Al suelo: {1}.
+EN: Your plan, take him down. Shots: {0}. Down to the mat: {1}.
+PT: Seu plano, levar ao chão. Entradas: {0}. No chão: {1}.
+
+ES: Tu plan, hacerle correr. Su aguante: {0}%.
+EN: Your plan, make him work. His gas tank: {0}%.
+PT: Seu plano, fazê-lo correr. O gás dele: {0}%.
+
+ES: Tu plan, ir a por su barbilla. Golpes a la cabeza: {0}. Caídas: {1}.
+EN: Your plan, go after his chin. Head strikes: {0}. Knockdowns: {1}.
+PT: Seu plano, buscar o queixo dele. Golpes na cabeça: {0}. Quedas: {1}.
+
+ES: Tu plan, buscar la sumisión. Al suelo: {0}. Llaves: {1}.
+EN: Your plan, hunt the submission. Down to the mat: {0}. Attempts: {1}.
+PT: Seu plano, buscar a finalização. No chão: {0}. Tentativas: {1}.
+
+ES: Tu plan, engañarle. Golpes limpios: tú {0}, él {1}.
+EN: Your plan, fool him with feints. Clean strikes: you {0}, him {1}.
+PT: Seu plano, enganá-lo com fintas. Golpes limpos: você {0}, ele {1}.
+
+ES: La promotora cumple: {0} tendrá a {1}, la pelea que teníais hablada.
+EN: The promotion keeps its word: {0} gets {1}, the fight you had talked about.
+PT: A organização cumpre: {0} terá {1}, a luta que vocês tinham combinado.
+
+ES: Sin cinturón en juego: es una cuenta pendiente, no una pelea por el título.
+EN: No belt on the line: this is unfinished business, not a title fight.
+PT: Sem cinturão em jogo: é uma conta pendente, não uma luta pelo título.
+
+ES: Cuenta pendiente  ·  sin cinturón
+EN: Unfinished business  ·  no belt
+PT: Conta pendente  ·  sem cinturão

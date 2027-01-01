@@ -257,8 +257,12 @@ class BotonDeTactica extends StatelessWidget {
   final bool elegida;
   final VoidCallback onTap;
 
+  /// Cuánto te va a salir, de 0 a 1 (`FightEngine.mandoDelPlan`): una raya
+  /// corta y roja si te cuesta, larga y verde si eres mucho mejor en eso.
+  final double? mando;
+
   const BotonDeTactica(
-      {super.key, required this.icono, required this.etiqueta, required this.elegida, required this.onTap});
+      {super.key, required this.icono, required this.etiqueta, required this.elegida, required this.onTap, this.mando});
 
   @override
   Widget build(BuildContext context) {
@@ -285,6 +289,17 @@ class BotonDeTactica extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTheme.display(size: 10.5, color: elegida ? skin.onPrimary : AppColors.muted)),
+            const SizedBox(height: 3),
+            Container(
+              height: 3,
+              width: 8 + 30 * (mando ?? 0).clamp(0.0, 1.0),
+              color: switch (mando) {
+                null => Colors.transparent,
+                >= 0.62 => AppColors.success,
+                >= 0.4 => AppColors.gold,
+                _ => AppColors.danger,
+              },
+            ),
           ]),
         ),
       ),

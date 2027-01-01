@@ -1501,6 +1501,7 @@ class SaveGame {
       'superpelea': s.superpelea,
       if (s.interino) 'interino': 1,
       if (s.eliminatoria) 'eliminatoria': 1,
+      if (s.sinCinturon) 'sinCinturon': 1,
       if (s.sparringDe.isNotEmpty) 'sparringDe': s.sparringDe,
       if (s.entrenadores) 'entrenadores': 1,
       if (s.pueblo) 'pueblo': 1,
@@ -1546,6 +1547,7 @@ class SaveGame {
       ..superpelea = sf['superpelea'] == true
       ..interino = sf['interino'] == 1
       ..eliminatoria = sf['eliminatoria'] == 1
+      ..sinCinturon = sf['sinCinturon'] == 1
       ..sparringDe = sf['sparringDe'] as String? ?? ''
       ..entrenadores = sf['entrenadores'] == 1
       ..pueblo = sf['pueblo'] == 1
@@ -1588,6 +1590,7 @@ class SaveGame {
     'superpelea': o.superpelea,
     if (o.interino) 'interino': 1,
     if (o.eliminatoria) 'eliminatoria': 1,
+    if (o.sinCinturon) 'sinCinturon': 1,
     'granPrix': o.granPrix,
     'rivalLiga': o.rivalLiga,
   };
@@ -2081,6 +2084,7 @@ class SaveGame {
             ..superpelea = o['superpelea'] == true
             ..interino = o['interino'] == 1
             ..eliminatoria = o['eliminatoria'] == 1
+            ..sinCinturon = o['sinCinturon'] == 1
             ..granPrix = o['granPrix'] == true
             ..rivalLiga = o['rivalLiga'] as String? ?? '';
       m.currentOffer = oferta(co)

@@ -12,6 +12,8 @@ import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'fighter.dart';
 import 'fight_engine.dart';
+import 'balance_de_ordenes.dart';
+import 'plan_de_pelea.dart';
 import 'reglas.dart';
 import 'esquina.dart';
 import 'vestuario.dart' show SalidaDelVestuario;
@@ -3006,6 +3008,8 @@ class FightScreen extends StatefulWidget {
     this.deporte,
     this.vigilaA = 0,
     this.salida,
+    this.plan,
+    this.trabajoDelPlan = 0,
     this.porTitulo = false,
     this.conSalida = true,
     this.estilo,
@@ -3023,6 +3027,10 @@ class FightScreen extends StatefulWidget {
 
   /// Con lo que sales del vestuario (lib/vestuario.dart); null, se decide aquí.
   final SalidaDelVestuario? salida;
+
+  /// El plan del campamento y con cuánto trabajo detrás llegas (0 a 1).
+  final PlanDePelea? plan;
+  final double trabajoDelPlan;
 
   /// Cuánto más te mira las faltas este árbitro (lib/arbitros.dart).
   final double vigilaA;
@@ -3106,6 +3114,11 @@ class _FightScreenState extends State<FightScreen>
   Tactic playerTactic  = Tactic.balanced;
   Tactic opponentTactic = Tactic.balanced;
   int _lastKnownRound = 1;
+
+  /// Lo que llevabas al empezar el asalto y los minutos con cada orden, para
+  /// contarte al acabar qué ha salido (lib/balance_de_ordenes.dart).
+  CuentasDeLaOrden _alEmpezarElAsalto = const CuentasDeLaOrden();
+  final Map<Tactic, int> _ordenesDelAsalto = {};
 
   /// El descanso entre asaltos: hay que decir algo en la esquina
   /// (lib/esquina.dart). Si no se elige, se hace lo que sugiere la esquina.
@@ -3348,6 +3361,10 @@ class _FightScreenState extends State<FightScreen>
 
     widget.playerFighter.resetFightStatus();
     widget.opponentFighter.resetFightStatus();
+    // Con plan y sin decir nada, se sale a hacer lo preparado.
+    if (widget.plan case final PlanDePelea p when !(widget.boxeo && tacticaDelPlan(p) == Tactic.takedownHeavy)) {
+      playerTactic = tacticaDelPlan(p);
+    }
     engine = FightEngine()
       ..maxRounds = widget.asaltos
       ..localia = widget.localia
@@ -3359,6 +3376,7 @@ class _FightScreenState extends State<FightScreen>
       ..factorLesiones = widget.factorLesiones
       ..intensidad = widget.intensidad
       ..vigilaA = widget.vigilaA
+      ..ponerPlan(widget.plan, deA: true, trabajo: widget.trabajoDelPlan)
       ..deporte = _deporte
       ..boxeo = widget.boxeo
       ..kick = widget.kick
@@ -3833,6 +3851,7 @@ class _FightScreenState extends State<FightScreen>
         cornerA: widget.cornerman,
         referee: widget.referee);
     _minutosJugados++;
+    _ordenesDelAsalto[playerTactic] = (_ordenesDelAsalto[playerTactic] ?? 0) + 1;
     final String result = noHaceCaso
         ? '${widget.playerFighter.name} no hace caso a ${widget.entrenador ?? 'la esquina'} y pelea a su aire.\n$result0'
         : result0;
@@ -4322,6 +4341,24 @@ class _FightScreenState extends State<FightScreen>
     void cierre() {
       if (!roundChanged) return;
       setState(() {
+        // Qué ha salido de lo que pediste y del plan.
+        final CuentasDeLaOrden ahora = CuentasDeLaOrden.de(engine);
+        final List<String> parte = parteDeOrdenes(
+            ordenes: _ordenesDelAsalto,
+            plan: widget.plan,
+            d: ahora.menos(_alEmpezarElAsalto),
+            aireSuyo: widget.opponentFighter.currentStamina);
+        _alEmpezarElAsalto = ahora;
+        _ordenesDelAsalto.clear();
+        for (final String linea in parte.reversed) {
+          playByPlay.insert(0, {
+            'text': traducir(linea),
+            'isRound': false,
+            'color': AppColors.gold,
+            'icon': Icons.flag_outlined,
+            'isHighlight': false,
+          });
+        }
         // La esquina del rival también habla, y lo que dice cuenta: hace lo
         // que haría una esquina sensata, con la calidad que da su ranking.
         final ConsejoDeEsquina suyo = consejoRecomendado(
@@ -4861,6 +4898,10 @@ class _FightScreenState extends State<FightScreen>
         icono: icono,
         etiqueta: etiqueta,
         elegida: playerTactic == tactica,
+        // Lo que te saldrá, con tus números contra los suyos.
+        mando: tactica == Tactic.balanced
+            ? null
+            : engine.mandoDelPlan(widget.playerFighter, widget.opponentFighter, tactica),
         onTap: () => setState(() => playerTactic = tactica),
       );
 

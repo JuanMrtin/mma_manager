@@ -487,6 +487,8 @@ extension _Tarjetas on _HomeScreenState {
               ? 'Cinturón interino'
               : oferta.eliminatoria
               ? 'Eliminatoria  ·  el que gane, al título'
+              : oferta.sinCinturon
+              ? 'Cuenta pendiente  ·  sin cinturón'
               : m.tienesElTiroPrometido && opponent.rank == 0
               ? 'Tu pelea por el título'
               : oferta.granPrix
