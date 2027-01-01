@@ -189,6 +189,12 @@ class _Montador {
   /// La manera de estar en la posición.
   int ver = 0;
 
+  /// Cómo acabó lo de antes: lo siguiente se monta del lado que menos mueva.
+  _Par? ultima;
+
+  /// La escena va en espejo: se mantiene hasta que lo contrario mueva menos.
+  bool alReves = false;
+
   /// Si aquí hay borde contra el que quedarse (en el tapiz, no), quién está
   /// contra él (-1 el de la izquierda, 1 el de la derecha, 0 nadie) y cuánto
   /// se han corrido los dos hacia allí.
@@ -332,33 +338,39 @@ class _Montador {
 
   _Capas _capasDelSuelo() => sitio == _Sitio.suelo && arriba == 1 ? _Capas.receptorDelante : _Capas.normal;
 
-  /// Cómo están cuando nadie hace nada.
-  /// Elige la manera de estar en el suelo más parecida a la de la última
-  /// clave, para que volver a la postura de reposo no sea un salto.
+  /// Elige la manera de estar en el suelo más parecida a como están, para que
+  /// volver a la postura de reposo no sea cambiarse de sitio.
   void verComoEstan() {
     if (claves.isEmpty || sitio != _Sitio.suelo) return;
     final _Par u = (claves.last.a, claves.last.r);
-    final double ux = (u.$1.x + u.$2.x) / 2;
+    if (!_conAlguienAbajo(u)) return;
     double lejos(int v) {
-      final _Par p = _lados(arriba, _enElSuelo(posSuelo, v).$1, _enElSuelo(posSuelo, v).$2);
-      final double px = (p.$1.x + p.$2.x) / 2;
-      double una(_Postura de, _Postura a) =>
-          ((de.x - ux) - (a.x - px)).abs() + (de.alto - a.alto).abs() * 2 + (de.mira - a.mira).abs();
-      return una(u.$1, p.$1) + una(u.$2, p.$2);
+      final _Par b = _enElSuelo(posSuelo, v);
+      final _Par p = _lados(arriba, b.$1, b.$2);
+      return min(_cuesta(u, p), _cuesta(u, _enEspejo(p)) + 0.25);
     }
 
     int mejor = ver;
+    double menos = lejos(ver);
     for (int v = ver + 1; v < ver + 6; v++) {
-      if (lejos(v) < lejos(mejor) - 0.05) mejor = v;
+      final double d = lejos(v);
+      if (d < menos - 0.4) (mejor, menos) = (v, d);
     }
     ver = mejor;
   }
 
+  /// Cómo están cuando nadie hace nada.
   _Par neutro() => switch (sitio) {
         _Sitio.pie => (_mover(_suPlante(_base(-0.30), plante0), rumbo), _mover(_suPlante(_base(0.30, -1), plante1), rumbo)),
         _Sitio.clinch => (_mover(_clinchP.en(-0.17), rumbo), _mover(_clinchP.en(0.17, -1), rumbo)),
-        _Sitio.suelo => _lados(arriba, _enElSuelo(posSuelo, ver).$1, _enElSuelo(posSuelo, ver).$2),
+        _Sitio.suelo => _reposoEnElSuelo(),
       };
+
+  _Par _reposoEnElSuelo() {
+    verComoEstan();
+    final _Par b = _enElSuelo(posSuelo, ver);
+    return _lados(arriba, b.$1, b.$2);
+  }
 
   /// Entrando a por el otro, aunque todavía estén de pie.
   bool abrazando = false;
@@ -381,9 +393,18 @@ class _Montador {
     corre += (meta - corre).clamp(-0.95 * pasa, 0.95 * pasa);
     // Nadie aparece en otro sitio: al darse la vuelta, un raspado o un pase
     // cambiaban de lado de golpe. Lo que sobre se deshace poco a poco.
+    p = _comoEstaban(p);
     final double medio = (p.$1.x + p.$2.x) / 2;
+    // En la lona el que está debajo no resbala: manda su sitio, y el de arriba
+    // se mueve alrededor.
+    final int abajo = arriba == 0 ? 1 : 0;
+    final lecho = _lecho;
     final double? estaban = lugar;
-    if (estaban != null) {
+    final _Postura? caido = lecho == null ? null : (lecho.quien == 0 ? p.$1 : p.$2);
+    if (lecho != null && (sitio == _Sitio.suelo ? lecho.quien == abajo : caido!.alto < 0.12)) {
+      final double falta = lecho.x - caido!.x;
+      ancla = falta - falta.clamp(-0.08 * pasa, 0.08 * pasa);
+    } else if (estaban != null) {
       final double vel = sitio == _Sitio.suelo ? 0.45 : 1.1;
       final double falta = estaban - medio;
       ancla = falta - falta.clamp(-vel * pasa, vel * pasa);
@@ -405,7 +426,10 @@ class _Montador {
     } else if (corre != 0) {
       // Si está encima de ellos (para, separa), se mueve con ellos; si mira de
       // lejos, se queda del lado de dentro, sin meterse en medio.
-      final double k = juez.x.abs() > 0.6 ? (corre.abs() / 0.5).clamp(0.0, 1.0) : 0;
+      // Cerca o lejos lo dice la posición que se pidió, no la ya corrida: si
+      // no, de una clave a la siguiente cambiaba de idea y cruzaba de un lado
+      // a otro.
+      final double k = arbitro!.x.abs() > 0.6 ? (corre.abs() / 0.5).clamp(0.0, 1.0) : 0;
       final double lejos = corre - corre.sign * 1.1;
       final double x = (juez.x + corre) * (1 - k) + lejos * k;
       juez = juez.en(x.clamp(-1.4, 1.4), k > 0.5 ? (corre > 0 ? 1 : -1) : juez.mira);
@@ -413,6 +437,11 @@ class _Montador {
     _juezX = juez.x;
     final _Par puestos = _dentro(_mover(p.$1, corre + ancla), _mover(p.$2, corre + ancla));
     lugar = (puestos.$1.x + puestos.$2.x) / 2 - corre;
+    // Quién está en la lona: el de debajo o, ya fuera de la pelea, el que
+    // sigue tendido (no resbala mientras el otro celebra).
+    final int? tendido = sitio == _Sitio.suelo ? abajo : (puestos.$2.alto < 0.12 ? 1 : (puestos.$1.alto < 0.12 ? 0 : null));
+    _lecho = tendido == null ? null : (quien: tendido, x: (tendido == 0 ? puestos.$1.x : puestos.$2.x) - corre);
+    _incorporarse(t, puestos, juez);
     claves.add(_Clave(t, puestos.$1, puestos.$2,
         arbitro: juez,
         curva: curva,
@@ -421,6 +450,88 @@ class _Montador {
         detrasB: llave != null ? rodeaAlgo && de == 1 : juntos && suelta != 1,
         abrazo: llave == null && juntos,
         rodea: cuello ? de : null));
+  }
+
+  /// En la lona nada se vuelve del revés: si la postura que viene se parece
+  /// más a la de antes vista en un espejo (al acabar una proyección se veía a
+  /// los dos dar la vuelta sobre sí mismos), se monta en espejo.
+  _Par _comoEstaban(_Par p) {
+    final _Par? antes = claves.isEmpty ? ultima : (claves.last.a, claves.last.r);
+    if (antes == null || !_conAlguienAbajo(antes) || !_conAlguienAbajo(p)) {
+      if (!_conAlguienAbajo(p)) alReves = false;
+      return alReves ? _enEspejo(p) : p;
+    }
+    final _Par vuelta = _enEspejo(p);
+    final _Par sigue = alReves ? vuelta : p, cambia = alReves ? p : vuelta;
+    if (_cuesta(antes, cambia) >= _cuesta(antes, sigue) - 0.25) return sigue;
+    alReves = !alReves;
+    return cambia;
+  }
+
+  bool _conAlguienAbajo(_Par p) => min(p.$1.alto, p.$2.alto) < _altoDeAbajo;
+
+  _Par _enEspejo(_Par q) {
+    final double medio = (q.$1.x + q.$2.x) / 2;
+    _Postura una(_Postura r) => r.en(2 * medio - r.x, -r.mira);
+    return (una(q.$1), una(q.$2));
+  }
+
+  /// Cuánto hay que moverse de una pareja a otra, mirando desde el medio de
+  /// los dos. El que está debajo pesa el doble.
+  double _cuesta(_Par de, _Par a) {
+    final List<_Huesos> x = [_Huesos.de(de.$1), _Huesos.de(de.$2)], y = [_Huesos.de(a.$1), _Huesos.de(a.$2)];
+    final Offset mx = Offset((x[0].cadera.dx + x[1].cadera.dx) / 2, 0), my = Offset((y[0].cadera.dx + y[1].cadera.dx) / 2, 0);
+    double suma = 0;
+    for (int i = 0; i < 2; i++) {
+      final _Huesos p = x[i], q = y[i];
+      double entre(Offset u, Offset v) => (u - mx - (v - my)).distance;
+      final double una = entre(p.cadera, q.cadera) + entre(p.cabeza, q.cabeza) + (entre(p.pieD, q.pieD) + entre(p.pieT, q.pieT)) * 0.3;
+      suma += i == (arriba == 0 ? 1 : 0) ? una * 2 : una;
+    }
+    return suma;
+  }
+
+  /// Dónde está el de debajo (sin contar lo corrido al borde).
+  ({int quien, double x})? _lecho;
+
+  /// Si de [a] a [b] un cuerpo bajo cambia la cabeza de lado. Rodar (de
+  /// espaldas a boca abajo, con la cabeza donde estaba) no lo es.
+  bool _cambiaDeCabeza(_Postura a, _Postura b) {
+    if (a.mira * b.mira >= 0 || min(a.alto, b.alto) >= _altoDeAbajo) return false;
+    double lado(_Postura p) {
+      final _Huesos h = _Huesos.de(p);
+      return h.cabeza.dx - h.cadera.dx;
+    }
+
+    final double x = lado(a), y = lado(b);
+    // Sentado o de rodillas con el tronco derecho no hay lado que cambiar.
+    return x.abs() > 0.15 && y.abs() > 0.15 && x.sign != y.sign;
+  }
+
+  /// Tumbado nadie se da la vuelta de golpe (se plegaba como una línea y
+  /// aparecía al otro lado): se incorpora, se gira y vuelve a bajar.
+  void _incorporarse(double t, _Par p, _Postura? juez) {
+    if (claves.isEmpty) return;
+    final _Clave u = claves.last;
+    final double t0 = u.t;
+    final bool va = _cambiaDeCabeza(u.a, p.$1), vb = _cambiaDeCabeza(u.r, p.$2);
+    // Solo cuando hay tiempo y nadie viene por el aire: en un volteo o un
+    // suplex se gira rodando, y levantarse a medio camino era un salto.
+    if (!(va || vb) || (t - t0) * total < 600) return;
+    if ([u.a, u.r, p.$1, p.$2].any((q) => q.alto > 0.5)) return;
+    for (final (double f, bool girado) in const [(0.3, false), (0.7, true)]) {
+      _Postura medio(_Postura de, _Postura a, bool gira) {
+        if (!gira) return _Postura.lerp(de, a, f);
+        return _girandoP.en(de.x + (a.x - de.x) * f, girado ? a.mira : de.mira);
+      }
+
+      final _Postura? j = u.arbitro;
+      claves.add(_Clave(t0 + (t - t0) * f, medio(u.a, p.$1, va), medio(u.r, p.$2, vb),
+          arbitro: j != null && juez != null ? _Postura.lerp(j, juez, f) : juez,
+          capas: u.capas,
+          detrasA: !va && u.detrasA,
+          detrasB: !vb && u.detrasB));
+    }
   }
 
   /// El árbitro cuando no tiene que meterse: a un lado, mirando de cerca; en el

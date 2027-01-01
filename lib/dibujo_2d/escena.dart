@@ -110,14 +110,28 @@ class _Postura {
     required this.rD,
     required this.mT,
     required this.rT,
+    this.patas,
+    this.peso = 0,
   });
+
+  /// Al darse la vuelta de rodillas o tumbado, las piernas no cambian de sitio
+  /// de un fotograma a otro: dónde estaban (desde la cadera) y cuánto pesa
+  /// todavía, de 1 a 0.
+  final List<Offset>? patas;
+  final double peso;
+
+  _Postura conPatas(List<Offset>? patas, double peso) => _Postura(
+      x: x, y: y, mira: mira, tronco: tronco, cabeza: cabeza,
+      hD: hD, cD: cD, hT: hT, cT: cT, mD: mD, rD: rD, mT: mT, rT: rT,
+      patas: patas, peso: peso);
 
   double get alto => y ?? max(_pierna(mD, rD), _pierna(mT, rT));
   static double _pierna(double m, double r) => _lMuslo * cos(m * _rad) + _lEspinilla * cos(r * _rad);
 
   _Postura en(double x, [double mira = 1]) => _Postura(
       x: x, y: y, mira: mira, tronco: tronco, cabeza: cabeza,
-      hD: hD, cD: cD, hT: hT, cT: cT, mD: mD, rD: rD, mT: mT, rT: rT);
+      hD: hD, cD: cD, hT: hT, cT: cT, mD: mD, rD: rD, mT: mT, rT: rT,
+      patas: patas, peso: peso);
 
   _Postura con({
     double? y,
@@ -136,12 +150,14 @@ class _Postura {
           x: x, y: y ?? this.y, mira: mira,
           tronco: tronco ?? this.tronco, cabeza: cabeza ?? this.cabeza,
           hD: hD ?? this.hD, cD: cD ?? this.cD, hT: hT ?? this.hT, cT: cT ?? this.cT,
-          mD: mD ?? this.mD, rD: rD ?? this.rD, mT: mT ?? this.mT, rT: rT ?? this.rT);
+          mD: mD ?? this.mD, rD: rD ?? this.rD, mT: mT ?? this.mT, rT: rT ?? this.rT,
+          patas: patas, peso: peso);
 
   /// La escena al revés: cuando el que actúa es el rival, actúa desde la derecha.
   _Postura espejo() => _Postura(
       x: -x, y: y, mira: -mira, tronco: tronco, cabeza: cabeza,
-      hD: hD, cD: cD, hT: hT, cT: cT, mD: mD, rD: rD, mT: mT, rT: rT);
+      hD: hD, cD: cD, hT: hT, cT: cT, mD: mD, rD: rD, mT: mT, rT: rT,
+      patas: patas == null ? null : [for (final o in patas!) Offset(-o.dx, o.dy)], peso: peso);
 
   static _Postura lerp(_Postura a, _Postura b, double f) {
     double l(double p, double q) => p + (q - p) * f;
@@ -248,12 +264,14 @@ class _Huesos {
       return pie + Offset.lerp(alAire, Offset(p.mira >= 0 ? _lPie : -_lPie, 0), plano)!;
     }
 
+    final List<Offset>? antes = p.patas;
+    Offset gira(Offset o, int i) => antes == null ? o : sobre(Offset.lerp(o, cadera + antes[i], p.peso)!);
     return _Huesos(
       cadera, cuello, hombro, cabeza,
       codoD, sobre(codoD + abajo(p.cD) * _lAntebrazo),
       codoT, sobre(codoT + abajo(p.cT) * _lAntebrazo),
-      rodD, pieD, punta(pieD, rD),
-      rodT, pieT, punta(pieT, rT),
+      gira(rodD, 0), gira(pieD, 1), gira(punta(pieD, rD), 2),
+      gira(rodT, 3), gira(pieT, 4), gira(punta(pieT, rT), 5),
       arribaCab, p.mira,
     );
   }
@@ -1198,7 +1216,13 @@ class _Movimiento {
     final _Postura? q = l[i + 1];
     // Entre dos muestras, un ángulo escrito con una vuelta de más no da la
     // vuelta: se lee por el camino corto.
-    return q == null ? p : _Postura.lerp(p, p.mira * q.mira < 0 ? q : q.cercaDe(p), f - i);
+    if (q == null) return p;
+    // Dada la vuelta de una muestra a otra no hay nada en medio: mezclarlas
+    // dibujaba un fotograma con el cuerpo plegado.
+    final _Postura cerca = f - i < 0.5 ? p : q;
+    if (p.mira * q.mira < 0 && p.mira.abs() > 0.95 && q.mira.abs() > 0.95) return cerca;
+    final _Postura m = _Postura.lerp(p, p.mira * q.mira < 0 ? q : q.cercaDe(p), f - i);
+    return cerca.patas == null ? m : m.conPatas(cerca.patas, cerca.peso);
   }
 
   /// Cómo están los tres en el instante [t] del guion.
@@ -1246,6 +1270,19 @@ class _Simulador {
   double? _xs;
   double _vx = 0;
   int _hechos = 0;
+
+  /// En la lona, por dónde iba: altura y sitio.
+  double? _ySuelo, _xSuelo, _miraDePie;
+  bool _atrasado = false;
+  List<Offset>? _patas;
+  double _girando = 0;
+
+  /// Lo más deprisa que cambia un cuerpo abajo. Por mucho que se junten dos
+  /// poses, no se teletransporta: sitio y altura (unidades por segundo) y
+  /// grados por segundo del tronco, la cabeza y las piernas. Los brazos no:
+  /// los golpes tienen que llegar.
+  static const double _vSitio = 1.9, _vAltura = 2.6;
+  static const List<double> _vGiro = [600, 800, 0, 0, 0, 0, 1100, 1100, 1100, 1100];
 
   /// Deja calculado hasta el paso [i].
   void hasta(int i) {
@@ -1383,13 +1420,20 @@ class _Simulador {
       }
       // Un paso de los muelles (Euler semiimplícito, estable a 4 ms).
       final double dt = dur / n;
+      final bool abajo = !juez && min(k.alto, _ySuelo ?? k.alto) < 0.40;
       for (int c = 0; c < 10; c++) {
+        final double estaba = x[c];
         final _Muelle m = _muelles[c];
         // Enredados en una llave, los brazos y la cabeza van más firmes: el
         // agarre no se suelta por el rebote.
         final double w = m.w * (enredados && c < 6 ? 1.8 : 1);
         v[c] += (w * w * (objetivo[c] - x[c]) - 2 * m.amorti * w * v[c]) * dt;
         x[c] += v[c] * dt;
+        final double tope = _vGiro[c];
+        if (abajo && tope > 0) {
+          v[c] = v[c].clamp(-tope, tope);
+          x[c] = estaba + (x[c] - estaba).clamp(-tope * dt, tope * dt);
+        }
       }
     }
     // El árbitro no les da nunca la espalda: según va rondando, se gira.
@@ -1404,6 +1448,27 @@ class _Simulador {
       final double antes = _miraJuez ?? mira;
       mira = antes + (mira - antes).clamp(-paso, paso);
       _miraJuez = mira;
+    }
+    if (!juez) {
+      final double dt = dur / n;
+      final bool abajo = min(y, _ySuelo ?? y) < 0.42;
+      final double? ya = _ySuelo, xa = _xSuelo;
+      if (abajo && ya != null) y = ya + (y - ya).clamp(-_vAltura * dt, _vAltura * dt);
+      // Lo que se quedó atrás se recupera andando: al levantarse, soltar el
+      // tope de golpe era aparecer en otro sitio.
+      if ((abajo || _atrasado) && xa != null) {
+        final double falta = xs - xa;
+        // Muy lejos es que empieza otra cosa en otro sitio, no un paso.
+        _atrasado = falta.abs() > _vSitio * dt && falta.abs() < 0.9;
+        if (_atrasado) xs = xa + falta.sign * _vSitio * dt;
+      }
+      _ySuelo = y;
+      _xSuelo = xs;
+      // De pie, darse la vuelta lleva su tiempo (abajo no: la silueta se
+      // escribe al revés de golpe y no se nota).
+      final double? ma = _miraDePie;
+      if (y >= _altoDeAbajo && ma != null && !cambia) mira = ma + (mira - ma).clamp(-16 * dt, 16 * dt);
+      _miraDePie = y >= _altoDeAbajo ? mira : null;
     }
     _Postura p = _conAngulos(k, x, y).en(xs, mira);
     // Los pies: de pie pisan siempre; solo en una carrera o un salto se sueltan.
@@ -1466,6 +1531,22 @@ class _Simulador {
     } else {
       pisa[0] = pisa[1] = null;
       pasoDesde[0] = pasoDesde[1] = -1;
+    }
+    if (!juez) {
+      // Darse la vuelta abajo: las piernas pasan al otro lado en un giro corto.
+      final _Postura? antes = i > 0 ? out[i - 1] : null;
+      if (cambia && antes != null && min(p.alto, antes.alto) < 0.42) {
+        final _Huesos h = _Huesos.de(antes);
+        _patas = [for (final o in [h.rodillaD, h.pieD, h.puntaD, h.rodillaT, h.pieT, h.puntaT]) o - h.cadera];
+        _girando = 0;
+      }
+      final double s = _girando / 0.3;
+      if (_patas != null && s < 1) {
+        p = p.conPatas(_patas, 1 - s * s * (3 - 2 * s));
+        _girando += dur / n;
+      } else {
+        _patas = null;
+      }
     }
     out[i] = p;
     _x = x;

@@ -14,6 +14,11 @@ double _tope(String que) => switch (que) {
       'luchador cabeza' => 14,
       'fuera' => 0.05,
       'no toca' => 0.05,
+      // En la lona: ningún cuerpo salta ni resbala más deprisa de lo que se
+      // mueve una persona. Las vueltas se apuntan (cada una vale 1).
+      'suelo salto' => 9,
+      'suelo desliza' => 2.5,
+      'suelo espejo' => 1,
       _ => 0,
     };
 

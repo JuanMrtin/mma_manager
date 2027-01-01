@@ -337,6 +337,9 @@ const _Postura _mariposaP =
     _Postura(y: 0.10, tronco: -52, cabeza: 34, hD: 96, cD: 118, hT: 82, cT: 104, mD: 128, rD: -6, mT: 108, rT: -18);
 const _Postura _porEncimaP =
     _Postura(y: 0.40, tronco: 38, cabeza: 26, hD: 40, cD: 96, hT: 56, cT: 112, mD: 36, rD: -14, mT: -26, rT: -44);
+/// Incorporado y agachado, a media vuelta entre un lado y otro.
+const _Postura _girandoP =
+    _Postura(y: 0.40, tronco: 24, cabeza: 6, hD: 44, cD: 96, hT: 32, cT: 100, mD: 40, rD: -20, mT: -26, rT: -40);
 const _Postura _rodillaPechoP =
     _Postura(y: 0.29, tronco: 30, cabeza: 24, hD: 58, cD: 70, hT: 66, cT: 90, mD: 66, rD: -80, mT: -38, rT: -38);
 const _Postura _norteSurP =
@@ -432,6 +435,8 @@ _Par _bregaEnElSuelo(FightState p, int vez, [int ver = 0]) {
     return switch (vez % 4) {
       0 => (a.con(tronco: a.tronco + 16, cabeza: 34), r.con(hD: 112, cD: 110, cabeza: 30)),
       1 => (a.con(tronco: a.tronco - 18, hD: 110, cD: 150), r.con(hD: 160, cD: 140, hT: 148, cT: 130)),
+      // A cuatro patas o boca abajo, las piernas no se despegan de la lona.
+      2 when p == FightState.groundBack => (a.con(hT: a.hT + 40, cT: a.cT + 30), r.con(cabeza: r.cabeza - 16, hD: r.hD + 20)),
       2 => (a.con(hT: a.hT + 40, cT: a.cT + 30), r.con(mD: r.mD + 18, rD: r.rD - 24)),
       _ => (a, r.con(tronco: r.tronco + 10, mT: r.mT - 20)),
     };

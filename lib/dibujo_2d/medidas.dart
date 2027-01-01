@@ -127,6 +127,9 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
     ..pared = estado.pared
     ..corre = estado.corre
     ..lugar = estado.lugar
+    ..ver = estado.ver
+    ..ultima = estado.ultima
+    ..alReves = estado.alReves
     ..plante0 = pelea % 5
     ..plante1 = (pelea ~/ 5) % 5
     ..desfase = pelea % 28
@@ -168,20 +171,42 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
     m.clave(total, m.neutro());
     m.plano(total);
   }
-  if (relato != null) return _recorre(peor, m, total, sucesos, caso);
+  if (relato == null) {
+    estado
+      ..sitio = m.sitio
+      ..arriba = m.arriba
+      ..posSuelo = m.posSuelo;
+  }
   estado
-    ..sitio = m.sitio
-    ..arriba = m.arriba
-    ..posSuelo = m.posSuelo
     ..rumbo = m.rumbo
     ..pared = m.pared
     ..corre = m.corre
     ..lugar = m.lugar
+    ..ver = m.ver
+    ..ultima = m.claves.isEmpty ? null : (m.claves.last.a, m.claves.last.r)
+    ..alReves = m.alReves
     ..reloj = estado.reloj + total;
-  _recorre(peor, m, total, sucesos, caso);
+  final _Movimiento mov = _recorre(peor, m, total, sucesos, caso);
+  // De una línea a la siguiente tampoco se salta.
+  final (_Postura a0, _Postura b0, _) = mov.en(0);
+  final List<_Huesos?> primero = [_Huesos.de(a0), _Huesos.de(b0)];
+  final List<_Huesos?>? ultimos = estado.ultimos;
+  if (ultimos != null && !abre) {
+    for (int q = 0; q < 2; q++) {
+      final _Huesos antes = ultimos[q]!, ahora = primero[q]!;
+      final double salto = max((ahora.cadera - antes.cadera).distance, (ahora.cabeza - antes.cabeza).distance);
+      final String clave = 'suelo tramo|${q == 0 ? 'a' : 'b'}';
+      final (double, String)? w = peor[clave];
+      if (salto > 0.08 && ahora.cadera.dy > -0.36 && (w == null || salto > w.$1)) {
+        peor[clave] = (salto, '$caso ${sucesos.isEmpty ? '' : sucesos.first.accion.name}');
+      }
+    }
+  }
+  final (_Postura a1, _Postura b1, _) = mov.en(1);
+  estado.ultimos = [_Huesos.de(a1), _Huesos.de(b1)];
 }
 
-void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, String caso) {
+_Movimiento _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, String caso) {
   const double paso = 16;
   m.planos.sort((a, b) => a.t.compareTo(b.t));
   final _Guion g = _Guion(
@@ -224,7 +249,7 @@ void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, Strin
     if (p == null || hueco > p.$1) peor[clave] = (hueco, '$donde ${go.parte.name} $caso');
   }
   List<_Huesos?> antes = [null, null, null];
-  final List<double> lado = [0, 0], espejo = [0, 0];
+  final List<double> lado = [0, 0];
   for (double ms = 0; ms <= total; ms += paso) {
     final (_Postura a, _Postura b, _Postura? arb) = mov.en(ms / total);
     String donde = 'entre';
@@ -269,11 +294,9 @@ void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, Strin
         }
         if (abajo || (otro.cadera.dy > -0.24 && h.cadera.dy > -0.4)) {
           suelo('suelo salto', max((h.cadera - p.cadera).distance, (h.cabeza - p.cabeza).distance) / paso * 1000);
-          final double s = po.mira.sign;
-          if (espejo[q] != 0 && s != espejo[q]) suelo('suelo espejo', 1);
-          espejo[q] = s;
-        } else {
-          espejo[q] = 0;
+          // Darse la vuelta de golpe: el lado cambia en un fotograma y se ve.
+          final double gira = [(h.cabeza - p.cabeza).distance, (h.pieD - p.pieD).distance, (h.pieT - p.pieT).distance].reduce(max);
+          if ((h.mira - p.mira).abs() > 1.2 && gira > 0.16) suelo('suelo espejo', 1);
         }
         final double dx = h.cabeza.dx - h.cadera.dx;
         if (h.cabeza.dy > -0.3 && h.cadera.dy > -0.24) {
@@ -291,4 +314,5 @@ void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, Strin
     }
     antes = ahora;
   }
+  return mov;
 }
