@@ -265,7 +265,7 @@ class _Huesos {
     }
 
     final List<Offset>? antes = p.patas;
-    Offset gira(Offset o, int i) => antes == null ? o : Offset.lerp(o, cadera + antes[i], p.peso)!;
+    Offset gira(Offset o, int i) => antes == null ? o : sobre(Offset.lerp(o, cadera + antes[i], p.peso)!);
     return _Huesos(
       cadera, cuello, hombro, cabeza,
       codoD, sobre(codoD + abajo(p.cD) * _lAntebrazo),
