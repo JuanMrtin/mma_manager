@@ -60,7 +60,8 @@ const List<String> kDeLasMias = [
   'sillas de atrás', 'en las sillas', 'Dos focos y una lona', 'dos focos y una lona', 'Subes la cuerda', //
   'patada a una papelera', 'deja la jaula por', 'compra su salida', 'del récord de la jaula', '«Turista»', 'en los Eternos', 'focos y una lona', 'Tu contrato de la jaula queda en pausa', //
   'ha debutado en la jaula', 'Relojes y sensores', 'lo han visto todos', 'ya preguntan si merece', 'quitan tu foto', //
-  'deja jiu-jitsu con kimono', 'competirá en', 'no hace la misma gracia', 'pelea en la AFL',
+  'deja jiu-jitsu con kimono', 'competirá en', 'no hace la misma gracia', 'pelea en la AFL', 'ahijado', 'preguntan si te está quitando', //
+  'La jaula sigue saliendo', 'te traes algo', 'te siguen guardando una pelea', '(jiu-jitsu con kimono)',
 ];
 
 /// La clave de un caso: sin números ni nombres propios.
