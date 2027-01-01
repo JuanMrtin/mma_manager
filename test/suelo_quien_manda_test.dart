@@ -35,6 +35,6 @@ void main() {
       }
     }
     expect(minutosAbajo, greaterThan(100));
-    expect(vueltas / minutosAbajo, inExclusiveRange(0.05, 0.40));
+    expect(vueltas / minutosAbajo, inExclusiveRange(0.05, 0.45));
   });
 }

@@ -1040,7 +1040,7 @@ class FightEngine {
     // En la lona manda quien está encima, y para quitarle de ahí no basta con
     // ganarle el minuto por poco: hay que ganárselo claro. Sorteado a secas, se
     // cambiaban de sitio uno de cada dos minutos sin venir a cuento.
-    if (!isFightOnGround || (initA - initB).abs() > 8) aHasInitiative = llevaA;
+    if (!isFightOnGround || (initA - initB).abs() > 11) aHasInitiative = llevaA;
 
     // PRESIÓN: quién dicta el ritmo cada minuto. Es la "agresividad efectiva"
     // de las Reglas Unificadas y hasta ahora no puntuaba en absoluto: un
