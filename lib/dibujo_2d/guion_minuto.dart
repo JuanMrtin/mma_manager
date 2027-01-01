@@ -414,17 +414,28 @@ Tramo guionDelMinuto({
     }
   }
   // Las caídas son de pie: antes de que nadie lleve a nadie al suelo.
-  for (int q = 0; q < 2; q++) {
+  // En la MMA no se cuenta: si la pelea sigue en el suelo (o suena la campana)
+  // el que tumba se le echa encima a rematar; si no, le deja levantarse.
+  final bool sigueAbajo = _enElSueloDe(acaba) || despues.asalto != antes.asalto;
+  final FightState dondeCae = _enElSueloDe(acaba) ? acaba : FightState.groundGuard;
+  final int ultimoQueTumba = caidas[manda] > 0 ? manda : (caidas[1 - manda] > 0 ? 1 - manda : -1);
+  for (final q in [if (ultimoQueTumba >= 0) 1 - ultimoQueTumba else 0, if (ultimoQueTumba >= 0) ultimoQueTumba else 1]) {
     for (int i = 0; i < min(2, caidas[q]); i++) {
       if (_enElSueloDe(p)) pasos.add(paso(1 - q, Accion.levantarse, p = FightState.standing));
-      pasos.add(paso(q, Accion.caida, p,
+      final bool seLeEcha = armas.suelo && sigueAbajo && q == ultimoQueTumba && i == min(2, caidas[q]) - 1;
+      pasos.add(paso(q, Accion.caida, seLeEcha ? dondeCae : p,
+          variante: seLeEcha ? 8 : null,
           // En el ring hay cuenta: necesita su tiempo.
-          ritmo: armas.suelo ? 1 : 2.6,
+          ritmo: armas.suelo ? (seLeEcha ? 1.2 : 1) : 2.6,
           suma: i == 0 && conGolpeLaCaida[q]
               ? Suma(golpes: 1, limpios: 1, caidas: min(2, caidas[q]) == 1 ? caidas[q] : 1)
               : Suma(caidas: i == 0 ? 1 : caidas[q] - 1)));
-      // En la MMA se le puede ir encima; en el ring se levanta solo.
-      p = FightState.standing;
+      if (seLeEcha) {
+        p = dondeCae;
+        arriba = q;
+      } else {
+        p = FightState.standing;
+      }
     }
   }
   for (int q = 0; q < 2; q++) {

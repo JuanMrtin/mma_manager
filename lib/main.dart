@@ -4111,6 +4111,15 @@ class _FightScreenState extends State<FightScreen>
   /// jugando a mano y 2,4-2,7 en automático. Una decisión no: se lee en las
   /// tarjetas.
   /// El de la noche; null, MMA.
+  /// Solo se cuenta en los deportes con cuenta. En la MMA (y en la calle) el
+  /// caído se levanta o se le echan encima.
+  String _trasLaCaida() {
+    final Deporte? d = _deporte;
+    if (d != null && d != Deporte.callejera) return t('refCounts');
+    if (engine.isFightOnGround && engine.currentState != FightState.standing) return t('caidoEncima');
+    return t(engine.currentMinute == 1 ? 'caidoCampana' : 'caidoEnPie');
+  }
+
   Deporte? get _deporte => widget.deporte ?? (widget.boxeo ? (widget.kick ? Deporte.kickboxing : Deporte.boxeo) : null);
 
   /// Boxeo (no kickboxing): en los vídeos, solo puños.
@@ -4263,7 +4272,7 @@ class _FightScreenState extends State<FightScreen>
           final bool aLosPuntos = engine.winMethod == 'DEC' || engine.winMethod == 'DRAW';
           if (!aLosPuntos) _encender(engine.winMethod == 'SUB' ? AppColors.violet : AppColors.danger);
         } else if (isKnock) {
-          _ponerRotulo(Icons.flash_on, 'KNOCKDOWN', t('refCounts'), AppColors.gold);
+          _ponerRotulo(Icons.flash_on, 'KNOCKDOWN', _trasLaCaida(), AppColors.gold);
           _encender(AppColors.gold);
         } else if (falta != null) {
           final bool punto = falta.castigo == CastigoFalta.punto;

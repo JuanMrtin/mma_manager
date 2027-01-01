@@ -651,7 +651,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       ..plante1 = _semillaDeLaPelea('${widget.yo}|${widget.rival}|b') % 5
       ..desfase = _semillaDeLaPelea('${widget.rival}|${widget.yo}') % 28
       ..msAntes = _estado.reloj
-      ..deRing = _lugarDe2D(widget.deporte) == LugarDelVideo.ring
+      ..deRing = _lugarDe2D(widget.deporte) == LugarDelVideo.ring || _lugarDe2D(widget.deporte) == LugarDelVideo.ringSinGuantes
       ..veces = _estado.veces;
     // Cada asalto lo abre el árbitro en medio, y se aparta.
     if (tramo != null && tramo.nuevoAsalto && !(sucesos.isNotEmpty && sucesos.first.accion == Accion.saludo)) {
