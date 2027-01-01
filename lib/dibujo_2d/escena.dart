@@ -1248,7 +1248,7 @@ class _Simulador {
   int _hechos = 0;
 
   /// En la lona, por dónde iba: altura y sitio.
-  double? _ySuelo, _xSuelo;
+  double? _ySuelo, _xSuelo, _miraDePie;
   bool _atrasado = false;
 
   /// Lo más deprisa que cambia un cuerpo abajo. Por mucho que se junten dos
@@ -1425,7 +1425,7 @@ class _Simulador {
     }
     if (!juez) {
       final double dt = dur / n;
-      final bool abajo = min(y, _ySuelo ?? y) < 0.40;
+      final bool abajo = min(y, _ySuelo ?? y) < 0.42;
       final double? ya = _ySuelo, xa = _xSuelo;
       if (abajo && ya != null) y = ya + (y - ya).clamp(-_vAltura * dt, _vAltura * dt);
       // Lo que se quedó atrás se recupera andando: al levantarse, soltar el
@@ -1438,6 +1438,11 @@ class _Simulador {
       }
       _ySuelo = y;
       _xSuelo = xs;
+      // De pie, darse la vuelta lleva su tiempo (abajo no: la silueta se
+      // escribe al revés de golpe y no se nota).
+      final double? ma = _miraDePie;
+      if (y >= _altoDeAbajo && ma != null && !cambia) mira = ma + (mira - ma).clamp(-11 * dt, 11 * dt);
+      _miraDePie = y >= _altoDeAbajo ? mira : null;
     }
     _Postura p = _conAngulos(k, x, y).en(xs, mira);
     // Los pies: de pie pisan siempre; solo en una carrera o un salto se sueltan.

@@ -395,11 +395,11 @@ class _Montador {
     // En la lona el que está debajo no resbala: manda su sitio, y el de arriba
     // se mueve alrededor.
     final int abajo = arriba == 0 ? 1 : 0;
-    final _Postura delSuelo = abajo == 0 ? p.$1 : p.$2;
     final lecho = _lecho;
     final double? estaban = lugar;
-    if (sitio == _Sitio.suelo && lecho != null && lecho.quien == abajo) {
-      final double falta = lecho.x - delSuelo.x;
+    final _Postura? caido = lecho == null ? null : (lecho.quien == 0 ? p.$1 : p.$2);
+    if (lecho != null && (sitio == _Sitio.suelo ? lecho.quien == abajo : caido!.alto < 0.12)) {
+      final double falta = lecho.x - caido!.x;
       ancla = falta - falta.clamp(-0.08 * pasa, 0.08 * pasa);
     } else if (estaban != null) {
       final double vel = sitio == _Sitio.suelo ? 0.45 : 1.1;
@@ -431,7 +431,10 @@ class _Montador {
     _juezX = juez.x;
     final _Par puestos = _dentro(_mover(p.$1, corre + ancla), _mover(p.$2, corre + ancla));
     lugar = (puestos.$1.x + puestos.$2.x) / 2 - corre;
-    _lecho = sitio == _Sitio.suelo ? (quien: abajo, x: (abajo == 0 ? puestos.$1.x : puestos.$2.x) - corre) : null;
+    // Quién está en la lona: el de debajo o, ya fuera de la pelea, el que
+    // sigue tendido (no resbala mientras el otro celebra).
+    final int? tendido = sitio == _Sitio.suelo ? abajo : (puestos.$2.alto < 0.12 ? 1 : (puestos.$1.alto < 0.12 ? 0 : null));
+    _lecho = tendido == null ? null : (quien: tendido, x: (tendido == 0 ? puestos.$1.x : puestos.$2.x) - corre);
     _incorporarse(t, puestos, juez);
     claves.add(_Clave(t, puestos.$1, puestos.$2,
         arbitro: juez,
@@ -489,7 +492,8 @@ class _Montador {
     }
 
     final double x = lado(a), y = lado(b);
-    return !(x.abs() > 0.1 && y.abs() > 0.1 && x.sign == y.sign);
+    // Sentado o de rodillas con el tronco derecho no hay lado que cambiar.
+    return x.abs() > 0.15 && y.abs() > 0.15 && x.sign != y.sign;
   }
 
   /// Tumbado nadie se da la vuelta de golpe (se plegaba como una línea y
@@ -501,7 +505,7 @@ class _Montador {
     final bool va = _cambiaDeCabeza(u.a, p.$1), vb = _cambiaDeCabeza(u.r, p.$2);
     // Solo cuando hay tiempo y nadie viene por el aire: en un volteo o un
     // suplex se gira rodando, y levantarse a medio camino era un salto.
-    if (!(va || vb) || (t - t0) * total < 220) return;
+    if (!(va || vb) || (t - t0) * total < 600) return;
     if ([u.a, u.r, p.$1, p.$2].any((q) => q.alto > 0.5)) return;
     for (final (double f, bool girado) in const [(0.3, false), (0.7, true)]) {
       _Postura medio(_Postura de, _Postura a, bool gira) {
