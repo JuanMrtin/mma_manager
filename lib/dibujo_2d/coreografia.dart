@@ -617,10 +617,12 @@ class _Montador {
     } else {
       // Desde abajo, con el brazo o con el codo.
       final _Par base = _enElSuelo(posSuelo, ver);
-      parte = v.isEven ? _Parte.manoT : _Parte.codoT;
+      // Con la espalda tomada, el codo no alcanza: va el puño.
+      final bool mano = v.isEven || posSuelo == FightState.groundBack;
+      parte = mano ? _Parte.manoT : _Parte.codoT;
       // Arma el brazo y lo suelta, levantando la cabeza.
-      final _Postura carga = v.isEven ? base.$2.con(hT: 30, cT: 170, cabeza: 46) : base.$2.con(hT: 60, cT: 270, cabeza: 46);
-      final _Postura a = v.isEven ? base.$2.con(hT: 112, cT: 104, cabeza: 52) : base.$2.con(hT: 130, cT: 232, cabeza: 52);
+      final _Postura carga = mano ? base.$2.con(hT: 30, cT: 170, cabeza: 46) : base.$2.con(hT: 60, cT: 270, cabeza: 46);
+      final _Postura a = mano ? base.$2.con(hT: 112, cT: 104, cabeza: 52) : base.$2.con(hT: 130, cT: 232, cabeza: 52);
       clave(ini + d * 0.26, _lados(arriba, base.$1, carga));
       // Las posturas del suelo van con el de arriba a la izquierda: hay que
       // repartirlas según quién está arriba, o la escena entera se da la vuelta.
