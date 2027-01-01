@@ -1874,7 +1874,8 @@ class _Montador {
           ? (noqueado
               ? _sentadoP.con(tronco: -34, cabeza: 66, hD: -8, cD: 4, hT: -14, cT: -4)
               : _sentadoP.con(tronco: -20, cabeza: 34))
-          : switch ((s.ms ~/ 100 + s.asalto) % (noqueado ? 2 : 3)) {
+          // Del gancho se va de bruces; de lo demás, de espaldas.
+          : switch (noqueado ? (s.variante == 6 ? 1 : 0) : (s.ms ~/ 100 + s.asalto) % 3) {
               0 => _lonaP,
               1 => _bocaAbajoP,
               _ => _sentadoP.con(tronco: -20, cabeza: 34),
@@ -1889,7 +1890,7 @@ class _Montador {
       // se iba de espaldas y luego se doblaba hacia delante: se veía raro.
       final bool alFrente = quedaAsi.tronco > 0 && quedaAsi.alto < 0.34;
       // Tumbado boca abajo ocupa hacia el otro: un paso más allá, para no caerle encima.
-      final double cx = quedaAsi.tronco > 80 ? 0.62 : 0.46;
+      final double cx = quedaAsi.tronco > 80 ? (noqueado ? 0.74 : 0.62) : 0.46;
       final _Postura yendose = (alFrente ? _rodillaP.con(tronco: 34, cabeza: 34, hD: 14, cD: 40, hT: 6, cT: 30) : _cayendoP).en((cx - 0.06) + x, -1);
       if (koCon >= 5) {
         final (_Postura tumba, _Parte con) = switch (koCon) {
