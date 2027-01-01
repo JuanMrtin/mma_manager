@@ -695,7 +695,6 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         final bool cierra = s.accion == Accion.intentoDeSumision &&
             ((s.lance >= 0 && s.lance < widget.lances.length && widget.lances[s.lance].tipo == TipoDeLance.final_) ||
                 (i + 1 < sucesos.length && sucesos[i + 1].accion == Accion.finDeLaPelea && sucesos[i + 1].quien == s.quien));
-        if (s.accion == Accion.intentoDeSumision || s.accion == Accion.celebracion) print('DIAG ${s.accion} ms=${s.ms} dura=${s.dura} cierra=$cierra rendido=$rendido gesto=${s.gesto}');
         m.accion(s, cierra || rendido, i);
       }
     }
@@ -1003,7 +1002,6 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       }
     }
 
-    if (g.ms > 0 && t > 0.3) print('APURO t=${(t * g.ms).round()}/${g.ms} v=${apuro.toStringAsFixed(2)} a=${a.cadera.dx.toStringAsFixed(2)},${a.cadera.dy.toStringAsFixed(2)} b=${b.cadera.dx.toStringAsFixed(2)},${b.cadera.dy.toStringAsFixed(2)} m=${a.punoT.dx.toStringAsFixed(2)},${b.punoT.dx.toStringAsFixed(2)}');
     final List<_Efecto> efectos = [];
     final List<(int, double)> destellos = [];
     double temblor = 0, fogonazo = 0;
