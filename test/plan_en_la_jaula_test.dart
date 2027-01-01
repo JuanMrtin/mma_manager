@@ -14,7 +14,7 @@ Fighter _f(String nombre) => Fighter(
     )..wins = 16;
 
 /// Muchas peleas con el mismo plan: lo que hace el de A por pelea.
-({double intentos, double lanzados, double dePie, double suelo}) _mide(Tactic plan) {
+({double intentos, double golpes, double dePie}) _mide(Tactic plan) {
   sembrarAzar(7);
   int intentos = 0, golpes = 0, dePie = 0, minutos = 0;
   const int n = 250;
@@ -31,7 +31,7 @@ Fighter _f(String nombre) => Fighter(
     golpes += e.sigStrikesA;
   }
   sembrarAzar(null);
-  return (intentos: intentos / minutos, lanzados: golpes / minutos, dePie: dePie / minutos, suelo: 1 - dePie / minutos);
+  return (intentos: intentos / minutos, golpes: golpes / minutos, dePie: dePie / minutos);
 }
 
 void main() {
@@ -41,7 +41,7 @@ void main() {
     final presion = _mide(Tactic.seekKnockout);
     final distancia = _mide(Tactic.keepDistance);
     expect(derribo.intentos, greaterThan(normal.intentos * 1.5), reason: 'derribo: $derribo, normal: $normal');
-    expect(presion.lanzados, greaterThan(normal.lanzados * 1.1), reason: 'presión: $presion, normal: $normal');
+    expect(presion.golpes, greaterThan(normal.golpes * 1.1), reason: 'presión: $presion, normal: $normal');
     expect(distancia.dePie, greaterThan(normal.dePie + 0.03), reason: 'distancia: $distancia, normal: $normal');
   });
 

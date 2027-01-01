@@ -1182,7 +1182,7 @@ class FightEngine {
     }
 
     if (mio == Tactic.seekKnockout) {
-      if (rng.nextInt(100) >= 55) return null;
+      if (rng.nextInt(100) >= 70) return null;
       final int manos = 1 + rng.nextInt(3);
       final double dano = (yo.power / max(40, otro.chin)) * (0.6 + rng.nextDouble() * 1.4);
       // Toques: duelen, pero no acaban la pelea.
