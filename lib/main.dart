@@ -3969,6 +3969,10 @@ class _FightScreenState extends State<FightScreen>
             : null,
         amonestado: engine.faltas.length > faltasAntes ? (engine.faltas.last.deA ? 0 : 1) : null,
         planes: planes,
+        mandos: [
+          engine.mandoDelPlan(widget.playerFighter, widget.opponentFighter, planes[0]),
+          engine.mandoDelPlan(widget.opponentFighter, widget.playerFighter, planes[1]),
+        ],
         semilla: Object.hash(_tramo.n, widget.opponentFighter.name),
       );
     } catch (e, s) {

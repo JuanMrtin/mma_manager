@@ -1148,6 +1148,27 @@ class FightEngine {
     return timeInfo + narrative;
   }
 
+  /// Cuánto puede [yo] imponer el plan a [otro]: 0,5 igualados, y más cuanto
+  /// mejor es en lo de ese plan y en general, y cuanto más entero llega.
+  double mandoDelPlan(Fighter yo, Fighter otro, Tactic plan) {
+    double media(Fighter f) =>
+        (f.striking + f.grappling + f.submissions + f.takedownDefense + f.power + f.cardio + f.chin + f.fightIq) / 8;
+    final (double mio, double suyo) = switch (plan) {
+      Tactic.takedownHeavy => (yo.grappling * 1.0, otro.takedownDefense * 1.0),
+      Tactic.seekKnockout => ((yo.striking + yo.power) / 2, (otro.striking + otro.chin) / 2),
+      Tactic.keepDistance => ((yo.striking + yo.fightIq) / 2, (otro.striking + otro.cardio) / 2),
+      Tactic.balanced => (media(yo), media(otro)),
+    };
+    double ventaja = ((mio - suyo) + (media(yo) - media(otro))) / 2 + (yo.currentStamina - otro.currentStamina) / 8;
+    // Con las piernas tocadas cuesta ir encima o salirse.
+    if (plan != Tactic.takedownHeavy) ventaja -= (otro.currentLegHealth - yo.currentLegHealth) / 10;
+    return (0.5 + ventaja / 32).clamp(0.08, 0.95).toDouble();
+  }
+
+  /// Si esta vez le sale: [base] de cada cien entre iguales.
+  bool _logra(Fighter yo, Fighter otro, Tactic plan, int base) =>
+      rng.nextInt(100) < min(95, (base * mandoDelPlan(yo, otro, plan) * 2).round());
+
   /// De pie, el que no lleva el ritmo no se queda mirando: si su plan es el
   /// derribo, lo intenta; si es buscarle, sale a por él. Mantener la distancia
   /// ya cuenta en su defensa.
@@ -1157,7 +1178,7 @@ class FightEngine {
     final Tactic mio = esA ? ta : tb, suyo = esA ? tb : ta;
 
     if (mio == Tactic.takedownHeavy) {
-      if (rng.nextInt(100) >= 50) return null;
+      if (!_logra(yo, otro, mio, 50)) return null;
       final double entra = yo.grappling * (yo.currentStamina / 100) * _formaDe(yo) + rng.nextInt(34) + 4;
       double aguanta = otro.takedownDefense * (otro.currentStamina / 100) * (otro.currentLegHealth / 100) * _formaDe(otro) +
           rng.nextInt(34);
@@ -1182,7 +1203,7 @@ class FightEngine {
     }
 
     if (mio == Tactic.seekKnockout) {
-      if (rng.nextInt(100) >= 70) return null;
+      if (!_logra(yo, otro, mio, 70)) return null;
       final int manos = 1 + rng.nextInt(3);
       final double dano = (yo.power / max(40, otro.chin)) * (0.6 + rng.nextDouble() * 1.4);
       // Toques: duelen, pero no acaban la pelea.
@@ -1374,7 +1395,7 @@ class FightEngine {
     int takedownUrgency = grapplingEdge >= 15 ? 60
         : grapplingEdge >= 5 ? 45
         : 32;
-    if (attTactic == Tactic.takedownHeavy) takedownUrgency += 30;
+    if (attTactic == Tactic.takedownHeavy) takedownUrgency += (60 * mandoDelPlan(attacker, defender, attTactic)).round();
     if (attacker.currentHeadHealth < 40) takedownUrgency += 20;
 
     if (_suyo == Deporte.sanda && rng.nextInt(100) < 24) {
@@ -1399,7 +1420,8 @@ String _executeStriking(
     // distancia ganaba a TODO (65%, 71%, 69%) y todo perdía contra ella. No
     // era un plan: era el botón correcto. Un plan de pelea que siempre acierta
     // no es una decisión.
-    double defMod = defTactic == Tactic.keepDistance ? 1.20
+    // Guardar la distancia vale lo que puedas imponerla.
+    double defMod = defTactic == Tactic.keepDistance ? 1.08 + 0.24 * mandoDelPlan(defender, attacker, defTactic)
         : defTactic == Tactic.balanced ? 1.08
         : defTactic == Tactic.seekKnockout ? 0.88 : 1.0;
 
@@ -2055,17 +2077,17 @@ String _executeStriking(
     String deAbajo = '';
     if (_suyo == null) {
       // El que quiere distancia intenta soltarse; al que manda le cuesta menos.
-      if (suTactica == Tactic.keepDistance && rng.nextInt(100) < 55) {
+      if (suTactica == Tactic.keepDistance && _logra(dominator, dominated, suTactica, 55)) {
         currentState = FightState.standing;
         return "${dominator.name} suelta el agarre y vuelve a su distancia.";
       }
-      if (laOtra == Tactic.keepDistance && rng.nextInt(100) < 30) {
+      if (laOtra == Tactic.keepDistance && _logra(dominated, dominator, laOtra, 30)) {
         currentState = FightState.standing;
         return "${dominated.name} se zafa del agarre y vuelve a su distancia.";
       }
-      if (suTactica == Tactic.takedownHeavy && action >= 35 && action < 70 && rng.nextBool()) action = 99;
-      if (suTactica == Tactic.seekKnockout && action >= 70 && rng.nextBool()) action = 50;
-      if (laOtra == Tactic.takedownHeavy && action >= 35 && rng.nextInt(100) < 40) {
+      if (suTactica == Tactic.takedownHeavy && action >= 35 && action < 70 && _logra(dominator, dominated, suTactica, 50)) action = 99;
+      if (suTactica == Tactic.seekKnockout && action >= 70 && _logra(dominator, dominated, suTactica, 50)) action = 50;
+      if (laOtra == Tactic.takedownHeavy && action >= 35 && _logra(dominated, dominator, laOtra, 40)) {
         aDominates ? derribosIntentadosB++ : derribosIntentadosA++;
         dominated.currentStamina -= 2.0;
         deAbajo = "\n${dominated.name} intenta tirarle desde el agarre, sin premio.";
@@ -2147,12 +2169,14 @@ String _executeStriking(
     // Lo que quiere cada uno en el suelo.
     final Tactic arriba = aHasInitiative ? tA : tB, debajo = aHasInitiative ? tB : tA;
     final bool quiereSalir = debajo == Tactic.keepDistance || debajo == Tactic.seekKnockout;
+    // Cuanto más le saca, más fácil le sale lo que quiere.
+    final double mandoArriba = mandoDelPlan(top, bottom, arriba), mandoAbajo = mandoDelPlan(bottom, top, debajo);
 
-    if (defBottom > ctrlTop + (quiereSalir ? 5 : 15)) {
+    if (defBottom > ctrlTop + (quiereSalir ? 15 - (20 * mandoAbajo).round() : 15)) {
       currentState = FightState.standing;
       _groundStaleMinutes = 0;
       return "${bottom.name} explota con las caderas y logra ponerse de pie.";
-    } else if (defBottom > ctrlTop + (debajo == Tactic.takedownHeavy ? 0 : 5)) {
+    } else if (defBottom > ctrlTop + (debajo == Tactic.takedownHeavy ? 5 - (10 * mandoAbajo).round() : 5)) {
       currentState = FightState.groundMount;
       aHasInitiative = !aHasInitiative;
       _groundStaleMinutes = 0;
@@ -2173,13 +2197,13 @@ String _executeStriking(
     // todo control y codos, con la llave como amenaza de fondo.
     int subUrgency = top.submissions > 85 ? 36 : 23;
     // Quien quiere la pelea de pie no se queda encima.
-    if (arriba == Tactic.keepDistance && rng.nextInt(100) < 55) {
+    if (arriba == Tactic.keepDistance && _logra(top, bottom, arriba, 55)) {
       currentState = FightState.standing;
       _groundStaleMinutes = 0;
       return "${top.name} se levanta: quiere la pelea de pie, y deja que ${bottom.name} se ponga en guardia.";
     }
     // El del derribo busca mejorar la posición; el del KO, pegar desde arriba.
-    final int pasar = arriba == Tactic.takedownHeavy ? 40 : (arriba == Tactic.seekKnockout ? 12 : 25);
+    final int pasar = arriba == Tactic.takedownHeavy ? 25 + (30 * mandoArriba).round() : (arriba == Tactic.seekKnockout ? 12 : 25);
     if (arriba == Tactic.seekKnockout) subUrgency = subUrgency ~/ 2;
 
     if (action < pasar && currentState != FightState.groundBack) {

@@ -216,20 +216,29 @@ class _Montador {
 
   /// Lo que intenta cada uno (0 eres tú).
   List<Tactic> planes = kSinPlan;
+  List<double> mandos = kIgualados;
   bool get _conPlan => planes[0] != Tactic.balanced || planes[1] != Tactic.balanced;
 
   /// De pie, cada uno como quiere pelear: el que presiona va encima, el de la
-  /// distancia se sale y da vueltas, y el del derribo amaga a las piernas.
+  /// distancia se sale y da vueltas, y el del derribo amaga a las piernas. A
+  /// quien le saca ventaja al otro le sale más veces y se le nota más.
   _Par _bregaDelPlan(int vez) {
+    bool leSale(int q) => planes[q] != Tactic.balanced && (vez * 3 + q * 5) % 10 < mandos[q] * 14;
     (double, _Postura) de(int q) {
       final int v = vez + q * 2;
+      final double m = mandos[q];
+      // Si el otro le está imponiendo lo suyo, se cubre y recula.
+      if (!leSale(q)) {
+        final bool leAprietan = planes[1 - q] == Tactic.seekKnockout && leSale(1 - q);
+        return (leAprietan ? 0.36 : 0.34, leAprietan ? [_atrasP, _bloqueoP][v % 2] : _guardia(0, 1, v.isEven ? 1 : 0));
+      }
       return switch (planes[q]) {
         Tactic.seekKnockout => (
-            0.25,
+            0.34 - 0.18 * m,
             [_cargaP, _guardia(0, 1, 1).con(tronco: 20, cabeza: 8), _jabP.con(hD: 70, cD: 130, tronco: 16), _agacheP.con(tronco: 30, y: 0.43)][v % 4]
           ),
         Tactic.keepDistance => (
-            0.46,
+            0.34 + 0.24 * m,
             [_atrasP, _guardia(0, 1, 1), _jabLargoP.con(hD: 82, cD: 112, tronco: 14), _ladeoP][v % 4]
           ),
         Tactic.takedownHeavy => (
@@ -246,18 +255,21 @@ class _Montador {
   }
 
   /// El que presiona lleva al otro andando hacia el borde; el de la distancia
-  /// se sale de él en cuanto puede.
+  /// se sale de él en cuanto puede. Manda el que más ventaja tenga.
   void _mandaElPlan(double ms, int vez) {
     if (pared == 0) {
       for (int q = 0; q < 2; q++) {
-        if (planes[q] == Tactic.seekKnockout && planes[1 - q] != Tactic.seekKnockout && vez % 3 == 1) {
+        if (planes[q] == Tactic.seekKnockout &&
+            planes[1 - q] != Tactic.seekKnockout &&
+            mandos[q] >= 0.35 &&
+            vez % (mandos[q] > 0.65 ? 2 : 3) == 1) {
           arrimar(ms, q == 0 ? 1 : -1);
         }
       }
       return;
     }
     final int acorralado = pared > 0 ? 1 : 0;
-    if (planes[acorralado] == Tactic.keepDistance) arrimar(ms, 0);
+    if (planes[acorralado] == Tactic.keepDistance && mandos[acorralado] >= mandos[1 - acorralado] - 0.1) arrimar(ms, 0);
   }
 
   /// Cómo se planta cada uno (sale de la pelea) y por dónde empieza a amagar.
@@ -1384,8 +1396,8 @@ class _Montador {
     if (!entra) return;
     _seguidos = q == _ultimoQuePega ? _seguidos + 1 : 1;
     _ultimoQuePega = q;
-    final bool aprieta = planes[q] == Tactic.seekKnockout;
-    final bool escurre = planes[1 - q] == Tactic.keepDistance;
+    final bool aprieta = planes[q] == Tactic.seekKnockout && mandos[q] >= 0.4;
+    final bool escurre = planes[1 - q] == Tactic.keepDistance && mandos[1 - q] >= 0.5;
     if (_seguidos >= (aprieta ? 2 : (escurre ? 4 : 3)) && (aprieta || turno('acorrala', s.asalto).isEven)) {
       arrimar(s.ms, q == 0 ? 1 : -1);
       cartel(s.ms, _lugarDelOnline.esRing

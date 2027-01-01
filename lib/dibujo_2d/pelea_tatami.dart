@@ -643,6 +643,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       ..rumbo = _estado.rumbo
       ..conBorde = _lugarDe2D(widget.deporte) != LugarDelVideo.tapiz
       ..planes = tramo?.planes ?? kSinPlan
+      ..mandos = tramo?.mandos ?? kIgualados
       ..pared = _estado.pared
       ..corre = _estado.corre
       ..lugar = _estado.lugar
