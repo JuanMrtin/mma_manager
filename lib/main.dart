@@ -4860,6 +4860,10 @@ class _FightScreenState extends State<FightScreen>
             sangra: [_mk.isBleedingA, _mk.isBleedingB],
           ),
           if (_rotulo case final r?) _vistaRotulo(r, arriba: true),
+          // En el descanso, encima del dibujo, que está quieto: qué ha salido de
+          // lo que mandaste (y, antes de salir, con qué plan vas). Ahí no le
+          // quita alto a nada en los móviles bajos.
+          if (_consejoPendiente && !_mk.isFinished) _vistaParte(),
         ]),
       ),
       SizedBox(
@@ -4889,6 +4893,37 @@ class _FightScreenState extends State<FightScreen>
         ),
       ),
     ]);
+  }
+
+  Widget _vistaParte() {
+    final List<String> lineas =
+        engine.asaltos.isEmpty ? [if (widget.plan != null) _lineaDelPlan(widget.plan!)] : _parte;
+    if (lineas.isEmpty) return const SizedBox.shrink();
+    return Positioned(
+      left: 8,
+      right: 8,
+      bottom: 4,
+      child: IgnorePointer(
+        child: Container(
+          key: const Key('parteDelAsalto'),
+          color: AppColors.surface.withValues(alpha: 0.92),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Icon(Icons.flag_outlined, size: 14, color: AppColors.gold),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                for (final String linea in lineas)
+                  Tx(linea,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTheme.body(size: 11.5, color: AppColors.gold, height: 1.25)),
+              ]),
+            ),
+          ]),
+        ),
+      ),
+    );
   }
 
   /// Lo que de verdad hace cada táctica en el motor, en una línea.
@@ -4921,23 +4956,6 @@ class _FightScreenState extends State<FightScreen>
               ? (entrenas ? 'VESTUARIO · ¿QUÉ LE DICES ANTES DE SALIR?' : 'VESTUARIO · ¿CÓMO SALES?')
               : (entrenas ? 'DESCANSO · ¿QUÉ LE DICES?' : 'DESCANSO · ¿QUÉ HACES ESTE ASALTO?'),
           style: AppTheme.label(size: 9.5, color: AppColors.gold)),
-      // Qué ha salido de lo que mandaste (y, antes de salir, con qué plan vas).
-      if (vestuario ? widget.plan != null : _parte.isNotEmpty) ...[
-        const SizedBox(height: 5),
-        Row(key: const Key('parteDelAsalto'), crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Icon(Icons.flag_outlined, size: 14, color: AppColors.gold),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              for (final String linea in vestuario ? [_lineaDelPlan(widget.plan!)] : _parte)
-                Tx(linea,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.body(size: 11.5, color: AppColors.gold, height: 1.25)),
-            ]),
-          ),
-        ]),
-      ],
       const SizedBox(height: 6),
       Row(children: [
         _botonConsejo(ConsejoDeEsquina.respira, Icons.air, sugerido),
