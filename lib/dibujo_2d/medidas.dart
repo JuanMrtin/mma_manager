@@ -296,19 +296,7 @@ _Movimiento _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos
           suelo('suelo salto', max((h.cadera - p.cadera).distance, (h.cabeza - p.cabeza).distance) / paso * 1000);
           // Darse la vuelta de golpe: el lado cambia en un fotograma y se ve.
           final double gira = [(h.cabeza - p.cabeza).distance, (h.pieD - p.pieD).distance, (h.pieT - p.pieT).distance].reduce(max);
-          if ((h.mira - p.mira).abs() > 1.2 && gira > 0.16) {
-            suelo('suelo espejo', 1);
-            if (++_espejos <= 14) {
-              String o(Offset v) => '${v.dx.toStringAsFixed(2)},${v.dy.toStringAsFixed(2)}';
-              String j(_Huesos u) => 'm${u.mira.toStringAsFixed(1)} cab ${o(u.cabeza)} cad ${o(u.cadera)} rD ${o(u.rodillaD)} pD ${o(u.pieD)} rT ${o(u.rodillaT)} pT ${o(u.pieT)}';
-              print('ESP q$q $caso $donde ms${ms.round()} ANTES ${j(p)}');
-              print('ESP q$q DESPU ${j(h)}');
-              final (_Postura x, _Postura y, _) = mov.en(ms / total);
-              final (_Postura xa, _Postura ya, _) = mov.en((ms - paso) / total);
-              String pp(_Postura w) => 'm${w.mira.toStringAsFixed(1)} x${w.x.toStringAsFixed(2)} y${w.alto.toStringAsFixed(2)} tr${w.tronco.round()} ca${w.cabeza.round()} hD${w.hD.round()} cD${w.cD.round()} hT${w.hT.round()} cT${w.cT.round()} mD${w.mD.round()} rD${w.rD.round()} mT${w.mT.round()} rT${w.rT.round()}';
-              print('ESP q$q POST ${pp(q == 0 ? xa : ya)} => ${pp(q == 0 ? x : y)}');
-            }
-          }
+          if ((h.mira - p.mira).abs() > 1.2 && gira > 0.16) suelo('suelo espejo', 1);
         }
         final double dx = h.cabeza.dx - h.cadera.dx;
         if (h.cabeza.dy > -0.3 && h.cadera.dy > -0.24) {
@@ -328,5 +316,3 @@ _Movimiento _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos
   }
   return mov;
 }
-
-int _espejos = 0;
