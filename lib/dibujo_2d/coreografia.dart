@@ -189,8 +189,8 @@ class _Montador {
   /// La manera de estar en la posición.
   int ver = 0;
 
-  /// La escena del suelo, en espejo (ver [_comoEstabanTumbados]).
-  bool alReves = false;
+  /// Cómo acabó lo de antes: lo siguiente se monta del lado que menos mueva.
+  _Par? ultima;
 
   /// Si aquí hay borde contra el que quedarse (en el tapiz, no), quién está
   /// contra él (-1 el de la izquierda, 1 el de la derecha, 0 nadie) y cuánto
@@ -335,33 +335,39 @@ class _Montador {
 
   _Capas _capasDelSuelo() => sitio == _Sitio.suelo && arriba == 1 ? _Capas.receptorDelante : _Capas.normal;
 
-  /// Cómo están cuando nadie hace nada.
-  /// Elige la manera de estar en el suelo más parecida a la de la última
-  /// clave, para que volver a la postura de reposo no sea un salto.
+  /// Elige la manera de estar en el suelo más parecida a como están, para que
+  /// volver a la postura de reposo no sea cambiarse de sitio.
   void verComoEstan() {
     if (claves.isEmpty || sitio != _Sitio.suelo) return;
     final _Par u = (claves.last.a, claves.last.r);
-    final double ux = (u.$1.x + u.$2.x) / 2;
+    if (!_conAlguienAbajo(u)) return;
     double lejos(int v) {
-      final _Par p = _lados(arriba, _enElSuelo(posSuelo, v).$1, _enElSuelo(posSuelo, v).$2);
-      final double px = (p.$1.x + p.$2.x) / 2;
-      double una(_Postura de, _Postura a) =>
-          ((de.x - ux) - (a.x - px)).abs() + (de.alto - a.alto).abs() * 2 + (de.mira - a.mira).abs();
-      return una(u.$1, p.$1) + una(u.$2, p.$2);
+      final _Par b = _enElSuelo(posSuelo, v);
+      final _Par p = _lados(arriba, b.$1, b.$2);
+      return min(_cuesta(u, p), _cuesta(u, _enEspejo(p)) + 0.25);
     }
 
     int mejor = ver;
+    double menos = lejos(ver);
     for (int v = ver + 1; v < ver + 6; v++) {
-      if (lejos(v) < lejos(mejor) - 0.05) mejor = v;
+      final double d = lejos(v);
+      if (d < menos - 0.4) (mejor, menos) = (v, d);
     }
     ver = mejor;
   }
 
+  /// Cómo están cuando nadie hace nada.
   _Par neutro() => switch (sitio) {
         _Sitio.pie => (_mover(_suPlante(_base(-0.30), plante0), rumbo), _mover(_suPlante(_base(0.30, -1), plante1), rumbo)),
         _Sitio.clinch => (_mover(_clinchP.en(-0.17), rumbo), _mover(_clinchP.en(0.17, -1), rumbo)),
-        _Sitio.suelo => _lados(arriba, _enElSuelo(posSuelo, ver).$1, _enElSuelo(posSuelo, ver).$2),
+        _Sitio.suelo => _reposoEnElSuelo(),
       };
+
+  _Par _reposoEnElSuelo() {
+    verComoEstan();
+    final _Par b = _enElSuelo(posSuelo, ver);
+    return _lados(arriba, b.$1, b.$2);
+  }
 
   /// Entrando a por el otro, aunque todavía estén de pie.
   bool abrazando = false;
@@ -384,7 +390,7 @@ class _Montador {
     corre += (meta - corre).clamp(-0.95 * pasa, 0.95 * pasa);
     // Nadie aparece en otro sitio: al darse la vuelta, un raspado o un pase
     // cambiaban de lado de golpe. Lo que sobre se deshace poco a poco.
-    p = _comoEstabanTumbados(p);
+    p = _comoEstaban(p);
     final double medio = (p.$1.x + p.$2.x) / 2;
     // En la lona el que está debajo no resbala: manda su sitio, y el de arriba
     // se mueve alrededor.
@@ -437,39 +443,37 @@ class _Montador {
         rodea: cuello ? de : null));
   }
 
-  /// Tumbado, nadie cambia de golpe de lado la cabeza: si la postura que viene
-  /// le pone al revés de como ha caído (al acabar una proyección se veía dar
-  /// la vuelta sobre sí mismo), la escena entera se monta en espejo, y así
-  /// sigue hasta que se levantan.
-  _Par _comoEstabanTumbados(_Par p) {
-    if (sitio != _Sitio.suelo && p.$1.alto >= _altoDeAbajo && p.$2.alto >= _altoDeAbajo) {
-      alReves = false;
-      return p;
-    }
-    _Par espejo(_Par q) {
-      final double medio = (q.$1.x + q.$2.x) / 2;
-      _Postura una(_Postura r) => r.en(2 * medio - r.x, -r.mira);
-      return (una(q.$1), una(q.$2));
-    }
+  /// En la lona nada se vuelve del revés: si la postura que viene se parece
+  /// más a la de antes vista en un espejo (al acabar una proyección se veía a
+  /// los dos dar la vuelta sobre sí mismos), se monta en espejo.
+  _Par _comoEstaban(_Par p) {
+    final _Par? antes = claves.isEmpty ? ultima : (claves.last.a, claves.last.r);
+    if (antes == null || !_conAlguienAbajo(antes) || !_conAlguienAbajo(p)) return p;
+    final _Par otra = _enEspejo(p);
+    return _cuesta(antes, otra) < _cuesta(antes, p) - 0.25 ? otra : p;
+  }
 
-    double lado(_Postura q) {
-      if (q.alto > 0.16) return 0;
-      final _Huesos h = _Huesos.de(q);
-      final double dx = h.cabeza.dx - h.cadera.dx;
-      return dx.abs() > 0.2 ? dx.sign : 0;
-    }
+  bool _conAlguienAbajo(_Par p) => min(p.$1.alto, p.$2.alto) < _altoDeAbajo;
 
-    if (claves.isNotEmpty) {
-      final _Clave u = claves.last;
-      final int abajo = arriba == 0 ? 1 : 0;
-      for (final int i in [abajo, 1 - abajo]) {
-        final double antes = lado(i == 0 ? u.a : u.r), ahora = lado(i == 0 ? p.$1 : p.$2);
-        if (antes == 0 || ahora == 0) continue;
-        alReves = antes != ahora;
-        break;
-      }
+  _Par _enEspejo(_Par q) {
+    final double medio = (q.$1.x + q.$2.x) / 2;
+    _Postura una(_Postura r) => r.en(2 * medio - r.x, -r.mira);
+    return (una(q.$1), una(q.$2));
+  }
+
+  /// Cuánto hay que moverse de una pareja a otra, mirando desde el medio de
+  /// los dos. El que está debajo pesa el doble.
+  double _cuesta(_Par de, _Par a) {
+    final List<_Huesos> x = [_Huesos.de(de.$1), _Huesos.de(de.$2)], y = [_Huesos.de(a.$1), _Huesos.de(a.$2)];
+    final Offset mx = Offset((x[0].cadera.dx + x[1].cadera.dx) / 2, 0), my = Offset((y[0].cadera.dx + y[1].cadera.dx) / 2, 0);
+    double suma = 0;
+    for (int i = 0; i < 2; i++) {
+      final _Huesos p = x[i], q = y[i];
+      double entre(Offset u, Offset v) => (u - mx - (v - my)).distance;
+      final double una = entre(p.cadera, q.cadera) + entre(p.cabeza, q.cabeza) + (entre(p.pieD, q.pieD) + entre(p.pieT, q.pieT)) * 0.3;
+      suma += i == (arriba == 0 ? 1 : 0) ? una * 2 : una;
     }
-    return alReves ? espejo(p) : p;
+    return suma;
   }
 
   /// Dónde está el de debajo (sin contar lo corrido al borde).
@@ -497,7 +501,7 @@ class _Montador {
     final bool va = _cambiaDeCabeza(u.a, p.$1), vb = _cambiaDeCabeza(u.r, p.$2);
     // Solo cuando hay tiempo y nadie viene por el aire: en un volteo o un
     // suplex se gira rodando, y levantarse a medio camino era un salto.
-    if (!(va || vb) || (t - t0) * total < 600) return;
+    if (!(va || vb) || (t - t0) * total < 220) return;
     if ([u.a, u.r, p.$1, p.$2].any((q) => q.alto > 0.5)) return;
     for (final (double f, bool girado) in const [(0.3, false), (0.7, true)]) {
       _Postura medio(_Postura de, _Postura a, bool gira) {
