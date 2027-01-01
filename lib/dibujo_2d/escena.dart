@@ -564,6 +564,23 @@ Offset _dondeToca(_Huesos h, Offset p, double radio) {
   return mejor.$1 + u * (mejor.$2 + radio);
 }
 
+/// Lo que le falta a algo de [radio] en [p] para tocar a [h]: 0 si ya toca.
+double _huecoHasta(_Huesos h, Offset p, double radio) {
+  final Offset sitio = _dondeToca(h, p, radio);
+  final Offset eje = h.cuello - h.cadera;
+  final List<(Offset, double)> sitios = [
+    (h.cabeza + h.frente * 0.01, 0.078),
+    (h.cadera + eje * 0.74, 0.085),
+    (h.cadera + eje * 0.36, 0.08),
+    (Offset.lerp(h.cadera, h.rodillaD, 0.55)!, 0.06),
+  ];
+  // Dentro del cuerpo también es tocar.
+  for (final s in sitios) {
+    if ((s.$1 - p).distance <= s.$2 + radio) return 0;
+  }
+  return (sitio - p).distance;
+}
+
 // ── Las posturas ──
 // Todas mirando a la derecha; `en(x, mira)` las coloca.
 

@@ -214,7 +214,7 @@ void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, Strin
     final (_Huesos a, _Huesos b) = g.tocar(go.t, a0, b0, crudo);
     final Offset mano = (go.delActor ? a : b).parte(go.parte);
     final _Huesos otro = go.delActor ? b : a;
-    final double hueco = (_dondeToca(otro, mano, _radioDe(go.parte)) - mano).distance;
+    final double hueco = _huecoHasta(otro, mano, _radioDe(go.parte));
     String donde = 'entre';
     for (final s in sucesos) {
       if (s.ms <= go.t * total && go.t * total < s.fin) donde = s.accion.name;
