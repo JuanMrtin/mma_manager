@@ -231,9 +231,6 @@ Future<void> _carrera(String cual, int semilla, int anos, Map<String, (int, Stri
       } else {
         sin++;
         peorSin = max(peorSin, sin);
-        if (sin % 100 == 60) {
-          print('ESPERA $sin ${m.year}/${m.month} vive ${m.deportePrincipal} liga ${m.currentLeague?.acronym} prof ${m.isProfessional} oferta ${m.currentOffer != null} contrato ${m.currentLeagueOffer != null} lesion ${m.injuredWeeks} firmada ${m.scheduledFight?.opponent.name} #${f.rank} pausa ${m.universo.pausa != null} fuera ${m.estasFuera} | ${m.socialNewsFeed.take(3).join(' | ')}');
-        }
       }
       if (m.isRetired) break;
       if (m.haySobre) m.abrirElSobre();
