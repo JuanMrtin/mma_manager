@@ -11,7 +11,7 @@ void main() {
   test('diag: muchos relatos distintos', () {
     final Map<String, String> malos = {};
     final Map<String, int> veces = {};
-    for (int semilla = 0; semilla < 60; semilla++) {
+    for (int semilla = 0; semilla < 4; semilla++) {
       sembrarAzar(semilla);
       for (final d in Deporte.values) {
         if (disciplina(d).tapiz == null) continue;

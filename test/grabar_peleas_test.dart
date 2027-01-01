@@ -17,6 +17,8 @@
 // es con el otro en la lona sin defenderse.
 // El que gana sigue pegando hasta que el árbitro le separa, y los movimientos
 // ya no dan saltos.
+// El que cae, cae en el mismo golpe (sin conteo en la MMA) y todo golpe que
+// suma llega a tocar.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;

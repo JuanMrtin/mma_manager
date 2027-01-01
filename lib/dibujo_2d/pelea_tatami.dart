@@ -597,6 +597,8 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         Accion.rodilla ||
         Accion.golpeEnElSuelo =>
           s.zona,
+        // El golpe del K.O. va dentro del final.
+        Accion.finDeLaPelea when (s.variante ?? 0) >= 5 => s.zona,
         _ => null,
       };
 
