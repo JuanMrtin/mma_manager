@@ -2551,7 +2551,10 @@ extension _Gestos on _Montador {
         k(0.64, _puenteP.en(0.04), _alzadoAltoP.con(tronco: -160, y: 0.80, mD: 150, rD: 130, mT: 120, rT: 100).en(-0.14, -1),
             curva: Curves.easeIn);
         ruido(0.6, Sfx.whoosh);
-        k(0.72, _puenteP.con(y: 0.22).en(0.06), _lonaP.con(mD: 140, rD: 100).en(-0.30), curva: Curves.easeInQuad);
+        // Cae de hombros, mirando al mismo lado: si se le da la vuelta aquí, la
+        // cabeza barre por debajo de la lona.
+        k(0.72, _puenteP.con(y: 0.22).en(0.06),
+            _cayendoP.con(y: 0.30, tronco: -150, mD: 140, rD: 100, mT: 110, rT: 70).en(-0.30, -1), curva: Curves.easeInQuad);
         cae(0.72, 1);
         ruido(0.72, Sfx.crowd, vibra: true);
         plano(ini + d * 0.70, zoom: 1.28);
