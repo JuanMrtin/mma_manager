@@ -35,7 +35,7 @@ Future<void> _fuente() async {
 
 void main() {
   testWidgets('diag: tiras', (tester) async {
-    const Deporte g = Deporte.combateDeSuelo, j = Deporte.jiujitsu, gr = Deporte.grecorromana;
+    const Deporte g = Deporte.combateDeSuelo;
     const FightState guardia = FightState.groundGuard, lado = FightState.groundSideControl;
     const FightState monta = FightState.groundMount, espalda = FightState.groundBack;
     final List<_Caso> casos = [
