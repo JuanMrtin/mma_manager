@@ -41,3 +41,7 @@ PT: Sem cinturão em jogo: é uma conta pendente, não uma luta pelo título.
 ES: Cuenta pendiente  ·  sin cinturón
 EN: Unfinished business  ·  no belt
 PT: Conta pendente  ·  sem cinturão
+
+ES: Plan del campamento
+EN: Camp game plan
+PT: Plano do camp
