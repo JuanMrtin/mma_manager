@@ -244,16 +244,6 @@ _Movimiento _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos
     for (final s in sucesos) {
       if (s.ms <= go.t * total && go.t * total < s.fin) donde = s.accion.name;
     }
-    if (hueco > 0.05 && go.parte.name == 'codoT') {
-      String pos(_Postura p) => 'x${p.x.toStringAsFixed(2)} y${p.alto.toStringAsFixed(2)} m${p.mira.toStringAsFixed(1)} tr${p.tronco.round()} ca${p.cabeza.round()} hT${p.hT.round()} cT${p.cT.round()}';
-      print('DEP codo $caso ms${(go.t * total).round()} hueco $hueco delActor ${go.delActor} suelo ${go.suelo}');
-      for (final c in m.claves) {
-        final double cms = c.t * total;
-        if (cms > go.t * total - 900 && cms < go.t * total + 400) print('DEP clave ${cms.round()} A ${pos(c.a)} | R ${pos(c.r)}');
-      }
-      final (_Postura x, _Postura y, _) = mov.en(go.t);
-      print('DEP pinta A ${pos(x)} | R ${pos(y)}');
-    }
     final String clave = 'no toca|$donde ${go.parte.name}';
     final (double, String)? p = peor[clave];
     if (p == null || hueco > p.$1) peor[clave] = (hueco, '$donde ${go.parte.name} $caso');
@@ -321,13 +311,8 @@ _Movimiento _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos
       final String de = q == 2 ? 'arbitro' : 'luchador';
       anota('$de cadera', (h.cadera - p.cadera).distance / paso * 1000);
       anota('$de cabeza', (h.cabeza - p.cabeza).distance / paso * 1000);
-      if (q == 2 && (h.cabeza - p.cabeza).distance / paso * 1000 > 6) {
-        print('DEP juez $caso $donde ms${ms.round()} cab ${p.cabeza} -> ${h.cabeza} cad ${p.cadera} -> ${h.cadera} mira ${p.mira} -> ${h.mira}');
-        for (final c in m.claves) {
-          final double cms = c.t * total;
-          final _Postura? j = c.arbitro;
-          if (cms > ms - 600 && cms < ms + 300 && j != null) print('DEP claveJ ${cms.round()} x${j.x.toStringAsFixed(2)} y${j.alto.toStringAsFixed(2)} m${j.mira.toStringAsFixed(1)} tr${j.tronco.round()}');
-        }
+      if (q == 2 && caso.startsWith('pelea2 ') && ms > 9600 && ms < 11000) {
+        print('DEP juez $donde ms${ms.round()} cab ${p.cabeza.dx.toStringAsFixed(2)},${p.cabeza.dy.toStringAsFixed(2)} -> ${h.cabeza.dx.toStringAsFixed(2)},${h.cabeza.dy.toStringAsFixed(2)} cad ${h.cadera.dx.toStringAsFixed(2)} v ${((h.cabeza - p.cabeza).distance / paso * 1000).toStringAsFixed(1)}');
       }
     }
     antes = ahora;

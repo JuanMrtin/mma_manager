@@ -431,6 +431,7 @@ class _Montador {
       final double x = (juez.x + corre) * (1 - k) + lejos * k;
       juez = juez.en(x.clamp(-1.4, 1.4), k > 0.5 ? (corre > 0 ? 1 : -1) : juez.mira);
     }
+    if (juez.x.abs() < 1.5) print('DEPK ms${ms.round()} juez ${juez.x.toStringAsFixed(2)} tr${juez.tronco.round()} arb ${arbitro?.x.toStringAsFixed(2)} ancla ${ancla.toStringAsFixed(2)} corre ${corre.toStringAsFixed(2)} A ${p.$1.x.toStringAsFixed(2)} R ${p.$2.x.toStringAsFixed(2)}');
     _juezX = juez.x;
     final _Par puestos = _dentro(_mover(p.$1, corre + ancla), _mover(p.$2, corre + ancla));
     lugar = (puestos.$1.x + puestos.$2.x) / 2 - corre;
