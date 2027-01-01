@@ -141,7 +141,9 @@ void main() {
     expect(t.crucesPendientes.length, 4);
     expect(m.motivoParaNoTorneo(peso, 4), isNotNull, reason: 'uno a la vez');
     final int premio = t.premio;
-    for (int mes = 0; mes < 12 && _p(m).torneo != null; mes++) {
+    // Con una plantilla corta, entre las bajas y que un evento pide dos peleas,
+    // un cuadro de ocho puede pasar del año (medido: de 7 a 17 meses).
+    for (int mes = 0; mes < 24 && _p(m).torneo != null; mes++) {
       _sanos(m);
       // La propuesta pone primero los cruces del torneo y rellena con los demás
       // (un evento necesita dos peleas, y la final es una).
