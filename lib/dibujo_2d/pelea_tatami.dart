@@ -100,6 +100,7 @@ class _Seguimos {
   /// empieza como ha acabado esto, no en otra postura.
   int ver = 0;
   _Par? ultima;
+  bool alReves = false;
 
   /// Cómo han quedado (solo lo usa la medida de las pruebas).
   List<_Huesos?>? ultimos;
@@ -659,6 +660,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       ..lugar = _estado.lugar
       ..ver = _estado.ver
       ..ultima = _estado.ultima
+      ..alReves = _estado.alReves
       ..plante0 = _semillaDeLaPelea('${widget.yo}|${widget.rival}|a') % 5
       ..plante1 = _semillaDeLaPelea('${widget.yo}|${widget.rival}|b') % 5
       ..desfase = _semillaDeLaPelea('${widget.rival}|${widget.yo}') % 28
@@ -723,6 +725,7 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       ..lugar = m.lugar
       ..ver = m.ver
       ..ultima = m.claves.isEmpty ? null : (m.claves.last.a, m.claves.last.r)
+      ..alReves = m.alReves
       ..reloj = _estado.reloj + total;
     m.planos.sort((a, b) => a.t.compareTo(b.t));
     m.apuro.sort((a, b) => a.$1.compareTo(b.$1));

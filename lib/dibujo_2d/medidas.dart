@@ -129,6 +129,7 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
     ..lugar = estado.lugar
     ..ver = estado.ver
     ..ultima = estado.ultima
+    ..alReves = estado.alReves
     ..plante0 = pelea % 5
     ..plante1 = (pelea ~/ 5) % 5
     ..desfase = pelea % 28
@@ -183,6 +184,7 @@ void _montaYMide(Peores2D peor, _Seguimos estado, List<Suceso> sucesos, Deporte?
     ..lugar = m.lugar
     ..ver = m.ver
     ..ultima = m.claves.isEmpty ? null : (m.claves.last.a, m.claves.last.r)
+    ..alReves = m.alReves
     ..reloj = estado.reloj + total;
   final _Movimiento mov = _recorre(peor, m, total, sucesos, caso);
   // De una línea a la siguiente tampoco se salta.

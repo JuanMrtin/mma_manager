@@ -192,6 +192,9 @@ class _Montador {
   /// Cómo acabó lo de antes: lo siguiente se monta del lado que menos mueva.
   _Par? ultima;
 
+  /// La escena va en espejo: se mantiene hasta que lo contrario mueva menos.
+  bool alReves = false;
+
   /// Si aquí hay borde contra el que quedarse (en el tapiz, no), quién está
   /// contra él (-1 el de la izquierda, 1 el de la derecha, 0 nadie) y cuánto
   /// se han corrido los dos hacia allí.
@@ -451,9 +454,15 @@ class _Montador {
   /// los dos dar la vuelta sobre sí mismos), se monta en espejo.
   _Par _comoEstaban(_Par p) {
     final _Par? antes = claves.isEmpty ? ultima : (claves.last.a, claves.last.r);
-    if (antes == null || !_conAlguienAbajo(antes) || !_conAlguienAbajo(p)) return p;
-    final _Par otra = _enEspejo(p);
-    return _cuesta(antes, otra) < _cuesta(antes, p) - 0.25 ? otra : p;
+    if (antes == null || !_conAlguienAbajo(antes) || !_conAlguienAbajo(p)) {
+      if (!_conAlguienAbajo(p)) alReves = false;
+      return alReves ? _enEspejo(p) : p;
+    }
+    final _Par vuelta = _enEspejo(p);
+    final _Par sigue = alReves ? vuelta : p, cambia = alReves ? p : vuelta;
+    if (_cuesta(antes, cambia) >= _cuesta(antes, sigue) - 0.25) return sigue;
+    alReves = !alReves;
+    return cambia;
   }
 
   bool _conAlguienAbajo(_Par p) => min(p.$1.alto, p.$2.alto) < _altoDeAbajo;
