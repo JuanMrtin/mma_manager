@@ -124,7 +124,8 @@ class Suceso {
   int get dura => ((_propio?.ms ?? accion.ms) * ritmo).round();
 
   /// En qué parte de la animación pasa lo que cuenta.
-  double get momento => _propio?.momento ?? accion.momento;
+  double get momento =>
+      _propio?.momento ?? (accion == Accion.finDeLaPelea && (variante ?? 0) >= 5 ? 0.06 : accion.momento);
   int get fin => ms + dura;
   int get asalto => 1;
 }

@@ -880,6 +880,8 @@ Gesto? gestoDe(String tecnica, String frase) {
   return null;
 }
 
+const Set<Gesto> _barridos = {Gesto.barridoDeTobillo, Gesto.kouchi, Gesto.piernaHastaLaAxila, Gesto.barridoConCintura};
+
 extension _Gestos on _Montador {
   void gesto(Suceso s, bool cierra) {
     final Gesto g = s.gesto!;
@@ -898,7 +900,9 @@ extension _Gestos on _Montador {
         clave(ini + d * f, _lados(q, _mover(a, x), _mover(b, x)),
             curva: curva, capas: delante ? (q == 0 ? _Capas.receptorDelante : _Capas.normal) : null);
     void pega(double f, _Parte parte, double fuerza, [int? quien]) {
-      golpe(ini + d * f, parte, fuerza, quien ?? q);
+      // Las patadas con la pierna de delante llegan a tocar; los barridos van
+      // al tobillo y se quedan donde están.
+      golpe(ini + d * f, parte, fuerza, quien ?? q, apunta: parte == _Parte.pieD && !_barridos.contains(g));
       if (parte == _Parte.manoT || parte == _Parte.codoT) suelta = q;
     }
 

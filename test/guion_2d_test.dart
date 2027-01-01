@@ -135,6 +135,7 @@ final Map<String, List<_Caso>> _laminas = {
     _c('de la espalda', [(1, Accion.levantarse)], empieza: FightState.groundBack),
     _c('el arbitro', [(1, Accion.levantarse)], empieza: FightState.groundGuard, variante: 9),
     _c('caida', [(0, Accion.caida)]),
+    _c('caida y encima', [(0, Accion.caida)], variante: 8, acaba: FightState.groundGuard),
     _c('caida otra', [(0, Accion.caida), (0, Accion.caida)]),
     _c('derribo y arriba', [(0, Accion.derribo), (1, Accion.levantarse)], acaba: FightState.groundGuard),
   ],
