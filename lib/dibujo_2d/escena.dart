@@ -481,17 +481,20 @@ extension _Toque on _Huesos {
     final double alto = d.dy.abs();
     final double llega = alto >= alcance ? 0 : sqrt(alcance * alcance - alto * alto);
     final double falta = (d.dx.abs() - llega).clamp(0.0, 0.4);
-    if (falta <= 0) return this;
-    final Offset paso = Offset(d.dx.sign * falta * peso, 0);
+    // Y a uno en la lona, con el brazo o el codo, además se vuelca sobre él.
+    final bool brazo = parte == _Parte.manoD || parte == _Parte.manoT || parte == _Parte.codoT;
+    final double baja = brazo && d.dy > alcance ? (d.dy - alcance).clamp(0.0, 0.18) * peso : 0;
+    if (falta <= 0 && baja <= 0) return this;
+    final Offset paso = Offset(d.dx.sign * falta * peso, 0), abajo = paso + Offset(0, baja);
     _Huesos h = _Huesos(
         cadera + paso,
-        cuello + paso,
-        hombro + paso,
-        cabeza + paso,
-        codoD + paso,
-        punoD + paso,
-        codoT + paso,
-        punoT + paso,
+        cuello + abajo,
+        hombro + abajo,
+        cabeza + abajo,
+        codoD + abajo,
+        punoD + abajo,
+        codoT + abajo,
+        punoT + abajo,
         rodillaD + paso,
         pieD + paso,
         puntaD + paso,
