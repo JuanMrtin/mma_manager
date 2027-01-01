@@ -158,7 +158,8 @@ Future<void> _carrera(String cual, int semilla, int anos, Map<String, (int, Stri
               'veces ${[for (final h in f.history) if (h.opponentName == x.name) '${h.result} ${h.leagueName}']} · ${m.socialNewsFeed.take(4).join(' | ')}';
           if (x.rank == 0 && f.rank > 3 && !o.sinCinturon) mal('por el cinturón sin estar arriba', pelea());
           if (f.rank == 0 && x.rank > 15 && !o.sinCinturon && Manager.ligaTieneTitulo(l)) mal('el campeón defiende contra uno sin ranking', pelea());
-          if (f.rank >= 1 && f.rank <= 10 && x.rank > 15 && o.peso == null) mal('un top 10 contra uno sin ranking', '#${f.rank} contra ${x.name} ${x.recordString} en ${l.acronym}; rivales ${m.rivals}; la última ${f.history.first.result} contra ${f.history.first.opponentName}; noticias ${m.socialNewsFeed.take(4)}');
+          if (f.rank >= 1 && f.rank <= 10 && x.rank > 15 && o.peso == null &&
+              !m.socialNewsFeed.take(6).any((n) => n.contains('la pelea que teníais hablada'))) mal('un top 10 contra uno sin ranking', '#${f.rank} contra ${x.name} ${x.recordString} en ${l.acronym}; rivales ${m.rivals}; la última ${f.history.first.result} contra ${f.history.first.opponentName}; noticias ${m.socialNewsFeed.take(4)}');
           if (m.delMundo(x.name) == null) mal('rival que no está en el mundo', '${x.name} en ${l.acronym}');
           if (f.history.isNotEmpty && f.history.first.opponentName == x.name && x.rank != 0 && f.rank != 0 &&
               !m.socialNewsFeed.take(6).any((n) => n.contains('la pelea que teníais hablada'))) mal('el mismo dos veces seguidas', pelea());

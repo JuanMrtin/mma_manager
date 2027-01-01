@@ -1,3 +1,0 @@
-PARTIDA=campeon SEMILLA=6058 CUANTAS=1 ANOS=20 flutter test tool/sim/coherencia_test.dart 2>&1 | grep -A3 '!!\|🎉\|❌' | cut -c1-500 | sed 's/^/SIM| /'
-flutter analyze lib tool test 2>&1 | grep 'error •\|warning •\|issues found' | sed 's/^/SIM| /'
-flutter test test/traduccion_test.dart test/historias_con_nombre_test.dart test/historias_de_la_carrera_test.dart test/historias_de_la_vida_test.dart test/historias_a_la_larga_test.dart test/plan_en_la_jaula_test.dart test/gameplan_test.dart test/vestuario_test.dart test/fight_screen_test.dart test/mandos_de_pelea_test.dart test/boxeo_test.dart test/esquina_test.dart test/titulos_test.dart test/save_game_test.dart 2>&1 | grep '🎉\|❌\|passed\|failed\|Expected\|Actual' | head -40 | sed 's/^/SIM| /'
