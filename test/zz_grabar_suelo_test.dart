@@ -59,7 +59,13 @@ class _Camara {
   Future<void> rueda([int fotogramas = 1]) async {
     for (int i = 0; i < fotogramas; i++) {
       await tester.pump(Duration(microseconds: 1000000 ~/ _fps));
-      n++;
+      await tester.runAsync(() async {
+        final b = _marco.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+        final img = await b.toImage(pixelRatio: 1.5);
+        final data = await img.toByteData(format: ui.ImageByteFormat.png);
+        File('$carpeta/${(n++).toString().padLeft(5, '0')}.png').writeAsBytesSync(data!.buffer.asUint8List());
+        img.dispose();
+      });
     }
   }
 
@@ -114,6 +120,37 @@ void main() {
     FightScreen.correSola = false;
     sembrarAzar(null);
   });
+
+  testWidgets('graba mucho suelo en MMA', (tester) async {
+    sembrarAzar(3);
+    final _Camara camara = _Camara(tester, 'build/grabacion/mma');
+    await _pon(tester, FightScreen(playerFighter: _l('Juan Martín'), opponentFighter: _l('Rubén Ortega'),
+        momentosEnVideo: true, recinto: Recinto.de('UFA', 100, 'UFA')));
+    await camara.asentar();
+    await tester.tap(find.text('QUE SUENE LA CAMPANA'));
+    await camara.rueda(_fps);
+    await tester.tap(find.byKey(const Key('avanzar')));
+    int i = 0, parada = 0;
+    while (find.text('VER EL RESULTADO').evaluate().isEmpty && i < _fps * 180) {
+      await camara.rueda();
+      expect(tester.takeException(), isNull);
+      i++;
+      for (final String clave in ['medicoVeoBien', 'irAPorLaLesion']) {
+        if (find.byKey(Key(clave)).evaluate().isNotEmpty) {
+          await tester.tap(find.byKey(Key(clave)));
+          await camara.rueda(_fps);
+        }
+      }
+      parada = find.text('AVANZAR').evaluate().isNotEmpty ? parada + 1 : 0;
+      if (parada > _fps * 2 && find.text('VER EL RESULTADO').evaluate().isEmpty) {
+        await tester.tap(find.byKey(const Key('avanzar')), warnIfMissed: false);
+        parada = 0;
+      }
+    }
+    await camara.rueda(_fps * 2);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 3));
+  }, skip: !_grabar, timeout: const Timeout(Duration(minutes: 60)));
 
   testWidgets('graba una superpelea de jiu-jitsu entera', (tester) async {
     late _Camara camara;
@@ -171,16 +208,15 @@ void main() {
         }
       }
       await camara.rueda(_fps * 2);
-      print('SEMILLA $semilla fotogramas ${camara.n}');
       if (camara.n > largo) {
         largo = camara.n;
         mejor = camara.carpeta;
       }
       if (camara.n > _fps * 70) break;
     }
-    print('ELEGIDO $mejor');
+    Directory(mejor).renameSync('build/grabacion/bjj');
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 3));
-  }, timeout: const Timeout(Duration(minutes: 40)));
+  }, skip: !_grabar, timeout: const Timeout(Duration(minutes: 40)));
 
 }

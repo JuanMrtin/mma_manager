@@ -5,7 +5,7 @@ on:
 permissions:
   contents: write
 jobs:
-  ideas:
+  suelo:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,16 +15,17 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - name: Analizar
-        run: flutter analyze --no-fatal-infos
-      - name: Pruebas
-        if: always()
-        run: flutter test --reporter expanded test/suelo_quien_manda_test.dart test/gameplan_test.dart test/peleas_npc_justas_test.dart test/plan_en_la_jaula_test.dart test/fight_symmetry_test.dart
-      - name: Subir capturas
+      - run: timeout 5400 flutter test --reporter expanded test/zz_grabar_suelo_test.dart
+        env:
+          GRABAR: '1'
+      - name: Montar y guardar los videos
         if: always()
         run: |
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
           mkdir /tmp/c
-          for d in nada; do [ -d build/capturas/$d ] && for f in build/capturas/$d/*.png; do cp "$f" /tmp/c/${d}_$(basename "$f"); done; done
-          [ -n "$(ls /tmp/c)" ] || exit 0
-          cd /tmp/c && git init -q && git checkout -q -b diag-capturas && git add . && git -c user.name=ci -c user.email=ci@x commit -qm capturas
+          for p in mma bjj; do
+            ls build/grabacion/$p/*.png >/dev/null 2>&1 || continue
+            ffmpeg -loglevel error -y -framerate 30 -i build/grabacion/$p/%05d.png -vf scale=540:-2 -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart /tmp/c/suelo_$p.mp4
+          done
+          cd /tmp/c && git init -q && git checkout -q -b diag-capturas && git add . && git -c user.name=ci -c user.email=ci@x commit -qm video
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" diag-capturas
