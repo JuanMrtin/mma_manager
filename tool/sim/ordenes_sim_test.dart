@@ -60,6 +60,7 @@ void main() {
       }
       for (final PlanDePelea p in PlanDePelea.values) {
         _mide('plan ${p.name}', yo, el, Tactic.balanced, p, n);
+        if (tacticaDelPlan(p) != Tactic.balanced) _mide('plan ${p.name}+orden', yo, el, tacticaDelPlan(p), p, n);
       }
     }
   }, timeout: const Timeout(Duration(minutes: 30)));

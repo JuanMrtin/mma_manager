@@ -1190,8 +1190,8 @@ class FightEngine {
       final double peso = _delPlan(esA, PlanDePelea.ritmo, esA ? ta : tb);
       if (peso == 0) continue;
       final Fighter yo = esA ? a : b, otro = esA ? b : a;
-      otro.currentStamina = max(0.0, otro.currentStamina - 1.3 * peso * _conQue(PlanDePelea.ritmo, yo, otro));
-      yo.currentStamina = max(0.0, yo.currentStamina - 0.35 * peso);
+      otro.currentStamina = max(0.0, otro.currentStamina - 0.5 * peso * _conQue(PlanDePelea.ritmo, yo, otro));
+      yo.currentStamina = max(0.0, yo.currentStamina - 0.2 * peso);
     }
   }
 
@@ -1443,7 +1443,7 @@ class FightEngine {
         : grapplingEdge >= 5 ? 45
         : 32;
     if (attTactic == Tactic.takedownHeavy) takedownUrgency += (60 * mandoDelPlan(attacker, defender, attTactic)).round();
-    takedownUrgency += (16 * _delPlan(aHasInitiative, PlanDePelea.derribo, attTactic) +
+    takedownUrgency += (20 * _delPlan(aHasInitiative, PlanDePelea.derribo, attTactic) +
             9 * _delPlan(aHasInitiative, PlanDePelea.sumision, attTactic))
         .round();
     if (attacker.currentHeadHealth < 40) takedownUrgency += 20;
@@ -1520,9 +1520,9 @@ String _executeStriking(
     // En boxeo todo es golpeo, durante 36 minutos: la técnica manda más que en
     // la jaula, donde un mal intercambio se arregla con un derribo.
     // Con fintas: entra más lo tuyo y él se come el aire.
-    final double finta = 7 * _delPlan(aHasInitiative, PlanDePelea.engano, attTactic) *
+    final double finta = 3.5 * _delPlan(aHasInitiative, PlanDePelea.engano, attTactic) *
             _conQue(PlanDePelea.engano, attacker, defender) -
-        5 * _delPlan(!aHasInitiative, PlanDePelea.engano, defTactic) * _conQue(PlanDePelea.engano, defender, attacker);
+        2.5 * _delPlan(!aHasInitiative, PlanDePelea.engano, defTactic) * _conQue(PlanDePelea.engano, defender, attacker);
     final double hitChance = (55.0 + (strikeDiff + iqEdge) * (kick ? 1.4 : (boxeo ? 1.8 : 1.1)) + finta)
         .clamp(boxeo ? 12.0 : 20.0, 88.0);
     if (rng.nextInt(100) < hitChance.toInt()) {
@@ -1533,7 +1533,7 @@ String _executeStriking(
       // por peleador en una pelea de tres asaltos.
       int numStrikes = 10 + rng.nextInt(attTactic == Tactic.seekKnockout ? 12 : 10);
       // Jabs de exploración (no daño, sí conteo)
-      int extraJabs = 3 + rng.nextInt(6) + (4 * _delPlan(aHasInitiative, PlanDePelea.ritmo, attTactic)).round();
+      int extraJabs = 3 + rng.nextInt(6) + (2 * _delPlan(aHasInitiative, PlanDePelea.ritmo, attTactic)).round();
 
       // ── Narrativa de contestación: cuando hay gran ventaja de stats, el rival
       // no se queda quieto. Con ~40% de probabilidad lanza algo antes de recibir,

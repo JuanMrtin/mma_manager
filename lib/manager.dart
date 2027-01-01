@@ -18097,9 +18097,15 @@ Manager({
     final League? l = currentLeague;
     final f = currentFighter;
     if (l == null || f.rank < 0 || f.rank > 15) return null;
-    final List<Fighter> ranking = getLeagueRanking(l);
+    // Al que acabas de enfrentar no se le pide otra vez: la noche de la
+    // entrevista el ranking aún le puede tener por encima.
+    final String? ultimo = f.history.firstOrNull?.opponentName;
+    final List<Fighter> ranking = [
+      for (final x in getLeagueRanking(l))
+        if (x.name != ultimo) x,
+    ];
     // El campeón no pide el cinturón: pide al primer aspirante.
-    if (f.rank == 0) return ranking.where((x) => x.rank == 1 && x.name != f.name).firstOrNull;
+    if (f.rank == 0) return ranking.where((x) => (x.rank == 1 || x.rank == 2) && x.name != f.name).firstOrNull;
     if (f.rank <= 3) {
       final Fighter? c = ranking.where((x) => x.rank == 0 && x.name != f.name).firstOrNull;
       if (c != null) return c;
@@ -18109,6 +18115,16 @@ Manager({
         if (x.name != f.name && x.rank >= 1 && x.rank < f.rank && x.rank >= f.rank - 4) x,
     ]..sort((a, b) => b.rank.compareTo(a.rank));
     return encima.firstOrNull;
+  }
+
+  /// Entre que lo pides y que te llega la oferta pueden cambiar las cosas: el
+  /// cinturón solo si sigues entre los tres primeros, un campeón no defiende
+  /// contra quien ya no está en el ranking y nadie repite con el último.
+  bool _sigueTeniendoSentido(Fighter x, Fighter yo) {
+    if (x.name == yo.history.firstOrNull?.opponentName) return false;
+    if (x.rank == 0) return yo.rank >= 0 && yo.rank <= 3;
+    if (yo.rank == 0) return x.rank >= 1 && x.rank <= 10;
+    return yo.rank < 0 || yo.rank > 15 || (x.rank >= 1 && x.rank <= 15);
   }
 
   /// Lo que dices con el micrófono. Devuelve el titular.
@@ -19686,7 +19702,7 @@ Manager({
       // Si ya está hablada, se le espera: la fecha sale para cuando pueda.
       final bool hablada = peleaHablada(pedido);
       final Fighter? x = (hablada ? todos : leagueRoster).where((f) => f.name == pedido && (hablada || puedePelear(f, year, month))).firstOrNull;
-      if (x != null && (hablada || ((x.rank != 0 || player.rank <= 5) && rng.nextInt(100) < kProbRivalPedido))) {
+      if (x != null && (hablada || (_sigueTeniendoSentido(x, player) && rng.nextInt(100) < kProbRivalPedido))) {
         opponent = x;
         if (hablada) palabra = consecuencias.prometida;
         consecuencias.prometida = null;
