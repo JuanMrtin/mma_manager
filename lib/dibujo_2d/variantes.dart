@@ -337,6 +337,9 @@ const _Postura _mariposaP =
     _Postura(y: 0.10, tronco: -52, cabeza: 34, hD: 96, cD: 118, hT: 82, cT: 104, mD: 128, rD: -6, mT: 108, rT: -18);
 const _Postura _porEncimaP =
     _Postura(y: 0.40, tronco: 38, cabeza: 26, hD: 40, cD: 96, hT: 56, cT: 112, mD: 36, rD: -14, mT: -26, rT: -44);
+/// Incorporado y agachado, a media vuelta entre un lado y otro.
+const _Postura _girandoP =
+    _Postura(y: 0.40, tronco: 24, cabeza: 6, hD: 44, cD: 96, hT: 32, cT: 100, mD: 40, rD: -20, mT: -26, rT: -40);
 const _Postura _rodillaPechoP =
     _Postura(y: 0.29, tronco: 30, cabeza: 24, hD: 58, cD: 70, hT: 66, cT: 90, mD: 66, rD: -80, mT: -38, rT: -38);
 const _Postura _norteSurP =

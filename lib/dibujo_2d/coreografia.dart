@@ -382,8 +382,16 @@ class _Montador {
     // Nadie aparece en otro sitio: al darse la vuelta, un raspado o un pase
     // cambiaban de lado de golpe. Lo que sobre se deshace poco a poco.
     final double medio = (p.$1.x + p.$2.x) / 2;
+    // En la lona el que está debajo no resbala: manda su sitio, y el de arriba
+    // se mueve alrededor.
+    final int abajo = arriba == 0 ? 1 : 0;
+    final _Postura delSuelo = abajo == 0 ? p.$1 : p.$2;
+    final lecho = _lecho;
     final double? estaban = lugar;
-    if (estaban != null) {
+    if (sitio == _Sitio.suelo && lecho != null && lecho.quien == abajo) {
+      final double falta = lecho.x - delSuelo.x;
+      ancla = falta - falta.clamp(-0.08 * pasa, 0.08 * pasa);
+    } else if (estaban != null) {
       final double vel = sitio == _Sitio.suelo ? 0.45 : 1.1;
       final double falta = estaban - medio;
       ancla = falta - falta.clamp(-vel * pasa, vel * pasa);
@@ -413,6 +421,8 @@ class _Montador {
     _juezX = juez.x;
     final _Par puestos = _dentro(_mover(p.$1, corre + ancla), _mover(p.$2, corre + ancla));
     lugar = (puestos.$1.x + puestos.$2.x) / 2 - corre;
+    _lecho = sitio == _Sitio.suelo ? (quien: abajo, x: (abajo == 0 ? puestos.$1.x : puestos.$2.x) - corre) : null;
+    _incorporarse(t, puestos, juez);
     claves.add(_Clave(t, puestos.$1, puestos.$2,
         arbitro: juez,
         curva: curva,
@@ -421,6 +431,45 @@ class _Montador {
         detrasB: llave != null ? rodeaAlgo && de == 1 : juntos && suelta != 1,
         abrazo: llave == null && juntos,
         rodea: cuello ? de : null));
+  }
+
+  /// Dónde está el de debajo (sin contar lo corrido al borde).
+  ({int quien, double x})? _lecho;
+
+  /// Si de [a] a [b] un cuerpo bajo cambia la cabeza de lado. Rodar (de
+  /// espaldas a boca abajo, con la cabeza donde estaba) no lo es.
+  bool _cambiaDeCabeza(_Postura a, _Postura b) {
+    if (a.mira * b.mira >= 0 || min(a.alto, b.alto) >= _altoDeAbajo) return false;
+    double lado(_Postura p) {
+      final _Huesos h = _Huesos.de(p);
+      return h.cabeza.dx - h.cadera.dx;
+    }
+
+    final double x = lado(a), y = lado(b);
+    return !(x.abs() > 0.1 && y.abs() > 0.1 && x.sign == y.sign);
+  }
+
+  /// Tumbado nadie se da la vuelta de golpe (se plegaba como una línea y
+  /// aparecía al otro lado): se incorpora, se gira y vuelve a bajar.
+  void _incorporarse(double t, _Par p, _Postura? juez) {
+    if (claves.isEmpty) return;
+    final _Clave u = claves.last;
+    final double t0 = u.t;
+    final bool va = _cambiaDeCabeza(u.a, p.$1), vb = _cambiaDeCabeza(u.r, p.$2);
+    if (!(va || vb) || (t - t0) * total < 240) return;
+    for (final (double f, bool girado) in const [(0.3, false), (0.7, true)]) {
+      _Postura medio(_Postura de, _Postura a, bool gira) {
+        if (!gira) return _Postura.lerp(de, a, f);
+        return _girandoP.en(de.x + (a.x - de.x) * f, girado ? a.mira : de.mira);
+      }
+
+      final _Postura? j = u.arbitro;
+      claves.add(_Clave(t0 + (t - t0) * f, medio(u.a, p.$1, va), medio(u.r, p.$2, vb),
+          arbitro: j != null && juez != null ? _Postura.lerp(j, juez, f) : juez,
+          capas: u.capas,
+          detrasA: !va && u.detrasA,
+          detrasB: !vb && u.detrasB));
+    }
   }
 
   /// El árbitro cuando no tiene que meterse: a un lado, mirando de cerca; en el
