@@ -77,13 +77,13 @@ void main() {
       final List<String> log = [];
       for (int mes = 0; mes < 12 && _p(m).torneo != null; mes++) {
         _sanos(m);
-        final prop = m.usarLaPropuesta();
+        m.usarLaPropuesta();
         m.meterRondaDelTorneo();
         final t = _p(m).torneo!;
         log.add('mes$mes r${t.ronda} vivos${t.vivos.length} cartel=${_p(m).cartel.map((c) => '${c.a}/${c.b}').join(';')} '
-            '${[for (final (a, b) in t.crucesPendientes) for (final n in [a, b]) '$n:contr=${_p(m).contratos.containsKey(n)} pel=${_p(m).contratos[n]?.peleas} puede=${puedePelear(m.delMundo(n)!, m.year, m.month)}']} $prop');
+            '${[for (final (a, b) in t.crucesPendientes) for (final n in [a, b]) '$n:contr=${_p(m).contratos.containsKey(n)} pel=${_p(m).contratos[n]?.peleas} puede=${puedePelear(m.delMundo(n)!, m.year, m.month)}']}');
         final r = m.celebrarEvento(kTiposDeRecinto[1], m.sedeDeCasa, kPromocion[1], rng: Random(mes));
-        log.add('  -> $r');
+        log.add('  -> ${r == null ? 'NO SE CELEBRA' : 'celebrado'}');
         m.pasarElMes(rng: Random(100 + mes));
       }
       if (_p(m).torneo != null) {
