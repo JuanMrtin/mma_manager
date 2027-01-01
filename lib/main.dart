@@ -3365,9 +3365,11 @@ class _FightScreenState extends State<FightScreen>
 
     widget.playerFighter.resetFightStatus();
     widget.opponentFighter.resetFightStatus();
-    // Con plan y sin decir nada, se sale a hacer lo preparado.
-    if (widget.plan case final PlanDePelea p when !(widget.boxeo && tacticaDelPlan(p) == Tactic.takedownHeavy)) {
-      playerTactic = tacticaDelPlan(p);
+    // Con un plan de suelo y sin decir nada, se sale a derribar. Los demás
+    // planes van enteros en equilibrio: salir a la distancia o a la presión de
+    // salida restaba (tool/sim/ordenes_sim_test.dart).
+    if (widget.plan case final PlanDePelea p when !widget.boxeo && tacticaDelPlan(p) == Tactic.takedownHeavy) {
+      playerTactic = Tactic.takedownHeavy;
     }
     engine = FightEngine()
       ..maxRounds = widget.asaltos
