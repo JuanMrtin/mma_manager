@@ -5,7 +5,7 @@ on:
 permissions:
   contents: write
 jobs:
-  ideas:
+  tko:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,20 +15,14 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - name: Analizar
-        run: flutter analyze --no-fatal-infos
-      - name: Pruebas
-        if: always()
-        run: flutter test --reporter expanded test/movimiento_2d_test.dart test/pelea_en_2d_test.dart
-      - name: Lamina
-        if: always()
-        run: LAMINAS=1 SOLO=finales_1 flutter test --reporter expanded test/guion_2d_test.dart
-      - name: Subir capturas
+      - run: timeout 3000 flutter test --reporter expanded --name finales test/zz_grabar_tko_test.dart
+        env:
+          GRABAR: '1'
+      - name: Montar y guardar el video
         if: always()
         run: |
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
           mkdir /tmp/c
-          for d in nada; do [ -d build/capturas/$d ] && for f in build/capturas/$d/*.png; do cp "$f" /tmp/c/${d}_$(basename "$f"); done; done
-          cp build/laminas/finales_1.png /tmp/c/ || true
-          [ -n "$(ls /tmp/c)" ] || exit 0
-          cd /tmp/c && git init -q && git checkout -q -b diag-capturas && git add . && git -c user.name=ci -c user.email=ci@x commit -qm capturas
+          ffmpeg -loglevel error -y -framerate 30 -i build/grabacion/tko/%05d.png -vf scale=540:-2 -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p -movflags +faststart /tmp/c/remate.mp4
+          cd /tmp/c && git init -q && git checkout -q -b diag-capturas && git add . && git -c user.name=ci -c user.email=ci@x commit -qm video
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" diag-capturas
