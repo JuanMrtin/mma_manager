@@ -29,3 +29,15 @@ PT: Seu plano, buscar a finalização. No chão: {0}. Tentativas: {1}.
 ES: Tu plan, engañarle. Golpes limpios: tú {0}, él {1}.
 EN: Your plan, fool him with feints. Clean strikes: you {0}, him {1}.
 PT: Seu plano, enganá-lo com fintas. Golpes limpos: você {0}, ele {1}.
+
+ES: La promotora cumple: {0} tendrá a {1}, la pelea que teníais hablada.
+EN: The promotion keeps its word: {0} gets {1}, the fight you had talked about.
+PT: A organização cumpre: {0} terá {1}, a luta que vocês tinham combinado.
+
+ES: Sin cinturón en juego: es una cuenta pendiente, no una pelea por el título.
+EN: No belt on the line: this is unfinished business, not a title fight.
+PT: Sem cinturão em jogo: é uma conta pendente, não uma luta pelo título.
+
+ES: Cuenta pendiente  ·  sin cinturón
+EN: Unfinished business  ·  no belt
+PT: Conta pendente  ·  sem cinturão

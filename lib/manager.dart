@@ -266,6 +266,9 @@ class FightOffer {
   bool interino = false;
   bool eliminatoria = false;
 
+  /// Una pelea hablada cuando el cinturón no toca: ni título ni ranking.
+  bool sinCinturon = false;
+
   /// Qué es esta opción cuando la promotora te deja elegir: "Su propuesta",
   /// "El salto", "La bolsa" o "La cómoda". null si no hay donde elegir.
   String? etiqueta;
@@ -315,6 +318,9 @@ class ScheduledFight {
   /// Por el cinturón interino, y la eliminatoria por el título (lib/titulos.dart).
   bool interino = false;
   bool eliminatoria = false;
+
+  /// Una pelea hablada cuando el cinturón no toca: ni título ni ranking.
+  bool sinCinturon = false;
 
   /// El rival cuyo doble tienes de sparring (vacío si ninguno).
   String sparringDe = '';
@@ -3137,6 +3143,7 @@ Manager({
         isProfessional &&
         liga != null &&
         ligaTieneTitulo(liga) &&
+        !oferta.sinCinturon &&
         (currentFighter.rank == 0 || oferta.opponent.rank == 0 || oferta.interino);
     return porcentajeDeCorte(
         llegada, limiteKg(oferta.peso ?? currentFighter.weightClass) + (titulo ? 0 : kToleranciaKg) - 0.1);
@@ -19706,7 +19713,9 @@ Manager({
         opponent = x;
         if (hablada) palabra = consecuencias.prometida;
         consecuencias.prometida = null;
-        _addSocialNews('La promotora escucha a ${player.name}: tendrá a ${x.name}, el rival que pidió en la jaula.');
+        _addSocialNews(hablada
+            ? 'La promotora cumple: ${player.name} tendrá a ${x.name}, la pelea que teníais hablada.'
+            : 'La promotora escucha a ${player.name}: tendrá a ${x.name}, el rival que pidió en la jaula.');
       } else if (hablada) {
         consecuencias.prometida = null;
         _addSocialNews('No habrá pelea entre ${player.name} y $pedido: ya no están en la misma promotora.');
@@ -19825,7 +19834,15 @@ Manager({
     final Sede sede = _sedeNueva(currentLeague!, rng);
     currentOffer = FightOffer(opponent, tWeek, tMonth, tYear, finalPurse, peso: otroPeso, sede: sede)
       ..interino = interina
-      ..eliminatoria = eliminatoria;
+      ..eliminatoria = eliminatoria
+      // La historia prometió la pelea, no el cinturón: si no te toca pelear
+      // por él, se hace sin él.
+      ..sinCinturon = palabra != null && opponent.name == pedido && unificar == null && !interina && !prometido &&
+          ((opponent.rank == 0 && player.rank != 0 && (player.rank < 0 || player.rank > 3)) ||
+              (player.rank == 0 && opponent.rank > 15));
+    if (palabra != null && opponent.name == pedido) {
+      if (currentOffer!.sinCinturon) _addSocialNews('Sin cinturón en juego: es una cuenta pendiente, no una pelea por el título.');
+    }
     final String donde = '${_nombreCategoria(player.weightClass)} de ${currentLeague!.name}';
     if (interina) {
       _addSocialNews(eresCampeonInterino
@@ -21281,7 +21298,8 @@ Manager({
         ..rivalLiga = currentOffer!.rivalLiga
         ..granPrix = currentOffer!.granPrix
         ..interino = currentOffer!.interino
-        ..eliminatoria = currentOffer!.eliminatoria;
+        ..eliminatoria = currentOffer!.eliminatoria
+        ..sinCinturon = currentOffer!.sinCinturon;
       currentOffer = null;
       assignedReferee = sortearArbitro();
       final Fighter rival = scheduledFight!.opponent;
@@ -21358,7 +21376,7 @@ Manager({
     // Si no quieres el interino, lo pelean otros; y rechazar la pelea por el
     // título que te ganaste es perderla.
     if (o != null && o.interino) interinoDeTuDivision?.plazo = mesDeHoy;
-    if (o != null && tienesElTiroPrometido && o.opponent.rank == 0) {
+    if (o != null && tienesElTiroPrometido && o.opponent.rank == 0 && !o.sinCinturon) {
       tiroPorElTitulo = null;
       _addSocialNews('${currentFighter.name} rechaza la pelea por el título que se había ganado: se acabó la promesa.');
     }
@@ -22343,7 +22361,8 @@ Manager({
     // cinturón.
     if (peleaEnOtroPeso || (scheduledFight?.kilosPactados ?? 0) > 0) return false;
     if (scheduledFight?.superpelea == true || scheduledFight?.reality == true || scheduledFight?.boxeo == true ||
-        scheduledFight?.nacional == true || scheduledFight?.fueraDeLiga == true || scheduledFight?.pueblo == true) {
+        scheduledFight?.nacional == true || scheduledFight?.fueraDeLiga == true || scheduledFight?.pueblo == true ||
+        scheduledFight?.sinCinturon == true) {
       return false;
     }
     return rival.rank == 0 || currentFighter.rank == 0;
@@ -23785,7 +23804,7 @@ Manager({
 
     // Un empate no mueve el ranking ni el cinturón: el campeón retiene.
     if (peleaEnOtroPeso || peleaDeHoy?.superpelea == true || peleaDeHoy?.granPrix == true || peleaDeHoy?.fueraDeLiga == true ||
-        peleaDeHoy?.pueblo == true) {
+        peleaDeHoy?.pueblo == true || peleaDeHoy?.sinCinturon == true) {
       // Una pelea de una noche en otro peso no mueve el ranking de ninguna de
       // las dos categorías. El récord del rival, sí. Tampoco las del torneo:
       // van aparte (el jugador: "los torneos no deben subirte en el ranking").
