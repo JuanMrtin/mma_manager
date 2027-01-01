@@ -165,6 +165,7 @@ Fighter _f(String n, int nivel, {required int poder, int? sumision, int? derribo
 
 // Grabada de nuevo con los movimientos al levantarse y en los finales.
 // Y otra vez con el noqueado cayendo tendido.
+// Y con el derribo de un golpe en el acto antes del remate.
 void main() {
   setUpAll(_fuentes);
   setUp(() {
