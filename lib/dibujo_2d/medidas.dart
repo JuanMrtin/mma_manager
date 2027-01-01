@@ -6,6 +6,9 @@ part of 'escena.dart';
 /// El peor caso de cada cosa que se mide, y en qué acción pasa.
 typedef Peores2D = Map<String, (double, String)>;
 
+String? depurarSuelo;
+int depurados = 0;
+
 /// Los deportes de golpeo (o la MMA, con [deporte] nulo): minutos sacados de
 /// los contadores, con su final.
 @visibleForTesting
@@ -222,6 +225,42 @@ void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, Strin
     final String clave = 'no toca|$donde ${go.parte.name}';
     final (double, String)? p = peor[clave];
     if (p == null || hueco > p.$1) peor[clave] = (hueco, '$donde ${go.parte.name} $caso');
+  }
+  final String? busca = depurarSuelo;
+  if (busca != null) {
+    double peorV = 0, peorMs = 0;
+    _Huesos? ha, hr;
+    for (double ms = 0; ms <= total; ms += paso) {
+      final (_Postura a, _Postura b, _) = mov.en(ms / total);
+      final _Huesos x = _Huesos.de(a), y = _Huesos.de(b);
+      for (final s in sucesos) {
+        if (s.ms <= ms && ms < s.fin && '${s.accion.name}|${s.gesto?.name ?? ''}' == busca && ha != null) {
+          for (final (_Huesos h, _Huesos p, _Huesos o) in [(x, ha, y), (y, hr!, x)]) {
+            if (h.cadera.dy > -0.24 || (o.cadera.dy > -0.24 && h.cadera.dy > -0.4)) {
+              final double v = (h.mira - p.mira).abs() > 1.2 && (h.cabeza - p.cabeza).distance > 0.06 ? 10 + (h.cabeza - p.cabeza).distance : 0;
+              if (v > peorV) (peorV, peorMs) = (v, ms);
+            }
+          }
+        }
+      }
+      (ha, hr) = (x, y);
+    }
+    if (peorV > 6 && depurados < 3) {
+      depurados++;
+      String pos(_Postura p) =>
+          'x${p.x.toStringAsFixed(2)} y${p.alto.toStringAsFixed(2)} m${p.mira.toStringAsFixed(1)} tr${p.tronco.round()} ca${p.cabeza.round()} mD${p.mD.round()} rD${p.rD.round()} mT${p.mT.round()} rT${p.rT.round()} hD${p.hD.round()} hT${p.hT.round()}';
+      String cg(_Huesos h) =>
+          'cad(${h.cadera.dx.toStringAsFixed(2)},${h.cadera.dy.toStringAsFixed(2)}) cab(${h.cabeza.dx.toStringAsFixed(2)},${h.cabeza.dy.toStringAsFixed(2)})';
+      print('DEP $busca $caso v${peorV.toStringAsFixed(1)} ms${peorMs.round()} sucesos ${[for (final s in sucesos) '${s.accion.name}:${s.gesto?.name}@${s.ms}-${s.fin}q${s.quien}'].join(' ')}');
+      for (final c in m.claves) {
+        final double cms = c.t * total;
+        if (cms > peorMs - 900 && cms < peorMs + 500) print('DEP clave ${cms.round()} A ${pos(c.a)} | R ${pos(c.r)}');
+      }
+      for (double ms = peorMs - 48; ms <= peorMs + 16; ms += paso) {
+        final (_Postura a, _Postura b, _) = mov.en(ms / total);
+        print('DEP paso ${ms.round()} A ${pos(a)} ${cg(_Huesos.de(a))} | R ${pos(b)} ${cg(_Huesos.de(b))}');
+      }
+    }
   }
   List<_Huesos?> antes = [null, null, null];
   final List<double> lado = [0, 0];
