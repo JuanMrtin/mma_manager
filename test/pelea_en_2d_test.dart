@@ -268,7 +268,12 @@ void main() {
       // En la jaula una parada es con el otro en la lona: si le pillan de pie,
       // cae, el que gana se le echa encima y remata.
       final parada = con(FinDeLaPelea2D.del('TKO', true, null));
-      expect(parada.where((s) => s.accion == Accion.caida && s.variante == 9), hasLength(1));
+      expect(parada.where((s) => s.accion == Accion.caida && s.variante == 8), hasLength(1));
+      // El golpe que le tumba va dentro de la caída, no antes: si no, se ve
+      // encajarlo, recomponerse y caerse al rato.
+      final int cae = parada.indexWhere((s) => s.accion == Accion.caida);
+      expect(parada.sublist(0, cae).where((s) => s.quien == 0 && s.zona == Zona.cabeza && s.posicion == FightState.standing),
+          isEmpty);
       expect(parada.sublist(parada.length - 5, parada.length - 1).map((s) => s.accion), everyElement(Accion.golpeEnElSuelo));
       // La llave que acaba se ve entera: con su tiempo.
       final llave = con(FinDeLaPelea2D.del('SUB', true, null), estado: FightState.groundBack);

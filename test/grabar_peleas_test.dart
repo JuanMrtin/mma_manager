@@ -164,6 +164,7 @@ Fighter _f(String n, int nivel, {required int poder, int? sumision, int? derribo
     charisma: 60);
 
 // Grabada de nuevo con los movimientos al levantarse y en los finales.
+// Y otra vez con el noqueado cayendo tendido.
 void main() {
   setUpAll(_fuentes);
   setUp(() {

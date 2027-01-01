@@ -1062,22 +1062,6 @@ class _Montador {
         posicion(s.posicion);
         plano(ini + d * 0.2, zoom: 1.26);
         sonido(pum + 300, Sfx.crowd, vibra: true);
-      case Accion.caida when s.variante == 9:
-        // Ya no se sostiene: cae de espaldas y el otro se tira a rematar.
-        cartel(ini + d * 0.2, '¡AL SUELO!');
-        arrimar(ini, 0);
-        sitio = _Sitio.pie;
-        final double x = rumbo * (q == 0 ? 1 : -1);
-        clave(ini, neutro());
-        clave(ini + 130, _lados(q, _guardia(-0.14 + x), _cayendoP.en(0.36 + x, -1)));
-        clave(ini + 400, _lados(q, _guardia(-0.12 + x), _lonaP.en(0.34 + x, -1)), curva: Curves.easeIn);
-        porrazo(ini + 400, 0.7, o);
-        clave(ini + d * 0.72, _lados(q, _agacheP.con(y: 0.36, tronco: 40).en(0.02 + x), _lonaP.en(0.32 + x, -1)), capas: _Capas.normal);
-        sitio = _Sitio.suelo;
-        arriba = q;
-        posSuelo = FightState.groundMount;
-        ver = 0;
-        sonido(ini + d * 0.5, Sfx.crowd, vibra: true);
       case Accion.caida:
         cartel(ini + d * 0.3, _lugarDelOnline.esRing ? '¡A LA LONA!' : '¡AL SUELO!');
         sitio = _Sitio.pie;
@@ -1387,7 +1371,7 @@ class _Montador {
     plano(ini + d);
     // Caídos, las manos no se quedan en el aire: cada uno agarra algo del otro.
     if (s.accion == Accion.derribo ||
-        (s.accion == Accion.caida && (s.variante == 8 || s.variante == 9)) ||
+        (s.accion == Accion.caida && s.variante == 8) ||
         s.accion == Accion.derriboParado ||
         s.accion == Accion.alSuelo ||
         s.accion == Accion.raspado ||
