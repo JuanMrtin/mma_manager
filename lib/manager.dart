@@ -13043,7 +13043,12 @@ Manager({
         if (x.rank >= 1 && x.rank <= 15 && x.weightClass == yo.weightClass && x.name != yo.name) x,
     ]..sort((a, b) => a.rank.compareTo(b.rank));
     // Primero los que están libres; si no hay, otro del ranking antes que un
-    // desconocido.
+    // desconocido. Con quien acabas de pelear, al final.
+    final Set<String> recientes = {...yo.history.take(3).map((r) => r.opponentName)};
+    clasificados.sort((a, b) {
+      final int d = (recientes.contains(a.name) ? 1 : 0) - (recientes.contains(b.name) ? 1 : 0);
+      return d != 0 ? d : a.rank.compareTo(b.rank);
+    });
     return clasificados.where((x) => x.rank <= 10 && puedePelear(x, year, month)).firstOrNull ??
         clasificados.firstOrNull ??
         _generateLeagueLevelFighter(yo, currentLeague!, rng);
@@ -22788,10 +22793,13 @@ Manager({
     final bool fuera = mesDeHoy < i.vuelve;
     bool vale(Fighter f) =>
         f.name != yo.name && f.name != i.campeon && f.weightClass == yo.weightClass && !_enLaAgenda(f.name);
+    // Con quien acabas de pelear, solo si no queda otro: salía dos veces seguidas.
+    final Set<String> recientes = {...yo.history.take(3).map((r) => r.opponentName)};
+    int reciente(Fighter f) => recientes.contains(f.name) ? 1 : 0;
     final List<Fighter> aspirantes = [
       for (final f in todos)
         if (vale(f) && f.rank >= 1 && f.rank <= 10 && f.name != i.nombre && puedePelear(f, year, month)) f,
-    ]..sort((a, b) => a.rank.compareTo(b.rank));
+    ]..sort((a, b) => reciente(a) != reciente(b) ? reciente(a) - reciente(b) : a.rank.compareTo(b.rank));
     if (fuera && !sinTituloPorPeso && yo.rank >= 1) {
       final bool vacante = i.nombre.isEmpty;
       if (i.nombre == yo.name || (vacante && (yo.rank <= 2 || tienesElTiroPrometido))) {
@@ -22808,7 +22816,9 @@ Manager({
     final List<Fighter> cerca = aspirantes.isNotEmpty
         ? [...aspirantes]
         : [for (final f in todos) if (vale(f) && f.rank >= 1 && f.rank <= 15 && f.name != i.nombre) f];
-    cerca.sort((a, b) => (a.rank - yo.rank).abs().compareTo((b.rank - yo.rank).abs()));
+    cerca.sort((a, b) => reciente(a) != reciente(b)
+        ? reciente(a) - reciente(b)
+        : (a.rank - yo.rank).abs().compareTo((b.rank - yo.rank).abs()));
     return (cerca.firstOrNull ?? _generateLeagueLevelFighter(yo, currentLeague!, nuevoAzar()), false);
   }
 
