@@ -201,6 +201,28 @@ void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, Strin
     enPelea: true,
   );
   final _Movimiento mov = _Movimiento.alPaso(g);
+  // Todo golpe que entra tiene que llegar: se mide en su instante, como se
+  // pinta.
+  for (final _Golpe go in g.golpes) {
+    if (go.suelo || !(go.apunta || _pegan.contains(go.parte))) continue;
+    (_Huesos, _Huesos) crudo(double t) {
+      final (_Postura a, _Postura b, _) = mov.en(t);
+      return (_Huesos.de(a), _Huesos.de(b));
+    }
+
+    final (_Huesos a0, _Huesos b0) = crudo(go.t);
+    final (_Huesos a, _Huesos b) = g.tocar(go.t, a0, b0, crudo);
+    final Offset mano = (go.delActor ? a : b).parte(go.parte);
+    final _Huesos otro = go.delActor ? b : a;
+    final double hueco = (_dondeToca(otro, mano, _radioDe(go.parte)) - mano).distance;
+    String donde = 'entre';
+    for (final s in sucesos) {
+      if (s.ms <= go.t * total && go.t * total < s.fin) donde = s.accion.name;
+    }
+    final String clave = 'no toca|$donde ${go.parte.name}';
+    final (double, String)? p = peor[clave];
+    if (p == null || hueco > p.$1) peor[clave] = (hueco, '$donde ${go.parte.name} $caso');
+  }
   List<_Huesos?> antes = [null, null, null];
   for (double ms = 0; ms <= total; ms += paso) {
     final (_Postura a, _Postura b, _Postura? arb) = mov.en(ms / total);

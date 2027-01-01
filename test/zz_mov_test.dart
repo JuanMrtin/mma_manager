@@ -23,7 +23,7 @@ void main() {
         }
         for (final e in r.entries) {
           final String que = e.key.split('|').first;
-          final double tope = que == 'arbitro cabeza' ? 6 : que == 'arbitro cadera' ? 3 : que == 'luchador cadera' ? 9 : que == 'luchador cabeza' ? 14 : que == 'fuera' ? 0.05 : 0;
+          final double tope = que == 'arbitro cabeza' ? 6 : que == 'arbitro cadera' ? 3 : que == 'luchador cadera' ? 9 : que == 'luchador cabeza' ? 14 : que == 'fuera' ? 0.05 : que == 'no toca' ? 0.05 : 0;
           if (e.value.$1 > tope) {
             final String k = '${e.key.split('|').first} | ${e.value.$2.split(' ms').first}';
             veces[k] = (veces[k] ?? 0) + 1;

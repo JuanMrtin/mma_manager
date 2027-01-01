@@ -464,6 +464,48 @@ extension _Toque on _Huesos {
     }
   }
 
+  /// Si lo que pega no llega desde donde está, el cuerpo entra: la cadera y
+  /// lo de arriba avanzan, y los pies que apoyan se quedan donde pisan.
+  _Huesos entrar(_Parte parte, Offset objetivo, double peso) {
+    if (peso <= 0) return this;
+    final (Offset raiz, double alcance) = switch (parte) {
+      _Parte.manoD || _Parte.manoT => (hombro, (_lBrazo + _lAntebrazo) * 0.98),
+      _Parte.codoT => (hombro, _lBrazo * 1.02),
+      _Parte.pieD || _Parte.pieT => (cadera, (_lMuslo + _lEspinilla) * 0.98),
+      _Parte.rodillaT => (cadera, _lMuslo * 1.02),
+      _ => (cadera, double.infinity),
+    };
+    final Offset d = objetivo - raiz;
+    if (d.distance <= alcance) return this;
+    // Lo que falta a lo largo de la lona (la altura la pone el brazo).
+    final double alto = d.dy.abs();
+    final double llega = alto >= alcance ? 0 : sqrt(alcance * alcance - alto * alto);
+    final double falta = (d.dx.abs() - llega).clamp(0.0, 0.4);
+    if (falta <= 0) return this;
+    final Offset paso = Offset(d.dx.sign * falta * peso, 0);
+    _Huesos h = _Huesos(
+        cadera + paso,
+        cuello + paso,
+        hombro + paso,
+        cabeza + paso,
+        codoD + paso,
+        punoD + paso,
+        codoT + paso,
+        punoT + paso,
+        rodillaD + paso,
+        pieD + paso,
+        puntaD + paso,
+        rodillaT + paso,
+        pieT + paso,
+        puntaT + paso,
+        arribaCabeza,
+        mira);
+    // El pie que pisa no resbala.
+    if (parte != _Parte.pieD && pieD.dy > -0.06) h = h.llevar(_Parte.pieD, pieD, 1);
+    if (parte != _Parte.pieT && parte != _Parte.rodillaT && pieT.dy > -0.06) h = h.llevar(_Parte.pieT, pieT, 1);
+    return h;
+  }
+
   /// El brazo que rodea: el codo va a [codo] y el antebrazo apunta a [mano].
   _Huesos rodear(bool delante, Offset codo, Offset mano, double peso) {
     if (peso <= 0) return this;
@@ -819,13 +861,13 @@ class _Guion {
       if (!g.delActor) {
         final Offset donde = _dondeToca(a0, r0.parte(g.parte), _radioDe(g.parte));
         final Offset objetivo = donde + (actor.cabeza - a0.cabeza) * 0.5 + (actor.cadera - a0.cadera) * 0.5;
-        receptor = receptor.llevar(g.parte, objetivo, w);
+        receptor = receptor.entrar(g.parte, objetivo, w).llevar(g.parte, objetivo, w);
         continue;
       }
       final Offset donde = _dondeToca(r0, a0.parte(g.parte), _radioDe(g.parte));
       // Y se sigue al que recibe si se ha movido desde entonces.
       final Offset objetivo = donde + (receptor.cabeza - r0.cabeza) * 0.5 + (receptor.cadera - r0.cadera) * 0.5;
-      actor = actor.llevar(g.parte, objetivo, w);
+      actor = actor.entrar(g.parte, objetivo, w).llevar(g.parte, objetivo, w);
     }
     final _Agarres? ag = agarresEn(t);
     if (ag != null) {

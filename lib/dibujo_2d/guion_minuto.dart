@@ -474,6 +474,7 @@ Tramo guionDelMinuto({
   if (amonestado != null) pasos.add(paso(amonestado, Accion.amonestacion, p));
 
   // Cómo acaba.
+  ({Zona zona, int variante, Suma suma})? ko;
   if (fin != null && gana != null) {
     if (fin.porLlave) {
       // Con su tiempo: se aprieta, el círculo se llena entero y se rinde.
@@ -502,6 +503,22 @@ Tramo guionDelMinuto({
       ];
       // Cuentan los guardados; si sobran, van en los primeros.
       final int extra = max(0, delRemate - remate.length);
+      // Un K.O. de pie es un solo golpe que tumba: va dentro del final, para
+      // que caiga según le llega.
+      if (fin.cae && !_enElSueloDe(p)) {
+        final int cuenta = (delRemate > 0 ? 1 : 0) + extra;
+        ko = (
+          zona: remate.first.$2,
+          variante: switch (remate.first.$1) {
+            Accion.gancho || Accion.codo => 6,
+            Accion.uppercut => 7,
+            Accion.patadaAlta || Accion.patadaCuerpo || Accion.patadaBaja => 8,
+            _ => 5,
+          },
+          suma: Suma(golpes: cuenta, limpios: cuenta, caidas: caeAlFinal ? 1 : 0)
+        );
+        remate.clear();
+      }
       for (int i = 0; i < remate.length; i++) {
         final (Accion x, Zona zx, int? base) = remate[i];
         final int? vx = enLaLona ? 10 + (fin.arma == ArmaDeFinal.codo ? 1 : (i.isEven ? 0 : 2)) : base;
@@ -551,7 +568,10 @@ Tramo guionDelMinuto({
       final bool tira = fin.porLlave || (fin.porGolpe && fin.cae && !_enElSueloDe(p));
       // La parada se ve como tal: llega el árbitro y lo para.
       guion.add(Suceso(ms, gana, tira ? Accion.finDeLaPelea : Accion.celebracion,
-          posicion: p, variante: tira ? null : (fin.motivo == 0 ? 1 : fin.motivo),
+          posicion: p,
+          variante: tira ? ko?.variante : (fin.motivo == 0 ? 1 : fin.motivo),
+          zona: ko?.zona ?? Zona.cabeza,
+          suma: ko?.suma,
           // En el ring, un K.O. lleva su cuenta; y quien no puede seguir se ve
           // con calma.
           ritmo: tira

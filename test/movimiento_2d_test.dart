@@ -13,6 +13,7 @@ double _tope(String que) => switch (que) {
       'luchador cadera' => 9,
       'luchador cabeza' => 14,
       'fuera' => 0.05,
+      'no toca' => 0.05,
       _ => 0,
     };
 
