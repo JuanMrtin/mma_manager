@@ -692,6 +692,9 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
         final bool cierra = s.accion == Accion.intentoDeSumision &&
             ((s.lance >= 0 && s.lance < widget.lances.length && widget.lances[s.lance].tipo == TipoDeLance.final_) ||
                 (i + 1 < sucesos.length && sucesos[i + 1].accion == Accion.finDeLaPelea && sucesos[i + 1].quien == s.quien));
+        if (s.accion == Accion.intentoDeSumision || s.accion == Accion.finDeLaPelea || s.accion == Accion.celebracion) {
+          print('DIAG ${s.accion} q=${s.quien} ms=${s.ms} lance=${s.lance}/${widget.lances.length} ${s.lance >= 0 ? widget.lances[s.lance].tipo : ''} cierra=$cierra ${s.lance >= 0 ? widget.lances[s.lance].texto : ''}');
+        }
         m.accion(s, cierra, i);
       }
     }
