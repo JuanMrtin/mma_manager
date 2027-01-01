@@ -1016,7 +1016,12 @@ class _Combate2DState extends State<Combate2D> with SingleTickerProviderStateMix
       final (_Huesos a1, _Huesos b1) = crudo(t - paso);
       final (_Huesos a2, _Huesos b2) = crudo(t - 2 * paso);
       for (final (_Huesos h, _Huesos h0, _Huesos h1, _Huesos h2) in [(a, a0, a1, a2), (b, b0, b1, b2)]) {
+        // Girándose no hay golpe que enseñar, y en la lona los pies no patean:
+        // dejaban rayas blancas a ras de suelo.
+        if (h0.mira.abs() < 0.95 || h2.mira.abs() < 0.95 || h0.mira * h2.mira < 0) continue;
+        final bool abajo = h0.cadera.dy > -_altoDeAbajo;
         for (final _Parte p in const [_Parte.manoD, _Parte.manoT, _Parte.pieD, _Parte.pieT]) {
+          if (abajo && (p == _Parte.pieD || p == _Parte.pieT)) continue;
           final Offset p0 = h0.parte(p), p2 = h2.parte(p);
           final double corre = ((p0 - h0.cadera) - (p2 - h2.cadera)).distance;
           if (corre > 0.12) {

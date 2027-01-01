@@ -224,7 +224,7 @@ void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, Strin
     if (p == null || hueco > p.$1) peor[clave] = (hueco, '$donde ${go.parte.name} $caso');
   }
   List<_Huesos?> antes = [null, null, null];
-  final List<double> lado = [0, 0], espejo = [0, 0];
+  final List<double> lado = [0, 0];
   for (double ms = 0; ms <= total; ms += paso) {
     final (_Postura a, _Postura b, _Postura? arb) = mov.en(ms / total);
     String donde = 'entre';
@@ -269,11 +269,8 @@ void _recorre(Peores2D peor, _Montador m, int total, List<Suceso> sucesos, Strin
         }
         if (abajo || (otro.cadera.dy > -0.24 && h.cadera.dy > -0.4)) {
           suelo('suelo salto', max((h.cadera - p.cadera).distance, (h.cabeza - p.cabeza).distance) / paso * 1000);
-          final double s = po.mira.sign;
-          if (espejo[q] != 0 && s != espejo[q]) suelo('suelo espejo', 1);
-          espejo[q] = s;
-        } else {
-          espejo[q] = 0;
+          // Darse la vuelta de golpe: el lado cambia en un fotograma y se ve.
+          if ((h.mira - p.mira).abs() > 1.2 && (h.cabeza - p.cabeza).distance > 0.06) suelo('suelo espejo', 1);
         }
         final double dx = h.cabeza.dx - h.cadera.dx;
         if (h.cabeza.dy > -0.3 && h.cadera.dy > -0.24) {

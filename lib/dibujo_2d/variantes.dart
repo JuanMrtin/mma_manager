@@ -435,6 +435,8 @@ _Par _bregaEnElSuelo(FightState p, int vez, [int ver = 0]) {
     return switch (vez % 4) {
       0 => (a.con(tronco: a.tronco + 16, cabeza: 34), r.con(hD: 112, cD: 110, cabeza: 30)),
       1 => (a.con(tronco: a.tronco - 18, hD: 110, cD: 150), r.con(hD: 160, cD: 140, hT: 148, cT: 130)),
+      // A cuatro patas o boca abajo, las piernas no se despegan de la lona.
+      2 when p == FightState.groundBack => (a.con(hT: a.hT + 40, cT: a.cT + 30), r.con(cabeza: r.cabeza - 16, hD: r.hD + 20)),
       2 => (a.con(hT: a.hT + 40, cT: a.cT + 30), r.con(mD: r.mD + 18, rD: r.rD - 24)),
       _ => (a, r.con(tronco: r.tronco + 10, mT: r.mT - 20)),
     };
