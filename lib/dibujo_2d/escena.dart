@@ -184,22 +184,12 @@ double _giro(double grados) => grados - 360 * (grados / 360).roundToDouble();
 /// tumbado.
 const double _altoDeAbajo = 0.36;
 
-/// La rodilla que une [cadera] con [pie], del mismo lado que estaba y sin
-/// hundirse en la lona.
-Offset _rodillaSobreLaLona(Offset cadera, Offset pie, Offset antes) {
-  final Offset d = pie - cadera;
-  final double dist = d.distance;
-  if (dist < 1e-6) return antes;
-  final Offset medio = cadera + d / 2;
-  final double alto = sqrt(max(0.0, _lMuslo * _lMuslo - dist * dist / 4));
-  Offset n = Offset(-d.dy, d.dx) / dist;
-  if ((antes - medio).dx * n.dx + (antes - medio).dy * n.dy < 0) n = -n;
-  Offset r = medio + n * alto;
-  if (r.dy > 0) {
-    final Offset otra = medio - n * alto;
-    r = otra.dy <= 0 ? otra : Offset(r.dx, 0);
-  }
-  return r;
+/// [a], apoyado en la lona en vez de atravesarla: el hueso gira sobre [de] sin
+/// doblar nada más, hacia el lado al que iba.
+Offset _apoyado(Offset de, Offset a, double largo) {
+  if (a.dy <= 0.004) return a;
+  final double lado = a.dx >= de.dx ? 1 : -1;
+  return Offset(de.dx + lado * sqrt(max(0.0, largo * largo - de.dy * de.dy)), 0);
 }
 
 /// Lo mínimo que se dobla una rodilla: ni de pie va bloqueada.
@@ -244,16 +234,12 @@ class _Huesos {
     final Offset codoD = sobre(hombro + abajo(p.hD) * _lBrazo), codoT = sobre(hombro + abajo(p.hT) * _lBrazo);
     final (double mD, double rD) = _rodillaNatural(p.mD, p.rD);
     final (double mT, double rT) = _rodillaNatural(p.mT, p.rT);
-    Offset rodD = cadera + abajo(mD) * _lMuslo, rodT = cadera + abajo(mT) * _lMuslo;
-    Offset pieD = rodD + abajo(rD) * _lEspinilla, pieT = rodT + abajo(rT) * _lEspinilla;
-    if (pieD.dy > 0.004 || rodD.dy > 0.004) {
-      pieD = sobre(pieD);
-      rodD = _rodillaSobreLaLona(cadera, pieD, rodD);
-    }
-    if (pieT.dy > 0.004 || rodT.dy > 0.004) {
-      pieT = sobre(pieT);
-      rodT = _rodillaSobreLaLona(cadera, pieT, rodT);
-    }
+    // Primero la rodilla y desde ella el pie: si algo toca el suelo, se queda
+    // apoyado y la pierna conserva su postura.
+    final Offset rodD = _apoyado(cadera, cadera + abajo(mD) * _lMuslo, _lMuslo);
+    final Offset rodT = _apoyado(cadera, cadera + abajo(mT) * _lMuslo, _lMuslo);
+    final Offset pieD = _apoyado(rodD, rodD + abajo(rD) * _lEspinilla, _lEspinilla);
+    final Offset pieT = _apoyado(rodT, rodT + abajo(rT) * _lEspinilla, _lEspinilla);
     // La punta sigue a la espinilla en el aire; con el pie en la lona y la
     // pierna de pie, se queda plana (el pie pisa, no se clava).
     Offset punta(Offset pie, double r) {

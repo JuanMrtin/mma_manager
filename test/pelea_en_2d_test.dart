@@ -234,6 +234,21 @@ void main() {
       }
     });
 
+    test('en la MMA no se cuenta: el caído se levanta o se le echan encima', () {
+      List<Suceso> tras(FightState acaba, {Deporte? deporte}) => guionDelMinuto(
+          n: 1,
+          antes: CuentasDePelea(minuto: 2),
+          despues: CuentasDePelea(golpes: const [1, 0], lanzados: const [1, 0], caidas: const [1, 0], estado: acaba, minuto: 3),
+          deporte: deporte,
+          semilla: 1).sucesos;
+      final abajo = tras(FightState.groundMount);
+      expect(abajo.where((s) => s.accion == Accion.caida).single.variante, 8);
+      expect(abajo.any((s) => s.accion == Accion.levantarse), isFalse);
+      final enPie = tras(FightState.standing);
+      expect(enPie.where((s) => s.accion == Accion.caida).single.variante, isNull);
+      expect(tras(FightState.standing, deporte: Deporte.boxeo).where((s) => s.accion == Accion.caida).single.variante, isNull);
+    });
+
     test('cómo acaba: el KO tira, el TKO y el suelo se celebran, las tarjetas no', () {
       List<Suceso> con(FinDeLaPelea2D fin, {FightState estado = FightState.standing}) => guionDelMinuto(
           n: 1,

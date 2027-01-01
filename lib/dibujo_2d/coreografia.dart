@@ -1039,6 +1039,26 @@ class _Montador {
               ]
             : [_llaveDe(ArmaDeFinal.guillotina)];
         _llave(q, llaves[turno('llave', s.asalto - 1) % llaves.length], ini, d, fin: false);
+      case Accion.caida when s.variante == 8:
+        // En la MMA no se cuenta: le tumba de un golpe y se le echa encima.
+        cartel(ini + d * 0.24, '¡AL SUELO!');
+        sitio = _Sitio.pie;
+        final double x = rumbo * (q == 0 ? 1 : -1);
+        if (pared != 0 && pared != haciaElOtro) arrimar(ini, 0);
+        clave(ini, neutro());
+        lentos.add((_t(ini + d * 0.08), _t(ini + d * 0.36)));
+        clave(ini + d * 0.14, _lados(q, _directoP.en(-0.04 + x), _guardia(0.30 + x, -1)), curva: Curves.easeIn);
+        golpe(ini + d * 0.14, _Parte.manoT, 1, q);
+        clave(ini + d * 0.24, _lados(q, _guardia(-0.10 + x), _tambaleoP.con(y: 0.40, tronco: 10).en(0.36 + x, -1)));
+        clave(ini + d * 0.38, _lados(q, _guardia(-0.14 + x), _cayendoP.en(0.40 + x, -1)), curva: Curves.easeIn);
+        clave(ini + d * 0.52, _lados(q, _guardia(-0.10 + x), _lonaP.en(0.38 + x, -1)), curva: Curves.easeIn);
+        porrazo(ini + d * 0.52, 0.7, o);
+        clave(ini + d * 0.70, _lados(q, _agacheP.con(y: 0.36, tronco: 40).en(0.04 + x), _lonaP.en(0.36 + x, -1)), capas: _Capas.normal);
+        sitio = _Sitio.suelo;
+        arriba = q;
+        posicion(s.posicion);
+        plano(ini + d * 0.2, zoom: 1.26);
+        sonido(ini + d * 0.5, Sfx.crowd, vibra: true);
       case Accion.caida when s.variante == 9:
         // Ya no se sostiene: cae de espaldas y el otro se tira a rematar.
         cartel(ini + d * 0.2, '¡AL SUELO!');
@@ -1102,8 +1122,8 @@ class _Montador {
         } else {
           clave(ini + d * 0.56, _lados(q, _guardia(-0.14 + x), enElSuelo.en(0.44 + x, -1)), curva: Curves.easeIn);
           porrazo(ini + d * 0.56, 0.6, o);
-          // Se echa encima a mirar si hay que pararlo, y se aparta si no.
-          arbitro = _juezSueloP.en(dir * (x + 0.80), -dir);
+          // Mira de cerca, sin contar ni meterse: le dejan levantarse.
+          arbitro = _juezAtentoP.con(tronco: 24, cabeza: -16).en(dir * (x + 0.90), -dir);
           clave(ini + d * 0.80, _lados(q, _guardia(-0.16 + x, 1, 0.5), _rodillaP.en(0.44 + x, -1)));
           arbitro = null;
         }
@@ -1364,7 +1384,7 @@ class _Montador {
     plano(ini + d);
     // Caídos, las manos no se quedan en el aire: cada uno agarra algo del otro.
     if (s.accion == Accion.derribo ||
-        (s.accion == Accion.caida && s.variante == 9) ||
+        (s.accion == Accion.caida && (s.variante == 8 || s.variante == 9)) ||
         s.accion == Accion.derriboParado ||
         s.accion == Accion.alSuelo ||
         s.accion == Accion.raspado ||
