@@ -1249,6 +1249,7 @@ class _Simulador {
 
   /// En la lona, por dónde iba: altura y sitio.
   double? _ySuelo, _xSuelo;
+  bool _atrasado = false;
 
   /// Lo más deprisa que cambia un cuerpo abajo. Por mucho que se junten dos
   /// poses, no se teletransporta: sitio y altura (unidades por segundo) y
@@ -1426,10 +1427,14 @@ class _Simulador {
       final double dt = dur / n;
       final bool abajo = min(y, _ySuelo ?? y) < 0.40;
       final double? ya = _ySuelo, xa = _xSuelo;
-      if (abajo && ya != null && xa != null) {
-        y = ya + (y - ya).clamp(-_vAltura * dt, _vAltura * dt);
-        // Lejos es que empieza otra cosa en otro sitio, no un paso.
-        if ((xs - xa).abs() < 0.9) xs = xa + (xs - xa).clamp(-_vSitio * dt, _vSitio * dt);
+      if (abajo && ya != null) y = ya + (y - ya).clamp(-_vAltura * dt, _vAltura * dt);
+      // Lo que se quedó atrás se recupera andando: al levantarse, soltar el
+      // tope de golpe era aparecer en otro sitio.
+      if ((abajo || _atrasado) && xa != null) {
+        final double falta = xs - xa;
+        // Muy lejos es que empieza otra cosa en otro sitio, no un paso.
+        _atrasado = falta.abs() > _vSitio * dt && falta.abs() < 0.9;
+        if (_atrasado) xs = xa + falta.sign * _vSitio * dt;
       }
       _ySuelo = y;
       _xSuelo = xs;
